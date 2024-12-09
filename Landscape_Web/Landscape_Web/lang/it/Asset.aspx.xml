@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Asset.aspx</FileName>
+  <Groups>
+    
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>ASSET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Non presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLASS</Name>
+          <Text>Classe</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Costruttore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_NAME</Name>
+          <Text>Nome dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Esporta in formato PDF</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Esporta in formato Csv</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Esporta in formato Xls</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Costruttore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Sito</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>PARAMETRI DI RICERCA</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Asset</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Numero dispositivi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Nome dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Costruttore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Sito</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>configAlarmCommands.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Crea</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SAVE</Name>
+					<Text>Salva</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>SELECT_DEVICE</Name>
+					<Text>Selezionare il dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_ATTRIBUTE</Name>
+					<Text>Selezionare un attributo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_ATTRIB_STATE</Name>
+					<Text>Selezionare uno stato</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_COMMAND</Name>
+					<Text>Selezionare un comando</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_DEVICE_COM</Name>
+					<Text>Selezionare il dispositivo per il comando da ricevere</Text>
+				</LangLabel>
+			
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

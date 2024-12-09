@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>AccessControlCompany.aspx</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Company</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESC</Name>
+					<Text>Desciption</Text>
+				</LangLabel>
+
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>NEW</Name>
+					<Text>New</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Create</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEL</Name>
+					<Text>Delete</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Nessun elemento presente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Total</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_PDF</Name>
+					<Text>Export to PDF file</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_CSV</Name>
+					<Text>Export to CSV file</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_XLS</Name>
+					<Text>Export to XLS file</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

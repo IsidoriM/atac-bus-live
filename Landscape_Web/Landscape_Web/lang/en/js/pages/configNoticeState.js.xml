@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configNoticeState.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Select the device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>Select the attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Select the status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_LEVEL</Name>
+          <Text>Select the notification level</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_DELAY</Name>
+          <Text>The delay must be an integer</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MIN_DELAY</Name>
+          <Text>Set a minimum time of 5 seconds</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>Set a minimum time of 5 seconds</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>MSG_SAVE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>GRP1_NEWLINE</Name>
+          <Text>Group 1 email list can not contain new paragraph</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP1_WRONG</Name>
+          <Text><![CDATA[Invalid Group 1 email list.<br/>Verify that emails are separated by a space]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP2_NEWLINE</Name>
+          <Text><![CDATA[Group 2 email list can not contain paragraph]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP2_WRONG</Name>
+          <Text><![CDATA[Invalid Group 2 email list.<br/>Verify that emails are separated by a space]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP1_NEWLINE</Name>
+          <Text><![CDATA[Group 1 SMS List can not contain paragraph]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP1_WRONG</Name>
+          <Text><![CDATA[Invalid Group 1 SMS List.<br/>Verify that the numbers are separated by a space]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP2_NEWLINE</Name>
+          <Text><![CDATA[Group 2 SMS List can not contain paragraph]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP2_WRONG</Name>
+          <Text><![CDATA[Invalid Group 2 SMS List.<br/>Verify that the numbers are separated by a space]]></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configDevice.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Selezionare lo stato di </Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Inserire</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>troppo lungo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INVALID</Name>
+          <Text>non valido</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_NAME</Name>
+          <Text>Inserire il nome del dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_TYPE</Name>
+          <Text>Selezionare il tipo di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_MODEL</Name>
+          <Text>Selezionare il modello del dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_LOC</Name>
+          <Text>Selezionare l'ubicazione del dispositivo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

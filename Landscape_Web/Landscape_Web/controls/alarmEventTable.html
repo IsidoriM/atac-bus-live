@@ -1,0 +1,1530 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+
+        .col-md-11 {
+            padding-right: 2px !important;
+            padding-left: 2px !important;
+        }
+
+        .col-md-1 {
+            padding-right: 2px !important;
+            padding-left: 8px !important;
+        }
+
+
+        .nav > li > a:hover,
+        .nav > li > a:focus {
+            text-decoration: none;
+            background-color: transparent;
+        }
+
+        .nav > li.disabled > a:hover,
+        .nav > li.disabled > a:focus {
+            color: #777;
+            text-decoration: none;
+            cursor: not-allowed;
+            background-color: transparent;
+        }
+
+        .row {
+            margin-right: 0px !important;
+            margin-left: 0px !important;
+        }
+
+        .pnl_container {
+            /*RDD*/
+            /*padding: 2px 2px 2px;*/
+            border-radius: 2px;
+        }
+
+        .nopadding {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .nomargin {
+            margin: 0 !important;
+        }
+
+        .pointer {
+            cursor: pointer;
+        }
+
+            .pointer:hover {
+                background: #fff;
+                color: #232c88;
+                border: 2px solid #232c88;
+                z-index: 2;
+            }
+
+        .btn-dark {
+            color: #fff;
+            background-color: #343a40;
+            border-color: #343a40;
+        }
+
+            .btn-dark:hover {
+                color: white !important;
+            }
+
+            .btn-dark:focus {
+                color: white !important;
+            }
+
+        /*RDD*/
+        .btn-dark-alarm {
+            background-color: red;
+        }
+
+        .footerbtns {
+            position: absolute;
+            bottom: 10px;
+            width: 98%;
+            height: 36px;
+            /*border: 1px solid grey;*/
+        }
+
+
+        .paginationContainer {
+            position: absolute;
+            bottom: 10px;
+            height: 35px;
+            margin-left: 180px;
+            text-align: right;
+            z-index: 1;
+        }
+
+
+        .pagination {
+            margin: 0px !important;
+        }
+
+
+        .not-active {
+            pointer-events: none;
+            cursor: default;
+            text-decoration: none;
+            color: grey;
+        }
+
+
+        .page-link {
+            background: #343a40 !important;
+        }
+
+            .page-link:hover {
+                color: white !important;
+            }
+
+
+        @-webkit-keyframes pulse {
+            0% {
+                -webkit-transform: scale(1.1);
+                transform: scale(1.1);
+            }
+
+            50% {
+                -webkit-transform: scale(0.8);
+                transform: scale(0.8);
+            }
+
+            100% {
+                -webkit-transform: scale(1.1);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                -webkit-transform: scale(1.1);
+                -ms-transform: scale(1.1);
+                transform: scale(1.1);
+            }
+
+            50% {
+                -webkit-transform: scale(0.8);
+                -ms-transform: scale(0.8);
+                transform: scale(0.8);
+            }
+
+            100% {
+                -webkit-transform: scale(1.1);
+                -ms-transform: scale(1.1);
+                transform: scale(1.1);
+            }
+        }
+
+        .faa-pulse.animated,
+        .faa-pulse.animated-hover:hover,
+        .faa-parent.animated-hover:hover > .faa-pulse {
+            -webkit-animation: pulse 2s linear infinite;
+            animation: pulse 2s linear infinite;
+        }
+
+
+        @-webkit-keyframes invalid {
+            50% {
+                background-color: #DCDCDC;
+            }
+        }
+
+        @-moz-keyframes invalid {
+            50% {
+                background-color: #DCDCDC;
+            }
+        }
+
+        @-o-keyframes invalid {
+            50% {
+                background-color: #DCDCDC;
+            }
+        }
+
+        @keyframes invalid {
+            50% {
+                background-color: #DCDCDC;
+            }
+        }
+
+        .invalid {
+            -webkit-animation: invalid 1s infinite; /* Safari 4+ */
+            -moz-animation: invalid 1s infinite; /* Fx 5+ */
+            -o-animation: invalid 1s infinite; /* Opera 12+ */
+            animation: invalid 1s infinite; /* IE 10+ */
+        }
+
+        #pnl_alarm_details {
+            height: 91% !important;
+            min-height: 95.5% !important;
+        }
+
+        .spinner > div {
+            background-color: rgb(206, 208, 215);
+        }
+
+        body.waiting * {
+            cursor: progress;
+        }
+
+        /*RDD*/
+        .disabledbutton {
+            pointer-events: none;
+            opacity: 0.4;
+        }
+         
+        .disabledbutton li {
+            background-color: inherit !important;
+        }
+
+        .enableddbutton {
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .popover {
+            font-size: 0.8vw;
+            color: black;
+        }
+
+        .alarm_device_img {
+            max-width: 100%;
+            height: 40px;
+            padding: 5px;
+        }
+    </style>
+
+
+    <script type="text/javascript">
+
+        //Gestione lista allarmi**********
+        var _alarmDeviceParentId = 0;
+        var _alarmTableLocationId = 0;
+        var _alarmTableEnter;
+        var _alarmTablePage = 1;
+        //RDD NEW
+        var _alarmTablePageSize = 18;
+        //RDD ORIG
+        //var _alarmTablePageSize = 15;
+        var _alarmTableViewModel = null;
+        var _alarmTableDevices;
+        var _alarmSelectedIndex = null;
+        var _alarmResizeTimer = null;
+        var _siteAlarmsTimeSec = 20;
+        var _blinkTime = _siteAlarmsTimeSec * 1000;
+        var _switchToGlobalMs = 30000;
+        var _blinkPriority = 100;
+        var _soundPlayCount = 0;
+        var _maxSoundPlayCount = 300;
+        //********************************
+
+        var _eventsViewModel = null;
+        var listaEventi = [];
+        var updateAlarmsInProgress = false;
+
+        var maxAlarmState = 4;
+        var listaTipiAllarmi = [];
+        var listaTipiAllarmi1 = [];
+        var maintenanceBgColor;
+        var listaAllarmi = [];
+        var listaAllarmiFiltered = [];
+        //RDD colore bianco tab tutti gli allarmi
+        var totaleAllarmiObj = { "StatePriorityColorID": 0, "StatePriorityColorIsArea": false, "StatePriorityColorAreaAlarm": false, "StatePriorityColorStatePriorityID": 0, "StatePriorityColorAlarmStateID": 1, "StatePriorityColorText": "#000000", "StatePriorityColorBg": "white", "StatePriorityColorMarker": "#282828", "StatePriorityName": "", "AlarmStateName": "", "TotalPages": 1, "TotalCount": 0 };
+        //var totaleAllarmiObj = { "StatePriorityColorID": 0, "StatePriorityColorIsArea": false, "StatePriorityColorAreaAlarm": false, "StatePriorityColorStatePriorityID": 0, "StatePriorityColorAlarmStateID": 1, "StatePriorityColorText": "#000000", "StatePriorityColorBg": "#CED0D7", "StatePriorityColorMarker": "#282828", "StatePriorityName": "", "AlarmStateName": "", "TotalPages": 1, "TotalCount": 0 };
+        var defaultBackgrounColor = "#282828";
+        var selectedPriorityObj;
+        var notifyViewModelI;
+        //RDD
+        var _filterObj = { "locationValue": 0, "locationClass": "fa fa-map-marker", "dateValue": 0, "dateClass": "fa fa-sort-amount-asc", "lockValue": false, "lockClass": "fa fa-unlock" };
+        //var _filterObj = { "locationValue": 0, "locationClass": "fa fa-home", "dateValue": 0, "dateClass": "fa fa-sort-amount-desc" };
+        var btnFilterModelObj;
+        var locationLocal = "fa fa-map-marker";
+        var locationHome = "fa fa-home";
+
+        //RDD
+        var mapIdPrior = { "0": "§§TOOLTIP/ALL", "2": "§§TOOLTIP/ALARMS", "4": "§§TOOLTIP/FAILURES", "3": "§§TOOLTIP/DISCONNECTED", "1": "§§TOOLTIP/MAINTENANCE" };
+
+        //RDD
+        function initSounds() {
+            createjs.Sound.removeSound("logout");
+            createjs.Sound.removeSound("alarm");
+            createjs.Sound.removeSound("offline");
+            createjs.Sound.removeSound("failure");
+            createjs.Sound.registerSound("audio/logout.mp3?v=1", "logout");
+            createjs.Sound.registerSound("audio/alarm.mp3?v=1", "alarm");
+            createjs.Sound.registerSound("audio/offline.mp3?v=1", "offline");
+            createjs.Sound.registerSound("audio/failure.mp3?v=1", "failure");
+            _soundPlayCount = 0;
+        }
+
+        function playAlarmSound(statePriorityAlarm) {
+
+            var currentSiteAlarmsCount = $.cookie("currentSiteAlarmsCount") | 0;
+
+            if ($.cookie("currentSiteAlarmsCount") == undefined && _siteInfo.Alarms <= currentSiteAlarmsCount)
+                return;
+
+            $.cookie("currentSiteAlarmsCount", _siteInfo.Alarms);
+            if ($.cookie("playAudioInProgress") == "true") {
+                return;
+            }
+
+            if (_soundPlayCount > _maxSoundPlayCount)
+                initSounds();// workaround for WebAudioSoundInstance increase count (memory leak)
+
+            var sndID = null;
+
+            if (statePriorityAlarm == statePriorityAlarm)
+                sndID = "alarm";
+            if (statePriorityAlarm == statePriorityOffline)
+                sndID = "offline";
+            if (statePriorityAlarm == statePriorityFailure)
+                sndID = "failure";
+
+            if (sndID) {
+                var date = new Date();
+                date.setTime(date.getTime() + (8000));
+                $.cookie("playAudioInProgress", true, { expires: date });
+                var snd = createjs.Sound.play(sndID);
+                snd.on("complete", function (e) {
+                    $.cookie("playAudioInProgress", false);
+                    this.removeEventListener('ended', arguments.callee, false);
+                });
+                _soundPlayCount++;
+            }
+
+            $.cookie("currentSiteAlarmsCount", _siteInfo.Alarms);
+        }
+
+        // fine RDD
+
+
+        //*******bind events list**********
+        function EventsViewModel() {
+            var self = this;
+            self.events = ko.observableArray([]);
+            self.eventsItemsCount = ko.observable();
+            self.eventsSelected = ko.observable();
+            self.eventsSelectedIndex = ko.observable();
+            self.eventsPageNumber = ko.observable(_alarmTablePage); //TO UPDATE
+            self.eventsPageSize = ko.observable(_alarmTablePageSize); //TO UPDATE
+            self.eventLocation = ko.observable();
+
+            self.eventLocationClass = ko.pureComputed(function () {
+                var item = locationLocal;
+                if (self.eventLocation() == 1)
+                    item = locationHome;
+                return item;
+            }, this);
+
+
+            self.totalEvents = ko.computed(function () {
+                var totale = ((self.events()) ? self.events().length : 0);
+                return totale;
+            }, this);
+
+
+            self.eventsPage = ko.computed(function () {
+                if (self.events() == "")
+                    return null;
+                var pgEvents = $(self.events()).slice((self.eventsPageNumber() - 1) * self.eventsPageSize(), self.eventsPageNumber() * self.eventsPageSize());
+                return pgEvents.length > 0 ? pgEvents : self.events();
+            }, this);
+
+            self.eventsPageCount = ko.computed(function () {
+                if (typeof self.totalEvents() == "undefined")
+                    return 0;
+                return Math.ceil(self.totalEvents() / self.eventsPageSize());
+            }, this);
+
+            self.nextPage = function () {
+                if (self.eventsPageNumber() >= self.eventsPageCount())
+                    return;
+                self.eventsPageNumber(self.eventsPageNumber() + 1);
+            };
+
+            self.prevPage = function () {
+                if (self.eventsPageNumber() <= 1)
+                    return;
+                self.eventsPageNumber(self.eventsPageNumber() - 1);
+            };
+
+            self.showPagePrev = ko.computed(function () {
+                return self.eventsPageNumber() > 1 ? "visible" : "hidden";
+            }, this);
+
+            self.showPageNext = ko.computed(function () {
+                return self.eventsPageNumber() < self.eventsPageCount() ? "visible" : "hidden";
+            }, this);
+
+            self.showPaging = ko.computed(function () {
+                return self.eventsPageCount() > 1 ? true : false;
+            }, this);
+
+            self.deviceImg = function (iconID) {
+                if (iconID > 0)
+                    return "url(data:image;base64," + _icons[iconID].IconImg + ")";
+                else
+                    return "";
+            };
+
+            //RDD
+            self.deviceImg_src = function (iconID) {
+                if (iconID > 0)
+                    return "data:image;base64," + _icons[iconID].IconImg;
+                else
+                    return "";
+            };
+
+            self.selectItem = function (item) {
+                if (!$.isEmptyObject(item)) {
+                    onDeviceNodeEnter(item.DeviceID, item.LocationID, item.DeviceClassID, item.DeviceParentID);
+                }
+            };
+
+            self.eventChangeLocation = function () {
+                var x = self.eventLocation();
+                x = +!x;
+                self.eventLocation(x);
+                $('body').addClass('waiting');
+                updateEventHistory();
+            };
+
+
+            return self;
+        }
+        // model for events
+
+
+
+        //*******bind dettaglio allarmi**********
+        function AlarmTableViewModel() {
+            var self = this;
+            self.alarms = ko.observableArray([]);
+            self.alarmItemsCount = ko.observable();
+            self.alarmSelected = ko.observable();
+            self.alarmSelectedIndex = ko.observable();
+            self.alarmPageNumber = ko.observable(_alarmTablePage);
+            self.alarmPageSize = ko.observable(_alarmTablePageSize);
+
+            /*ordinamento per data*/
+            self.sortDate = function (params) {
+                var sorted;
+                sorted = self.alarms();
+                //se 1 ordino decrescente altrimenti crescente
+                if (params == 1) {
+                    //RDD
+                    sorted.sort((a, b) => (a.StatusUpdate > b.StatusUpdate) ? 1 : -1);
+
+                } else {
+                    //RDD
+                    sorted.sort((a, b) => (a.StatusUpdate > b.StatusUpdate) ? -1 : 1);
+                }
+                self.alarms(sorted);
+            }
+            //**********************
+
+
+            //filtro per locazione***************
+            self.filterLocation = function (params) {
+                var sorted = listaAllarmi;
+                //priorità selezionata
+                var prioritaId = selectedPriorityObj.StatePriorityColorStatePriorityID;
+                //location selezionata
+                var locationId = _alarmTableLocationId;
+                var lLocationId = locationId;
+                var lDeviceId = _alarmDeviceParentId;
+                var deviceId = lDeviceId;
+                //se è stata selezionata la visualizzazione globale il calcolo dei contatori è fatto su tutto l'elenco
+                if (params == 0) {
+                    locationId = null;
+                    lLocationId = null;
+                    lDeviceId = null;
+                    deviceId = null;
+                }
+                //filtro
+                var sorted1 = sorted.filter(function (item) { return priorityFilter(item, prioritaId, locationId, deviceId); });
+                self.alarms(null);
+                self.alarmItemsCount(sorted1.length);
+                self.alarms(sorted1);
+                var globalCounter = sorted.filter(function (item) { return priorityFilter(item, null, lLocationId, lDeviceId); });
+                //aggiorno anche i relativi contatori
+                updateCountAlarmCount(globalCounter, lLocationId, lDeviceId);
+            }
+
+
+            self.alarmsPage = ko.computed(function () {
+                if (self.alarms() == "")
+                    return null;
+                var pgAlarms = $(self.alarms()).slice((self.alarmPageNumber() - 1) * self.alarmPageSize(), self.alarmPageNumber() * self.alarmPageSize());
+                return pgAlarms.length > 0 ? pgAlarms : self.alarms();
+            }, this);
+
+            self.alarmPageCount = ko.computed(function () {
+                if (typeof alarmItemsCount == "undefined")
+                    return 0;
+                return Math.ceil(self.alarmItemsCount() / self.alarmPageSize());
+            }, this);
+
+            self.nextPage = function () {
+                if (self.alarmPageNumber() >= self.alarmPageCount())
+                    return;
+                self.alarmPageNumber(self.alarmPageNumber() + 1);
+            };
+
+            self.prevPage = function () {
+                if (self.alarmPageNumber() <= 1)
+                    return;
+                self.alarmPageNumber(self.alarmPageNumber() - 1);
+            };
+
+            self.showPagePrev = ko.computed(function () {
+                return self.alarmPageNumber() > 1 ? "visible" : "hidden";
+            }, this);
+
+            self.showPageNext = ko.computed(function () {
+                return self.alarmPageNumber() < self.alarmPageCount() ? "visible" : "hidden";
+            }, this);
+
+            self.showPaging = ko.computed(function () {
+                return self.alarmPageCount() > 1 ? true : false;
+            }, this);
+
+            self.deviceImg = function (iconID) {
+                if (iconID > 0)
+                    return "url(data:image;base64," + _icons[iconID].IconImg + ")";
+                else
+                    return "";
+            };
+
+            //RDD
+            self.deviceImg_src = function (iconID) {
+                if (iconID > 0)
+                    return "data:image;base64," + _icons[iconID].IconImg;
+                else
+                    return "";
+            };
+
+            self.selectItem = function (item) {
+                if (!$.isEmptyObject(item)) {
+                    _alarmTableEnter(item.DeviceID, item.LocationID, item.SiteID, item.DeviceClassID, item.DeviceParentID);
+                }
+            };
+
+            self.select = function (index, item) {
+                if (alarmSelectedIndex() == index) {
+                    self.alarmSelected(null);
+                    self.alarmSelectedIndex(null);
+                }
+                else {
+                    self.alarmSelected(item);
+                    self.alarmSelectedIndex(index);
+                }
+            };
+
+            self.menuTest = function (index) {
+                index = index();
+                var menuList = [];
+
+                if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
+                    return null;
+
+                if (self.alarms()[index].AlarmStateID == 1)
+                    menuList[0] = {
+                        text: '§§BTN/MGR_ALARMS',
+                        action: function () {
+                            _alarmSelectedIndex = index;
+                           // if (_currentSiteID() > 0)
+                                manageAlarm();
+                            //else
+                            //    goToAlarm(false);
+                        }
+                    };
+
+
+                if (menuList.length > 0)
+                    menuList[menuList.length] = {
+                        text: '§§BTN/MGR_CANCEL',
+                        action: function () { }
+                    };
+
+                if (menuList.length > 0)
+                    return menuList;
+
+            };
+
+            return self;
+        }
+
+        //RDD da verificare
+        function ticketUpdateDone(procedure) {
+            if (!procedure)
+                hideTicketWindow();
+        }
+
+        function manageAlarm() {
+            var alarm = _alarmTableViewModel.alarms()[_alarmSelectedIndex];
+
+            if (typeof hideAllPopOver != "undefined")
+                hideAllPopOver();
+
+            if (!ticketFormInitDone)
+                return;
+
+            TicketSetData(alarm);
+            showTicketWindow();
+        }
+
+        function alarmTableChecked(result) {
+            if (result.length > 0 && result[0].ProcedureMandatory) {
+                manageAlarm();
+                bootbox.alert("§§MSG/PROCEDURE");
+            }
+            else {
+                closeAlarm();
+            }
+        }
+
+        function alarmTableChecked(result) {
+            if (result.length > 0 && result[0].ProcedureMandatory) {
+                manageAlarm();
+                bootbox.alert("§§MSG/PROCEDURE");
+            }
+            else {
+                closeAlarm();
+            }
+        }
+
+        function alarmTableCheckClose() {
+            _api("GetList",
+                "Procedure",
+                "ProcedureAlarmGet",
+                _alarmTableViewModel.alarms()[_alarmSelectedIndex].DeviceID + "/" +
+                _alarmTableViewModel.alarms()[_alarmSelectedIndex].StatusMultiAttribStateID,
+                alarmTableChecked);
+        }
+        // RDD fine
+
+
+
+
+        function showTicketWindow() {
+            if (typeof hideAllPopOver != "undefined")
+                hideAllPopOver();
+
+            $("#divNewTicket")[0].style.display = "block";
+        }
+
+        function hideTicketWindow() {
+            $("#divNewTicket")[0].style.display = "none";
+            setNewTicketMode();
+        }
+
+        function ticketUpdateDone(procedure) {
+            if (!procedure)
+                hideTicketWindow();
+        }
+
+        function goToAlarm(close) {
+            var alarm = _alarmTableViewModel.alarms()[_alarmSelectedIndex];
+            _setCurrentSiteID(alarm.SiteID);
+            ticketDataGet();
+            window.open("ViewLocation.aspx?" +
+                "id=" + alarm.LocationID + "&" +
+                "devID=" + alarm.DeviceID + "&" +
+                "stsID=" + alarm.StatusID + "&" +
+                "action=" + (close ? 'close' : 'ticket'),
+                "_blank");
+        }
+        //***************************************
+
+        //bind riepilogo notifiche*****
+        function notifyViewModel() {
+            var self = this;
+            self.selectItem = function (item, event) {
+                //RDD bugfix reset pagina al cambio priorità
+                _alarmTableViewModel.alarmPageNumber(1)
+
+                selectedPriorityObj = ko.mapping.toJS(item);
+                updateAlarms(listaAllarmi);
+            }
+            self.notifications = ko.mapping.fromJS(listaTipiAllarmi1);
+
+            //RDD
+            $('[data-toggle="popover"]').popover();
+            //RDD
+            self.tooltipText = function (idPrior) {
+                return mapIdPrior[idPrior];
+            };
+        }
+        //******************************
+
+
+        //****** bind filter buttons *********************
+        function btnFilterModel() {
+            var self = this;
+            self.locationValue = ko.observable(_filterObj.locationValue);
+            self.locationClass = ko.observable(_filterObj.locationClass);
+            //RDD
+            self.lockClass = ko.observable(_filterObj.lockClass);
+            self.lockValue = ko.observable(_filterObj.lockValue);
+
+            self.dateValue = ko.observable(_filterObj.dateValue);
+            self.dateClass = ko.observable(_filterObj.dateClass);
+            self.changeLocation = function () {
+
+                $("#btnLocationFilter").removeClass("btn-dark-alarm");
+                //if ((typeof locationID === 'undefined') && (typeof deviceParentID === 'undefined')) {
+                //        return;
+                //}
+
+                var oldValue = self.locationValue();
+                //RDD
+                if (oldValue == 0) {
+                    $('#btnLock').show();
+                } else {
+                    $('#btnLock').hide();
+                }
+
+                self.locationValue((oldValue == 0 ? 1 : 0));
+                self.locationClass(((oldValue == 0 ? locationHome : locationLocal)));
+                updateAlarmTotalSiteTable(self.locationValue());
+
+            };
+            self.changeDate = function () {
+                var oldValue = self.dateValue();
+                self.dateValue((oldValue == 0 ? 1 : 0));
+                self.dateClass(((oldValue == 0 ? "fa fa-sort-amount-desc" : "fa fa-sort-amount-asc")));
+                //applico il filtro
+                _alarmTableViewModel.sortDate(self.dateValue());
+            };
+
+            //RDD
+            self.changeLock = function () {
+                var oldValue = self.lockValue();
+                self.lockValue((oldValue ? false : true));
+                self.lockClass(((oldValue ? "fa fa-unlock" : "fa fa-lock")));
+            };
+
+        }
+        //************************************************
+
+        //RDD
+        var notificationUpLocal = function (gl_blinked_id) {
+            return function (data) {
+                var loc_device_id = [];
+                $.each(data, function (i, e) { loc_device_id.push(e.DeviceID) });
+                var difference = gl_blinked_id.filter(x => !loc_device_id.includes(x));
+                if (difference.length > 0) {
+                    blinkElement("idMainFooter", "white", _blinkTime, null);
+                    blinkElement("btnLocationFilter", "white", _blinkTime, "btn-dark-alarm");
+                }
+
+            }
+        }
+        function notificationUp(result) {
+            var gl_blinked = result.filter(element => (element.Elapsed <= _siteAlarmsTimeSec));
+            if (gl_blinked.length == 0)
+                return;
+            var gl_blinked_id = [];
+            $.each(gl_blinked, function (i, e) { gl_blinked_id.push(e.DeviceID) });
+            _api("GetListObj", "Status", "StatusDeviceGet", {
+                LocationID: 1,
+                HideArea: false,
+                HidePML: true
+            }, notificationUpLocal(gl_blinked_id));
+        }
+
+
+        function changeListener() {
+
+            if (!$('#pnl_alarm_details').hasClass('collapse in')) {
+                //se mi trovo nel tab eventi
+                //$('#alarm_bell1').click();
+                updateAlarmTable();
+            } else {
+                if (btnFilterModelObj.locationValue() == 1) {
+                    //se mi trovo negli allarmi locali
+                    if (!btnFilterModelObj.lockValue()) {
+                        //non ho bloccato la vista locali
+                        updateAlarmTable();
+                    } else {
+                        //ho bloccato la lista locali e voglio capire se ci sono allarmi non locali
+                        updateAlarmTable(true);
+                    }
+                } else {
+                    //se sono in una pagina web di location o device ma ho la vista globale degli allarmi devo
+                    //forzare di ricaricare gli allarmi globali e non quelli locali quindi non vado a chiamare
+                    //updateAlarmTable() ma forzo il caricamento dei globali
+                    updateAlarmTable(true);
+                }
+            }
+        }
+
+        function updateEventHistory() {
+
+            var devID = null;
+            var evtChild = true;/**/
+            var evtMaxRows = 100;
+            var statePriorityInfo = 7;
+            var lLocationID = _alarmTableLocationId;
+
+            //se non è selezionato il tab degli eventi non li carico
+            if (!$('#divEventsBind').is(":visible"))
+                return;
+
+            //RDD
+            if (!(_alarmTableLocationId || _pageDeviceID)) {
+                $('#btnEventLocationFilter').hide();
+            }
+
+            if (_pageDeviceID > 0) {
+                devID = _pageDeviceID;
+                lLocationID = null;
+            }
+            // se è impostato il filtro home ignoro la locazione corrente per location e device
+            if (_eventsViewModel.eventLocation() == 0) {
+                devID = null;
+                lLocationID = null;
+            }
+
+            _api("GetListObj", "Status", "StatusHistoryGet", {
+                DeviceID: devID,
+                GetChildren: evtChild,
+                LocationID: lLocationID,
+                HideArea: true,
+                HidePML: true,
+                MaxPriorityID: statePriorityInfo,
+                MaxRows: evtMaxRows,
+                Tenants: [_vars.TenantID]
+            }, updateStatusHistoryBack);
+        }
+
+        function updateStatusHistoryBack(lista) {
+            listaEventi = lista;
+            _eventsViewModel.events(null);
+            _eventsViewModel.eventsItemsCount(listaEventi.length);
+            _eventsViewModel.events(listaEventi);
+            $('body').removeClass('waiting');
+        }
+
+        function alarmTableInit(alarmTableEnter, locationID, deviceParentID) {
+            //l'elemento è correntemente non visibile
+            var pageDeviceID = _pageDeviceID;
+
+            $("#pnl_main").hide();
+            $("#alarm_bell_container").hide();
+            $("#pnl_loading_alarm").show();
+            //****************************************
+
+            // recupero eventi
+            _eventsViewModel = new EventsViewModel();
+            // se c'è una location
+            var eventLocationValue = 0;
+            if (locationID || pageDeviceID) {
+                eventLocationValue = 1;
+            }
+            _eventsViewModel.eventLocation(eventLocationValue);
+            ko.applyBindings(_eventsViewModel, document.getElementById("pnl_event_details")); //divEventsBind
+
+            //recuperare le info relative agli allarmi
+            _alarmTableEnter = alarmTableEnter;
+            _alarmTableLocationId = locationID;
+            _alarmDeviceParentId = deviceParentID;
+            updateEventHistory();
+
+            //inizializzo i listener per i cambiamenti
+            //if (_currentSiteID() > 0)
+            //    _addSiteStatusChangedListener(changeListener);
+            //else
+            //    _addStatusChangedListener(changeListener);
+            _addSiteStatusChangedListener(changeListener);
+           // _addAttribChangeListener(changeListener);
+
+            if (locationID || deviceParentID) {
+                //è attiva un location id per cui il filtro è impostato con tali estremi
+                _filterObj.locationValue = 1;
+                _filterObj.locationClass = "fa fa-home";
+                _filterObj.lockClass = "fa fa-unlock"; //lucchetto sbloccato di default
+                $('#btnLock').show();
+            } else {
+                _filterObj.locationValue = 0;
+                _filterObj.locationClass = "fa fa-map-marker";
+                $('#btnLocationFilter').hide();
+                $('#btnLock').hide();
+            }
+
+            //inizializzazione filtri
+            btnFilterModelObj = new btnFilterModel();
+            ko.applyBindings(btnFilterModelObj, document.getElementById("pnl_alarm_filter"));
+
+            _api("GetList", "StatePriorityColor", "StatePriorityColorGet", "0/0/0/NULL", updateAlarmsType);
+        }
+
+        function updateAlarmsType(lista) {
+            if (lista.length > 0) {
+                //attenzione il livello allarmi viene impostato come parametro fisso maxAlarmState
+                //l'oggetto rappresenta le priorità impostate sugli allarmi
+                listaTipiAllarmi = lista.filter(element => (element.StatePriorityColorAlarmStateID == 1 && element.StatePriorityColorStatePriorityID != 0 && element.StatePriorityColorStatePriorityID <= maxAlarmState));
+
+                var maintItem = lista.filter(function (o) {
+                    return o.StatePriorityColorStatePriorityID == this;
+                }, statePriorityMaintenance)[0];
+
+                maintenanceBgColor = maintItem.StatePriorityColorBg;
+
+                //recupero elementi facenti parte di una determinata categoria di priorità
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    SiteID: 0,
+                    HideArea: true,
+                    MaxPriorityID: maxAlarmState,
+                    Tenants: userTenants()
+                }, updateCountAlarmState);
+            } else {
+                console.error("updateAlarmsType restituita vuota");
+            }
+        }
+
+        function priorityFilter(item, priorityId, alarmTableLocationId, deviceParentId) {
+            var expression = "";
+            var condition = "";
+            if (priorityId > 0) {
+                expression = "item.MultiAttribStatePriorityID ==" + priorityId;
+                condition = " && ";
+            }
+            else {
+                //escludo dalla lista generale la manutenzione
+                expression = "item.MultiAttribStatePriorityID !=" + statePriorityMaintenance;
+                condition = " && ";
+            }
+
+
+            if (alarmTableLocationId) {
+                expression = expression.concat(condition + "item.LocationID==" + alarmTableLocationId);
+                condition = " && ";
+            }
+
+             //bugfix: commentato perché gli allarmi sono già filtrati per dispositivo (altrimenti nasconde quelli dei figli)
+            //if (deviceParentId) {
+            //    expression = expression.concat(condition + "item.DeviceID==" + deviceParentId);
+            //    condition = " && ";
+            //}
+
+            if (!expression || expression.length == 0)
+                expression = " 1==1 ";
+            return eval(expression);
+        }
+
+
+        function updateCountAlarmCount(lista, locationId, deviceId) {
+            //filtro occorrenze tipi allarmi
+            if (listaTipiAllarmi1.length > 0) {
+                listaTipiAllarmi1.forEach(function (element) {
+                    var prioritiId = element.StatePriorityColorStatePriorityID;
+                    var listaPerPriorita = lista.filter(function (item) { return priorityFilter(item, prioritiId, locationId, deviceId); });
+                    element.TotalCount = listaPerPriorita.length;
+                });
+
+                //RDD
+                //notifyViewModelI.notifications(null);
+                //notifyViewModelI.notifications(listaTipiAllarmi1);
+                ko.mapping.fromJS(listaTipiAllarmi1, {}, notifyViewModelI.notifications);
+
+            }
+            //RDD
+            $('[data-toggle="popover"]').popover();
+        }
+
+
+        function updateCountAlarmState(lista) {
+            //listaAllarmi = lista;
+            var totaleAllarmi = 0;
+            //filtro occorrenze tipi allarmi
+            if (listaTipiAllarmi.length > 0) {
+                listaTipiAllarmi1.length = 0;
+                listaTipiAllarmi.forEach(function (element) {
+                    var prioritiId = element.StatePriorityColorStatePriorityID;
+                    //filtro gli elementi in base alla priorità individuata la priorità 0 (zero) indica tutti gli allarmi
+                    // se è stata indicata una location devo filtrare anche per la location
+
+                    var listaPerPriorita = listaAllarmi.filter(function (item) { return priorityFilter(item, prioritiId, _alarmTableLocationId, _alarmDeviceParentId); });
+                    //var listaPerPriorita = listaAllarmi.filter(item => item.MultiAttribStatePriorityID == prioritiId);
+                    element.TotalCount = listaPerPriorita.length;
+                    element.StatePriorityColorMarker = defaultBackgrounColor;
+                    totaleAllarmi = totaleAllarmi + listaPerPriorita.length;
+                    listaTipiAllarmi1.push(element);
+                });
+                // aggiungo la riga del totale
+                totaleAllarmiObj.TotalCount = totaleAllarmi;
+                totaleAllarmiObj.StatePriorityColorMarker = totaleAllarmiObj.StatePriorityColorBg;
+                listaTipiAllarmi1.unshift(totaleAllarmiObj);
+                selectedPriorityObj = totaleAllarmiObj;
+                notifyViewModelI = new notifyViewModel();
+                ko.mapping.fromJS(listaTipiAllarmi1, {}, notifyViewModelI);
+                ko.applyBindings(notifyViewModelI, document.getElementById("alarm_nav"));
+
+                //la lista iniziale è tutta
+                _alarmTableViewModel = AlarmTableViewModel();
+                ko.applyBindings({
+                    alarm: _alarmTableViewModel
+                }, $("#divAlarmsBind")[0]);
+                //updateAlarmTable();
+            }
+        }
+
+        function updateAlarms(result) {
+
+            $("#pnl_loading_alarm").hide();
+            $("#pnl_main").show();
+
+            //in base alla opzione scelta si aggiorna il background e la lista
+            listaAllarmi = result;
+            if (selectedPriorityObj) {
+                //RDD
+                $("#pnl_alarm_details").css("border-color", selectedPriorityObj.StatePriorityColorBg);
+                //$("#pnl_alarm_list").css("background-color", selectedPriorityObj.StatePriorityColorBg);
+            }
+            //aggiorno la lista tipi allarmi per il colore e conteggio
+            // se è impostata la visualizzazione globale anche se sono in una location essa non viene considerata
+            var lAlarmTableLocationId = _alarmTableLocationId;
+            var lAlarmDeviceParentId = _alarmDeviceParentId;
+            if (btnFilterModelObj.locationValue() == 0) {
+                lAlarmTableLocationId = null;
+                lAlarmDeviceParentId = null;
+            }
+
+            listaTipiAllarmi1.forEach(function (item) {
+                item.TotalCount = result.filter(function (item1) { return priorityFilter(item1, item.StatePriorityColorStatePriorityID, lAlarmTableLocationId, lAlarmDeviceParentId); }).length;
+                
+                if (item.StatePriorityColorStatePriorityID == selectedPriorityObj.StatePriorityColorStatePriorityID) {
+                    item.StatePriorityColorMarker = selectedPriorityObj.StatePriorityColorBg;
+                } else {
+                    item.StatePriorityColorMarker = "trasparent";
+                }
+            });
+
+            //RDD
+            if (notifyViewModelI == undefined)
+                return;
+
+            notifyViewModelI.notifications(null);
+            ko.mapping.fromJS(listaTipiAllarmi1, {}, notifyViewModelI.notifications);
+            //RDD
+            $('[data-toggle="popover"]').popover();
+            if (result == -1)
+                return;
+
+            var filteredResult;
+            filteredResult = result.filter(function (item) { return priorityFilter(item, selectedPriorityObj.StatePriorityColorStatePriorityID, lAlarmTableLocationId, lAlarmDeviceParentId); });
+            _alarmTableViewModel.alarms(null);
+            _alarmTableViewModel.alarms(filteredResult);
+            _alarmTableViewModel.alarmItemsCount(filteredResult.length);
+           
+            notifyIncomeEvent();
+
+            //RDD
+            //$('[data-toggle="popover"]').popover();
+        }
+
+        function notifyIncomeEvent() {
+            var minPriority = 100;
+            var minPriorityColor = "";
+            var rowToblink = [];
+            //recupero tutti gli elementi con un elapsed <= _blinkTime e la priorità più alta
+            var selectedList = $('#divAlarmsBindDetails').children("div[name^='trAlarmStatusID']");
+            //seleziono tutti quelli che hanno una elapsed ancora attiva
+            selectedList.each(function () {
+                //RDD NEW
+                var infoAlarm = $(this).find("div[id^='tdAlarmDate']");
+                //RDD ORIG
+                //var infoAlarm = $(this).children("div[id^='tdAlarmDate']");
+
+                var elapsed = $(infoAlarm[0]).data('elapsed');
+                var blinked = $(infoAlarm[0]).data('blinked');
+                if (elapsed <= _siteAlarmsTimeSec) {
+                    if (minPriority > $(infoAlarm[0]).data('priorityid')) {
+                        minPriority = $(infoAlarm[0]).data('priorityid');
+                        minPriorityColor = $(infoAlarm[0]).data('txtbgcolor');
+                    }
+                    if (!blinked) {
+                        rowToblink.push($(this).attr('id'));
+                        $(infoAlarm[0]).data('blinked', 'true');
+                        setTimeout(function () {
+                            $(infoAlarm[0]).data('blinked', 'false');
+                        }, _blinkTime);
+                    }
+                }
+            });
+
+            if (minPriority != statePriorityAlarm && minPriority != statePriorityOffline && minPriority != statePriorityFailure) {
+                return;
+            }
+
+            //RDD
+
+            playAlarmSound(minPriority);
+            // fine RDD
+
+            //attivo il blink sul campanello
+            //RDD
+            blinkElement("idMainFooter", minPriorityColor, _blinkTime, null);
+            //var bgcolor = minPriorityColor;
+            //var blinkStyle = document.createElement('style');
+            //blinkStyle.type = 'text/css';
+            //blinkStyle.innerHTML = '@-webkit-keyframes blink_bg { 50% {background-color: ' + bgcolor + ';}}@-moz-keyframes blink_bg { 50% {background-color: ' + bgcolor + ';}}@-o-keyframes blink_bg {50% {background-color: ' + bgcolor + '; }}@keyframes blink_bg {50% {background-color: ' + bgcolor + ';}}.blink_bg {-webkit-animation: blink_bg 1s infinite; /* Safari 4+ */-moz-animation: blink_bg 1s infinite; /* Fx 5+ */ -o-animation: blink_bg 1s infinite; /* Opera 12+ */animation: blink_bg 1s infinite; /* IE 10+ */}';
+            //document.getElementsByTagName('head')[0].appendChild(blinkStyle);
+
+            //$('#idMainFooter').addClass("blink_bg");
+            //setTimeout(function () {
+            //    $('#idMainFooter').removeClass("blink_bg");
+            //    blinkStyle.parentNode.removeChild(blinkStyle);
+            //}, _blinkTime);
+
+
+
+            //$("#alarm_bell_container").show();
+            //$("#alarm_bell").css("color", "#" + minPriorityColor);
+            //$("#alarm_bell").addClass("faa-pulse animated fa-6x");
+            //setTimeout(function () {
+            //    $('#alarm_bell').removeClass("faa-pulse animated fa-4x");
+            //    $("#alarm_bell").css("color", "white");
+            //    $("#alarm_bell_container").hide();
+            //}, _blinkTime);
+
+            //attivo il blink sulle righe
+            if (rowToblink.length > 0) {
+                rowToblink.forEach(function (element) {
+                    var elementId = '#' + element;
+                    $(elementId).addClass("invalid");
+                    setTimeout(function () {
+                        $(elementId).removeClass("invalid");
+                    }, _blinkTime);
+
+                });
+            }
+        }
+
+        //RDD
+        function blinkElement(idElement, minPriorityColor, _blinkTime, postTimeoutAddClass) {
+            var blink_bg = "blink_bg_" + idElement;
+            var bgcolor = minPriorityColor;
+            var blinkStyle = document.createElement('style');
+            blinkStyle.type = 'text/css';
+            blinkStyle.innerHTML = '@-webkit-keyframes ' + blink_bg + ' { 50% {background-color: ' + bgcolor + ';}}@-moz-keyframes ' + blink_bg + ' { 50% {background-color: ' + bgcolor + ';}}@-o-keyframes ' + blink_bg + ' {50% {background-color: ' + bgcolor + '; }}@keyframes ' + blink_bg + ' {50% {background-color: ' + bgcolor + ';}}.' + blink_bg + ' {-webkit-animation: ' + blink_bg + ' 1s infinite; /* Safari 4+ */-moz-animation: ' + blink_bg + ' 1s infinite; /* Fx 5+ */ -o-animation: ' + blink_bg + ' 1s infinite; /* Opera 12+ */animation: ' + blink_bg + ' 1s infinite; /* IE 10+ */}';
+            document.getElementsByTagName('head')[0].appendChild(blinkStyle);
+
+            $("#" + idElement).addClass(blink_bg);
+            setTimeout(function () {
+                $("#" + idElement).removeClass(blink_bg);
+                if (!(postTimeoutAddClass == null))
+                    $("#" + idElement).addClass(postTimeoutAddClass);
+                blinkStyle.parentNode.removeChild(blinkStyle);
+            }, _blinkTime);
+        }
+
+
+        function updateAlarmTotalSiteTable(param) {
+
+            _api("GetListObj", "Status", "StatusAlarmGet", {
+                SiteID: 0, HideArea: true, Tenants: userTenants() }, updateOnTotal);
+        }
+
+        function updateOnTotal(lista) {
+            listaAllarmi = lista;
+            _alarmTableViewModel.filterLocation(btnFilterModelObj.locationValue());
+
+        }
+
+        function userTenants() {
+            var tenants = [_vars.TenantID];
+
+            if (_vars.RoleID == adminRoleID)
+                tenants = _vars.Tenants.map(function (v) {
+                    return v.TenantID;
+                });
+
+            return tenants;
+        }
+
+        var alarmList = null;
+        var maintenanceList = null;
+
+        function maintenanceDeviceToAlarms(maintDevices) {
+            $.each(maintDevices, function (i, e) {
+                e.StatusID = 0;
+                e.MultiAttribStatePriorityID = statePriorityMaintenance;
+                e.StatePriorityColorStatePriorityID = statePriorityMaintenance;
+                e.IconId = e.DeviceTypeIconID;
+                e.TextBgColor = maintenanceBgColor;
+                e.Elapsed = 0;
+                e.StatusUpdate = e.DeviceOnMaintenanceDate;
+            });
+
+            return maintDevices;
+        }
+
+        function updateData() {
+
+            if (alarmList == null || maintenanceList == null)
+                return;
+
+            alarmList = alarmList.concat(maintenanceList);
+            updateAlarms(alarmList);
+            updateAlarmsInProgress = false;
+        }
+
+        function updateAlarmTable(global) {
+
+            if (updateAlarmsInProgress)
+                return;
+
+            updateAlarmsInProgress = true;
+
+            alarmList = null;
+            maintenanceList = null;
+
+            if (!global && _alarmDeviceParentId > 0) {
+
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    DeviceID: _alarmDeviceParentId,
+                    HideArea: true,
+                    GetChildren: true,
+                    Tenants: userTenants()
+                }, function (result) { alarmList = result; updateData(); });
+
+                _api("GetList", "Status", "StatusManintenanceGet", _alarmDeviceParentId + "/0",
+                    function (result) { maintenanceList = maintenanceDeviceToAlarms(result); updateData(); });
+
+            } else if (!global && _alarmTableLocationId > 0) {
+
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    LocationID: _alarmTableLocationId,
+                    HideArea: true,
+                    Tenants: userTenants()
+                }, function (result) { alarmList = result; updateData(); });
+
+                _api("GetList", "Status", "StatusManintenanceGet", "0/" + _alarmTableLocationId,
+                    function (result) { maintenanceList = maintenanceDeviceToAlarms(result); updateData(); });
+
+            } else {
+
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    HideArea: true,
+                    Tenants: userTenants()
+                }, function (result) { alarmList = result; updateData(); });
+
+                _api("GetList", "Status", "StatusManintenanceGet", "0/0",
+                    function (result) { maintenanceList = maintenanceDeviceToAlarms(result); updateData(); });
+            }
+        }
+
+        $(document).ready(function () {
+            initSounds();
+            $('#divNewTicketForm').append($('<div/>').load('controls/ticketForm.html?' + $.cookie("Version"), function () {
+                TicketFormInit(ticketUpdateDone);
+
+                setInterval(function () {
+                    //lucchetto sbloccato e allarmi locali, cambio su allarmi globali
+                    if (!btnFilterModelObj.lockValue() && btnFilterModelObj.locationValue() == 1) {
+                        $('#0').click();
+                        $('#btnLocationFilter').click();
+                    }
+                }, _switchToGlobalMs);
+
+            }));
+            // setInterval(function () { setBlinking(); }, 1000);
+        });
+
+        //RDD
+        function managePanel() {
+            if (!$('#pnl_alarm_details').hasClass('collapse in')) {
+                $('#divEventsBind').collapse('hide');
+            }
+            if (!$('#divEventsBind').hasClass('collapse in')) {
+                $('#pnl_alarm_details').collapse('hide');
+            }
+        }
+        $("#pnl_alarm_details").on('hidden.bs.collapse', function () {
+            $('#divEventsBind').collapse('show');
+            updateEventHistory();
+        });
+        $("#divEventsBind").on('hidden.bs.collapse', function () {
+            $('#pnl_alarm_details').collapse('show');
+        });
+
+        //RDD Vinc
+        //function managePanel() {
+        //    if (!$('#pnl_alarm_details').hasClass('collapse in')) {
+        //        $('#pnl_alarm_details').collapse('show');
+        //    } else {
+        //        $('#pnl_alarm_details').collapse('hide');
+        //    }
+        //    if (!$('#divEventsBind').hasClass('collapse in')) {
+        //        $('#divEventsBind').collapse('show');
+        //    } else {
+        //        $('#divEventsBind').collapse('hide');
+        //    }
+        //}
+
+        //RDD
+        function alarm_bell1_click(e) {
+            $('#alarm_bell1').toggleClass('fa fa-bell fa fa-calendar');
+            $('#alarm_nav').toggleClass('disabledbutton enabledbutton');
+            managePanel()
+        }
+        $('#alarm_bell1').on("click", alarm_bell1_click);
+
+        //$('#events_bell').click(function (e) {
+        //    managePanel();
+        //});
+
+    </script>
+</head>
+<body>
+
+    <div id='pnl_loading_alarm' style="width:100%; height:100%">
+        <div class="spinner" style="top:40%; left:48%;transform:translate(-52%,-60%); position:absolute">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+    </div>
+
+    <div id="pnl_main" class="panel-group" style="height:100%">
+        <div class="row" style="display: flex; align-items: center; background-color: #666;" id="pnl_alarm_recap">
+            <div class="col-md-1"><i id="alarm_bell1" class="fa fa-calendar" style="color: white; font-size: 20px;"></i></div>
+            <div class="col-md-11">
+                <ul class="nav nav-pills enabledbutton" id="alarm_nav" data-bind="foreach: notifications">
+                    <!--RDD-->
+                    <li data-bind="style:{backgroundColor: StatePriorityColorMarker, borderRadius: '17px 17px 0px 0px'}"><a href='#' style="border-radius: 4px 4px 0px 0px !important" data-bind="click:$parent.selectItem, clickBubble: false"><span data-placement="left" data-toggle="popover" data-trigger="hover" class='badge' data-bind="style:{'background-color': StatePriorityColorBg}, attr:{id:StatePriorityColorStatePriorityID, 'data-content':$parent.tooltipText(StatePriorityColorStatePriorityID())} , text:TotalCount"></span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="pnl_alarm_details" class="panel-collapse collapse in" style="height:91%; border-style: solid;">
+            <div id="divAlarmsBind">
+                <div id="pnl_alarm_list" class="pnl_container">
+                    <!--  if: alarmItemsCount()>0-->
+                    <div data-bind="style:{visibility:alarmItemsCount()>0?'visible':'hidden'}">
+
+                        <!--RDD NEW-->
+                        <div id="divAlarmsBindDetails" data-bind="foreach: $root.alarm.alarmsPage">
+                            <div class="row nomargin pointer" data-bind="click:selectItem, clickBubble: false , style: { color: 'white' } , attr:{oncontextmenu: 'return false', name: 'trAlarmStatusID' + StatusID, id: 'trAlarm' + $index()}, contextMenu: menuTest($index)" style="border-bottom :solid 1px #2B517C; background-color:rgb(40,40,40)">
+                                <table style="width: 100%;">
+                                    <tr>
+                                        <td rowspan="2" data-bind="style: {backgroundColor: TextBgColor}" style="width:15%">
+                                            <div class="" data-bind="style: {backgroundColor: TextBgColor}" style="text-align:center;">
+                                                <img class="alarm_device_img" data-bind=" attr:{src: deviceImg_src(IconId)}" />
+                                            </div>
+                                        </td>
+                                        <td style="padding-left: 10px !important;">
+                                            <!--<td style="padding-left: 10px !important;">-->
+                                            <div class="" style="float:left;text-align:left" data-bind="attr: { id: 'tdAlarmDate' + $index(), 'data-elapsed': Elapsed, 'data-blinked': 'false', 'data-devid': DeviceID, 'data-priorityid' : MultiAttribStatePriorityID , 'data-txtbgcolor': TextBgColor}, text: smallDate(StatusUpdate)+'&ensp;-&ensp;'"></div>
+                                            <div class="" data-bind="html:DeviceName" style="float:left;text-align:left; font-size:0.8vw; text-overflow: ellipsis; overflow: hidden;white-space: nowrap; width: 60%;"></div>
+                                        </td>
+                                    </tr>
+                                    <!--<tr>
+                                        <td style="padding-left: 10px !important;">
+                                            <div class="" data-bind="html:DeviceName" style="text-align:left; font-size:0.8vw"></div>
+                                        </td>
+                                    </tr>-->
+                                    <tr>
+                                        <td style="padding-left: 10px !important;">
+                                            <div class="" data-bind="html: MultiAttribStatePriorityID == statePriorityMaintenance ? '' : MultiAttribName + ': ' + MultiAttribStateName + '', " style="text-align:left;font-size:0.8vw;"></div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!--RDD ORIG-->
+                        <!--<div id="divAlarmsBindDetails" data-bind="foreach: $root.alarm.alarmsPage">
+                            <div class="row nomargin pointer" data-bind="click:selectItem, clickBubble: false , style: { color: TextColor, backgroundColor: TextBgColor } , attr:{oncontextmenu: 'return false', name: 'trAlarmStatusID' + StatusID, id: 'trAlarm' + $index()}, contextMenu: menuTest($index)" style="border-bottom :solid 1px #2B517C">
+                                <div class="col-md-1 nopadding" data-bind="style: { backgroundImage: deviceImg(IconId)}" style="vertical-align: middle;display:inline-block;background-repeat:no-repeat;background-position:50%;background-size:90%; width:1vw; height: 1.1vw; margin-top:0.7vh !important "></div>
+                                <div class="col-md-3 nopadding" style="font-size:0.7vw; text-align:center" data-bind="attr: { id: 'tdAlarmDate' + $index(), 'data-elapsed': Elapsed, 'data-blinked': 'false', 'data-devid': DeviceID, 'data-priorityid' : MultiAttribStatePriorityID , 'data-txtbgcolor': TextBgColor}, style:{color: TextColor} ,text: smallDate(StatusUpdate)"></div>
+                                <div class="col-md-3 nopadding" data-bind="html:DeviceName" style="vertical-align: middle;display:inline-block; margin-top:1vh;font-size:0.8vw"></div>
+                                <div class="col-md-5 nopadding" data-bind="html: MultiAttribName + ': <strong>' + MultiAttribStateName + '<strong>', " style="text-align:center;font-size:0.8vw;vertical-align: middle; display:inline-block; margin-top:-2vh"></div>
+                            </div>
+                        </div>-->
+
+                    </div>
+                    <!-- adasko -->
+                    <!--  if: alarmItemsCount()==0-->
+                    <span data-bind="style:{display:alarmItemsCount()>0?'none':'block'}" style="margin:auto; font-weight:bold;padding:5px">Nessun allarme presente</span>
+                    <!-- asdako -->
+                </div>
+                <div id="alarm_bell_container" style="text-align: center">
+                    <i id="alarm_bell" class="fa fa-bell" style="color: white; font-size:8vw;"></i>
+                </div>
+                <div id="divAlarmsBindPagination" class="paginationContainer" data-bind="style:{visibility:alarmPageCount()<=1?'hidden':'visible'}">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous" data-bind="click:prevPage,style:{cursor: showPagePrev()=='hidden' ? 'not-allowed':'pointer'}">
+                                    <span aria-hidden="true">&laquo;</span>
+                                    <span class="sr-only">Previous</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <span class="page-link" data-bind="text:alarmPageNumber() + '/' + alarmPageCount()"></span>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next" data-bind="style:{cursor: showPageNext()=='hidden' ? 'not-allowed':'pointer'}, click:nextPage">
+                                    <span aria-hidden="true">&raquo;</span>
+                                    <span class="sr-only">Next</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+            <div id="pnl_alarm_filter" class="footerbtns">
+                <div class="col-md-1">
+                    <button id="btnLocationFilter" class="btn btn-dark" data-bind="click:changeLocation"><i data-bind="attr:{class: locationClass}"></i></button>
+                </div>
+                <!--RDD-->
+                <div class="col-md-2">
+                    <button style="display: none;" id="btnLock" class="btn btn-dark" data-bind="click:changeLock"><i data-bind="attr:{class: lockClass}"></i></button>
+                </div>
+                <div class="col-md-2">
+                    <button id="btnDateFilter" class="btn btn-dark" data-bind="click:changeDate"><i data-bind="attr:{class: dateClass}"></i></button>
+                </div>
+            </div>
+        </div>
+        <hr class="no-margin no-padding">
+        <div id="pnl_event_details" style="background-color: #666;">
+            <!--RDD-->
+            <!--<div class="row" style="display: flex; align-items: center;" id="pnl_event_recap">
+                <div class="col-md-1"><i id="events_bell" class="fa fa-calendar" style="color: white; font-size: 20px;"></i></div>
+                <div class="col-md-11">
+                    <ul class="nav nav-pills" id="events_nav">
+                        <li style="background-color:rgb(206, 208, 215); border-radius:4px 4px 0px 0px"><a href='#' style="border-radius: 4px 4px 0px 0px !important"><span class='badge' style="background-color:transparent!important" data-bind=" text:totalEvents"></span></a></li>
+                    </ul>
+                </div>
+            </div>-->
+            <div id="divEventsBind" class="panel-collapse collapse">
+                <div id="pnl_event_list" class="pnl_container">
+                    <!-- ko if: eventsItemsCount()>0-->
+                    <!--RDD NEW-->
+                    <div id="divEventsBindDetails" data-bind="foreach: eventsPage">
+                        <div class="row nomargin pointer" data-bind="click:$parent.selectItem, clickBubble: false , style: { color: 'white' } , attr:{name: 'trEventStatusID' + StatusHistoryID, id: 'trEvent' + $index()}" style="border-bottom :solid 1px #2B517C; background-color:rgb(40,40,40)">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td rowspan="2" data-bind="style: {backgroundColor: StatePriorityColorBg}" style="width:15%">
+                                        <div class="" data-bind="style: {backgroundColor: StatePriorityColorBg}" style="text-align:center;">
+                                            <img class="alarm_device_img" data-bind="attr: {src: $parent.deviceImg_src(IconId)}" />
+                                        </div>
+                                    </td>
+                                    <td style="padding-left: 10px !important;">
+                                        <div class="" style="float:left;text-align:left" data-bind="attr: { id: 'tdEventDate' + $index(), 'data-elapsed': Elapsed, 'data-blinked': 'false', 'data-devid': DeviceID, 'data-priorityid' : MultiAttribID , 'data-txtbgcolor': StatePriorityColorBg},text: smallDate(StatusHistoryDate)+'&ensp;-&ensp;'"></div>
+                                        <div class="" data-bind="html:DeviceName" style="float:left;text-align:left; font-size:0.8vw;text-overflow: ellipsis; overflow: hidden;white-space: nowrap; width: 60%;"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left: 10px !important;">
+                                        <div class="" data-bind="html: MultiAttribName + ': ' + MultiAttribStateName + '', " style="text-align:left;font-size:0.8vw;"></div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!--RDD ORIG-->
+                    <!--<div id="divEventsBindDetails" data-bind="foreach: eventsPage">
+                        <div class="row nomargin pointer" data-bind="click:$parent.selectItem, clickBubble: false , style: { color: StatePriorityColorText, backgroundColor: StatePriorityColorBg } , attr:{name: 'trEventStatusID' + StatusHistoryID, id: 'trEvent' + $index()}" style="border-bottom :solid 1px #2B517C">
+                            <div class="col-md-1 nopadding" data-bind="style: { backgroundImage: $parent.deviceImg(IconId)}" style="vertical-align: middle;display:inline-block;background-repeat:no-repeat;background-position:50%;background-size:90%; width:1vw; height: 1.1vw; margin-top:0.7vh !important "></div>
+                            <div class="col-md-3 nopadding" style="font-size:0.7vw; text-align:center" data-bind="attr: { id: 'tdEventDate' + $index(), 'data-elapsed': Elapsed, 'data-blinked': 'false', 'data-devid': DeviceID, 'data-priorityid' : MultiAttribID , 'data-txtbgcolor': StatePriorityColorBg}, style:{color: StatePriorityColorText} ,text: smallDate(StatusHistoryDate)"></div>
+                            <div class="col-md-3 nopadding" data-bind="html:DeviceName" style="vertical-align: middle;display:inline-block; margin-top:1vh;font-size:0.8vw"></div>
+                            <div class="col-md-5 nopadding" data-bind="html: MultiAttribName + ': <strong>' + MultiAttribStateName + '<strong>', " style="text-align:center;font-size:0.8vw;vertical-align: middle; display:inline-block; margin-top:-2vh"></div>
+                        </div>
+                    </div>-->
+                    <!-- /ko -->
+                    <!-- ko if: eventsItemsCount()==0-->
+                    <span style="margin:auto; font-weight:bold;padding:5px">Nessun evento presente</span>
+                    <!-- /ko -->
+                </div>
+                <div id="divEventsBindPagination" class="paginationContainer" data-bind="style:{visibility:eventsPageCount()<=1?'hidden':'visible'}">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous" data-bind="click:prevPage,style:{cursor: showPagePrev()=='hidden' ? 'not-allowed':'pointer'}">
+                                    <span aria-hidden="true">&laquo;</span>
+                                    <span class="sr-only">Previous</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <span class="page-link" data-bind="text:eventsPageNumber() + '/' + eventsPageCount()"></span>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next" data-bind="style:{cursor: showPageNext()=='hidden' ? 'not-allowed':'pointer'}, click:nextPage">
+                                    <span aria-hidden="true">&raquo;</span>
+                                    <span class="sr-only">Next</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div id="pnl_event_filter" class="footerbtns">
+                    <div class="col-md-2">
+                        <button id="btnEventLocationFilter" class="btn btn-dark" data-bind="click:eventChangeLocation"><i data-bind="css: eventLocationClass"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="divNewTicket" style="display:none;left:35%;top:7%;" class="WindowDark">
+        <div class="LabelWindowTitle" style="height:2vh;width:100%;text-align:right">
+            <img src="img/close.png" style="width:1vw;" onclick="hideTicketWindow();" />
+        </div>
+        <div id="divNewTicketForm" style="margin-top:-1.3vw"></div>
+    </div>
+
+
+
+</body>
+</html>

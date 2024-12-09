@@ -1,0 +1,118 @@
+using System;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+
+namespace Landscape.ProcessService.Controllers
+{
+	[RoutePrefix("Role")]
+	public class RoleController : ApiController
+	{
+        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+		[HttpGet, Route("RoleGet/{RoleID}")]
+		public HttpResponseMessage RoleGet(int RoleID)
+		{
+			try
+			{
+				List<Role> result;
+				Role_BLL role_bll = new Role_BLL();
+				result = role_bll.RoleGet(RoleID);
+				role_bll.CloseConnection();
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (SqlException e)
+			{
+				Log.WriteError("ERROR SQL Role.RoleGet: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+			catch (Exception e)
+			{
+				Log.WriteError("ERROR Role.RoleGet: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+
+		}
+
+		//[AllowAnonymous] //[Authorize(Roles="Admin")]
+		[HttpPost, Route("RoleUpd")]
+		public HttpResponseMessage RoleUpd(Role Item)
+		{
+			try
+			{
+				Int32 result;
+				Role_BLL role_bll = new Role_BLL();
+				result = role_bll.RoleUpd(Item);
+				role_bll.CloseConnection();
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (SqlException e)
+			{
+				Log.WriteError("ERROR SQL Role.RoleUpd: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+			catch (Exception e)
+			{
+				Log.WriteError("ERROR Role.RoleUpd: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+
+		}
+
+		//[AllowAnonymous] //[Authorize(Roles="Admin")]
+		[HttpGet, Route("RoleDel/{RoleID}")]
+		public HttpResponseMessage RoleDel(int RoleID)
+		{
+			try
+			{
+				Int32 result;
+				Role_BLL role_bll = new Role_BLL();
+				result = role_bll.RoleDel(RoleID);
+				role_bll.CloseConnection();
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (SqlException e)
+			{
+				Log.WriteError("ERROR SQL Role.RoleDel: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+			catch (Exception e)
+			{
+				Log.WriteError("ERROR Role.RoleDel: " + e.Message);
+
+				if (ONE_Config.DebugMode)
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+				else
+					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+			}
+
+		}
+
+
+	}
+}

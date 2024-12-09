@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigAreaDevice.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Dispositivi aree</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>AREA</Name>
+          <Text>Area</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Selezionare l'area</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_IMG</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlTimeSlot.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE_START_ERROR</Name>
+          <Text>The Start Time must be between 00:00 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END_ERROR</Name>
+          <Text>The Finish Time must be between 00:01 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_END_ERROR</Name>
+          <Text>The End Time must be greater than the Start Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_MANDATORY</Name>
+          <Text>Select at least one day of the week</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE_CONFIRM</Name>
+          <Text>All possible relationships with the time slot will be removed. Do you wish to continue?</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

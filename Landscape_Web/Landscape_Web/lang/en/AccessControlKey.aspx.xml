@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>AccessControlKey.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Keys</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>CODE</Name>
+			  <Text>Code A</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SN</Name>
+			  <Text>NIC/Plate</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Type</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CODE_LF</Name>
+			  <Text>Code B</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CLASS</Name>
+			  <Text>Classification</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>DEL</Name>
+			  <Text>Delete</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_SEND</Name>
+			  <Text>Send</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_IMPORT</Name>
+			  <Text>Import</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CARD_READER</Name>
+			  <Text>Get from card reader</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Total</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_PDF</Name>
+			  <Text>Export to PDF file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_CSV</Name>
+			  <Text>Export to CSV file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_XLS</Name>
+			  <Text>Export to XLS file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV</Name>
+			  <Text>choose csv file to import </Text>
+		  </LangLabel>
+
+      </Labels>
+    </LangGroup>
+	  <LangGroup>
+		  <Name>PDF</Name>
+		  <Labels>
+			  
+			  <LangLabel>
+				  <Name>ID</Name>
+				  <Text>ID</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TITLE</Name>
+				  <Text>Keys</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE</Name>
+				  <Text>Code MIFARE</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SN</Name>
+				  <Text>Nic</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TYPE</Name>
+				  <Text>Type</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE_LF</Name>
+				  <Text>Code LF</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CLASS</Name>
+				  <Text>Classification</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+  </Groups>
+</LangFile>

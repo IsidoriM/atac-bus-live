@@ -1,0 +1,75 @@
+﻿.tabbed{
+  float : left;
+  width : 100%;
+  height: 100%;
+}
+
+.tabbed > input{
+  display : none;
+  font-weight:100;
+}
+
+.tabbed > section > h1{
+  float       : left;
+  box-sizing  : border-box;
+  margin      : 0;
+  padding     : 1vw 0.25vw 0;
+  /*overflow    : hidden;*/
+  font-size   : 1em;
+}
+
+.tabbed > input:first-child + section > h1{
+  padding-left : 1em;
+}
+
+.tabbed > section > h1 > label{
+  display                 : block;
+  padding                 : 0.25em 0.75em;
+  border                  : 1px solid white;
+  border-bottom           : none;
+  /*border-top-left-radius  : 4px;*/
+  /*border-top-right-radius : 4px;*/
+  /*box-shadow              : 0 0 0.5em rgba(0,0,0,0.0625);*/
+
+  /*RDD*/
+  color:white;
+  /*background              : #fff;*/
+
+  cursor                  : pointer;
+     -moz-user-select     : none;
+      -ms-user-select     : none;
+  -webkit-user-select     : none;
+  font-family: One;
+  font-weight:100;
+  font-size:1.2vw;
+}
+
+    .tabbed > section > div {
+        position: relative;
+        /*z-index       : 1;*/
+        float: right;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 2.9vw 0 0 -100%;
+        padding: 0.5em 0.75em;
+        border: 1px solid white;
+        /*border-radius : 4px;*/
+        box-shadow: 0 0 0.5em rgba(0,0,0,0.0625);
+        /*RDD*/
+        /*background: #BDCEE2;*/
+    }
+
+    .tabbed > input:checked + section > h1 {
+        position: relative;
+        z-index: 1;
+    }
+
+    /*RDD*/
+        .tabbed > input:checked + section > h1 > label {
+            color:black;
+            background-color:white;
+        }
+
+.tabbed > input:not(:checked) + section > div{
+  display : none;
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Sked.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>SCHEDULER</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROGRAMS</Name>
+          <Text>PROGRAMS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL_ALL</Name>
+          <Text>Delete all</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLONE</Name>
+          <Text>Duplicate</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>PRG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>HOURS</Name>
+          <Text>Hours</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MINUTES</Name>
+          <Text>Minutes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROGRAM</Name>
+          <Text>Program</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADD</Name>
+          <Text>Add program</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

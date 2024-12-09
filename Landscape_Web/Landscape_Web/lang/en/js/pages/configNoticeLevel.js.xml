@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>configNoticeLevel.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>SELECT_NAME</Name>
+					<Text>Enter the name of the level</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DUPL_GROUPS</Name>
+					<Text>The table contains duplicate groups</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>AccessControlAssignment.aspx</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Assegnazioni</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Cognome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FISCAL_CODE</Name>
+					<Text>Codice fiscale</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>BADGE_CODE</Name>
+					<Text>Codice</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>BADGE_CODE2</Name>
+					<Text>Pin</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>BADGE_SN</Name>
+					<Text>Nic</Text>
+				</LangLabel>
+			<LangLabel>
+					<Name>BADGE_CODE2</Name>
+					<Text>Pin</Text>
+				</LangLabel>
+			<LangLabel>
+					<Name>TENANT_USER</Name>
+					<Text>Ten. Persone</Text>
+				</LangLabel>	
+			<LangLabel>
+					<Name>TENANT_BADGE</Name>
+					<Text>Ten. Chiavi</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>IMPORT</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>IMPORTAZIONE MASSIVA</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>INFO</Name>
+					<Text><![CDATA[La funzionalità consente di importare un file Excel contenente le assegnazioni tra persone e chiavi all'interno dei tenant di propria competenza.<br/>I dati possono essere aggiunti, aggiornati e nel caso delle chiavi anche eliminati.]]></Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LINKS</Name>
+					<Text><![CDATA[<a class="aAcsImp" href="Template_ACS_Import.xlsx">Scarica</a>&nbsp;il modello, inserisci i dati richiesti e&nbsp;<label for="files" style="margin-bottom:0 !important"><a class="aAcsImp">importalo</a>&nbsp;nel sistema.</label>]]></Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EXPORT_PDF</Name>
+					<Text>Esporta in formato PDF</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_CSV</Name>
+					<Text>Esporta in formato Csv</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_XLS</Name>
+					<Text>Esporta in formato Xls</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CSV</Name>
+					<Text>Scegliere il file csv da cui importare i dati </Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Nessun elemento presente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Totale</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>StatsCount.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Devices</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Start</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>End</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GROUP</Name>
+          <Text>Group</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Export to PDF file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Export to CSV file</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Value</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TIME</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CYCLE</Name>
+          <Text>Cycle</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HOUR</Name>
+          <Text>Hour</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Day</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Month</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Year</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>CONFIG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>SETTINGS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISPLAY_AS</Name>
+          <Text>DISPLAY AS:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_TEXT</Name>
+          <Text>Text table</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_GRAPH</Name>
+          <Text>Trend chart</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_DISTRIB</Name>
+          <Text>Distribution chart</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Count:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>SEARCH PARAMETERS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VALUE</Name>
+          <Text>Value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+   
+  </Groups>
+</LangFile>

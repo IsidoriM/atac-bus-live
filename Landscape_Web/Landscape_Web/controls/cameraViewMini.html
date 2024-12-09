@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+    <script type="text/javascript">
+
+        var camView = (function cameraView(self, $) {
+
+            var camViewIndex = -1;
+            var selectedCamDeviceID = 0;
+            var lastFrameRequestTime = 0;
+            var camFullScreenEnabled = false;
+            var camWindowWidth = 100;
+            var camWindowHeight = 100;
+            var camWindowLeft = 20;
+            var camWindowTop = 20;
+            var camPtzEnabled = 0;
+            var verticalOffset = 3;
+            var streamTimer = null;
+            var qualityTimer = null;
+            var loadedTimer = null;
+            var infoTimer = null;
+            var horizontalOffset = 1;
+            var camPrevLeft = null;
+            var camPrevTop = null;
+            var camPrevHeight = null;
+            var camPrevWidth = null;
+            var camUrl;
+            var streamOnline = true;
+            var lastFrame = null;
+            var clientID = getRandomID();
+            var deviceName;
+            var ptzMouseDown = false;
+            var ptzClicking = false;
+            var ptzLastCmd;
+            var ptzLastCmdDevID;
+            var ptzCommandTypeID = $.cookie("camPtzCommandTypeID");
+            var mouseMoveTimer;
+            var streamLoaded = false;
+            var maxViews = 4;
+
+            function getLastFrameLatency() {
+                return (+new Date()) - lastFrameRequestTime;
+            }
+
+            $(document).ready(function () {
+
+                camViewIndex = _camViewCount;
+
+                if (!_selectedCamDeviceID)
+                    return;
+
+                if ($('div[name="divCamWindow"]:visible').length >= maxViews) {
+                    bootbox.alert("§§MSG/MAX_CAMS");
+                    return;
+                }
+
+                _api("GetListObj", "Status", "StatusAttribGet", {
+                    DeviceID: _selectedCamDeviceID
+                }, function (result) {
+                    deviceName = result[0].DeviceName + " " + _camAlarmTitle;
+                    camWindowWidth = result.filter(function (x) { return x.AttribID == $.cookie("camWidthAttribID") })[0].StatusValueInteger;
+                    camWindowHeight = result.filter(function (x) { return x.AttribID == $.cookie("camHeightAttribID") })[0].StatusValueInteger;
+
+                    var ratio = camWindowWidth / camWindowHeight;
+                    camWindowWidth = 800;
+                    camWindowHeight = camWindowWidth / ratio;
+                    camWindowHeight += 33; // spazio inferiore per le info
+
+                    camPtzEnabled = result.filter(function (x) { return x.MultiAttribStateID == $.cookie("camPtzEnabledMultiAttribStateID") }).length > 0;
+
+                    if (camPtzEnabled) {
+                        //$("[name = 'divCamPtzContainer']:eq(" + camViewIndex + ")").show();
+                        _addCommandClosedListener(commandClosed);
+                    }
+
+                    camUrl = "Video.ashx?id=" + _selectedCamDeviceID + "&c=" + clientID;
+                    start(_selectedCamDeviceID, deviceName);
+                });
+            });
+
+            function getStreamInfo() {
+                $.get("Video.ashx?c=" + clientID, function (data) {
+                    if (data == "")
+                        return;
+
+                    var footer = $("[name = 'tdCamViewFooter']:eq(" + camViewIndex + ")");
+                    footer.html(data.replace(/\s/g, "&nbsp;"));
+                    footer.fadeIn(500);
+                });
+            }
+
+            var startTime = null;
+
+            function getStreamPacket() {
+
+                startTime = null;
+                var xhr = new XMLHttpRequest();
+
+                xhr.addEventListener("loadend", function (e) {
+
+                    var now = performance.now();
+                    var diff = now - startTime;
+
+                    diff = diff.toString().replace(".", "_");
+
+                    $.get("Video.ashx?b=" + diff + "&c=" + clientID + "&r=" + getRandomID(), function (data) {
+                    });
+                    
+                });
+
+                xhr.addEventListener("loadstart", function (e) {
+
+                    if (!startTime)
+                        startTime = performance.now();
+                });
+
+                xhr.open("GET", "Video.ashx?b=0&c=" + clientID + "&r=" + getRandomID());
+                xhr.send();
+            }
+
+            function start(camDeviceID, deviceName) {
+                selectedCamDeviceID = camDeviceID;
+                camWindowTop += verticalOffset * _camViewActiveCount;
+                camWindowLeft += horizontalOffset * _camViewActiveCount;
+                $("[name = 'tdCamViewTitle']")[camViewIndex].innerHTML = deviceName;
+                loadStream();
+                streamTimer = setInterval(function () { checkStream(); }, 15000);
+                infoTimer = setInterval(function () { getStreamInfo(); }, 2000);
+                qualityTimer = setInterval(function () { getStreamPacket(); }, 2000);
+                loadedTimer = setInterval(function () { checkLoaded(); }, 50);
+                checkStream();
+                showCamWindow();
+            };
+
+            function compareImages(img1, img2) {
+                
+                if (typeof img1.data == "undefined" || typeof img2.data == "undefined")
+                    return false; // una delle due immagini non è integra
+
+                if (img1.data.length != img2.data.length)
+                    return false;
+
+                for (var i = 0; i < img1.data.length; ++i) {
+                    if (img1.data[i] != img2.data[i])
+                        return false;
+                }
+                return true;
+            }
+
+            function getFrameData() {
+                var canvas = document.createElement('canvas');
+                var ctx = canvas.getContext('2d');
+                var img = document.getElementsByName('divCamView')[camViewIndex];
+                ctx.drawImage(img, 0, 0);
+
+                if (img.naturalWidth == 0)
+                    return null;
+
+                var w = img.naturalWidth, h = img.naturalHeight;
+                return ctx.getImageData(0, 0, w, h);
+            }
+
+            function checkStream() {
+
+                return;
+
+                var newFrame = getFrameData();
+
+                if (lastFrame != null) {
+                    // immagine corrota o uguale all'ultima ricevuta
+                    // considero lo streaming interrotto e ricarico l'url
+                    if (compareImages(newFrame, lastFrame)) {
+                        console.log("STREAM OFFLINE");
+                        loadStream();
+                    }
+                }
+
+                lastFrame = newFrame;
+            }
+
+            function checkLoaded() {
+                var img = $("[name = 'divCamView']:eq(" + camViewIndex + ")");
+
+                if (img.outerHeight() > 50) {
+                    streamLoaded = true;
+                    clearInterval(loadedTimer);
+                    loadedTimer = null;
+                    img.css('display', 'none');
+                    img.css('visibility', 'visible');
+                    img.fadeIn(1000);
+                }
+            }
+
+            function loadStream() {
+
+                $("[name = 'divCamView']:eq(" + camViewIndex + ")").attr('src', camUrl).one('load', function () {
+                    if (lastFrame == null) // primo frame ricevuto
+                        lastFrame = getFrameData();
+                    //console.log("STREAM LOADED");
+                });
+            }
+
+            function showCamWindow() {
+
+                if (typeof hideAllPopOver != "undefined")
+                    hideAllPopOver();
+
+                $("[name = 'divCamWindow']")[camViewIndex].style.display = "block";
+
+                $("[name = 'divCamWindow']").draggable({
+                    stop: function () {
+                        camSavePrevPosition();
+                    }
+                });
+
+                $("[name = 'divCamWindow']").resizable({
+                    aspectRatio: camWindowWidth / camWindowHeight,
+                    minWidth: camWindowWidth,
+                    maxWidth: 1300,
+                    stop: function () {
+                        camSavePrevPosition();
+                    }
+                });
+                if (window.location.pathname.endsWith("CameraViewLiteExt.aspx")) {
+                    camFullScreen(true)
+                }
+                else camFullScreen(false);
+            };
+
+            function hideCamWindow() {
+
+                // rimuovo l'immagine per chiudere lo streaming mjpeg
+                $("[name = 'divCamView']:eq(" + camViewIndex + ")").attr('src', "img/camOffline.jpg");
+
+                //rimuovo
+                if (_viewingCamDeviceID.indexOf(selectedCamDeviceID) > -1) {
+                    _viewingCamDeviceID.splice( _viewingCamDeviceID.indexOf(selectedCamDeviceID),1)
+                }
+                
+                $("[name = 'divCamWindow']")[camViewIndex].style.display = "none";
+                if (camFullScreenEnabled) screenfull.toggle();
+                if (streamTimer) clearInterval(streamTimer);
+                clearInterval(infoTimer);
+                clearInterval(qualityTimer);
+                clearInterval(loadedTimer);
+                if (camPtzEnabled) _delCommandClosedListener(commandClosed);
+
+                _camViewActiveCount--;
+                // $("#divContainerCamView" + camViewIndex)[0].innerHTML = "";
+            }
+
+            ////////////////////////////
+
+            function hideCamControls() {
+                $('.camPtzContainer').fadeOut(200);
+            }
+
+            function startMouseMoveTimeout() {
+                clearTimeout(mouseMoveTimer);
+                mouseMoveTimer = setTimeout(function () {
+                    if (!ptzMouseDown)
+                        hideCamControls();
+                }, 8000);
+            }
+
+            $(document).on('mousemove', "[name = 'divCamWindow']", function (e) {
+
+                if ($("[name = 'divCamWindow']").index(this) != camViewIndex || !streamLoaded || !camPtzEnabled)
+                    return;
+
+                startMouseMoveTimeout();
+                ptzClicking = false;
+
+                $(this).find('.camPtzContainer').fadeIn(300);
+            });
+
+            function commandClosed(command) {
+                if (command.CommandTypeID == ptzCommandTypeID &&
+                    command.CommandParams.indexOf("S") > -1) {
+                    ptzClicking = false;
+                    $("[name = 'divCamPtz']:eq(" + camViewIndex + ")").attr("src", "img/ptz/PTZ.png");
+                }
+            }
+
+            function inRange(x, min, size) {
+                size = size ? size : 25;
+                return x >= min && x <= min + size;
+            }
+
+            function ptzMouse(deviceID, obj, clickMode, direction) {
+
+                if (clickMode == "D") {
+                    $(obj).attr("src", "img/ptz/PTZ_" + direction + "c.png");
+                    cmdResult = _sendCommand(deviceID, ptzCommandTypeID, direction, true);
+                    if (cmdResult < 0) {
+                        $.alert(msgSendCommandError);
+                    }
+                    else {
+                        ptzLastCmd = direction;
+                        ptzLastCmdDevID = deviceID;
+                    }
+
+                }
+                else {
+                    $(obj).attr("src", "img/ptz/PTZ_" + direction + ".png");
+                }
+            }
+
+            function ptzIcon(deviceID, obj, x, y, clickMode) {
+
+                var s = 0.8; //se divCamPtz width = 100px allora s=1
+
+                if (inRange(x, 4 * s) && inRange(y, 7 * s))
+                    ptzMouse(deviceID, obj, clickMode, "TL");
+                else if (inRange(x, 65 * s) && inRange(y, 7 * s))
+                    ptzMouse(deviceID, obj, clickMode, "TR");
+                else if (inRange(x, 4 * s) && inRange(y, 64 * s))
+                    ptzMouse(deviceID, obj, clickMode, "BL");
+                else if (inRange(x, 65 * s) && inRange(y, 64 * s))
+                    ptzMouse(deviceID, obj, clickMode, "BR");
+                else if (inRange(x, 29 * s, 40 * s) && inRange(y, 0, 20 * s))
+                    ptzMouse(deviceID, obj, clickMode, "T");
+                else if (inRange(x, 29 * s, 40 * s) && inRange(y, 76 * s))
+                    ptzMouse(deviceID, obj, clickMode, "B");
+                else if (inRange(x, 0, 20 * s) && inRange(y, 29 * s, 40 * s))
+                    ptzMouse(deviceID, obj, clickMode, "L");
+                else if (inRange(x, 78 * s) && inRange(y, 29 * s, 40 * s))
+                    ptzMouse(deviceID, obj, clickMode, "R");
+                else if (inRange(x, 26 * s, 20 * s) && inRange(y, 40 * s, 20 * s))
+                    ptzMouse(deviceID, obj, clickMode, "P");
+                else if (inRange(x, 52 * s, 20 * s) && inRange(y, 40 * s, 20 * s))
+                    ptzMouse(deviceID, obj, clickMode, "M");
+                else
+                    $(obj).attr("src", "img/ptz/PTZ.png");
+            }
+
+            function mouseUp() {
+                if (ptzLastCmd) {
+                    ptzMouseDown = false;
+                    var cmdResult = _sendCommand(ptzLastCmdDevID, ptzCommandTypeID, ptzLastCmd + "S", true);
+                    if (cmdResult < 0)
+                        $.alert(msgSendCommandError);
+                }
+            }
+
+            $(document).on('mousedown', "[name = 'divCamPtz']", function (e) {
+
+                if (ptzClicking || $("[name = 'divCamPtz']").index(this) != camViewIndex)
+                    return;
+
+                ptzMouseDown = true;
+                ptzClicking = true;
+                var offset = $(this).offset();
+                var x = (e.pageX - offset.left) | 0;
+                var y = (e.pageY - offset.top) | 0;
+                ptzIcon(selectedCamDeviceID, this, x, y, "D");
+            });
+
+            $(document).on('mouseup', "body", mouseUp);
+
+            $(document).on('mouseup', "[name = 'divCamPtz']", function (e) {
+                if ($("[name = 'divCamPtz']").index(this) != camViewIndex)
+                    return;
+
+                var offset = $(this).offset();
+                var x = (e.pageX - offset.left) | 0;
+                var y = (e.pageY - offset.top) | 0;
+                ptzIcon(selectedCamDeviceID, this, x, y, "U");
+            });
+
+            $(document).on('dblclick', "[name = 'divCamPtz']", function (e) {
+                e.stopPropagation();
+            });
+
+            $(document).on('dblclick', "[name = 'divCamWindow']", function () {
+                var index = $("[name = 'divCamWindow']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                camFullScreen(!camFullScreenEnabled);
+
+                if (screenfull.enabled)
+                    screenfull.toggle();
+            });
+
+            ////////////////////////////
+
+            function camSavePrevPosition() {
+                camPrevLeft = $("[name = 'divCamWindow']")[camViewIndex].style.left;
+                camPrevTop = $("[name = 'divCamWindow']")[camViewIndex].style.top;
+                camPrevWidth = $("[name = 'divCamWindow']")[camViewIndex].style.width;
+                camPrevHeight = $("[name = 'divCamWindow']")[camViewIndex].style.height;
+            }
+
+            function camFullScreen(enable) {
+
+                if (enable) {
+                    $("[name = 'divCamWindow']")[camViewIndex].style.left = 0;
+                    $("[name = 'divCamWindow']")[camViewIndex].style.top = 0;
+                    document.getElementsByName("divCamWindow")[camViewIndex].className = "WindowFullScreen";
+                    $("[name = 'divCamWindow']")[camViewIndex].style.width = "100%";
+                    $("[name = 'divCamWindow']")[camViewIndex].style.height = "100%";
+                    //  $("[name = 'divCamWindow']").resizable("disable");
+                    $("[name = 'divCamWindow']")[camViewIndex].style.zIndex = 999999;
+                }
+                else {
+                    if (camPrevLeft) {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.left = camPrevLeft;
+                        $("[name = 'divCamWindow']")[camViewIndex].style.top = camPrevTop;
+                    }
+                    else {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.left = camWindowLeft + "%";
+                        $("[name = 'divCamWindow']")[camViewIndex].style.top = camWindowTop + "%";
+                    }
+
+                    if (camPrevWidth) {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.width = camPrevWidth;
+                        $("[name = 'divCamWindow']")[camViewIndex].style.height = camPrevHeight;
+                    }
+                    else {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.width = camWindowWidth + "px";
+                        $("[name = 'divCamWindow']")[camViewIndex].style.height = camWindowHeight + "px";
+                    }
+
+                    document.getElementsByName("divCamWindow")[camViewIndex].className = _camAlarmTitle != "" ? "WindowDarkAlarm" : "WindowDark";
+
+                    //  $("[name = 'divCamWindow']").resizable("enable");
+                    $("[name = 'divCamWindow']")[camViewIndex].style.zIndex = 99999;
+                }
+                camFullScreenEnabled = enable;
+            }
+
+            document.addEventListener(screenfull.raw.fullscreenchange, function () {
+                if (!screenfull.isFullscreen)
+                    camFullScreen(false);
+            }, false);
+
+            $(document).on('click', "[name = 'imgCamFullScreen']", function () {
+
+                var index = $("[name = 'imgCamFullScreen']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                camFullScreen(!camFullScreenEnabled);
+
+                if (screenfull.enabled)
+                    screenfull.toggle();
+            });
+
+            $(document).on('click', "[name = 'imgCamClose']", function () {
+
+                var index = $("[name = 'imgCamClose']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                hideCamWindow();
+            });
+
+            return self;
+
+        })(camView || {}, jQuery);
+
+    </script>
+
+    <div name="divCamWindow" style="display:none;left:25%;top:10%;z-index:99999" class="WindowDark">
+
+        <table style="width:100%; height:100%" border="0">
+            <tr style="height:1%; cursor:default">
+                <td name="tdCamViewTitle" class="formLabel" style="font-size:0.8vw; background-color:#3D3D3D"></td>
+                <td name="tdCamViewBand" class="formLabel" style="font-size:0.8vw;text-align:right; background-color:#3D3D3D"></td>
+                <td style="text-align:right; background-color:#3D3D3D">
+                    <img name="imgCamFullScreen" src="img/fullscreenWhite.png" title="§§BTN/FULLSCREEN" style="width:1vw; margin-right:0.1vw;vertical-align:middle" />
+                    <img name="imgCamClose" src="img/closeWhite.png" title="§§BTN/CLOSE" style="width:1vw;vertical-align:middle;position:relative" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <div name="divCamContainer" class="divCamContainer" style="width:100%;position:relative">
+                        <div style="position:relative">
+                            <img name="divCamView" style="height:100%; width:100%; border: 1px solid black; visibility:hidden" />
+                        </div>
+                        <div name="divCamPtzContainer" class="camPtzContainer" style="display:none">
+                            <img name="divCamFrame" class="camPtzFrame" src="img/ptz/frame.png" style="filter: drop-shadow(0px 0px 1px #FFFFFF); position:absolute; width:3vw; top:50%; left:50%; opacity:1; transform: translate(-50%, -50%)" draggable="false" />
+                            <img name="divCamPtz" class="camPtz" src="img/ptz/PTZ.png" style="filter: drop-shadow(0px 0px 3px #FFFFFF); position:absolute; width:80px; top:95%; left:50%; opacity:1; transform: translate(-50%, -90%)" draggable="false" />
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="height:1%; width:100%; align-content:center">
+                    <div name="tdCamViewFooter" class="formLabel" style="display:none; font-size:0.8vw; height:100%; width:100%; text-align:center; vertical-align: middle; opacity:0.4"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

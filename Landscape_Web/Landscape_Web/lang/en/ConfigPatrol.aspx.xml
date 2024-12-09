@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigPatrol.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Patrols</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MOVE_UP</Name>
+          <Text>Move up</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MOVE_DOWN</Name>
+          <Text>Move down</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ELEMENT</Name>
+          <Text>Element</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ELEMENTS</Name>
+          <Text>Elements</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION</Name>
+          <Text>Elements duration (seconds)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CAM</Name>
+          <Text>Video camera</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VIEW</Name>
+          <Text>View</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EDIT</Name>
+          <Text>Edit</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIG</Name>
+          <Text>Config</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE</Name>
+          <Text>Close</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASS</Name>
+          <Text>Nessun elemento associato</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configPage.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>Questa combinazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Inserire il nome della pagina</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_OBJ</Name>
+          <Text>Selezionare l'oggetto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_TYPE</Name>
+          <Text>Selezionare il tipo di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_MODEL</Name>
+          <Text>Selezionare il modello di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OBJECT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL_TYPE</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATIONS</Name>
+          <Text>Ubicazioni</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

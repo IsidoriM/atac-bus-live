@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>AccessControl.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MAIN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Controllo Accessi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

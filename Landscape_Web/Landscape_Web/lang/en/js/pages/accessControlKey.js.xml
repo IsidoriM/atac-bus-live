@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlKey.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>CANCEL</Name>
+			<Text>Cancel</Text>
+		</LangLabel>
+      </Labels>
+    </LangGroup>
+	  <LangGroup>
+		  <Name>TBL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>MIFARE</Name>
+				  <Text> (MIFARE)</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>LF</Name>
+				  <Text> (LF)</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+		  <LangLabel>
+			  <Name>NIC</Name>
+			  <Text>NIC/targa</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>WHITE_SPACE</Name>
+			  <Text> contains white spaces, continue?</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CODE</Name>
+			  <Text>Badge code</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CODE_LF</Name>
+			  <Text>PIN</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CONTINUE</Name>
+			  <Text>Continue</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CANCEL</Name>
+			  <Text>Cancel</Text>
+		  </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ACSBADGE_TYPE</Name>
+          <Text>Select the key type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_CODE</Name>
+          <Text>Enter the key code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_SN</Name>
+          <Text>Enter the serial number</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_PRESENT_CODE</Name>
+          <Text>Badge code alredy exists</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_PRESENT_SN</Name>
+          <Text>Badge serial number alredy exists</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>TIMEOUT</Name>
+			<Text> timeout or error server , contact administrator </Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>NUMBER_RANGE</Name>
+			<Text>Error number row > 100</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>SUCCESS</Name>
+			<Text>Entry completed successfully</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>CSV_ERROR</Name>
+			<Text>Error in csv: row {0}, name column {1}, value {2} </Text>
+		</LangLabel>
+		  <LangLabel>
+			  <Name>CSV_FORMAT</Name>
+			  <Text>Not Compatible File  </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_TITLE</Name>
+			  <Text>BADGE CODE ACQUISITION</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WAIT</Name>
+			  <Text>Place the badge on the reader and wait...</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_INVALID_CODE</Name>
+			  <Text>Read error: invalid code format</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WRONG_CHARS</Name>
+			  <Text>Read error: The code contains invalid characters</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WRONG_FORMAT</Name>
+			  <Text>Read error: invalid code format</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_BLUR</Name>
+			  <Text>Inactive browser window: Click anywhere on this page</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

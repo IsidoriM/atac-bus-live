@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigDevice.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Dispositivi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TAB_PARAMS</Name>
+          <Text>Parametri</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TAB_ATTRIBS</Name>
+          <Text>Attributi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SN</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOC</Name>
+          <Text>Ubicazione L1</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOC_SUB</Name>
+          <Text>Ubicazione L2</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARENT</Name>
+          <Text>Disp. padre L1</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARENT_II</Name>
+          <Text>Disp. padre L2</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SKIP_ATTR</Name>
+          <Text>Non ereditare attributi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PML</Name>
+          <Text>PML</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_MARKER</Name>
+          <Text>Mostra marker</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_MARKER_PLAN</Name>
+          <Text>Nella planimetria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_MARKER_TREE</Name>
+          <Text>Nell'albero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TAG</Name>
+          <Text>Tag funzione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Totale</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

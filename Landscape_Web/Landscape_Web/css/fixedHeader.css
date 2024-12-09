@@ -1,0 +1,117 @@
+﻿.fixed-table-container {
+    width: 50%;
+    height: 200px;
+    /*border: 1px solid black;*/
+    /*margin: 10px auto;*/
+    /*background-color: white;*/
+    /* above is decorative or flexible */
+    position: relative; /* could be absolute or relative */
+    padding-top: 3.9vh; /* height of header */
+}
+
+.fixed-table-container-inner {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 100%;
+    /*RDD*/
+    background-color: #434A54;
+}
+     
+.header-background {
+    background-color: #2c2c2c;
+    height: 3.9vh; /* height of header */
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+}
+    
+.fixedHeaderTable {
+    background-color: white;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.th-inner {
+    position: absolute;
+    top: 0;
+    line-height: 3.9vh; /* height of header */
+    text-align: center;
+    /*border-left: 1px solid black;*/
+    /*padding-left: 5px;
+    margin-left: -5px;*/
+    color:white;
+    font-family: One;
+    font-weight: normal;
+}
+.first .th-inner {
+    border-left: none;
+    padding-left: 6px;
+    }
+		
+	/* extra-wrap */
+		
+	.extrawrap th {
+		text-align: center;
+	}
+		
+	.extra-wrap {
+		width: 100%;
+	}
+		
+	/* Zupa styles for centered headers */
+		
+	.zupa div.th-center {
+		margin: 0 auto !important;
+		width: 0 !important;
+	}
+		
+	.zupa div.th-inner {
+		width: 100%;
+		margin-left: -50%;
+		text-align: center;
+		border: none;
+	}
+
+/* for hidden header hack to calculate widths of dynamic content */
+    
+.hidden-head {
+    min-width: 530px; /* enough width to show all header text, or bad things happen */
+}
+    
+.hidden-header .th-inner {
+    position: static;
+    overflow-y: hidden;
+    height: 0;
+    white-space: nowrap;
+    padding-right: 5px;
+}
+    
+/* for complex headers */
+    
+.complex.fixed-table-container {
+    padding-top: 60px; /* height of header */
+    overflow-x: hidden; /* for border */
+}
+    
+.complex .header-background {
+    height: 60px;
+}
+    
+.complex-top .th-inner {
+    border-bottom: 1px solid black;
+    width: 100%
+}
+    
+.complex-bottom .th-inner {
+    top: 3.2vw;
+    width: 100%
+}
+    
+.complex-top .third .th-inner { /* double row cell */
+    height: 60px;
+    border-bottom: none;
+    background-color: #D5ECFF;
+}
+    

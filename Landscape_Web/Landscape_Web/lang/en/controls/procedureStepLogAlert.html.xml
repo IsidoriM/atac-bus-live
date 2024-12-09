@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>procedureStepLogAlert.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ACTION</Name>
+          <Text>Action</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DONE</Name>
+          <Text>Performed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No related procedure</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MISC</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ACTION</Name>
+          <Text>Action #</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTION_OK</Name>
+          <Text>performed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTION_KO</Name>
+          <Text>not performed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COMMENT</Name>
+          <Text>Comment</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INSERT_COMMENT</Name>
+          <Text>Insert a comment related to the change of the action (optional)</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

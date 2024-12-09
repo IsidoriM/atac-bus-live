@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigLocation.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Locations</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PLAN</Name>
+          <Text>Plan</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARENT</Name>
+          <Text>Parent location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VIEW</Name>
+          <Text>Default view</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LATITUDE</Name>
+          <Text>Latitude</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LONGITUDE</Name>
+          <Text>Longitude</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT_ID</Name>
+          <Text>Enabled tenants</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenants</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>POS</Name>
+          <Text>Place</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_LOC</Name>
+          <Text>Enter the location name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_SITE</Name>
+          <Text>Select the site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TENANT</Name>
+          <Text>Select the tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_LATITUDE</Name>
+          <Text>Invalid latitude</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_LONGITUDE</Name>
+          <Text>Invalid longitude</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_IMG</Name>
+          <Text>Select an image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMG_ERR</Name>
+          <Text>The selected file is not a valid image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Total</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MODAL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MAP_TITLE</Name>
+          <Text>Select a point on the map to get the coordinates</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAP_LAT</Name>
+          <Text>Latitude</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAP_LONG</Name>
+          <Text>Longitude</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

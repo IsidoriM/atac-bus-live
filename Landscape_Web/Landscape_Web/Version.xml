@@ -1,0 +1,25 @@
+<about>
+
+	<info>
+		<name>LANDSCAPE</name>
+		<version>Professional</version>
+		<implementation>X-ACS</implementation>
+		<customer>Comdata Group</customer>
+		<current-release>1.0.0</current-release>
+		<year>2023</year>
+		<developer>Beta 80 Group</developer>
+	</info>
+
+	<changelog>
+
+		<release>
+			<release-date>2023-02-02</release-date>
+			<release-number>1.0.0</release-number>
+			<release-info>
+				Versione iniziale
+			</release-info>
+		</release>
+
+	</changelog>
+
+</about>

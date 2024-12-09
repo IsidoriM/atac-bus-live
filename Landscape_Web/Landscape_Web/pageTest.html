@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2016 by anonymous (http://jsbin.com/ulUDACu/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<html>
+<head>
+<script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.0.0/knockout-debug.js"></script>
+<link href="http://getbootstrap.com/2.3.2/assets/css/bootstrap.css" rel="stylesheet" type="text/css" />
+<meta charset=utf-8 />
+</head>
+<body>
+  
+  <div class="container">
+    
+    <h1>Breaking Bad</h1>
+    <h3>Character List</h3>
+    
+    <ul data-bind="foreach: page">
+      <li data-bind="text: $data"></li>
+    </ul>
+    
+    <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }--><!--/ko-->
+    
+  </div>
+  
+  
+  <script id="paging-control" type="text/html">
+    <div class="pagination pagination-small">
+      <ul>
+        <li data-bind="css: { disabled: atFirstPage }"><a href="#" data-bind="click: previousPage">&laquo;</a></li>
+        <!--ko foreach: pages-->
+        <li data-bind="css: { active: isCurrentPage }"><a href="#" data-bind="text: label, click: handler"></a></li>
+        <!--/ko-->
+        <li data-bind="css: { disabled: atLastPage }">
+          <a href="#" data-bind="click: nextPage">&raquo</a>
+        </li>
+      </ul>
+    </div>
+  </script>
+  
+  
+<script id="jsbin-javascript">
+ko.bindingHandlers['paging-control'] = {
+  makeTemplateValueAccessor: function(valueAccessor) {
+    return function() {
+      var config = valueAccessor(),
+        pageIndex = config.pageIndex,
+        itemCount = ko.isObservable(config.itemCount) ? config.itemCount : ko.observable(config.itemCount),
+        perPage = ko.isObservable(config.perPage) ? config.perPage : ko.observable(config.perPage);
+      if (!ko.isWriteableObservable(pageIndex)) {
+        throw new Error('pageIndex must be a writable observable');
+      }
+      return {
+        name: 'paging-control',
+        data: {
+          atFirstPage: ko.computed(function() {
+            return pageIndex() === 0;
+          }),
+          atLastPage: ko.computed(function() {
+            return pageIndex() === Math.ceil(
+              itemCount()/perPage()) - 1;
+          }),
+          previousPage: function() {
+            if (!this.atFirstPage()) {
+              pageIndex(pageIndex() - 1);
+            }
+          },
+          nextPage: function() {
+            if (!this.atLastPage()) {
+              pageIndex(pageIndex() + 1);
+            }
+          },
+          pages: ko.computed(function() {
+            var indicies = [], max = Math.ceil(itemCount()/perPage());
+            for (var i = 0; i < max; i++) {
+              indicies.push({
+                label: i + 1,
+                isCurrentPage: pageIndex() === i,
+                handler: pageIndex.bind(viewModel, i)
+              });
+            }
+            return indicies;
+          })
+        }
+      };
+    };
+  },
+  init: function(element, valueAccessor, allBindings) {
+    return ko.bindingHandlers.template.init(element, 
+      ko.bindingHandlers['paging-control'].makeTemplateValueAccessor(valueAccessor), allBindings);
+  },
+  update: function(element, valueAccessor, allBindings, viewModel, bindingContext) {
+    return ko.bindingHandlers.template.update(element, 
+      ko.bindingHandlers['paging-control'].makeTemplateValueAccessor(valueAccessor), allBindings, viewModel, bindingContext);
+  }
+};
+ko.virtualElements.allowedBindings['paging-control'] = true;
+
+
+
+var items = ko.observableArray([
+  'Walter White',
+  'Skyler White',
+  'Jesse Pinkman',
+  'Hank Schrader',
+  'Walter White, Jr.',
+  'Marie Schrader',
+  'Saul Goodman',
+  'Gustavo Fring',
+  'Mike Ehrmantraut',
+  'Todd Alquist',
+  'Lydia Rodarte-Quayle'
+]);
+
+var viewModel = {
+  itemCount: ko.computed(function() { 
+    return items().length; 
+  }),
+  perPage: ko.observable(5),
+  pageIndex: ko.observable(0)
+};
+viewModel.page = ko.computed(function() {
+  var startingIndex = viewModel.pageIndex() * 
+      viewModel.perPage();
+  return items.slice(
+    startingIndex,                  
+    startingIndex + viewModel.perPage());
+});
+
+ko.applyBindings(viewModel);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configNoticeTempl.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_TEXT</Name>
+          <Text>Inserire il testo del messaggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TEXT_LONG</Name>
+          <Text>Testo del messaggio troppo lungo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_OBJ</Name>
+          <Text>Inserire l'oggetto del messaggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OBJ_LONG</Name>
+          <Text>Oggetto troppo lungo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

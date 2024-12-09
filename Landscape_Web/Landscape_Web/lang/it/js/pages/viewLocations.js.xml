@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>viewLocation.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>UNASSIGNED</Name>
+          <Text>Non assegnato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VERTEX</Name>
+          <Text>Posiziona vertici</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REDRAW_AREA</Name>
+          <Text>Ridisegna area</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIGURE</Name>
+          <Text>Configura</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONNECT</Name>
+          <Text>Collega</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MOVE</Name>
+          <Text>Sposta</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Annulla</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_CONNECT</Name>
+          <Text>Cliccare sul dispositivo da collegare</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE_AREA</Name>
+          <Text>Posizionare i vertici con il pulsante sinistro del mouse. Per chiudere il poligono premere il pulsante destro.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SOURCE</Name>
+          <Text>Origine:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NO_PLAN</Name>
+          <Text>Questa ubicazione non ha una planimetria assegnata.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

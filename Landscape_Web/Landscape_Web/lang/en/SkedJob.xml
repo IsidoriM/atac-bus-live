@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>SkedJob.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>PROGRAMS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTIONS</Name>
+          <Text>ACTIONS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIRM</Name>
+          <Text>Confirm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL_ROW</Name>
+          <Text>Delete row</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADD_ACTION</Name>
+          <Text>Add action</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

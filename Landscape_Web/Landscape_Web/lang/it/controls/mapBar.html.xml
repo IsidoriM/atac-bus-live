@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>mapBar.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ZOOM</Name>
+          <Text>Zoom +</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ZOOM_BACK</Name>
+          <Text>Zoom -</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADAPT</Name>
+          <Text>Adatta</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FULLSCREEN</Name>
+          <Text>Fullscreen</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>Allarmi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

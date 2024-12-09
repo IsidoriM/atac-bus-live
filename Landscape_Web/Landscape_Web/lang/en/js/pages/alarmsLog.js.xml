@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>alarmsLog.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ALARMS_COUNT</Name>
+          <Text>alarms found</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>PDF_OUT_RANGE</Name>
+			  <Text>number of element is hight for pdf , are you sure want this pdf?</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MENU</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PLAN</Name>
+          <Text>Show plan</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ANAG_DEVICE</Name>
+          <Text>Edit device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PLAYBACK</Name>
+          <Text>Video playback</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>ALL_CLASS</Name>
+			<Text>Select all</Text>
+		</LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlPerson.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_TIME_ERROR</Name>
+          <Text>L'orario Fine deve essere compreso tra 00:00 e 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_ERROR</Name>
+          <Text>La Data Fine deve essere nel formato dd/mm/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_TIME_ERROR</Name>
+          <Text>L'orario Inizio deve essere compreso tra 00:00 e 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_ERROR</Name>
+          <Text>La Data Inizio deve essere nel formato dd/mm/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_COMPL_ERROR</Name>
+          <Text>La Data e l'orario fine devono essere completi o vuoti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_COMPL_ERROR</Name>
+          <Text>La Data e l'orario inizio devono essere completi o vuoti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_END_ERROR</Name>
+          <Text>La Data Fine deve essere superiore alla Data Inizio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BIRTH_DATE_ERROR</Name>
+          <Text>La Data di nascita deve essere nel formato dd/mm/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REVAL_ERROR</Name>
+          <Text>La rivalidazione deve essere espressa in numero di ore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_BADGE</Name>
+          <Text>Nessuna chiave assegnata</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_BADGE</Name>
+          <Text>Nessuna chiave presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CATEGORY</Name>
+          <Text>Nessuna categoria assegnata</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_CATEGORY</Name>
+          <Text>Nessuna categoria presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ZONE</Name>
+          <Text>Nessuna zona assegnata</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_ZONE</Name>
+          <Text>Nessuna zona presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COD_FISCALE_ERROR</Name>
+          <Text>Il codice fiscale non è corretto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COD_FISCALE_PRESENT</Name>
+          <Text>Il codice fiscale è usato in altra anagrafica</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>TIMEOUT</Name>
+			  <Text>l'iserimento è andato in timeout o un errore al server, contattare l'amministratore </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NUMBER_RANGE</Name>
+			  <Text>Numero di rige presenti nel csv è maggiore di 100</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SUCCESS</Name>
+			  <Text>Inserimento teminato con successo</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_ERROR</Name>
+			  <Text>Errore nel csv: riga {0}, nome colonna {1}, valore {2} </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_FORMAT</Name>
+			  <Text>File non compatibile controllare l'header inserito </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TIME_SUCESS</Name>
+			  <Text>si prega di attendere 1 minuto \n per il completamento della procedura di assegnazione \n  credenziali alle perifeche di sistema </Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CAT_DATE_FROM</Name>
+          <Text>Valida dal</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CAT_DATE_TO</Name>
+          <Text>al</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CAT_VAL_ALWAYS</Name>
+          <Text>Sempre</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>UserLog.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Attività utenti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Non presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Inizio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>Fine</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT</Name>
+          <Text>Evento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>Utente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TICKET_ID</Name>
+          <Text>N. Ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Esporta in formato PDF</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Esporta in formato Csv</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Esporta in formato Xls</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Data evento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>Utente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT</Name>
+          <Text>Evento</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TIME</Name>
+      <Labels>
+        <LangLabel>
+          <Name>HOUR</Name>
+          <Text>Ore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Giorno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WEEK</Name>
+          <Text>Settimana</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Mese</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Anno</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>PARAMETRI DI RICERCA</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Attività Utenti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Numero eventi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Data evento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>Utente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>Stato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT</Name>
+          <Text>Evento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+  </Groups>
+</LangFile>

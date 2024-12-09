@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlTimeSlot.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE_START_ERROR</Name>
+          <Text>L'Ora Inizio deve essere compresa tra 00:00 e 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END_ERROR</Name>
+          <Text>L'Ora Fine deve essere compresa tra 00:01 e 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_END_ERROR</Name>
+          <Text>L'Ora Fine deve essere superiore alla Data Inizio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_MANDATORY</Name>
+          <Text>Selezionare almeno una giorno della settimana</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE_CONFIRM</Name>
+          <Text>Verranno eliminate tutte le eventuali relazioni presenti con la fascia oraria selezionata. Continuare?</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

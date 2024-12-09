@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>accessControlAssignmentFileImport.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>LBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>DLG_TITLE</Name>
+					<Text>IMPORT FROM EXCEL FILE
+					</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DLG_CANCEL</Name>
+					<Text>CANCEL</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DLG_CLOSE</Name>
+					<Text>CLOSE</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CONFIRM</Name>
+					<Text>IMPORT</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>VERIFYNG</Name>
+					<Text>VERIFYING DATA...</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>UPLOADING</Name>
+					<Text>UPLOADING...</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>IMPORTING</Name>
+					<Text>IMPORTING...</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>MISSING_FILE</Name>
+					<Text>Error getting the file. Download not available.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>The file does not contain any lines to import.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SUCCESS</Name>
+					<Text>File imported successfully.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WRONG_RESPONSE</Name>
+					<Text>The server did not respond correctly.</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>FAILED_IMPORT</Name>
+					<Text>Import failed.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_DOWNLOAD</Name>
+					<Text>Download</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_REPORT</Name>
+					<Text>the report to view the details,</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_RETRY</Name>
+					<Text>correct the inconsistencies and try again to import the file.</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>PARSED_OK</Name>
+					<Text>No problems found in the file.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PARSED_CONFIRM</Name>
+					<Text>Do you want to confirm the acquisition of</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PARSED_ROWS</Name>
+					<Text>rows</Text>
+				</LangLabel>
+			
+				<LangLabel>
+					<Name>UNKNOWN_ERROR</Name>
+					<Text><![CDATA[The file could not be imported.</br>It is possible that other users interfered with the process.</br>Retry importing the file to get a more detailed error.]]></Text>
+				</LangLabel>
+		
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

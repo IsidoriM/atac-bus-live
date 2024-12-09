@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigArea.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Aree</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PLAN</Name>
+          <Text>Visualizza nella planimetria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOC</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ICON</Name>
+          <Text>Icona</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_AREA</Name>
+          <Text>Inserire il nome dell'area</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_SITE</Name>
+          <Text>Selezionare il sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_LOC</Name>
+          <Text>Selezionare l'ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_LOC_UNN</Name>
+          <Text>Ubicazione non necessaria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigNoticeState.aspx</FileName>
+  <Groups>
+    
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Alarm notifications</Text>
+        </LangLabel>
+        <LangLabel>
+			  <Name>LOCATION</Name>
+			  <Text>Location</Text>
+		  </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTR</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>State</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOTIFY</Name>
+          <Text>Level</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELAY</Name>
+          <Text>Delay</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL_LEVEL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>LISTS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAIL_GRP1</Name>
+          <Text>Email Group 1</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMS_GRP1</Name>
+          <Text>SMS Group 1</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAIL_GRP2</Name>
+          <Text>Email Group 2</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMS_GRP2</Name>
+          <Text>SMS Group 2</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL_INFO</Name>
+      <Labels>
+        <LangLabel>
+          <Name>LEVEL</Name>
+          <Text>LEVEL</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOTIFY</Name>
+          <Text>NOTIFICATIONS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No notifications</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CONFIRM</Name>
+          <Text>Conferma</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADD</Name>
+          <Text>Add</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+   
+  </Groups>
+</LangFile>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>alarms.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_PROC</Name>
+          <Text>The alarm is associated with a procedure, it is therefore necessary to create a ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIRM_CLOSE</Name>
+          <Text>Do you want to close the selected alarm?</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS_COUNT</Name>
+          <Text>alarms found</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MENU</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PLAN</Name>
+          <Text>Show plan</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MANAGE_ALARM</Name>
+          <Text>Manage alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ANAG_DEVICE</Name>
+          <Text>Edit device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PLAYBACK</Name>
+          <Text>Video playback</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

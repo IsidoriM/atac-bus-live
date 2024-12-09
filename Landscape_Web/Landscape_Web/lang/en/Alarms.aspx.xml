@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Alarms.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>CURRENT ALARMS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY</Name>
+          <Text>Priority</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Export to PDF file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Export to CSV file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Export to XLS file</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>State</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Alarm count</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>SEARCH PARAMETERS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Current Alarms</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>State</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+   
+  </Groups>
+</LangFile>

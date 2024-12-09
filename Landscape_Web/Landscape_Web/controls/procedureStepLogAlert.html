@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+    <div id="divProcedureStepLogAlertEmpty" class="formLabel" style="visibility:collapse; position:absolute;">&nbsp;§§TBL/EMPTY</div>
+    <table style="height:100%;width:100%">
+        <tr style="vertical-align:top">
+            <td>
+                <div style="max-height:20vw">
+                    <table id="tblProcedureStepLogAlert" class="dataTable" style="margin: 0 auto; width:99%; background-color:blue" border="1">
+                        <thead>
+                            <tr>
+                                <th>§§TBL/ACTION</th>
+                                <th>§§TBL/DONE</th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: procedureStepAlertLog">
+                            <tr style="line-height:1.5vw; border-bottom: 2px solid lightgray">
+                                <td data-bind="html: ProcedureStepAlertDescr(ProcedureStepLogProcedureStepID(), ProcedureStepLogID())"></td>
+                                <td style="width:5vw">
+                                    <input type="checkbox" name="chkStepLogAlertChecked" data-bind="attr: { id: 'chkStepLogAlertChecked' + ProcedureStepLogID() }, checked: ProcedureStepLogChecked" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+<script type="text/javascript">
+
+    var procedureFilesAlert;
+    var currentTicketIDAlert;
+    var procedureLogAlert;
+    var onStepLogAlertUpdate;
+    var procedureStepLogAlert = [];
+    var onProcedureLogAlertGet;
+    var procedureStepLogAlertViewModel;
+    var procedureStepAlertUpdCount = 0;
+    var procedureAlertMandatory = false;
+
+    function procedureStepLogUpd(result){
+        if (result < 1)
+            $.alert(msgDataUpdateError);
+    }
+
+    function getStepLogComment(comment, checked, logStep){
+        return "§§MISC/ACTION" + logStep.ProcedureStepLogID +
+                " (" + truncText(textFromHTML(logStep.ProcedureStepLogDescr), 30) + ") " +
+                (checked ? "§§MISC/ACTION_OK" : "§§MISC/ACTION_KO") + "." +
+                (comment ? " §§MISC/COMMENT: " + comment : "");
+    }
+
+    $(document).on('change', "[name=chkStepLogAlertChecked]", function () {
+
+        stepLogID = this.id.match(/chkStepLogAlertChecked(\d+)/)[1];
+        checked = this.checked;
+
+        var logStep = procedureStepLogAlert.filter(function (x) {
+            return x.ProcedureStepLogID == stepLogID
+        })[0];
+
+        bootbox.prompt({
+            title: "§§MISC/INSERT_COMMENT",
+            value: '',
+            inputType: 'textarea',
+            callback: function (result) {
+                _api("GetIntObj",
+                    "procedureStepLog",
+                    "ProcedureStepLogUpd",{
+                        ProcedureStepLogID: stepLogID,
+                        ProcedureStepLogChecked: checked,
+                        ProcedureStepLogComment: getStepLogComment(result, checked, logStep)
+                    },
+                    procedureStepLogUpd);
+            }
+        });
+
+    });
+
+    function getProcedureStepLogAlert(result) {
+        procedureStepLogAlert = result;
+        ko.mapping.fromJS(procedureStepLogAlert, {}, procedureStepLogAlertViewModel.procedureStepAlertLog);
+        $("#tblProcedureStepLogAlert").tableHeadFixer();
+        setTimeout(function () { $('#divProcedureAlertWindow')[0].style.visibility = "visible"; }, 0);
+    }
+
+    function getProcedureFilesAlert(result) {
+        procedureFilesAlert = result;
+    }
+
+    function getProcedureLogAlert(result) {
+        procedureLogAlert = result;
+
+        if (procedureLogAlert.length < 1) {
+            procedureStepLogAlert = [];
+            ko.mapping.fromJS(procedureStepLogAlert, {}, procedureStepLogAlertViewModel.procedureStepLogAlert);
+            $("#divProcedureStepLogAlertEmpty")[0].style.visibility = "visible";
+        }
+        else if (result.length > 0) {
+
+            procedureAlertMandatory = result[0].ProcedureMandatory;
+
+            _api(   "GetList",
+                    "File",
+                    "ProcedureStepFileGet",
+                    "0/" + result[0].ProcedureLogProcedureID + "/0",
+                    getProcedureFilesAlert);
+
+            $(document).ajaxStop(function () {
+                $(this).unbind("ajaxStop");
+
+                _api("GetList",
+                    "procedureStepLog",
+                    "ProcedureStepLogNewGet",
+                    "0/" + result[0].ProcedureLogID,
+                    getProcedureStepLogAlert);
+            });
+
+            $("#divProcedureStepLogAlertEmpty")[0].style.visibility = "collapse";
+        }
+
+        if (onProcedureLogAlertGet)
+            onProcedureLogAlertGet(procedureLogAlert);
+    }
+
+    function procedureStepLogAlertSetData(deviceID, multiAttribStateID, statusUpdate) {
+
+        _api(   "GetList",
+                "procedureLog",
+                "ProcedureLogNewGet",
+                "0/" + deviceID + "/" + multiAttribStateID + "/" + httpGetDate(statusUpdate),
+                getProcedureLogAlert);
+    }
+
+    function ProcedureStepLogAlertViewModel() {
+        var self = this;
+        self.procedureStepAlertLog = ko.observableArray([]);
+        self.ProcedureStepAlertDescr = function (ProcedureStepID, ProcedureStepLogID) {
+            
+            if (ProcedureStepID && ProcedureStepLogID && procedureStepLogAlert.length>0) {
+
+                var stepDescr;
+                var stepFiles;
+                var htmlFiles = "";
+
+                stepDescr = procedureStepLogAlert.filter(function (x) { return x.ProcedureStepLogID == ProcedureStepLogID; })[0].ProcedureStepLogDescr;
+
+                if (procedureFilesAlert.length>0)
+                    stepFiles = procedureFilesAlert.filter(function (x) { return x.ProcedureStepID == ProcedureStepID; });
+
+                $(stepFiles).each(function (index) {
+                    htmlFiles +=    "<a target='_blank' name='aFile' id='aFile" +
+                                    $(this)[0].FileID + "' href='GetFile.aspx?id=" + $(this)[0].FileID + "'" + ">" +
+                                    "<img src='" + fileIcon($(this)[0].FileName) + "' style='height:1.8vw' />" + $(this)[0].FileName + "</a>&nbsp;&nbsp;";
+                });
+
+                htmlFiles = htmlFiles != "" ? "<br/>" + htmlFiles : "";
+
+                return stepDescr + htmlFiles;
+            }
+            else {
+                return null;
+            }
+        };
+
+        return self;
+    }
+
+    function procedureStepLogAlertInit(ononStepLogUpdateFunc, onProcedureLogGetFunc) {
+        //if (_currentSiteID() == -1)
+        //    document.location = "Default.aspx";
+
+        onStepLogAlertUpdate = ononStepLogUpdateFunc;
+        onProcedureLogAlertGet = onProcedureLogGetFunc;
+
+        procedureStepLogAlertViewModel = ProcedureStepLogAlertViewModel();
+        ko.applyBindings(procedureStepLogAlertViewModel, $("#tblProcedureStepLogAlert")[0]);
+    }
+</script>
+

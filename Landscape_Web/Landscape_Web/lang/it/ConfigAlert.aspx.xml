@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigAlert.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Avvisi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MESSAGE</Name>
+          <Text>Messaggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Oggetto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTIVE</Name>
+          <Text>Attivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INACTIVE</Name>
+          <Text>Non attivo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ALERTS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>Stato</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>CMD</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Comando</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TEXT</Name>
+          <Text>Testo pulsante</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ACTIONS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>AZIONI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EDIT</Name>
+          <Text>Modifica</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Annulla</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OBJ</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>Questa combinazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>E' stata superata la lunghezza massima del testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Inserire il nome dell'avviso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MSG</Name>
+          <Text>Inserire il messaggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Selezionare l'oggetto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Selezionare il tipo di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Selezionare il modello di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Selezionare l'attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTIVE</Name>
+          <Text>Selezionare lo stato attivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INACTIVE</Name>
+          <Text>Selezionare lo stato non attivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

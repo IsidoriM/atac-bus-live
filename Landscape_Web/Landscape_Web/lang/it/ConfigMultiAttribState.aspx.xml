@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigMultiAttribState.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Stati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATUS</Name>
+          <Text>Status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MULTIATTR</Name>
+          <Text>Multi-attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY</Name>
+          <Text>Priorità</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ICON</Name>
+          <Text>Icona</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGN_CHILD</Name>
+          <Text>Assegna a figli</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_IF_OFFLINE</Name>
+          <Text>Visualizza se offline</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TEXT_COLOR</Name>
+          <Text>Colore testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BG_COLOR</Name>
+          <Text>Colore sfondo testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MARKER_COLOR</Name>
+          <Text>Colore marker</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>PRIORITY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MAINT</Name>
+          <Text>In manutenzione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OFFLINE</Name>
+          <Text>Disconnesso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILURE</Name>
+          <Text>Avaria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMPORTANT</Name>
+          <Text>Rilevante</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ONLINE</Name>
+          <Text>Connesso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OK</Name>
+          <Text>OK</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_MATTRIB_NAME</Name>
+          <Text>Inserire il nome del multi-attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MATTRIB</Name>
+          <Text>Selezionare il multi-attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PRIORITY</Name>
+          <Text>Selezionare la priorità</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,142 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Landscape.Web.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="ClientAliveCheckMs" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">2000</Value>
+    </Setting>
+    <Setting Name="LockEnabled" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="StreamingCommandTypeID" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">4</Value>
+    </Setting>
+    <Setting Name="ClientAliveTimeoutMs" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">20000</Value>
+    </Setting>
+    <Setting Name="LockModalHideTimeoutMs" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">30000</Value>
+    </Setting>
+    <Setting Name="LockModalLockTimeoutMs" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">100000</Value>
+    </Setting>
+    <Setting Name="LicenseCheck" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PlaybackPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">D:\Software\Main\Landscape_Web\ONE_Web\video</Value>
+    </Setting>
+    <Setting Name="Language" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">it</Value>
+    </Setting>
+    <Setting Name="StreamingDeviceTypeID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">3</Value>
+    </Setting>
+    <Setting Name="Version" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">1.0</Value>
+    </Setting>
+    <Setting Name="Extensions" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">
+          &lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+            &lt;string&gt;.aspx&lt;/string&gt;
+            &lt;string&gt;.js&lt;/string&gt;
+            &lt;string&gt;.html&lt;/string&gt;
+            &lt;string&gt;.htm&lt;/string&gt;
+            &lt;string&gt;.Master&lt;/string&gt;
+          &lt;/ArrayOfString&gt;
+        </Value>
+    </Setting>
+    <Setting Name="ExcludeFiles" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">
+          &lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+            &lt;string&gt;MethodsSession.aspx&lt;/string&gt;
+            &lt;string&gt;Methods.aspx&lt;/string&gt;
+            &lt;string&gt;GetFile.aspx&lt;/string&gt;
+          &lt;/ArrayOfString&gt;</Value>
+    </Setting>
+    <Setting Name="MasterPageFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Main.Master</Value>
+    </Setting>
+    <Setting Name="DefaultSiteID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="EnableGzip" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="EnableMulticastStreaming" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="BrowserDeviceID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">6675</Value>
+    </Setting>
+    <Setting Name="PsimMode" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="EnableIdentityServer" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="CamPtzCommandTypeID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">2031</Value>
+    </Setting>
+    <Setting Name="CamWidthAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">5370</Value>
+    </Setting>
+    <Setting Name="CamHeightAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">5369</Value>
+    </Setting>
+    <Setting Name="CamFpsAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">5371</Value>
+    </Setting>
+    <Setting Name="CamUrlAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">2329</Value>
+    </Setting>
+    <Setting Name="CamUsernameAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">3</Value>
+    </Setting>
+    <Setting Name="CamPasswordAttribID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
+    <Setting Name="CamPtzEnabledMultiAttribStateID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">3735</Value>
+    </Setting>
+    <Setting Name="EnableTokenMobile" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="StreamSettings" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">minScale=1 maxScale=6 startScale=2 addClientQuality=5 startClientQuality=40 minClientQuality=20 middleClientQuality=40 maxClientQuality=80 packetSize=80000 queueSize=5 maxBandUsage=0.7</Value>
+    </Setting>
+    <Setting Name="RecordingsPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Users\gabriele.ferrari\source\Workspaces\Emma.Net\Landscape\Landscape2\TRUNK\src\HERA\Landscape_Web\Landscape_Web\video</Value>
+    </Setting>
+    <Setting Name="ServerUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">https://localhost:8080/Landscape_Server_HERA/</Value>
+    </Setting>
+    <Setting Name="IdentityServerUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">https://localhost:44310/</Value>
+    </Setting>
+    <Setting Name="BaseUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">https://localhost:8080/Landscape_Web_Hera</Value>
+    </Setting>
+    <Setting Name="AutoLogoutWarningTimeout" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">30000</Value>
+    </Setting>
+    <Setting Name="AutoLogoutTimoutNow" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">30000</Value>
+    </Setting>
+    <Setting Name="AutoLogoutEnable" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="ImportEnable" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="AreaEnable" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="FeedbackCommandTypeID" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">2039</Value>
+    </Setting>
+    <Setting Name="EnableExernalFeedback" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

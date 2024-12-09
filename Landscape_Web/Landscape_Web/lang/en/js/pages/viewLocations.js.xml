@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>viewLocation.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>UNASSIGNED</Name>
+          <Text>Unassigned</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VERTEX</Name>
+          <Text>Place vertices</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REDRAW_AREA</Name>
+          <Text>Redraw area</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIGURE</Name>
+          <Text>Configure</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONNECT</Name>
+          <Text>Connect</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MOVE</Name>
+          <Text>Move</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_CONNECT</Name>
+          <Text>Click on the device to be connected</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE_AREA</Name>
+          <Text>Position the vertices with the left mouse button. To close the polygon, press the right button.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SOURCE</Name>
+          <Text>Source:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NO_PLAN</Name>
+          <Text>This location does not have an assigned floor plan.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

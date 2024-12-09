@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ticket.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>STATUS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ASSIGNED</Name>
+          <Text>Assigned tickets</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OPEN</Name>
+          <Text>Open tickets</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSED</Name>
+          <Text>Closed tickets</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATED</Name>
+          <Text>Created tickets</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

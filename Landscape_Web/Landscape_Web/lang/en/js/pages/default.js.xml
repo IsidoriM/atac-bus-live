@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>default.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CLICK_PLACE</Name>
+          <Text>Click where you want to place the site</Text>
+        </LangLabel>
+        
+        <LangLabel>
+          <Name>CHANGE_PWD</Name>
+          <Text>You must change your password (at least 6 characters)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Operation canceled</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_OLD</Name>
+          <Text>Enter the OLD password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_NOT_MATCH</Name>
+          <Text>Passwords do not match</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_DONE</Name>
+          <Text>The password has been changed, log in to the system with the new credentials</Text>
+        </LangLabel>
+        
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

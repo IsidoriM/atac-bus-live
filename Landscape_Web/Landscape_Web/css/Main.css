@@ -1,0 +1,1243 @@
+﻿@font-face {
+    font-family: "One";
+    src: url(../fonts/Roboto-Light.ttf);
+}
+
+@font-face {
+    font-family: "Camera";
+    src: url(../fonts/VCR.TTF);
+}
+
+link:hover {
+    text-decoration: underline;
+}
+
+.imgHome {
+    width: 1.5vw;
+    position: relative;
+    display: flex;
+    float: left;
+    background-image: url('../img/home.png');
+    background-size: 100% 60%;
+    background-repeat: no-repeat;
+    background-position-y: 50%;
+}
+
+    .imgHome:hover {
+        background-image: url('../img/homeHover.png');
+    }
+
+.imgSettings {
+    background-image: url('../img/settings.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    margin-top: 0vw;
+    width: 1.3vw;
+    height: 1.3vw;
+    margin-top: 0.1vw;
+    cursor: pointer;
+    float: left;
+}
+
+    .imgSettings:hover {
+        background-image: url('../img/settingsHover.png');
+    }
+
+.goSiteLink {
+    color: white;
+}
+
+    .goSiteLink:link {
+        color: white;
+    }
+
+    .goSiteLink:visited {
+        color: white;
+    }
+
+    .goSiteLink:hover {
+        color: #092f56;
+    }
+
+    .goSiteLink:focus {
+        outline: 0;
+    }
+
+    .goSiteLink:active {
+        color: white;
+    }
+
+.tdAlarm {
+    font-family: One;
+    /*color: white;*/
+    font-size: 0.7vw;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.2vw;
+    height: 1vw;
+    border-bottom: 1px solid white;
+    background-repeat: no-repeat;
+    background-size: 65% auto;
+    background-position: center center;
+}
+
+.tdAlarmTable {
+    font-family: One;
+    font-size: 0.95vw;
+    font-weight: normal;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tdAlarmTableIcon {
+    font-family: One;
+    font-size: 0.83vw;
+    font-weight: normal;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-size: 33% auto;
+    background-position: center center;
+}
+
+.trAlarmTable {
+    border: 1px solid #3d3d3d;
+    height: 1vw;
+}
+
+.trAlarmTableBlink {
+    border: 1px solid #3d3d3d;
+    height: 1vw;
+    -webkit-animation: invalid 0.25s infinite; /* Safari 4+ */
+    -moz-animation: invalid 0.25s infinite; /* Fx 5+ */
+    -o-animation: invalid 0.25s infinite; /* Opera 12+ */
+    animation: invalid 0.25s infinite; /* IE 10+ */
+}
+
+.trAlarmTable:hover td {
+    background-color: #d7e9ff !important;
+    cursor: default;
+}
+
+.trAlarm {
+    border: 1px solid white;
+    border-bottom: 0;
+    border-right: 0;
+    border-left: 0;
+    height: 6vh;
+    cursor: pointer;
+}
+
+.trFooterBlink {
+    -webkit-animation: footerBlink 0.25s infinite;
+}
+
+.trAlarmBlink {
+    /*border: 0px solid black;
+    height:3.3vw;
+    cursor:pointer;*/
+    -webkit-animation: invalid 0.25s infinite; /* Safari 4+ */
+    -moz-animation: invalid 0.25s infinite; /* Fx 5+ */
+    -o-animation: invalid 0.25s infinite; /* Opera 12+ */
+    animation: invalid 0.25s infinite; /* IE 10+ */
+}
+
+.trAlarm:hover {
+    border: 1px solid #092f56 !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+    /*border-top:4px !important;*/
+    /* border: 1px solid #092f56 !important; */
+    /*border-width: 3px 3px 3px 3px !important;*/
+}
+
+@-webkit-keyframes invalid {
+    from {
+        color: white;
+    }
+
+    to {
+        color: black;
+    }
+}
+
+@-moz-keyframes invalid {
+    from {
+        color: white;
+    }
+
+    to {
+        color: black;
+    }
+}
+
+@-o-keyframes invalid {
+    from {
+        color: white;
+    }
+
+    to {
+        color: black;
+    }
+}
+
+@keyframes invalid {
+    from {
+        color: white;
+    }
+
+    to {
+        color: black;
+    }
+}
+
+.trPageAlarmTableBlink {
+    opacity: 1;
+    -webkit-animation: invalid 0.25s infinite; /* Safari 4+ */
+    -moz-animation: invalid 0.25s infinite; /* Fx 5+ */
+    -o-animation: invalid 0.25s infinite; /* Opera 12+ */
+    animation: invalid 0.25s infinite; /* IE 10+ */
+}
+
+/* ************************************ */
+
+.LabelCamViewInfo {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    top: 40%;
+    position: relative
+}
+
+/* ************************************ */
+
+.popover.right .arrow {
+    border-right-color: #818181 !important;
+}
+
+.popover.right .arrow:after {
+    border-right-color: #818181 !important;
+}
+
+*.popover {
+    border: 0px black solid !important;
+    background-color: #818181 !important;
+}
+
+.popover-content {
+    border-color: cyan;
+    background-color: #818181;
+    color: white;
+    font-size: 10px;
+}
+
+.popoverDeviceName {
+    font-family: One;
+    color: white;
+    font-size: 1.6vw;
+    font-weight: normal;
+    white-space: nowrap;
+    text-align: center;
+    min-width: 18vw;
+    text-transform: uppercase;
+}
+
+.popoverAttribName {
+    font-family: One;
+    color: #161616;
+    font-size: 1vw;
+    font-weight: normal;
+    white-space: nowrap;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.popoverAttribValue {
+    font-family: One;
+    color: black;
+    font-size: 0.8vw;
+    font-weight: normal;
+    white-space: nowrap;
+    left: 2vw;
+}
+
+/* ************************************ */
+
+.PopupSiteName {
+    font-family: One;
+    color: #092f56;
+    font-size: 2vw;
+    font-weight: normal;
+    width: 15vw;
+    white-space: nowrap;
+}
+
+.PopupLabel {
+    font-family: One;
+    color: #6d6d6d;
+    font-size: 1.3vw;
+    font-weight: normal;
+    width: 1%;
+    white-space: nowrap;
+}
+
+.PopupLabelCount {
+    font-family: One;
+    color: black;
+    font-size: 1.3vw;
+    font-weight: normal;
+    width: 3vw;
+    overflow: hidden;
+    text-align: center;
+}
+
+.PopupLabelCountAlarm {
+    font-family: One;
+    color: red;
+    font-size: 1.3vw;
+    font-weight: normal;
+    width: 3vw;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* ************************************ */
+
+.areaTitle {
+    font-family: One;
+    color: black;
+    font-size: 1vw;
+    font-weight: normal;
+    white-space: nowrap;
+    background-color: cyan;
+    position: absolute;
+    opacity: 0.8;
+    padding: 3px;
+    margin-left: -3px;
+    margin-top: -3px;
+}
+
+.areaTitleAlarm {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    white-space: nowrap;
+    background-color: red;
+    position: absolute;
+    opacity: 0.8;
+    padding: 3px;
+    margin-left: -3px;
+    margin-top: -3px;
+}
+
+.LabelInfoName {
+    font-family: One;
+    color: white;
+    font-size: 1.6vw;
+    font-weight: normal;
+    white-space: nowrap;
+    margin-left: 0.3vw;
+    text-transform: uppercase;
+    cursor: default
+}
+
+.LabelInfoNameLink {
+    font-family: One;
+    color: white;
+    font-size: 1.6vw;
+    font-weight: normal;
+    white-space: nowrap;
+    margin-left: 0.3vw;
+    text-transform: uppercase;
+}
+
+    .LabelInfoNameLink:hover {
+        font-family: One;
+        color: white;
+        font-size: 1.6vw;
+        font-weight: normal;
+        white-space: nowrap;
+        margin-left: 0.3vw;
+        text-transform: uppercase;
+    }
+
+.LabelInfoNameButton {
+    font-family: One;
+    color: white;
+    font-size: 1.6vw;
+    font-weight: normal;
+    white-space: nowrap;
+    margin-left: 0.3vw;
+    text-transform: uppercase;
+}
+
+    .LabelInfoNameButton:hover {
+        font-family: One;
+        color: red;
+        font-size: 1.6vw;
+        font-weight: normal;
+        white-space: nowrap;
+        margin-left: 0.3vw;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+
+.LabelInfo {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    background-color: transparent;
+    height: 1.5vw;
+    display: inline-block;
+    margin: 0;
+    padding: 0 0.4vw 0vw 0.4vw;
+    border-radius: 0.3vw 0 0 0.3vw;
+    border: 1px solid white;
+    cursor: default;
+}
+
+.LabelInfoCount {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: transparent;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 1vw;
+    border: 1px solid white;
+    border-left: 0;
+    border-radius: 0 0.3vw 0.3vw 0;
+}
+
+.LabelInfoCountLink {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: transparent;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 1vw;
+    border: 1px solid white;
+    border-left: 0;
+    border-radius: 0 0.3vw 0.3vw 0;
+}
+
+    .LabelInfoCountLink:hover {
+        text-decoration: underline;
+    }
+
+.LabelInfoCountAlarmOff {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: darkgreen;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 0.02vw;
+    border-radius: 0 0.3vw 0.3vw 0;
+    border: 1px solid white;
+    border-left: 0;
+}
+
+.LabelInfoCountAlarmOn {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: darkred;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 0.02vw;
+    border-radius: 0 0.3vw 0.3vw 0;
+    border: 1px solid white;
+    border-left: 0;
+}
+
+.LabelInfoCountLinkAlarmOff {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: darkgreen;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 0.02vw;
+    border-radius: 0 0.3vw 0.3vw 0;
+    border: 1px solid white;
+    border-left: 0;
+}
+
+    .LabelInfoCountLinkAlarmOff:hover {
+        text-decoration: underline;
+    }
+
+.LabelInfoCountLinkAlarmOn {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    text-align: center;
+    background-color: darkred;
+    height: 1.5vw;
+    width: 3vw;
+    display: inline-block;
+    margin: 0;
+    margin-right: 0.02vw;
+    border-radius: 0 0.3vw 0.3vw 0;
+    border: 1px solid white;
+    border-left: 0;
+}
+
+    .LabelInfoCountLinkAlarmOn:hover {
+        text-decoration: underline;
+    }
+
+/* ************************************ */
+
+.formTable {
+    border: 1px solid white;
+    border-collapse: separate;
+    border-spacing: 10px;
+    text-align: left;
+    /*RDD*/
+    /*background-color: #BDCEE2;*/
+    /*box-shadow: 2px 2px 2px #999;*/
+}
+
+.loginTable {
+    border: 1px solid #092f56;
+    border-collapse: separate;
+    border-spacing: 10px;
+    text-align: left;
+    padding: 0px;
+    margin: 0px;
+    margin: 0px auto;
+    border: 1px solid rgba(9, 47, 86, .2);
+}
+
+.formTableAttribs {
+    /*border: 1px solid #092f56;*/
+    border-collapse: separate;
+    border-spacing: 10px;
+    text-align: left;
+    /*box-shadow: 2px 2px 2px #999;*/
+}
+
+.formButton {
+    font-family: Arial;
+    color: white;
+    font-size: 1vw;
+    background: #333333;
+    border: solid white 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.formButtonEditPage {
+    font-family: Arial;
+    color: white;
+    font-size: 1vw;
+    background: #333333;
+    border: solid white 1px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.formButtonEditPage:active {
+    color: black;
+    background-color: white;
+}
+
+.formButton:active {
+    color: black;
+    background-color: white;
+}
+
+.formButtonDisabled {
+    font-family: Arial;
+    color: gray !important;
+    font-size: 1vw;
+    background: #333333 !important;
+    border: solid darkgray 1px;
+    text-decoration: none;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+.alarmButton {
+    font-family: Arial;
+    color: black;
+    background-color: transparent;
+    font-size: 1.2vw;
+    border: solid black 2px;
+    text-decoration: none;
+}
+
+.alarmButton:hover {
+    color: white;
+    background: black;
+    text-decoration: none;
+}
+
+.formButtonDate {
+    vertical-align: middle;
+    line-height: 10px;
+    height: 23px;
+    font-family: Arial;
+    color: white;
+    font-size: 1vw;
+    background: #333333;
+    border: solid white 1px;
+    text-decoration: none;
+}
+
+.formButtonDate:active {
+    color: black;
+    background: white;
+    text-decoration: none;
+}
+
+.alertButton {
+    font-family: Arial;
+    color: white;
+    font-size: 1vw;
+    background: red;
+    border: solid white 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+    .alertButton:hover {
+        color: red;
+        background: white;
+        text-decoration: none;
+    }
+
+
+.formLabel {
+    font-family: One;
+    /*RDD*/
+    /*color: white;*/
+    color: white;
+    font-size: 0.8vw;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.formLabelDisabled {
+    font-family: One;
+    color: #676767;
+    font-size: 0.8vw;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.formInput {
+    border: 1px solid transparent;
+    font-family: One;
+    color: white;
+    background-color:#333333;
+    font-size: 0.8vw;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.formInputPageProp {
+    border: 0px solid #092f56;
+    font-family: One;
+    color: black;
+    background-color: #e6e6e6;
+    font-size: 0.8vw;
+    width: 6vw;
+    font-weight: normal;
+    vertical-align: middle;
+    height: 1vw;
+    line-height: 1vw;
+}
+
+.formInput::-ms-clear {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.formInputDisabled {
+    border: 1px solid transparent;
+    font-family: One;
+    background-color: #333333;
+    color: #676767;
+    font-size: 0.8vw;
+    font-weight: normal;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+.formCheckbox {
+    vertical-align: top;
+}
+
+.formCheckboxDisabled {
+    vertical-align: top;
+    filter: brightness(0.5);
+    pointer-events: none;
+}
+
+/* ************************************ */
+
+.Window {
+    position: fixed;
+    border: 3px solid #092f56;
+    padding: 0px 10px 15px 10px;
+    background-color: white;
+    box-shadow: 15px 15px 9px rgba(9,47,38,.2);
+    z-index: 10;
+}
+
+.WindowDark {
+    position: fixed;
+    border: 1px solid black;
+    padding: 0px 10px 15px 10px;
+    background-color: #3d3d3d;
+    box-shadow: 5px 5px 9px rgba(0,0,0,.3);
+    z-index: 10;
+}
+
+.WindowDarkAlarm {
+    position: fixed;
+    border: 1px solid red;
+    padding: 0px 10px 15px 10px;
+    background-color: #3d3d3d;
+    box-shadow: 5px 5px 9px rgba(0,0,0,.3);
+    z-index: 10;
+}
+
+.WindowFullScreen {
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background-color: white;
+    top: 0;
+    left: 0;
+}
+
+.LabelWindowTitle {
+    font-family: One;
+    color: #092f56;
+    font-size: 1.5vw;
+    font-weight: normal;
+    vertical-align: top;
+    text-align: center;
+}
+
+.LabelLogin {
+    font-family: One;
+    color: #092f56;
+    font-size: 1vw;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.LabelTableHeader {
+    font-family: One;
+    color: white;
+    font-size: 1.3vw;
+    font-weight: normal;
+    vertical-align: middle;
+    float: left;
+    margin-left: 0.4vw;
+}
+
+.LabelBig {
+    font-family: One;
+    /*RDD*/
+    color: white;
+    /*color: #092f56;*/
+    font-size: 2vw;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.LabelSmall {
+    font-family: One;
+    color: #092f56;
+    font-size: 0.8vw;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.LabelAlert {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    vertical-align: middle;
+    padding-bottom: 0.5vw;
+}
+
+.LabelAlertInfo {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.LabelAlertHide {
+    font-family: One;
+    color: white;
+    font-size: 1vw;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.LabelAlertHeader {
+    font-family: One;
+    color: red;
+    font-size: 2vw;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.lblPageDisabled {
+    background-color: lightgray;
+    pointer-events: none;
+}
+
+.lblPage {
+}
+
+.AlertHeader {
+    animation: blink 0.5s linear infinite;
+}
+
+@keyframes blink {
+    0% {
+        background-color: #2c2c2c
+    }
+
+    50% {
+        background-color: darkred
+    }
+}
+
+.LabelLoginError {
+    font-family: One;
+    color: red;
+    font-size: 2vw;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.TextBoxLogin {
+    font-family: One;
+    color: #2c2c2c;
+    background: transparent;
+    height: 2vw;
+    font-size: 1vw;
+    font-weight: normal;
+    border-radius: 0.2em;
+    vertical-align: middle;
+    width: 9vw;
+    border: 1px solid #d1d1d1;
+}
+
+.TextBoxLabel {
+    font-family: One;
+    color: #2c2c2c;
+    background: transparent;
+    font-size: 2vw;
+    font-weight: normal;
+    border-radius: 0.2em;
+    vertical-align: middle;
+}
+
+.TextBoxBig {
+    font-family: One;
+    color: #2c2c2c;
+    background: transparent;
+    font-size: 3vw;
+    font-weight: normal;
+    border-radius: 0.2em;
+    vertical-align: middle;
+}
+
+.VerticalTextBig {
+    display: inline-block;
+    overflow: hidden;
+    width: 12vw;
+}
+
+.VerticalTextBig_inner {
+    display: inline-block;
+    white-space: nowrap;
+    transform: translate(0,100%) rotate(-90deg);
+    transform-origin: 0 0;
+    font-size: 10vw;
+    font-family: One;
+    color: #092f56;
+}
+
+    .VerticalTextBig_inner:after {
+        content: "";
+        display: block;
+        margin: -1.1em 0 100%;
+    }
+
+/*RDD*/
+.btnSquare_size_small {
+    width: 20px;
+    height: 20px;
+}
+
+.btnSquare_size_normal {
+    padding-top: 5px;
+    width: 30px;
+    height: 30px;
+}
+
+.btnSquare {
+    background-color: #282828;
+    color: white;
+    border: 2px solid rgba(0,0,0,0);
+}
+
+.btnSquareNoHover {
+    background-color: #282828;
+    color: white;
+    border: 2px solid rgba(0,0,0,0);
+}
+
+.btnSquare:hover {
+    border: 2px solid white;
+    transition: all 1s;
+}
+
+img {
+    -ms-interpolation-mode: bicubic;
+}
+
+div {
+    -ms-interpolation-mode: bicubic;
+}
+
+html {
+    height: 100%;
+}
+
+.markerPage {
+    background: red;
+    /*border: 1px solid black;*/
+    border-radius: 100px;
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    cursor: pointer;
+}
+
+.marker {
+    width: 2vw;
+    height: 2vw;
+    background: red;
+    /*border: 1px solid #aaa;*/
+    border-radius: 100px;
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    margin-left: -1.5vw;
+    margin-top: -1.5vw;
+    box-shadow: 1px 1px 1px #000;
+    cursor: pointer;
+}
+
+.markerBlink {
+    animation: markerBlinker 0.5s linear infinite;
+    -webkit-backface-visibility: hidden;
+}
+
+@keyframes markerBlinker {
+    0% {
+        opacity: 1;
+    }
+
+    49% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.markerSelect:after {
+    content: '';
+    position: absolute;
+    border-radius: 100px;
+    top: -1vw;
+    left: -1vw;
+    bottom: -1vw;
+    right: -1vw;
+    border: 6px cyan solid;
+    opacity: 0.8;
+}
+
+.markerSelect {
+    width: 2vw;
+    height: 2vw;
+    background: red;
+    /*border: 2px solid cyan;*/
+    border-radius: 100px;
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    margin-left: -1.5vw;
+    margin-top: -1.5vw;
+    box-shadow: 1px 1px 1px #bbb;
+}
+
+.markerTree {
+    width: 1.6vw;
+    height: 1.6vw;
+    background: red;
+    background-size: 80%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    display: block;
+    /*margin-left:-1.5vw;*/
+    /*border: 1px solid #aaa;*/
+    border-radius: 6px;
+    left: 1vw;
+}
+
+.fadeIn {
+    opacity: 0;
+    animation-name: fadeInAnim;
+    animation-iteration-count: 1;
+    animation-timing-function: ease-in-out;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.fadeInSvg {
+    opacity: 0;
+    animation-name: fadeInAnim;
+    animation-iteration-count: 1;
+    animation-timing-function: ease-in-out;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0px 1px 0px rgba(0, 0, 0, 1)); /* per aumentare il contrasto */
+}
+
+@keyframes fadeInAnim {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.fadeInSlow {
+    opacity: 0;
+    animation-name: fadeInAnim;
+    animation-iteration-count: 1;
+    animation-timing-function: ease-in-out;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.popMenuTitle {
+    height: 4vh;
+    background-color: #092f56;
+    text-align: center;
+    font-family: One;
+    font-weight: 100;
+    color: white;
+    font-size: 1.3vw;
+    text-transform: uppercase;
+}
+
+.subPlanItem {
+    width: 100%;
+    /*line-height: 1.5em;*/
+    display: block;
+    position: relative;
+    font-family: One;
+    font-size: 1.5vw;
+    color: black;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0px;
+    border-bottom: 1px solid white;
+    font-weight: 100;
+}
+
+.LabelUserName {
+    font-family: One;
+    color: white;
+    font-size: 0.8vw;
+    font-weight: normal;
+    white-space: nowrap;
+    margin-left: 0.3vw;
+    text-transform: uppercase;
+    cursor: default
+}
+
+.imgSiteAlert {
+    animation: blinker 0.5s linear infinite;
+}
+
+@keyframes blinker {
+    100% {
+        opacity: 0;
+    }
+}
+
+.toolboxButton {
+    width: 3vw;
+    height: 3vw;
+    background-color: #2c2c2c;
+    border: 0.5vw solid #2c2c2c;
+    cursor: default;
+}
+
+.toolboxButtonSelected {
+    width: 3vw;
+    height: 3vw;
+    background-color: #1362b2;
+    border: 0.3vw solid #1362b2;
+    cursor: default;
+}
+
+.pageItemSelected {
+    /*border: 2px solid cyan !important;*/
+    background-color: #b3ffff !important;
+}
+
+.divLicenseInfo {
+    color: white;
+    background-color: #ff0000;
+    position: absolute;
+    z-index: 999999;
+    text-align: center;
+    padding: 10px;
+    vertical-align: middle;
+    left: 50%;
+    top: 7%;
+    height: 9.5vh;
+    width: 20vw;
+    font-size: 0.8vw;
+    box-shadow: 2px 2px 2px #919294;
+    opacity: 0.85;
+}
+
+.LabelFullScreenCam {
+    top: 0%;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%, 0);
+    font-size: 1.1vw;
+    text-transform: uppercase;
+    color: white;
+    filter: drop-shadow(0.1vw 0.1vw black);
+    padding: 0.1vh 0.3vw 0.1vh 0.3vw;
+    opacity: 0.6;
+    font-family: "Camera";
+}
+
+.LabelViewCam {
+    top: 0%;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%, 0);
+    font-size: 0.7vw;
+    text-transform: uppercase;
+    color: white;
+    filter: drop-shadow(0.1vw 0.1vw black);
+    padding: 0.1vh 0.3vw 0.1vh 0.3vw;
+    opacity: 0.6;
+    font-family: "Camera";
+}
+
+.labelstyle {
+    all: revert;
+    color: green;
+    font-size: 14px;
+    font-weight: 700;
+    fillColor: none !important;
+    fillOpacity: 0 !important;
+    background-color: none !important;
+    border-color: none;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin: 0px;
+    cursor: none;
+    direction: 'center';
+    interactive: false;
+    fill: false;
+}
+
+.help-content {
+    display: none;
+    background-color: #2B517C;
+    color: white;
+    padding: 5px;
+    border-radius: 5px
+}
+
+.help-content-title {
+    background-color: #2B517C;
+    color: white;
+}
+
+.help-icon {
+    margin-left: 10px;
+}
+
+.help-icon::before {
+    color: white;
+    font-size: 20px;
+}
+

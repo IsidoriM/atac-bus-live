@@ -1,0 +1,117 @@
+using System;
+using System.Web;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using System.Linq;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
+using CallingClasses;
+
+namespace Landscape.Server.Controllers
+{
+    [RoutePrefix("Location")]
+    public class LocationController : ApiController
+    {
+
+        [Authorize(Roles = "Admin, Operator, System")]
+        [HttpGet, Route("LocationAdminGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
+        public HttpResponseMessage LocationAdminGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            string command = core.getUrl($"Location/LocationAdminGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [HttpGet, Route("LocationGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
+        public HttpResponseMessage LocationGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            int RoleID = Global.GetCurrentRoleID(this);
+            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("LocationUserGet")]
+        public HttpResponseMessage LocationUserGetAsync()
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            string command = core.getUrl($"Location/LocationUserGet/{UserID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("LocationInfoGet/{LocationID}/{GetThumbs}")]
+        public HttpResponseMessage LocationInfoGetAsync(int LocationID, int GetThumbs)
+        {
+            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Location/LocationInfoGet/{LocationID.ToString()}/{GetThumbs.ToString()}/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("LocationPlanThumbGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}")]
+        public HttpResponseMessage LocationPlanThumbGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("LocationPlanImageGet/{LocationID}/{SiteID}/{PlanID}")]
+        public HttpResponseMessage LocationPlanImageGetAsync(int LocationID, int SiteID, int PlanID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost, Route("LocationUpd")]
+        public HttpResponseMessage LocationUpdAsync(Location Item)
+        {
+            location acs = new location()
+            {
+                item = Item,
+                UserID = Global.GetCurrentUserID(this),
+                RoleID = Global.GetCurrentRoleID(this),
+                TenantID = Global.GetCurrentTenantID(this),
+            };
+            StringContent parameter = core.Content<location>(acs);
+            string command = core.getUrl("Location/LocationUpd");
+            return bridge.CallPost(command, parameter);
+        }
+
+        [Authorize(Roles = "Admin, Operator, System")]
+        [HttpGet, Route("LocationTenantGet/{LocationID}")]
+        public HttpResponseMessage LocationTenantGetAsync(int LocationID)
+        {
+            string command = core.getUrl($"Location/LocationTenantGet/{LocationID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet, Route("LocationDel/{LocationID}")]
+        public HttpResponseMessage LocationDelAsync(int LocationID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            int RoleID = Global.GetCurrentRoleID(this);
+            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
+    }
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configPatrol.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TEXT_MAX</Name>
+          <Text>The maximum text length has been exceeded</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Enter the patrol name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_ELEMENTS</Name>
+          <Text>Enter the duration number of seconds of the element</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_NOT_VALID</Name>
+          <Text>Duration not valid</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_MIN</Name>
+          <Text>The minimun duration is 4 second</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CAM</Name>
+          <Text>Video camera</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VIEW</Name>
+          <Text>View</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

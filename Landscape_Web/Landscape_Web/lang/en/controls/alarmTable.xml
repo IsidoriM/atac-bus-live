@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>alarmTable.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MGR_ALARMS</Name>
+          <Text>Manage alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MGR_CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PROCEDURE</Name>
+          <Text>The alarm is associated with a procedure, it is therefore necessary to create a ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE_CONFIRM</Name>
+          <Text>Do you want to close the selected alarm?</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TITLE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEV_ALARMS</Name>
+          <Text>device alarms</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOC_ALARMS</Name>
+          <Text>local alarms</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE_ALARMS</Name>
+          <Text>site alarms</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITES_ALARMS</Name>
+          <Text>sites alarms</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

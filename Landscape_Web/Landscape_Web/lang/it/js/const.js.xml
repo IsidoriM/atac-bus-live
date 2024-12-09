@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>const.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>calendarLanguage</Name>
+          <Text>it</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>datePickerLanguage</Name>
+          <Text>it</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>dateFormatString</Name>
+          <Text>dd/MM/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>dateFormatNumericString</Name>
+          <Text>dd/mm/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>dateTimeFormatString</Name>
+          <Text>dd/MM/yyyy HH:mm:ss</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>smallDateTimeFormatString</Name>
+          <Text>dd/MM HH:mm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>timeFormatString</Name>
+          <Text>HH:mm:ss</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>selCaption</Name>
+          <Text>...seleziona..</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>selCaptionOptional</Name>
+          <Text>(nessuno)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>selCaptionAll</Name>
+          <Text>(tutti)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgDataUpdated</Name>
+          <Text>DATI AGGIORNATI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgDataUpdateError</Name>
+          <Text>SI E' VERIFICATO UN ERRORE</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgItemDeleteConfirm</Name>
+          <Text>Confermare  l'eliminazione dell'elemento selezionato?</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgItemFind</Name>
+          <Text><![CDATA[Inserire il nome dell'elemento da trovare.<br/>Annulla per visualizzarli tutti.]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgItemNotFound</Name>
+          <Text>Nessun elemento trovato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgSendCommandError</Name>
+          <Text>Si è verificato un errore nell'invio del comando</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCommandFails</Name>
+          <Text>Impossibile inviare il comando. Associare il dispositivo ad una PML.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCommandUnsent</Name>
+          <Text>COMANDO NON ESEGUITO</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgSignalRFailed</Name>
+          <Text>Connessione a SignalR fallita</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgNoDevicePage</Name>
+          <Text>Il dispositivo non è associato a nessuna pagina di configurazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgNoStreaming</Name>
+          <Text>Lo streaming non è al momento disponibile su questo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockButton</Name>
+          <Text><![CDATA[&nbsp;SBLOCCA]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockLogin</Name>
+          <Text>LOGIN</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockUsername</Name>
+          <Text>USERNAME</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockPassword</Name>
+          <Text>PASSWORD</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockDone</Name>
+          <Text>Postazione sbloccata</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgUnlockFailed</Name>
+          <Text>PASSWORD NON VALIDA</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>PRIORITY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PRIORITY_1</Name>
+          <Text>In manutenzione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_2</Name>
+          <Text>Allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_3</Name>
+          <Text>Disconnesso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_4</Name>
+          <Text>Avaria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_5</Name>
+          <Text>Rilevante</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_6</Name>
+          <Text>Connesso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY_7</Name>
+          <Text>Info</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>MONTH</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MONTH_1</Name>
+          <Text>Gennaio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_2</Name>
+          <Text>Febbraio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_3</Name>
+          <Text>Marzo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_4</Name>
+          <Text>Aprile</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_5</Name>
+          <Text>Maggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_6</Name>
+          <Text>Giugno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_7</Name>
+          <Text>Luglio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_8</Name>
+          <Text>Agosto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_9</Name>
+          <Text>Settembre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_10</Name>
+          <Text>Ottobre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_11</Name>
+          <Text>Novembre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH_12</Name>
+          <Text>Dicembre</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>WEEK</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DAY_0</Name>
+          <Text>Domenica</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_1</Name>
+          <Text>Lunedì</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_2</Name>
+          <Text>Martedì</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_3</Name>
+          <Text>Mercoledì</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_4</Name>
+          <Text>Giovedì</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_5</Name>
+          <Text>Venerdì</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY_6</Name>
+          <Text>Sabato</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ROLE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ADMIN</Name>
+          <Text>Amministratore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OPERATOR</Name>
+          <Text>Operatore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>READ_ONLY</Name>
+          <Text>Sola lettura</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SYSTEM</Name>
+          <Text>Sistema</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TECH</Name>
+          <Text>Tecnico</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>CAM_MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>msgCamViewConnecting</Name>
+          <Text>Connessione in corso...</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrOffline</Name>
+          <Text>Videocamera offline</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrInvalidUrl</Name>
+          <Text>L'URL della videocamera impostato non è valido</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrDenied</Name>
+          <Text>Accesso alla videocamera negato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrGeneric</Name>
+          <Text>Errore interno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrParams</Name>
+          <Text>Parametri non validi: verificare la configurazione del dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>msgCamViewErrOutdated</Name>
+          <Text></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TEMPL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ticketLabelsTitle</Name>
+          <Text>Etichette disponibili:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>procLabelsTitle</Name>
+          <Text>Etichette disponibili:</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>skedJob.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ALREDY_PRESENT</Name>
+          <Text>Questa combinazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_COMMAND</Name>
+          <Text>Selezionare un comando</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEVICE</Name>
+          <Text>Selezionare un dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PROGRAM</Name>
+          <Text>Selezionare il programma da eseguire</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INSERT_PROGRAM_NAME</Name>
+          <Text>Inserire il nome del programma</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

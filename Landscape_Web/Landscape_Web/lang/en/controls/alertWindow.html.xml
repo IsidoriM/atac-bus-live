@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>alertWindow.html</FileName>
+  <Groups>
+      <LangGroup>
+        <Name>ALERT</Name>
+        <Labels>
+          <LangLabel>
+            <Name>TITLE</Name>
+            <Text>PROCEDURE</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>PROC</Name>
+            <Text>The action can only be performed after completing the following procedure:</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>CONFIRM</Name>
+            <Text>CONFIRM</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>ALERTS</Name>
+            <Text>Alerts</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>RUN_PROC</Name>
+            <Text>There is a procedure to follow
+            </Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>HIDE</Name>
+            <Text>Do not show anymore</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>CHECK_PROC</Name>
+            <Text>To continue you must perform all the actions of the procedure.</Text>
+          </LangLabel>
+          <LangLabel>
+            <Name>DEL</Name>
+            <Text>Delete</Text>
+          </LangLabel>
+        </Labels>
+        
+    </LangGroup>
+  </Groups>
+</LangFile>

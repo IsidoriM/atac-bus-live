@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>AccessControlPerson.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Persons</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT_LOCK_PERSON</Name>
+          <Text>Personal data can only be modified by this tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT_LOCK_BADGE</Name>
+          <Text>Badge data can only be modified by this tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLASS_LOCK_BADGE</Name>
+          <Text>You are not authorized to manage the badges of this category</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LASTNAME</Name>
+          <Text>Lastname</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FIND_BADGE</Name>
+          <Text>Find by badge code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REGISTRY</Name>
+          <Text>Registry</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>KEY</Name>
+          <Text>Key</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS</Name>
+          <Text>Accesses</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BIRTH_DATE</Name>
+          <Text>Birth date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BIRTH_PLACE</Name>
+          <Text>Birth place</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FISCAL_CODE</Name>
+          <Text>Fiscal code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DOCUMENT_NUMBER</Name>
+          <Text>Document N.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOTE</Name>
+          <Text>Note</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMAIL</Name>
+          <Text>Email</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PHONE</Name>
+          <Text>Phone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_ASSIGNED</Name>
+          <Text>Assigned</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_CODE</Name>
+          <Text>Code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_DATE_START</Name>
+          <Text>Validity start</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_DATE_END</Name>
+          <Text>Validity end</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_DATE_TIME_START</Name>
+          <Text>Hours</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_DATE_TIME_END</Name>
+          <Text>Hours</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_REVAL</Name>
+          <Text>Revalidation hours</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_ACTIVE</Name>
+          <Text>Enabled</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_OFFLINE</Name>
+          <Text>Active if offline</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_CATEGORY</Name>
+          <Text>Categories</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_GROUP</Name>
+          <Text>Zones</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>BADGE_CODE_LF</Name>
+			  <Text>Code LF</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BADGE_CLASS</Name>
+			  <Text>Classification</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BADGE_SN</Name>
+			  <Text>Nic</Text>
+		  </LangLabel>
+		  <LangLabel>
+          <Name>ACCESS_DATA</Name>
+          <Text>Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_TYPE</Name>
+          <Text>Event</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_CODE</Name>
+          <Text>Code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_GATE</Name>
+          <Text>Gate</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PENDINGS_TITLE</Name>
+          <Text>Has pending updates</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USERCODE</Name>
+          <Text>Type Document</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_BADGE</Name>
+          <Text>Select a key assigned to the user</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>COMPANY</Name>
+			  <Text>Company</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_WORK_DATE</Name>
+			  <Text>Start date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_WORK_DATE</Name>
+			  <Text>End date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE</Name>
+			  <Text>Role</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_DATE</Name>
+			  <Text>Start date</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_DATE</Name>
+			  <Text>End date</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>TOKEN</Name>
+			  <Text>Send Invite</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_SEND</Name>
+			  <Text>Send</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_IMPORT</Name>
+			  <Text>Import</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Total</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_PDF</Name>
+			  <Text>Export to PDF file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_CSV</Name>
+			  <Text>Export to CSV file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_XLS</Name>
+			  <Text>Export to XLS file</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV</Name>
+			  <Text>choose csv file to import </Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

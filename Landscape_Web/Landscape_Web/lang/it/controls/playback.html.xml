@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>playback.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>PLAY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NOT_FOUND</Name>
+          <Text>Registrazione video non ancora disponibile, riprovare più tardi.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>REGISTRAZIONI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE</Name>
+          <Text>Chiudi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>PLAYBACK ALLARME N.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>Allarmi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UNSUPPORTED</Name>
+          <Text>Questo browser non supporta il TAG VIDEO.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

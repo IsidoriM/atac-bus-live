@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>page.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MENU_LEFT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEVICES</Name>
+          <Text>DEVICES</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_DEVICES</Name>
+          <Text>Show devices</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_EVENTS</Name>
+          <Text>Show events</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ALIGN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>RIGHT</Name>
+          <Text>Right</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LEFT</Name>
+          <Text>Left</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOP</Name>
+          <Text>Top</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BOTTOM</Name>
+          <Text>Bottom</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MIDDLE</Name>
+          <Text>Middle</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SOURCE</Name>
+          <Text>Source:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL</Name>
+          <Text>S/N:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UNASSIGNED</Name>
+          <Text><![CDATA[Stato: <strong>Not assigned</strong>]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_DEVICES</Name>
+          <Text>Show Devices >></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_TAGS</Name>
+          <Text>Show TAGs >></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_DEVICE_TYPES</Name>
+          <Text>Show Device Types >></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>INSERT_NEW_VALUE</Name>
+          <Text>Enter the new value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NEW_VALUE</Name>
+          <Text>Select the new value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VALUE_INVALID</Name>
+          <Text>Invalid value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PERCENT_PX</Name>
+          <Text>For positioning, the 'Position X' and 'Position Y' properties must be expressed in % or px.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PARENT</Name>
+          <Text>Move the cursor to the parent object and click to confirm</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TOOL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COMMAND</Name>
+          <Text>Command</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMAGE</Name>
+          <Text>Image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MARKER</Name>
+          <Text>Marker</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LABEL</Name>
+          <Text>Label</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PANEL</Name>
+          <Text>Panel</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENTS</Name>
+          <Text>Events</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GAUGE_1</Name>
+          <Text>Gauge</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GAUGE_2</Name>
+          <Text>Gauge</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STAT</Name>
+          <Text>Stat</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STAFF</Name>
+          <Text>Staff</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PROP</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PROP_X</Name>
+          <Text>Position X</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_Y</Name>
+          <Text>Position Y</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_WIDTH</Name>
+          <Text>Width</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_HEIGHT</Name>
+          <Text>Height</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TEXT</Name>
+          <Text>Text</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_PADDING</Name>
+          <Text>Padding</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TEXT_SIZE</Name>
+          <Text>Text size</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_TYPEID</Name>
+          <Text>Command</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_DEVID</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_PARAMS</Name>
+          <Text>Parameters</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_COLOR</Name>
+          <Text>Text color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BGCOLOR</Name>
+          <Text>Bg color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_IMG_SRC</Name>
+          <Text>Image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_HALIGN</Name>
+          <Text>Align X</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_VALIGN</Name>
+          <Text>Align Y</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_SIZE</Name>
+          <Text>Border size</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_COLOR</Name>
+          <Text>Border color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORDERS</Name>
+          <Text>Borders</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_RADIO</Name>
+          <Text>Border radius</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_ATTRID</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_ZINDEX</Name>
+          <Text>Overlap</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_DEV_TYPEID</Name>
+          <Text>Clone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_DEV_PARENT_TYPEID</Name>
+          <Text>Clone (child)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CLONE_POS_X</Name>
+          <Text>Clone Pos. X</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CLONE_POS_Y</Name>
+          <Text>Clone Pos. Y</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BKG_IMG_SRC</Name>
+          <Text>Bg image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_WRAP_TEXT</Name>
+          <Text>Paragraph</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_DEVID</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_POPOVER</Name>
+          <Text>Pop-over</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_MAX_ROWS</Name>
+          <Text>Max rows</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_CHILD</Name>
+          <Text>Include children</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_ATTRIBS</Name>
+          <Text>Attributes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_LINE_HEIGHT</Name>
+          <Text>Rows height</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_IMG_SIZE</Name>
+          <Text>Icon size</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_LINE_SPACE</Name>
+          <Text>Row border</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_MIN</Name>
+          <Text>Min value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_MAX</Name>
+          <Text>Max value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_LABELS</Name>
+          <Text>Labels</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_COLORS</Name>
+          <Text>Colors</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_TKCOLOR</Name>
+          <Text>Line color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_VALCOLOR</Name>
+          <Text>Value color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_COLORS</Name>
+          <Text>Colors</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_THICK</Name>
+          <Text>Thickness</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_DECIMALS</Name>
+          <Text>Decim. Digits</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_POINTER</Name>
+          <Text>Pointer</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_DONUT</Name>
+          <Text>Circular</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_SYMBOL</Name>
+          <Text>Symbol</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_CONFIRM</Name>
+          <Text>Confirm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_HIDE</Name>
+          <Text>Hide</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_UPD_CMD_TYPEID</Name>
+          <Text>Command SET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_RELOAD_PAGE</Name>
+          <Text>Reload SET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_CHILD</Name>
+          <Text>Include children</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_TIME</Name>
+          <Text>Time</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_LEGEND</Name>
+          <Text>Legend</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_CLICK</Name>
+          <Text>Clickable</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TITLE</Name>
+          <Text>Title</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_NEXT</Name>
+          <Text>Next</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_PREV</Name>
+          <Text>Previous</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_SAME_MODEL</Name>
+          <Text>Same model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_PLAN</Name>
+          <Text>Plan</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_LEVELS</Name>
+          <Text>Notifications</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STF_MAX_TIME</Name>
+          <Text>Max time</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STF_UPD_TIME</Name>
+          <Text>time</Text>
+        </LangLabel>
+        <LangLabel>
+            <Name>PROP_LOC</Name>
+            <Text>Location link</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>PROP_VERT_TEXT</Name>
+			<Text>Vertical text</Text>
+		</LangLabel>
+      </Labels>
+    </LangGroup>
+	  
+
+    <LangGroup>
+      <Name>PROP_DESCR</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PROP_X</Name>
+          <Text><![CDATA[<strong>Position X</strong><br/>Horizontal position element. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_Y</Name>
+          <Text><![CDATA[<strong>Position Y</strong><br/>Vertical position of the element. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_WIDTH</Name>
+          <Text><![CDATA[<strong>Width</strong><br/>Width of the element. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_HEIGHT</Name>
+          <Text><![CDATA[<strong>Height</strong><br/>Height of the element. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TEXT</Name>
+          <Text><![CDATA[<strong>Text</strong><br/>Text displayed inside the element. Device name: [TagName] or @DevName, Attribute: %a]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_PADDING</Name>
+          <Text><![CDATA[<strong>Padding</strong><br/>Internal spacing of the element. Enter a numerical value with px, vw]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TEXT_SIZE</Name>
+          <Text><![CDATA[<strong>Text size</strong><br/>Size of the displayed text. Enter a numerical value with units vw, em, px. Empty for autofit.]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_TYPEID</Name>
+          <Text><![CDATA[<strong>Command</strong><br/>Command that is executed at the click of the button]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_DEVID</Name>
+          <Text><![CDATA[<strong>Device</strong><br/>Device associated with the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_PARAMS</Name>
+          <Text><![CDATA[<strong>Parameters</strong><br/>String command parameters (optional)]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_COLOR</Name>
+          <Text><![CDATA[<strong>Text color</strong><br/>Color of the text of the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BGCOLOR</Name>
+          <Text><![CDATA[<strong>Bg color</strong><br/>Background color of the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_IMG_SRC</Name>
+          <Text><![CDATA[<strong>Image</strong><br/>Picture displayed by the item]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_HALIGN</Name>
+          <Text><![CDATA[<strong>Align X</strong><br/>Horizontal alignment of the text inside the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_VALIGN</Name>
+          <Text><![CDATA[<strong>Align Y</strong><br/>Vertical alignment of the text inside the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_SIZE</Name>
+          <Text><![CDATA[<strong>Border</strong><br/>Dimension of the edge of the element. Enter a numeric value with vw or px units]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_COLOR</Name>
+          <Text><![CDATA[<strong>Border color</strong><br/>Color of the edge of the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORDERS</Name>
+          <Text><![CDATA[<strong>Borders</strong><br/>Visible edges of the element. (Upper, Lower, Left, Right)]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BORD_RADIO</Name>
+          <Text><![CDATA[<strong>Border radious</strong><br/>Edge rounding value. Enter a numerical value with px, vw]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_ATTRID</Name>
+          <Text><![CDATA[<strong>Attribute</strong><br/>Attribute associated with the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_ZINDEX</Name>
+          <Text><![CDATA[<strong>Overlap</strong><br/>Overlap with respect to the other elements]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_DEV_TYPEID</Name>
+          <Text><![CDATA[<strong>Clone</strong><br/>Generate an element for each device of the type or tag selected]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CLONE_POS_X</Name>
+          <Text><![CDATA[<strong>Clone Pos. X</strong><br/>X position of the clone with respect to the previous element. Enter a numerical value without units]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CLONE_POS_Y</Name>
+          <Text><![CDATA[<strong>Clone Pos. Y</strong><br/>Position Y of the clone with respect to the previous element. Enter a numerical value without units]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_BKG_IMG_SRC</Name>
+          <Text><![CDATA[<strong>Bg image</strong><br/>Background image of the element. If smaller than the element will be repeated]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_WRAP_TEXT</Name>
+          <Text><![CDATA[<strong>Paragraph</strong><br/>If active, allows text to occupy multiple lines]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_DEVID</Name>
+          <Text><![CDATA[<strong>Device</strong><br/>Device associated with the marker]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_POPOVER</Name>
+          <Text><![CDATA[<strong>Pop-over</strong><br/>Show device details by placing the mouse over the marker]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_MAX_ROWS</Name>
+          <Text><![CDATA[<strong>Max rows</strong><br/>View only the latest n. events]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_CHILD</Name>
+          <Text><![CDATA[<strong>Include children</strong><br/>Include child device events]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_ATTRIBS</Name>
+          <Text><![CDATA[<strong>Attributes</strong><br/>View events related to these attributes]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_LINE_HEIGHT</Name>
+          <Text><![CDATA[<strong>Row height</strong><br/>Height of the table rows. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_IMG_SIZE</Name>
+          <Text><![CDATA[<strong>Icon size</strong><br/>Height of the table rows. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_EVT_LINE_SPACE</Name>
+          <Text><![CDATA[<strong>Row border</strong><br/>Distance between one line and the next. Enter a numerical value with unit %, vw, px]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_MIN</Name>
+          <Text><![CDATA[<strong>Min value</strong><br/>Minimum value of the scale of the meter]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_MAX</Name>
+          <Text><![CDATA[<strong>Max value</strong><br/>Maximum value of the scale of the meter]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_LABELS</Name>
+          <Text><![CDATA[<strong>Labels</strong><br/>Text displayed in the scale of the meter. Example: 0,50,100]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_COLORS</Name>
+          <Text><![CDATA[<strong>Colors</strong><br/>Colors of the scale of values. Eg.: [{ from: 0, to: 50, color: \'#aabbcc\' },{ from: 50, to: 100, color: \'red\' }]]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_TKCOLOR</Name>
+          <Text><![CDATA[<strong>Line color</strong><br/>Color of the lines]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU_VALCOLOR</Name>
+          <Text><![CDATA[<strong>Value color</strong><br/>Color of the text containing the value]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_COLORS</Name>
+          <Text><![CDATA[<strong>Colors</strong><br/>Colors of the scale of values. Eg.: [\"#a9d70b\", \"#F27C07\",  \"#ff0000\"]]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_THICK</Name>
+          <Text><![CDATA[<strong>Thickness</strong><br/>Decimal value (from 0 to 1) indicating the thickness of the displayed arc]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_DECIMALS</Name>
+          <Text><![CDATA[<strong>Decimal digits</strong><br/>Number of decimals to display]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_POINTER</Name>
+          <Text><![CDATA[<strong>Pointer</strong><br/>Displays the arrow indicator]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_DONUT</Name>
+          <Text><![CDATA[<strong>Circular</strong><br/>Shows the entire circumference of the element]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GAU2_SYMBOL</Name>
+          <Text><![CDATA[<strong>Symbol</strong><br/>Symbol of the displayed value]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_CONFIRM</Name>
+          <Text><![CDATA[<strong>Confirm</strong><br/>Confirmation message for sending the command]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_HIDE</Name>
+          <Text><![CDATA[<strong>Hide</strong><br/>Displays the object upon occurrence of the set condition]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_UPD_CMD_TYPEID</Name>
+          <Text><![CDATA[<strong>Command SET</strong><br/>Command to communicate the variation of the attribute to the PML]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_CMD_RELOAD_PAGE</Name>
+          <Text><![CDATA[<strong>Reload SET</strong><br/>Reload the page after executing the SET command]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_CHILD</Name>
+          <Text><![CDATA[<strong>Include children</strong><br/>Includes child devices in the graph]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_TIME</Name>
+          <Text><![CDATA[<strong>Time</strong><br/>Graph update time in seconds]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STS_LEGEND</Name>
+          <Text><![CDATA[<strong>Legend</strong><br/>Includes the chart legend]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_CLICK</Name>
+          <Text><![CDATA[<strong>Clickable</strong><br/>Allows to access the device page]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_TITLE</Name>
+          <Text><![CDATA[<strong>Title</strong><br/>Tool-tip text]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_NEXT</Name>
+          <Text><![CDATA[<strong>Next</strong><br/>By clicking on the object you access the next device]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_PREV</Name>
+          <Text><![CDATA[<strong>Previous</strong><br/>By clicking on the object you access the previous device]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_GO_SAME_MODEL</Name>
+          <Text><![CDATA[<strong>Same model</strong><br/>Indicates that the previous or next device must be of the same model as the current device]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_MRK_PLAN</Name>
+          <Text><![CDATA[<strong>Plan</strong><br/>By clicking on the object you access the plan of the device]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_LEVELS</Name>
+          <Text><![CDATA[<strong>Notifications</strong><br/>Clicking on the object you will see the window to set the notification levels of the device (including children)]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STF_MAX_TIME</Name>
+          <Text><![CDATA[<strong>Max time</strong><br/>Maximum retention of the events (seconds)]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROP_STF_UPD_TIME</Name>
+          <Text><![CDATA[<strong>Time</strong><br/>Time in seconds to update the list]]></Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>PROP_LOC</Name>
+			<Text><![CDATA[<strong>Location link</strong><br/>Clicking on the object you access on a specific location: @IDLoc<ID> @ParentLoc, @PrevLoc, @NextLoc]]></Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>PROP_VERT_TEXT</Name>
+			<Text><![CDATA[<strong>Vertical text</strong><br/>Displays the label text vertically]]></Text>
+		</LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

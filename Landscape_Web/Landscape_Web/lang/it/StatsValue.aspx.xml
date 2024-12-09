@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>StatsValue.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>SENSORI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Non presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Inizio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>Fine</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GROUP</Name>
+          <Text>Raggruppamento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FUNCTION</Name>
+          <Text>Funzione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REAL_VALUES</Name>
+          <Text>Valori effettivi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADD_CHILD</Name>
+          <Text>Includi figli</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VAL_MIN</Name>
+          <Text>Valore minimo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VAL_MAX</Name>
+          <Text>Valore massimo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Esporta in formato PDF</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Esporta in formato Csv</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Esporta in formato Xls</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Giorno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Mese</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Anno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VALUE</Name>
+          <Text>Valore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT_COUNT</Name>
+          <Text>N. eventi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION</Name>
+          <Text>Durata (minuti)</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TIME</Name>
+      <Labels>
+        <LangLabel>
+          <Name>HOUR</Name>
+          <Text>Ore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MINUTE</Name>
+          <Text>Minuti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Giorno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WEEK</Name>
+          <Text>Settimana</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Mese</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Anno</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>CONFIG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>IMPOSTAZIONI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISPLAY_AS</Name>
+          <Text>VISUALIZZA COME:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_TEXT</Name>
+          <Text>Alfanumerico risultati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_GRAPH</Name>
+          <Text>Grafico andamento</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_DISTRIB</Name>
+          <Text>Grafico distribuzione</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>N. elementi:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>PARAMETRI DI RICERCA</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>SENSORI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VALUE</Name>
+          <Text>Valore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FUNC_VAL</Name>
+          <Text>Valore effettivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FUNC_AVG</Name>
+          <Text>Valore medio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FUNC_MIN</Name>
+          <Text>Valore minimo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FUNC_MAX</Name>
+          <Text>Valore massimo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+   
+  </Groups>
+</LangFile>

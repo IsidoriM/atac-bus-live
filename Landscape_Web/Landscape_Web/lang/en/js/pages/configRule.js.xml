@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configRule.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Enter the name of the rule</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Select the device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>Select the attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CONDITION</Name>
+          <Text>Select the condition</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Select the status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TEXT</Name>
+          <Text>Enter the text</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_INT</Name>
+          <Text>Enter an integer value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DECIMAL</Name>
+          <Text>Enter a decimal value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ACTION</Name>
+          <Text>Select the type of action</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Enter a decimal value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Enter a decimal value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_COMMAND</Name>
+          <Text>Enter a decimal value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>EXIST_CONNECT</Name>
+			  <Text>Impossible delete, delete all connected actions and conditions before</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

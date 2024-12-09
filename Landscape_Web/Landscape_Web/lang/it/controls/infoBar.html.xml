@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>infoBar.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BAR</Name>
+      <Labels>
+        <LangLabel>
+          <Name>APP</Name>
+          <Text>Apparati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SENSORS</Name>
+          <Text>Sensori</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>AREAS</Name>
+          <Text>Aree</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>Allarmi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

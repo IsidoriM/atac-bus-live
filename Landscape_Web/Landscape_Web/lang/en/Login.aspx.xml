@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Login.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FORM</Name>
+      <Labels>
+        <LangLabel>
+          <Name>WELCOME</Name>
+          <Text>Welcome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>LOGIN</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USERNAME</Name>
+          <Text>Username</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PASSWORD</Name>
+          <Text>Password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SIGN_IN</Name>
+          <Text>Sign In</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ENTER_USERNAME</Name>
+          <Text>enter username</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_PASSWORD</Name>
+          <Text>enter password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_DENIED</Name>
+          <Text>access denied</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERVER_OFFLINE</Name>
+          <Text>server unreachable</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>APP_UPDATED</Name>
+          <Text><![CDATA[The application has been updated,<br/>please enter your credentials]]></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

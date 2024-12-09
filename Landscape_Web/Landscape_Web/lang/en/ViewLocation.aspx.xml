@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ViewLocation.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEVICES</Name>
+          <Text>DEVICES</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_DEVICES</Name>
+          <Text>Show devices</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISPLAY</Name>
+          <Text>Display</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATIONS</Name>
+          <Text>LOCATIONS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCAL_ALARMS</Name>
+          <Text>LOCAL ALARMS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALL</Name>
+          <Text>All</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

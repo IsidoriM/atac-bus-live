@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35431.28
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Web", "Landscape_Web\Landscape.Web.csproj", "{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{AF7D570A-5994-44AA-A2BE-A7B200F30B0B} = {AF7D570A-5994-44AA-A2BE-A7B200F30B0B}
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{6532E752-70C3-4AEE-BEE7-EDF2212D876F}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\NuGet.Config = .nuget\NuGet.Config
+		.nuget\NuGet.exe = .nuget\NuGet.exe
+		.nuget\NuGet.targets = .nuget\NuGet.targets
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.LanguageModule", "Landscape.LanguageModule\Landscape.LanguageModule.csproj", "{AF7D570A-5994-44AA-A2BE-A7B200F30B0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.LanguageLib", "Landscape.LanguageLib\Landscape.LanguageLib.csproj", "{A61C06AB-90BB-40B5-BC9A-3781ADD169FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Client", "..\Condivisi\Landscape_Client\Landscape.Client.csproj", "{F9B94F7D-B75C-46BF-9032-B1D564BC7709}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.DB", "..\Condivisi\Landscape_DB\Landscape.DB\Landscape.DB.csproj", "{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF7D570A-5994-44AA-A2BE-A7B200F30B0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF7D570A-5994-44AA-A2BE-A7B200F30B0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF7D570A-5994-44AA-A2BE-A7B200F30B0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF7D570A-5994-44AA-A2BE-A7B200F30B0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A61C06AB-90BB-40B5-BC9A-3781ADD169FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A61C06AB-90BB-40B5-BC9A-3781ADD169FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A61C06AB-90BB-40B5-BC9A-3781ADD169FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A61C06AB-90BB-40B5-BC9A-3781ADD169FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9B94F7D-B75C-46BF-9032-B1D564BC7709}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9B94F7D-B75C-46BF-9032-B1D564BC7709}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9B94F7D-B75C-46BF-9032-B1D564BC7709}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9B94F7D-B75C-46BF-9032-B1D564BC7709}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A6EEE728-EFA5-4E6F-A8B6-A443330C3C0E}
+	EndGlobalSection
+EndGlobal

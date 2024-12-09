@@ -1,0 +1,155 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Main.master.cs" Inherits="Landscape.Web.Main" %>
+
+    <!DOCTYPE html>
+
+    <html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+        <meta name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"/>
+
+    <title>ONE</title>
+    
+    <style type="text/css">
+    html, body{
+        height:100%;
+        width:100%;
+        padding:0;
+        margin:0;
+        font-family: "One";
+        background-color:#333333 !important
+    }
+    td{
+       padding-top:0;
+       padding-left:0;
+       padding-right:0;
+       padding-bottom:0.01em;
+       /* for IE 11: td{padding:0} or padding-bottom:0 */
+    }
+    </style>
+
+    <link rel="shortcut icon" type="images/x-icon" href="img/favicon.ico?v=<%=Application["Version"].ToString()%>"/>
+
+    <% #if DEBUG %>
+        <link rel="stylesheet" href="css/fixedHeader.css?v=<%=Application["Version"].ToString()%>"/>
+        <link rel="stylesheet" href="css/loader.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/jsDraw2DX.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link rel="stylesheet" href="css/jquery-ui.min.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/jquery-3.1.1.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/jquery-ui.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/jquery.ui.touch-punch.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/jquery.cookie.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/screenfull.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/chart.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/gauge.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/raphael-2.1.4.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/justgage.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/page.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link href="css/jquery.sceditor.default.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <script type="text/javascript" src="js/jquery.sceditor.bbcode.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/date.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link rel="stylesheet" href="css/bootstrap-datepicker3.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/bootstrap-datepicker.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/bootstrap-datepicker.it.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/soundjs-0.6.2.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/knockout-3.4.2.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/knockout.mapping.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/knockout.mapper.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/knockout.autocomplete.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link href="css/knockout.contextmenu.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <script type="text/javascript" src="js/knockout.contextmenu.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/const.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/koPaging.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/jquery.signalr-2.2.2.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/utils.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link href="css/tab.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <link href="css/dropDown.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <script type="text/javascript" src="js/dropDownMenu.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link href="css/Main.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <link href="css/tooltip.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <link href="css/ol.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <link rel="stylesheet" href="css/DropDownMenu.css?v=<%=Application["Version"].ToString()%>"/>
+        <link href="css/dataTable.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+        <script type="text/javascript" src="js/ol.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link rel="stylesheet" href="css/spectrum.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/spectrum.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link rel="stylesheet" href="css/bootstrap.min.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/bootstrap.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/bootbox.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/alert.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/jquery.mousewheel.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/olNS.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/hammer.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/zingtouch.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/tableHeadFixer.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/textFit.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <link rel="stylesheet" href="css/tree.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="js/tree.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="js/main.js?v=<%=Application["Version"].ToString()%>"></script>
+
+    <% #else %>
+
+        <link rel="stylesheet" href="dist/landscape.min.css?v=<%=Application["Version"].ToString()%>"/>
+        <script type="text/javascript" src="dist/libs.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="dist/const.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="dist/utils.min.js?v=<%=Application["Version"].ToString()%>"></script>
+        <script type="text/javascript" src="dist/main.min.js?v=<%=Application["Version"].ToString()%>"></script>
+
+    <% #endif %>
+    
+</head>
+
+<body>
+
+     <script type="text/javascript">
+
+            <% if (Session["VARS"]!=null) {%>
+            _vars = _js('<%=Newtonsoft.Json.JsonConvert.SerializeObject((Landscape.Web.SessionVariables)Session["VARS"])%>');
+         <%}%>
+
+         $.cookie("Version", "<%=Application["Version"].ToString()%>");
+
+    </script>
+
+    <form id="form1" runat="server" style="height:100%">
+
+        <asp:ScriptManager ID="ScriptManagerMain" runat="server" EnablePageMethods="true"/>
+        
+        <div id="divAlertsContainer"></div>
+        <div id="divPlaybackContainer"></div>
+
+        <table id="tblMain" border="0" style="width:100%;height:100%;padding:0px;margin:0px;border-collapse:collapse;overflow:hidden" >
+            <tr id="trMainHeader" style="height:0%;background-color:#092f56; border-bottom: 1px solid #1b1b1b">
+                <td style="width:0%;text-align:center; visibility:collapse"></td>
+                <td></td>
+                <td style="width:0"></td>
+            </tr>
+            <tr>
+                <td id="tdMainLeft" style="vertical-align:top;height:100%;overflow:hidden; position:relative; background-color:#f6f6f6">
+                    <asp:ContentPlaceHolder ID="LeftPanel" runat="server"/>
+                </td>
+                <td id="tdMainContent" style="border-left: 0px solid #d5d3d3; border-right: 0px solid #d5d3d3;height:100%;width:100%">
+                    <table border="0" style="width:100%;height:100%;padding:0px;margin:0px;border-collapse:collapse;" >
+                        <tr>
+                            <td id="tdContent" style="height:100%; width:100%; overflow:hidden; vertical-align:top;"><asp:ContentPlaceHolder ID="Content" runat="server"/></td>
+                        </tr>
+                        <tr id="trMainContentInfo" style="overflow:hidden; height:auto; visibility:hidden">
+                            <td style="background-color:#2c2c2c; height:4.7vh">
+                                <asp:ContentPlaceHolder ID="ContentInfo" runat="server"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+                <td id="tdMainRight" style="vertical-align:top;overflow:hidden;height:100%;position:relative; background-color:#f6f6f6">
+                    <asp:ContentPlaceHolder ID="ContentAlarms" runat="server"/>
+                </td>
+            </tr>
+            
+        </table>
+    </form>
+</body>
+</html>

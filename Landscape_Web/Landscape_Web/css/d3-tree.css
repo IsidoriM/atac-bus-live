@@ -1,0 +1,29 @@
+.node circle {
+	fill: #fff;
+	stroke: steelblue;
+	stroke-width: 3px;
+}
+
+.node text {
+    font-size: 0.8vw;
+    fill: #DDD;
+}
+.text-node:hover {
+    stroke: #FFF;
+    cursor: pointer;
+}
+.link {
+    fill: none;
+    stroke: #414141;
+    stroke-width: 3px;
+}
+
+.node-btn:hover {
+	opacity: 0.6;
+	filter: alpha(opacity=60);
+	cursor: pointer;
+}
+
+#tech-tree {
+    background-color: #434A54;
+}

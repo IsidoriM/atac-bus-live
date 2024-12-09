@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigNotice.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Ticket notifications</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAIL</Name>
+          <Text>Email</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMTP</Name>
+          <Text>SMTP Server</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMTP_PORT</Name>
+          <Text>SMTP Port</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SSL</Name>
+          <Text>Use SSL</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>Username</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PASS</Name>
+          <Text>Password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PHONE</Name>
+          <Text>Phone number</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PHONE_PASS</Name>
+          <Text>Password</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL_ACTIONS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>OWNER_TITLE</Name>
+          <Text>Notifications to the ticket holder</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGN_TITLE</Name>
+          <Text>Notifications to the ticket recipient</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OPER_TITLE</Name>
+          <Text>Notifications to the operator group</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OPEN</Name>
+          <Text>Ticket opening</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGN</Name>
+          <Text>Ticket assigment</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WORK</Name>
+          <Text>Working ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REJECT</Name>
+          <Text>Rejecting ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE</Name>
+          <Text>Closing ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROC_EDIT</Name>
+          <Text>Editing procedure</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROC_DONE</Name>
+          <Text>Completing procedure</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

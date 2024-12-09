@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlHoliday.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Holiday</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_CREATE</Name>
+          <Text>Add Holiday</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RECUR</Name>
+          <Text>Recurrent</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CITY</Name>
+          <Text>City</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALL_CITY</Name>
+          <Text>All</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_UPD_DEL</Name>
+          <Text>Update or Delete Holiday</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_HOL_NATIONAL</Name>
+          <Text>Add National Holiday</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_EMPTY_NATIONAL</Name>
+          <Text>There are no other national holidays for the selected year</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_DENIED</Name>
+          <Text>Access Denied</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANNOT_MODIFY_HOLIDAY</Name>
+          <Text>Cannot Modify Holiday</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configPage.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>This configuration is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Enter the page name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_OBJ</Name>
+          <Text>Select the object</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_TYPE</Name>
+          <Text>Select the type of device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_MODEL</Name>
+          <Text>Select the device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Select the device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OBJECT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL_TYPE</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATIONS</Name>
+          <Text>Locations</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

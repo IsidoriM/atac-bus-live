@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configNoticeState.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>Selezionare l'attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Selezionare lo stato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_LEVEL</Name>
+          <Text>Selezionare il livello di notifica</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_DELAY</Name>
+          <Text>Il ritardo deve essere un numero intero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MIN_DELAY</Name>
+          <Text>Impostare un tempo minimo di 5 secondi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>Impostare un tempo minimo di 5 secondi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>MSG_SAVE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>GRP1_NEWLINE</Name>
+          <Text>Lista email Gruppo 1 non può contenere accapo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP1_WRONG</Name>
+          <Text><![CDATA[Lista email Gruppo 1 non valida.<br/>Verificare che le email siano separate da uno spazio]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP2_NEWLINE</Name>
+          <Text><![CDATA[Lista email Gruppo 2 non può contenere accapo]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GRP2_WRONG</Name>
+          <Text><![CDATA[Lista email Gruppo 2 non valida.<br/>Verificare che le email siano separate da uno spazio]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP1_NEWLINE</Name>
+          <Text><![CDATA[Lista SMS Gruppo 1 non può contenere accapo]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP1_WRONG</Name>
+          <Text><![CDATA[Lista SMS Gruppo 1 non valida.<br/>Verificare che i numeri siano separati da uno spazio]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP2_NEWLINE</Name>
+          <Text><![CDATA[Lista SMS Gruppo 2 non può contenere accapo]]></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SMSGRP2_WRONG</Name>
+          <Text><![CDATA[Lista SMS Gruppo 2 non valida.<br/>Verificare che i numeri siano separati da uno spazio]]></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

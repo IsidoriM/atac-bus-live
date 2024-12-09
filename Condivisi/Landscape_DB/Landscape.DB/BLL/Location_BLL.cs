@@ -1,0 +1,258 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using Landscape.DB.Utility;
+
+namespace Landscape.DB.BLL
+{
+    public class Location_BLL : BLLBase
+    {
+        private Location_DAL ItemDAL;
+
+        public SqlTransaction BeginTran() { return ItemDAL.BeginTran(); }
+        public SqlTransaction GetTran() { return ItemDAL.GetTran(); }
+        public bool SetTran(SqlTransaction tran) { return ItemDAL.SetTran(tran); }
+        public bool CommitTran() { return ItemDAL.CommitTran(); }
+        public bool RollbackTran() { return ItemDAL.RollbackTran(); }
+        public void CloseConnection() { ItemDAL.CloseConnection(); }
+
+        public Location_BLL()
+        {
+            ItemDAL = new Location_DAL();
+        }
+
+        public List<Location> LocationGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
+        {
+            Location _Item = default(Location);
+            List<Location> Lista = new List<Location>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, LocationName);
+                while (oReader.Read())
+                {
+                    _Item = new Location();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<Location> LocationUserGet(int UserID)
+        {
+            Location _Item = default(Location);
+            List<Location> Lista = new List<Location>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationUserGet(UserID);
+                while (oReader.Read())
+                {
+                    _Item = new Location();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<LocationInfo> LocationInfoGet(int TenantID, int LocationID, bool GetThumbs)
+        {
+            LocationInfo _Item = default(LocationInfo);
+            List<LocationInfo> Lista = new List<LocationInfo>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationInfoGet(TenantID, LocationID, GetThumbs);
+                while (oReader.Read())
+                {
+                    _Item = new LocationInfo();
+                    _Item = PopulateInfoFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<Location> LocationPlanThumbGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        {
+            Location _Item = default(Location);
+            List<Location> Lista = new List<Location>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationPlanThumbGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID);
+                while (oReader.Read())
+                {
+                    _Item = new Location();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<Location> LocationPlanImageGet(int UserID, int TenantID, int LocationID, int SiteID, int PlanID)
+        {
+            Location _Item = default(Location);
+            List<Location> Lista = new List<Location>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationPlanImageGet(UserID, TenantID, LocationID, SiteID, PlanID);
+                while (oReader.Read())
+                {
+                    _Item = new Location();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<LocationTenant> LocationTenantGet(int LocationID)
+        {
+            LocationTenant _Item = default(LocationTenant);
+            List<LocationTenant> Lista = new List<LocationTenant>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.LocationTenantGet(LocationID);
+                while (oReader.Read())
+                {
+                    _Item = new LocationTenant();
+                    _Item = PopulateTenantsFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public int LocationUpd(Location Item)
+        {
+            return ItemDAL.LocationUpd(Item);
+        }
+
+        public int LocationDel(int LocationID)
+        {
+            return ItemDAL.LocationDel(LocationID);
+        }
+
+        Location PopulateFromReader(SqlDataReader dr)
+        {
+            Location Item = new Location();
+            Item.LocationID = Util.NullNumberToZero(dr["LocationID"]);
+            Item.ParentLocationID = Util.NullNumberToZero(dr["ParentLocationID"]);
+            Item.LocationName = Util.NullStringToEmpty(dr["LocationName"]);
+            Item.LocationDescr = Util.NullStringToEmpty(dr["LocationDescr"]);
+            Item.LocationSiteID = Util.NullNumberToZero(dr["LocationSiteID"]);
+            Item.LocationPlanID = Util.NullNumberToZero(dr["LocationPlanID"]);
+            Item.LocationLatitude = Util.NullDoubleToZero(dr["LocationLatitude"]);
+            Item.LocationLongitude = Util.NullDoubleToZero(dr["LocationLongitude"]);
+            Item.LocationViewID = Util.NullNumberToZero(dr["LocationViewID"]);
+
+            if (Util.ColumnExists(dr, "PlanFileName"))
+                Item.PlanFileName = Util.NullStringToEmpty(dr["PlanFileName"]);
+
+            if (Util.ColumnExists(dr, "SiteName"))
+                Item.SiteName = Util.NullStringToEmpty(dr["SiteName"]);
+
+            if (Util.ColumnExists(dr, "TotalCount"))
+                Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+
+            if (Util.ColumnExists(dr, "TotalPages"))
+                Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
+
+            if (Util.ColumnExists(dr,"PlanThumb"))
+                Item.PlanThumb = !dr.IsDBNull(dr.GetOrdinal("PlanThumb")) ? dr.GetSqlBinary(dr.GetOrdinal("PlanThumb")).Value : null;
+
+            if (Util.ColumnExists(dr, "PlanImage"))
+                Item.PlanImage = !dr.IsDBNull(dr.GetOrdinal("PlanImage")) ? dr.GetSqlBinary(dr.GetOrdinal("PlanImage")).Value : null;
+
+            if (Util.ColumnExists(dr, "AlarmCount"))
+                Item.AlarmCount = Util.NullNumberToZero(dr["AlarmCount"]);
+
+            if (Util.ColumnExists(dr, "TenantID"))
+                Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
+
+            if (Util.ColumnExists(dr, "Tenants"))
+                Item.Tenants = Util.NullStringToEmpty(dr["Tenants"]);
+
+            return Item;
+        }
+
+        LocationInfo PopulateInfoFromReader(SqlDataReader dr)
+        {
+            LocationInfo Item = new LocationInfo();
+            Item.LocationID = Util.NullNumberToZero(dr["LocationID"]);
+            Item.LocationSiteID = Util.NullNumberToZero(dr["LocationSiteID"]);
+            Item.LocationName = Util.NullStringToEmpty(dr["LocationName"]);
+            Item.LocationDescr = Util.NullStringToEmpty(dr["LocationDescr"]);
+            Item.Areas = Util.NullNumberToZero(dr["Area"]);
+            Item.Devices = Util.NullNumberToZero(dr["Device"]);
+            Item.Sensors = Util.NullNumberToZero(dr["Sensor"]);
+            Item.PMLs = Util.NullNumberToZero(dr["PML"]);
+            Item.Alarms = Util.NullNumberToZero(dr["Alarm"]);
+            Item.ParentLocationID = Util.NullNumberToZero(dr["ParentLocationID"]);
+            Item.ParentLocationName = Util.NullStringToEmpty(dr["ParentLocationName"]);
+            Item.HasChildren = Util.NullBooleanToFalse(dr["HasChildren"]);
+            Item.MultiAttribStatePriorityID = Util.NullNumberToZero(dr["MultiAttribStatePriorityID"]);
+            Item.StatePriorityColorBg = Util.NullStringToEmpty(dr["StatePriorityColorBg"]);
+
+            if (Util.ColumnExists(dr, "PlanThumb"))
+                Item.PlanThumb = !dr.IsDBNull(dr.GetOrdinal("PlanThumb")) ? dr.GetSqlBinary(dr.GetOrdinal("PlanThumb")).Value : null;
+
+            return Item;
+        }
+
+        LocationTenant PopulateTenantsFromReader(SqlDataReader dr)
+        {
+            LocationTenant Item = new LocationTenant();
+            Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
+            Item.LocationID = Util.NullNumberToZero(dr["LocationID"]);
+            Item.LocationTenantID = Util.NullNumberToZero(dr["LocationTenantID"]);
+            return Item;
+        }
+    }
+}

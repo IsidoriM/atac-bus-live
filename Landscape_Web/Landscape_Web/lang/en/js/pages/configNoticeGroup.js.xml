@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>ConfigNoticeGroup.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Create</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SAVE</Name>
+					<Text>Save</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ENTER_NAME</Name>
+					<Text>Enter the group name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DELETE</Name>
+					<Text>Error while deleting the group, check that the group is not part of any notification level</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NOT_ZONE</Name>
+					<Text>Empty zone</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

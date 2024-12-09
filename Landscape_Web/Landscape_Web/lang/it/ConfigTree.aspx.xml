@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigTree.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Compatibilità tipi dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE_PARENT</Name>
+          <Text>Tipo dispositivo padre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE_CHILD</Name>
+          <Text>Tipo dispositivo figlio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EXISTS</Name>
+          <Text>Questa associazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PARENT</Name>
+          <Text>Selezionare il tipo di dispositivo padre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CHILD</Name>
+          <Text>Selezionare il tipo di dispositivo figlio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

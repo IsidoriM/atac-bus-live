@@ -1,0 +1,1782 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5FE345A5-2B13-4283-B1B4-D98E4A5EEB3F}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Landscape.Web</RootNamespace>
+    <AssemblyName>Landscape.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TypeScriptToolsVersion>1.0</TypeScriptToolsVersion>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge">
+      <HintPath>libs\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Imaging">
+      <HintPath>libs\AForge.Imaging.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.6\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.2.0.246, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.2.0\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="IdentityModel, Version=3.10.10.0, Culture=neutral, PublicKeyToken=e7877f4675df049f, processorArchitecture=MSIL">
+      <HintPath>..\packages\IdentityModel.3.10.10\lib\net452\IdentityModel.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>libs\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Client, Version=2.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Client.2.2.3\lib\net45\Microsoft.AspNet.SignalR.Client.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.2.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.2.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.5.3.0\lib\net451\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.5.3.0\lib\net451\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.5.3.0\lib\net451\Microsoft.IdentityModel.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.OpenIdConnect.5.3.0\lib\net451\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.3.0\lib\net451\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.FileSystems, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.FileSystems.4.2.0\lib\net45\Microsoft.Owin.FileSystems.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OpenIdConnect, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OpenIdConnect.4.2.0\lib\net45\Microsoft.Owin.Security.OpenIdConnect.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.StaticFiles, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.StaticFiles.4.2.0\lib\net45\Microsoft.Owin.StaticFiles.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MigraDoc.DocumentObjectModel, Version=1.50.4589.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>libs\MigraDoc.DocumentObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="MigraDoc.Rendering, Version=1.50.4589.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>libs\MigraDoc.Rendering.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.5.2.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.2\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.5.2.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.2\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.2.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.2\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.2.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.2\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="NReco.VideoConverter, Version=1.1.4.0, Culture=neutral, PublicKeyToken=395ccb334978a0cd, processorArchitecture=MSIL">
+      <HintPath>..\packages\NReco.VideoConverter.1.1.4\lib\net40\NReco.VideoConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PdfSharp, Version=1.50.4000.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>libs\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.5.3.0\lib\net451\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.5.0\lib\netstandard1.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="TurboJpegWrapper, Version=1.5.2.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\TurboJpegWrapper.1.5.2\lib\net45\TurboJpegWrapper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AccessControl.aspx" />
+    <Content Include="AccessControlArea.aspx" />
+    <Content Include="AccessControlAreaLog.aspx" />
+    <Content Include="AccessControlAssignment.aspx" />
+    <Content Include="AccessControlCategory.aspx" />
+    <Content Include="AccessControlCompany.aspx" />
+    <Content Include="AccessControlGates.aspx" />
+    <Content Include="AccessControlHoliday.aspx" />
+    <Content Include="AccessControlKey.aspx" />
+    <Content Include="AccessControlLog.aspx" />
+    <Content Include="AccessControlPerson.aspx" />
+    <Content Include="AccessControlRole.aspx" />
+    <Content Include="AccessControlTimeSlot.aspx" />
+    <Content Include="AccessControlZone.aspx" />
+    <Content Include="AcsCsvTest.aspx" />
+    <Content Include="Alarms.aspx" />
+    <Content Include="AlarmsLog.aspx" />
+    <Content Include="AlarmsPanel.aspx" />
+    <Content Include="audio\alarm.mp3" />
+    <Content Include="audio\failure.mp3" />
+    <Content Include="audio\logout.mp3" />
+    <Content Include="audio\offline.mp3" />
+    <Content Include="bin\LanguageModule.dll" />
+    <Content Include="bin\turbojpeg.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="CameraViewLiteExt.aspx" />
+    <Content Include="ConfigAlarmCommands.aspx" />
+    <Content Include="ConfigAlert.aspx" />
+    <Content Include="Asset.aspx" />
+    <Content Include="ConfigArea.aspx" />
+    <Content Include="ConfigAreaDevice.aspx" />
+    <Content Include="ConfigAttrib.aspx" />
+    <Content Include="ConfigAttribAssign.aspx" />
+    <Content Include="ConfigCommandType.aspx" />
+    <Content Include="ConfigDevice.aspx" />
+    <Content Include="ConfigDeviceBrand.aspx" />
+    <Content Include="ConfigDeviceModel.aspx" />
+    <Content Include="ConfigDeviceType.aspx" />
+    <Content Include="ConfigIcon.aspx" />
+    <Content Include="ConfigLocation.aspx" />
+    <Content Include="ConfigMainAnag.aspx" />
+    <Content Include="ConfigMainSystem.aspx" />
+    <Content Include="ConfigMultiAttrib.aspx" />
+    <Content Include="ConfigMultiAttribState.aspx" />
+    <Content Include="ConfigNotice.aspx" />
+    <Content Include="ConfigNoticeGroup.aspx" />
+    <Content Include="ConfigNoticeLevel.aspx" />
+    <Content Include="ConfigNoticeState.aspx" />
+    <Content Include="ConfigNoticeTempl.aspx" />
+    <Content Include="ConfigNoticeTime.aspx" />
+    <Content Include="ConfigNotifyMenu.aspx" />
+    <Content Include="ConfigPage.aspx" />
+    <Content Include="ConfigPatrol.aspx" />
+    <Content Include="ConfigTenant.aspx" />
+    <Content Include="ConfigUser.aspx" />
+    <Content Include="ConfigView.aspx" />
+    <Content Include="controls\alarmEventTable.html" />
+    <Content Include="controls\cameraViewLite.html" />
+    <Content Include="controls\cameraViewMini.html" />
+    <Content Include="controls\playback.html" />
+    <Content Include="css\bootstrap-clockpicker.min.css" />
+    <Content Include="css\chosen.css" />
+    <Content Include="css\custombox.min.css" />
+    <Content Include="css\d3-tree.css" />
+    <Content Include="css\font-awesome\css\font-awesome.css" />
+    <Content Include="css\font-awesome\css\font-awesome.min.css" />
+    <Content Include="css\font-awesome\fonts\fontawesome-webfont.svg" />
+    <Content Include="css\fullcalendar.css" />
+    <Content Include="css\fullcalendar.print.css" />
+    <Content Include="css\layout_paging.css" />
+    <Content Include="css\leaflet\images\layers-2x.png" />
+    <Content Include="css\leaflet\images\layers.png" />
+    <Content Include="css\leaflet\images\marker-icon-beta80.svg" />
+    <Content Include="css\leaflet\images\marker-icon-2x.png" />
+    <Content Include="css\leaflet\images\marker-icon-beta80_shadow.svg" />
+    <Content Include="css\leaflet\images\marker-icon.png" />
+    <Content Include="css\leaflet\images\marker-shadow.png" />
+    <Content Include="css\leaflet\Leaflet.Coordinates-0.1.5.css" />
+    <Content Include="css\leaflet\leaflet.css" />
+    <Content Include="css\main-beta80-Cyano.css" />
+    <Content Include="css\main-beta80-LightGrey.css" />
+    <Content Include="css\main-beta80-Violet.css" />
+    <Content Include="css\main-beta80.css" />
+    <Content Include="css\selectize.bootstrap3.css" />
+    <Content Include="css\skin-beta80-Cyano.css" />
+    <Content Include="css\skin-beta80-LightGrey.css" />
+    <Content Include="css\skin-beta80-Violet.css" />
+    <Content Include="css\skin-beta80.css" />
+    <Content Include="css\tooltipster.bundle.css" />
+    <Content Include="DevicePage.aspx" />
+    <Content Include="DevicePageExt.aspx" />
+    <Content Include="dist\alert.min.js" />
+    <Content Include="dist\cameraView.min.js" />
+    <Content Include="dist\const.min.js" />
+    <Content Include="dist\d3-tree-diagram.min.js" />
+    <Content Include="dist\date.min.js" />
+    <Content Include="dist\header.min.js" />
+    <Content Include="dist\images\layers-2x.png" />
+    <Content Include="dist\images\layers.png" />
+    <Content Include="dist\images\marker-icon-2x.png" />
+    <Content Include="dist\images\marker-icon-beta80.svg" />
+    <Content Include="dist\images\marker-icon-beta80_shadow.svg" />
+    <Content Include="dist\images\marker-icon.png" />
+    <Content Include="dist\images\marker-shadow.png" />
+    <Content Include="dist\landscape.min.css" />
+    <Content Include="dist\libs.min.js" />
+    <Content Include="dist\main-beta80.min.js" />
+    <Content Include="dist\main.min.js" />
+    <Content Include="dist\navMenu.min.js" />
+    <Content Include="dist\olNS.min.js" />
+    <Content Include="dist\page.min.js" />
+    <Content Include="dist\pages\accessControlArea.min.js" />
+    <Content Include="dist\pages\accessControlAssignment.min.js" />
+    <Content Include="dist\pages\accessControlAssignmentFileImport.min.js" />
+    <Content Include="dist\pages\accessControlCategory.min.js" />
+    <Content Include="dist\pages\accessControlCompany.min.js" />
+    <Content Include="dist\pages\accessControlHoliday.min.js" />
+    <Content Include="dist\pages\accessControlKey.min.js" />
+    <Content Include="dist\pages\accessControlLog.min.js" />
+    <Content Include="dist\pages\accessControlPerson.min.js" />
+    <Content Include="dist\pages\accessControlRole.min.js" />
+    <Content Include="dist\pages\accessControlTimeSlot.min.js" />
+    <Content Include="dist\pages\accessControlZone.min.js" />
+    <Content Include="dist\pages\alarms.min.js" />
+    <Content Include="dist\pages\alarmsLog.min.js" />
+    <Content Include="dist\pages\alarmsPanel.min.js" />
+    <Content Include="dist\pages\asset.min.js" />
+    <Content Include="dist\pages\cameraViewLiteExt.min.js" />
+    <Content Include="dist\pages\configAlarmCommands.min.js" />
+    <Content Include="dist\pages\configDevice.min.js" />
+    <Content Include="dist\pages\configNotice.min.js" />
+    <Content Include="dist\pages\configNoticeGroup.min.js" />
+    <Content Include="dist\pages\configNoticeLevel.min.js" />
+    <Content Include="dist\pages\configNoticeState.min.js" />
+    <Content Include="dist\pages\configNoticeTempl.min.js" />
+    <Content Include="dist\pages\configNoticeTime.min.js" />
+    <Content Include="dist\pages\configPage.min.js" />
+    <Content Include="dist\pages\configPatrol.min.js" />
+    <Content Include="dist\pages\configProcedure.min.js" />
+    <Content Include="dist\pages\configRule.min.js" />
+    <Content Include="dist\pages\configSite.min.js" />
+    <Content Include="dist\pages\configTenant.min.js" />
+    <Content Include="dist\pages\configView.min.js" />
+    <Content Include="dist\pages\default.min.js" />
+    <Content Include="dist\pages\devicePage.min.js" />
+    <Content Include="dist\pages\editPage.min.js" />
+    <Content Include="dist\pages\logOperator.min.js" />
+    <Content Include="dist\pages\master.min.js" />
+    <Content Include="dist\pages\sked.min.js" />
+    <Content Include="dist\pages\skedJob.min.js" />
+    <Content Include="dist\pages\stats.min.js" />
+    <Content Include="dist\pages\statsCount.min.js" />
+    <Content Include="dist\pages\statsValue.min.js" />
+    <Content Include="dist\pages\ticket.min.js" />
+    <Content Include="dist\pages\userLog.min.js" />
+    <Content Include="dist\pages\viewLocation.min.js" />
+    <Content Include="dist\tree.min.js" />
+    <Content Include="dist\utils.min.js" />
+    <Content Include="EditPage.aspx" />
+    <Content Include="ConfigPlan.aspx" />
+    <Content Include="ConfigProcedure.aspx" />
+    <Content Include="ConfigRule.aspx" />
+    <Content Include="ConfigSite.aspx" />
+    <Content Include="ConfigStatePriorityColor.aspx" />
+    <Content Include="ConfigTag.aspx" />
+    <Content Include="ConfigTree.aspx" />
+    <Content Include="ConfigValueType.aspx" />
+    <Content Include="controls\alarmTable.html" />
+    <Content Include="controls\alertWindow.html" />
+    <Content Include="controls\cameraView.html" />
+    <Content Include="controls\infoBar.html" />
+    <Content Include="controls\mapBar.html" />
+    <Content Include="controls\NavMenu.ascx" />
+    <Content Include="controls\procedureStepLog.html" />
+    <Content Include="controls\procedureStepLogAlert.html" />
+    <Content Include="controls\ticketForm.html" />
+    <Content Include="css\bootstrap-datepicker3.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\dataTable.css" />
+    <Content Include="css\fixedHeader.css" />
+    <Content Include="css\jquery-ui.min.css" />
+    <Content Include="css\knockout.contextmenu.min.css" />
+    <Content Include="css\loader.css" />
+    <Content Include="css\jquery.sceditor.default.css" />
+    <Content Include="css\dropDown.css" />
+    <Content Include="css\DropDownMenu.css" />
+    <Content Include="css\Map.css" />
+    <Content Include="css\ol.css" />
+    <Content Include="css\spectrum.css" />
+    <Content Include="css\tab.css" />
+    <Content Include="css\tooltip.css" />
+    <Content Include="css\tree.css" />
+    <Content Include="ConfigDeviceStatusIcon.aspx" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="GetFile.aspx" />
+    <Content Include="Gruntfile.js" />
+    <Content Include="img\acs-import.png" />
+    <Content Include="img\card-reader.png" />
+    <Content Include="img\icon_disconnected.png" />
+    <Content Include="img\ko.png" />
+    <Content Include="img\logo_enel.png" />
+    <Content Include="img\ok.png" />
+    <Content Include="img\Online-image.png" />
+    <Content Include="img\swipe-card.png" />
+    <Content Include="js\ko_chosen.js" />
+    <Content Include="js\pages\accessControlArea.js" />
+    <Content Include="js\pages\accessControlAreaLog.js" />
+    <Content Include="js\pages\accessControlAssignment.js" />
+    <Content Include="js\pages\accessControlAssignmentFileImport.js" />
+    <Content Include="js\pages\accessControlCompany.js" />
+    <Content Include="js\pages\accessControlGates.js" />
+    <Content Include="js\pages\accessControlRole.js" />
+    <Content Include="js\pages\configAlarmCommands.js" />
+    <Content Include="js\pages\configNoticeTime.js" />
+    <Content Include="js\pages\configNoticeGroup.js" />
+    <Content Include="lang\en\AccessControlArea.aspx.xml" />
+    <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
+    <Content Include="lang\en\AccessControlAssignment.aspx.xml" />
+    <Content Include="lang\en\AccessControlCompany.aspx.xml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </Content>
+    <Content Include="lang\en\AccessControlRole.aspx.xml" />
+    <Content Include="lang\en\ConfigAlarmCommand.aspx.xml" />
+    <Content Include="lang\en\ConfigNoticeGroup.aspx.xml" />
+    <Content Include="lang\en\ConfigNoticeTime.aspx.xml" />
+    <Content Include="lang\en\ConfigNotifyMenu.xml" />
+    <Content Include="lang\en\controls\cameraViewMini.html.xml" />
+    <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlCompany.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlGates.js.xml" />
+    <Content Include="lang\en\js\pages\AccessControlRole.js.xml" />
+    <Content Include="lang\en\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
+    <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
+    <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
+    <Content Include="lang\it\AccessControlArea.aspx.xml" />
+    <Content Include="lang\it\AccessControlAreaLog.aspx.xml" />
+    <Content Include="lang\it\AccessControlAssignment.aspx.xml" />
+    <Content Include="lang\it\AccessControlRole.aspx.xml" />
+    <Content Include="lang\it\ConfigAlarmCommand.aspx.xml" />
+    <Content Include="lang\it\ConfigNoticeGroup.aspx.xml" />
+    <Content Include="lang\it\ConfigNoticeTime.aspx.xml" />
+    <Content Include="lang\it\controls\cameraViewMini.html.xml" />
+    <Content Include="lang\it\js\pages\accessControlArea.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlAssignmentFileImport.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlCompany.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlGates.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlRole.js.xml" />
+    <Content Include="lang\it\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\it\js\pages\configNoticeLevel.js.xml" />
+    <Content Include="lang\it\js\pages\configNoticeGroup.js.xml" />
+    <Content Include="lang\it\ConfigNotifyMenu.xml" />
+    <Content Include="lang\it\js\pages\ConfigNoticeTime.js.xml" />
+    <Content Include="libs\AForge.dll" />
+    <Content Include="libs\AForge.Imaging.dll" />
+    <Content Include="Logout.aspx" />
+    <Content Include="PlaybackExt.aspx" />
+    <Content Include="img\camOffline.jpg" />
+    <Content Include="img\checkmarkBig.png" />
+    <Content Include="img\patrol.png" />
+    <Content Include="img\ptz\back.png" />
+    <Content Include="img\ptz\download.png" />
+    <Content Include="img\ptz\frame.png" />
+    <Content Include="img\ptz\pause.png" />
+    <Content Include="img\ptz\play.png" />
+    <Content Include="img\ptz\playback.png" />
+    <Content Include="img\ptz\PTZ.png" />
+    <Content Include="img\ptz\PTZ_B.png" />
+    <Content Include="img\ptz\PTZ_Bc.png" />
+    <Content Include="img\ptz\PTZ_BL.png" />
+    <Content Include="img\ptz\PTZ_BLc.png" />
+    <Content Include="img\ptz\PTZ_BR.png" />
+    <Content Include="img\ptz\PTZ_BRc.png" />
+    <Content Include="img\ptz\PTZ_L.png" />
+    <Content Include="img\ptz\PTZ_Lc.png" />
+    <Content Include="img\ptz\PTZ_M.png" />
+    <Content Include="img\ptz\PTZ_Mc.png" />
+    <Content Include="img\ptz\PTZ_P.png" />
+    <Content Include="img\ptz\PTZ_Pc.png" />
+    <Content Include="img\ptz\PTZ_R.png" />
+    <Content Include="img\ptz\PTZ_Rc.png" />
+    <Content Include="img\ptz\PTZ_T.png" />
+    <Content Include="img\ptz\PTZ_Tc.png" />
+    <Content Include="img\ptz\PTZ_TL.png" />
+    <Content Include="img\ptz\PTZ_TLc.png" />
+    <Content Include="img\ptz\PTZ_TR.png" />
+    <Content Include="img\ptz\PTZ_TRc.png" />
+    <Content Include="img\ptz\snapshot.png" />
+    <Content Include="img\semaphoreBig_Green.gif" />
+    <Content Include="img\semaphoreBig_Off.gif" />
+    <Content Include="img\semaphoreBig_Red.gif" />
+    <Content Include="img\semaphoreBig_Yellow.gif" />
+    <Content Include="img\speakerOff.png" />
+    <Content Include="img\speakerOn.png" />
+    <Content Include="img\X_ACS.png" />
+    <Content Include="img\X_PSIM.png" />
+    <Content Include="js\cameraView.js" />
+    <Content Include="js\custombox.legacy.min.js" />
+    <Content Include="js\custombox.min.js" />
+    <Content Include="js\jquery.inputmask.bundle.js" />
+    <Content Include="js\ko_selectize.js" />
+    <Content Include="css\skin-beta80-LightGrey.css.map" />
+    <Content Include="css\skin-beta80-Violet.css.map" />
+    <Content Include="css\skin-beta80-Violet.scss" />
+    <None Include="js\ol.js_OLD" />
+    <None Include="js\olNS.js_OLD" />
+    <Content Include="js\leaflet\leaflet-src.js" />
+    <Content Include="js\leaflet\Leaflet.Coordinates-0.1.5.min.js" />
+    <Content Include="js\leaflet\Leaflet.Coordinates-0.1.5.src.js" />
+    <Content Include="js\leaflet\leaflet.js" />
+    <Content Include="js\pages\alarmsPanel.js" />
+    <Content Include="js\pages\cameraViewLiteExt.js" />
+    <Content Include="js\pages\configPatrol.js" />
+    <Content Include="js\pages\configSite.js" />
+    <Content Include="js\pages\configTenant.js" />
+    <Content Include="js\pages\configView.js" />
+    <Content Include="js\pages\logOperator.js" />
+    <Content Include="js\selectize.min.js" />
+    <Content Include="lang\en\AlarmsPanel.aspx.xml" />
+    <Content Include="lang\en\ConfigPatrol.aspx.xml" />
+    <Content Include="lang\en\ConfigTenant.aspx.xml" />
+    <Content Include="lang\en\ConfigView.aspx.xml" />
+    <Content Include="lang\en\controls\cameraViewLite.html.xml" />
+    <Content Include="lang\en\js\olNS.js.xml" />
+    <Content Include="lang\en\js\pages\alarmsPanel.js.xml" />
+    <Content Include="lang\en\js\pages\configPatrol.js.xml" />
+    <Content Include="lang\en\js\pages\configSite.js.xml" />
+    <Content Include="lang\en\js\pages\configTenant.js.xml" />
+    <Content Include="lang\en\js\pages\configView.js.xml" />
+    <Content Include="lang\en\js\pages\logOperator.js.xml" />
+    <Content Include="lang\en\LogOperator.aspx.xml" />
+    <Content Include="lang\it\AlarmsPanel.aspx.xml" />
+    <Content Include="lang\it\ConfigPatrol.aspx.xml" />
+    <Content Include="lang\it\ConfigTenant.aspx.xml" />
+    <Content Include="lang\it\ConfigView.aspx.xml" />
+    <Content Include="lang\it\controls\cameraViewLite.html.xml" />
+    <Content Include="lang\it\js\olNS.js.xml" />
+    <Content Include="lang\it\js\pages\alarmsPanel.js.xml" />
+    <Content Include="lang\it\js\pages\configPatrol.js.xml" />
+    <Content Include="lang\it\js\pages\configSite.js.xml" />
+    <Content Include="lang\it\js\pages\configTenant.js.xml" />
+    <Content Include="lang\it\js\pages\configView.js.xml" />
+    <Content Include="lang\it\js\pages\logOperator.js.xml" />
+    <Content Include="lang\it\LogOperator.aspx.xml" />
+    <Content Include="LogOperator.aspx" />
+    <Content Include="img\alert.png" />
+    <Content Include="img\arrowDown.png" />
+    <Content Include="img\arrowDown_NEW.png" />
+    <Content Include="img\arrowLeft_NEW.png" />
+    <Content Include="img\arrowRight_NEW.png" />
+    <Content Include="img\arrowUp.png" />
+    <Content Include="img\arrowUp_NEW.png" />
+    <Content Include="img\attachment.png" />
+    <Content Include="img\B80G-ORIZZONTALE-COLORI_TRASP.svg" />
+    <Content Include="img\B80G-VERTICALE-COLORI_TRASP.svg" />
+    <Content Include="img\beta80Logo.png" />
+    <Content Include="img\BtnBack.png" />
+    <Content Include="img\BtnFit.png" />
+    <Content Include="img\btnFit_NEW.png" />
+    <Content Include="img\BtnMinus.png" />
+    <Content Include="img\BtnMinus_NEW.png" />
+    <Content Include="img\BtnNext.png" />
+    <Content Include="img\BtnPlus.png" />
+    <Content Include="img\BtnPlus_NEW.png" />
+    <Content Include="img\btnTree.png" />
+    <Content Include="img\caret.png" />
+    <Content Include="img\chosen-sprite%402x.png" />
+    <Content Include="img\chosen-sprite.png" />
+    <Content Include="img\close.png" />
+    <Content Include="img\closeRed.png" />
+    <Content Include="img\closeWhite.png" />
+    <Content Include="img\configLarge.png" />
+    <Content Include="img\confirm.png" />
+    <Content Include="img\dbLarge.png" />
+    <Content Include="img\dbLarge_NEW.png" />
+    <Content Include="img\delete.png" />
+    <Content Include="img\devicePage\clone.png" />
+    <Content Include="img\devicePage\command.png" />
+    <Content Include="img\devicePage\delete.png" />
+    <Content Include="img\devicePage\emptyImg.png" />
+    <Content Include="img\devicePage\events.png" />
+    <Content Include="img\devicePage\expr.png" />
+    <Content Include="img\devicePage\exprOff.png" />
+    <Content Include="img\devicePage\gauge.png" />
+    <Content Include="img\devicePage\gauge2.png" />
+    <Content Include="img\devicePage\image.png" />
+    <Content Include="img\devicePage\label.png" />
+    <Content Include="img\devicePage\marker.png" />
+    <Content Include="img\devicePage\mouse.png" />
+    <Content Include="img\devicePage\mouseOn.png" />
+    <Content Include="img\devicePage\panel.png" />
+    <Content Include="img\devicePage\play.png" />
+    <Content Include="img\devicePage\select.png" />
+    <Content Include="img\devicePage\stats.png" />
+    <Content Include="img\email.png" />
+    <Content Include="img\favicon.ico" />
+    <Content Include="img\fileType\ai.png" />
+    <Content Include="img\fileType\avi.png" />
+    <Content Include="img\fileType\bmp.png" />
+    <Content Include="img\fileType\css.png" />
+    <Content Include="img\fileType\csv.png" />
+    <Content Include="img\fileType\dbf.png" />
+    <Content Include="img\fileType\doc.png" />
+    <Content Include="img\fileType\dwg.png" />
+    <Content Include="img\fileType\exe.png" />
+    <Content Include="img\fileType\file.png" />
+    <Content Include="img\fileType\fla.png" />
+    <Content Include="img\fileType\html.png" />
+    <Content Include="img\fileType\iso.png" />
+    <Content Include="img\fileType\jpg.png" />
+    <Content Include="img\fileType\mp3.png" />
+    <Content Include="img\fileType\mp4.png" />
+    <Content Include="img\fileType\pdf.png" />
+    <Content Include="img\fileType\png.png" />
+    <Content Include="img\fileType\ppt.png" />
+    <Content Include="img\fileType\psd.png" />
+    <Content Include="img\fileType\rtf.png" />
+    <Content Include="img\fileType\svg.png" />
+    <Content Include="img\fileType\txt.png" />
+    <Content Include="img\fileType\xls.png" />
+    <Content Include="img\fileType\xml.png" />
+    <Content Include="img\fileType\zip.png" />
+    <Content Include="img\fullscreen.png" />
+    <Content Include="img\fullscreenWhite.png" />
+    <Content Include="img\historyBack.png" />
+    <Content Include="img\home.png" />
+    <Content Include="img\homeHover.png" />
+    <Content Include="img\info.png" />
+    <Content Include="img\jquery-ui\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="img\jquery-ui\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="img\jquery-ui\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="img\jquery-ui\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="img\jquery-ui\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="img\jquery-ui\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="img\jquery-ui\ui-icons_222222_256x240.png" />
+    <Content Include="img\jquery-ui\ui-icons_2e83ff_256x240.png" />
+    <Content Include="img\jquery-ui\ui-icons_444444_256x240.png" />
+    <Content Include="img\jquery-ui\ui-icons_454545_256x240.png" />
+    <Content Include="img\jquery-ui\ui-icons_888888_256x240.png" />
+    <Content Include="img\jquery-ui\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="img\landscape.png" />
+    <Content Include="img\landscapeLogo.png" />
+    <Content Include="img\landscapeLogoFull.png" />
+    <Content Include="img\list.png" />
+    <Content Include="img\listWhite.png" />
+    <Content Include="img\login.png" />
+    <Content Include="img\loginCustom.png" />
+    <Content Include="img\menu.png" />
+    <Content Include="img\nullDevice.png" />
+    <Content Include="img\pin.png" />
+    <Content Include="img\pinOff.png" />
+    <Content Include="img\pinOn.png" />
+    <Content Include="img\plan.png" />
+    <Content Include="img\procedure.png" />
+    <Content Include="img\procedureAlarm.png" />
+    <Content Include="img\procedureWhite.png" />
+    <Content Include="img\refresh.png" />
+    <Content Include="img\sceditor.png" />
+    <Content Include="img\search.png" />
+    <Content Include="img\settings.png" />
+    <Content Include="img\settingsHover.png" />
+    <Content Include="img\site.png" />
+    <Content Include="img\siteAlarm.png" />
+    <Content Include="img\siteAlert.png" />
+    <Content Include="img\siteAlertWhite.png" />
+    <Content Include="img\sms.png" />
+    <Content Include="img\systemLarge.png" />
+    <Content Include="img\systemLarge_NEW.png" />
+    <Content Include="img\tree\plus_minus_icons.png" />
+    <Content Include="img\unlock.png" />
+    <Content Include="img\user.png" />
+    <Content Include="img\userHover.png" />
+    <Content Include="img\whatsapp.png" />
+    <Content Include="img\zoom.png" />
+    <Content Include="js\alert.js" />
+    <Content Include="js\bootbox.min.js" />
+    <Content Include="js\bootstrap-clockpicker.min.js" />
+    <Content Include="js\bootstrap-datepicker.it.js" />
+    <Content Include="js\bootstrap-datepicker.min.js" />
+    <Content Include="js\bootstrap-treeview.min.js" />
+    <Content Include="js\bootstrap.min.js" />
+    <Content Include="js\chart.min.js" />
+    <Content Include="js\chosen.jquery.js" />
+    <Content Include="js\const.js" />
+    <Content Include="js\d3-tree-diagram.js" />
+    <Content Include="js\d3.v3.min.js" />
+    <Content Include="js\date.js" />
+    <Content Include="js\dropDownMenu.js" />
+    <Content Include="js\fullcalendar_year\2.2\fullcalendar.js" />
+    <Content Include="js\gauge.min.js" />
+    <Content Include="js\fullcalendar_year\2.2\gcal.js" />
+    <Content Include="js\hammer.min.js" />
+    <Content Include="js\header.js" />
+    <Content Include="js\hls\canvas.js" />
+    <Content Include="js\hls\hls.js" />
+    <Content Include="js\hls\hls.min.js" />
+    <Content Include="js\hls\jsonpack.js" />
+    <Content Include="js\hls\metrics.js" />
+    <Content Include="js\jquery-2.2.1.min.js" />
+    <Content Include="js\jquery-3.1.1.min.js" />
+    <Content Include="js\jquery-ui.min.js" />
+    <Content Include="js\jquery.cookie.js" />
+    <Content Include="js\jquery.mousewheel.js" />
+    <Content Include="js\jquery.sceditor.bbcode.min.js" />
+    <Content Include="js\jquery.signalr-2.2.2.min.js" />
+    <Content Include="js\jquery.ui.touch-punch.js" />
+    <Content Include="js\jsDraw2DX.js" />
+    <Content Include="js\justgage.js" />
+    <Content Include="js\knockout-3.4.0.js" />
+    <Content Include="js\knockout-3.4.2.js" />
+    <Content Include="js\knockout.autocomplete.js" />
+    <Content Include="js\knockout.contextmenu.min.js" />
+    <Content Include="js\knockout.mapper.js" />
+    <Content Include="js\knockout.mapping.js" />
+    <Content Include="js\koPaging.js" />
+    <Content Include="js\fullcalendar_year\2.2\lang-all.js" />
+    <Content Include="js\main-beta80.js" />
+    <Content Include="js\main.js" />
+    <Content Include="js\moment-with-locales.js" />
+    <Content Include="js\navMenu.js" />
+    <Content Include="js\ol.js" />
+    <Content Include="js\olNS.js" />
+    <Content Include="js\page.js" />
+    <Content Include="js\pages\accessControlLog.js" />
+    <Content Include="js\pages\accessControlPerson.js" />
+    <Content Include="js\pages\accessControlCategory.js" />
+    <Content Include="js\pages\accessControlHoliday.js" />
+    <Content Include="js\pages\accessControlZone.js" />
+    <Content Include="js\pages\accessControlKey.js" />
+    <Content Include="js\pages\accessControlTimeSlot.js" />
+    <Content Include="js\pages\alarms.js" />
+    <Content Include="js\pages\alarmsLog.js" />
+    <Content Include="js\pages\asset.js" />
+    <Content Include="js\pages\configDevice.js" />
+    <Content Include="js\pages\configNotice.js" />
+    <Content Include="js\pages\configNoticeLevel.js" />
+    <Content Include="js\pages\configNoticeState.js" />
+    <Content Include="js\pages\configNoticeTempl.js" />
+    <Content Include="js\pages\configPage.js" />
+    <Content Include="js\pages\configProcedure.js" />
+    <Content Include="js\pages\configRule.js" />
+    <Content Include="js\pages\default.js" />
+    <Content Include="js\pages\devicePage.js" />
+    <Content Include="js\pages\editPage.js" />
+    <Content Include="js\pages\master.js" />
+    <Content Include="js\pages\sked.js" />
+    <Content Include="js\pages\skedJob.js" />
+    <Content Include="js\pages\stats.js" />
+    <Content Include="js\pages\statsCount.js" />
+    <Content Include="js\pages\statsValue.js" />
+    <Content Include="js\pages\ticket.js" />
+    <Content Include="js\pages\userLog.js" />
+    <Content Include="js\pages\viewLocation.js" />
+    <Content Include="js\raphael-2.1.4.min.js" />
+    <Content Include="js\screenfull.js" />
+    <Content Include="js\soundjs-0.6.2.min.js" />
+    <Content Include="js\spectrum.js" />
+    <Content Include="js\tableHeadFixer.js" />
+    <Content Include="js\textEditor.js" />
+    <Content Include="js\textFit.min.js" />
+    <Content Include="js\tooltipster.bundle.js" />
+    <Content Include="js\tree.js" />
+    <Content Include="js\underscore.js" />
+    <Content Include="js\utils.js" />
+    <Content Include="js\zingtouch.min.js" />
+    <Content Include="lang\en\AccessControlKey.aspx.xml" />
+    <Content Include="lang\en\AccessControlLog.aspx.xml" />
+    <Content Include="lang\en\AccessControlPerson.aspx.xml" />
+    <Content Include="lang\en\AccessControlTimeSlot.aspx.xml" />
+    <Content Include="lang\en\AccessControlCategory.aspx.xml" />
+    <Content Include="lang\en\AccessControlZone.aspx.xml" />
+    <Content Include="lang\en\Alarms.aspx.xml" />
+    <Content Include="lang\en\AlarmsLog.aspx.xml" />
+    <Content Include="lang\en\Asset.aspx.xml" />
+    <Content Include="lang\en\ConfigAlert.aspx.xml" />
+    <Content Include="lang\en\ConfigArea.aspx.xml" />
+    <Content Include="lang\en\ConfigAreaDevice.xml" />
+    <Content Include="lang\en\ConfigAttrib.xml" />
+    <Content Include="lang\en\ConfigAttribAssign.aspx.xml" />
+    <Content Include="lang\en\ConfigCommandType.aspx.xml" />
+    <Content Include="lang\en\ConfigDevice.aspx.xml" />
+    <Content Include="lang\en\ConfigDeviceBrand.aspx.xml" />
+    <Content Include="lang\en\ConfigDeviceModel.aspx.xml" />
+    <Content Include="lang\en\ConfigDeviceStatusIcon.aspx.xml" />
+    <Content Include="lang\en\ConfigDeviceType.aspx.xml" />
+    <Content Include="lang\en\ConfigIcon.aspx.xml" />
+    <Content Include="lang\en\ConfigLocation.aspx.xml" />
+    <Content Include="lang\en\ConfigMainAnag.aspx.xml" />
+    <Content Include="lang\en\AccessControl.aspx.xml" />
+    <Content Include="lang\en\ConfigMainSystem.aspx.xml" />
+    <Content Include="lang\en\ConfigMultiAttrib.aspx.xml" />
+    <Content Include="lang\en\ConfigMultiAttribState.aspx.xml" />
+    <Content Include="lang\en\ConfigNotice.aspx.xml" />
+    <Content Include="lang\en\ConfigNoticeLevel.aspx.xml" />
+    <Content Include="lang\en\ConfigNoticeState.aspx.xml" />
+    <Content Include="lang\en\ConfigNoticeTempl.aspx.xml" />
+    <Content Include="lang\en\ConfigPage.aspx.xml" />
+    <Content Include="lang\en\ConfigPlan.aspx.xml" />
+    <Content Include="lang\en\ConfigProcedure.aspx.xml" />
+    <Content Include="lang\en\ConfigRule.xml" />
+    <Content Include="lang\en\ConfigSite.aspx.xml" />
+    <Content Include="lang\en\ConfigStatePriorityColor.aspx.xml" />
+    <Content Include="lang\en\ConfigTag.aspx.xml" />
+    <Content Include="lang\en\ConfigTree.aspx.xml" />
+    <Content Include="lang\en\ConfigUser.aspx.xml" />
+    <Content Include="lang\en\ConfigValueType.aspx.xml" />
+    <Content Include="lang\en\const.cs.xml" />
+    <Content Include="lang\en\controls\alarmEventTable.html.xml" />
+    <Content Include="lang\en\controls\alarmTable.xml" />
+    <Content Include="lang\en\controls\alertWindow.html.xml" />
+    <Content Include="lang\en\controls\cameraView.html.xml" />
+    <Content Include="lang\en\controls\infoBar.html.xml" />
+    <Content Include="lang\en\controls\mapBar.html.xml" />
+    <Content Include="lang\en\controls\playback.html.xml" />
+    <Content Include="lang\en\controls\procedureStepLog.html.xml" />
+    <Content Include="lang\en\controls\procedureStepLogAlert.html.xml" />
+    <Content Include="lang\en\controls\ticketForm.html.xml" />
+    <Content Include="lang\en\EditPage.aspx.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\en\js\const.js.xml" />
+    <Content Include="lang\en\js\navMenu.js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\en\js\page.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlCategory.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlHoliday.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlLog.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlPerson.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlZone.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlKey.js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\en\js\pages\accessControlTimeSlot.js.xml" />
+    <Content Include="lang\en\js\pages\alarms.js.xml" />
+    <Content Include="lang\en\js\pages\alarmsLog.js.xml" />
+    <Content Include="lang\en\js\pages\asset.js.xml" />
+    <Content Include="lang\en\js\pages\configDevice.js.xml" />
+    <Content Include="lang\en\js\pages\configNotice.js.xml" />
+    <Content Include="lang\en\js\pages\configNoticeState.js.xml" />
+    <Content Include="lang\en\js\pages\configNoticeTempl.js.xml" />
+    <Content Include="lang\en\js\pages\configPage.js.xml" />
+    <Content Include="lang\en\js\pages\configProcedure.js.xml" />
+    <Content Include="lang\en\js\pages\configRule.js.xml" />
+    <Content Include="lang\en\js\pages\default.js.xml" />
+    <Content Include="lang\en\js\pages\master.js.xml" />
+    <Content Include="lang\en\js\pages\sked.js.xml" />
+    <Content Include="lang\en\js\pages\skedJob.js.xml" />
+    <Content Include="lang\en\js\pages\stats.js.xml" />
+    <Content Include="lang\en\js\pages\statsCount.js.xml" />
+    <Content Include="lang\en\js\pages\statsValue.js.xml" />
+    <Content Include="lang\en\js\pages\ticket.js.xml" />
+    <Content Include="lang\en\js\pages\userLog.js.xml" />
+    <Content Include="lang\en\js\pages\viewLocations.js.xml" />
+    <Content Include="lang\en\js\d3-tree-diagram.js.xml" />
+    <Content Include="lang\en\Login.aspx.xml" />
+    <Content Include="lang\en\Main.Master.xml" />
+    <Content Include="lang\en\Sked.xml" />
+    <Content Include="lang\en\SkedJob.xml" />
+    <Content Include="lang\en\Stats.aspx.xml" />
+    <Content Include="lang\en\StatsCount.aspx.xml" />
+    <Content Include="lang\en\StatsValue.aspx.xml" />
+    <Content Include="lang\en\Ticket.aspx.xml" />
+    <Content Include="lang\en\UserLog.aspx.xml" />
+    <Content Include="lang\en\ViewLocation.aspx.xml" />
+    <Content Include="lang\it\AccessControl.aspx.xml" />
+    <Content Include="lang\it\AccessControlLog.aspx.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\it\AccessControlPerson.aspx.xml" />
+    <Content Include="lang\it\AccessControlCategory.aspx.xml" />
+    <Content Include="lang\it\AccessControlZone.aspx.xml" />
+    <Content Include="lang\it\AccessControlTimeSlot.aspx.xml" />
+    <Content Include="lang\it\Alarms.aspx.xml" />
+    <Content Include="lang\it\AlarmsLog.aspx.xml" />
+    <Content Include="lang\it\Asset.aspx.xml" />
+    <Content Include="lang\it\ConfigAlert.aspx.xml" />
+    <Content Include="lang\it\ConfigArea.aspx.xml" />
+    <Content Include="lang\it\ConfigAreaDevice.xml" />
+    <Content Include="lang\it\ConfigAttrib.xml" />
+    <Content Include="lang\it\ConfigAttribAssign.aspx.xml" />
+    <Content Include="lang\it\ConfigCommandType.aspx.xml" />
+    <Content Include="lang\it\ConfigDevice.aspx.xml" />
+    <Content Include="lang\it\ConfigDeviceBrand.aspx.xml" />
+    <Content Include="lang\it\ConfigDeviceModel.aspx.xml" />
+    <Content Include="lang\it\ConfigDeviceStatusIcon.aspx.xml" />
+    <Content Include="lang\it\AccessControlKey.aspx.xml" />
+    <Content Include="lang\it\ConfigDeviceType.aspx.xml" />
+    <Content Include="lang\it\ConfigIcon.aspx.xml" />
+    <Content Include="lang\it\ConfigLocation.aspx.xml" />
+    <Content Include="lang\it\ConfigMainAnag.aspx.xml" />
+    <Content Include="lang\it\ConfigMainSystem.aspx.xml" />
+    <Content Include="lang\it\ConfigMultiAttrib.aspx.xml" />
+    <Content Include="lang\it\ConfigMultiAttribState.aspx.xml" />
+    <Content Include="lang\it\ConfigNotice.aspx.xml" />
+    <Content Include="lang\it\ConfigNoticeLevel.aspx.xml" />
+    <Content Include="lang\it\ConfigNoticeState.aspx.xml" />
+    <Content Include="lang\it\ConfigNoticeTempl.aspx.xml" />
+    <Content Include="lang\it\ConfigPage.aspx.xml" />
+    <Content Include="lang\it\ConfigPlan.aspx.xml" />
+    <Content Include="lang\it\ConfigProcedure.aspx.xml" />
+    <Content Include="lang\it\ConfigRule.xml" />
+    <Content Include="lang\it\ConfigSite.aspx.xml" />
+    <Content Include="lang\it\ConfigStatePriorityColor.aspx.xml" />
+    <Content Include="lang\it\ConfigTag.aspx.xml" />
+    <Content Include="lang\it\ConfigTree.aspx.xml" />
+    <Content Include="lang\it\ConfigUser.aspx.xml" />
+    <Content Include="lang\it\ConfigValueType.aspx.xml" />
+    <Content Include="lang\it\const.cs.xml" />
+    <Content Include="lang\it\controls\alarmEventTable.html.xml" />
+    <Content Include="lang\it\controls\alarmTable.xml" />
+    <Content Include="lang\it\controls\alertWindow.html.xml" />
+    <Content Include="lang\it\controls\cameraView.html.xml" />
+    <Content Include="lang\it\controls\infoBar.html.xml" />
+    <Content Include="lang\it\controls\mapBar.html.xml" />
+    <Content Include="lang\it\controls\playback.html.xml" />
+    <Content Include="lang\it\controls\procedureStepLog.html.xml" />
+    <Content Include="lang\it\controls\procedureStepLogAlert.html.xml" />
+    <Content Include="lang\it\controls\ticketForm.html.xml" />
+    <Content Include="lang\it\EditPage.aspx.xml" />
+    <Content Include="lang\it\js\const.js.xml" />
+    <Content Include="lang\it\js\navMenu.js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\it\js\page.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlLog.js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\it\js\pages\accessControlPerson.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlCategory.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlKey.js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="lang\it\js\pages\accessControlHoliday.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlTimeSlot.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlZone.js.xml" />
+    <Content Include="lang\it\js\pages\alarms.js.xml" />
+    <Content Include="lang\it\js\pages\alarmsLog.js.xml" />
+    <Content Include="lang\it\js\pages\asset.js.xml" />
+    <Content Include="lang\it\js\pages\configDevice.js.xml" />
+    <Content Include="lang\it\js\pages\configNotice.js.xml" />
+    <Content Include="lang\it\js\pages\configNoticeState.js.xml" />
+    <Content Include="lang\it\js\pages\configNoticeTempl.js.xml" />
+    <Content Include="lang\it\js\pages\configPage.js.xml" />
+    <Content Include="lang\it\js\pages\configProcedure.js.xml" />
+    <Content Include="lang\it\js\pages\configRule.js.xml" />
+    <Content Include="lang\it\js\pages\default.js.xml" />
+    <Content Include="lang\it\js\pages\master.js.xml" />
+    <Content Include="lang\it\js\pages\sked.js.xml" />
+    <Content Include="lang\it\js\pages\skedJob.js.xml" />
+    <Content Include="lang\it\js\pages\stats.js.xml" />
+    <Content Include="lang\it\js\pages\statsCount.js.xml" />
+    <Content Include="lang\it\js\pages\statsValue.js.xml" />
+    <Content Include="lang\it\js\pages\ticket.js.xml" />
+    <Content Include="lang\it\js\pages\userLog.js.xml" />
+    <Content Include="lang\it\js\pages\viewLocations.js.xml" />
+    <Content Include="lang\it\js\d3-tree-diagram.js.xml" />
+    <Content Include="lang\it\Login.aspx.xml" />
+    <Content Include="lang\it\Main.Master.xml" />
+    <Content Include="lang\it\Sked.xml" />
+    <Content Include="lang\it\SkedJob.xml" />
+    <Content Include="lang\it\Stats.aspx.xml" />
+    <Content Include="lang\it\StatsCount.aspx.xml" />
+    <Content Include="lang\it\StatsValue.aspx.xml" />
+    <Content Include="lang\it\Ticket.aspx.xml" />
+    <Content Include="lang\it\UserLog.aspx.xml" />
+    <Content Include="lang\it\ViewLocation.aspx.xml" />
+    <Content Include="libs\MigraDoc.DocumentObjectModel.dll" />
+    <Content Include="libs\MigraDoc.DocumentObjectModel.xml" />
+    <Content Include="libs\MigraDoc.Rendering.dll" />
+    <Content Include="libs\MigraDoc.Rendering.XML" />
+    <Content Include="libs\PdfSharp.dll" />
+    <Content Include="libs\PdfSharp.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="log4net.dll" />
+    <Content Include="Main.Master" />
+    <Content Include="Methods.aspx" />
+    <Content Include="MethodsSession.aspx" />
+    <Content Include="fonts\OpenSans-Light.ttf" />
+    <Content Include="fonts\OpenSans-Regular.ttf" />
+    <Content Include="fonts\Montserrat-Regular.ttf" />
+    <Content Include="fonts\Roboto-Black.ttf" />
+    <Content Include="fonts\Roboto-Bold.ttf" />
+    <Content Include="fonts\Roboto-Light.ttf" />
+    <Content Include="fonts\RobotoCondensed-Bold.ttf" />
+    <Content Include="fonts\Roboto-Regular.ttf" />
+    <Content Include="packages.config" />
+    <Content Include="js\hls\hls.js.map" />
+    <Content Include="package.json" />
+    <Content Include="libs\log4net.xmx" />
+    <Content Include="Empty.Master" />
+    <Content Include="js\pages\pwaManifest.json" />
+    <Content Include="log4net.xmx" />
+    <Content Include="css\font-awesome\css\font-awesome.css.map" />
+    <Content Include="css\font-awesome\fonts\fontawesome-webfont.eot" />
+    <Content Include="css\font-awesome\fonts\fontawesome-webfont.ttf" />
+    <Content Include="css\font-awesome\fonts\fontawesome-webfont.woff" />
+    <Content Include="css\font-awesome\fonts\fontawesome-webfont.woff2" />
+    <Content Include="css\font-awesome\fonts\FontAwesome.otf" />
+    <Content Include="css\font-awesome\less\animated.less" />
+    <Content Include="css\font-awesome\less\bordered-pulled.less" />
+    <Content Include="css\font-awesome\less\core.less" />
+    <Content Include="css\font-awesome\less\fixed-width.less" />
+    <Content Include="css\font-awesome\less\font-awesome.less" />
+    <Content Include="css\font-awesome\less\icons.less" />
+    <Content Include="css\font-awesome\less\larger.less" />
+    <Content Include="css\font-awesome\less\list.less" />
+    <Content Include="css\font-awesome\less\mixins.less" />
+    <Content Include="css\font-awesome\less\path.less" />
+    <Content Include="css\font-awesome\less\rotated-flipped.less" />
+    <Content Include="css\font-awesome\less\screen-reader.less" />
+    <Content Include="css\font-awesome\less\stacked.less" />
+    <Content Include="css\font-awesome\less\variables.less" />
+    <Content Include="css\font-awesome\scss\font-awesome.scss" />
+    <Content Include="css\font-awesome\scss\_animated.scss" />
+    <Content Include="css\font-awesome\scss\_bordered-pulled.scss" />
+    <Content Include="css\font-awesome\scss\_core.scss" />
+    <Content Include="css\font-awesome\scss\_fixed-width.scss" />
+    <Content Include="css\font-awesome\scss\_icons.scss" />
+    <Content Include="css\font-awesome\scss\_larger.scss" />
+    <Content Include="css\font-awesome\scss\_list.scss" />
+    <Content Include="css\font-awesome\scss\_mixins.scss" />
+    <Content Include="css\font-awesome\scss\_path.scss" />
+    <Content Include="css\font-awesome\scss\_rotated-flipped.scss" />
+    <Content Include="css\font-awesome\scss\_screen-reader.scss" />
+    <Content Include="css\font-awesome\scss\_stacked.scss" />
+    <Content Include="css\font-awesome\scss\_variables.scss" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\VCR.ttf" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="TreeDevice.aspx" />
+    <Content Include="Version.xml" />
+    <Content Include="Video.ashx" />
+    <Content Include="Template_ACS_Import.xlsx" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="css\Main.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="img\BtnLogin.png" />
+    <Content Include="Login.aspx" />
+    <Content Include="pageTest.html" />
+    <Content Include="Playback.aspx" />
+    <Content Include="PlayerTest.aspx" />
+    <None Include="Scripts\jquery-1.6.4-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.6.4.js" />
+    <Content Include="Scripts\jquery-1.6.4.min.js" />
+    <Content Include="Scripts\jquery.signalR-2.2.3.js" />
+    <Content Include="Scripts\jquery.signalR-2.2.3.min.js" />
+    <Content Include="Sked.aspx" />
+    <Content Include="SkedJob.aspx" />
+    <Content Include="sndTest.html" />
+    <Content Include="Stats.aspx" />
+    <Content Include="StatsCount.aspx" />
+    <Content Include="StatsValue.aspx" />
+    <Content Include="Ticket.aspx" />
+    <Content Include="UserLog.aspx" />
+    <Content Include="VideoTest.html" />
+    <Content Include="ViewLocation.aspx" />
+    <Content Include="ViewLocationExt.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessControl.aspx.cs">
+      <DependentUpon>AccessControl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControl.aspx.designer.cs">
+      <DependentUpon>AccessControl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlArea.aspx.cs">
+      <DependentUpon>AccessControlArea.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlArea.aspx.designer.cs">
+      <DependentUpon>AccessControlArea.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlAreaLog.aspx.cs">
+      <DependentUpon>AccessControlAreaLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlAreaLog.aspx.designer.cs">
+      <DependentUpon>AccessControlAreaLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlAssignment.aspx.cs">
+      <DependentUpon>AccessControlAssignment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlAssignment.aspx.designer.cs">
+      <DependentUpon>AccessControlAssignment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlCategory.aspx.cs">
+      <DependentUpon>AccessControlCategory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlCategory.aspx.designer.cs">
+      <DependentUpon>AccessControlCategory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlCompany.aspx.cs">
+      <DependentUpon>AccessControlCompany.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlCompany.aspx.designer.cs">
+      <DependentUpon>AccessControlCompany.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlGates.aspx.cs">
+      <DependentUpon>AccessControlGates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlGates.aspx.designer.cs">
+      <DependentUpon>AccessControlGates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlHoliday.aspx.cs">
+      <DependentUpon>AccessControlHoliday.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlHoliday.aspx.designer.cs">
+      <DependentUpon>AccessControlHoliday.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlKey.aspx.cs">
+      <DependentUpon>AccessControlKey.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlKey.aspx.designer.cs">
+      <DependentUpon>AccessControlKey.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlLog.aspx.cs">
+      <DependentUpon>AccessControlLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlLog.aspx.designer.cs">
+      <DependentUpon>AccessControlLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlPerson.aspx.cs">
+      <DependentUpon>AccessControlPerson.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlPerson.aspx.designer.cs">
+      <DependentUpon>AccessControlPerson.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlRole.aspx.cs">
+      <DependentUpon>AccessControlRole.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlRole.aspx.designer.cs">
+      <DependentUpon>AccessControlRole.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlTimeSlot.aspx.cs">
+      <DependentUpon>AccessControlTimeSlot.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlTimeSlot.aspx.designer.cs">
+      <DependentUpon>AccessControlTimeSlot.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlZone.aspx.cs">
+      <DependentUpon>AccessControlZone.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlZone.aspx.designer.cs">
+      <DependentUpon>AccessControlZone.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AcsCsvTest.aspx.cs">
+      <DependentUpon>AcsCsvTest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AcsCsvTest.aspx.designer.cs">
+      <DependentUpon>AcsCsvTest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Alarms.aspx.cs">
+      <DependentUpon>Alarms.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Alarms.aspx.designer.cs">
+      <DependentUpon>Alarms.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AlarmsLog.aspx.cs">
+      <DependentUpon>AlarmsLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AlarmsLog.aspx.designer.cs">
+      <DependentUpon>AlarmsLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AlarmsPanel.aspx.cs">
+      <DependentUpon>AlarmsPanel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AlarmsPanel.aspx.designer.cs">
+      <DependentUpon>AlarmsPanel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CameraViewLiteExt.aspx.cs">
+      <DependentUpon>CameraViewLiteExt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CameraViewLiteExt.aspx.designer.cs">
+      <DependentUpon>CameraViewLiteExt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="class\ExportClass.cs" />
+    <Compile Include="class\Log.cs" />
+    <Compile Include="class\UseOpenIdConnectAuthenticationPatched.cs" />
+    <Compile Include="ConfigAlarmCommands.aspx.cs">
+      <DependentUpon>ConfigAlarmCommands.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigAlarmCommands.aspx.designer.cs">
+      <DependentUpon>ConfigAlarmCommands.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigAlert.aspx.cs">
+      <DependentUpon>ConfigAlert.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigAlert.aspx.designer.cs">
+      <DependentUpon>ConfigAlert.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Asset.aspx.cs">
+      <DependentUpon>Asset.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Asset.aspx.designer.cs">
+      <DependentUpon>Asset.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="class\const.cs" />
+    <Compile Include="class\Pdf.cs" />
+    <Compile Include="ConfigArea.aspx.cs">
+      <DependentUpon>ConfigArea.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigArea.aspx.designer.cs">
+      <DependentUpon>ConfigArea.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigAreaDevice.aspx.cs">
+      <DependentUpon>ConfigAreaDevice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigAreaDevice.aspx.designer.cs">
+      <DependentUpon>ConfigAreaDevice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigAttrib.aspx.cs">
+      <DependentUpon>ConfigAttrib.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigAttrib.aspx.designer.cs">
+      <DependentUpon>ConfigAttrib.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigAttribAssign.aspx.cs">
+      <DependentUpon>ConfigAttribAssign.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigAttribAssign.aspx.designer.cs">
+      <DependentUpon>ConfigAttribAssign.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigCommandType.aspx.cs">
+      <DependentUpon>ConfigCommandType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigCommandType.aspx.designer.cs">
+      <DependentUpon>ConfigCommandType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigDevice.aspx.cs">
+      <DependentUpon>ConfigDevice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigDevice.aspx.designer.cs">
+      <DependentUpon>ConfigDevice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigDeviceBrand.aspx.cs">
+      <DependentUpon>ConfigDeviceBrand.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigDeviceBrand.aspx.designer.cs">
+      <DependentUpon>ConfigDeviceBrand.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigDeviceModel.aspx.cs">
+      <DependentUpon>ConfigDeviceModel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigDeviceModel.aspx.designer.cs">
+      <DependentUpon>ConfigDeviceModel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigDeviceType.aspx.cs">
+      <DependentUpon>ConfigDeviceType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigDeviceType.aspx.designer.cs">
+      <DependentUpon>ConfigDeviceType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigIcon.aspx.cs">
+      <DependentUpon>ConfigIcon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigIcon.aspx.designer.cs">
+      <DependentUpon>ConfigIcon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigLocation.aspx.cs">
+      <DependentUpon>ConfigLocation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigLocation.aspx.designer.cs">
+      <DependentUpon>ConfigLocation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigMainAnag.aspx.cs">
+      <DependentUpon>ConfigMainAnag.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigMainAnag.aspx.designer.cs">
+      <DependentUpon>ConfigMainAnag.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigMainSystem.aspx.cs">
+      <DependentUpon>ConfigMainSystem.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigMainSystem.aspx.designer.cs">
+      <DependentUpon>ConfigMainSystem.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigMultiAttrib.aspx.cs">
+      <DependentUpon>ConfigMultiAttrib.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigMultiAttrib.aspx.designer.cs">
+      <DependentUpon>ConfigMultiAttrib.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigMultiAttribState.aspx.cs">
+      <DependentUpon>ConfigMultiAttribState.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigMultiAttribState.aspx.designer.cs">
+      <DependentUpon>ConfigMultiAttribState.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNotice.aspx.cs">
+      <DependentUpon>ConfigNotice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNotice.aspx.designer.cs">
+      <DependentUpon>ConfigNotice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNoticeGroup.aspx.cs">
+      <DependentUpon>ConfigNoticeGroup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNoticeGroup.aspx.designer.cs">
+      <DependentUpon>ConfigNoticeGroup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNoticeLevel.aspx.cs">
+      <DependentUpon>ConfigNoticeLevel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNoticeLevel.aspx.designer.cs">
+      <DependentUpon>ConfigNoticeLevel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNoticeState.aspx.cs">
+      <DependentUpon>ConfigNoticeState.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNoticeState.aspx.designer.cs">
+      <DependentUpon>ConfigNoticeState.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNoticeTempl.aspx.cs">
+      <DependentUpon>ConfigNoticeTempl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNoticeTempl.aspx.designer.cs">
+      <DependentUpon>ConfigNoticeTempl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNoticeTime.aspx.cs">
+      <DependentUpon>ConfigNoticeTime.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNoticeTime.aspx.designer.cs">
+      <DependentUpon>ConfigNoticeTime.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigNotifyMenu.aspx.cs">
+      <DependentUpon>ConfigNotifyMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigNotifyMenu.aspx.designer.cs">
+      <DependentUpon>ConfigNotifyMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigPage.aspx.cs">
+      <DependentUpon>ConfigPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigPage.aspx.designer.cs">
+      <DependentUpon>ConfigPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigPatrol.aspx.cs">
+      <DependentUpon>ConfigPatrol.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigPatrol.aspx.designer.cs">
+      <DependentUpon>ConfigPatrol.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigTenant.aspx.cs">
+      <DependentUpon>ConfigTenant.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigTenant.aspx.designer.cs">
+      <DependentUpon>ConfigTenant.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigUser.aspx.cs">
+      <DependentUpon>ConfigUser.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigUser.aspx.designer.cs">
+      <DependentUpon>ConfigUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigView.aspx.cs">
+      <DependentUpon>ConfigView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigView.aspx.designer.cs">
+      <DependentUpon>ConfigView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DevicePage.aspx.cs">
+      <DependentUpon>DevicePage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DevicePage.aspx.designer.cs">
+      <DependentUpon>DevicePage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DevicePageExt.aspx.cs">
+      <DependentUpon>DevicePageExt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DevicePageExt.aspx.designer.cs">
+      <DependentUpon>DevicePageExt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EditPage.aspx.cs">
+      <DependentUpon>EditPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EditPage.aspx.designer.cs">
+      <DependentUpon>EditPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigPlan.aspx.cs">
+      <DependentUpon>ConfigPlan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigPlan.aspx.designer.cs">
+      <DependentUpon>ConfigPlan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigProcedure.aspx.cs">
+      <DependentUpon>ConfigProcedure.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigProcedure.aspx.designer.cs">
+      <DependentUpon>ConfigProcedure.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigRule.aspx.cs">
+      <DependentUpon>ConfigRule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigRule.aspx.designer.cs">
+      <DependentUpon>ConfigRule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigSite.aspx.cs">
+      <DependentUpon>ConfigSite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigSite.aspx.designer.cs">
+      <DependentUpon>ConfigSite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigStatePriorityColor.aspx.cs">
+      <DependentUpon>ConfigStatePriorityColor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigStatePriorityColor.aspx.designer.cs">
+      <DependentUpon>ConfigStatePriorityColor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigTag.aspx.cs">
+      <DependentUpon>ConfigTag.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigTag.aspx.designer.cs">
+      <DependentUpon>ConfigTag.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigTree.aspx.cs">
+      <DependentUpon>ConfigTree.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigTree.aspx.designer.cs">
+      <DependentUpon>ConfigTree.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigValueType.aspx.cs">
+      <DependentUpon>ConfigValueType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigValueType.aspx.designer.cs">
+      <DependentUpon>ConfigValueType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="controls\NavMenu.ascx.cs">
+      <DependentUpon>NavMenu.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="controls\NavMenu.ascx.designer.cs">
+      <DependentUpon>NavMenu.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigDeviceStatusIcon.aspx.cs">
+      <DependentUpon>ConfigDeviceStatusIcon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigDeviceStatusIcon.aspx.designer.cs">
+      <DependentUpon>ConfigDeviceStatusIcon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empty.Master.cs">
+      <DependentUpon>Empty.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empty.Master.designer.cs">
+      <DependentUpon>Empty.Master</DependentUpon>
+    </Compile>
+    <Compile Include="GetFile.aspx.cs">
+      <DependentUpon>GetFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GetFile.aspx.designer.cs">
+      <DependentUpon>GetFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Glb.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="ImageProc.cs" />
+    <Compile Include="ImageStream.cs" />
+    <Compile Include="ImageStreamPool.cs" />
+    <Compile Include="Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PlaybackExt.aspx.cs">
+      <DependentUpon>PlaybackExt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PlaybackExt.aspx.designer.cs">
+      <DependentUpon>PlaybackExt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Hubs\CommandHub.cs" />
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LogOperator.aspx.cs">
+      <DependentUpon>LogOperator.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LogOperator.aspx.designer.cs">
+      <DependentUpon>LogOperator.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Main.Master.cs">
+      <DependentUpon>Main.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Main.Master.designer.cs">
+      <DependentUpon>Main.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Methods.aspx.cs">
+      <DependentUpon>Methods.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Methods.aspx.designer.cs">
+      <DependentUpon>Methods.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MethodsSession.aspx.cs">
+      <DependentUpon>MethodsSession.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MethodsSession.aspx.designer.cs">
+      <DependentUpon>MethodsSession.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Playback.aspx.cs">
+      <DependentUpon>Playback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Playback.aspx.designer.cs">
+      <DependentUpon>Playback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PlayerTest.aspx.cs">
+      <DependentUpon>PlayerTest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PlayerTest.aspx.designer.cs">
+      <DependentUpon>PlayerTest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Sked.aspx.cs">
+      <DependentUpon>Sked.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sked.aspx.designer.cs">
+      <DependentUpon>Sked.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SkedJob.aspx.cs">
+      <DependentUpon>SkedJob.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SkedJob.aspx.designer.cs">
+      <DependentUpon>SkedJob.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SessionVariables.cs" />
+    <Compile Include="Stats.aspx.cs">
+      <DependentUpon>Stats.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Stats.aspx.designer.cs">
+      <DependentUpon>Stats.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StatsCount.aspx.cs">
+      <DependentUpon>StatsCount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StatsCount.aspx.designer.cs">
+      <DependentUpon>StatsCount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StatsValue.aspx.cs">
+      <DependentUpon>StatsValue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StatsValue.aspx.designer.cs">
+      <DependentUpon>StatsValue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ticket.aspx.cs">
+      <DependentUpon>Ticket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ticket.aspx.designer.cs">
+      <DependentUpon>Ticket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Timer.cs" />
+    <Compile Include="TreeDevice.aspx.cs">
+      <DependentUpon>TreeDevice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeDevice.aspx.designer.cs">
+      <DependentUpon>TreeDevice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserLog.aspx.cs">
+      <DependentUpon>UserLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserLog.aspx.designer.cs">
+      <DependentUpon>UserLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Video.ashx.cs">
+      <DependentUpon>Video.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="VideoManager.cs" />
+    <Compile Include="ViewLocation.aspx.cs">
+      <DependentUpon>ViewLocation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewLocation.aspx.designer.cs">
+      <DependentUpon>ViewLocation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewLocationExt.aspx.cs">
+      <DependentUpon>ViewLocationExt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewLocationExt.aspx.designer.cs">
+      <DependentUpon>ViewLocationExt.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="log\" />
+    <Folder Include="Properties\PublishProfiles\" />
+    <Folder Include="video\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Main.Master.resx">
+      <DependentUpon>Main.Master.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Condivisi\Landscape_Client\Landscape.Client.csproj">
+      <Project>{f9b94f7d-b75c-46bf-9032-b1d564bc7709}</Project>
+      <Name>Landscape.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Condivisi\Landscape_DB\Landscape.DB\Landscape.DB.csproj">
+      <Project>{cb921ad9-bdd5-43b7-a012-bebcb2826c3a}</Project>
+      <Name>Landscape.DB</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Landscape.LanguageLib\Landscape.LanguageLib.csproj">
+      <Project>{a61c06ab-90bb-40b5-bc9a-3781add169fb}</Project>
+      <Name>Landscape.LanguageLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Landscape.LanguageModule\Landscape.LanguageModule.csproj">
+      <Project>{af7d570a-5994-44aa-a2be-a7b200f30b0b}</Project>
+      <Name>Landscape.LanguageModule</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lang\it\AccessControlCompany.aspx.xml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </Content>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Questo progetto fa riferimento a pacchetti NuGet che non sono presenti in questo computer. Abilitare lo strumento di ripristino dei pacchetti NuGet per scaricarli. Per altre informazioni, vedere http://go.microsoft.com/fwlink/?LinkID=322105. Il file mancante è {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+    <Error Condition="!Exists('..\packages\TurboJpegWrapper.1.5.2\build\TurboJpegWrapper.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\TurboJpegWrapper.1.5.2\build\TurboJpegWrapper.targets'))" />
+  </Target>
+  <Import Project="..\packages\TurboJpegWrapper.1.5.2\build\TurboJpegWrapper.targets" Condition="Exists('..\packages\TurboJpegWrapper.1.5.2\build\TurboJpegWrapper.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

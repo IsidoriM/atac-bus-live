@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>accessControlAreaLog.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>AREE</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CODE</Name>
+					<Text>Code MIFARE</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Lastname</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATA</Name>
+					<Text>Date</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>no element</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSON_IN_AREA</Name>
+					<Text>Person</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>N_PERSON</Name>
+					<Text>Number</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

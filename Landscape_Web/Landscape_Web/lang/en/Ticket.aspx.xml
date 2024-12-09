@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Ticket.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NUMBER</Name>
+          <Text>#</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATION_DATE</Name>
+          <Text>Creation</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>User</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

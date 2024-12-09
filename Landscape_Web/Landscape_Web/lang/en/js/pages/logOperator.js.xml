@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>logOperator.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>WRONG_START_DATE</Name>
+          <Text>Invalid start date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_END_DATE</Name>
+          <Text>Invalid end date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Element count:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMPROVE_SEARCH</Name>
+          <Text>Refine the search</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OPERATION</Name>
+      <Labels>
+        <LangLabel>
+          <Name>LOGIN</Name>
+          <Text>Login</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>READ</Name>
+          <Text>Read</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UPDATE</Name>
+          <Text>Update</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>FEEDBACK</Name>
+			  <Text>Feedback</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ENTITY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>User</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PLAN</Name>
+          <Text>Plan</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIBUTE</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_HOLIDAY</Name>
+          <Text>Holiday</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_TIME</Name>
+          <Text>Time slot</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_ZONE</Name>
+          <Text>Zone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_CATEGORY</Name>
+          <Text>Category</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_BADGE</Name>
+          <Text>Key</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACS_USER</Name>
+          <Text>Person</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>IMPORT_ACS_BADGE</Name>
+			  <Text>CSV Key</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>IMPORT_ACS_USER</Name>
+			  <Text>CSV Person</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>STATUS_HISTORY</Name>
+			  <Text>Allarm</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+	  <LangGroup>
+		  <Name>MENU</Name>
+		  <Labels>
+			  <LangLabel> 
+				  <Name>SHOW_ANAG</Name>
+				  <Text>Show data</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CANCEL</Name>
+				  <Text>Cancel</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+  </Groups>
+</LangFile>

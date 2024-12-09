@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigValueType.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Tipi di dati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SYMBOL</Name>
+          <Text>Simbolo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FORMAT</Name>
+          <Text>Formattazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REGEX</Name>
+          <Text>Validazione RegEx</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STR_TRUE</Name>
+          <Text>Stringa Vero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STR_FALSE</Name>
+          <Text>Stringa Falso</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TYPES</Name>
+      <Labels>
+        <LangLabel>
+          <Name>INT</Name>
+          <Text>Intero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DECIMAL</Name>
+          <Text>Decimale</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STRING</Name>
+          <Text>Stringa</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATETIME</Name>
+          <Text>Data/ora</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MULTIATTR</Name>
+          <Text>Multi-attributo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_TYPE_NAME</Name>
+          <Text>Inserire il nome del tipo di dato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TYPE</Name>
+          <Text>Selezionare la tipologia</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

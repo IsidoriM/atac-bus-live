@@ -1,0 +1,765 @@
+﻿var _menuInitDone = 0;
+var _siteFullScreenClick = false;
+var _siteViews;
+var _tenantImg;
+var _viewServerTime = true;
+
+if (document.location.href.indexOf("Login.aspx") == -1)
+    $.holdReady(true);
+
+window.onerror = function (error, url, line) {
+    // !!!!! attivare per debug su dispositivi mobile !!!!!!
+    //alert("Err: " + error + "\n\nurl: " + url + "   line:" + line);
+};
+
+(function (global) {
+
+    if (typeof (global) === "undefined") {
+        throw new Error("window is undefined");
+    }
+
+    var _hash = "!";
+    var noBackPlease = function () {
+        global.location.href += "#";
+
+        // making sure we have the fruit available for juice....
+        // 50 milliseconds for just once do not cost much (^__^)
+        global.setTimeout(function () {
+            global.location.href += "!";
+        }, 50);
+    };
+
+    // Earlier we had setInerval here....
+    global.onhashchange = function () {
+        if (global.location.hash !== _hash) {
+            global.location.hash = _hash;
+        }
+    };
+
+    global.onload = function () {
+
+        //disattivo il back del browser se la pagina precedente è quella di logout
+        if (document.referrer.indexOf('Login.aspx') == -1)
+            return;
+
+        noBackPlease();
+
+        // disables backspace on page except on input fields and textarea..
+        document.body.onkeydown = function (e) {
+            var elm = e.target.nodeName.toLowerCase();
+            if (e.which === 8 && (elm !== 'input' && elm !== 'textarea')) {
+                e.preventDefault();
+            }
+            // stopping event bubbling up the DOM tree..
+            e.stopPropagation();
+        };
+
+    };
+
+})(window);
+
+//RDD
+function hideContentInfo() { }
+function showContentInfo() { }
+
+//function hideContentInfo() {
+//    $('#trMainContentInfo')[0].style.height = "0";
+//    $('#trMainContentInfo')[0].style.borderTop = "0";
+//    $('#trMainContentInfo')[0].style.visibility = "collapse"; // for IE only
+//}
+
+//function showContentInfo() {
+//    $('#trMainContentInfo')[0].style.height = "auto";
+//    $('#trMainContentInfo')[0].style.borderTop = "1px solid #454545";
+//    $('#trMainContentInfo')[0].style.visibility = "visible"; // for IE only
+//}
+
+function goHome() {
+    _apiSetCurrentSiteInfo(null);
+    _setCurrentSiteID(-1);
+    window.location.href = "./";
+}
+
+//6 Feb 2019 - Add Load left Menu
+function loadSidebarMenu() {
+
+    var lAlarms = menuAuth(menuLinkAlarms);
+    var lAlarmsLog = menuAuth(menuLinkAlarmsLog);
+    var lTiket = menuAuth(menuLinkTiket);
+    var lStats = menuAuth(menuLinkStats);
+    var lStatsVal = menuAuth(menuLinkStatsValue);
+    var lUserLog = menuAuth(menuLinkUserLog);
+    var lCfSys = menuAuth(menuLinkConfSys);
+    var lCfAnag = menuAuth(menuLinkConfAnag);
+    var lAsset = menuAuth(menuLinkAsset);
+    var lSked = menuAuth(menuLinkSked);
+    var lAccessControl = menuAuth(menuLinkAccessControl) && !psimMode;
+    var lStatsCount = menuAuth(menuLinkStatsCount);
+    var lNotify = menuAuth(menuLinkNotify);
+
+    strMenuConfig = (lAlarms || lAlarmsLog ? "<li class='treeview'><a href='#'><i class='fa fa-bullhorn'></i><span>§§MENU/ALARMS</span></a>" +
+                                                "<ul class='treeview-menu'>" +
+                                                    (lAlarms ? "<li><a href='Alarms.aspx'><i class='fa fa-archive'></i>§§MENU/CURRENT</a></li>" : "") +
+                                                    (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><i class='fa fa-archive'></i>§§MENU/ARCHIVE</a></li>" : "") +
+                                                "</ul>" +
+                                            "</li>" : "") +
+        //(lTiket ? "<li><a href='Ticket.aspx?status=open'><i class='fa fa-ticket'></i> <span>§§MENU/TICKET</span></a></li>" : "") +
+        (lStats || lUserLog ?   "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
+                                    "<ul class='treeview-menu'>" +
+                                        //(lStatsCount ? "<li><a href='StatsCount.aspx'><i class='fa fa-industry'></i> <span>§§MENU/STATS_COUNT</span></a></li>" : "") +
+                                        (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
+                                        (lStatsVal ? "<li><a href='StatsValue.aspx'><i class='fa fa-thermometer-quarter'></i><span>§§MENU/STATS_SENS</span></a></li>" : "") +
+                                        (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                                        //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                                    "</ul>" +
+                                "</li>" : "") +
+        (lCfSys || lCfAnag || lAsset || lSked ? "<li class='treeview'><a href='#'><i class='fa fa-briefcase'></i> <span>§§MENU/MANAG</span></a>" +
+                                                    "<ul class='treeview-menu'>" +
+                                                        (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><i class='fa fa-desktop'></i> <span>§§MENU/SYS</span></a></li>" : "") +
+                                                        (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><i class='fa fa-archive'></i> <span>§§MENU/REG</span></a></li>" : "") +
+                                                        (lAsset ? "<li><a href='Asset.aspx'><i class='fa fa-plug'></i> <span>§§MENU/ASSET</span></a></li>" : "") +
+                                                    "</ul>" +
+                                                "</li>" : "") +
+        (lNotify ? "<li><a href='ConfigNotifyMenu.aspx'><i class='fa fa-envelope-o'></i> <span>§§MENU/NOTIFY</span></a></li>" : "") +
+        (lAccessControl ? "<li><a href='AccessControl.aspx'><i class='fa fa-id-badge'></i> <span>§§MENU/AC</span></a></li>" : "") +
+            (lSked ? "<li class='treeview'><a href='#'><i class='fa fa-calendar'></i><span>§§MENU/CAL</span></a>" +
+                        "<ul class='treeview-menu'>" +
+                            "<li><a href='Sked.aspx'><i class='fa fa-calendar-plus-o'></i> <span>§§MENU/PLAN</span></a></li>" +
+                            "<li><a href='SkedJob.aspx'><i class='fa fa-th-list'></i> <span>§§MENU/PROGRAM</span></a></li>" +
+                        "</ul>" +
+                    "</li>" : "");
+
+    $('#sidebar-menu .sidebar-menu').prepend(strMenuConfig);
+
+    if($.cookie("multicastStreaming") == "True")
+        $('#sidebar-menu .sidebar-menu').append(
+            "<li class='treeview'><a href='#'><i class='fa fa-video-camera'></i><span>STREAMING</span></a>" +
+                "<ul class='treeview-menu' style='z-index:99999'>" +
+                    "<li><a href='#' id='link-show-views'><i class='fa fa-th'></i> <span>Viste</span></a></li>" +
+                    "<li><a href='#' id='link-show-patrol'><i class='fa fa-play'></i> <span>Ronde</span></a></li>" +
+                "</ul>" +
+            "</li>");
+
+    $('#sidebar-menu .sidebar-menu').append(
+        '<li>' +
+            '<a href="#" id="link-embedded-technological-tree">' +
+                '<i class="fa fa-sitemap fa-rotate-270"></i>' +
+            '</a>' +
+        '</li>');
+}
+
+function updateSiteInfo() {
+    var siteInfo;
+
+    if (!_vars || !_siteInfo)
+        return;
+
+    var lAlarms = menuAuth(menuLinkAlarms);
+    var lAlarmsLog = menuAuth(menuLinkAlarmsLog);
+    var lTiket = menuAuth(menuLinkTiket);
+    var lStats = menuAuth(menuLinkStats);
+    var lStatsVal = menuAuth(menuLinkStatsValue);
+    var lUserLog = menuAuth(menuLinkUserLog);
+    var lCfSys = menuAuth(menuLinkConfSys);
+    var lCfAnag = menuAuth(menuLinkConfAnag);
+    var lAsset = menuAuth(menuLinkAsset);
+    var lSked = menuAuth(menuLinkSked);
+    var lAccessControl = menuAuth(menuLinkAccessControl) && !psimMode;
+    var lStatsCount = menuAuth(menuLinkStatsCount);
+    //RDD
+    updateHeader();
+
+    if (_siteInfo != undefined) {
+        if (_menuInitDone != (_siteInfo ? 1 : 2)) {
+            strMenuConfig = (lAlarms || lAlarmsLog ? "<li class='has-sub'><a href='#'><span>§§MENU/ALARMS</span></a>" +
+                "<ul>" +
+                (lAlarms ? "<li><a href='Alarms.aspx'><span>§§MENU/CURRENT</span></a></li>" : "") +
+                (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><span>§§MENU/ARCHIVE</span></a></li>" : "") +
+                "</ul>" +
+                "</li>" : "") +
+                (lTiket ? "<li><a href='Ticket.aspx'><span>§§MENU/TICKET</span></a></li>" : "") +
+                (lStats || lUserLog ? "<li class='has-sub'><a href='#'><span>§§MENU/REPORT</span></a>" +
+                "<ul>" +
+                    (lStatsCount ? "<li><a href='StatsCount.aspx'><span>§§MENU/STATS_COUNT</span></a></li>" : "") +
+                    (lStats ? "<li><a href='Stats.aspx'><span>§§MENU/STATS</span></a></li>" : "") +
+                    (lStatsVal ? "<li><a href='StatsValue.aspx'><span>§§MENU/STATS_SENS</span></a></li>" : "") +
+                    (lUserLog ? "<li><a href='LogOperator.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                    //(lUserLog ? "<li><a href='UserLog.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                    "</ul>" +
+                    "</li>" : "") +
+                (lCfSys || lCfAnag || lAsset || lSked ? "<li class='has-sub'><a href='#'><span>§§MENU/MANAG</span></a>" +
+                    "<ul>" +
+                    (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><span>§§MENU/SYS</span></a></li>" : "") +
+                    (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><span>§§MENU/REG</span></a></li>" : "") +
+                    (lAsset ? "<li><a href='Asset.aspx'><span>§§MENU/ASSET</span></a></li>" : "") +
+                    (lSked ? "<li><a href='Sked.aspx'><span>§§MENU/CAL</span></a></li>" : "") +
+                    "</ul>" +
+                    "</li>" : "")+
+                (lAccessControl ? "<li class='treeview'><a href='AccessControl.aspx'><span>§§MENU/AC</span></a></li>" : "");
+
+
+            strMenu = "<div class='imgHome' onclick='goHome();'>&nbsp;</div>" +
+                "<div id='cssmenu'>" +
+                "<ul>" +
+                "<li class='active'><a href='./'><span>" + _siteInfo.SiteName + "</span></a></li>" +
+                strMenuConfig +
+                "</ul>" +
+                "</div>";
+
+            //RDD
+            //if (typeof setInfoBar != undefined)
+            //    setInfoBar(0, strMenu, siteInfo.Devices,
+            //               siteInfo.Sensors, siteInfo.Areas,
+            //               siteInfo.Alarms, 0, false, siteInfo.MaxStatePriorityColorBg);
+
+            _menuInitDone = _siteInfo ? 1 : 2;
+        }
+        else {
+            //RDD
+            //   if (typeof setInfoBar != undefined)
+            //      setInfoBar(0, strMenu, siteInfo.Devices,
+            //                siteInfo.Sensors, siteInfo.Areas,
+            //                siteInfo.Alarms, 0, true, siteInfo.MaxStatePriorityColorBg);
+        }
+    }
+    else {
+        strMenuConfig = (lCfSys || lCfAnag ? "<li class='has-sub'><a href='#'><span>§§MENU/MANAG</span></a>" +
+                                                "<ul>" +
+                                                    (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><span>§§MENU/SYS</span></a></li>" : "") +
+                                                    (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><span>§§MENU/REG</span></a></li>" : "") +
+                                                "</ul>" +
+                                            "</li>" : "");
+
+        strMenu = "<div class='imgHome' onclick='goHome();'>&nbsp;</div>" +
+                        "<div id='cssmenu'>" +
+                        "<ul>" +
+                            "<li class='active'><a href='/'><span></span></a></li>" +
+                            strMenuConfig
+                        "</ul>" +
+                    "</div>"
+        //RDD
+        //setInfoBar(0, strMenu, siteInfo.Devices,
+        //                   siteInfo.Sensors, siteInfo.Areas,
+        //                   siteInfo.Alarms, 0, false, siteInfo.MaxStatePriorityColorBg);
+    }
+
+    if ($("#divMap")[0] == null)
+        return;
+
+    //if (_siteInfo != undefined && _icons && _icons[siteInfo.SiteImgIconID] != undefined) {
+    //    iconImg = "data:image;base64," + _icons[siteInfo.SiteImgIconID].IconImg;
+
+    //    //$("#divMap").remove();
+
+    //    $("#divSiteSplash")[0].innerHTML = "<table border='0' style='height:100%;width:100%;'>" +
+    //        "<tr>" +
+    //        "<td class='LabelBig' style='text-align:center'><div class='fadeIn' style='height:35%; background-size: auto 100%; background-image:url(\"" + iconImg + "\"')></div>" + _siteInfo.SiteDescr + "</td>" +
+    //        "</tr>" +
+    //        "</table>";
+    //    $("#divSiteSplash")[0].style.display = "block";
+    //}
+}
+
+function siteFullScreen() {
+    _siteFullScreenClick = true;
+    screenfull.toggle();
+}
+
+function pageBack() {
+    if (window.location.href.indexOf(".aspx") == -1)
+        goHome();
+    else
+        window.history.back();
+}
+
+function addBackButton() {
+
+    setTimeout(function () {
+        if (_currentSiteID() == -1)
+            return;
+
+        if (history.length > 1 &&
+            document.referrer.indexOf('Login.aspx') == -1 &&
+            document.location.href.indexOf('.aspx') > -1) {
+            var item = $('#tdMainLogo');
+            var back = "<div id='btnHistoryBack' style='left:60px;top:0px;position:absolute;'>" +
+                "<a title='§§MENU/BACK' href='javascript:pageBack();' style='color:white;'><i class='fa fa-angle-left fa-2x'></i></a> " +
+                "</div>";
+            $(item).prepend(back);
+        }
+    }, 1000);
+}
+
+function addBlobIcons() {
+    var url;
+    for (var key in _icons) {
+        if (_icons[key].IconImg != null) {
+            url = b64ToBlobUrl(_icons[key].IconImg);
+            _icons[key].blobUrl = url;
+        }
+    }
+}
+
+function iconsGet(result) {
+    if (result != -1) {
+        sessionStorage.icons = JSON.stringify(result);
+        _icons = result;
+        $.holdReady(false);
+    }
+}
+
+function selectViewClose() {
+    $("#selectView").hide();
+    try { $('.tooltipstered').tooltipster('close'); } catch (e) { }
+}
+
+function viewSelGet(result) {
+    _siteViews = result;
+}
+
+function selViewGet() {
+    _api("GetList", "View", "ViewGet", "0/0/0/NULL/1", viewSelGet);
+}
+
+function onBtnViewClick(viewID, isPatrol, patrolTime) {
+    selectViewClose();
+
+    if (isPatrol) {
+        startStreaming(0, 0, viewID - 100000, patrolTime, true);
+    }
+    else {
+        startStreaming(0, viewID);
+    }
+}
+
+function startLiteStreaming(deviceID, title = "") {
+    _camViewCount++;
+    _camViewActiveCount++;
+    _selectedCamDeviceID = deviceID;
+    _camAlarmTitle = title;
+    $('#divCamWindowContainer').
+        append($("<div id='divContainerCamView" + _camViewCount + "'/>").
+            load("controls/cameraViewMini.html?" + $.cookie("Version")));
+}
+
+function onBtnViewConfigClick(viewID, isPatrol) {
+    selectViewClose();
+
+    if (isPatrol)
+        window.open("ConfigPatrol.aspx?" + "id=" + (viewID - 100000), "_blank");
+    else
+        window.open("ConfigView.aspx?" + "id=" + viewID, "_blank");
+}
+
+function tooltipViewContent(viewID, patrolTime) {
+    var content = ""; 
+    var isPatrol = viewID > 100000;
+
+    content =   '<table style="position: relative;"><tr>' +
+                    '<td class="tlt_btn_td" style="cursor:pointer"><a class="btn btn-default" onclick="onBtnViewClick(' + viewID + ',' + isPatrol + ', ' + patrolTime + '); "><i class="fa fa-video-camera fa-lg"></i></a></td>' +
+                    '<td class="tlt_btn_td" style="cursor:pointer"><a class="btn btn-default" onclick="onBtnViewConfigClick(' + viewID + ',' + isPatrol + '); "><i class="fa fa-cog"></i></a></td>' +
+                '</tr></table>';
+
+    return content;
+}
+
+function addTooltipView() {
+    try { $("div.viewItem.tooltipstered").tooltipster('destroy'); }
+    catch (e) { }
+
+    $('.viewItem').tooltipster({
+        trigger: 'click',
+        position: 'bottom',
+        contentAsHTML: true,
+        interactive: true,
+        theme: ['tooltipster-default', 'tooltipster-default-customized']
+    });
+
+    $('.viewItem').each(function () {
+        $(this).tooltipster('content', tooltipViewContent($(this).data("viewid"), $(this).data("patroltime")));
+    });
+}
+
+function selViewInit() {
+
+    var viewModel = function () {
+        this.views = ko.observableArray();
+        this.selViewID = ko.observable();
+        this.isPatrol = null;
+    };
+
+    _selViewViewModel = new viewModel();
+
+    var $select2 = $('#ddlSelectView').selectize({
+        closeAfterSelect: false,
+        valueField: 'ViewID',
+        labelField: 'ViewName',
+        searchField: 'ViewName',
+        options: [],
+        render: {
+            option: function (item, escape) {
+                return "<div class='viewItem' data-patroltime='" + item.PatrolTime + "' data-viewid='" + item.ViewID + "' style='display:inline-block'>" +
+                    "<div class='viewItemChild' style='/*background-color:cyan;*/ text-align:center'>" +
+                    (
+                        !item.IsPatrol ?
+                            "<img style='width: 2.3vw' class='viewItemImg' src='data:image;base64," + item.ViewLayoutThumb + "' />" :
+                            "<img style='width: 2.3vw' class='viewItemImg' src='img/patrol.png' />"
+                    ) +
+                    "<div class='viewItemName' style='font-size:0.6vw; color:lightgray'>" + item.ViewName + "</div>" +
+                    "</div>";
+                "</div>";
+            }
+        }
+    });
+    var selectize = $select2[0].selectize;
+
+    selectize.on('blur', function (value, item) {
+        selectViewClose();
+    });
+    
+    selectize.on('dropdown_open', function (value, item) {
+        addTooltipView();
+    });
+
+    selectize.on('type', function (value, item) {
+        addTooltipView();
+    });
+
+    selectize.on('change', function (value, item) {
+        addTooltipView();
+    });
+
+    selectize.on('item_add', function (value, item) {
+        setTimeout(function () {
+            $(item).parent().parent().find(".selected.active").tooltipster('show'); 
+        }, 100);
+
+        try { $('.tooltipstered').tooltipster('close'); } catch (e) { }
+    });
+
+    ko.applyBindings(_selViewViewModel, $("#selectView")[0]);
+    selViewGet();
+}
+
+function selectViewShow(x, y, isPatrol) {
+    var filterViews;
+    var selView = $("#selectView");
+    _selViewSelecting = true;
+    _selViewViewModel.selViewID(null);
+    _selViewViewModel.isPatrol = isPatrol;
+    _selViewSelecting = false;
+
+    if (typeof (isPatrol) == "undefined")
+        filterViews = _siteViews;
+    else
+        filterViews = _siteViews.filter(function (x) {
+            return x.IsPatrol == isPatrol
+        });
+
+    var $select = $("#ddlSelectView").selectize();
+    var selectize = $select[0].selectize;   
+    selectize.clearOptions();
+    selectize.focus();
+
+    $(selView).css('left', ((x | 0) + 100) + 'px');
+    $(selView).css('top', ((y | 0) - 4) + 'px');
+    $(selView).show();
+
+    _selViewViewModel.views(null);
+    _selViewViewModel.views(filterViews);
+}
+
+$(document).on('click', "#link-show-views", function (e) {
+    if ($('#selectView').is(":visible")) {
+        selectViewClose();
+        return;
+    }
+    var lnk = $(this).offset();
+    selectViewShow(lnk.left, lnk.top, false);
+});
+
+$(document).on('click', "#link-show-patrol", function (e) {
+    if ($('#selectView').is(":visible")) {
+        selectViewClose();
+        return;
+    }
+    var lnk = $(this).offset();
+    selectViewShow(lnk.left, lnk.top, true);
+});
+
+$(document).on('click', "#link-about", function (e) {
+
+    $.get('Version.xml', function (data) {
+        var parser = new DOMParser();
+        xmlDoc = parser.parseFromString(data, "text/xml");
+
+        var date, number, info;
+        var name = $(xmlDoc).find("name")[0].textContent;
+        var version = $(xmlDoc).find("version")[0].textContent;
+        var implementation = $(xmlDoc).find("implementation")[0].textContent;
+        var customer = $(xmlDoc).find("customer")[0].textContent;
+        var currentRelease = $(xmlDoc).find("current-release")[0].textContent;
+        var year = $(xmlDoc).find("year")[0].textContent;
+        var developer = $(xmlDoc).find("developer")[0].textContent;
+        var changelog = $(xmlDoc).find("release");
+
+        var htmlDlg =   '<img style="margin-left:auto; margin-right:auto; display:block; width:20%" src="img/landscapeLogo.png"/><br/>' +
+                        '<table style="width:100%" cellspacing="0" border="0">' +
+                            '<tr><td style="text-align:center;font-weight:bold">' + name + ' ' + version + '</td></tr>' +
+                            '<tr><td style="text-align:center"><i>' + implementation + '</i></td></tr>' +
+                            '<tr><td style="text-align:center">' + customer + '</td></tr>' +
+                            '<tr><td style="text-align:center">Version ' + currentRelease + '</td></tr>' +
+                            '<tr><td style="text-align:center">&copy; ' + year + ' ' + developer + '</td></tr>' +
+                        '</table>';
+
+        var tbllog =   '';
+
+        $.each(changelog, function (index, release) {
+            date = $(release).find("release-date")[0].textContent.trim();
+            number = $(release).find("release-number")[0].textContent.trim();
+            info = $(release).find("release-info")[0].textContent.trim();
+
+            tbllog +=   '<tr><td style="width:10%;text-align:center;vertical-align: top">' + number + '</td>' +
+                        '<td style="width:20%;text-align:center;vertical-align: top">' + date + '</td>' +
+                        '<td style="vertical-align: top">' + info + '</td></tr>';
+        });
+
+        tbllog = '<div style="overflow-y:auto; height:20vh; font-size:0.7vw">' +
+                  '<table style="width:100%;border-spacing:1vw;border-collapse:unset" border="0">' +
+                    tbllog +
+                '</table></div>';
+
+        htmlDlg = htmlDlg + '<br/><p style="text-align:center">Changelog<br/></p>' + tbllog;
+
+        var dialog = bootbox.dialog({
+            title: 'ABOUT',
+            message: htmlDlg,
+            //size: 'large',
+            buttons: {
+                ok: {
+                    className: 'btn-primary',
+                    callback: function () {
+                    }
+                }
+            }
+        });
+      
+
+    }, 'text');
+
+});
+
+function initMasterPage() {
+    if (!sessionStorage.icons)
+        _getIcons(iconsGet);
+    else {
+        _icons = JSON.parse(sessionStorage.icons);
+        addBlobIcons();
+        $.holdReady(false);
+    }
+
+    //RDD caricamento dinamico immagine tenant
+    if (_vars!=null)
+        _api("getList", "Tenant", "TenantImgGet", _vars.TenantID, getTenantImgBackground);
+}
+//RDD caricamento dinamico immagine tenant
+function getTenantImgBackground(result) {
+    if (result == -1)
+        return;
+
+    imgData = result[0].TenantImage;
+    _tenantImg = imgData;
+
+    //tolto perché con la mappa iniziale non si vede e può cambiare il logo del login
+   // $("#divSiteSplash").css("background", "url(data:image;base64," + _tenantImg + ") no-repeat center center");
+    
+}
+
+//RDD cambio tenant
+function changeTenant(tenantID) {
+    $.cookie("activeTenantID", tenantID);
+    _apiSetCurrentTenant(tenantID, changeTenantSuccess);
+}
+
+function changeTenantSuccess(result) {
+    if (result == -1)
+        return;
+    tenantChangedRedirect();
+}
+
+function tenantChangedRedirect() {
+    var url = window.location.href;
+     //se mi trovo su un'ubicazione o su una pagina dispositivo torno alla home
+    if (url.indexOf("ViewLocation.aspx") != -1 || url.indexOf("DevicePage.aspx") != -1)
+        window.location.href = "./";
+    else
+        location.reload(); // altrimenti aggiorno la pagina
+}
+
+
+$(document).ready(function () {
+
+   // if (window.location.href.indexOf("Login.aspx")  == -1)
+   //     $("#imgPsimAcs").attr("src", psimMode ? "img/X_PSIM.png" : "img/X_ACS.png");
+
+    if ($.cookie("defaultLocationID") > 0 || getParam("locId") > 0)
+        $('#liMenuLock').show();
+
+    $('#divSiteInfo').append($('<div/>').load('controls/infoBar.html?' + $.cookie("Version"), function () {
+        _addSiteStatusChangedListener (updateSiteInfo);
+        if (_vars) {
+            //RDD
+            if ($('#divUserName').length != 0) {
+                $('#divUserName')[0].innerHTML = _vars.Username;
+                $('#divUserMenu')[0].style.visibility = "visible";
+
+                if (_vars.RoleID == adminRoleID)
+                    $('#iconUserName')[0].style.color = 'red';
+            }
+        }
+    }));
+
+    //debugger
+    //if (window.location.href.indexOf("ViewLocation.aspx") == -1)
+    //    _getInfo();
+
+    //6 Feb 2019 - update sidebar menu
+    if (!(window.location.href.indexOf("Login.aspx") > -1)) {
+        loadSidebarMenu();
+    }
+
+    $('#divAlertsContainer').append($('<div/>').load('controls/alertWindow.html?' + $.cookie("Version"), function () {
+        //RDD
+        if (typeof _alertWindowInit === "function") {
+            _alertWindowInit(_siteAlert);
+        }
+
+    }));
+
+    $('#divPlaybackContainer').append($('<div/>').load('controls/playback.html?' + $.cookie("Version"), function () {
+        //FG pagina esterna per il playback 
+        if ((window.location.href.indexOf("PlaybackExt.aspx") > -1)) {
+
+            if (typeof showPlaybackExt === "function") {
+                showPlaybackExt();
+            }
+        }
+    }));
+
+    setInterval(function () {
+        //RDD page EXT
+        if ($('#divCurrentTime')[0] != null) {
+            if (_viewServerTime)
+                _api("GetServerTime", "Status", "GetServerTime", "", _getServerTime, _getServerTimeOnError);
+            else
+                $('#divCurrentTime')[0].innerHTML = getCurrentTime() + "&nbsp";
+        }
+    }, 1000);
+
+    function _getServerTime(result) {
+        if (result == -1) {
+            $('#divOffline').show();
+            $('#divOnline').hide();
+        } else {
+            $('#divCurrentTime')[0].innerHTML = getCurrentTimeServer(result) + "&nbsp";
+            $('#divOnline').show();
+            $('#divOffline').hide();
+        }
+    }
+	
+	function _getServerTimeOnError(result) {
+		$('#divOffline').show();
+		$('#divOnline').hide();
+	}
+
+    addBackButton();
+
+    // selezione automatica del testo negli input text
+    $(document).on('click', 'input[type=text]', function () { this.select(); });
+
+    //RDD
+    if (!(window.location.href.indexOf("ViewLocation.aspx") > -1)) {
+        $("#button_mapBar").hide();
+    }
+
+    selViewInit();
+
+    setInterval(function () {
+        selViewGet();//aggiorno eventuali modifiche alle viste
+    }, 6000);
+
+     setInterval(function () {
+
+        var activeTenantID = $.cookie("activeTenantID");
+
+        //aggiorno tutti i tab con il TenantID vecchio
+        if (activeTenantID && activeTenantID != _vars.TenantID)
+            tenantChangedRedirect();
+
+    }, 3000);
+
+    //RDD active openlayer
+    if (activeOL)
+        initDivMap();
+    //FG auto-logout after inactivity
+    if(autoLogoutTimer.autoLogoutEnable)
+    setupTimers();
+});
+
+//FG auto-logout after inactivity
+
+//var warningTimeout = 30000;
+//var timoutNow = 30000;
+var warningTimerID, timeoutTimerID;
+
+function startTimer() {
+    // window.setTimeout returns an Id that can be used to start and stop a timer
+    warningTimerID = window.setTimeout(warningInactive, autoLogoutTimer.warningTimeout);
+
+}
+
+function warningInactive() {
+    window.clearTimeout(warningTimerID);
+    timeoutTimerID = window.setTimeout(IdleTimeout, autoLogoutTimer.timoutNow);
+    
+    var sec = autoLogoutTimer.timoutNow/1000
+    var timeoutinterval =setInterval(function () {
+        document.getElementById("textlogout").innerHTML = "you will logout in "+ sec +" seconds";
+        sec--;
+        if (sec == 0) {
+            clearInterval(timeoutinterval);
+        }
+    }, 1000);
+    $('#modalAutoLogout').modal('show');
+}
+
+
+function resetTimer() {
+   // window.clearTimeout(timeoutTimerID);
+    window.clearTimeout(warningTimerID);
+    startTimer();
+}
+
+// Logout the user.
+function IdleTimeout() {
+ 
+    window.location.href = "Login.aspx?logout=1";
+}
+
+function setupTimers() {
+    document.addEventListener("mousemove", resetTimer, false);
+    document.addEventListener("mousedown", resetTimer, false);
+    document.addEventListener("keypress", resetTimer, false);
+    document.addEventListener("touchmove", resetTimer, false);
+    document.addEventListener("onscroll", resetTimer, false);
+    startTimer();
+}
+
+function resetTimeoutTimer(){
+    window.clearTimeout(timeoutTimerID);
+}
+
+$(document).on('click', '#btnStayLoggedIn', function () {
+    resetTimeoutTimer();
+    $('#modalAutoLogout').modal('hide');
+});

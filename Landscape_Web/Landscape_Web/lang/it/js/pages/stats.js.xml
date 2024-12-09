@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>stats.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>WRONG_START_DATE</Name>
+          <Text>Data iniziale non valida</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_END_DATE</Name>
+          <Text>Data finale non valida</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Allarmi trovati:</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>GROUP_BY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TIME_MODE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Giorno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Mese</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Anno</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

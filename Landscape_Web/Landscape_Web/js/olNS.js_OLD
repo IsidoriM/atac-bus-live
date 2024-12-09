@@ -1,0 +1,326 @@
+
+var map;
+var mapView;
+var mapVectorLayer;
+var mapVectorSource;
+var popUpShown = false;
+
+; (function () {
+    if (window.location.host === 'localhost:3000') {
+        return;
+    }
+    var container = $('.navbar .navbar-inner .container')[0],
+        form = document.createElement('form'),
+        select = document.createElement('select'),
+        possibleModes = {
+            'raw': 'Development',
+            'advanced': 'Production'
+        },
+        urlMode = window.location.href.match(/mode=([a-z0-9\-]+)\&?/i),
+        curMode = urlMode ? urlMode[1] : 'advanced',
+        option,
+        modeIdx,
+        mode,
+        modeTxt,
+        modeChangedMethod;
+
+    if (!container) {
+        return;
+    }
+
+    modeChangedMethod = function () {
+        var newMode = this.value,
+            search = window.location.search.substring(1),
+            baseUrl = window.location.href.split('?')[0],
+            chunks = search ? search.split('&') : [],
+            pairs = [],
+            i,
+            pair,
+            adjusted,
+            modeFound = false;
+        for (i = chunks.length - 1; i >= 0; --i) {
+            pair = chunks[i].split('=');
+            if (pair[0].toLowerCase() === 'mode') {
+                pair[1] = newMode;
+                modeFound = true;
+            }
+            adjusted = encodeURIComponent(pair[0]);
+            if (typeof pair[1] !== undefined) {
+                adjusted += '=' + encodeURIComponent(pair[1] || '');
+            }
+            pairs.push(adjusted);
+        }
+        if (!modeFound) {
+            pairs.push('mode=' + encodeURIComponent(newMode));
+        }
+        location.href = baseUrl + '?' + pairs.join('&');
+    };
+
+    for (mode in possibleModes) {
+        if (possibleModes.hasOwnProperty(mode)) {
+            option = document.createElement('option');
+            modeTxt = possibleModes[mode];
+            option.value = mode;
+            option.innerHTML = modeTxt;
+            option.selected = curMode === mode;
+            select.appendChild(option);
+        }
+    }
+
+    $(select).change(modeChangedMethod);
+    select.className = 'input-medium';
+
+    form.className = 'navbar-form pull-right';
+    form.appendChild(select);
+
+    container.appendChild(form);
+})();
+
+var mapNS = {};
+
+mapNS.getRendererFromQueryString = function () {
+    var obj = {}, queryString = location.search.slice(1),
+        re = /([^&=]+)=([^&]*)/g, m;
+
+    while (m = re.exec(queryString)) {
+        obj[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+    }
+    if ('renderers' in obj) {
+        return obj['renderers'].split(',');
+    } else if ('renderer' in obj) {
+        return [obj['renderer']];
+    } else {
+        return undefined;
+    }
+};
+
+var coordsFormat = function (dgts) {
+    return (
+      function (coord1) {
+          var coord2 = [coord1[1], coord1[0]];
+          return "&nbsp;" + ol.coordinate.toStringXY(coord2, dgts) + "&nbsp;";
+      });
+}
+
+function createMap() {
+    var mousePositionControl = new ol.control.MousePosition({
+        coordinateFormat: coordsFormat(7),
+        projection: 'EPSG:4326',
+        className: 'custom-mouse-position',
+        target: document.getElementById('mouse-position'),
+        undefinedHTML: '&nbsp;'
+    });
+
+    mapView = new ol.View({
+        center: [0, 0],
+        zoom: 3,
+        maxZoom: 19,
+        minZoom: 2
+    });
+
+    map = new ol.Map({
+        layers: [new ol.layer.Tile({ source: new ol.source.OSM() }), mapVectorLayer],
+        target: document.getElementById('divMap'),
+        view: mapView,
+        controls: ol.control.defaults({
+            attributionOptions: ({
+                collapsible: false
+            })
+        }).extend([mousePositionControl])
+    });
+
+    //////////////////////////////////////////
+
+    var element = document.getElementById('popup');
+
+    var popup = new ol.Overlay({
+        element: element,
+        positioning: 'top-center',
+        stopEvent: false
+    });
+    map.addOverlay(popup);
+
+    var popUpTemplate = "<table border='0' style='height:100%;width:10vw;'>" +
+                            "<tr>" +
+                                "<td class='PopupSiteName' style='border-bottom: 1px solid #092f56' colspan='2'>{0}</td>" +
+                            "</tr>" +
+                            "<tr style='height:0.5vw;'>" +
+                                "<td></td>" +
+                            "</tr>" +
+                            "<tr>" +
+                                "<td class='PopupLabel'>Apparati:</td><td class='PopupLabelCount'>{1}</td>" +
+                            "</tr>" +
+                            "<tr>" +
+                                "<td class='PopupLabel'>Sensori:</td><td class='PopupLabelCount'>{2}</td>" +
+                            "</tr>" +
+                            "<tr>" +
+                                "<td class='PopupLabel'>Aree:</td><td class='PopupLabelCount'>{3}</td>" +
+                            "</tr>" +
+                            "<tr>" +
+                                "<td class='PopupLabel'>Allarmi:</td><td class='{4}'>{5}</td>" +
+                            "</tr>" +
+                        "</table>";
+
+    map.on('pointermove', function (evt) {
+        var feature = map.forEachFeatureAtPixel(evt.pixel,
+            function (feature) {
+                return feature;
+            });
+        if (feature) {
+            if (popUpShown) return;
+            var geometry = feature.getGeometry();
+            var coord = geometry.getCoordinates();
+            popup.setPosition(coord);
+            $(element).popover({
+                'placement': 'auto top',
+                'html': true,
+                'content': popUpTemplate.format(feature.get('siteName'),
+                                                feature.get('devices'),
+                                                feature.get('sensors'),
+                                                feature.get('areas'),
+                                                feature.get('alarms') == '0' ?
+                                                'PopupLabelCount' :
+                                                'PopupLabelCountAlarm',
+                                                feature.get('alarms'))
+            });
+            $(element).popover('show');
+            popUpShown = true;
+        } else {
+            popUpShown = false;
+            $(element).popover('destroy');
+        }
+    });
+
+    function positionUpdated(result) {
+        ret = result;
+
+        if (ret > 0)
+            $.alert(msgDataUpdated, { type: 'success' });
+        else
+            $.alert(msgDataUpdateError);
+    }
+
+    map.on('click', function (evt) {
+
+        if (getParam("id")) {
+
+            siteID = getParam("id");
+
+            for (i = 0; i < _sitesInfo.length; i++)
+                if (_sitesInfo[i].SiteID == siteID) {
+                    siteIndex = i; break;
+                }
+
+            var lonlat = ol.proj.transform(evt.coordinate, 'EPSG:3857', 'EPSG:4326');
+            _sitesInfo[siteIndex].SiteLatitude = lonlat[1];
+            _sitesInfo[siteIndex].SiteLongitude = lonlat[0];
+
+            _api("GetIntObj", "Site", "SitePositionUpd", {
+                SiteID: siteID,
+                SiteLatitude: _sitesInfo[siteIndex].SiteLatitude,
+                SiteLongitude: _sitesInfo[siteIndex].SiteLongitude
+            }, positionUpdated);
+
+            updateMarkers();
+        }
+
+        var feature = map.forEachFeatureAtPixel(evt.pixel,
+            function (feature) {
+                return feature;
+            });
+        if (feature) {
+            popUpShown = true;
+            $(element).popover('destroy');
+            onSiteClick(feature.get('siteId'), 0);
+        }
+    });
+}
+
+function mapAdaptZoom() {
+    map.getView().fit(mapVectorSource.getExtent(), map.getSize());
+    mapView.setZoom(mapView.getZoom() - 3);
+}
+
+function mapZoomIn() {
+    mapView.setZoom(mapView.getZoom() + 1);
+}
+
+function mapZoomOut() {
+    mapView.setZoom(mapView.getZoom() - 1);
+}
+
+function getMarkerStyleSite(label, alarmed) {
+    return new ol.style.Style({
+        image: new ol.style.Icon(({
+            opacity: 1,
+            scale: 0.8,
+            src: alarmed ? './img/siteAlarm.png' : './img/siteAlarm.png'
+        })),
+        text: new ol.style.Text({
+            offsetY: 20,
+            font: 'bold 1vw One',
+            fill: new ol.style.Fill({ color: '#000' }),
+            stroke: new ol.style.Stroke({
+                color: 'white', width: 5
+            }),
+            text: label
+        })
+    });
+}
+
+function adaptDivMap() {
+    var height, width;
+    $('#divMap').css("height", "1%");
+    $('#divMap').css("width", "1%");
+    height = $('#divMap').parent().outerHeight();
+    width = $('#divMap').parent().outerWidth();
+    $('#divMap').css("height", height);
+    $('#divMap').css("width", width);
+};
+
+function updateMarkers() {
+    if ($("#divMap")[0] == null)
+        return;
+
+    if (typeof _sitesInfo == "undefined")
+        return;
+
+    adaptDivMap();
+
+    if (typeof mapVectorSource != "undefined")
+        mapVectorSource.clear();
+    else
+        mapVectorSource = new ol.source.Vector({});
+
+    for (var i = 0; i < _sitesInfo.length; i++) {
+
+        var iconFeature = new ol.Feature({
+            geometry: new ol.geom.Point(ol.proj.transform
+                                        ([_sitesInfo[i].SiteLongitude,
+                                        _sitesInfo[i].SiteLatitude],
+                                        'EPSG:4326', 'EPSG:3857')),
+
+            siteId: _sitesInfo[i].SiteID,
+            siteName: _sitesInfo[i].SiteName,
+            devices: _sitesInfo[i].Devices,
+            sensors: _sitesInfo[i].Sensors,
+            areas: _sitesInfo[i].Areas,
+            alarms: _sitesInfo[i].Alarms,
+            longitude: _sitesInfo[i].SiteLongitude,
+            latitude: _sitesInfo[i].SiteLatitude
+        });
+
+        iconFeature.setStyle(getMarkerStyleSite(_sitesInfo[i].SiteName, _sitesInfo[i].Alarms > 0));
+        mapVectorSource.addFeature(iconFeature);
+    }
+
+    mapVectorLayer = new ol.layer.Vector({
+        source: mapVectorSource
+    });
+
+    if (typeof map == "undefined") {
+        createMap();
+        mapAdaptZoom();
+    }
+}
+

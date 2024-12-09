@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>accessControlGates.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>POPOVER</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TYPE</Name>
+					<Text>Type:</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MODEL</Name>
+					<Text>Model:</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SOURCE</Name>
+					<Text>Source:</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>UNASSIGNED</Name>
+					<Text>Unassigned</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>DEV_OFFLINE</Name>
+					<Text>WARNING: The device is disconnected, therefore the command may not work. Do you want to continue?</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		
+	</Groups>
+</LangFile>

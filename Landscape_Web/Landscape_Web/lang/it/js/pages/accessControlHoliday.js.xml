@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlHoliday.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Festività</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_CREATE</Name>
+          <Text>Aggiungi nuova Festività</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RECUR</Name>
+          <Text>Ricorrente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CITY</Name>
+          <Text>Comune</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALL_CITY</Name>
+          <Text>TUTTI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_UPD_DEL</Name>
+          <Text>Aggiorna o Elimina la Festività</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_HOL_NATIONAL</Name>
+          <Text>Aggiungi le Festività Nazionali</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DIALOG_EMPTY_NATIONAL</Name>
+          <Text>Non ci sono altre festività nazionali per l'anno selezionato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACCESS_DENIED</Name>
+          <Text>Accesso Negato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANNOT_MODIFY_HOLIDAY</Name>
+          <Text>Non puoi modificare festività che non sono del tenant corrente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

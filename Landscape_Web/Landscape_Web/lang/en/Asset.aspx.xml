@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Asset.aspx</FileName>
+  <Groups>
+    
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>ASSET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLASS</Name>
+          <Text>Class</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Brand</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_NAME</Name>
+          <Text>Device name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Export to PDF file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Export to CSV file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Export to XLS file</Text>
+        </LangLabel>
+        
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Brand</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Site</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>SEARCH PARAMETERS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Asset</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Device count</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BRAND</Name>
+          <Text>Brand</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL_NUMBER</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Site</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

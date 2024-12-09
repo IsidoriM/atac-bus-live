@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlZone.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_ACSGATEGROUPLOCATION</Name>
+          <Text>Selezionare almeno una ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEVICE</Name>
+          <Text>Selezionare almeno un varco</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TIMESLOT</Name>
+          <Text>Selezionare almeno una fascia oraria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_DEVICE</Name>
+          <Text>Nessun varco presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_TIMESLOT</Name>
+          <Text>Nessuna fascia oraria presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

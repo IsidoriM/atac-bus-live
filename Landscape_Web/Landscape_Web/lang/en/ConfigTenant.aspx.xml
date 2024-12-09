@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigTenant.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMG</Name>
+          <Text>Image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HELP_THEME</Name>
+          <Text>The theme is a combination of graphic elements applied to the the application  when a tenant is selected.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HELP_IMG</Name>
+          <Text>Please select the tenant image. If map visualization is disabled, this image will be shown in its place.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HELP_GRID</Name>
+          <Text>Click on a grid row to see the details on the right. The lens symbol close to the name field let you make a search. If more pages of data are present in the grid, you can visualize different pages using the paginator below. </Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>THEME</Name>
+          <Text>Theme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE_HELP_TENANT</Name>
+          <Text>Tenant online Help</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT_DESCRIPTION</Name>
+          <Text>The tenant let you you to define a group of resources that acts as a filter in the user visualization. You can assign tenants to the user to further refine the visualization of resource to user level.</Text>
+        </LangLabel>
+        
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PREVIEW</Name>
+          <Text>Previes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No elements present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Total</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+</head>
+    <body>
+        <div id="divProcedureStepLogEmpty" class="formLabel" style="visibility:collapse; position:absolute;">&nbsp;Nessuna procedura associata</div>
+        <table style="height:100%;width:100%">
+            <tr style="vertical-align:top">
+                <td>
+                    <div style="height:70vh; overflow-y:auto">
+                        <table id="tblProcedureStepLog" class="dataTable" style="margin: 0 auto; width:99%; border-color:#e2e2e2; border-width:thin !important" border="1" data-bind="visible:ProcedureStepLog().length>0">
+                            <thead>
+                                <tr>
+                                    <th>§§TBL/ACTION</th>
+                                    <th>§§TBL/DONE</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: ProcedureStepLog">
+                                <tr style="line-height:1.5vw">
+                                    <td style="max-width:25vw !important" data-bind="html: ProcedureStepDescr(ProcedureStepLogProcedureStepID(), ProcedureStepLogID())"></td>
+                                    <td style="width:5vw">
+                                        <input type="checkbox" name="chkStepLogChecked" data-bind="attr: { id: 'chkStepLogChecked' + ProcedureStepLogID() }, checked: ProcedureStepLogChecked" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            <tr style="vertical-align:top">
+                <td>
+                    <div id="divStepLogInfo" style="height:8vh; overflow-y:auto;">
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>
+
+<script type="text/javascript">
+
+    var procedureFiles;
+    var currentTicketID;
+    var procedureLog;
+    var onStepLogUpdate;
+    var procedureStepLog;
+    var onProcedureLogGet;
+    var onProcedureCompleted;
+    var procedureStepLogViewModel;
+    var procedureStepUpdCount = 0;
+
+    function procedureStepLogUpd(result) {
+        if (result < 1)
+            $.alert(msgDataUpdateError);
+
+        if (onProcedureCompleted && procedureIsCompleted())
+            onProcedureCompleted();
+    }
+
+    function getStepLogComment(comment, checked, logStep) {
+        return "§§MISC/ACTION" + logStep.ProcedureStepLogID +
+                " (" + truncText(textFromHTML(logStep.ProcedureStepLogDescr), 30) + ") " +
+                (checked ? "§§MISC/ACTION_OK" : "§§MISC/ACTION_KO") + "." +
+                (comment ? " §§MISC/COMMENT: " + comment : "");
+    }
+
+    $(document).on('change', "[name=chkStepLogChecked]", function () {
+       
+        stepLogID = this.id.match(/chkStepLogChecked(\d+)/)[1];
+        checked = this.checked;
+
+        var logStep = procedureStepLog.filter(function (x) {
+            return x.ProcedureStepLogID == stepLogID
+        })[0];
+
+        bootbox.prompt({
+            title: "§§MISC/INSERT_COMMENT",
+            value: '',
+            inputType: 'textarea',
+            callback: function (result) {
+                _api("GetIntObj",
+                    "ProcedureStepLog",
+                    "ProcedureStepLogUpd",
+                    {
+                        ProcedureStepLogID: stepLogID,
+                        ProcedureStepLogChecked: checked,
+                        ProcedureStepLogComment: getStepLogComment(result, checked, logStep)
+                    },
+                    procedureStepLogUpd);
+            }
+        });
+        
+    });
+
+    function procedureEnableEdit(enable){
+        $('[name=chkStepLogChecked]').each(function (index) {
+            $(this).prop("disabled", !enable);
+        });
+    }
+
+    function procedureIsCompleted() {
+        return $('[name=chkStepLogChecked]').not(':checked').length == 0;
+    }
+
+    function getProcedureStepLog(result) {
+        procedureStepLog = result;
+        ko.mapping.fromJS(procedureStepLog, {}, procedureStepLogViewModel.ProcedureStepLog);
+        setTimeout(function () { $("#tblProcedureStepLog").tableHeadFixer(); }, 100);
+    }
+
+    function getProcedureFiles(result) {
+        procedureFiles = result;
+    }
+
+    function getProcedureLog(result) {
+
+        procedureLog = result;
+
+        if (procedureLog.length < 1) {
+            procedureStepLog = [];
+            ko.mapping.fromJS(procedureStepLog, {}, procedureStepLogViewModel.ProcedureStepLog);
+            $("#divProcedureStepLogEmpty")[0].style.visibility = "visible";
+        }
+        else if (result.length > 0) {
+            _api(   "GetList",
+                    "File",
+                    "ProcedureStepFileGet",
+                    "0/" + result[0].ProcedureLogProcedureID + "/0",
+                    getProcedureFiles);
+
+            $(document).ajaxStop(function () {
+                $(this).unbind("ajaxStop");
+
+                _api("GetList",
+                    "ProcedureStepLog",
+                    "ProcedureStepLogNewGet",
+                    "0/" + result[0].ProcedureLogID,
+                    getProcedureStepLog);
+            });
+
+            $("#divProcedureStepLogEmpty")[0].style.visibility = "collapse";
+        }
+
+        if (onProcedureLogGet)
+            onProcedureLogGet(procedureLog);
+    }
+
+    function procedureStepLogSetTicket(ticketID) {
+
+        currentTicketID = ticketID;
+        _api(   "GetList",
+                "ProcedureLog",
+                "ProcedureLogNewGet",
+                currentTicketID + "/0/0/0",
+                getProcedureLog);
+    }
+
+    function procedureStepLogSetData(deviceID, multiAttribStateID) {
+        _api("GetList",
+                "ProcedureLog",
+                "ProcedureLogNewGet",
+                "0/" + deviceID + "/" + multiAttribStateID + "/0",
+                getProcedureLog);
+    }
+
+    function ProcedureStepLogViewModel() {
+        var self = this;
+        self.ProcedureStepLog = ko.observableArray([]);
+        self.ProcedureStepDescr = function (ProcedureStepID, ProcedureStepLogID) {
+
+            if (ProcedureStepID && ProcedureStepLogID) {
+
+                var stepDescr;
+                var stepFiles;
+                var htmlFiles="";
+
+                stepDescr = procedureStepLog.filter(function (x) { return x.ProcedureStepLogID == ProcedureStepLogID; })[0].ProcedureStepLogDescr;
+
+                if (procedureFiles.length>0)
+                    stepFiles = procedureFiles.filter(function (x) { return x.ProcedureStepID == ProcedureStepID; });
+
+                $(stepFiles).each(function (index) {
+                    htmlFiles +=    "<a target='_blank' name='aFile' id='aFile" +
+                                    $(this)[0].FileID + "' href='GetFile.aspx?id=" + $(this)[0].FileID + "'" + ">" +
+                                    "<img src='" + fileIcon($(this)[0].FileName) + "' style='height:1.8vw' />" + $(this)[0].FileName + "</a>&nbsp;&nbsp;";
+                });
+
+                htmlFiles = htmlFiles != "" ? "<br/>" + htmlFiles : "";
+
+                return stepDescr + htmlFiles;
+            }
+            else {
+                return null;
+            }
+        };
+
+        return self;
+    }
+
+    function procedureStepLogInit(ononStepLogUpdateFunc, onProcedureLogGetFunc, onProcedureCompletedFunct) {
+       // if (_currentSiteID() == -1)
+       //     document.location = "Default.aspx";
+
+        onStepLogUpdate = ononStepLogUpdateFunc;
+        onProcedureLogGet = onProcedureLogGetFunc;
+        onProcedureCompleted = onProcedureCompletedFunct;
+
+        procedureStepLogViewModel = ProcedureStepLogViewModel();
+        ko.applyBindings(procedureStepLogViewModel, $("#tblProcedureStepLog")[0]);
+    }
+</script>
+

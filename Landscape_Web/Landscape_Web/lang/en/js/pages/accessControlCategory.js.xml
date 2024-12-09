@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlCategory.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ENTER_NAME</Name>
+          <Text>Enter the category name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_COLOR</Name>
+          <Text>Please select the color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_TIME_ERROR</Name>
+          <Text>The End Hour must be between 00:00 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_ERROR</Name>
+          <Text>The End Date must be in the dd/mm/yyyy format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_TIME_ERROR</Name>
+          <Text>The Start Hour must be between 00:00 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_ERROR</Name>
+          <Text>The Start Date must be in the dd/mm/yyyy format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_COMPL_ERROR</Name>
+          <Text>The End Date and Time must be completed or empty</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_COMPL_ERROR</Name>
+          <Text>The Start Date and Time must be completed or empty</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_END_ERROR</Name>
+          <Text>The End Date must be greater than the Start Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ZONE</Name>
+          <Text>Select at least one Zone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_ZONE</Name>
+          <Text>Empty zone</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

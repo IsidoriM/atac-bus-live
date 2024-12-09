@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>Stats.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>STATISTICS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Start</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>End</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GROUP</Name>
+          <Text>Group by</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TIME</Name>
+          <Text>Time</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Export to PDF file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Export to CSV file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Export to XLS file</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DAY</Name>
+          <Text>Day</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MONTH</Name>
+          <Text>Month</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YEAR</Name>
+          <Text>Year</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT_COUNT</Name>
+          <Text>Event count</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION</Name>
+          <Text>Duration (minutes)</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>CONFIG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>SETTINGS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COMP_MODE</Name>
+          <Text>COMPUTING:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION</Name>
+          <Text>Event duration</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT_COUNT</Name>
+          <Text>Event count</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISPLAY_AS</Name>
+          <Text>DISPLAY AS:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_TEXT</Name>
+          <Text>Text table</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_GRAPH</Name>
+          <Text>Trend graph</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>RESULT_DISTRIB</Name>
+          <Text>Distribution graph</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>PDF</Name>
+      <Labels>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>Count:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARAMS</Name>
+          <Text>SEARCH PARAMETERS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Alarm archive</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+   
+  </Groups>
+</LangFile>

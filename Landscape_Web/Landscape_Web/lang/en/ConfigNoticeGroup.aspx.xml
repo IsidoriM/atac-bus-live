@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>ConfigNoticeGroup.aspx</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Tenant</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Notice Group</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESCR</Name>
+					<Text>Description</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USER</Name>
+					<Text>User</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*obligoratory</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>NEW</Name>
+					<Text>New</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Create</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEL</Name>
+					<Text>Delete</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>No records</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Total</Text>
+				</LangLabel>
+				
+			</Labels>
+		</LangGroup>
+		
+	</Groups>
+</LangFile>

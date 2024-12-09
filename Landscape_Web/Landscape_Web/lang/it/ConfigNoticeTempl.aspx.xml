@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigNoticeTempl.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Testi notifiche</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOTIFY</Name>
+          <Text>Notifica</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTION</Name>
+          <Text>Azione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MESSAGE</Name>
+          <Text>Messaggio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Oggetto</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>const.cs</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>CONST</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE_FORMAT</Name>
+          <Text>hh/dd/yyyy</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATETIME_FORMAT</Name>
+          <Text>MM/dd/yyyy hh:mm:ss tt</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ALL_TEXT</Name>
+          <Text>all</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_SET_TEXT</Name>
+          <Text>not set</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>YES_TEXT</Name>
+          <Text>yes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NO_TEXT</Name>
+          <Text>no</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CURRENT_PAGE</Name>
+          <Text>Page</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PAGES</Name>
+          <Text>of</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

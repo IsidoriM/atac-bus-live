@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>sked.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ALREDY_PRESENT</Name>
+          <Text>This combination is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_HOUR</Name>
+          <Text>Select the time to run the program</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MINUTES</Name>
+          <Text>Select the minutes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PROGRAM</Name>
+          <Text>Select the program to be executed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_START_DATE</Name>
+          <Text>Enter the start date (dd/mm/yyyy)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_END_DATE</Name>
+          <Text>Enter the end date (dd/mm/yyyy)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_DATE</Name>
+          <Text>Invalid date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL_CONFIRM</Name>
+          <Text>Delete ALL the programs of this day?</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

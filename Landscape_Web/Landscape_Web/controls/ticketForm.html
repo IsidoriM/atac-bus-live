@@ -1,0 +1,1085 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="cache-control" content="no-cache, must-revalidate, post-check=0, pre-check=0" />
+<meta http-equiv="cache-control" content="max-age=0" />
+<meta http-equiv="expires" content="0" />
+<meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+<meta http-equiv="pragma" content="no-cache" />
+    <title></title>
+</head>
+<body>
+    <div id="divTicket" class="tabbed" style="width:60vh; margin-left:0">
+        <input name="tabbed" id="tabInfo" type="radio" checked="checked" />
+        <section id="secInfo" data-bind="visible: true" style="display:none">
+            <h1>
+                <label for="tabInfo">§§INFO/TAB</label>
+            </h1>
+            <div style="height:80vh">
+                <img src="img/procedure.png" id="imgProc" title="§§INFO/PROC" style="position:absolute; height:2vw; right:1vw; visibility:hidden; opacity:0.35" />
+                <table border="0" class="formTable" style="border:0;box-shadow:0px 0px 0px #999; width:100%; height:100%">
+                    <tr>
+                        <td class="formLabel" style="width:55%; font-size:1.5vw">§§INFO/TITLE</td>
+                        <td><span id="lblTicketID" style="font-size:1.5vw;" class="formLabel" data-bind="text: Ticket() ? '#' + Ticket().TicketID : '§§INFO/NEW'" /></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="height:0.1vh; background-color:lightgray"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="formLabel">§§INFO/DATE</td>
+                        <td><span id="lblTicketAddDate" class="formLabel" data-bind="text: Ticket() ? fullDate(Ticket().TicketAddDate) : getCurrentDate()" /></td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/OWNER</td>
+                        <td>
+                            <span id="lblOwnerUserName" class="formLabel" data-bind="text: Ticket() ? Ticket().OwnerUserName : _vars.Username" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/ASSIGNED</td>
+                        <td>
+                            <div>
+                                <select id="ddlTkTicketAssignedUserID" class="formInput" data-bind="options: User, optionsText: 'UserName', optionsValue: 'UserID', value: tkSelectedTicketAssignedUserID, optionsCaption: selCaptionOptional" />
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">
+                            <span id="lblStatus" class="formLabel" data-bind="text: selectedCurrentStatus"></span>
+                        </td>
+                        <td>
+                            <div data-bind="if: !Ticket()">
+                                <span id="lblTicketTicketStatusID" class="formLabel" style="color:darkgreen; font-weight:bold" data-bind="text: ticketStatusName(selectedTicketTicketStatusID())"></span>
+                            </div>
+                            <div data-bind="if: Ticket()">
+                                <select id="ddlTkTicketTicketStatusID" class="formInput" data-bind="options: actionTicketStatus, optionsText: 'TicketStatusName', optionsValue: 'TicketStatusID', value: selectedTicketTicketStatusID, optionsCaption: selCaption" />
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="formLabel">§§INFO/PRIORITY</td>
+                        <td>
+                            <div data-bind="if: !Ticket()">
+                                <select id="ddlTkTicketTicketPriorityID" class="formInput" data-bind="options: TicketPriority, optionsText: 'TicketPriorityName', optionsValue: 'TicketPriorityID', value: Ticket() ? Ticket().TicketTicketPriorityID : null, optionsCaption: selCaption"></select>
+                            </div>
+                            <div data-bind="if: Ticket()">
+                                <span id="lblTicketTicketPriorityID" class="formLabel" data-bind="text: Ticket().TicketPriorityName"></span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="height:0.1vh; background-color:lightgray"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="formLabel">§§INFO/SITE</td>
+                        <td>
+                            <span id="lblSiteName" class="formLabel" data-bind="text: _vars.SiteInfo ? _vars.SiteInfo.SiteName : '§§INFO/CURRENT'"></span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="formLabel">§§INFO/DEV_TYPE</td>
+                        <td>
+                            <div data-bind="if: !Ticket()">
+                                <select id="ddlTkDeviceTypeID" class="formInput" data-bind="options: DeviceType, optionsText: 'DeviceTypeName', optionsValue: 'DeviceTypeID', value: tkSelectedDeviceTypeID, optionsCaption: selCaption"></select>
+                            </div>
+                            <div data-bind="if: Ticket()">
+                                <span id="lblDeviceTypeID" class="formLabel" data-bind="text: Ticket().DeviceTypeName"></span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/DEV_MODEL</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedDeviceTypeID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedDeviceTypeID()">
+                                <div data-bind="if: !Ticket()">
+                                    <select id="ddlTkDeviceModelID" class="formInput" data-bind="options: DeviceModelByDeviceTypeID, optionsText: 'DeviceModelName', optionsValue: 'DeviceModelID', value: tkSelectedDeviceModelID, optionsCaption: selCaption"></select>
+                                </div>
+                                <div data-bind="if: Ticket()">
+                                    <span id="lblDeviceModelID" class="formLabel" data-bind="text: Ticket().DeviceModelName"></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/DEVICE</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedDeviceModelID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedDeviceModelID()">
+                                <div data-bind="if: !Ticket()">
+                                    <select id="ddlTkTicketDeviceID" class="formInput" data-bind="options: DeviceByDeviceModelID, optionsText: 'DeviceName', optionsValue: 'DeviceID', value: tkSelectedDeviceID, optionsCaption: selCaption"></select>
+                                </div>
+                                <div data-bind="if: Ticket()">
+                                    <span id="lblTicketDeviceID" class="formLabel" data-bind="text: Ticket().DeviceName"></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/SERIAL</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedDeviceID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedDeviceID()">
+                                <span id="lblDeviceSerialNumb" class="formLabel" data-bind="text: DeviceSerialNumb" />
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/LOCATION</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedDeviceID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedDeviceID()">
+                                <span id="lblLocationName" class="formLabel" data-bind="text: DeviceLocationName" />
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="height:0.1vh; background-color:lightgray"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="formLabel">§§INFO/ATTRIB</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedDeviceID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedDeviceID()">
+                                <div data-bind="if: !Ticket()">
+                                    <select id="ddlTkTicketAttribID" class="formInput" data-bind="options: AttribByDeviceID, optionsText: 'AttribName', optionsValue: 'AttribID', value: tkSelectedAttribID, optionsCaption: selCaption"></select>
+                                </div>
+                                <div data-bind="if: Ticket()">
+                                    <span id="lblTicketAttribID" class="formLabel" data-bind="text: Ticket().AttribName"></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="formLabel">§§INFO/ALARM</td>
+                        <td>
+                            <div data-bind="if: !tkSelectedAttribID()" class="formLabel">
+                                N/A
+                            </div>
+                            <div data-bind="if: tkSelectedAttribID()">
+                                <div data-bind="if: !Ticket()">
+                                    <select id="ddlTkTicketMultiAttribStateID" class="formInput" data-bind="options: MultiAttribStateByAttribID(), optionsText: 'MultiAttribStateName', optionsValue: 'MultiAttribStateID', value: tkSelectedMultiAttribStateID, optionsCaption: selCaption"></select>
+                                </div>
+                                <div data-bind="if: Ticket()">
+                                    <span id="lblTicketMultiAttribStateID" class="formLabel" data-bind="text: Ticket().MultiAttribStateName"></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="text-align:center" data-bind="visible: _vars.RoleID != readOnlyRoleID">
+                        <td colspan="2" style="width:100%; vertical-align:bottom">
+                            <input type="button" class="formButton" id="_tkBtnConfirm" value="§§INFO/BTN_CONTINUE" onclick="_tkBtnOnConfirm();" />
+                            &nbsp;
+                            <input type="button" class="formButton" id="_tkBtnDelete" value="§§INFO/BTN_DEL" style="display:none" onclick="_tkBtnOnDelete();" />
+                            &nbsp;
+                            <input type="button" class="formButton" id="_tkBtnNew" value="§§INFO/BTN_NEW" style="display:none" onclick="_tkBtnOnNew();" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <input name="tabbed" id="tabDescr" type="radio" />
+        <section id="secDescr" style="visibility:collapse">
+            <h1>
+                <label for="tabDescr">§§TEXT/TAB</label>
+            </h1>
+            <div style="height:80vh">
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <div data-bind="if: !Ticket()" style="text-align:center">
+                                <textarea id="txtTicketDescr" class="formInput" style="width:100%;height:71vh"></textarea>
+                                <br />
+                                <input type="button" class="formButton" id="_tkBtnDescr" value="§§TEXT/CREATE" onclick="_tkBtnOnDescrConfirm();" />
+                            </div>
+                            <div style="overflow-y:auto; overflow-x:hidden; height:78vw">
+                                <div data-bind="if: Ticket()">
+                                    <!--RDD-->
+                                    <div id="lblTicketDescr" style="width:100%;min-height:77vh;" class="formLabel" data-bind="html: Ticket().TicketDescr"></div>
+                                    <!--<div id="lblTicketDescr" style="width:100%;min-height:77vh; background-color:#ebebeb" class="formLabel" data-bind="html: Ticket().TicketDescr"></div>-->
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <input name="tabbed" id="tabProc" type="radio" />
+        <section id="secProc" style="visibility:collapse">
+            <h1>
+                <label for="tabProc">§§PROC/TAB</label>
+            </h1>
+            <div id="divProcedure" style="height:80vh">
+            </div>
+        </section>
+
+        <input name="tabbed" id="tabAttach" type="radio" />
+        <section id="secAttach" style="visibility:collapse">
+            <h1>
+                <label for="tabAttach">§§ATTACH/TAB</label>
+            </h1>
+            <div style="height:80vh">
+                
+                <table style="width:100%; height:100%" border="0">
+                    <tr style="vertical-align:top">
+                        <td data-bind="with: File">
+                            <div id="divFileEmpty" class="formLabel" style="visibility:collapse; position:absolute;">&nbsp;§§ATTACH/EMPTY</div>
+                            <div style="height:26vw; width:100%" data-bind="if: File().length > 0">
+                                <table id="tblFile" class="dataTable" style="width:99%;margin: 0 auto;">
+                                    <thead>
+                                        <tr>
+                                            <th>§§ATTACH/ID</th>
+                                            <th>§§ATTACH/FILE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: File">
+                                        <tr style="line-height:3vw" data-bind="click: $root.File.select.bind($data, $index()), css: { dataTableSelectedRow: $root.File.selected() === $data }">
+                                            <td style="width:3vw" data-bind="text: FileID"></td>
+                                            <td>
+                                                <a target='_blank' data-bind="attr: {href: 'GetFile.aspx?id=' + FileID()}, click: function() {return true;}, clickBubble: false" >
+                                                    <div style="width:1%; display:inline">
+                                                        <img data-bind="attr: {src: fileIcon(FileName())}" style='height:2.5vw;vertical-align:middle' />
+                                                        <span data-bind="text: FileName"></span>
+                                                    </div>
+                                                 </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <table border="0" class="formTable" style="margin-left:1.5vw">
+                                <tr>
+                                    <td class="formLabel" style="width:5vw">§§ATTACH/FILENAME</td>
+                                    <td>
+                                        <div class="formLabel" id="txtFileName" data-bind="text: File.chosenFileName"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="formLabel" style="width:5vw">§§ATTACH/DESCR</td>
+                                    <td>
+                                        <input id="txtFileDescr" class="formInput" style="width:18vw" type="text" data-bind="value: File.selected() ? File.selected().FileDescr() : ''" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="formLabel">§§ATTACH/PATH</td>
+                                    <td>
+                                        <div id="divFiles">
+                                            <input class="formInput" type="file" id="files" name="files[]" style="margin-top:10px; width:18vw" />
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="text-align:center;">
+                                        <input type="button" class="formButton" id="btnFileConfirm" value="§§ATTACH/BTN_SAVE" onclick="btnFileOnConfirm();" />
+                                        &nbsp;
+                                        <input type="button" class="formButtonDisabled" id="btnFileDelete" value="§§ATTACH/BTN_DEL" onclick="btnFileOnDelete();" />
+                                        &nbsp;
+                                        <input type="button" class="formButtonDisabled" id="btnFileNew" value="§§ATTACH/BTN_NEW" onclick="btnFileOnNew();" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <input name="tabbed" id="tabLog" type="radio" />
+        <section id="secLog" style="visibility:collapse">
+            <h1>
+                <label for="tabLog">§§LOG/TAB</label>
+            </h1>
+            <div style="height:80vh">
+                <div style="overflow-y:auto; overflow-x:hidden; height:38vw">
+                    <table style="font-size:0.85vw; border-color:#e2e2e2" border="1" class="dataTable">
+                        <tbody data-bind="foreach: $root.tkSelectedTicketUpdate">
+                            <tr data-bind="style: { height: TicketUpdateComment().length > 1 ? '7vw' : '4vw' }">
+                                <td style="width:6vw;font-size:0.9vw">
+                                    <span data-bind="text: fullDate(TicketUpdateDate())" style="display:block; line-height:1.1vw"></span>
+                                    <span data-bind="text: TicketUpdateUserName()" style="display:block; line-height:1vw"></span>
+                                </td>
+                                <td style="width:4vw;font-size:0.8vw">
+                                    <span data-bind="text: ticketStatusName(TicketUpdateStatusID())" style="display:block; line-height:1.1vw"></span>
+                                    <span data-bind="text: ticketUpdateAssignedUser(TicketUpdateAssignedUserID())" style="display:block; line-height:1vw"></span>
+                                </td>
+                                <td style="width:17vw;font-size:0.8vw">
+                                    <span data-bind="text: TicketUpdateComment()" style="display:block"></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
+
+<script id="jsbin-javascript">
+
+    var ticketUpdating = false;
+    var addTicketID = 0;
+    var ticketAlarm;
+    var ticketViewModel;
+    var fileViewModel;
+    var ticketData;
+    var selectedFileData;
+    var ticketFiles;
+    var scTicketDescr = null;
+    var ticketChanged = false;
+    var ticketUpdateComment = "";
+    var onTicketUpdate = null;
+    var ticketFormInitDone = false;
+    var procedureAlarmStep;
+    var procedureAlarm;
+    var origTicketAssignedUserID;
+
+    var _tkUsers, _tkTicketStatus, _tkTicketPriority, _tkDeviceModels,
+        _tkDeviceTypes, _tkDevices, _tkAttribs, _tkMultiAttribStates,
+        _tkLocations, _tkTicketUpdates, _tkActionStatus, _tkCloseModeProc;
+
+    function ticketResetForm(){
+        ticketViewModel.Ticket(undefined);
+        ticketViewModel.tkSelectedDeviceTypeID(undefined);
+        ticketViewModel.tkSelectedDeviceModelID(undefined);
+        ticketViewModel.tkSelectedDeviceID(undefined);
+        ticketViewModel.tkSelectedAttribID(undefined);
+        ticketViewModel.tkSelectedMultiAttribStateID(undefined);
+        ticketViewModel.tkSelectedTicketAssignedUserID(undefined);
+    }
+
+    function setNewTicketMode() {
+        ticketResetForm();
+        $("#_tkBtnDescr").show();
+        $("#_tkBtnConfirm").show();
+        $("#_tkBtnConfirm")[0].value = "§§INFO/BTN_CONTINUE";
+        $("#_tkBtnConfirm")[0].className = "formButton";
+        $("#_tkBtnDelete")[0].style.display = "none";
+        $("#_tkBtnNew")[0].style.display = "none";
+        $("#secLog")[0].style.visibility = "collapse";
+        $("#secAttach")[0].style.visibility = "collapse";
+        $("#secProc")[0].style.visibility = "collapse";
+        $("#secDescr")[0].style.visibility = "collapse";
+        $("#tabInfo")[0].checked = "checked";
+        $("#ddlTkTicketTicketPriorityID")[0].value = ticketPriorityNormal;
+        scTicketDescr = null;
+        //setDefaultFocus();
+    }
+
+    function ticketFormSetTicket(TicketID) {
+        ticketUpdating = false;
+        _tkGetTicket(TicketID);
+        procedureStepLogSetTicket(TicketID);
+        _tkEnableEdit();
+    }
+
+    function getTicketStatusID(){
+        if (ticketViewModel.Ticket())
+            return $("#ddlTkTicketTicketStatusID")[0].value;
+        else
+            return ticketViewModel.selectedTicketTicketStatusID();
+    }
+
+    function getAssignedUserID() {
+        if (typeof $("#ddlTkTicketAssignedUserID")[0] == "undefined")
+            assignedUserID = ticketViewModel.tkSelectedTicketAssignedUserID();
+        else
+            assignedUserID = $("#ddlTkTicketAssignedUserID")[0].value;
+
+        return assignedUserID;
+    }
+
+    function updateTicket() {
+
+        if (ticketViewModel.Ticket()) {
+            _api("GetIntObj", "Ticket", "TicketUpd",{
+                TicketID: ticketViewModel.Ticket().TicketID,
+                TicketAssignedUserID: getAssignedUserID(),
+                TicketTicketStatusID: getTicketStatusID(),
+                TicketUpdateComment: ticketUpdateComment,
+                SiteID: _currentSiteID()
+            }, tickedUpdated);
+        }
+        else {
+            _api("GetIntObj", "Ticket", "TicketUpd",{
+                TicketID: 0,
+                TicketDescr: scTicketDescr.getBody().html(),
+                TicketAttribID: $("#ddlTkTicketAttribID")[0].value,
+                TicketDeviceID: $("#ddlTkTicketDeviceID")[0].value,
+                TicketMultiAttribStateID: $("#ddlTkTicketMultiAttribStateID")[0].value,
+                TicketAssignedUserID: getAssignedUserID(),
+                TicketTicketStatusID: getTicketStatusID(),
+                TicketTicketPriorityID: $("#ddlTkTicketTicketPriorityID")[0].value,
+                SiteID: _currentSiteID()
+            }, tickedUpdated);
+        }
+    }
+
+    function _tkEnableEdit(){
+        setTimeout(function () {
+            if (getTicketStatusID() == ticketClosedStatusID) {
+                $("#btnFileConfirm")[0].className = "formButtonDisabled";
+                $("#btnFileDelete")[0].className = "formButtonDisabled";
+                $("#btnFileNew")[0].className = "formButtonDisabled";
+                $("#files")[0].style.visibility = "hidden";
+                procedureEnableEdit(false);
+            }
+            else {
+                $("#btnFileConfirm")[0].className = "formButton";
+                $("#btnFileDelete")[0].className = "formButton";
+                $("#btnFileNew")[0].className = "formButton";
+                $("#files")[0].style.visibility = "visible";
+                procedureEnableEdit(true);
+            }
+        }, 1000);
+    }
+
+    function _tkBtnOnConfirm() {
+        var msg = "", item;
+
+        if (ticketViewModel.Ticket()) {
+            if ($("#ddlTkTicketTicketStatusID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_STATE";
+                item = $("#ddlTkTicketTicketStatusID")[0];
+            }
+            else if (getTicketStatusID() == ticketClosedStatusID && !procedureIsCompleted()) {
+                $("#ddlTkTicketTicketStatusID")[0].selectedIndex = 0;
+                _tkCloseModeProc = true;
+                $("#tabProc")[0].checked = "checked";
+                _tkEnableEdit();
+                $("#divStepLogInfo").html("<p class='fadeIn' style='color:black; background-color: yellow; font-size:0.8vw; line-height:2vh; padding: 0.5vw;'>" +
+                                          "§§MSG/CLOSE_ACTIONS</p>");
+                return;
+            }
+        }
+        else {
+            if ($("#ddlTkDeviceTypeID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_DEV_TYPE";
+                item = $("#ddlTkDeviceTypeID")[0];
+            }
+            else if ($("#ddlTkTicketTicketPriorityID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_PRIORITY";
+                item = $("#ddlTkTicketTicketPriorityID")[0];
+            }
+            else if ($("#ddlTkDeviceModelID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_MODEL";
+                item = $("#ddlTkDeviceTypeID")[0];
+            }
+            else if ($("#ddlTkTicketDeviceID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_DEVICE";
+                item = $("#ddlTkTicketDeviceID")[0];
+            }
+            else if ($("#ddlTkTicketAttribID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_ATTRIB";
+                item = $("#ddlTkTicketAttribID")[0];
+            }
+            else if ($("#ddlTkTicketMultiAttribStateID")[0].selectedIndex == 0) {
+                msg = "§§MSG/SELECT_ALARM";
+                item = $("#ddlTkTicketMultiAttribStateID")[0];
+            }
+        }
+
+        if (getTicketStatusID() == ticketAssignedStatusID && !getAssignedUserID())
+        {
+            msg = "§§MSG/SELECT_ASSIGN";
+            item = $("#ddlTkTicketAssignedUserID")[0];
+        }
+
+        if (msg != "")
+            bootbox.alert(msg, function (result) { setTimeout(function () { item.focus() }, 100); });
+        else {
+            if (ticketViewModel.Ticket()) {
+
+                bootbox.prompt({
+                    title:  getTicketStatusID() == ticketClosedStatusID ? "§§MSG/INSERT_COMMENT" : "§§MSG/INSERT_COMMENT",
+                    value: '',
+                    inputType: 'textarea',
+                    callback: function (result) {
+                        ticketUpdateComment = result;
+                        if (ticketUpdateComment == null || ticketUpdateComment.length < 256)
+                            updateTicket();
+                        else
+                            bootbox.alert("§§MSG/TOO_LONG");
+                    }
+                });
+
+            }
+            else {
+                $("#secDescr")[0].style.visibility = "visible";
+                $("#tabDescr")[0].checked = "checked";
+                $("#_tkBtnDescr")[0].style.visibility = "visible";
+                _tkCreateEditor();
+            }
+        }
+    }
+
+    function _tkCreateEditor() {
+        if (ticketViewModel.Ticket())
+            return;
+
+        var oldContent = "";
+
+        if (scTicketDescr) {
+            oldContent = scTicketDescr.getBody().html();
+            scTicketDescr.destroy();
+        }
+        var el = $("#txtTicketDescr");
+
+        scTicketDescr = el.sceditor({
+            plugins: "bbcode"
+        }).sceditor('instance');
+
+        scTicketDescr.val(oldContent, false);
+        setTimeout(function () { if (scTicketDescr) scTicketDescr.focus(); }, 1000);
+    }
+
+    function onTicketChanged() {
+        $("#_tkBtnConfirm").show();
+        $("#_tkBtnConfirm")[0].className = "formButton";
+        ticketChanged = true;
+        _tkCloseModeProc = false;
+        _tkEnableEdit();
+    }
+
+    $(document).on('change', "#ddlTkTicketTicketStatusID", function (e) {
+        if (e.originalEvent) onTicketChanged();
+    });
+
+    $(document).on('change', "#ddlTkTicketAssignedUserID", function (e) {
+        if (e.originalEvent) onTicketChanged();
+    });
+
+    $(document).on('change', "#tabDescr", function () {
+        _tkCreateEditor();
+    });
+
+    $(document).on('change', "#tabLog", function () {
+        ticketUpdateGet();
+    });
+
+    function ticketStatusUpdated(result){
+        if (result > 0) {
+            $.alert(msgDataUpdated, { type: 'success' });
+            setNewTicketMode();
+        }
+        else
+            $.alert(msgDataUpdateError);
+
+        if (onTicketUpdate) onTicketUpdate(result); 
+    }
+
+    function ticketStatusToAlarmStatus(ticketStatusID){
+        switch (ticketStatusID)
+        {
+            case ticketOpenStatusID: return alarmTakenStateID; break;
+            case ticketAssignedStatusID: return alarmAssignedStateID; break;
+            case ticketWorkingStatusID: return alarmAssignedStateID; break;
+            case ticketRejectedStatusID: return alarmAssignedStateID; break;
+            case ticketClosedStatusID: return alarmClosedStateID; break;
+        }
+    }
+
+    function tickedUpdated(result) {
+
+        if (result > 0) {
+            $.alert(msgDataUpdated, { type: 'success' });
+            addTicketID = result;
+
+            if (!ticketViewModel.Ticket()) {
+                ticketUpdating = true;
+                procedureStepLogSetTicket(addTicketID);
+                $("#_tkBtnDescr").hide();
+                $("#_tkBtnConfirm").hide();
+
+                if (window.location.href.indexOf("Ticket.aspx") == -1)
+                    $("#divStepLogInfo").html("<p class='fadeIn' style='color:black; background-color: yellow; font-size:0.6vw; line-height:2vh; padding: 0.5vw;'>" +
+                                              "<strong>§§MSG/TICKET_CREATED</strong>&nbsp;&nbsp;&nbsp;&nbsp;§§MSG/TICKET_CREATED_INFO</p>");
+            }
+            else {
+                if (onTicketUpdate)
+                    onTicketUpdate($("#tabProc")[0].checked);
+            }
+
+            $("#_tkBtnConfirm")[0].className = "formButtonDisabled";
+        }
+        else {
+            $.alert(msgDataUpdateError);
+        }
+    }
+
+    function _tkProcedureCompleted() {
+        if (!_tkCloseModeProc)
+            return;
+
+        _tkCloseModeProc = false;
+        $("#ddlTkTicketTicketStatusID")[0].selectedIndex = 5;
+        $("#tabInfo")[0].checked = "checked";
+        $("#_tkBtnConfirm").click();
+        $("#divStepLogInfo").html("");
+    }
+
+    function _tkBtnOnDelete() {
+        bootbox.confirm(msgItemDeleteConfirm, function (result) {
+            if (result)
+                _api("GetInt", "Ticket", "TicketDel", ticketViewModel.Ticket().TicketID, tickedUpdated);
+        });
+    }
+
+    function _tkBtnOnNew() {
+        setNewTicketMode();
+    }
+
+    function _tkBtnOnDescrConfirm() {
+        updateTicket();
+    }
+
+    function getTicket(result) {
+        ticketData = result[0];
+        ticketViewModel.Ticket(ticketData);
+        $("#_tkBtnConfirm")[0].value = "§§INFO/BTN_SAVE";
+        $("#_tkBtnConfirm")[0].className = "formButtonDisabled";
+        if (_vars.RoleID == adminRoleID)
+            $("#_tkBtnDelete")[0].style.display = "inline";
+        $("#_tkBtnNew")[0].style.display = "inline";
+        $("#secLog")[0].style.visibility = "visible";
+        $("#secAttach")[0].style.visibility = "visible";
+        $("#secProc")[0].style.visibility = "visible";
+        $("#secDescr")[0].style.visibility = "visible";
+        origTicketAssignedUserID = ticketViewModel.Ticket().TicketAssignedUserID;
+        //$("#btnDelete")[0].className = "formButton";
+        ticketViewModel.tkSelectedDeviceTypeID(ticketViewModel.Ticket().DeviceTypeID);
+        ticketViewModel.tkSelectedDeviceModelID(ticketViewModel.Ticket().DeviceModelID);
+        ticketViewModel.tkSelectedDeviceID(ticketViewModel.Ticket().TicketDeviceID);
+
+        ticketViewModel.tkSelectedAttribID(ticketViewModel.Ticket().TicketAttribID);
+        ticketViewModel.tkSelectedMultiAttribStateID(ticketViewModel.Ticket().TicketMultiAttribStateID);
+        ticketViewModel.tkSelectedTicketAssignedUserID(undefined);
+        ticketViewModel.tkSelectedTicketAssignedUserID(ticketViewModel.Ticket().TicketAssignedUserID);
+        ticketUpdateComment = "";
+        $("#tabInfo")[0].checked = "checked";
+        $("#divStepLogInfo").html("");
+    }
+
+    function _tkGetTicket(TicketID) {
+        _api("GetList", "Ticket", "TicketGet", TicketID + "/0/0/0/0/0/0/0/0/0/0/NULL", getTicket);
+        ticketFileGet(TicketID);
+    }
+
+    function _tkGetTicketPriority(result) {
+        _tkTicketPriority = result;
+    }
+
+    function _tkGetTicketStatus(result) {
+        _tkTicketStatus = result;
+    }
+
+    function _tkGetUser(result) {
+        _tkUsers = result;
+    }
+
+    function _tkGetDeviceType(result) {
+        _tkDeviceTypes = result;
+    }
+
+    function _tkGetDeviceModel(result) {
+        _tkDeviceModels = result;
+    }
+
+    function _tkGetDevice(result) {
+        _tkDevices = result;
+    }
+
+    function _tkGetAttrib(result) {
+        _tkAttribs = result.filter(function (x) { return x.AttribMultiAttribID > 0 });
+    }
+
+    function _tkGetMultiAttribState(result) {
+        _tkMultiAttribStates = result;
+    }
+
+    function _tkGetLocation(result) {
+        _tkLocations = result;
+    }
+
+    function ticketDataGet() {
+        _api("getList", "TicketPriority", "TicketPriorityGet", "", _tkGetTicketPriority);
+        _api("getList", "TicketStatus", "TicketStatusGet", "", _tkGetTicketStatus);
+        _api("getList", "User", "UserGet", "0/0/0/0/0/NULL/NULL/NULL", _tkGetUser);
+        _api("getList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", _tkGetDeviceModel);
+        _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", _tkGetDeviceType);
+        _api("GetList", "Device", "DeviceGet", "0/0/0/0/0/0/0/NULL/NULL/NULL/0/0", _tkGetDevice);
+        _api("GetList", "MultiAttribState", "MultiAttribStateGet", "0/0/0/0/0/NULL/NULL", _tkGetMultiAttribState);
+        _api("GetList", "AttribAssign", "AttribAssignDeviceModelGet", "0/0", _tkGetAttrib);
+        _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", _tkGetLocation);
+    }
+
+    function getTicketUpdate(result) {
+        if (result == -1)
+            return;
+
+        ticketUpdates = result;
+        ko.mapping.fromJS(ticketUpdates, {}, pagingViewModel.tkSelectedTicketUpdate);
+    }
+
+    function ticketUpdateGet() {
+        _api("getList", "TicketUpdate", "TicketUpdateGet", "0/0/" + ticketViewModel.Ticket().TicketID + "/0/0/NULL", getTicketUpdate);
+    }
+
+    function getTicketFile(result) {
+        ticketFiles = result;
+        ko.mapping.fromJS(ticketFiles, {}, fileViewModel.File);
+
+        if (ticketFiles.length > 0)
+            $("#divFileEmpty")[0].style.visibility = "collapse";
+        else
+            $("#divFileEmpty")[0].style.visibility = "visible";
+
+        setTimeout(function () { $("#tblFile").tableHeadFixer(); }, 100);
+    }
+
+    function ticketFileGet(ticketID) {
+        _api("GetList", "File", "TicketFileGet", "0/" + ticketID, getTicketFile);
+    }
+
+    function addFileListener() {
+        $("#files")[0].addEventListener('change', onFileSelect, false);
+    }
+
+    function onFileSelect(evt) {
+
+        var files = evt.target.files;
+
+        for (var i = 0, f; f = files[i]; i++) {
+
+            fileViewModel.chosenFileName(files[i].name);
+            var reader = new FileReader();
+
+            reader.onload = (function (theFile) {
+                return function (e) {
+                    selectedFileData = e.target.result;
+                    fileOk = true;
+                };
+            })(f);
+
+            reader.readAsDataURL(f);
+        }
+    }
+
+    function setFileDefaultFocus() {
+        setTimeout(function () { $("#txtFileDescr")[0].focus() }, 100);
+    }
+
+    function fileNewMode() {
+        selectedFileData = null;
+        fileViewModel.select(-1, null);
+        fileViewModel.chosenFileName("");
+        $("#txtFileDescr")[0].value = "";
+        $("#btnFileNew")[0].className = "formButtonDisabled";
+        $("#btnFileDelete")[0].className = "formButtonDisabled";
+        resetFile();
+        setFileDefaultFocus();
+    }
+
+    function btnFileOnNew() {
+        fileNewMode();
+    }
+
+    function fileUpdated(result) {
+        ret = result;
+
+        if (ret > 0) {
+            ticketFileGet(ticketViewModel.Ticket().TicketID);
+            btnFileOnNew();
+            $.alert(msgDataUpdated, { type: 'success' });
+        }
+        else
+            $.alert(msgDataUpdateError);
+    }
+
+    function selectedFileID() {
+        return fileViewModel.selected() ? fileViewModel.selected().FileID() : 0;
+    }
+
+    function updateFile() {
+
+        _api("GetIntObj", "File", "FileUpd",{
+           FileID: selectedFileID(),
+           FileName: fileViewModel.chosenFileName(),
+           FileDescr: $("#txtFileDescr")[0].value,
+           FileData: selectedFileData ? getBase64Data(selectedFileData) : null,
+           TicketID: ticketViewModel.Ticket().TicketID
+
+       }, fileUpdated);
+    }
+
+    function btnFileOnConfirm() {
+        updateFile();
+    }
+
+    function _tkProcedureStepLogInit(result) {
+        if (result.length > 0) {
+            $("#secProc")[0].style.visibility = "visible";
+            if (ticketUpdating) $("#tabProc")[0].checked = "checked";
+            $("#imgProc")[0].style.visibility = "visible";
+            if (ticketUpdating && onTicketUpdate) onTicketUpdate(true);
+        }
+        else {
+            //$("#secProc")[0].style.visibility = "visible";
+            $("#imgProc")[0].style.visibility = "hidden";
+            if (ticketUpdating && onTicketUpdate) onTicketUpdate(false);
+        }
+    }
+
+    function btnFileOnDelete() {
+        bootbox.confirm(msgItemDeleteConfirm, function (result) {
+            if (result)
+                _api("GetInt", "File", "FileDel", selectedFileID(), fileUpdated);
+        });
+    }
+
+    function resetFile() {
+        $('#files').remove();
+        $('#divFiles').append("<input class='formInput' type='file' id='files' name='files[]' style='margin-top:5px; width:18vw' />");
+        addFileListener();
+    }
+
+    function FileViewModel() {
+        var self = this;
+        self.File = ko.observableArray([]);
+        self.chosenFileName = ko.observable();
+        self.selected = ko.observable();
+        self.selectedIndex = ko.observable();
+        self.select = function (index, item) {
+            selectedFileData = null;
+            self.selected(item);
+            self.selectedIndex(index);
+            if (self.selectedIndex() > -1)
+                self.chosenFileName(item.FileName());
+            $("#btnFileConfirm")[0].className = "formButton";
+            $("#btnFileDelete")[0].className = "formButton";
+            $("#btnFileNew")[0].className = "formButton";
+            resetFile();
+        };
+        return self;
+    }
+
+    function TicketViewModel() {
+        var self = this;
+        self.Ticket = ko.observable("");
+        self.User = ko.observableArray(_tkUsers);
+        self.TicketPriority = ko.observableArray(_tkTicketPriority);
+        self.TicketStatus = ko.observableArray(_tkTicketStatus);
+        self.DeviceModel = ko.observableArray(_tkDeviceModels);
+        self.DeviceType = ko.observableArray(_tkDeviceTypes);
+        self.Device = ko.observableArray(_tkDevices);
+        self.Attrib = ko.observableArray(_tkAttribs);
+        self.MultiAttribState = ko.observableArray(_tkMultiAttribStates);
+        self.Location = ko.observableArray(_tkLocations);
+        fileViewModel = new FileViewModel();
+        self.File = fileViewModel;
+
+        self.tkSelectedDeviceTypeID = ko.observable("");
+        self.tkSelectedDeviceModelID = ko.observable("");
+        self.tkSelectedDeviceID = ko.observable("");
+        self.tkSelectedAttribID = ko.observable("");
+        self.tkSelectedMultiAttribStateID = ko.observable("");
+        self.tkSelectedTicketAssignedUserID = ko.observable("");
+        self.tkSelectedTicketDescr = ko.observable("");
+        self.tkSelectedTicketUpdate = ko.observableArray("");
+
+        self.actionTicketStatus = ko.computed(function () {
+            if (Ticket()) // edit ticket mode
+            {
+                if (self.Ticket().TicketOwnerUserID == _vars.UserID)  // ticket owner user
+                    actionStatus = _tkTicketStatus.filter(function (x) { return x.TicketStatusOwnerUserUpd == 1 });
+                else // assigned ticket user
+                    actionStatus = _tkTicketStatus.filter(function (x) { return x.TicketStatusAssignedUserUpd == 1 });
+            }
+            else // new ticket mode
+            {
+                actionStatus = _tkTicketStatus.filter(function (x) { return x.TicketStatusOwnerUserAdd == 1 });
+            }
+
+            return actionStatus;
+        }, this);
+
+        self.selectedCurrentStatus = ko.computed(function () {
+            if (!Ticket())
+                return "§§STATE/STATE";
+
+            var status = _tkTicketStatus.filter(function (x) { return x.TicketStatusID == Ticket().TicketTicketStatusID });
+
+            if (status.length == 0)
+                return "§§STATE/STATE";
+            else
+                return "§§STATE/STATE (§§STATE/CURRENT: " + status[0].TicketStatusName + ")";
+
+        }, this);
+
+        self.selectedTicketTicketStatusID = ko.computed(function () {
+            if (!Ticket()) {
+                if (this.tkSelectedTicketAssignedUserID())
+                    return ticketAssignedStatusID;
+                else
+                    return ticketOpenStatusID;
+            }
+
+            var assignedUserID = this.tkSelectedTicketAssignedUserID() ? this.tkSelectedTicketAssignedUserID() : 0; // event trigger
+            
+            if (origTicketAssignedUserID != undefined) {
+                if (assignedUserID != origTicketAssignedUserID) {
+                    $('#ddlTkTicketTicketStatusID').attr('disabled', 'disabled');
+                    return ticketAssignedStatusID;
+                }
+                else {
+                    $('#ddlTkTicketTicketStatusID').removeAttr('disabled');
+                }
+            }
+
+            var statusPresent = actionStatus.filter(function (x) { return x.TicketStatusID == Ticket().TicketTicketStatusID });
+
+            if (statusPresent.length == 0)
+                return null;
+            else
+                return Ticket().TicketTicketStatusID;
+
+        }, this);
+
+        self.ticketStatusName = function (TicketUpdateStatusID) {
+            if (TicketUpdateStatusID)
+                return _tkTicketStatus.filter(function (x) { return x.TicketStatusID == TicketUpdateStatusID; })[0].TicketStatusName;
+            else {
+                return "";
+            }
+        };
+
+        self.ticketUpdateAssignedUser = function (TicketUpdateAssignedUserID) {
+            if (!Ticket())
+                return null;
+
+            if (TicketUpdateAssignedUserID) {
+                return " >> " + _tkUsers.filter(function (x) { return x.UserID == TicketUpdateAssignedUserID; })[0].UserName;
+            }
+            else {
+                return "";
+            }
+        };
+
+        self.DeviceLocationName = ko.computed(function () {
+            if (!tkSelectedDeviceID())
+                return null;
+            locationID = _tkDevices.filter(function (x) { return x.DeviceID == tkSelectedDeviceID(); })[0].DeviceLocationID;
+            locationName = _tkLocations.filter(function (x) { return x.LocationID == locationID; })[0].LocationName;
+            return locationName;
+        }, this);
+
+        self.DeviceSerialNumb = ko.computed(function () {
+            if (!tkSelectedDeviceID())
+                return null;
+
+            serialNumb = _tkDevices.filter(function (x) { return x.DeviceID == tkSelectedDeviceID(); })[0].DeviceSerialNumb;;
+            return serialNumb;
+        }, this);
+
+        self.MultiAttribStateByAttribID = ko.computed(function () {
+            if (!tkSelectedAttribID())
+                return null;
+
+            return ko.utils.arrayFilter(this.MultiAttribState(), function (x) {
+                multiAttribID = _tkAttribs.filter(function (x) { return x.AttribID == tkSelectedAttribID(); })[0].AttribMultiAttribID;
+                return (x.MultiAttribStateMultiAttribID === multiAttribID);
+            });
+        }, this);
+
+        self.AttribByDeviceID = ko.computed(function () {
+            if (!tkSelectedDeviceID())
+                return null;
+
+            return ko.utils.arrayFilter(this.Attrib(), function (x) {
+                modelID = _tkDevices.filter(function (x) { return x.DeviceID == tkSelectedDeviceID(); })[0].DeviceDeviceModelID;
+                return (x.DeviceModelID === modelID);
+            });
+        }, this);
+
+        self.DeviceByDeviceModelID = ko.computed(function () {
+            if (!tkSelectedDeviceModelID()) {
+                return null;
+            }
+            return ko.utils.arrayFilter(self.Device(), function (x) {
+                return (x.DeviceDeviceModelID === tkSelectedDeviceModelID());
+            });
+        }, this);
+
+        self.DeviceModelByDeviceTypeID = ko.computed(function () {
+            if (!tkSelectedDeviceTypeID()) {
+                return null;
+            }
+            return ko.utils.arrayFilter(self.DeviceModel(), function (x) {
+                return (x.DeviceModelDeviceTypeID === tkSelectedDeviceTypeID());
+            });
+        }, this);
+
+        return self;
+    }
+
+    function TicketSetData(alarm){
+        setNewTicketMode();
+        ticketAlarm = alarm;
+        ticketViewModel.tkSelectedDeviceTypeID(ticketAlarm.DeviceTypeID);
+        ticketViewModel.tkSelectedDeviceModelID(ticketAlarm.DeviceModelID);
+        ticketViewModel.tkSelectedDeviceID(ticketAlarm.DeviceID);
+        ticketViewModel.tkSelectedAttribID(ticketAlarm.StatusAttribID);
+        ticketViewModel.tkSelectedMultiAttribStateID(ticketAlarm.StatusMultiAttribStateID);
+
+        if(ticketAlarm.StatusProcedureID > 0)
+            $("#imgProc")[0].style.visibility = "visible";
+    }
+
+    function TicketFormInit(onTicketUpdateFunc){
+        //if (_currentSiteID() == -1)
+        //    document.location = "Default.aspx";
+        ticketDataGet();
+        onTicketUpdate = onTicketUpdateFunc;
+
+        $('#divProcedure').append($('<div/>').load('controls/procedureStepLog.html?' + $.cookie("Version"), function () {
+            procedureStepLogInit(null, _tkProcedureStepLogInit, _tkProcedureCompleted);
+        }));
+
+        $(document).ajaxStop(function () {
+            $(this).unbind("ajaxStop"); // workaround for DevicePage.aspx
+            ticketViewModel = TicketViewModel();
+            ko.applyBindings(ticketViewModel, $("#secInfo")[0]);
+            ko.applyBindings(ticketViewModel, $("#secDescr")[0]);
+            ko.applyBindings(ticketViewModel, $("#secLog")[0]);
+            ko.applyBindings(ticketViewModel, $("#secAttach")[0]);
+            addFileListener();
+            ticketFormInitDone = true;
+            if (typeof onTicketInitFormDone != "undefined") onTicketInitFormDone();
+        });
+    }
+</script>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigAlert.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Alerts</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MESSAGE</Name>
+          <Text>Message</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Subject</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTIVE</Name>
+          <Text>Active</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INACTIVE</Name>
+          <Text>Inactive</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ALERTS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>Status</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>CMD</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Command</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TEXT</Name>
+          <Text>Button text</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ACTIONS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>ACTIONS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EDIT</Name>
+          <Text>Edit</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OBJ</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>This configuration is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>The maximum length of the text has been exceeded</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Enter the name of the alert</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MSG</Name>
+          <Text>Enter the message</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Select the object</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Select the type of device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Select the device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Select the device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Select the attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ACTIVE</Name>
+          <Text>Select the active status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INACTIVE</Name>
+          <Text>Select the inactive status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+    <script type="text/javascript">
+
+        var _alarmDeviceParentId = 0;
+        var _alarmTableLocationId = 0;
+        var _alarmTableEnter;
+        var _alarmTablePage = 1;
+        var _alarmTablePageSize = 12;
+        var _alarmTableViewModel = null;
+        var _alarmTableDevices;
+        var _alarmSelectedIndex = null;
+        var _alarmResizeTimer = null;
+        var _blinkTime = 10000;
+        var _siteAlarmsTime = 20000;
+        var _blinkPriority = 100;
+
+        var _soundPlayCount = 0;
+        var _maxSoundPlayCount = 300;
+
+        function initSounds() {
+            createjs.Sound.removeSound("logout");
+            createjs.Sound.removeSound("alarm");
+            createjs.Sound.removeSound("offline");
+            createjs.Sound.removeSound("failure");
+            createjs.Sound.registerSound("audio/logout.mp3?v=1", "logout");
+            createjs.Sound.registerSound("audio/alarm.mp3?v=1", "alarm");
+            createjs.Sound.registerSound("audio/offline.mp3?v=1", "offline");
+            createjs.Sound.registerSound("audio/failure.mp3?v=1", "failure");
+            _soundPlayCount = 0;
+        }
+
+        function playAlarmSound(statePriorityAlarm) {
+
+            var currentSiteAlarmsCount = $.cookie("currentSiteAlarmsCount") | 0;
+
+            if ($.cookie("currentSiteAlarmsCount") == undefined && _siteInfo.Alarms <= currentSiteAlarmsCount)
+                return;
+
+            $.cookie("currentSiteAlarmsCount", _siteInfo.Alarms);
+            if ($.cookie("playAudioInProgress") == "true") {
+                return;
+            }
+
+            if (_soundPlayCount > _maxSoundPlayCount)
+                initSounds();// workaround for WebAudioSoundInstance increase count (memory leak)
+
+            var sndID = null;
+
+            if (statePriorityAlarm == statePriorityAlarm)
+                sndID = "alarm";
+            if (statePriorityAlarm == statePriorityOffline)
+                sndID = "offline";
+            if (statePriorityAlarm == statePriorityFailure)
+                sndID = "failure";
+
+            if (sndID) {
+                var date = new Date();
+                date.setTime(date.getTime() + (8000));
+                $.cookie("playAudioInProgress", true, { expires: date });
+                var snd = createjs.Sound.play(sndID);
+                snd.on("complete", function (e) {
+                    $.cookie("playAudioInProgress", false);
+                    this.removeEventListener('ended', arguments.callee, false);
+                });
+                _soundPlayCount++;
+            }
+
+            $.cookie("currentSiteAlarmsCount", _siteInfo.Alarms);
+        }
+
+        function setBlinking() {
+
+            var minPriority = 100;
+            var minPriorityColor = "";
+            var statusUpdate, row, marker, deviceStatus = [], deviceID;
+            var txtBgColor, priorityID, elapsed, tdDate, blinked, deviceID;
+
+            $('td[id^="tdAlarmDate"]').each(function () {
+                tdDate = $(this);
+                row = $(tdDate).closest('table').children("tbody").children("tr").children("td");
+                deviceID = $(tdDate).data("devid");
+
+                txtBgColor = $(tdDate).data("txtbgcolor");
+                priorityID = $(tdDate).data("priorityid");
+                blinked = $(tdDate).data("blinked");
+                elapsed = $(tdDate).data("elapsed") * 1000;
+
+                if (typeof locationStatus != "undefined")
+                    deviceStatus = locationStatus.filter(function (x) {
+                        return x.DeviceID == deviceID ||
+                                x.StatusDeviceParentID == deviceID ||
+                                x.StatusDeviceChildID == deviceID
+                    });
+
+                if (elapsed >= _blinkTime || blinked)
+                    return true;
+
+                if (!$(row).hasClass("trAlarmBlink")) {
+                    row.addClass("trAlarmBlink");
+                    $(tdDate).data("blinked", true);
+
+                    setTimeout(function (row) {
+                        $(row).removeClass("trAlarmBlink");
+                    }, _blinkTime, row);
+
+                    $(deviceStatus).each(function (statusIndex, status) {
+
+                        if (priorityID != statePriorityAlarm &&
+                            priorityID != statePriorityOffline &&
+                            priorityID != statePriorityFailure)
+                            return true;
+
+                        marker = $("#markerDevice" + status.ElementID);
+                        if (marker[0] != undefined && !marker.hasClass("markerBlink")) {
+                            marker.addClass("markerBlink");
+                            setTimeout(function (marker) {
+                                marker.removeClass("markerBlink");
+                            }, _blinkTime, marker);
+                            return
+                        }
+                    });
+                    if (minPriority > priorityID) {
+                        minPriority = priorityID;
+                        minPriorityColor = txtBgColor;
+                        blinkPriority = minPriority;
+                    }
+                }
+            });
+
+            if (minPriority != statePriorityAlarm &&
+                minPriority != statePriorityOffline &&
+                minPriority != statePriorityFailure)
+                return;
+
+            var footer = $("#trMainFooter");
+            $('#footerBlink').remove();
+            footer[0].className = "trFooterBlink";
+            $('head').append('<style id=\'footerBlink\' type="text/css">@-webkit-keyframes footerBlink { 0% {background-color: #092f56;} 100% {background-color: ' + minPriorityColor + ';}}</style>');
+            footer.css('background-color', minPriorityColor);
+
+            playAlarmSound(minPriority);
+
+            setTimeout(function () {
+                if (footer[0].className == "")
+                    return;
+                footer.css('background-color', "#092f56");
+                footer[0].className = "";
+                $('#footerBlink').remove();
+            }, _blinkTime);
+
+        }
+
+        function setPageSize() {
+            if (!$('#divAlarmsBind').length)
+                return;
+
+            if (_alarmResizeTimer)
+                clearTimeout(_alarmResizeTimer);
+
+            _alarmResizeTimer = setInterval(function () {
+                if (!$('.trAlarm').length)
+                    return;
+
+                trHeight = $('.trAlarm').outerHeight()
+                divHeight = ($(window).height() - $('#trMainHeader').outerHeight() - $('#trMainFooter').outerHeight()) * 0.98;
+                _alarmTablePageSize = ((divHeight - trHeight) / trHeight); //585
+                _alarmTableViewModel.alarmPageSize(_alarmTablePageSize);
+                clearTimeout(_alarmResizeTimer);
+            }, 100);
+        }
+
+        $(window).on("window:resize", function (e) {
+            //setPageSize();
+        });
+
+        function goToAlarm(close) {
+            var alarm = _alarmTableViewModel.alarms()[_alarmSelectedIndex];
+            
+            _setCurrentSiteID(alarm.SiteID);
+            ticketDataGet();
+
+            window.open("ViewLocation.aspx?" +
+                        "id=" + alarm.LocationID + "&" +
+                        "devID=" + alarm.DeviceID + "&" +
+                        "stsID=" + alarm.StatusID + "&" +
+                        "action=" + (close ? 'close' : 'ticket'),
+                        "_blank");
+        }
+
+        function AlarmTableViewModel() {
+            var self = this;
+            self.alarms = ko.observableArray([]);
+            self.alarmItemsCount = ko.observable();
+            self.alarmSelected = ko.observable();
+            self.alarmSelectedIndex = ko.observable();
+            self.alarmPageNumber = ko.observable(_alarmTablePage);
+            self.alarmPageSize = ko.observable(_alarmTablePageSize);
+
+            self.alarmsPage = ko.computed(function () {
+                if (self.alarms() == "")
+                    return null;
+                var pgAlarms = $(self.alarms()).slice((self.alarmPageNumber() - 1) * self.alarmPageSize(), self.alarmPageNumber() * self.alarmPageSize());
+                return pgAlarms.length > 0 ? pgAlarms : self.alarms();
+            }, this);
+
+            self.alarmPageCount = ko.computed(function () {
+                if (typeof alarmItemsCount == "undefined")
+                    return 0;
+                return Math.ceil(self.alarmItemsCount() / self.alarmPageSize());
+            }, this);
+
+            self.nextPage = function () {
+                if (self.alarmPageNumber() >= self.alarmPageCount())
+                    return;
+                self.alarmPageNumber(self.alarmPageNumber() + 1);
+            };
+
+            self.prevPage = function () {
+                if (self.alarmPageNumber() <= 1)
+                    return;
+                self.alarmPageNumber(self.alarmPageNumber() - 1);
+            };
+
+            self.showPagePrev = ko.computed(function () {
+                return self.alarmPageNumber() > 1 ? "visible" : "hidden";
+            }, this);
+
+            self.showPageNext = ko.computed(function () {
+                return self.alarmPageNumber() < self.alarmPageCount() ? "visible" : "hidden";
+            }, this);
+
+            self.showPaging = ko.computed(function () {
+                return self.alarmPageCount() > 1 ? true : false;
+            }, this);
+
+            self.deviceImg = function (iconID) {
+                if (iconID > 0)
+                    return "url(data:image;base64," + _icons[iconID].IconImg + ")";
+                else
+                    return "";
+            };
+
+            self.select = function (index, item) {
+                if (alarmSelectedIndex() == index) {
+                    self.alarmSelected(null);
+                    self.alarmSelectedIndex(null);
+                }
+                else {
+                    self.alarmSelected(item);
+                    self.alarmSelectedIndex(index);
+                }
+            };
+
+            self.menuTest = function (index) {
+                index = index();
+                var menuList = [];
+
+                if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
+                    return null;
+
+                if (self.alarms()[index].AlarmStateID == 1)
+                    menuList[0] = {
+                        text: '§§BTN/MGR_ALARMS',
+                        action: function () {
+                            _alarmSelectedIndex = index;
+                            if (_currentSiteID() > 0)
+                                manageAlarm();
+                            else
+                                goToAlarm(false);
+                        }
+                    };
+
+                //if (self.alarms()[index].AlarmStateID != alarmClosedStateID &&
+                //    self.alarms()[index].StatusProcedureID == 0)
+                //    menuList[1] = {
+                //        text: 'Chiudi allarme',
+                //        action: function () {
+                //            _alarmSelectedIndex = index;
+
+                //            if (_currentSiteID() > 0)
+                //                alarmTableCheckClose();
+                //            else
+                //                goToAlarm(true);
+                //        }
+                //    };
+
+                if (menuList.length > 0)
+                    menuList[menuList.length] = {
+                        text: '§§BTN/MGR_CANCEL',
+                        action: function () { }
+                    };
+
+                if (menuList.length > 0)
+                    return menuList;
+
+            };
+
+            return self;
+        }
+
+        function ticketUpdateDone(procedure) {
+            if (!procedure)
+                hideTicketWindow();
+        }
+
+        function manageAlarm() {
+            var alarm = _alarmTableViewModel.alarms()[_alarmSelectedIndex];
+
+            if (typeof hideAllPopOver != "undefined")
+                hideAllPopOver();
+
+            if (!ticketFormInitDone)
+                return;
+
+            TicketSetData(alarm);
+            showTicketWindow();
+        }
+
+        function alarmTableChecked(result) {
+            if (result.length > 0 && result[0].ProcedureMandatory) {
+                manageAlarm();
+                bootbox.alert("§§MSG/PROCEDURE");
+            }
+            else {
+                closeAlarm();
+            }
+        }
+
+        function alarmTableChecked(result) {
+            if (result.length > 0 && result[0].ProcedureMandatory) {
+                manageAlarm();
+                bootbox.alert("§§MSG/PROCEDURE");
+            }
+            else {
+                closeAlarm();
+            }
+        }
+
+        function alarmTableCheckClose() {
+            _api("GetList",
+                "Procedure",
+                "ProcedureAlarmGet",
+                _alarmTableViewModel.alarms()[_alarmSelectedIndex].DeviceID + "/" +
+                _alarmTableViewModel.alarms()[_alarmSelectedIndex].StatusMultiAttribStateID,
+                alarmTableChecked);
+        }
+
+        function _alarmAttribChanged(status) {
+            if (status.MultiAttribID > 0)
+                updateAlarmTable();
+        }
+
+        function alarmTableInit(alarmTableEnter, locationID, deviceParentID) {
+            _alarmTableEnter = alarmTableEnter;
+            _alarmTableLocationId = locationID;
+            _alarmDeviceParentId = deviceParentID;
+
+            _alarmTableViewModel = AlarmTableViewModel();
+            ko.applyBindings({
+                alarm: _alarmTableViewModel
+            }, $("#divAlarmsBind")[0]);
+
+            if (_currentSiteID() > 0)
+                _addSiteStatusChangedListener(updateAlarmTable);
+            else
+                _addStatusChangedListener(updateAlarmTable);
+
+          //  _addAttribChangeListener(_alarmAttribChanged);
+            updateAlarmTable();
+
+
+            if (_alarmTableLocationId > 0 || _alarmDeviceParentId > 0) {
+                setTimeout(function () {
+                    if (!$('#divNewTicket').is(":visible"))
+                        $('#divLocationAlarms').fadeOut(); // causa la scomparsa della finestra ticket
+                    _alarmTableLocationId = 0;
+                    _alarmDeviceParentId = 0;
+                    updateAlarmTable();
+                }, _siteAlarmsTime);
+            }
+        }
+        function updateAlarms(result) {
+
+            if (result == -1)
+                return;
+
+            contextMenuInit();
+            _alarmTableViewModel.alarms(null);
+            _alarmTableViewModel.alarms(result);
+            _alarmTableViewModel.alarmItemsCount(result.length);
+
+            if (_alarmDeviceParentId > 0)
+                titleAlarm = "§§TITLE/DEV_ALARMS";
+            else if (_alarmTableLocationId > 0)
+                titleAlarm = "§§TITLE/LOC_ALARMS";
+            else if (_currentSiteID() > 0)
+                titleAlarm = "§§TITLE/SITE_ALARMS";
+            else
+                titleAlarm = "§§TITLE/SITES_ALARMS";
+
+            $('#alarmTitle').html(titleAlarm);
+            $('#divLocationAlarms').fadeIn();
+            //setPageSize();
+        }
+
+        function updateAlarmTable() {
+
+            if (_alarmDeviceParentId > 0)
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    DeviceID: _alarmDeviceParentId,
+                    HideArea: true,
+                    GetChildren: true,
+                    Tenants: [_vars.TenantID]
+                }, updateAlarms);
+            else if (_alarmTableLocationId>0)
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    LocationID: _alarmTableLocationId,
+                    HideArea: true,
+                    Tenants: [_vars.TenantID]
+                }, updateAlarms);
+            else if ($.cookie("currentSiteID") > 0)
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    SiteID: _currentSiteID(),
+                    HideArea: true,
+                    Tenants: [_vars.TenantID]
+                }, updateAlarms);
+            else
+                _api("GetListObj", "Status", "StatusAlarmGet", {
+                    HideArea: true,
+                    Tenants: [_vars.TenantID]
+                }, updateAlarms);
+        }
+
+        function alarmClosed(result) {
+            if (result > 0)
+                $.alert(msgDataUpdated, { type: 'success' });
+            else
+                $.alert(msgDataUpdateError);
+        }
+
+        function closeAlarm() {
+            var alarm = _alarmTableViewModel.alarms()[_alarmSelectedIndex];
+
+            if (typeof hideAllPopOver != "undefined")
+                hideAllPopOver();
+
+            if (!ticketFormInitDone)
+                return;
+
+            bootbox.confirm("§§MSG/CLOSE_CONFIRM", function (result) {
+                if (result)
+                    _api("GetInt",
+                    "Status",
+                    "StatusAlarmStateUpd",
+                    _currentSiteID() + "/" +
+                    alarm.StatusID + "/" +
+                    alarmClosedStateID,
+                    alarmClosed);
+            });
+
+        }
+
+        $(document).on('mousedown', ".trAlarm, .trAlarmBlink", function (e) {
+            if (e.which != 1) return;
+            statusID = $(this)[0].name.match(/trAlarmStatusID(\d+)/)[1];
+            deviceStatus = _alarmTableViewModel.alarms().filter(function (x) {
+                return x.StatusID == statusID
+            })[0];
+
+            if (deviceStatus)
+                _alarmTableEnter(deviceStatus.DeviceID, deviceStatus.LocationID, deviceStatus.SiteID, deviceStatus.DeviceClassID, deviceStatus.DeviceParentID);
+        });
+
+        function showTicketWindow() {
+            if (typeof hideAllPopOver != "undefined")
+                hideAllPopOver();
+
+            $("#divNewTicket")[0].style.display = "block";
+        }
+
+        function hideTicketWindow() {
+            $("#divNewTicket")[0].style.display = "none";
+            setNewTicketMode();
+        }
+
+        function getAlarmTableDevice(result) {
+            _alarmTableDevices = result;
+        }
+
+        function alarmTableDataGet() {
+            _api("GetList", "Device", "DeviceGet", "0/0/" + _currentSiteID() + "/0/0/0/0/NULL/NULL/NULL/0/0", getAlarmTableDevice);
+        }
+
+        $(document).ready(function () {
+            initSounds();
+            alarmTableDataGet();
+            $('#divNewTicketForm').append($('<div/>').load('controls/ticketForm.html?' + $.cookie("Version"), function () {
+                TicketFormInit(ticketUpdateDone);
+                //setPageSize();
+            }));
+            setInterval(function () { setBlinking(); }, 1000);
+        });
+
+    </script>
+
+    <div id="divAlarmsBind">
+        <table id="tblAlarms" class="dataTable" style="width:100%; 
+            -moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;
+            user-select: none; -o-user-select: none; border-collapse:collapse; position:relative; margin:0">
+
+            <tbody id="bodyTblAlarms" data-bind="foreach: $root.alarm.alarmsPage">
+                <tr class="trAlarm" data-bind="style: { color: TextColor, backgroundColor: TextBgColor }, attr:{oncontextmenu: 'return false', name: 'trAlarmStatusID' + StatusID, id: 'trAlarm' + $index()}, contextMenu: menuTest($index)">
+                    <td>
+                        <table style="border-collapse:collapse; " class="dataTable">
+                            <tr>
+                                <td rowspan="3" style="height:6vh; font-size:0.7vw; width:2.3vw;user-select: none" data-bind="attr: { id: 'tdAlarmDate' + $index(), 'data-elapsed': Elapsed, 'data-blinked': 'false', 'data-devid': DeviceID, 'data-priorityid' : MultiAttribStatePriorityID, 'data-txtbgcolor': TextBgColor  }, style:{backgroundColor:colorLum(TextBgColor, -0.1)}, text: smallDate(StatusUpdate)"></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;font-size:0.8vw;" data-bind="style: { color: TextColor, backgroundColor: TextBgColor }">
+                                    <div data-bind="html: '&nbsp;' + DeviceName" style="vertical-align: middle;display:inline-block; margin-top:1vh"></div>
+                                    <div data-bind="style: { backgroundImage: deviceImg(IconId) }" style="vertical-align: middle;display:inline-block;background-repeat:no-repeat;background-position:50%;background-size:100%; width:1vw; height: 1.1vw; margin-top:0.7vh"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;font-size:0.8vw" data-bind="style: { color: TextColor, backgroundColor: TextBgColor }">
+                                    <div data-bind="html: MultiAttribName + ': <strong>' + MultiAttribStateName + '<strong>'" style="vertical-align: middle; display:inline-block; margin-top:-2vh"></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table style="width:100%; margin-bottom:1px; position:absolute; bottom:0;" data-bind="visible:showPaging">
+            <tr>
+                <td style="text-align: left;user-select: none"><img data-bind="style:{visibility: showPagePrev}, click:prevPage" src="img/BtnBack.png" /></td>
+                <td class="menuPages" data-bind="text:alarmPageNumber() + '/' + alarmPageCount()"></td>
+                <td style="text-align: right;user-select: none"><img data-bind="style:{visibility: showPageNext}, click:nextPage" src="img/BtnNext.png" /></td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="divNewTicket" style="display:none;left:35%;top:7%;" class="Window">
+        <div class="LabelWindowTitle" style="height:2vh;width:100%;text-align:right">
+            <img src="img/close.png" style="width:1vw;" onclick="hideTicketWindow();" />
+        </div>
+        <div id="divNewTicketForm" style="margin-top:-1.3vw"></div>
+    </div>
+
+</body>
+</html>

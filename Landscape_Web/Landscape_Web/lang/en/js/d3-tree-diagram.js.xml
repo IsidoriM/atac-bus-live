@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>d3-tree-diagram.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MODEL</Name>
+          <Text>Model:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SOURCE</Name>
+          <Text>Source:</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

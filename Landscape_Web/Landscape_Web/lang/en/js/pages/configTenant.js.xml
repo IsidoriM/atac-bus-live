@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configTenant.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PREVIEW</Name>
+          <Text>Preview</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No elements present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Select name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_IMG</Name>
+          <Text>Select image</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMG_ERROR</Name>
+          <Text>Image error</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMG_WIDTH</Name>
+          <Text>Image width</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMG_SIZE</Name>
+          <Text>Image size</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

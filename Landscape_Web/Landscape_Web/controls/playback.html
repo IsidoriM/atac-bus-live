@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        var _historyStatusID = null;
+        var _playbackViewModel;
+
+        function PlaybackViewModel() {
+            var self = this;
+            self.files = ko.observableArray([]);
+            self.StatusHistoryID = ko.observable();
+            self.StatusHistoryDate = ko.observable();
+            self.AttribID = ko.observable();
+            self.AttribName = ko.observable();
+            self.MultiAttribStateID = ko.observable();
+            self.MultiAttribStateName = ko.observable();
+            self.DeviceID = ko.observable();
+            self.DeviceName = ko.observable();
+            self.DeviceTypeID = ko.observable();
+            self.DeviceTypeName = ko.observable();
+            self.StatusHistoryProcessed = ko.observable();
+            self.StatePriorityColorBg = ko.observable();
+            self.StatePriorityColorText = ko.observable();
+
+            self.onPlaybackFileClick = function (data, event) {
+                var x = data;
+                $("#playbackPlayer")[0].src = "video/" + _historyStatusID + "/" + data.FileName;
+                $(".playbackTd").css("background-color", "");
+                $(event.target).css("background-color", "#b2fafa");
+            }
+
+            return self;
+        }
+
+        function initPlayback() {
+            _playbackViewModel = PlaybackViewModel();
+            ko.applyBindings({
+                playback: _playbackViewModel
+            }, $("#divPlayback")[0]);
+        }
+
+        function showPlayback(historyStatusID) {
+            _historyStatusID = historyStatusID;
+            updatePlayback();
+            loadPlaybackPosition();
+            $("#playbackPlayer")[0].src = "";
+            $("#divPlayback").draggable({
+                containment: "#tblMain",
+                stop: function () {
+                    savePlaybackPosition();
+                }
+            });
+        }
+
+        function loadPlaybackPosition() {
+            if (!$.cookie("divPlaybackLeft"))
+                return;
+
+            $("#divPlayback")[0].style.left = $.cookie("divPlaybackLeft");
+            $("#divPlayback")[0].style.top = $.cookie("divPlaybackTop");
+        }
+
+        function savePlaybackPosition() {
+            $.cookie("divPlaybackLeft", $("#divPlayback")[0].style.left);
+            $.cookie("divPlaybackTop", $("#divPlayback")[0].style.top);
+        }
+
+        function playbackInfoGet(result) {
+            if (result.Files.length == 0) {
+                bootbox.alert("§§PLAY/NOT_FOUND");
+                return;
+            }
+            $('#divPlayback')[0].style.visibility = "visible";
+            //workaround: object binding not working
+            _playbackViewModel.files(result.Files);
+            _playbackViewModel.StatusHistoryID(result.Info.StatusHistoryID);
+            _playbackViewModel.StatusHistoryDate(result.Info.StatusHistoryDate);
+            _playbackViewModel.AttribID(result.Info.AttribID);
+            _playbackViewModel.AttribName(result.Info.AttribName);
+            _playbackViewModel.MultiAttribStateID(result.Info.MultiAttribStateID);
+            _playbackViewModel.MultiAttribStateName(result.Info.MultiAttribStateName);
+            _playbackViewModel.DeviceID(result.Info.DeviceID);
+            _playbackViewModel.DeviceName(result.Info.DeviceName);
+            _playbackViewModel.DeviceTypeID(result.Info.DeviceTypeID);
+            _playbackViewModel.DeviceTypeName(result.Info.DeviceTypeName);
+            _playbackViewModel.StatusHistoryProcessed(result.Info.StatusHistoryProcessed);
+            _playbackViewModel.StatePriorityColorBg(result.Info.StatePriorityColorBg);
+            _playbackViewModel.StatePriorityColorText(result.Info.StatePriorityColorText);
+        }
+
+        function updatePlayback() {
+            _api("GetObj", "Playback", "PlaybackInfoGet", _historyStatusID, playbackInfoGet);
+        }
+
+        $(document).on('click', "#playbackClose", function () {
+            $('#divPlayback')[0].style.visibility = "hidden";
+            $("#playbackPlayer")[0].stop();
+            $("#playbackPlayer")[0].src = "";
+        });
+
+        $(document).ready(function () {
+            initPlayback();
+        });
+    </script>
+
+    <div id="divPlayback" style="overflow-y:hidden; position:absolute; height:27vw; top:25%; left:25%; visibility: hidden; z-index:9999; background-color:white; box-shadow:0vw 0vw 15vw rgba(0,0,0,1);">
+        <table>
+            <tr>
+                <td colspan="3" style="font-size:1vw; white-space:nowrap; text-align:center; height:1.5vw; cursor:default" data-bind="style: { color: StatePriorityColorText, backgroundColor: StatePriorityColorBg }">
+                    <img id="playbackClose" src="img/close.png" title="§§PLAY/CLOSE" style="width:0.8vw; float:right; margin-top: 0.3vw; margin-right:0.3vw" />
+                    <div style="width:100%" data-bind="html: '§§PLAY/ALARM' + StatusHistoryID() + '&nbsp;-&nbsp' + fullDate(StatusHistoryDate()) + '&nbsp-&nbsp' + DeviceName() + '&nbsp-&nbsp' + AttribName() + ': &nbsp;' + MultiAttribStateName()"></div>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align:top">
+                    <table class="dataTable" style="width:11vw;border-collapse:collapse" border="1">
+                        <thead style="text-transform: uppercase">
+                            <tr>
+                                <th style="height:2vw">
+                                    §§PLAY/TITLE
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                    <div style="overflow-y:auto; height:23.5vw">
+                        <table id="tblPlayback" class="dataTable" style="width:100%; position:relative" border="1">
+                            <tbody data-bind="foreach: files">
+                                <tr style="height:1vw" class="trAlarmTable">
+                                    <td class="playbackTd" style="font-size:1vw; color:black" data-bind="text: DeviceName, event: { click: onPlaybackFileClick }"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+                <td style="vertical-align:top">
+                    <video id="playbackPlayer" controls autoplay style="background-color:black; height:25vw; width:44vw">
+                        <source type="video/mp4" />
+                        §§PLAY/UNSUPPORTED
+                    </video>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

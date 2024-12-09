@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigStatePriorityColor.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Priority colors</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONDITION</Name>
+          <Text>Condition</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY</Name>
+          <Text>Priority</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM_STATE</Name>
+          <Text>Alarm state</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TXT_COLOR</Name>
+          <Text>Text color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BG_COLOR</Name>
+          <Text>Text background color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MARKER_COLOR</Name>
+          <Text>Marker color</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EXISTS</Name>
+          <Text>The configuration is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TYPE</Name>
+          <Text>Select the type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CONDITION</Name>
+          <Text>Select the condition</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PRIORITY</Name>
+          <Text>Select the priority</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Select the alarm status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>PRIORITY</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID_1</Name>
+          <Text>In maintenance</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_2</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_3</Name>
+          <Text>Offline</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_4</Name>
+          <Text>Failure</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_5</Name>
+          <Text>Relevant</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_6</Name>
+          <Text>Online</Text>
+        </LangLabel>
+      </Labels>
+      <Labels>
+        <LangLabel>
+          <Name>ID_7</Name>
+          <Text>OK</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+
+    <LangGroup>
+      <Name>ALARM_STATE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID_1</Name>
+          <Text>Active</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID_2</Name>
+          <Text>Taken</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID_3</Name>
+          <Text>Assigned</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID_4</Name>
+          <Text>Closed</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TYPES</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID_1</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID_2</Name>
+          <Text>Area</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>AREA</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID_1</Name>
+          <Text>If not alarmed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID_2</Name>
+          <Text>If alarmed</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    
+  </Groups>
+</LangFile>

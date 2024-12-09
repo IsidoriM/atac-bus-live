@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configProcedure.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>INSERT_ACTIONS</Name>
+          <Text>Per attivare la procedura è necessario inserire prima le azioni</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRESENT</Name>
+          <Text>Questa combinazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>E' stata superata la lunghezza massima del testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INSERT_NAME</Name>
+          <Text>Inserire il nome della procedura</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TYPE</Name>
+          <Text>Selezionare il tipo di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MODEL</Name>
+          <Text>Selezionare il modello di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEVICE</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Selezionare l'attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Selezionare lo stato</Text>
+        </LangLabel>
+
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EDIT</Name>
+          <Text>Modifica</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

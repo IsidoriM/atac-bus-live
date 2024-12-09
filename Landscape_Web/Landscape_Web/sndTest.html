@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <script type="text/javascript" src="js/soundjs-0.6.2.min.js"></script>
+</head>
+<body>
+
+    <script>
+        var i = 0;
+        createjs.Sound.registerSound("audio/alarm.mp3", "alarm");
+
+        setInterval(function () {
+            if (i == 10) {
+                createjs.Sound.removeSound("alarm");
+                createjs.Sound.registerSound("audio/alarm.mp3", "alarm");
+                i = 0;
+            }
+            createjs.Sound.play("alarm");
+            i++;
+        }, 6500);
+    </script>
+
+</body>
+</html>

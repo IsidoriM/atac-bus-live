@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configRule.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Inserire il nome della regola</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>Selezionare l'attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CONDITION</Name>
+          <Text>Selezionare la condizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Selezionare lo stato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_TEXT</Name>
+          <Text>Inserire il testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_INT</Name>
+          <Text>Inserire un valore intero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DECIMAL</Name>
+          <Text>Inserire un valore decimale</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ACTION</Name>
+          <Text>Selezionare il tipo di azione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Inserire un valore decimale</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Inserire un valore decimale</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_COMMAND</Name>
+          <Text>Inserire un valore decimale</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>EXIST_CONNECT</Name>
+			  <Text>Impossibile eliminare, prima cancellare tutte le condizioni e azioni collegate </Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+  </Groups>
+</LangFile>

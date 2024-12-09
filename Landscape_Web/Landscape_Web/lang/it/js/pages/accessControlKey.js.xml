@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlKey.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>CANCEL</Name>
+			<Text>Annulla</Text>
+		</LangLabel>
+      </Labels>
+    </LangGroup>
+	  <LangGroup>
+		  <Name>TBL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>MIFARE</Name>
+				  <Text></Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>LF</Name>
+				  <Text></Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+		  <LangLabel>
+			  <Name>NIC</Name>
+			  <Text>NIC/targa</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>WHITE_SPACE</Name>
+			  <Text> contiene uno o più spazi continuare?</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CODE</Name>
+			  <Text>Codice A</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CODE_LF</Name>
+			  <Text>PIN</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CONTINUE</Name>
+			  <Text>Continua</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CANCEL</Name>
+			  <Text>Cancella</Text>
+		  </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ACSBADGE_TYPE</Name>
+          <Text>Selezionare il tipo di chiave</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_CODE</Name>
+          <Text>Inserire il codice</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENTER_SN</Name>
+          <Text>Inserire il NIC</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_PRESENT_CODE</Name>
+          <Text>E' presente un'altra chiave con lo stesso codice</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_PRESENT_SN</Name>
+          <Text>E' presente un'altra chiave con lo stesso NIC</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>TIMEOUT</Name>
+			  <Text>l'iserimento è andato in timeout o un errore al server, contattare l'amministratore </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NUMBER_RANGE</Name>
+			  <Text>Numero di rige presenti nel csv è maggiore di 100</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SUCCESS</Name>
+			  <Text>Inserimento teminato con successo</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_ERROR</Name>
+			  <Text>Errore nel csv: riga {0}, nome colonna {1}, valore {2} </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_FORMAT</Name>
+			  <Text>File non compatibile controllare l'header inserito </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_TITLE</Name>
+			  <Text>ACQUISIZIONE CODICE</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WAIT</Name>
+			  <Text>Appoggiare il badge sul lettore ed attendere...</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_INVALID_CODE</Name>
+			  <Text>Errore di lettura: formato del codice non valido</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WRONG_CHARS</Name>
+			  <Text>Errore di lettura: il codice contiene caratteri non validi</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_WRONG_FORMAT</Name>
+			  <Text>Errore di lettura: formato del codice non valido</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>READER_BLUR</Name>
+			  <Text>Finestra del browser inattiva: cliccare in un punto qualsiasi di questa pagina</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

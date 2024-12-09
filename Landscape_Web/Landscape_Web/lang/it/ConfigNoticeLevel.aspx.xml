@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigNoticeLevel.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>LIVELLI NOTIFICA</Text>
+        </LangLabel>
+        <LangLabel>
+			<Name>NEW_LEVEL</Name>
+			<Text>NUOVO LIVELLO</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+			  <Name>LOCATIONS</Name>
+			  <Text>Ubicazioni abilitate</Text>
+		  </LangLabel>
+        <LangLabel>
+          <Name>NOTIFY</Name>
+          <Text>Notifiche</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+	<LangGroup>
+		<Name>GROUP</Name>
+		<Labels>
+			<LangLabel>
+				<Name>GROUP_NAME</Name>
+				<Text>GRUPPO</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>ACTIONS</Name>
+				<Text>AZIONI</Text>
+			</LangLabel>
+		</Labels>
+	</LangGroup>
+      
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+		<LangLabel>
+			<Name>ADD</Name>
+			<Text>Aggiungi gruppo di notifica</Text>
+		</LangLabel>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+      
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun gruppo di notifica associato</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>NO_GROUPS</Name>
+			<Text>TUTTE</Text>
+		</LangLabel>
+	  </Labels>
+    </LangGroup>
+  
+
+  </Groups>
+</LangFile>

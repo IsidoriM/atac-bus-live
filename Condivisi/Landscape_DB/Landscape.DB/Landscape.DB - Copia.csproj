@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ONE.DB</RootNamespace>
+    <AssemblyName>ONE.DB</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\ONE_Web\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\AlarmState_BLL.cs" />
+    <Compile Include="BLL\AlertAction_BLL.cs" />
+    <Compile Include="BLL\Alert_BLL.cs" />
+    <Compile Include="BLL\AreaDevice_BLL.cs" />
+    <Compile Include="BLL\Area_BLL.cs" />
+    <Compile Include="BLL\AttribAssign_BLL.cs" />
+    <Compile Include="BLL\Attrib_BLL.cs" />
+    <Compile Include="BLL\Auth_BLL.cs" />
+    <Compile Include="BLL\BLLBase.cs" />
+    <Compile Include="BLL\CommandType_BLL.cs" />
+    <Compile Include="BLL\Command_BLL.cs" />
+    <Compile Include="BLL\Config_BLL.cs" />
+    <Compile Include="BLL\DeviceBrand_BLL.cs" />
+    <Compile Include="BLL\DeviceModel_BLL.cs" />
+    <Compile Include="BLL\DeviceStatusIcon_BLL.cs" />
+    <Compile Include="BLL\DeviceType_BLL.cs" />
+    <Compile Include="BLL\Device_BLL.cs" />
+    <Compile Include="BLL\Emma_BLL.cs" />
+    <Compile Include="BLL\NotifyAction_BLL.cs" />
+    <Compile Include="BLL\NotifyLevel.cs" />
+    <Compile Include="BLL\NotifyLevelAllow_BLL.cs" />
+    <Compile Include="BLL\NotifyLevelSet_BLL.cs" />
+    <Compile Include="BLL\PageItem_BLL.cs" />
+    <Compile Include="BLL\Page_BLL.cs" />
+    <Compile Include="BLL\Playback_BLL.cs" />
+    <Compile Include="BLL\SkedAction_BLL.cs" />
+    <Compile Include="BLL\SkedJob_BLL.cs" />
+    <Compile Include="BLL\Sked_BLL.cs" />
+    <Compile Include="BLL\StatusAlert_BLL.cs" />
+    <Compile Include="BLL\StatValue_BLL.cs" />
+    <Compile Include="BLL\TAG_BLL.cs" />
+    <Compile Include="BLL\UserLog_BLL.cs" />
+    <Compile Include="BLL\File_BLL.cs" />
+    <Compile Include="BLL\Grant_BLL.cs" />
+    <Compile Include="BLL\Icon_BLL.cs" />
+    <Compile Include="BLL\Location_BLL.cs" />
+    <Compile Include="BLL\MultiAttribState_BLL.cs" />
+    <Compile Include="BLL\MultiAttrib_BLL.cs" />
+    <Compile Include="BLL\Plan_BLL.cs" />
+    <Compile Include="BLL\ProcedureLog_BLL.cs" />
+    <Compile Include="BLL\ProcedureStepLog_BLL.cs" />
+    <Compile Include="BLL\ProcedureStep_BLL.cs" />
+    <Compile Include="BLL\Role_BLL.cs" />
+    <Compile Include="BLL\RuleAction_BLL.cs" />
+    <Compile Include="BLL\RuleConditionType_BLL.cs" />
+    <Compile Include="BLL\RuleCondition_BLL.cs" />
+    <Compile Include="BLL\Rule_BLL.cs" />
+    <Compile Include="BLL\Site_BLL.cs" />
+    <Compile Include="BLL\StatePriorityColor_BLL.cs" />
+    <Compile Include="BLL\StatusHistoryStat_BLL.cs" />
+    <Compile Include="BLL\Status_BLL.cs" />
+    <Compile Include="BLL\TicketPriority_BLL.cs" />
+    <Compile Include="BLL\Procedure_BLL.cs" />
+    <Compile Include="BLL\TicketStatus_BLL.cs" />
+    <Compile Include="BLL\TicketUpdate_BLL.cs" />
+    <Compile Include="BLL\Ticket_BLL.cs" />
+    <Compile Include="BLL\TreeNode_BLL.cs" />
+    <Compile Include="BLL\UserSite_BLL.cs" />
+    <Compile Include="BLL\User_BLL.cs" />
+    <Compile Include="BLL\ValueType_BLL.cs" />
+    <Compile Include="DAL\AlarmState_DAL.cs" />
+    <Compile Include="DAL\AlertAction_DAL.cs" />
+    <Compile Include="DAL\Alert_DAL.cs" />
+    <Compile Include="DAL\AreaDevice_DAL.cs" />
+    <Compile Include="DAL\Area_DAL.cs" />
+    <Compile Include="DAL\Attrib_DAL.cs" />
+    <Compile Include="DAL\AttribAssign_DAL.cs" />
+    <Compile Include="DAL\Auth_DAL.cs" />
+    <Compile Include="DAL\CommandType_DAL.cs" />
+    <Compile Include="DAL\Command_DAL.cs" />
+    <Compile Include="DAL\Config_DAL.cs" />
+    <Compile Include="DAL\DALBase.cs" />
+    <Compile Include="DAL\DeviceModel_DAL.cs" />
+    <Compile Include="DAL\DeviceStatusIcon_DAL.cs" />
+    <Compile Include="DAL\DeviceType_DAL.cs" />
+    <Compile Include="DAL\Device_DAL.cs" />
+    <Compile Include="DAL\DeviceBrand_DAL.cs" />
+    <Compile Include="DAL\Emma_DAL.cs" />
+    <Compile Include="DAL\NotifyAction_DAL.cs" />
+    <Compile Include="DAL\NotifyLevelAllow_DAL.cs" />
+    <Compile Include="DAL\NotifyLevelSet_DAL.cs" />
+    <Compile Include="DAL\NotifyLevel_DAL.cs" />
+    <Compile Include="DAL\PageItem_DAL.cs" />
+    <Compile Include="DAL\Page_DAL.cs" />
+    <Compile Include="DAL\Playback_DAL.cs" />
+    <Compile Include="DAL\SkedAction_DAL.cs" />
+    <Compile Include="DAL\SkedJob_DAL.cs" />
+    <Compile Include="DAL\Sked_DAL.cs" />
+    <Compile Include="DAL\StatusAlert_DAL.cs" />
+    <Compile Include="DAL\StatValue_DAL.cs" />
+    <Compile Include="DAL\Tag_DAL.cs" />
+    <Compile Include="DAL\UserLog_DAL.cs" />
+    <Compile Include="DAL\File_DAL.cs" />
+    <Compile Include="DAL\Grant_DAL.cs" />
+    <Compile Include="DAL\Icon_DAL.cs" />
+    <Compile Include="DAL\Location_DAL.cs" />
+    <Compile Include="DAL\MultiAttrib_DAL.cs" />
+    <Compile Include="DAL\MultiAttribState_DAL.cs" />
+    <Compile Include="DAL\Plan_DAL.cs" />
+    <Compile Include="DAL\ProcedureLog_DAL.cs" />
+    <Compile Include="DAL\ProcedureStepLog_DAL.cs" />
+    <Compile Include="DAL\ProcedureStep_DAL.cs" />
+    <Compile Include="DAL\Role_DAL.cs" />
+    <Compile Include="DAL\RuleAction_DAL.cs" />
+    <Compile Include="DAL\RuleConditionType_DAL.cs" />
+    <Compile Include="DAL\RuleCondition_DAL.cs" />
+    <Compile Include="DAL\Rule_DAL.cs" />
+    <Compile Include="DAL\Site_DAL.cs" />
+    <Compile Include="DAL\StatePriority_DAL.cs" />
+    <Compile Include="DAL\StatePriorityColor_DAL.cs" />
+    <Compile Include="DAL\StaticData_DAL.cs" />
+    <Compile Include="DAL\StatusHistoryStat_DAL.cs" />
+    <Compile Include="DAL\Status_DAL.cs" />
+    <Compile Include="DAL\TicketPriority_DAL.cs" />
+    <Compile Include="DAL\Procedure_DAL.cs" />
+    <Compile Include="DAL\TicketStatus_DAL.cs" />
+    <Compile Include="DAL\TicketUpdate_DAL.cs" />
+    <Compile Include="DAL\Ticket_DAL.cs" />
+    <Compile Include="DAL\TreeNode_DAL.cs" />
+    <Compile Include="DAL\UserSite_DAL.cs" />
+    <Compile Include="DAL\User_DAL.cs" />
+    <Compile Include="DAL\ValueType_DAL.cs" />
+    <Compile Include="DML\AlertAction_DML.cs" />
+    <Compile Include="DML\Alert_DML.cs" />
+    <Compile Include="DML\AttribAssignDeviceModel_DML.cs" />
+    <Compile Include="DML\CameraFrame_DML.cs" />
+    <Compile Include="DML\CommandResult_DML.cs" />
+    <Compile Include="DML\Config_DML.cs" />
+    <Compile Include="DML\Email_DML.cs" />
+    <Compile Include="DML\EmmaAlarm_DML.cs" />
+    <Compile Include="DML\EmmaEvent_DML.cs" />
+    <Compile Include="DML\EmmaSite_DML.cs" />
+    <Compile Include="DML\EmmaStatusInfo_DML.cs" />
+    <Compile Include="DML\File_DML.cs" />
+    <Compile Include="DML\LocationInfo_DML.cs" />
+    <Compile Include="DML\NotifyActionLevelParam_DML.cs" />
+    <Compile Include="DML\NotifyAction_DML.cs" />
+    <Compile Include="DML\NotifyLevelAllowDevice_DML.cs" />
+    <Compile Include="DML\NotifyLevelAllow_DML.cs" />
+    <Compile Include="DML\NotifyLevelInfo_DML.cs" />
+    <Compile Include="DML\NotifyLevelSet_DML.cs" />
+    <Compile Include="DML\NotifyLevel_DML.cs" />
+    <Compile Include="DML\PageItem_DML.cs" />
+    <Compile Include="DML\Page_DML.cs" />
+    <Compile Include="DML\ProcedureLog_DML.cs" />
+    <Compile Include="DML\ProcedureStepLog_DML.cs" />
+    <Compile Include="DML\ProcedureStep_DML.cs" />
+    <Compile Include="DML\RuleAction_DML.cs" />
+    <Compile Include="DML\RuleCondition_DML.cs" />
+    <Compile Include="DML\RuleContitionType_DML.cs" />
+    <Compile Include="DML\Rule_DML.cs" />
+    <Compile Include="DML\SiteInfo_DML.cs" />
+    <Compile Include="DML\SkedAction_DML.cs" />
+    <Compile Include="DML\SkedCloneDay_DML.cs" />
+    <Compile Include="DML\SkedJob_DML.cs" />
+    <Compile Include="DML\SkedCurrentAction_DML.cs" />
+    <Compile Include="DML\Sked_DML.cs" />
+    <Compile Include="DML\StatusAlarmNotifyLevel_DML.cs" />
+    <Compile Include="DML\StatusAlarmNotifyLevelParam_DML.cs" />
+    <Compile Include="DML\StatusAlarmParam_DML.cs" />
+    <Compile Include="DML\StatusAlarm_DML.cs" />
+    <Compile Include="DML\StatusAlert_DML.cs" />
+    <Compile Include="DML\StatusAttribParam_DML.cs" />
+    <Compile Include="DML\StatusAttrib_DML.cs" />
+    <Compile Include="DML\StatusDeviceParam_DML.cs" />
+    <Compile Include="DML\StatusDevice_DML.cs" />
+    <Compile Include="DML\StatusHistoryParam_DML.cs" />
+    <Compile Include="DML\StatusHistoryStatList_DML.cs" />
+    <Compile Include="DML\StatusHistoryStatListParam_DML.cs" />
+    <Compile Include="DML\StatusHistoryStatParam_DML.cs" />
+    <Compile Include="DML\StatusHistoryStatResult_DML.cs" />
+    <Compile Include="DML\StatusHistoryStat_DML.cs" />
+    <Compile Include="DML\StatusHistory_DML.cs" />
+    <Compile Include="DML\StatusUpdParams_DML.cs" />
+    <Compile Include="DML\StatValueParams_DML.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DML\StatValueResult_DML.cs" />
+    <Compile Include="DML\Tag_DML.cs" />
+    <Compile Include="DML\AlarmState_DML.cs" />
+    <Compile Include="DML\AreaDevice_DML.cs" />
+    <Compile Include="DML\Area_DML.cs" />
+    <Compile Include="DML\AttribAssign_DML.cs" />
+    <Compile Include="DML\Attrib_DML.cs" />
+    <Compile Include="DML\Auth_DML.cs" />
+    <Compile Include="DML\Command_DML.cs" />
+    <Compile Include="DML\CommandType_DML.cs" />
+    <Compile Include="DML\DataType_DML.cs" />
+    <Compile Include="DML\DeviceClass_DML.cs" />
+    <Compile Include="DML\DeviceModel_DML.cs" />
+    <Compile Include="DML\DeviceStatusIcon_DML.cs" />
+    <Compile Include="DML\DeviceType_DML.cs" />
+    <Compile Include="DML\Device_DML.cs" />
+    <Compile Include="DML\DeviceBrand_DML.cs" />
+    <Compile Include="DML\Grant_DML.cs" />
+    <Compile Include="DML\Icon_DML.cs" />
+    <Compile Include="DML\Location_DML.cs" />
+    <Compile Include="DML\MultiAttrib_DML.cs" />
+    <Compile Include="DML\MultiAttribState_DML.cs" />
+    <Compile Include="DML\Plan_DML.cs" />
+    <Compile Include="DML\Role_DML.cs" />
+    <Compile Include="DML\SIte_DML.cs" />
+    <Compile Include="DML\StatePriority_DML.cs" />
+    <Compile Include="DML\StatePriorityColor_DML.cs" />
+    <Compile Include="DML\TicketPriority_DML.cs" />
+    <Compile Include="DML\Procedure_DML.cs" />
+    <Compile Include="DML\TicketStatus_DML.cs" />
+    <Compile Include="DML\TicketUpdate_DML.cs" />
+    <Compile Include="DML\Ticket_DML.cs" />
+    <Compile Include="DML\TreeNode_DML.cs" />
+    <Compile Include="DML\UserLogGetParams.cs" />
+    <Compile Include="DML\UserLog_DML.cs" />
+    <Compile Include="DML\User_DML.cs" />
+    <Compile Include="DML\UserSite_DML.cs" />
+    <Compile Include="DML\ValueType_DML.cs" />
+    <Compile Include="DML\PlaybackInfo_DML.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utility\Utility.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Questo progetto fa riferimento a pacchetti NuGet che non sono presenti in questo computer. Abilitare lo strumento di ripristino dei pacchetti NuGet per scaricarli. Per altre informazioni, vedere http://go.microsoft.com/fwlink/?LinkID=322105. Il file mancante è {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

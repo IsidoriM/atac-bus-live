@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ticketForm.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>INFO</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Info</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>TICKET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROC</Name>
+          <Text>The ticket requires a procedure to be followed</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>*new*</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CURRENT</Name>
+          <Text>Current</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Creation date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OWNER</Name>
+          <Text>Owner</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGNED</Name>
+          <Text>Recipient</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY</Name>
+          <Text>Priority</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_CONTINUE</Name>
+          <Text>Continue >></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Text</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create the ticket</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PROC</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Procedure</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ATTACH</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Files</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No files included</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FILE</Name>
+          <Text>File</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FILENAME</Name>
+          <Text>File name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Description</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PATH</Name>
+          <Text>Path</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>LOG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Log</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Select the ticket status</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE_ACTIONS</Name>
+          <Text>TO CLOSE THE TICKET, PERFORM ALL THE ACTIONS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_TYPE</Name>
+          <Text>Select the device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PRIORITY</Name>
+          <Text>Select the ticket priority</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MODEL</Name>
+          <Text>Select the device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEVICE</Name>
+          <Text>Select the device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Select the attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ALARM</Name>
+          <Text>Select the alarm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ASSIGN</Name>
+          <Text>The 'Assigned' status requires a recipient</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INSERT_COMMENT</Name>
+          <Text>Enter a comment related to the CLOSING of the ticket (optional)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>The text length can not exceed 255 characters.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TICKET_CREATED</Name>
+          <Text>TICKET HAS BEEN CREATED.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TICKET_CREATED_INFO</Name>
+          <Text>TO MANAGE IT ACCESS THE TICKET FUNCTIONALITY FROM THE HIGH MENU.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>STATE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>State</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CURRENT</Name>
+          <Text>Current</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    
+  </Groups>
+</LangFile>

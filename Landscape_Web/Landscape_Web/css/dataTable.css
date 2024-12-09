@@ -1,0 +1,127 @@
+﻿/*
+    http://www.csstablegenerator.com/
+
+    replace:    "tr:first-child td " with "thead th"
+                "tr:first-child:hover td" with "thead:hover th"
+                "tr:first-child" with "thead"
+*/
+
+table.dataTable tr.dataTableSelectedRow {
+    border: 1px solid white;
+}
+
+.dataTable {
+    cursor:default;
+	margin:0px;padding:0px;
+	width:100%;
+	/*border:1px solid #000000;*/
+	
+	-moz-border-radius-bottomleft:0px;
+	-webkit-border-bottom-left-radius:0px;
+	border-bottom-left-radius:0px;
+	
+	-moz-border-radius-bottomright:0px;
+	-webkit-border-bottom-right-radius:0px;
+	border-bottom-right-radius:0px;
+	
+	-moz-border-radius-topright:0px;
+	-webkit-border-top-right-radius:0px;
+	border-top-right-radius:0px;
+	
+	-moz-border-radius-topleft:0px;
+	-webkit-border-top-left-radius:0px;
+	border-top-left-radius:0px;
+
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -o-user-select: none;
+
+}.dataTable table{
+    border-collapse: collapse;
+        border-spacing: 0;
+	width:100%;
+	height:100%;
+	margin:0px;padding:0px;
+}.dataTable tr:last-child td:last-child {
+	-moz-border-radius-bottomright:0px;
+	-webkit-border-bottom-right-radius:0px;
+	border-bottom-right-radius:0px;
+}
+.dataTable table thead th:first-child {
+	-moz-border-radius-topleft:0px;
+	-webkit-border-top-left-radius:0px;
+	border-top-left-radius:0px;
+}
+.dataTable table thead th:last-child {
+	-moz-border-radius-topright:0px;
+	-webkit-border-top-right-radius:0px;
+	border-top-right-radius:0px;
+}.dataTable tr:last-child td:first-child{
+	-moz-border-radius-bottomleft:0px;
+	-webkit-border-bottom-left-radius:0px;
+	border-bottom-left-radius:0px;
+}.dataTable tr:hover td{
+	
+}
+    .dataTable tr:nth-child(odd) {
+        /*RDD*/
+        background-color: rgba(255,255,255,0.05)
+        /*background-color: #f5f5f5;*/
+    }
+    .dataTable tr:nth-child(even) {
+        /*RDD*/
+        /*background-color: #BDCEE2;*/
+        /*background-color: #ffffff;*/
+    }
+
+    .dataTable td {
+        color: white;
+        vertical-align: middle;
+        /*border:1px solid #000000;*/
+        border-width: 0px 1px 1px 0px;
+        text-align: center;
+        /*padding:2px;*/
+        font-size: 0.9vw;
+        font-family: One;
+        font-weight: normal;
+        /*color:#000000;*/
+    }
+
+.dataTable tr:last-child td{
+	border-width:0px 1px 0px 0px;
+}.dataTable tr td:last-child{
+	border-width:0px 0px 1px 0px;
+}.dataTable tr:last-child td:last-child{
+	border-width:0px 0px 0px 0px;
+}
+.dataTable thead th{
+    /*background:-o-linear-gradient(bottom, #2c2c2c 5%, #2c2c2c 100%);	background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #2c2c2c), color-stop(1, #2c2c2c) );
+	background:-moz-linear-gradient( center top, #2c2c2c 5%, #2c2c2c 100% );
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr="#2c2c2c", endColorstr="#2c2c2c");	background: -o-linear-gradient(top,#2c2c2c,2c2c2c);*/
+
+	background-color:#2c2c2c;
+	border:0px solid #000000;
+	text-align:center;
+	/*border-width:0px 0px 1px 1px;*/
+	font-size:0.9vw;
+	font-family:One;
+	font-weight:normal;
+	color:#ffffff;
+    height:2vw;
+    text-transform: uppercase;
+}
+.dataTable thead:hover th{
+	background:-o-linear-gradient(bottom, #2c2c2c 5%, #2c2c2c 100%);	background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #2c2c2c), color-stop(1, #2c2c2c) );
+	background:-moz-linear-gradient( center top, #2c2c2c 5%, #2c2c2c 100% );
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr="#2c2c2c", endColorstr="#2c2c2c");	background: -o-linear-gradient(top,#2c2c2c,2c2c2c);
+
+	background-color:#2c2c2c;
+}
+.dataTable thead th:first-child{
+	/*border-width:0px 0px 1px 0px;*/
+}
+.dataTable thead th:last-child{
+	/*border-width:0px 0px 1px 1px;*/
+}

@@ -1,0 +1,216 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.DML;
+
+namespace Landscape.DB.DAL
+{
+    public class Site_DAL : DALBase
+    {
+        public Site_DAL()
+        {
+        }
+
+        public SqlDataReader SiteGet(int UserID, int TenantID, int SiteID, int PageNumber, int PageSize, String SiteName)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteGet";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
+                oComm.Parameters.Add("@SiteName", SqlDbType.VarChar).Value = SiteName;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader SiteUserGet(int UserID)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteUserGet";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader SiteInfoGet(int UserID, int TenantID, int SiteID)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteInfoGet";
+                oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public int SiteUpd(Site Item)
+        {
+            DataRow row;
+            SqlCommand oComm = null;
+            var table = new DataTable();
+            table.Columns.Add("Value", typeof(int));
+
+            oComm = new SqlCommand();
+            oComm.Connection = DAL_Conn;
+            oComm.CommandType = System.Data.CommandType.StoredProcedure;
+            oComm.CommandText = "SiteUpd";
+
+            oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = Item.SiteID;
+            oComm.Parameters.Add("@SiteName", SqlDbType.VarChar).Value = Item.SiteName;
+            oComm.Parameters.Add("@SiteDescr", SqlDbType.VarChar).Value = Item.SiteDescr;
+            oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
+            oComm.Parameters.Add("@SiteLongitude", SqlDbType.Float).Value = Item.SiteLongitude;
+
+            if (Item.SiteImgIconID>0)
+                oComm.Parameters.Add("@SiteImgIconID", SqlDbType.Int).Value = Item.SiteImgIconID;
+
+            if (Item.SiteCityID > 0)
+                oComm.Parameters.Add("@SiteCityID", SqlDbType.Int).Value = Item.SiteCityID;
+
+            foreach (int t in Item.SiteTenants)
+            {
+                row = table.NewRow();
+                row["Value"] = t;
+                table.Rows.Add(row);
+            }
+
+            var parameter = oComm.CreateParameter();
+            parameter.TypeName = "Table_INT";
+            parameter.Value = table;
+            parameter.ParameterName = "@Tenants";
+            oComm.Parameters.Add(parameter);
+
+            SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
+            oParamOutput.Direction = ParameterDirection.Output;
+            oComm.Parameters.Add(oParamOutput);
+
+            oComm.Transaction = DAL_Tran;
+
+            try
+            {
+                oComm.ExecuteNonQuery();
+                return int.Parse(oParamOutput.Value.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public int SitePositionUpd(Site Item)
+        {
+            SqlCommand oComm = null;
+
+            oComm = new SqlCommand();
+            oComm.Connection = DAL_Conn;
+            oComm.CommandType = System.Data.CommandType.StoredProcedure;
+            oComm.CommandText = "SitePositionUpd";
+
+            oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = Item.SiteID;
+            oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
+            oComm.Parameters.Add("@SiteLongitude", SqlDbType.Float).Value = Item.SiteLongitude;
+
+            SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
+            oParamOutput.Direction = ParameterDirection.Output;
+            oComm.Parameters.Add(oParamOutput);
+
+            oComm.Transaction = DAL_Tran;
+
+            try
+            {
+                oComm.ExecuteNonQuery();
+                return int.Parse(oParamOutput.Value.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader SiteTenantGet(int SiteID)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteTenantGet";
+                oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public int SiteDel(int SiteID)
+        {
+            SqlCommand oComm = null;
+            oComm = new SqlCommand();
+            oComm.Connection = DAL_Conn;
+            oComm.CommandType = System.Data.CommandType.StoredProcedure;
+            oComm.CommandText = "SiteDel";
+            oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
+
+            SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
+            oParamOutput.Direction = ParameterDirection.Output;
+            oComm.Parameters.Add(oParamOutput);
+
+            oComm.Transaction = DAL_Tran;
+
+            try
+            {
+                oComm.ExecuteNonQuery();
+                return int.Parse(oParamOutput.Value.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+}

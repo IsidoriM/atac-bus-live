@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>AlarmsLog.aspx</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>FILTER</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>ARCHIVIO ALLARMI</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>DATE_START</Name>
+					<Text>Data inizio</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATE_END</Name>
+					<Text>Data fine</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Non presente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITE</Name>
+					<Text>Sito</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Tenant</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LOCATION</Name>
+					<Text>Ubicazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEV_TYPE</Name>
+					<Text>Tipo dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEV_MODEL</Name>
+					<Text>Modello dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE</Name>
+					<Text>Dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ATTRIB</Name>
+					<Text>Attributo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PRIORITY</Name>
+					<Text>Priorità min.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ALARM</Name>
+					<Text>Allarme</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>STATE_MIN</Name>
+					<Text>Stato min.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CLASS</Name>
+					<Text>Classificazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>UPDATE</Name>
+					<Text>Aggiorna</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_PDF</Name>
+					<Text>Esporta in formato PDF</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_CSV</Name>
+					<Text>Esporta in formato Csv</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_XLS</Name>
+					<Text>Esporta in formato Xls</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>DATE</Name>
+					<Text>Data</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE</Name>
+					<Text>Dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USER</Name>
+					<Text>Utente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ALARM</Name>
+					<Text>Allarme</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>STATE</Name>
+					<Text>Stato</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TYPE</Name>
+					<Text>Tipo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITE</Name>
+					<Text>Sito</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LOCATION</Name>
+					<Text>Ubicazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CLASS</Name>
+					<Text>Classificazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_EXERNAL</Name>
+					<Text>Riscontro Esterno </Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_USER</Name>
+					<Text>Utente </Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_USER_DATE</Name>
+					<Text>Data riscontro</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>PDF</Name>
+			<Labels>
+				<LangLabel>
+					<Name>COUNT</Name>
+					<Text>Numero allarmi</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PARAMS</Name>
+					<Text>PARAMETRI DI RICERCA</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Archivio Allarmi</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATE</Name>
+					<Text>Data</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE</Name>
+					<Text>Dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USER</Name>
+					<Text>Utente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ALARM</Name>
+					<Text>Allarme</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>STATE</Name>
+					<Text>Stato</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE_TYPE</Name>
+					<Text>Tipo dispositivo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITE</Name>
+					<Text>Sito</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LOCATION</Name>
+					<Text>Ubicazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CLASS</Name>
+					<Text>Classificazione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_EXERNAL</Name>
+					<Text>Riscontro Esterno </Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_USER</Name>
+					<Text>Utente </Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FEEDBACK_USER_DATE</Name>
+					<Text>Data riscontro</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ALL_CLASS</Name>
+					<Text>Seleziona tutte</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+	</Groups>
+</LangFile>

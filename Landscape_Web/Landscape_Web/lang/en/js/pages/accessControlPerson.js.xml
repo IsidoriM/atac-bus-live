@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlPerson.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_TIME_ERROR</Name>
+          <Text>The End Hour must be between 00:00 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_ERROR</Name>
+          <Text>The End Date must be in the dd/mm/yyyy format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_TIME_ERROR</Name>
+          <Text>The Start Hour must be between 00:00 and 23:59</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_ERROR</Name>
+          <Text>The Start Date must be in the dd/mm/yyyy format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>END_DATE_COMPL_ERROR</Name>
+          <Text>The End Date and Time must be completed or empty</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>START_DATE_COMPL_ERROR</Name>
+          <Text>The Start Date and Time must be completed or empty</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_END_ERROR</Name>
+          <Text>The End Date must be greater than the Start Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BIRTH_DATE_ERROR</Name>
+          <Text>The Birth Date must be in the dd/mm/yyyy format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REVAL_ERROR</Name>
+          <Text>The revalidation must be expressed in number of hours</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_BADGE</Name>
+          <Text>Select at least one Key</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_BADGE</Name>
+          <Text>Empty badge</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_CATEGORY</Name>
+          <Text>Select at least one Category</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_CATEGORY</Name>
+          <Text>Empty category</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ZONE</Name>
+          <Text>Select at least one Zone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOT_ZONE</Name>
+          <Text>Empty zone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COD_FISCALE_ERROR</Name>
+          <Text>The Fiscal code format is incorrect</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COD_FISCALE_PRESENT</Name>
+          <Text>The Fiscal code is used with another person</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>TIMEOUT</Name>
+			  <Text> timeout or error server , contact administrator </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NUMBER_RANGE</Name>
+			  <Text>Error number row > 100</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SUCCESS</Name>
+			  <Text>Entry completed successfully</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_ERROR</Name>
+			  <Text>Error in csv: row {0}, name column {1}, value {2} </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CSV_FORMAT</Name>
+			  <Text>Not Compatible File  </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TIME_SUCESS</Name>
+			  <Text>please wait 1 minute \n order to complete the procedure of assigning \n credentials to the system </Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CAT_DATE_FROM</Name>
+          <Text>Validate from</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CAT_DATE_TO</Name>
+          <Text>to</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CAT_VAL_ALWAYS</Name>
+          <Text>Always</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

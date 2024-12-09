@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+    <script type="text/javascript">
+
+        var camView = (function cameraView(self, $) {
+
+            var camViewIndex = -1;
+            var selectedCamDeviceID = 0;
+            var lastFrameRequestTime = 0;
+            var lastFrameReceivedTime = 0;
+            var lastFrameLatency = 0;
+            var frameMaxLatency = 400;
+            var camAutoCurrentMode = 2;
+            var camGetFrameEnabled = true;
+            var frameLatencyMax = 0;
+            var frameLatency = [];
+            var frameLatencyCount = 2;
+            var enableAdaptive = true;
+            var camFullScreenEnabled = false;
+            var camWindowWidth = 518*1.3;
+            var camWindowHeight = 340*1.3;
+            var camWindowLeft = 32;
+            var camWindowTop = 20;
+            var commandTimer = null;
+            var frameTimer = null
+            var verticalOffset = 3;
+            var horizontalOffset = 1;
+            var camPrevLeft = null;
+            var camPrevTop = null;
+            var camPrevHeight = null;
+            var camPrevWidth = null;
+            var camFrameRequestTimeoutTimer = null;
+            var camUrl;
+            var attribIDiPAddress = 1;
+            var attribIDUsername = -3;
+            var attribIDPassword = -5;
+
+            var camViewMode = [
+                { scale: 0, quality: 0 },
+                { scale: 3, quality: 50 },
+                { scale: 2, quality: 20 },
+                { scale: 2, quality: 80 },
+                { scale: 1, quality: 30 },
+                { scale: 1, quality: 70 }
+            ];
+
+            function getLastFrameLatency() {
+                return (+new Date()) - lastFrameRequestTime;
+            }
+
+            function camSetFrame(imgSrc) {
+
+                if (!$("[name = 'divCamView']") || !$("[name = 'divCamView']")[camViewIndex])
+                    return;
+
+                $("[name = 'divCamView']")[camViewIndex].style.backgroundImage = "url(data:image;base64," + imgSrc + ")";
+            }
+
+            function camFrameGet(result) {
+
+                if (!result)
+                    $.alert(msgDataUpdateError);
+
+                clearTimeout(camFrameRequestTimeoutTimer);
+
+                if (result.CameraFrameErrorCode == CamViewErrOutdated) {
+                    $("[name = 'divCamViewLoader']")[camViewIndex].style.visibility = "visible";
+                }
+                else if (result.CameraFrameErrorCode == CamViewErrParams) {
+
+                    $("[name = 'divCamViewInfo']")[camViewIndex].innerHTML = msgCamViewErrParams;
+                    $("[name = 'divCamViewLoader']")[camViewIndex].style.visibility = "collapse";
+                    clearInterval(commandTimer);
+                    clearInterval(frameTimer);
+                }
+                else if (result.CameraFrameErrorCode > 0) {
+
+                    switch (result.CameraFrameErrorCode) {
+                        case CamViewErrOffline: errMsg = msgCamViewErrOffline; break;
+                        case CamViewErrInvalidUrl: errMsg = msgCamViewErrInvalidUrl; break;
+                        case CamViewErrDenied: errMsg = msgCamViewErrDenied; break;
+                        case CamViewErrGeneric: errMsg = msgCamViewErrGeneric; break;
+                        default: errMsg = msgDataUpdateError;
+                    }
+
+                    $("[name = 'divCamViewInfo']")[camViewIndex].innerHTML = errMsg;
+                    $("[name = 'divCamView']")[camViewIndex].style.backgroundImage = "none";
+                    $("[name = 'tdCamViewBand']")[camViewIndex].innerHTML = "";
+                    $("[name = 'divCamViewLoader']")[camViewIndex].style.visibility = "collapse";
+                }
+                else if (result.CameraFrames && result.CameraFrames.length > 0) {
+
+                    lastFrameLatency = getLastFrameLatency();
+
+                    if (frameLatency.length >= frameLatencyCount && enableAdaptive) {
+
+                        frameLatencyMax = 0;
+                        for (i = 0; i < frameLatency.length; i++)
+                            frameLatencyMax = frameLatency[i] > frameLatencyMax ? frameLatency[i] : frameLatencyMax;
+
+                        if ($("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex == 0 &&
+                            frameLatencyMax <= frameMaxLatency) {
+                            camAutoCurrentMode = camAutoCurrentMode + 1 > 5 ? camAutoCurrentMode : camAutoCurrentMode + 1;
+                        }
+
+                        frameLatency = [];
+                    }
+                    else {
+                        frameLatency[frameLatency.length] = lastFrameLatency;
+                    }
+
+                    $("[name = 'divCamViewInfo']")[camViewIndex].innerHTML = "";
+                    $("[name = 'divCamViewLoader']")[camViewIndex].style.visibility = "collapse";
+
+                    var resultSize = 0;
+                    for (i = 0; i < result.CameraFrames.length; i++) {
+                        setTimeout(camSetFrame,
+                            (result.CameraFrameDurationMs / result.CameraFrames.length) * i,
+                            result.CameraFrames[i]);
+                        resultSize += result.CameraFrames[i].length;
+                    }
+
+                    $("[name = 'tdCamViewBand']")[camViewIndex].innerHTML = (resultSize / 1000).toFixed(2) + " kB/s&nbsp&nbsp&nbsp" +
+                        result.CameraFrames.length + " FPS" + "&nbsp&nbsp&nbsp" +
+                        result.CameraFrameWidth + "x" +
+                        result.CameraFrameHeight;
+                }
+
+                camGetFrameEnabled = true;
+            }
+
+            function camFrameRequestTimeout(frameRequestTime) {
+
+                if (!$("[name = 'ddlCamViewQuality']"))
+                    return;
+
+                $("[name = 'divCamViewLoader']")[camViewIndex].style.visibility = "visible";
+
+                if ($("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex == 0 &&
+                    !camGetFrameEnabled && enableAdaptive) {
+                    camAutoCurrentMode = camAutoCurrentMode - 1 < 1 ? camAutoCurrentMode : camAutoCurrentMode - 1;
+                    enableAdaptive = false;
+                }
+            }
+
+            function getCameraFrame() {
+
+                if (!selectedCamDeviceID ||
+                    $("[name = 'divCamWindow']")[camViewIndex].style.display == "none" ||
+                    !camGetFrameEnabled)
+                    return;
+
+                if ($("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex == 0)
+                    camMode = camViewMode[camAutoCurrentMode];
+                else
+                    camMode = camViewMode[$("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex];
+
+                lastFrameRequestTime = +new Date();
+                camGetFrameEnabled = false;
+
+                camFrameRequestTimeoutTimer = setTimeout(camFrameRequestTimeout,
+                    frameMaxLatency,
+                    lastFrameRequestTime);
+
+                lastFrameRequest = _api("GetObj",
+                    "Streaming", "GetCameraFrame",
+                    selectedCamDeviceID + "/" +
+                    camMode.scale + "/" +
+                    camMode.quality,
+                    camFrameGet);
+            }
+
+            function cmdStreamSent(result) {
+                // if (result.CommandID < 1)
+                //    $.alert(msgSendCommandError);
+            }
+
+            //$(document).ready(function () {
+            //    camViewIndex = _camViewCount;
+            //    if (!locationStatus || !_selectedCamDeviceID)
+            //        return;
+
+            //    deviceName = locationStatus.filter(function (x) {
+            //        return x.DeviceID == _selectedCamDeviceID
+            //    })[0].DeviceName;
+
+            //    camUrl = locationStatusAttribs.filter(function (x) { return x.DeviceID == _selectedCamDeviceID && x.AttribID == attribIDiPAddress });
+
+            //    if (camUrl.length > 0) {
+                    
+            //        _api("GetListObj", "Status", "StatusAttribGet", {
+            //            DeviceID: _selectedCamDeviceID
+            //        }, function (result) {
+
+            //            var auth = "";
+            //            var user = result.filter(function (x) { return x.AttribID == attribIDUsername });
+            //            var pwd = result.filter(function (x) { return x.AttribID == attribIDPassword });
+
+            //            if (user.length > 0 && pwd.length > 0)
+            //                auth = user[0].StatusValueVarchar + ":" + pwd[0].StatusValueVarchar + "@";
+
+            //            camUrl = "http://" + auth + camUrl[0].StatusValueVarchar;
+            //        });
+            //    }
+            //    else {
+            //        camUrl = null;
+            //        $("[name = 'imgConfig']")[camViewIndex].innerHTML = "";
+            //    }
+
+            //    start(_selectedCamDeviceID, deviceName);
+            //});
+
+            //versione modificata per funzionare anche al difuori di ViewLocation.aspx (es. dalla cartografia iniziale)
+
+            $(document).ready(function () {
+                camViewIndex = _camViewCount;
+                if (!_selectedCamDeviceID)
+                    return;
+
+                _api("GetListObj", "Status", "StatusAttribGet", {
+                    DeviceID: _selectedCamDeviceID
+                }, function (result) {
+
+                    camUrl = null;
+                    deviceName = result[0].DeviceName + " " + _camAlarmTitle;
+                    start(_selectedCamDeviceID, deviceName);
+
+                });
+            });
+
+
+            function start(camDeviceID, deviceName) {
+                commandTimer = setInterval(function () { updateStreamCommand(); }, 3000);
+                frameTimer = setInterval(function () { getCameraFrame(); }, 1000);
+                selectedCamDeviceID = camDeviceID;
+                camWindowTop += verticalOffset * _camViewActiveCount;
+                camWindowLeft += horizontalOffset * _camViewActiveCount;
+                $("[name = 'tdCamViewTitle']")[camViewIndex].innerHTML = deviceName;
+                $("[name = 'divCamViewInfo']")[camViewIndex].innerHTML = msgCamViewConnecting;
+                updateStreamCommand();
+                showCamWindow();
+            };
+
+            function updateStreamCommand() {
+                if (!selectedCamDeviceID || $("[name = 'divCamWindow']")[camViewIndex].style.display == "none")
+                    return;
+
+                _api("GetObjObj", "Command", "CommandAdd", {
+                    CommandTypeID: streamingCommandTypeID,
+                    CommandDeviceID: selectedCamDeviceID
+                }, cmdStreamSent);
+            };
+
+            function showCamWindow() {
+                if (typeof hideAllPopOver != "undefined")
+                    hideAllPopOver();
+
+                $("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex = 0;
+                updateAutoMode();
+                camSetFrame("none");
+
+                $("[name = 'divCamWindow']")[camViewIndex].style.display = "block";
+
+                $("[name = 'divCamWindow']").draggable({
+                    stop: function () {
+                        camSavePrevPosition();
+                    }
+                });
+                $("[name = 'divCamWindow']").resizable({
+                    aspectRatio: camWindowWidth / camWindowHeight,
+                    minWidth: 400,
+                    maxWidth: 1000,
+                    stop: function () {
+                        camSavePrevPosition();
+                    }
+                });
+                //FG imposto fullscreen solo su pagine esterne
+                var url = window.location.href;
+                var isFullscreen = false;
+                if (url.indexOf("CameraViewLiteExt.aspx") != -1) isFullscreen = true;
+                camFullScreen(isFullscreen);
+            };
+
+            function hideCamWindow() {
+
+                //rimuovo
+                if (_viewingCamDeviceID.indexOf(selectedCamDeviceID) > -1) {
+                    _viewingCamDeviceID.splice( _viewingCamDeviceID.indexOf(selectedCamDeviceID),1)
+                }
+                
+                $("[name = 'divCamWindow']")[camViewIndex].style.display = "none";
+                if (camFullScreenEnabled) screenfull.toggle();
+                clearInterval(commandTimer);
+                clearInterval(frameTimer);
+                _camViewActiveCount--;
+                // $("#divContainerCamView" + camViewIndex)[0].innerHTML = "";
+            }
+
+            function updateAutoMode() {
+                if ($("[name = 'ddlCamViewQuality']")[camViewIndex].selectedIndex == 0) {
+                    camAutoCurrentMode = 2;
+                    enableAdaptive = true;
+                    frameLatency = [];
+                }
+                else {
+                    enableAdaptive = false;
+                }
+            }
+
+            $(document).on('dblclick', "[name = 'divCamWindow']", function () {
+
+                var index = $("[name = 'divCamWindow']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                camFullScreen(true);
+                if (screenfull.enabled)
+                    screenfull.toggle();
+            });
+
+            $(document).on('change', "[name = 'ddlCamViewQuality']", function () {
+                updateAutoMode();
+            });
+
+            function camSavePrevPosition() {
+                camPrevLeft = $("[name = 'divCamWindow']")[camViewIndex].style.left;
+                camPrevTop = $("[name = 'divCamWindow']")[camViewIndex].style.top;
+                camPrevWidth = $("[name = 'divCamWindow']")[camViewIndex].style.width;
+                camPrevHeight = $("[name = 'divCamWindow']")[camViewIndex].style.height;
+            }
+
+            function camFullScreen(enable) {
+
+                if (enable) {
+                    $("[name = 'divCamWindow']")[camViewIndex].style.left = 0;
+                    $("[name = 'divCamWindow']")[camViewIndex].style.top = 0;
+                    document.getElementsByName("divCamWindow")[camViewIndex].className = "WindowFullScreen";
+                    $("[name = 'divCamWindow']")[camViewIndex].style.width = "100%";
+                    $("[name = 'divCamWindow']")[camViewIndex].style.height = "100%";
+                    //  $("[name = 'divCamWindow']").resizable("disable");
+                    $("[name = 'divCamWindow']")[camViewIndex].style.zIndex = 999999;
+                }
+                else {
+                    if (camPrevLeft) {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.left = camPrevLeft;
+                        $("[name = 'divCamWindow']")[camViewIndex].style.top = camPrevTop;
+                    }
+                    else {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.left = camWindowLeft + "%";
+                        $("[name = 'divCamWindow']")[camViewIndex].style.top = camWindowTop + "%";
+                    }
+
+                    if (camPrevWidth) {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.width = camPrevWidth;
+                        $("[name = 'divCamWindow']")[camViewIndex].style.height = camPrevHeight;
+                    }
+                    else {
+                        $("[name = 'divCamWindow']")[camViewIndex].style.width = camWindowWidth + "px";
+                        $("[name = 'divCamWindow']")[camViewIndex].style.height = camWindowHeight + "px";
+                    }
+
+                    document.getElementsByName("divCamWindow")[camViewIndex].className = _camAlarmTitle != "" ? "WindowDarkAlarm" : "WindowDark";
+
+                    //  $("[name = 'divCamWindow']").resizable("enable");
+                    $("[name = 'divCamWindow']")[camViewIndex].style.zIndex = 99999;
+                }
+                camFullScreenEnabled = enable;
+            }
+
+            document.addEventListener(screenfull.raw.fullscreenchange, function () {
+                if (!screenfull.isFullscreen)
+                    camFullScreen(false);
+            }, false);
+
+            $(document).on('click', "[name = 'imgCamFullScreen']", function () {
+
+                var index = $("[name = 'imgCamFullScreen']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                camFullScreen(!camFullScreenEnabled);
+                if (screenfull.enabled)
+                    screenfull.toggle();
+            });
+
+            $(document).on('click', "[name = 'imgCamClose']", function () {
+
+                var index = $("[name = 'imgCamClose']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                hideCamWindow();
+            });
+
+            $(document).on('click', "[name = 'imgCamConfigClose']", function () {
+
+                var index = $("[name = 'imgCamConfigClose']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                $("[name = 'divCamConfigWindow']")[camViewIndex].style.display = "none";
+            });
+
+            $(document).on('click', "[name = 'imgConfig']", function () {
+
+                var index = $("[name = 'imgConfig']").index(this);
+
+                if (index != camViewIndex)
+                    return;
+
+                $("[name = 'divCamConfigWindow']")[camViewIndex].style.display = "block";
+                $("[name = 'divCamConfigWindow']:eq(" + camViewIndex + ")").draggable();
+                $("[name = 'frameCamConfig']:eq(" + camViewIndex + ")").attr('src', camUrl);
+            });
+
+
+            return self;
+
+        })(camView || {}, jQuery);
+
+    </script>
+
+    <div name="divCamWindow" style="display:none;left:25%;top:10%;z-index:99999" class="WindowDark">
+
+        <table style="width:100%; height:100%" border="0">
+            <tr style="height:1%; cursor:default">
+                <td name="tdCamViewTitle" class="formLabel" style="font-size:1vw; background-color:#3D3D3D"></td>
+                <td name="tdCamViewBand" class="formLabel" style="font-size:0.8vw;text-align:right; background-color:#3D3D3D"></td>
+                <td style="text-align:right; background-color:#3D3D3D">
+                    <img name="imgCamFullScreen" src="img/fullscreenWhite.png" title="§§BTN/FULLSCREEN" style="width:1vw; margin-right:0.1vw;vertical-align:middle" />
+                    <img name="imgCamClose" src="img/closeWhite.png" title="§§BTN/CLOSE" style="width:1vw;vertical-align:middle;position:relative" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <div name="divCamView" style="height:100%; width:100%; background-color:black;background-size:100% 100%; background-repeat:no-repeat; border: 1px solid black; position:relative">
+                        <div name="divCamViewLoader" class="spinner" style="height:1px;">
+                            <div class="bounce1"></div>
+                            <div class="bounce2"></div>
+                            <div class="bounce3"></div>
+                        </div>
+                        <div name="divCamViewInfo" class="LabelCamViewInfo"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="height:1%">
+                <!--<td style="float:left">
+                    <img name="imgConfig" src="../img/configLarge.png" style="width:1.3vw" title="Configura" onclick="" />
+                </td>-->
+                <td colspan="3" class="formLabel" style="text-align:right; background-color:#3D3D3D">
+                    <select name="ddlCamViewQuality" class="formInput">
+                        <option>§§QUALITY/AUTO</option>
+                        <option>§§QUALITY/MIN</option>
+                        <option>§§QUALITY/LOW</option>
+                        <option>§§QUALITY/MID</option>
+                        <option>§§QUALITY/HIGH</option>
+                        <option>§§QUALITY/MAX</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <div id="iframeHolder">
+            <iframe id="iframe" style="display:none" width="700" height="700"></iframe>
+        </div>
+    </div>
+
+    <div name="divCamConfigWindow" style="display:none;left:25%;top:3%;z-index:99999" class="WindowDark">
+
+        <table style="width:100%; height:100%" border="0">
+            <tr style="height:1%; cursor:default">
+                <td style="text-align:right">
+                    <img name="imgCamConfigClose" src="img/close.png" title="§§BTN/CLOSE" style="width:0.8vw;vertical-align:middle;position:relative" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div style="height:100%; width:100%; background-color:black;background-size:100% 100%; background-repeat:no-repeat; border: 1px solid #092f56; position:relative">
+                        <iframe name="frameCamConfig" width="1000" height="800" src=""></iframe>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ticketForm.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>INFO</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Info</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>TICKET</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PROC</Name>
+          <Text>Il ticket prevede una procedura da seguire</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>*nuovo*</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CURRENT</Name>
+          <Text>Corrente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Data creazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>OWNER</Name>
+          <Text>Proprietario</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGNED</Name>
+          <Text>Destinatario</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIORITY</Name>
+          <Text>Priorità</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SERIAL</Name>
+          <Text>S/N</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Ubicazione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARM</Name>
+          <Text>Allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_CONTINUE</Name>
+          <Text>Continua >></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TEXT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea il ticket</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>PROC</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Procedura</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>ATTACH</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Allegati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun allegato presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FILE</Name>
+          <Text>File</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FILENAME</Name>
+          <Text>Nome file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DESCR</Name>
+          <Text>Descrizione</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PATH</Name>
+          <Text>Percorso</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BTN_NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>LOG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TAB</Name>
+          <Text>Log</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_STATE</Name>
+          <Text>Selezionare lo stato del ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE_ACTIONS</Name>
+          <Text>PER CHIUDERE IL TICKET ESEGUIRE TUTTE LE AZIONI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEV_TYPE</Name>
+          <Text>Selezionare il tipo di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PRIORITY</Name>
+          <Text>Selezionare la priorità del ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MODEL</Name>
+          <Text>Selezionare il modello di dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_DEVICE</Name>
+          <Text>Selezionare il dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTRIB</Name>
+          <Text>Selezionare l'attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ALARM</Name>
+          <Text>Selezionare l'allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ASSIGN</Name>
+          <Text>Lo stato 'Assegnato' richiede un destinatario</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>INSERT_COMMENT</Name>
+          <Text>Inserire un commento relativo alla CHIUSURA del ticket (opzionale)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOO_LONG</Name>
+          <Text>La lunghezza del testo non può superare i 255 caratteri.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TICKET_CREATED</Name>
+          <Text>TICKET CREATO.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TICKET_CREATED_INFO</Name>
+          <Text>PER GESTIRLO ACCEDERE ALLA FUNZIONALITA' TICKET DAL MENU IN ALTO.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>STATE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>Stato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CURRENT</Name>
+          <Text>Current</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    
+  </Groups>
+</LangFile>

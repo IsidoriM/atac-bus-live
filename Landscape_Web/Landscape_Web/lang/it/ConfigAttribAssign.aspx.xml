@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigAttribAssign.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Assegna attributi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTR</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Tipo dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Modello dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MANDATORY</Name>
+          <Text>Obbligatorio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOOLTIP_SHOW</Name>
+          <Text>Mostra nel tooltip</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOOLTIP_ORDER</Name>
+          <Text>Ordine tooltip</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENABLE_NULL</Name>
+          <Text>Consenti valori NULL</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_ATTR</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_MODEL</Name>
+          <Text>Modello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuovo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EXISTS</Name>
+          <Text>Questa associazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>Questa associazione è già presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGNED</Name>
+          <Text>L'attributo è già assegnato al tipo di dispositivo del modello selezionato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ONE</Name>
+          <Text>Selezionare un tipo o un modello dispositivo a cui assegnare l'attributo (non entrambi)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_INT</Name>
+          <Text>Inserire un numero intero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

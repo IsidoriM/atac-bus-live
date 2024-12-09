@@ -1,0 +1,146 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using Landscape.DB.Utility;
+
+namespace Landscape.DB.BLL
+{
+    public class Device_BLL : BLLBase
+    {
+        private Device_DAL ItemDAL;
+
+        public SqlTransaction BeginTran() { return ItemDAL.BeginTran(); }
+        public SqlTransaction GetTran() { return ItemDAL.GetTran(); }
+        public bool SetTran(SqlTransaction tran) { return ItemDAL.SetTran(tran); }
+        public bool CommitTran() { return ItemDAL.CommitTran(); }
+        public bool RollbackTran() { return ItemDAL.RollbackTran(); }
+        public void CloseConnection() { ItemDAL.CloseConnection(); }
+
+        public Device_BLL()
+        {
+            ItemDAL = new Device_DAL();
+        }
+
+        public List<Device> DeviceGet(          int UserID,
+                                                int TenantID,
+                                                int DeviceID,
+                                                int DeviceClassID,
+                                                int SiteID,
+                                                int LocationID,
+                                                int DeviceBrandID,
+                                                int DeviceTypeID,
+                                                int DeviceModelID,
+                                                int PageNumber,
+                                                int PageSize,
+                                                String DeviceName,
+                                                String DeviceTypeName,
+                                                String DeviceSerialNumb)
+        {
+            Device _Item = default(Device);
+            List<Device> Lista = new List<Device>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.DeviceGet(    UserID,
+                                                TenantID,
+                                                DeviceID,
+                                                DeviceClassID,
+                                                SiteID,
+                                                LocationID,
+                                                DeviceBrandID,
+                                                DeviceTypeID,
+                                                DeviceModelID,
+                                                PageNumber,
+                                                PageSize,
+                                                DeviceName,
+                                                DeviceTypeName,
+                                                DeviceSerialNumb);
+                while (oReader.Read())
+                {
+                    _Item = new Device();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public int DeviceUpd(int TenantID, Device Item)
+        {
+            return ItemDAL.DeviceUpd(TenantID, Item);
+        }
+
+        public int DevicePosUpd(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
+        {
+            return ItemDAL.DevicePosUpd(DeviceID, DevicePlanPosX, DevicePlanPosY, IsSubPlan);
+        }
+
+        public int DeviceModelSet(int DeviceID, int DeviceModelID)
+        {
+            return ItemDAL.DeviceModelSet(DeviceID, DeviceModelID);
+        }
+
+        public int DeviceLinkUpd(int DeviceID, int DeviceLinkID)
+        {
+            return ItemDAL.DeviceLinkUpd(DeviceID, DeviceLinkID);
+        }
+
+        public int DeviceDel(int DeviceID)
+        {
+            return ItemDAL.DeviceDel(DeviceID);
+        }
+
+        public int PmlParent(int DeviceID)
+        {
+            return ItemDAL.PmlParent(DeviceID);
+        }
+
+        Device PopulateFromReader(SqlDataReader dr)
+        {
+            Device Item = new Device();
+            Item.DeviceID = Util.NullNumberToZero(dr["DeviceID"]);
+            Item.DeviceName = Util.NullStringToEmpty(dr["DeviceName"]);
+            Item.DeviceDescr = Util.NullStringToEmpty(dr["DeviceDescr"]);
+            Item.DeviceSerialNumb = Util.NullStringToEmpty(dr["DeviceSerialNumb"]);
+            Item.DeviceParentID = Util.NullNumberToZero(dr["DeviceParentID"]);
+            Item.Device2ParentID = Util.NullNumberToZero(dr["Device2ParentID"]);
+            Item.DeviceDeviceModelID = Util.NullNumberToZero(dr["DeviceDeviceModelID"]);
+            Item.DeviceModelName = Util.NullStringToEmpty(dr["DeviceModelName"]);
+            Item.DeviceBrandName = Util.NullStringToEmpty(dr["DeviceBrandName"]);
+            Item.DeviceTenantID = Util.NullNumberToZero(dr["DeviceTenantID"]);
+            Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
+            Item.DeviceLocationID = Util.NullNumberToZero(dr["DeviceLocationID"]);
+            Item.LocationName = Util.NullStringToEmpty(dr["LocationName"]);
+            Item.DeviceSiteID = Util.NullNumberToZero(dr["DeviceSiteID"]);
+            Item.DeviceSubLocationID = Util.NullNumberToZero(dr["DeviceSubLocationID"]);
+            Item.SiteName = Util.NullStringToEmpty(dr["SiteName"]);
+            Item.IconImgId = Util.NullNumberToZero(dr["IconImgId"]);
+            Item.DevicePlanPosX = Util.NullNumberToZero(dr["DevicePlanPosX"]);
+            Item.DevicePlanPosY = Util.NullNumberToZero(dr["DevicePlanPosY"]);
+            Item.DeviceSubPlanPosX = Util.NullNumberToZero(dr["DevicePlanPosX"]);
+            Item.DeviceSubPlanPosY = Util.NullNumberToZero(dr["DevicePlanPosY"]);
+            Item.DeviceTypeName = Util.NullStringToEmpty(dr["DeviceTypeName"]);
+            Item.DeviceTypeImgIconID = Util.NullNumberToZero(dr["DeviceTypeImgIconID"]);
+            Item.DeviceModelImgIconID = Util.NullNumberToZero(dr["DeviceModelImgIconID"]);
+            Item.DeviceModelDeviceTypeID = Util.NullNumberToZero(dr["DeviceModelDeviceTypeID"]);
+            Item.DevicePmlDeviceID = Util.NullNumberToZero(dr["DevicePmlDeviceID"]);
+            Item.DeviceTagID = Util.NullNumberToZero(dr["DeviceTagID"]);
+            Item.DeviceShowPlan = Util.NullBooleanToFalse(dr["DeviceShowPlan"]);
+            Item.DeviceShowTree = Util.NullBooleanToFalse(dr["DeviceShowTree"]);
+            Item.DeviceSkipParentAttribs = Util.NullBooleanToFalse(dr["DeviceSkipParentAttribs"]);
+            Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+            Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
+            return Item;
+        }
+    }
+}

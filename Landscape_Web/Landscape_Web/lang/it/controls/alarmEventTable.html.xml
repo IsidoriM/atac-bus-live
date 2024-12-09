@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>alarmEventTable.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MGR_ALARMS</Name>
+          <Text>Gestisci allarme</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MGR_CANCEL</Name>
+          <Text>Annulla</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>PROCEDURE</Name>
+          <Text>L'allarme è associato ad una procedura, è necessario quindi creare un ticket</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE_CONFIRM</Name>
+          <Text>Confermare la chiusura dell'allarme selezionato?</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TITLE</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEV_ALARMS</Name>
+          <Text>allarmi dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOC_ALARMS</Name>
+          <Text>allarmi locali</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE_ALARMS</Name>
+          <Text>allarmi sito</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITES_ALARMS</Name>
+          <Text>allarmi siti</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>TOOLTIP</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ALL</Name>
+          <Text>Tutti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>Allarmi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILURES</Name>
+          <Text>Avarie</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISCONNECTED</Name>
+          <Text>Disconnessi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MAINTENANCE</Name>
+          <Text>In manutenzione</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

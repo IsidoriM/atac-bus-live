@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>configNoticeGroup.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Crea</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SAVE</Name>
+					<Text>Salva</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ENTER_NAME</Name>
+					<Text>Inserire il nome del gruppo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_USER</Name>
+					<Text>Selezionare gli utenti</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DELETE</Name>
+					<Text>Errore durante l'eliminazione del gruppo, controllare che il guppo non faccia parte di nessun livello notifica</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>asset.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>WRONG_START_DATE</Name>
+          <Text>Data iniziale non valida</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_END_DATE</Name>
+          <Text>Data finale non valida</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COUNT</Name>
+          <Text>dispositivi trovati</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMPROVE_SEARCH</Name>
+          <Text>Affinare la ricerca</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>MENU</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SHOW_PLAN</Name>
+          <Text>Mostra planimetria</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SHOW_ANAG</Name>
+          <Text>Anagrafica dispositivo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Annulla</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

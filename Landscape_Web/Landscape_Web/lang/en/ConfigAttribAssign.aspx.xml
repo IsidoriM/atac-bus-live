@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigAttribAssign.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Assign attributes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTR</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_TYPE</Name>
+          <Text>Device type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEV_MODEL</Name>
+          <Text>Device model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MANDATORY</Name>
+          <Text>Mandatory</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOOLTIP_SHOW</Name>
+          <Text>Show in the tooltip</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOOLTIP_ORDER</Name>
+          <Text>Tooltip order</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ENABLE_NULL</Name>
+          <Text>Allow NULL value</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_ATTR</Name>
+          <Text>Attribute</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_MODEL</Name>
+          <Text>Model</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>HEAD_TYPE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EXISTS</Name>
+          <Text>This configuration is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ATTR</Name>
+          <Text>This configuration is already present</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ASSIGNED</Name>
+          <Text>The attribute is already assigned to the device type of the selected template</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_ONE</Name>
+          <Text>Select a device type or model to assign the attribute to (not both)</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_INT</Name>
+          <Text>Enter an integer number</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

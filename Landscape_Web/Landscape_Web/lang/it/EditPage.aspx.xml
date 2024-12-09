@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>EditPage.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TOOLS</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Strumenti</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT</Name>
+          <Text>Seleziona</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COMMAND</Name>
+          <Text>Comando</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMAGE</Name>
+          <Text>Immagine</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MARKER</Name>
+          <Text>Marker</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LABEL</Name>
+          <Text>Etichetta</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PANEL</Name>
+          <Text>Pannello</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENTS</Name>
+          <Text>Lista eventi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GAUGE</Name>
+          <Text>Misuratore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GAUGE_FLAT</Name>
+          <Text>Misuratore flat</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATS</Name>
+          <Text>Statistiche</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENTS</Name>
+          <Text>Lista eventi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARENT</Name>
+          <Text>Includi padre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PREVIEW</Name>
+          <Text>Anteprima</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TEST</Name>
+          <Text>Dispositivo di test</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    
+    <LangGroup>
+      <Name>LAYOUT</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TREE_AND_ALARMS</Name>
+          <Text>Albero e allarmi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TREE</Name>
+          <Text>Albero</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>Allarmi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NONE</Name>
+          <Text>Pagina piena</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>SCROLL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ENABLED</Name>
+          <Text>Attiva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DISABLED</Name>
+          <Text>Non attiva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>AUTO</Name>
+          <Text>Automatica</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>OBJ</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SUBJECT</Name>
+          <Text>Oggetto</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIB</Name>
+          <Text>Attributo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIBUTES</Name>
+          <Text>Attributi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>STATE</Name>
+          <Text>Stato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TYPE</Name>
+          <Text>Tipo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARENT</Name>
+          <Text>Padre</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>MOUSE_POS</Name>
+          <Text>Posiziona con il mouse</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EDIT</Name>
+          <Text>Modifica >></Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONTENT</Name>
+          <Text>Contenuto dinamico</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DUPLICATE</Name>
+          <Text>Duplica elemento selezionato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE</Name>
+          <Text>Elimina elemento selezionato</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BETWEEN</Name>
+          <Text>Tra</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>AND</Name>
+          <Text>e</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CONFIRM</Name>
+          <Text>Conferma</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Annulla</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DELETE</Name>
+          <Text>Elimina riga</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ADD</Name>
+          <Text>Aggiungi riga</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

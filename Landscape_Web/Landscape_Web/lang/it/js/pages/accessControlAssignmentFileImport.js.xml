@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>accessControlAssignmentFileImport.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>LBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>DLG_TITLE</Name>
+					<Text>IMPORTAZIONE MASSIVA</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DLG_CANCEL</Name>
+					<Text>ANNULLA</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DLG_CLOSE</Name>
+					<Text>CHIUDI</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CONFIRM</Name>
+					<Text>CONFERMA</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>VERIFYNG</Name>
+					<Text>VERIFICA DEI DATI IN CORSO...</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>UPLOADING</Name>
+					<Text>UPLOAD DEL FILE...</Text>
+				</LangLabel>
+						<LangLabel>
+					<Name>IMPORTING</Name>
+					<Text>IMPORTAZIONE IN CORSO...</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>MISSING_FILE</Name>
+					<Text>Errore durante l'acquisizione del file. Download non disponibile.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Il file non contiene alcuna riga da importare.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SUCCESS</Name>
+					<Text>File importato con successo.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WRONG_RESPONSE</Name>
+					<Text>Il server non ha risposto correttamente.</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>FAILED_IMPORT</Name>
+					<Text>Importazione fallita.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_DOWNLOAD</Name>
+					<Text>Scarica</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_REPORT</Name>
+					<Text>il report per visualizzare i dettagli,</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FAILED_IMPORT_RETRY</Name>
+					<Text>correggi le incongruenze e riprova ad importare il file.</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>PARSED_OK</Name>
+					<Text>Nessun problema riscontrato nel file.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PARSED_CONFIRM</Name>
+					<Text>Vuoi confermare l'acquisizione di</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PARSED_ROWS</Name>
+					<Text>righe</Text>
+				</LangLabel>
+			
+				<LangLabel>
+					<Name>UNKNOWN_ERROR</Name>
+					<Text><![CDATA[Non è stato possibile importare il file.</br>E' possibile che altri utenti abbiano interferito con il processo.</br>Riprovare ad importare il file per ottenere un errore più dettagliato.]]></Text>
+				</LangLabel>
+		
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

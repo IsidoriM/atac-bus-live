@@ -1,0 +1,1644 @@
+/*
+ * Skin: Beta80
+ * ----------
+ */
+$palette-name: '#10 tetrad';
+$palette-color1: #72b7f1;
+$palette-color2: #43d782;
+$palette-color3: #a4971b;
+$palette-color4: #dba24f;
+$palette-color5: #d04186;
+
+$green: #00a65a;
+$navy: #001f3f;
+$teal: #39cccc;
+$olive: #3d9970;
+$lime: #01ff70;
+$orange: #ff851b;
+$fuchsia: #f012be;
+$purple: #605ca8;
+$maroon: #d81b60;
+$gray: #d2d6de;
+$gray-light: #f7f7f7;
+$a-black: #111111;
+$red: #dd4b39;
+$yellow: #f39c12;
+$aqua: #00c0ef;
+$blue: #0073b7;
+$light-blue: #3c8dbc;
+$gray-active: #b5bbc8;
+$red-active: #d33724;
+$yellow-active: #db8b0b;
+$black-active: #000000;
+$aqua-active: #00a7d0;
+$blue-active: #005384;
+$light-blue-active: #357ca5;
+$green-active: #008d4c;
+$navy-active: #001a35;
+$teal-active: #30bbbb;
+$olive-active: #368763;
+$lime-active: #00e765;
+$orange-active: #ff7701;
+$fuchsia-active: #db0ead;
+$purple-active: #555299;
+$maroon-active: #ca195a;
+$teal-stop: #7adddd;
+$light-blue-stop: #67a8ce;
+$blue-stop: #0089db;
+$aqua-stop: #14d1ff;
+$yellow-stop: #f7bc60;
+$green-stop: #00ca6d;
+$purple-stop: #9491c4;
+$red-stop: #e47365;
+$black-stop: #2b2b2b;
+$maroon-stop: #e73f7c;
+$another-grey: #CED0D7; // quindi
+
+$info: #00acd6;
+$warning: #e08e0b;
+$danger: #d73925;
+$primary: #307095;
+
+$black: rgb(0,0,0);
+$white: rgb(255,255,255);
+$a01: .1;
+$a0125: .125;
+$a05: .5;
+$a02: .2;
+$a09: .9;
+$a08: .8;
+$a07: .7;
+$a03: .3;
+$a04: .4;
+
+$black01: rgba($black, $a01);
+$white01: rgba($white, $a01);   
+$black0125: rgba($black, $a0125);
+$black05: rgba($black, $a05);
+$white02: rgba($white, $a02);
+$black02: rgba($black, $a02);
+$white09: rgba($white, $a09);
+$white07: rgba($white, $a07);
+$black03: rgba($black, $a03);
+$white08: rgba($white, $a08);
+$black04: rgba($black, $a04);
+
+$scuro-light-grey: #CED0D7;
+$chiaro-light-grey: #F2F2F2;
+
+$color-light-grey: #333;
+$color-inverse-light-grey: #F2F2F2;
+// light grey
+/*
+$theme-color: $color-light-grey ;
+$theme-color-inverse: $color-inverse-light-grey ;
+$theme-background: $scuro-light-grey;
+$theme-background-light: $chiaro-light-grey;
+$theme-background-blocco-griglia: $gray;
+*/
+
+// violet
+/*
+$theme-color: #b8c7ce;
+$theme-color-inverse: $color-inverse-light-grey;
+$theme-background: #7783c1;
+$theme-background-light: #367fa9;
+$theme-background-blocco-griglia: #939ac3;
+*/
+
+$theme-color: #343a40;
+$theme-color-inverse: #F2F2F2;
+$theme-background-light: #D37901;   // light-gray
+$theme-background: #0058B1;         // violet
+
+$theme-background-blocco-griglia: #92A1B2;
+$sidebar-left-background: #CED0D7;
+$sidebar-right-background: #CED0D7;
+
+
+$background: $theme-background; //$scuro-light-grey; //#7783C1;
+$background2: $theme-background; //$background; //#2B517C; 
+$background3: #367fa9;
+$background4: #343a40;
+$background5: $light-blue-active;
+$background6: #1a2226;
+$background7: #1e282c;
+$background8: $chiaro-light-grey; //#2c3b41;
+$background9: #3b8ab8;
+$background10: #f9fafc;
+$background11: #434A54;
+$background12: $gray;
+$background13: #181f23;
+$background14: #1c2529;
+$background15: #222d32;
+//$background16: $scuro-light-grey; //  #939AC3;
+$background17: #e1e3e9;
+$background18: $light-blue;
+$background19: $another-grey;
+
+$background-white: #ffffff;
+$background-f4: #f4f4f4;
+$background-333: #333;
+$background-f9: #f9f9f9;
+$background-eee: #eee;
+$background-fa: #fafafa;
+$background-e7: #e7e7e7;
+$background-28: #282828;
+$background-2c: #2C2C2C;
+$background-f7: $gray-light;
+$background-grey: grey;
+
+$color-white: $theme-color; // #ffffff;
+$color-f6: $theme-color; // #f6f6f6;
+$color-666: $theme-color-inverse;// $theme-color; // #666;
+$color-777: $theme-color; // #777;
+$color-ccc: $theme-color; // #ccc;
+$color-111: $theme-color; // #111;
+$color-222: $theme-color; // #222;
+
+$color-333: $theme-color; // #333;
+$color-444: $theme-color; // #444;
+$color-555: $theme-color; // #555;
+$color-999: $theme-color; // #999;
+$color1: $theme-color; // #b8c7ce;
+$color2: $theme-color; // #97a0b3;
+$color3: $theme-color; // #282828;
+$color4: $theme-color; // #4b646f;
+$color5: $theme-color; // #8aa4af;
+
+$color-999: $theme-color; // #999999;
+$color-888: $theme-color; // #888888;
+$color-666: $theme-color; // #666666;
+
+$border: #2B517C;
+$border2: #374850;
+$border3: #141a1d;
+$border4: #1c2529;
+$border5: v;
+$border6: $gray;
+$border-white: #fff;
+$border-f4: #f4f4f4;
+$border-ddd: #ddd;
+$border-eee: #eee;
+$border-ba: #bababa;
+$border-222: #222;
+
+$link-color: $light-blue;
+$link-color-pseudo: #72afd2;
+$link-color-muted: #7a869d;
+$link-color-muted-pseudo: #606c84; 
+
+#divInfo2 {
+    color: $color-white !important;
+}
+
+.main-header .navbar {
+    background-color: $background2;
+}
+
+.main-header .navbar .nav > li > a {
+    color: $color-white;
+}
+/*RD
+    D*/
+.main-header .navbar .nav > li > a:hover,
+.main-header .navbar .nav > li > a:active,
+.main-header .navbar .nav > li > a:focus,
+.main-header .navbar .nav .open > a,
+.main-header .navbar .nav .open > a:hover,
+.main-header .navbar .nav .open > a:focus,
+.main-header .navbar .nav > .active > a {
+    background: $black01;
+    color: $theme-color; // $color-f6;
+}
+/*RDD*/
+.main-header .navbar .nav > li > i {
+    color: $color-f6;
+}
+
+.main-header .navbar .sidebar-toggle {
+    color: $color-white;
+}
+
+.main-header .navbar .sidebar-toggle:hover {
+    color: $theme-color-inverse; // $color-f6;
+    background: $black01;
+}
+
+.main-header .navbar .sidebar-toggle {
+    color: $color-white;
+}
+
+.main-header .navbar .sidebar-toggle:hover {
+    background-color: $background3;
+}
+
+@media (max-width: 767px) {
+    .main-header .navbar .dropdown-menu li.divider {
+        background-color: $white01;
+    }
+
+    .main-header .navbar .dropdown-menu li a {
+        color: $color-white;
+    }
+
+    .main-header .navbar .dropdown-menu li a:hover {
+        background: $background3;
+    }
+}
+
+.main-header .logo {
+    background-color: $background3;
+    color: $color-white;
+    border-bottom: 0 solid transparent;
+}
+
+.main-header .logo:hover {
+    background-color: $background5;
+}
+
+.main-header li.user-header {
+    background-color: $background2;
+}
+
+.content-header {
+    background: transparent;
+}
+
+/* Modificato by Alessio Chiocchetti 22-10-20 */
+.wrapper,
+.main-sidebar,
+.left-side {
+    background-color: $sidebar-left-background;// $background;
+}
+
+.user-panel > .info,
+.user-panel > .info > a {
+    color: $color-white;
+}
+
+.sidebar-menu > li.header {
+    color: $color4;
+    background: $background6;
+}
+
+.sidebar-menu > li > a {
+    border-left: 0px solid transparent;
+}
+
+.sidebar-menu > li:hover > a,
+.sidebar-menu > li.active > a,
+.sidebar-menu > li.menu-open > a {
+    color: $theme-color-inverse; // $color-white;
+    background: $background7;
+}
+
+.sidebar-menu > li.active > a {
+    border-left-color: $border;
+}
+
+.sidebar-menu > li > .treeview-menu {
+    margin: 0 1px;
+    background: $background8;
+}
+
+.sidebar a {
+    color: $color1;
+}
+
+.sidebar a:hover {
+    text-decoration: none;
+}
+
+.sidebar-menu .treeview-menu > li > a {
+    color: $theme-color; // $color5;
+}
+
+.sidebar-menu .treeview-menu > li.active > a,
+.sidebar-menu .treeview-menu > li > a:hover {
+    color: $theme-color; // $color-white;
+    font-weight: bold;
+}
+
+.sidebar-form {
+    border-radius: 3px;
+    border: 1px solid $border2;
+    margin: 10px 10px;
+}
+
+.sidebar-form input[type="text"],
+.sidebar-form .btn {
+    box-shadow: none;
+    background-color: $border2;
+    border: 1px solid transparent;
+    height: 35px;
+}
+
+.sidebar-form input[type="text"] {
+    color: $color-666;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 2px;
+}
+
+.sidebar-form input[type="text"]:focus,
+.sidebar-form input[type="text"]:focus + .input-group-btn .btn {
+    background-color: $background-white;
+    color: $color-666;
+}
+
+.sidebar-form input[type="text"]:focus + .input-group-btn .btn {
+    border-left-color: $border-white;
+}
+
+.sidebar-form .btn {
+    color: $color-999;
+    border-top-left-radius: 0;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 0;
+}
+
+.layout-top-nav .main-header > .logo {
+    background-color: $background2;
+    color: $color-white;
+    border-bottom: 0 solid transparent;
+}
+
+.layout-top-nav .main-header > .logo:hover {
+    background-color: $background9;
+}
+/** sposta da tema */
+.layout-boxed .wrapper {
+    box-shadow: $black05;
+}
+
+.layout-boxed {
+    background-color: $background10;
+}
+
+.content-wrapper {
+    background-color: $background11;
+}
+
+.main-footer {
+    background: $background2;
+    color: $color-white;
+}
+
+/* General Links */
+a {
+    color: $link-color;
+}
+
+a:hover,
+a:active,
+a:focus {
+    color: $theme-color-inverse; // $link-color-pseudo;
+}
+
+.page-header > small {
+    color: $color-666;
+}
+
+.main-header #navbar-search-input.form-control {
+    background: $white02;
+    border-color: transparent;
+}
+
+.main-header #navbar-search-input.form-control:focus,
+.main-header #navbar-search-input.form-control:active {
+    border-color: $black01;
+    background: $white09;
+}
+
+.main-footer {
+    background: $background2;
+    color: $color-white;
+}
+
+.main-header #navbar-search-input.form-control::-moz-placeholder {
+    color: $color-ccc;
+    opacity: 1;
+}
+
+.main-header #navbar-search-input.form-control:-ms-input-placeholder {
+    color: $color-ccc;
+}
+
+.main-header #navbar-search-input.form-control::-webkit-input-placeholder {
+    color: $color-ccc;
+}
+
+@media (max-width: 991px) {
+    .main-header .navbar-custom-menu a,
+    .main-header .navbar-right a {
+        color: inherit;
+        background: transparent;
+    }
+}
+
+@media (max-width: 767px) {
+    .main-header .navbar-right > li {
+        color: inherit;
+    }
+}
+
+.main-header .sidebar-toggle {
+    background-color: transparent;
+    background-image: none;
+    background-color: $background2;
+    color: $color-white;
+}
+
+.main-header .sidebar-toggle:hover {
+    color: $theme-color-inverse; // $color-white;
+}
+
+.main-header .sidebar-toggle:focus,
+.main-header .sidebar-toggle:active {
+    background: transparent;
+}
+
+.main-header .navbar-brand {
+    color: $color-white;
+}
+
+.content-header > .breadcrumb {
+    background: transparent;
+}
+
+.content-header > .breadcrumb > li > a {
+    color: $color-444;
+    text-decoration: none;
+}
+
+@media (max-width: 991px) {
+    .content-header > .breadcrumb {
+        background: $background12;
+    }
+
+    .content-header > .breadcrumb li:before {
+        color: $color2;
+    }
+}
+
+.navbar-toggle {
+    color: $color-white;
+}
+
+.sidebar-form input:focus {
+    border-color: transparent;
+}
+
+.user-panel > .info > a {
+    text-decoration: none;
+}
+
+.sidebar-expanded-on-hover .main-sidebar {
+    box-shadow: 3px 0 8px $black0125;
+}
+
+.control-sidebar-dark {
+    color: $color3;
+}
+
+/* Modificato by Alessio Chiocchetti 22-10-20 */
+.control-sidebar-dark,
+.control-sidebar-dark + .control-sidebar-bg {
+    background: $sidebar-right-background;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs {
+    border-bottom: $border4;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a {
+    background: $background13;
+    color: $color1;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:focus {
+    border-left-color: $border3;
+    border-bottom-color: $border3;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:active {
+    background: $background14;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li > a:hover {
+    color: $theme-color-inverse; //$color-white;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:active {
+    background: $background15;
+    color: $theme-color-inverse; //$color-white;
+}
+
+.control-sidebar-dark .control-sidebar-heading,
+.control-sidebar-dark .control-sidebar-subheading {
+    color: $color-white;
+}
+
+.control-sidebar-dark .control-sidebar-menu > li > a:hover {
+    background: $background7;
+}
+
+.control-sidebar-dark .control-sidebar-menu > li > a .menu-info > p {
+    color: $color1;
+}
+
+/*
+ * Component: Dropdown menus
+ * -------------------------
+ */
+/*Dropdowns in general*/
+.dropdown-menu {
+    box-shadow: none;
+    border-color: $border-eee;
+}
+
+.dropdown-menu > li > a {
+    color: $color-white;
+}
+
+.dropdown-menu > li > a:hover {
+    background-color: $background17;
+    color: $theme-color-inverse; // $color-333;
+}
+
+.dropdown-menu > .divider {
+    background-color: $background-eee;
+}
+
+.navbar-nav > .notifications-menu > .dropdown-menu > li.header,
+.navbar-nav > .messages-menu > .dropdown-menu > li.header,
+.navbar-nav > .tasks-menu > .dropdown-menu > li.header {
+    background-color: $background-white;
+    border-bottom: solid $border-f4;
+    color: $color-444;
+}
+
+.navbar-nav > .notifications-menu > .dropdown-menu > li.footer > a,
+.navbar-nav > .messages-menu > .dropdown-menu > li.footer > a,
+.navbar-nav > .tasks-menu > .dropdown-menu > li.footer > a {
+    background-color: $background-white;
+    border-bottom: solid $border-eee;
+    color: $color-444 !important;
+}
+
+@media (max-width: 991px) {
+    .navbar-nav > .notifications-menu > .dropdown-menu > li.footer > a,
+    .navbar-nav > .messages-menu > .dropdown-menu > li.footer > a,
+    .navbar-nav > .tasks-menu > .dropdown-menu > li.footer > a {
+        background: $background-white !important;
+        color: $color-444 !important;
+    }
+}
+
+.navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a,
+.navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a,
+.navbar-nav > .tasks-menu > .dropdown-menu > li .menu > li > a {
+    border-bottom: solid $border-f4;
+}
+
+.navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a:hover,
+.navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a:hover,
+.navbar-nav > .tasks-menu > .dropdown-menu > li .menu > li > a:hover {
+    background: $background-f4;
+    text-decoration: none;
+}
+
+.navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a {
+    color: $color-444;
+}
+
+.navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > h4 {
+    color: $color-444;
+}
+
+.navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > h4 > small {
+    color: $color-999;
+}
+
+.navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > p {
+    color: $color-888;
+}
+
+.navbar-nav > .tasks-menu > .dropdown-menu > li .menu > li > a > h3 {
+    color: $color-666;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu {
+    background-color: $background2;
+    border-color: $background2;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > li.user-header > img {
+    border-color: transparent;
+    border-color: $white02;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > li.user-header > p {
+    color: $color-white;
+    color: $white08;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > .user-body {
+    border-bottom: solid $border-f4;
+    border-top: solid $border-ddd;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > .user-body a {
+    color: $color-444 !important;
+}
+
+@media (max-width: 991px) {
+    .navbar-nav > .user-menu > .dropdown-menu > .user-body a {
+        background: $color-white !important;
+        color: $color-444 !important;
+    }
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > .user-footer {
+    background-color: $background-f9;
+}
+
+.navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-default {
+    color: $color-666;
+}
+
+@media (max-width: 991px) {
+    .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-default:hover {
+        background-color: $background-f9;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
+        border: solid $border-ddd;
+        background: $color-white;
+    }
+}
+
+/*
+ * Component: Button
+ * -----------------
+ */
+.btn {
+    border-radius: 3px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border: 1px solid transparent;
+}
+
+.btn.btn-file > input[type='file'] {
+    opacity: 0;
+    filter: alpha(opacity=0);
+    outline: none;
+    background: $background-white;
+    cursor: inherit;
+}
+
+.btn-default {
+    background-color: $background-f4;
+    color: $color-444;
+    border-color: $border-ddd;
+}
+
+.btn-default:hover,
+.btn-default:active,
+.btn-default.hover {
+    background-color: $background-e7;
+}
+
+.btn-primary {
+    background-color: $background18;
+    border-color: $background3;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.hover {
+    background-color: $background3;
+}
+
+.btn-success {
+    background-color: $green;
+    border-color: $green-active;
+}
+
+.btn-success:hover,
+.btn-success:active,
+.btn-success.hover {
+    background-color: $green-active;
+}
+
+.btn-info {
+    background-color: $aqua;
+    border-color: $info;
+}
+
+.btn-info:hover,
+.btn-info:active,
+.btn-info.hover {
+    background-color: $info;
+}
+
+.btn-danger {
+    background-color: $red;
+    border-color: $danger;
+}
+
+.btn-danger:hover,
+.btn-danger:active,
+.btn-danger.hover {
+    background-color: $danger;
+}
+
+.btn-warning {
+    background-color: $yellow;
+    border-color: $warning;
+}
+
+.btn-warning:hover,
+.btn-warning:active,
+.btn-warning.hover {
+    background-color: $warning;
+}
+
+.btn-outline {
+    border: 1px solid $border-white;
+    background: transparent;
+    color: $color-white;
+}
+
+.btn-outline:hover,
+.btn-outline:focus,
+.btn-outline:active {
+    color: $theme-color-inverse; // $white07;
+    border-color: $white07;
+}
+
+.btn[class*='bg-']:hover {
+    -webkit-box-shadow: inset 0 0 100px $black02;
+    box-shadow: inset 0 0 100px $black02;
+}
+/*
+ * Component: alert
+ * ----------------
+ */
+
+.alert .close {
+    color: $black;//#000;
+    opacity: 0.2;
+    filter: alpha(opacity=20);
+}
+
+.alert .close:hover {
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+}
+
+.alert a {
+    color: $color-white;
+    text-decoration: underline;
+}
+
+.alert-success {
+    border-color: $green-active;
+}
+
+.alert-danger,
+.alert-error {
+    border-color: $danger;
+}
+
+.alert-warning {
+    border-color: $warning;
+}
+
+.alert-info {
+    border-color: $info;
+}
+
+/* PAGINATION */
+.pagination > li > a {
+    background: $background-fa;
+    color: $color-666;
+}
+
+/*
+ * Component: Table
+ * ----------------
+ */
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+    border-top: 1px solid $border5;
+}
+
+.table > thead > tr > th {
+    border-bottom: 2px solid $border-f4;
+}
+
+.table-bordered {
+    border: 1px solid $border-f4;
+}
+
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > th,
+.table-bordered > tfoot > tr > th,
+.table-bordered > thead > tr > td,
+.table-bordered > tbody > tr > td,
+.table-bordered > tfoot > tr > td {
+    border: 1px solid $border-f4;
+}
+
+.table-bordered > thead > tr > th,
+.table-bordered > thead > tr > td {
+    border-bottom-width: 2px;
+}
+
+/*
+ * Component: Label
+ * ----------------
+ */
+.label-default {
+    background-color: $background12;
+    color: $color-444;
+}
+
+/*
+ * Component: modal
+ * ----------------
+ */
+.modal {
+    background: $black03;
+}
+
+.modal-content {
+    -webkit-box-shadow: 0 2px 3px $black0125;
+    box-shadow: 0 2px 3px $black0125;
+}
+
+@media (min-width: 768px) {
+    .modal-content {
+        -webkit-box-shadow: 0 2px 3px $black0125;
+        box-shadow: 0 2px 3px $black0125;
+    }
+}
+
+.modal-header {
+    border-bottom-color: $border-ba;
+    padding: 12px;
+    color: $color-white;
+    background-color: $background2;
+}
+
+.modal-body {
+    background-color: $background-28;
+}
+
+.modal-footer {
+    background-color: $background-2c;
+}
+
+.input-sm {
+    background-color: $background-333;
+    color: $color-white;
+}
+
+label {
+    color: $color-white;
+    font-weight: 300;
+}
+
+.btn {
+    background-color: $background-333 !important;
+    border: solid $border-white 1px !important;
+    color: $theme-color-inverse !important; // $color-white !important;
+}
+
+.close {
+    color: $color-white;
+    opacity: 0.9;
+}
+
+.close:hover {
+    color: $theme-color-inverse; // $color-white;
+}
+
+.modal-footer {
+    border-top-color: $border-f4;
+}
+
+div.bootbox-body {
+    color: $theme-color-inverse !important; // $color-white !important;
+}
+
+.modal-primary .modal-header,
+.modal-primary .modal-footer {
+    border-color: $primary;
+}
+
+.modal-warning .modal-header,
+.modal-warning .modal-footer {
+    border-color: #c87f0a;
+}
+
+.modal-info .modal-header,
+.modal-info .modal-footer {
+    border-color: #0097bc;
+}
+
+.modal-success .modal-header,
+.modal-success .modal-footer {
+    border-color: #00733e;
+}
+
+.modal-danger .modal-header,
+.modal-danger .modal-footer {
+    border-color: #c23321;
+}
+
+/*
+ * Page: Login & Register
+ * ----------------------
+ */
+.login-logo a,
+.register-logo a {
+    color: $color-444;
+}
+
+.login-page,
+.register-page {
+    background: $background12;
+}
+
+.login-box-body,
+.register-box-body {
+    background: $color-white;
+    color: $color-666;
+}
+
+.login-box-body .form-control-feedback,
+.register-box-body .form-control-feedback {
+    color: $color-777;
+}
+
+.bg-red,
+.bg-yellow,
+.bg-aqua,
+.bg-blue,
+.bg-light-blue,
+.bg-green,
+.bg-navy,
+.bg-teal,
+.bg-olive,
+.bg-lime,
+.bg-orange,
+.bg-fuchsia,
+.bg-purple,
+.bg-maroon,
+.bg-black,
+.bg-red-active,
+.bg-yellow-active,
+.bg-aqua-active,
+.bg-blue-active,
+.bg-light-blue-active,
+.bg-green-active,
+.bg-navy-active,
+.bg-teal-active,
+.bg-olive-active,
+.bg-lime-active,
+.bg-orange-active,
+.bg-fuchsia-active,
+.bg-purple-active,
+.bg-maroon-active,
+.bg-black-active,
+.callout.callout-danger,
+.callout.callout-warning,
+.callout.callout-info,
+.callout.callout-success,
+.alert-success,
+.alert-danger,
+.alert-error,
+.alert-warning,
+.alert-info,
+.label-danger,
+.label-info,
+.label-warning,
+.label-primary,
+.label-success,
+.modal-primary .modal-body,
+.modal-primary .modal-header,
+.modal-primary .modal-footer,
+.modal-warning .modal-body,
+.modal-warning .modal-header,
+.modal-warning .modal-footer,
+.modal-info .modal-body,
+.modal-info .modal-header,
+.modal-info .modal-footer,
+.modal-success .modal-body,
+.modal-success .modal-header,
+.modal-success .modal-footer,
+.modal-danger .modal-body,
+.modal-danger .modal-header,
+.modal-danger .modal-footer {
+    color: $color-white !important;
+}
+
+.bg-gray {
+    color: $black; //#000;
+    background-color: $gray !important;
+}
+
+.bg-gray-light {
+    background-color: $gray-light;
+}
+
+.bg-black {
+    background-color: $a-black !important;
+}
+
+.bg-red,
+.callout.callout-danger,
+.alert-danger,
+.alert-error,
+.label-danger,
+.modal-danger .modal-body {
+    background-color: $red !important;
+}
+
+.bg-aqua,
+.callout.callout-info,
+.alert-info,
+.label-info,
+.modal-info .modal-body {
+    background-color: $aqua !important;
+}
+
+.bg-blue {
+    background-color: $blue !important;
+}
+
+.bg-light-blue,
+.label-primary,
+.modal-primary .modal-body {
+    background-color: $light-blue !important;
+}
+
+.bg-green,
+.callout.callout-success,
+.alert-success,
+.label-success,
+.modal-success .modal-body {
+    background-color: $green !important;
+}
+
+.bg-navy {
+    background-color: $navy !important;
+}
+
+.bg-teal {
+    background-color: $teal !important;
+}
+
+.bg-olive {
+    background-color: $olive !important;
+}
+
+.bg-lime {
+    background-color: $lime !important;
+}
+
+.bg-orange {
+    background-color: $orange !important;
+}
+
+.bg-fuchsia {
+    background-color: $fuchsia !important;
+}
+
+.bg-purple {
+    background-color: $purple !important;
+}
+
+.bg-maroon {
+    background-color: $maroon !important;
+}
+
+.bg-gray-active {
+    color: $black; //#000;
+    background-color: $gray-active !important;
+}
+
+.bg-black-active {
+    background-color: $black-active !important;
+}
+
+.bg-red-active,
+.modal-danger .modal-header,
+.modal-danger .modal-footer {
+    background-color: $red-active !important;
+}
+
+.bg-yellow-active,
+.modal-warning .modal-header,
+.modal-warning .modal-footer {
+    background-color: $yellow-active !important;
+}
+
+.bg-aqua-active,
+.modal-info .modal-header,
+.modal-info .modal-footer {
+    background-color: $aqua-active !important;
+}
+
+.bg-blue-active {
+    background-color: $blue-active !important;
+}
+
+.bg-light-blue-active,
+.modal-primary .modal-header,
+.modal-primary .modal-footer {
+    background-color: $light-blue-active !important;
+}
+
+.bg-green-active,
+.modal-success .modal-header,
+.modal-success .modal-footer {
+    background-color: $green-active !important;
+}
+
+.bg-navy-active {
+    background-color: $navy-active !important;
+}
+
+.bg-teal-active {
+    background-color: $teal-active !important;
+}
+
+.bg-olive-active {
+    background-color: $olive-active !important;
+}
+
+.bg-lime-active {
+    background-color: $lime-active !important;
+}
+
+.bg-orange-active {
+    background-color: $orange-active !important;
+}
+
+.bg-fuchsia-active {
+    background-color: $fuchsia-active !important;
+}
+
+.bg-purple-active {
+    background-color: $purple-active !important;
+}
+
+.bg-maroon-active {
+    background-color: $maroon-active !important;
+}
+
+[class^="bg-"].disabled {
+    opacity: 0.65;
+    filter: alpha(opacity=65);
+}
+
+.text-red {
+    color: $red !important;
+}
+
+.text-yellow {
+    color: $yellow !important;
+}
+
+.text-aqua {
+    color: $aqua !important;
+}
+
+.text-blue {
+    color: $blue !important;
+}
+
+.text-black {
+    color: $a-black !important;
+}
+
+.text-light-blue {
+    color: $light-blue !important;
+}
+
+.text-green {
+    color: $green !important;
+}
+
+.text-gray {
+    color: $gray !important;
+}
+
+.text-navy {
+    color: $navy !important;
+}
+
+.text-teal {
+    color: $teal !important;
+}
+
+.text-olive {
+    color: $olive !important;
+}
+
+.text-lime {
+    color: $lime !important;
+}
+
+.text-orange {
+    color: $orange !important;
+}
+
+.text-fuchsia {
+    color: $fuchsia !important;
+}
+
+.text-purple {
+    color: $purple !important;
+}
+
+.text-maroon {
+    color: $maroon !important;
+}
+
+.link-muted {
+    color: $link-color-muted;
+}
+
+.link-muted:hover,
+.link-muted:focus {
+    color: $theme-color-inverse; // $link-color-muted-pseudo;
+}
+
+.link-black {
+    color: $color-666;
+}
+
+.link-black:hover,
+.link-black:focus {
+    color: $color-999;
+}
+
+.bg-teal-gradient {
+    background: $teal !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $teal), color-stop(1, $teal-stop)) !important;
+    background: -ms-linear-gradient(bottom, $teal, $teal-stop) !important;
+    background: -moz-linear-gradient(center bottom, $teal 0%, $teal-stop 100%) !important;
+    background: -o-linear-gradient($teal-stop, $teal) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$teal-stop}, endColorstr=#{$teal}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-light-blue-gradient {
+    background: $light-blue !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $light-blue), color-stop(1, $light-blue-stop)) !important;
+    background: -ms-linear-gradient(bottom, $light-blue, $light-blue-stop) !important;
+    background: -moz-linear-gradient(center bottom, $light-blue 0%, $light-blue-stop 100%) !important;
+    background: -o-linear-gradient($light-blue-stop, $light-blue) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$light-blue-stop}, endColorstr=#{$light-blue}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-blue-gradient {
+    background: $blue !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $blue), color-stop(1, $blue-stop)) !important;
+    background: -ms-linear-gradient(bottom, $blue, $blue-stop) !important;
+    background: -moz-linear-gradient(center bottom, $blue 0%, $blue-stop 100%) !important;
+    background: -o-linear-gradient($blue-stop, $blue) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$blue-stop}, endColorstr=#{$blue}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-aqua-gradient {
+    background: $aqua !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $aqua), color-stop(1, $aqua-stop)) !important;
+    background: -ms-linear-gradient(bottom, $aqua, $aqua-stop) !important;
+    background: -moz-linear-gradient(center bottom, $aqua 0%, $aqua-stop 100%) !important;
+    background: -o-linear-gradient($aqua-stop, $aqua) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$aqua-stop}, endColorstr=#{$aqua}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-yellow-gradient {
+    background: $yellow !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $yellow), color-stop(1, $yellow-stop)) !important;
+    background: -ms-linear-gradient(bottom, $yellow, $yellow-stop) !important;
+    background: -moz-linear-gradient(center bottom, $yellow 0%, $yellow-stop 100%) !important;
+    background: -o-linear-gradient($yellow-stop, $yellow) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$yellow-stop}, endColorstr=#{$yellow}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-purple-gradient {
+    background: $purple !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $purple), color-stop(1, $purple-stop)) !important;
+    background: -ms-linear-gradient(bottom, $purple, $purple-stop) !important;
+    background: -moz-linear-gradient(center bottom, $purple 0%, $purple-stop 100%) !important;
+    background: -o-linear-gradient($purple-stop, $purple) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$purple-stop}, endColorstr=#{$purple}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-green-gradient {
+    background: $green !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $green), color-stop(1, $green-stop)) !important;
+    background: -ms-linear-gradient(bottom, $green, $green-stop) !important;
+    background: -moz-linear-gradient(center bottom, $green 0%, $green-stop 100%) !important;
+    background: -o-linear-gradient($green-stop, $green) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$green-stop}, endColorstr=#{$green}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-red-gradient {
+    background: $red !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $red), color-stop(1, $red-stop)) !important;
+    background: -ms-linear-gradient(bottom, $red, $red-stop) !important;
+    background: -moz-linear-gradient(center bottom, $red 0%, $red-stop 100%) !important;
+    background: -o-linear-gradient($red-stop, $red) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$red-stop}, endColorstr=#{$red}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-black-gradient {
+    background: $a-black !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $a-black), color-stop(1, $black-stop)) !important;
+    background: -ms-linear-gradient(bottom, $a-black, $black-stop) !important;
+    background: -moz-linear-gradient(center bottom, $a-black 0%, $black-stop 100%) !important;
+    background: -o-linear-gradient($black-stop, $a-black) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$black-stop}, endColorstr=#{$a-black}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.bg-maroon-gradient {
+    background: $maroon !important;
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0, $maroon), color-stop(1, $maroon-stop)) !important;
+    background: -ms-linear-gradient(bottom, $maroon, $maroon-stop) !important;
+    background: -moz-linear-gradient(center bottom, $maroon 0%, $maroon-stop 100%) !important;
+    background: -o-linear-gradient($maroon-stop, $maroon) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#{$maroon-stop}, endColorstr=#{$maroon}, GradientType=0) !important;
+    color: $color-white;
+}
+
+.user-block .description {
+    color: $color-999;
+}
+
+.img-bordered {
+    border: solid $border6;
+}
+
+.img-bordered-sm {
+    border: solid $border6;
+}
+
+.attachment-block {
+    border: solid $border-f4;
+    background: $background-f7;
+}
+
+.attachment-block .attachment-text {
+    color: $color-555;
+}
+
+.sort-highlight {
+    background: $background-f4;
+    border: dashed $border-ddd;
+    margin-bottom: 10px;
+}
+
+/*
+  Landscape: custom
+*/
+.label-yellow {
+    background-color: #FEE655;
+    color: $color-444;
+}
+
+.label-violet {
+    background-color: violet;
+}
+
+.label-grey {
+    background-color: $background19;
+    color: $color-444;
+}
+
+.label-white {
+    background-color: #FAFAFA;
+    color: $color-444;
+}
+
+.label-warning {
+    background-color: #FFB722;
+}
+
+.LabelInfo {
+    color: $color-white;
+    background-color: transparent;
+    border: solid $border-white;
+    cursor: default;
+}
+
+.LabelInfoCountLink {
+    color: $color-white;
+    background-color: transparent;
+    border: solid $border-white;
+}
+
+.pagination > .disabled > a, .pagination > .disabled > a:focus, .pagination > .disabled > a:hover, .pagination > .disabled > span, .pagination > .disabled > span:focus, .pagination > .disabled > span:hover {
+    color: $color-white;
+    cursor: not-allowed;
+    /*RDD*/
+    background-color: $background4;
+    /*background-color: $background2;*/
+    border-color: $border;
+}
+
+.pagination > .active > a, .pagination > .active > a:focus, .pagination > .active > a:hover, .pagination > .active > span, .pagination > .active > span:focus, .pagination > .active > span:hover {
+    z-index: 3;
+    /*RDD*/
+    color: $color-white;
+    /*color: #111;*/
+    cursor: default;
+    /*RDD*/
+    background-color: $background4;
+    /*background-color: #CED0D7;*/
+    border-color: $border;
+    /*border-color: #CED0D7;*/
+}
+
+.pagination > li > a, .pagination > li > span {
+    color: $color-white;
+    text-decoration: none;
+    background-color: $background2;
+    border: 1px solid $border;
+}
+
+.alert-danger-row {
+    background-color: $red;
+    color: $color-white;
+}
+
+.alert-warning-row {
+    background-color: #FFB722;
+    color: $color3;
+}
+
+.alert-gray-row {
+    background-color: $background19;
+    color: #282828;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.active > a:active {
+    border: solid #434A54;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.danger-event-tab.active > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.danger-event-tab.active > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.danger-event-tab.active > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.danger-event-tab.active > a:active {
+    background-color: $red;
+    color: $color-white;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.grey-event-tab.active > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.grey-event-tab.active > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.grey-event-tab.active > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.grey-event-tab.active > a:active {
+    background-color: $background19;
+}
+
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.warning-event-tab.active > a,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.warning-event-tab.active > a:hover,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.warning-event-tab.active > a:focus,
+.control-sidebar-dark .nav-tabs.control-sidebar-tabs > li.warning-event-tab.active > a:active {
+    background-color: #FFB722;
+    color: $color-white;
+}
+
+.control-sidebar .tab-content .tab-pane {
+    border: solid $border5;
+}
+
+.menu-img {
+    visibility: hidden;
+    border: solid $border-222;
+}
+
+.img-landscape-logo {
+    background-image: url('../img/LandscapeLogo.png');
+}
+
+#tdMainLeft > table[id^=tbl] .formLabel {
+    color: $theme-color; //  $color-white;
+}
+
+.menuTitle, .header-background {
+    background-color: $color3;
+}
+
+.page-menu > .menu-item:hover, .page-menu > .menu-item:hover > a,
+.page-menu > .menu-item-selected > a, .page-menu > .menu-item-selected {
+    color: $theme-color-inverse; // $color-white;
+    background: $background7;
+}
+
+.control-sidebar.control-sidebar-dark .formLabel {
+    color: $theme-color; // $color-white;
+}
+
+.control-sidebar.control-sidebar-dark .tabbed .formLabel {
+    color: $theme-color; //  $black; //black;
+}
+
+#divLocationAlarms .badge {
+    color: $color-111;
+}
+
+.pnl_container span {
+    color: $color-222;
+}
+
+/*RDD*/
+/* Modificato by Alessio Chiocchetti 22-10-20 */
+.background_gray_434A54 {
+    background-color: $theme-background-blocco-griglia !important;
+    /*    $background16
+    !important;
+*/
+}
+
+.selected_chosen_choices {
+    background-color: $background2 !important;
+}
+
+.tooltipster-sidetip.tooltipster-default.tooltipster-default-customized .tooltipster-box {
+    background: $background-grey;
+    border: solid $border-white;
+    box-shadow: 5px 5px 2px 0 $black04;
+}
+
+.tooltipster-sidetip.tooltipster-bottom .tooltipster-arrow-border {
+    border-bottom-color: $border-white;
+}
+
+.tooltipster-sidetip.tooltipster-left .tooltipster-arrow-border {
+    border-left-color: $border-white;
+}
+
+.tooltipster-sidetip.tooltipster-right .tooltipster-arrow-border {
+    border-right-color: $border-white;
+}
+
+.tooltipster-sidetip.tooltipster-top .tooltipster-arrow-border {
+    border-top-color: $border-white;
+}
+
+// messe da luca
+.dataTable td {
+    color: $theme-color;
+}
+
+.formLabel.form_acsPerson {
+    color: $theme-color;
+}
+
+.form_acsPerson {
+    color: $theme-color;
+}
+
+span.formInput {
+    color: $theme-color;
+    background-color: $sidebar-right-background; //$theme-background;
+}
+
+.formInputDisabled {
+    color: $theme-color-inverse;
+}

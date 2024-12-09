@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>AccessControlCategory.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Categorie</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Nome</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Validità inizio</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_START_TIME</Name>
+          <Text>Ore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>Validità fine</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END_TIME</Name>
+          <Text>Ore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COLOR</Name>
+          <Text>Colore</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ZONE</Name>
+          <Text>Zone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FREE_ACCESS</Name>
+          <Text>Ingresso libero</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Nessun elemento presente</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Totale</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_PDF</Name>
+			  <Text>Esporta in formato PDF</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_CSV</Name>
+			  <Text>Esporta in formato Csv</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EXPORT_XLS</Name>
+			  <Text>Esporta in formato Xls</Text>
+		  </LangLabel>
+	  </Labels>
+    </LangGroup>
+	  <LangGroup>
+		  <Name>BOOL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>TRUE</Name>
+				  <Text>SI</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>FALSE</Name>
+				  <Text>NO</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+  </Groups>
+</LangFile>

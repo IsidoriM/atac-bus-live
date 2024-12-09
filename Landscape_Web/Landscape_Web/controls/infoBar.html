@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        var locationInfo;
+
+        function setInfoBar(BarIndex, Content, Devices, Sensors, Areas, Alarms, LocationID, UpdateOnly, AlarmBgColor) {
+            if (Devices.length == 0)
+                document.getElementsByName("infoBarCounts")[BarIndex].style.display = "none";
+            else
+                document.getElementsByName("infoBarCounts")[BarIndex].style.display = "table-cell";
+
+            var infoBarDevices = document.getElementsByName("infoBarDevices")[BarIndex];
+            $("table[name='infoBar']:eq(" + (BarIndex) + ")").fadeIn(150);
+
+            if (!UpdateOnly)
+                document.getElementsByName("infoBarName")[BarIndex].innerHTML = Content;
+
+            infoBarDevices.innerHTML = Devices;
+
+            if (BarIndex == 1) {
+                $("a[name='infoBarDevicesLink']:eq(1)").
+                    attr('href', "Asset.aspx?c=1&l=" + LocationID);
+
+                $("a[name='infoBarSensorsLink']:eq(1)").
+                    attr('href', "Asset.aspx?c=2&l=" + LocationID);
+
+                $("a[name='infoBarAlarmsLink']:eq(1)").
+                    attr('href', "Alarms.aspx?l=" + LocationID);
+            }
+
+            document.getElementsByName("infoBarSensors")[BarIndex].innerHTML = Sensors;
+            document.getElementsByName("infoBarAreas")[BarIndex].innerHTML = Areas;
+            document.getElementsByName("infoBarAlarms")[BarIndex].innerHTML = Alarms;
+            document.getElementsByName("infoBarAlarms")[BarIndex].style.backgroundColor = Alarms == 0 ? "green" : AlarmBgColor;
+        }
+
+    </script>
+
+    <table name="infoBar" border="0" style="width:100%; height:100%; padding:0; border-collapse:collapse; display:none;
+-           moz-user-select: none;-webkit-user-select: none; -ms-user-select: none; user-select: none; -o-user-select: none;">
+        <tr>
+            <td>
+                <div name="infoBarName" class="LabelInfoName" style="width:25vw"></div>
+            </td>
+            <td name="infoBarCounts" style="vertical-align:middle">
+                <table style="float:right">
+                    <tr>
+                        <td>
+                            <div class="LabelInfo" style="text-transform: uppercase">§§BAR/APP</div><a name="infoBarDevicesLink" href="Asset.aspx?c=1" target="_blank"><div name="infoBarDevices" class="LabelInfoCountLink"></div></a>
+                        </td>
+                        <td>
+                            <div class="LabelInfo" style="text-transform: uppercase">§§BAR/SENSORS</div><a name="infoBarSensorsLink" href="Asset.aspx?c=2" target="_blank"><div name="infoBarSensors" class="LabelInfoCountLink"></div></a>
+                        </td>
+                        <td style="cursor:default">
+                            <div class="LabelInfo" style="text-transform: uppercase">§§BAR/AREAS</div><div name="infoBarAreas" class="LabelInfoCount"></div>
+                        </td>
+                        <td>
+                            <div class="LabelInfo" style="text-transform: uppercase">§§BAR/ALARMS</div><a name="infoBarAlarmsLink" href="Alarms.aspx" target="_blank"><div name="infoBarAlarms" style="color:black;font-weight:600" class="LabelInfoCountLink"></div></a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

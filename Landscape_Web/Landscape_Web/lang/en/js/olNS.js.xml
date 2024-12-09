@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>olNS.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DEVICES</Name>
+          <Text>DEVICES</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SENSORS</Name>
+          <Text>SENSORS</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ALARMS</Name>
+          <Text>ALARMS</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>    
+  </Groups>
+</LangFile>

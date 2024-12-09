@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>AccessControlLog.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>FILTER</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>ACCESS LOG</Text>
+        </LangLabel>
+
+        <LangLabel>
+          <Name>DATE_START</Name>
+          <Text>Start date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DATE_END</Name>
+          <Text>End date</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>AREA</Name>
+			  <Text>Area</Text>
+		  </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ATTRIBS</Name>
+          <Text>Show device events</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>User</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>KEY</Name>
+          <Text>Key</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>GROUP</Name>
+          <Text>Zona</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CATEGORY</Name>
+          <Text>Category</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT</Name>
+          <Text>Event</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UPDATE</Name>
+          <Text>Update</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_PDF</Name>
+          <Text>Export to PDF file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_CSV</Name>
+          <Text>Export to CSV file</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPORT_XLS</Name>
+          <Text>Export to XLS file</Text>
+        </LangLabel>
+
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DATE</Name>
+          <Text>Date</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEVICE</Name>
+          <Text>Device</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EVENT</Name>
+          <Text>Event</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>KEY</Name>
+          <Text>Key</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USER</Name>
+          <Text>User</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>LOCATION</Name>
+          <Text>Location</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

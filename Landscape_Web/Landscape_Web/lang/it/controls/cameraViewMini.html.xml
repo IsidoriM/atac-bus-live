@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>cameraViewMini.html</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>FULLSCREEN</Name>
+          <Text>Schermo pieno</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CLOSE</Name>
+          <Text>Chiudi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+	  <LangGroup>
+		  <Name>MSG</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>MAX_CAMS</Name>
+				  <Text>Raggiunto il limite massimo di flussi contemporanei</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+  </Groups>
+</LangFile>

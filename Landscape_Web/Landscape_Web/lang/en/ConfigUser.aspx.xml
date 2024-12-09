@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>ConfigUser.aspx</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>ID</Name>
+          <Text>ID</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TITLE</Name>
+          <Text>Users</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USERNAME</Name>
+          <Text>Username</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NAME</Name>
+          <Text>Name</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SURNAME</Name>
+          <Text>Surname</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FISCALCODE</Name>
+          <Text>Fiscal code</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMAIL</Name>
+          <Text>Email</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMAIL2</Name>
+          <Text>Email 2</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PHONE</Name>
+          <Text>Phone</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PHONE2</Name>
+          <Text>Phone 2</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>COMPANY</Name>
+          <Text>Company</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NOTES</Name>
+          <Text>Notes</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ROLE</Name>
+          <Text>Role</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITES</Name>
+          <Text>Enabled sites</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PRIVACY</Name>
+          <Text>Privacy mask</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CHANGE_PWD</Name>
+          <Text>Change password required</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>VR_RECEPTION</Name>
+			<Text>Remote reception</Text>
+		</LangLabel>
+        <LangLabel>
+          <Name>TENANT_ADMIN</Name>
+          <Text>Access control admin</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_CLASS_ID</Name>
+          <Text>Enabled badges</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANT_ID</Name>
+          <Text>Enabled tenants</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEFAULT_TENANT_ID</Name>
+          <Text>Default tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TENANTS</Name>
+          <Text>Tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>AUTHTYPE</Name>
+          <Text>Auth</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>USERCODE</Name>
+          <Text>Type</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EXPIRE_ACCESS</Name>
+          <Text>Expire Access</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>REGISTRY</Name>
+			  <Text>Registry</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NOTIFY</Name>
+			  <Text>Notify</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CANAL</Name>
+			  <Text>Canal</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>LINK</Name>
+			  <Text>Riferiment</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>ENABLE</Name>
+			  <Text>Enable</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SMS</Name>
+			  <Text>Phone</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>EMAILNOTIFY</Name>
+			  <Text>Email</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TELEGRAM</Name>
+			  <Text>Telegram ID</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TROLE</Name>
+			  <Text>Role</Text>
+		  </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>New</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Create</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Save</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Delete</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD</Name>
+          <Text>Change password</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>USERNAME</Name>
+          <Text>Please insert the username</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_FISCALCODE</Name>
+          <Text>Fiscal code incorrect format</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>ROLE</Name>
+          <Text>Please select the user's role</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NO_TENANTS</Name>
+          <Text>Please select at least one tenant to enable</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NO_DEFAULT_TENANT</Name>
+          <Text>Please select the default tenant</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_DEFAULT_TENANT</Name>
+          <Text>The default tenant must be among those enabled</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SITE</Name>
+          <Text>Please select at least one site</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>BADGE_CLASS</Name>
+          <Text>Please select at least one badge class</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_UPDATED</Name>
+          <Text>Password updated</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>NEW_PWD</Name>
+          <Text>Enter the new password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD</Name>
+          <Text>Enter the password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CANCEL</Name>
+          <Text>Operation canceled</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_CONFIRM</Name>
+          <Text>Confirm the password</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PWD_NOT_MATCH</Name>
+          <Text>Passwords do not match</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>No records</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>TOTAL_GRID</Name>
+          <Text>Total</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

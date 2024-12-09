@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configPatrol.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>TEXT_MAX</Name>
+          <Text>E' stata superata la lunghezza massima del testo</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_NAME</Name>
+          <Text>Inserire il nome della ronda</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_ELEMENTS</Name>
+          <Text>Inserire il numero di secondi di durata degli elementi</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_NOT_VALID</Name>
+          <Text>Durata non valida</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DURATION_MIN</Name>
+          <Text>La durata minima è di 4 secondi</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>BTN</Name>
+      <Labels>
+        <LangLabel>
+          <Name>NEW</Name>
+          <Text>Nuova</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CREATE</Name>
+          <Text>Crea</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SAVE</Name>
+          <Text>Salva</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DEL</Name>
+          <Text>Elimina</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+    <LangGroup>
+      <Name>TBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>CAM</Name>
+          <Text>Videocamera</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VIEW</Name>
+          <Text>Vista</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+
+  </Groups>
+</LangFile>

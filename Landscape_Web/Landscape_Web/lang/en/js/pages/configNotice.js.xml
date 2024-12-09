@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>configNotice.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>SELECT_SMTP</Name>
+          <Text>Enter the SMTP server</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_SMTP_PORT</Name>
+          <Text>Enter the port of the SMTP server</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_MAIL</Name>
+          <Text>Enter the email address of the SMTP server</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_USER</Name>
+          <Text>Enter the username of the SMTP server</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SELECT_PASS</Name>
+          <Text>Enter the SMTP server password</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>
