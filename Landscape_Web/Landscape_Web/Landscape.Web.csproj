@@ -228,10 +228,6 @@
     <Content Include="audio\failure.mp3" />
     <Content Include="audio\logout.mp3" />
     <Content Include="audio\offline.mp3" />
-    <Content Include="bin\LanguageModule.dll" />
-    <Content Include="bin\turbojpeg.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <Content Include="CameraViewLiteExt.aspx" />
     <Content Include="ConfigAlarmCommands.aspx" />
     <Content Include="ConfigAlert.aspx" />
@@ -1049,6 +1045,9 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <Content Include="TreeDevice.aspx" />
+    <Content Include="turbojpeg.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Version.xml" />
     <Content Include="Video.ashx" />
     <Content Include="Template_ACS_Import.xlsx" />
@@ -1710,6 +1709,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="bin\" />
     <Folder Include="log\" />
     <Folder Include="Properties\PublishProfiles\" />
     <Folder Include="video\" />
@@ -1745,6 +1745,9 @@
     <Content Include="lang\it\AccessControlCompany.aspx.xml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
