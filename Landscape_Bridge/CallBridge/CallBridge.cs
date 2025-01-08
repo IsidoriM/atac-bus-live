@@ -28,30 +28,6 @@ namespace CallBridge
                 return client.SendAsync(requestMessage).Result;
             }
         }
-
-        //public static async Task<HttpResponseMessage> CallGet(string command)
-        //{
-        //    HttpResponseMessage Res;
-        //    using (var client = new HttpClient())
-        //    {
-        //        client.BaseAddress = new Uri(command);
-        //        //Res = await client.GetAsync(command).ConfigureAwait(false);
-        //        Res = await client.GetAsync(command);
-        //    }
-        //    return Res;
-        //}
-
-        //public static async Task<HttpResponseMessage> CallPost(string command, StringContent cache)
-        //{
-        //    HttpResponseMessage Res;
-        //    using (var client = new HttpClient())
-        //    {
-        //        client.BaseAddress = new Uri(command);
-        //        //Res = await client.PostAsync(command, cache).ConfigureAwait(false);
-        //        Res = await client.PostAsync(command, cache);
-        //    }
-        //    return Res;
-        //}
     }
 }
 
