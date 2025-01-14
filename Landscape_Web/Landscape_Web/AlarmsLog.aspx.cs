@@ -35,7 +35,7 @@ namespace Landscape.Web
                         Result.ToObject<List<StatusHistory>>();
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return null;
             }

@@ -1,8 +1,12 @@
-﻿using corespace;
+﻿using CallBridge;
+using corespace;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;
+using System.Reflection;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 
 namespace CallBridge
@@ -37,9 +41,19 @@ namespace corespace
     {
         public static string getUrl(string apiUrl)
         {
-            return $"http://localhost:5000/LandscapeGateway/{apiUrl}";
+           return Gateway.ports(apiUrl);
+            //int index = apiUrl.IndexOf("/");
+            //string route = string.Empty;
+            //if (index > 0)
+            //    route = apiUrl.Substring(0, index);
+            //else
+            //    route = apiUrl;
+            ////IConfigurationRoot configuration = new ConfigurationBuilder().AddJsonFile("EndPoint.json").Build();
+            ////string Porta = configuration.GetSection(route)["port"];
+            //string Porta = Gateway.ports(route);
+            //string Url = $"http://localhost:{Porta}/{apiUrl}";
+            //return Url;
         }
-
         public static StringContent Content<Type>(Type data)
         {
             string json = JsonConvert.SerializeObject(data);

@@ -27,7 +27,7 @@ namespace Landscape.Web
                         Result.ToObject<List<UserLog>>();
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return null;
             }

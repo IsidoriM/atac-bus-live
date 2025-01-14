@@ -27,7 +27,7 @@ namespace Landscape.Web
                         Result.ToObject<List<LogOperator>>();
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return null;
             }

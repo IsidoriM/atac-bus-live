@@ -245,7 +245,7 @@ namespace Landscape.Client
                     StreamChanged(this, DateTime.Now);
                 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             
             }
@@ -312,7 +312,7 @@ namespace Landscape.Client
                 }
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 //Log.WriteError("PML_BASE.ConnectToServer: " + e.Message);
                 return false;
