@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Authorization", "Authorization\Landscape.Authorization.csproj", "{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Condivisi", "Condivisi", "{B4DCA028-A8B1-4F07-85FA-5AFD462CC0A9}"
 	ProjectSection(SolutionItems) = preProject
 		..\Condivisi\.dockerignore = ..\Condivisi\.dockerignore
@@ -17,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.DB", "..\Condivis
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.AccessControl", "AccessControl\Landscape.AccessControl.csproj", "{94C9D8B9-BAC9-43F9-AEA3-279994DF12EF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Commands", "Commands\Landscape.Commands.csproj", "{D18F2849-6016-4E7F-883C-2601A31B7664}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Automation", "Automation\Landscape.Automation.csproj", "{D18F2849-6016-4E7F-883C-2601A31B7664}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.ConfiguringAttributes", "ConfiguringAttributes\Landscape.ConfiguringAttributes.csproj", "{C447E1B7-392E-4A84-B6BC-0ABD29B6A777}"
 EndProject
@@ -29,33 +27,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.TicketManagement"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.AlarmNotifications", "AlarmNotifications\Landscape.AlarmNotifications.csproj", "{C8F3F488-B1AE-4E66-83F9-2DED671E6B46}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.DevicePages", "DevicePages\Landscape.DevicePages.csproj", "{41FE4FAB-5B54-4A3A-B374-D02C26CD9F5B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.CommandPlanning", "CommandPlanning\Landscape.CommandPlanning.csproj", "{218D3D21-CE7A-491B-B81D-54D2A6A078F4}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.AlertPopup", "AlertPopup\Landscape.AlertPopup.csproj", "{4886961C-33D6-4B2C-8B25-E677CC5D062D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.OperatingProcedures", "OperatingProcedures\Landscape.OperatingProcedures.csproj", "{799641FA-281C-4827-96AC-1BFA3E885E40}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.AutomationRules", "AutomationRules\Landscape.AutomationRules.csproj", "{E0314DF4-FE77-4B23-8543-4E9C3485D862}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.WebSite", "WebSite\Landscape.WebSite.csproj", "{0386F864-AE05-4405-840F-61228D3FE675}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Site", "Site\Landscape.Site.csproj", "{0386F864-AE05-4405-840F-61228D3FE675}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.CurrentDeviceStatus", "CurrentDeviceStatus\Landscape.CurrentDeviceStatus.csproj", "{BE89FD10-9AA5-402C-BE74-F30F6F6C82B8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.StreamingMJPEG", "StreamingMJPEG\Landscape.StreamingMJPEG.csproj", "{66DDD193-95E6-49F0-A509-2D3F673AF427}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.StreamingMulticast", "StreamingMulticast\Landscape.StreamingMulticast.csproj", "{D2892A67-8ED1-44A0-849F-6F11B5027B17}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.TenantAPI", "TenantAPI\Landscape.TenantAPI.csproj", "{249B92E7-B64C-40E7-9D8A-EA6D81C553B9}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Placement", "Placement\Landscape.Placement.csproj", "{A6F86085-B211-453F-959E-915ADD7A7DAE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Streaming", "Streaming\Landscape.Streaming.csproj", "{D2892A67-8ED1-44A0-849F-6F11B5027B17}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.ProcessService", "ProcessService\Landscape.ProcessService.csproj", "{3AB1C726-54A9-49E3-99FD-7766926DCE51}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallingClasses", "..\Condivisi\CallingClasses\CallingClasses.csproj", "{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.NotUsed", "NotUsed\Landscape.NotUsed.csproj", "{5FA2C663-2736-4BC6-A5BE-E2A9A2180835}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,10 +43,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -103,26 +79,6 @@ Global
 		{C8F3F488-B1AE-4E66-83F9-2DED671E6B46}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C8F3F488-B1AE-4E66-83F9-2DED671E6B46}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C8F3F488-B1AE-4E66-83F9-2DED671E6B46}.Release|Any CPU.Build.0 = Release|Any CPU
-		{41FE4FAB-5B54-4A3A-B374-D02C26CD9F5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{41FE4FAB-5B54-4A3A-B374-D02C26CD9F5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{41FE4FAB-5B54-4A3A-B374-D02C26CD9F5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{41FE4FAB-5B54-4A3A-B374-D02C26CD9F5B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{218D3D21-CE7A-491B-B81D-54D2A6A078F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{218D3D21-CE7A-491B-B81D-54D2A6A078F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{218D3D21-CE7A-491B-B81D-54D2A6A078F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{218D3D21-CE7A-491B-B81D-54D2A6A078F4}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4886961C-33D6-4B2C-8B25-E677CC5D062D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4886961C-33D6-4B2C-8B25-E677CC5D062D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4886961C-33D6-4B2C-8B25-E677CC5D062D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4886961C-33D6-4B2C-8B25-E677CC5D062D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{799641FA-281C-4827-96AC-1BFA3E885E40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{799641FA-281C-4827-96AC-1BFA3E885E40}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{799641FA-281C-4827-96AC-1BFA3E885E40}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{799641FA-281C-4827-96AC-1BFA3E885E40}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E0314DF4-FE77-4B23-8543-4E9C3485D862}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E0314DF4-FE77-4B23-8543-4E9C3485D862}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E0314DF4-FE77-4B23-8543-4E9C3485D862}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E0314DF4-FE77-4B23-8543-4E9C3485D862}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0386F864-AE05-4405-840F-61228D3FE675}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0386F864-AE05-4405-840F-61228D3FE675}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0386F864-AE05-4405-840F-61228D3FE675}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -131,22 +87,10 @@ Global
 		{BE89FD10-9AA5-402C-BE74-F30F6F6C82B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BE89FD10-9AA5-402C-BE74-F30F6F6C82B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BE89FD10-9AA5-402C-BE74-F30F6F6C82B8}.Release|Any CPU.Build.0 = Release|Any CPU
-		{66DDD193-95E6-49F0-A509-2D3F673AF427}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{66DDD193-95E6-49F0-A509-2D3F673AF427}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{66DDD193-95E6-49F0-A509-2D3F673AF427}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{66DDD193-95E6-49F0-A509-2D3F673AF427}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D2892A67-8ED1-44A0-849F-6F11B5027B17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D2892A67-8ED1-44A0-849F-6F11B5027B17}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D2892A67-8ED1-44A0-849F-6F11B5027B17}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D2892A67-8ED1-44A0-849F-6F11B5027B17}.Release|Any CPU.Build.0 = Release|Any CPU
-		{249B92E7-B64C-40E7-9D8A-EA6D81C553B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{249B92E7-B64C-40E7-9D8A-EA6D81C553B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{249B92E7-B64C-40E7-9D8A-EA6D81C553B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{249B92E7-B64C-40E7-9D8A-EA6D81C553B9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A6F86085-B211-453F-959E-915ADD7A7DAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A6F86085-B211-453F-959E-915ADD7A7DAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A6F86085-B211-453F-959E-915ADD7A7DAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A6F86085-B211-453F-959E-915ADD7A7DAE}.Release|Any CPU.Build.0 = Release|Any CPU
 		{3AB1C726-54A9-49E3-99FD-7766926DCE51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3AB1C726-54A9-49E3-99FD-7766926DCE51}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3AB1C726-54A9-49E3-99FD-7766926DCE51}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -155,10 +99,6 @@ Global
 		{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5FA2C663-2736-4BC6-A5BE-E2A9A2180835}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5FA2C663-2736-4BC6-A5BE-E2A9A2180835}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5FA2C663-2736-4BC6-A5BE-E2A9A2180835}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5FA2C663-2736-4BC6-A5BE-E2A9A2180835}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

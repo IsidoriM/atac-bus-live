@@ -3,11 +3,11 @@ using Microsoft.AspNet.SignalR;
 using Microsoft.AspNet.SignalR.Hubs;
 
 using Landscape.DB.DML;
-using System.Web.Http;
+
 namespace Landscape.CurrentDeviceStatus
 {
     [HubName("eventsHub")]
-    //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator, System, ReadOnly")]
+    // [Authorize(Roles = "Admin, Operator, System, ReadOnly")]
     public class EventsHub : Hub
     {
         private static IHubContext hubContext = GlobalHost.ConnectionManager.GetHubContext<EventsHub>();

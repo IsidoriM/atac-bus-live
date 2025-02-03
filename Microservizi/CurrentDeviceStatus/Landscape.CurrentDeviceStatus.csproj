@@ -342,8 +342,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Charts.cs" />
     <Compile Include="Const.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
+    <Compile Include="Controllers\AlertActionController.cs" />
+    <Compile Include="Controllers\AlertController.cs" />
+    <Compile Include="Controllers\CommandController.cs" />
+    <Compile Include="Controllers\StatusAlertController.cs" />
+    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
@@ -439,6 +442,10 @@
     <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Condivisi\CallingClasses\CallingClasses.csproj">
+      <Project>{7ff483e1-9ec2-49a4-bf8a-2a7f9456c297}</Project>
+      <Name>CallingClasses</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Condivisi\Landscape_ActiveDirectory_Lib\Landscape_ActiveDirectory_Lib.csproj">
       <Project>{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}</Project>
       <Name>Landscape_ActiveDirectory_Lib</Name>
@@ -476,9 +483,9 @@
         <WebProjectProperties>
           <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>5015</DevelopmentServerPort>
+          <DevelopmentServerPort>5003</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:5015/</IISUrl>
+          <IISUrl>http://localhost:5009/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

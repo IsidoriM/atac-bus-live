@@ -11,6 +11,7 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace Landscape.Server.Controllers
 {
@@ -31,6 +32,19 @@ namespace Landscape.Server.Controllers
         {
             string command = core.getUrl($"AttribAssign/AttribAssignDeviceModelGet/{DeviceModelID.ToString()}/{HidePML.ToString()}");
             return bridge.CallGet(command);
+
+            //HttpResponseMessage response = bridge.CallGet(command);
+            //if (response != null)
+            //{
+            //    var _response = response.Content.ReadAsStringAsync();
+
+            //    if (response.StatusCode.Equals(HttpStatusCode.OK))
+            //    {
+            //        var generatedcsResponce = JsonConvert.DeserializeObject<List<datiAttr>>(_response.Result);
+            //        return Request.CreateResponse(HttpStatusCode.OK, generatedcsResponce);
+            //    }
+            //}
+            //return response;
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -58,4 +72,34 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
     }
+    //public class datiAttr
+    //{
+    //    public int AttribID { get; set; }
+    //    public string AttribName { get; set; }
+    //    public string AttribDescr { get; set; }
+    //    public int DeviceModelID { get; set; }
+    //    public int DeviceTypeID { get; set; }
+    //    public int AttribValueTypeID { get; set; }
+    //    public int AttribMultiAttribID { get; set; }
+    //    public int AttribValueTextMaxLength { get; set; }
+    //    public bool AttribFromPML { get; set; }
+    //    public bool AttribValueStat { get; set; }
+    //    public int AttribAssignID { get; set; }
+    //    public int AttribAssignAttribID { get; set; }
+    //    public int AttribAssignDeviceModelID { get; set; }
+    //    public int AttribAssignDeviceTypeID { get; set; }
+    //    public bool AttribAssignValueMandatory { get; set; }
+    //    public bool AttribAssignValueNullable { get; set; }
+    //    public bool AttribAssignToolTip { get; set; }
+    //    public int AttribAssignToolTipOrder { get; set; }
+    //    public string ValueTypeName { get; set; }
+    //    public string ValueTypeFormat { get; set; }
+    //    public string ValueTypeSymbol { get; set; }
+    //    public int ValueTypeDataTypeID { get; set; }
+    //    public string ValueTypeRegEx { get; set; }
+    //    public string ValueTypeTrue { get; set; }
+    //    public string ValueTypeFalse { get; set; }
+
+
+    //}
 }

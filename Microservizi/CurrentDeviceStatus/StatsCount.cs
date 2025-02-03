@@ -36,7 +36,7 @@ namespace Landscape.CurrentDeviceStatus
                     LastMinDone = now.Minute;
                 }
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
                 //Log.WriteError("ERROR SQL StatsCount.Elapsed: " + ex.Message);
             }

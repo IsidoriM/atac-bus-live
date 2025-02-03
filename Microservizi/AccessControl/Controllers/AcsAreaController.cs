@@ -16,14 +16,16 @@ namespace Landscape.AccessControl.Controllers
     public class AcsAreaController : ApiController
     {
         [HttpGet, Route("AcsAreaGet/{AcsAreaID}/{AcsAreaName}/{AcsLocationID}/{AcsAreaIsOutside}/{PageNumber}/{PageSize}/{TenantID}")]
-        public HttpResponseMessage AcsAreaGet(int AcsAreaID, string AcsAreaName, int AcsLocationID, bool? AcsAreaIsOutside, int PageNumber, int PageSize, int TenantID)
+        public HttpResponseMessage AcsAreaGet(int AcsAreaID, string AcsAreaName, int AcsLocationID, string AcsAreaIsOutside, int PageNumber, int PageSize, int TenantID)
         {
             try
             {
+                bool? AreaIsOutside = null;
+                if (AcsAreaIsOutside != "null") AreaIsOutside = Convert.ToBoolean(AcsAreaIsOutside);
 
                 List<AcsArea> result;
                 AcsArea_BLL AcsArea_bll = new AcsArea_BLL();
-                result = AcsArea_bll.AcsAreaGet(TenantID, AcsAreaID, DF.Str(AcsAreaName), AcsLocationID, AcsAreaIsOutside, PageNumber, PageSize);
+                result = AcsArea_bll.AcsAreaGet(TenantID, AcsAreaID, DF.Str(AcsAreaName), AcsLocationID, AreaIsOutside, PageNumber, PageSize);
                 AcsArea_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

@@ -6950,7 +6950,6 @@
       <DependentUpon>CameraViewLiteExt.aspx</DependentUpon>
     </Compile>
     <Compile Include="class\ExportClass.cs" />
-    <Compile Include="class\Log.cs" />
     <Compile Include="class\UseOpenIdConnectAuthenticationPatched.cs" />
     <Compile Include="ConfigAlarmCommands.aspx.cs">
       <DependentUpon>ConfigAlarmCommands.aspx</DependentUpon>

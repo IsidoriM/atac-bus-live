@@ -36,7 +36,7 @@ namespace Landscape.TicketManagement
                     LastMinDone = now.Minute;
                 }
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
                 //Log.WriteError("ERROR SQL StatsValue.Elapsed: " + ex.Message);
             }

@@ -14,18 +14,22 @@ namespace Landscape.AccessControl.Controllers
     [RoutePrefix("AcsUserBadge")]
     public class AcsUserBadgeController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, System")]
         [HttpGet, Route("AcsUserBadgeGet/{AcsUserBadgeID}/{AcsUserID}/{AcsBadgeID}/{AcsUserBadgeDateStart}" +
             "/{AcsUserBadgeDateEnd}/{AcsUserBadgeActive}/{AcsUserBadgeOffline}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserBadgeGet(int AcsUserBadgeID, int AcsUserID, int AcsBadgeID, string AcsUserBadgeDateStart,
-            string AcsUserBadgeDateEnd, bool? AcsUserBadgeActive, bool? AcsUserBadgeOffline, int PageNumber, int PageSize)
+            string AcsUserBadgeDateEnd, string AcsUserBadgeActive, string AcsUserBadgeOffline, int PageNumber, int PageSize)
         {
+            bool? BadgeActive = null;
+            if ( AcsUserBadgeActive != "null") BadgeActive = Convert.ToBoolean(AcsUserBadgeActive);
+            bool? BadgeOffline = null;
+            if (AcsUserBadgeOffline != "null") BadgeOffline = Convert.ToBoolean(AcsUserBadgeActive);
+
             try
             {
                 List<AcsUserBadge> result;
                 AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
                 result = AcsUserBadge_bll.AcsUserBadgeGet(AcsUserBadgeID, AcsUserID, AcsBadgeID, DF.Str(AcsUserBadgeDateStart),
-                    DF.Str(AcsUserBadgeDateEnd), AcsUserBadgeActive, AcsUserBadgeOffline, PageNumber, PageSize);
+                    DF.Str(AcsUserBadgeDateEnd), BadgeActive, BadgeOffline, PageNumber, PageSize);
                 AcsUserBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -49,18 +53,18 @@ namespace Landscape.AccessControl.Controllers
             }
 
         }
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+
         [HttpGet, Route("AcsUserBadgeAssignmentGet/{AcsUserBadgeID}/{AcsUserID}/{AcsBadgeID}/{AcsUserName}/{AcsUserLastName}/{AcsUserFiscalCode}/" +
             "{AcsUserTenantID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTenantID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserBadgeAssignmentGet(int AcsUserBadgeID, int AcsUserID, int AcsBadgeID, string AcsUserName,
-            string AcsUserLastName, string AcsUserFiscalCode,int AcsUserTenantID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTenantID, int PageNumber, int PageSize)
+            string AcsUserLastName, string AcsUserFiscalCode, int AcsUserTenantID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTenantID, int PageNumber, int PageSize)
         {
             try
             {
                 List<AcsUserBadgeAssignment> result;
                 AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
                 result = AcsUserBadge_bll.AcsUserBadgeAssignmentGet(AcsUserBadgeID, AcsUserID, AcsBadgeID, DF.Str(AcsUserName),
-                    DF.Str(AcsUserLastName), DF.Str(AcsUserFiscalCode), AcsUserTenantID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeSN), DF.Str(AcsBadgeCode2), AcsBadgeTenantID,  PageNumber, PageSize);
+                    DF.Str(AcsUserLastName), DF.Str(AcsUserFiscalCode), AcsUserTenantID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeSN), DF.Str(AcsBadgeCode2), AcsBadgeTenantID, PageNumber, PageSize);
                 AcsUserBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

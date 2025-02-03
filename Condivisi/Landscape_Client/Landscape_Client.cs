@@ -658,6 +658,7 @@ namespace Landscape.Client
             }
             else
             {
+                Log.WriteError($"{Method} * {response.StatusCode} {GetUri(Model, Method, Parameters)}");
                 return null;
             }
 

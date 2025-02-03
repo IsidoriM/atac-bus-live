@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.Services;
@@ -21,13 +20,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return Glb.Api(ClientID).
                         GetObj(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else
-                    return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -40,13 +35,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return Glb.Api(ClientID).
                         GetObj(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else
-                    return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -59,13 +50,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         GetList(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else
-                    return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -78,13 +65,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         GetList(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else
-                    return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -98,13 +81,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         GetString(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else
-                    return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -117,12 +96,9 @@ namespace Landscape.Web
         {
             try
             {
-                var rtn = Glb.Api(ClientID).
+                return Glb.Api(ClientID).
                         GetString(Model, Method, Parameters).
-                        Result;
-                if (rtn != null)
-                    return rtn.ToString();
-                else return RetError;
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -138,12 +114,8 @@ namespace Landscape.Web
                 if (!Glb.ClientAlive(ClientID))
                     return RetExpired;
 
-                var rtn = Glb.Api(ClientID).
-                        GetDateTime(Model, Method, Parameters).Result;
-                if (rtn != null)
-                    return rtn.ToString("yyyy-MM-dd HH:mm:ss");
-                else
-                    return RetError;
+                return Glb.Api(ClientID).
+                        GetDateTime(Model, Method, Parameters).Result.ToString("yyyy-MM-dd HH:mm:ss");
             }
             catch (Exception)
             {
@@ -169,14 +141,14 @@ namespace Landscape.Web
             }
         }
 
-        [WebMethod(EnableSession = false)]
+        [WebMethod(EnableSession=false)]
         public static String GetInt(String ClientID, String Model, String Method, String Parameters)
         {
             try
             {
-                return Glb.Api(ClientID).
-                         GetInt(Model, Method, Parameters).
-                         Result.ToString();
+                return  Glb.Api(ClientID).
+                        GetInt(Model, Method, Parameters).
+                        Result.ToString();
             }
             catch (Exception)
             {
@@ -189,7 +161,7 @@ namespace Landscape.Web
         {
             try
             {
-                return Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         GetInt(Model, Method, Parameters).
                         Result.ToString();
             }
@@ -228,7 +200,7 @@ namespace Landscape.Web
         {
             try
             {
-                return Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         ChangePassword(UsId, Key).
                         Result.ToString();
 
@@ -244,7 +216,7 @@ namespace Landscape.Web
         {
             try
             {
-                return Glb.Api(ClientID).
+                return  Glb.Api(ClientID).
                         ChangeRole(Username, Glb.AspNetRoleName(RoleIDNow), Glb.AspNetRoleName(RoleIDNew)).
                         Result.ToString();
             }

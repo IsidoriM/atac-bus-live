@@ -100,10 +100,121 @@ namespace CallBridge
                 case "Wiegand24":
                     port = "5002"
                 ; break;
+                case "EncodingW24":
+                    port = "5002"
+                ; break;
+                //*** port = "5003"
+                case "RuleAction":
+                    port = "5003"
+                ; break;
+                case "RuleCondition":
+                    port = "5003"
+                ; break;
+                case "RuleConditionType":
+                    port = "5003"
+                ; break;
+                case "Rule":
+                    port = "5003"
+                ; break;
+                case "SkedAction":
+                    port = "5003"
+                ; break;
+                case "Sked":
+                    port = "5003"
+                ; break;
+                case "SkedJob":
+                    port = "5003"
+                ; break;
+                case "CommandType":
+                    port = "5003"
+                ; break;
+                case "Command":
+                    port = "5003"
+                ; break;
+                case "Page":
+                    port = "5003"
+                ; break;
+                case "PageItem":
+                    port = "5003"
+                ; break;
+                //*** port = "5004"
+                case "AttribAssign":
+                    port = "5004"
+                ; break;
+                case "Attrib":
+                    port = "5004"
+                ; break;
+                case "MultiAttrib":
+                    port = "5004"
+                ; break;
+                case "MultiAttribStateClass":
+                    port = "5004"
+                ; break;
+                case "MultiAttribState":
+                    port = "5004"
+                ; break;
+                case "ValueType":
+                    port = "5004"
+                ; break;
+                //*** port = "5005"
+                case "DeviceBrand":
+                    port = "5005"
+                ; break;
+                case "Device":
+                    port = "5005"
+                ; break;
+                case "DeviceModel":
+                    port = "5005"
+                ; break;
+                case "DeviceStatusIcon":
+                    port = "5005"
+                ; break;
+                case "Tag":
+                    port = "5005"
+                ; break;
+                case "DeviceType":
+                    port = "5005"
+                ; break;
+                case "TreeNode":
+                    port = "5005"
+                ; break;
+                //*** port = "5006"
+                case "StatusHistoryStat":
+                    port = "5006"
+                ; break;
+                case "StatValue":
+                    port = "5006"
+                ; break;
+                //*** port = "5007"
+                case "ProcedureLog":
+                    port = "5007"
+                ; break;
+                case "Procedure":
+                    port = "5007"
+                ; break;
+                case "ProcedureStep":
+                    port = "5007"
+                ; break;
+                case "ProcedureStepLog":
+                    port = "5007"
+                ; break;
+                case "Ticket":
+                    port = "5007"
+                ; break;
+                case "TicketPriority":
+                    port = "5007"
+                ; break;
+                case "TicketStatus":
+                    port = "5007"
+                ; break;
+                case "TicketUpdate":
+                    port = "5007"
+                ; break;
+                //*** port = "5008"
                 case "AlarmCommands":
                     port = "5008"
                 ; break;
-                case  "Notifier":
+                case "Notifier":
                     port = "5008"
                 ; break;
                 case "NotifyAction":
@@ -133,198 +244,101 @@ namespace CallBridge
                 case "NotifyUserGroupTime":
                     port = "5008"
                 ; break;
+                //*** port = "5009"
                 case "AlertAction":
-                    port = "5011"
+                    port = "5009"
                 ; break;
                 case "Alert":
-                    port = "5011"
+                    port = "5009"
                 ; break;
                 case "StatusAlert":
-                    port = "5011"
-                ; break;
-                case "User":
-                    port = "5001"
-                ; break;
-                case "RuleAction":
-                    port = "5013"
-                ; break;
-                case "RuleCondition":
-                    port = "5013"
-                ; break;
-                case "RuleConditionType":
-                    port = "5013"
-                ; break;
-                case "Rule":
-                    port = "5013"
-                ; break;
-                case "SkedAction":
-                    port = "5010"
-                ; break;
-                case "Sked":
-                    port = "5010"
-                ; break;
-                case "SkedJob":
-                    port = "5010"
-                ; break;
-                case "CommandType":
-                    port = "5003"
-                ; break;
-                case "AttribAssign":
-                    port = "5004"
-                ; break;
-                case "Attrib":
-                    port = "5004"
-                ; break;
-                case "MultiAttrib":
-                    port = "5004"
-                ; break;
-                case "MultiAttribStateClass":
-                    port = "5004"
-                ; break;
-                case "MultiAttribState":
-                    port = "5004"
-                ; break;
-                case "ValueType":
-                    port = "5004"
-                ; break;
-                case "Command":
-                    port = "5015"
+                    port = "5009"
                 ; break;
                 case "Status":
-                    port = "5015"
-                ; break;
-                case "DeviceBrand":
-                    port = "5005"
-                ; break;
-                case "Device":
-                    port = "5005"
-                ; break;
-                case "DeviceModel":
-                    port = "5005"
-                ; break;
-                case "DeviceStatusIcon":
-                    port = "5005"
-                ; break;
-                case "Tag":
-                    port = "5005"
-                ; break;
-                case "DeviceType":
-                    port = "5005"
-                ; break;
-                case "TreeNode":
-                    port = "5005"
-                ; break;
-                case "Page":
                     port = "5009"
                 ; break;
-                case "PageItem":
-                    port = "5009"
-                ; break;
-                case "StatusHistoryStat":
-                    port = "5006"
-                ; break;
-                case "StatValue":
-                    port = "5006"
-                ; break;
-                case "ProcedureLog":
-                    port = "5012"
-                ; break;
-                case "Procedure":
-                    port = "5012"
-                ; break;
-                case "ProcedureStep":
-                    port = "5012"
-                ; break;
-                case "ProcedureStepLog":
-                    port = "5012"
-                ; break;
-                case "Location":
-                    port = "5019"
-                ; break;
-                case "Plan":
-                    port = "5019"
-                ; break;
-                case "AlarmState":
-                    port = "5020"
-                ; break;
-                case "Area":
-                    port = "5020"
-                ; break;
-                case "AreaDevice":
-                    port = "5020"
-                ; break;
-                case "CamRec":
-                    port = "5020"
-                ; break;
-                case "Config":
-                    port = "5020"
-                ; break;
-                case "File":
-                    port = "5020"
-                ; break;
-                case "Icon":
-                    port = "5020"
-                ; break;
-                case "LogOperator":
-                    port = "5020"
-                ; break;
-                case "Playback":
-                    port = "5020"
-                ; break;
-                case "PML":
-                    port = "5020"
-                ; break;
-                case "Role":
-                    port = "5020"
-                ; break;
-                case "StatePriorityColor":
-                    port = "5020"
-                ; break;
-                case "Theme":
-                    port = "5020"
-                ; break;
-                case "Streaming":
-                    port = "5016"
-                ; break;
-                case "Patrol":
-                    port = "5017"
-                ; break;
-                case "PatrolView":
-                    port = "5017"
-                ; break;
-                case "Stream":
-                    port = "5017"
-                ; break;
-                case "View":
-                    port = "5017"
-                ; break;
-                case "ViewLayout":
-                    port = "5017"
-                ; break;
-                case "ViewLayoutRect":
-                    port = "5017"
-                ; break;
+                //*** port = "5010"
                 case "Tenant":
-                    port = "5018"
-                ; break;
-                case "Ticket":
-                    port = "5007"
-                ; break;
-                case "TicketPriority":
-                    port = "5007"
-                ; break;
-                case "TicketStatus":
-                    port = "5007"
-                ; break;
-                case "TicketUpdate":
-                    port = "5007"
+                    port = "5010"
                 ; break;
                 case "City":
-                    port = "5014"
+                    port = "5010"
                 ; break;
                 case "Site":
-                    port = "5014"
+                    port = "5010"
                     ; break;
+                case "Location":
+                    port = "5010"
+                ; break;
+                case "Plan":
+                    port = "5010"
+                ; break;
+                //*** port = "5011"
+                case "Streaming":
+                    port = "5011"
+                ; break;
+                case "Patrol":
+                    port = "5011"
+                ; break;
+                case "PatrolView":
+                    port = "5011"
+                ; break;
+                case "Stream":
+                    port = "5011"
+                ; break;
+                case "View":
+                    port = "5011"
+                ; break;
+                case "ViewCam":
+                    port = "5011"
+                ; break;
+                case "ViewLayout":
+                    port = "5011"
+                ; break;
+                case "ViewLayoutRect":
+                    port = "5011"
+                ; break;
+                //*** port = "5012"
+                case "AlarmState":
+                    port = "5012"
+                ; break;
+                case "Area":
+                    port = "5012"
+                ; break;
+                case "AreaDevice":
+                    port = "5012"
+                ; break;
+                case "CamRec":
+                    port = "5012"
+                ; break;
+                case "Config":
+                    port = "5012"
+                ; break;
+                case "File":
+                    port = "5012"
+                ; break;
+                case "Icon":
+                    port = "5012"
+                ; break;
+                case "LogOperator":
+                    port = "5012"
+                ; break;
+                case "Playback":
+                    port = "5012"
+                ; break;
+                case "PML":
+                    port = "5012"
+                ; break;
+                case "Role":
+                    port = "5012"
+                ; break;
+                case "StatePriorityColor":
+                    port = "5012"
+                ; break;
+                case "Theme":
+                    port = "5012"
+                ; break;
+
             }
             string Url = $"http://localhost:{port}/{apiUrl}";
             return Url;

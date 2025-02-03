@@ -22,6 +22,7 @@ namespace CallBridge
                 return client.SendAsync(requestMessage).Result;
             }
         }
+
         public static HttpResponseMessage CallPost(string command, StringContent cache)
         {
             using (HttpClient client = new HttpClient())
@@ -42,17 +43,6 @@ namespace corespace
         public static string getUrl(string apiUrl)
         {
            return Gateway.ports(apiUrl);
-            //int index = apiUrl.IndexOf("/");
-            //string route = string.Empty;
-            //if (index > 0)
-            //    route = apiUrl.Substring(0, index);
-            //else
-            //    route = apiUrl;
-            ////IConfigurationRoot configuration = new ConfigurationBuilder().AddJsonFile("EndPoint.json").Build();
-            ////string Porta = configuration.GetSection(route)["port"];
-            //string Porta = Gateway.ports(route);
-            //string Url = $"http://localhost:{Porta}/{apiUrl}";
-            //return Url;
         }
         public static StringContent Content<Type>(Type data)
         {

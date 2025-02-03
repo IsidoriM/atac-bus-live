@@ -1832,7 +1832,7 @@
     };
 
 }(window.jQuery, window));
-/* jquery.signalR.transports.TicketManagementSentEvents.js */
+/* jquery.signalR.transports.serverSentEvents.js */
 // Copyright (c) .NET Foundation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 
@@ -1851,7 +1851,7 @@
             delete connection._.reconnectAttemptTimeoutHandle;
         };
 
-    signalR.transports.TicketManagementSentEvents = {
+    signalR.transports.serverSentEvents = {
         name: "serverSentEvents",
 
         supportsKeepAlive: function () {

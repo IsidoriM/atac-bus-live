@@ -342,8 +342,12 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Charts.cs" />
     <Compile Include="Const.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
+    <Compile Include="Controllers\CommandController.cs" />
+    <Compile Include="Controllers\PrecedureLogController.cs" />
+    <Compile Include="Controllers\ProcedureController.cs" />
+    <Compile Include="Controllers\ProcedureStepController.cs" />
+    <Compile Include="Controllers\ProcedureStepLogController.cs" />
+    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="Controllers\TicketController.cs" />
     <Compile Include="Controllers\TicketPriorityController.cs" />
     <Compile Include="Controllers\TicketStatusController.cs" />
@@ -484,7 +488,7 @@
         <WebProjectProperties>
           <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>5007</DevelopmentServerPort>
+          <DevelopmentServerPort>5003</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:5007/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

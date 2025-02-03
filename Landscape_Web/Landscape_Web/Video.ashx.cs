@@ -15,6 +15,7 @@ using System.Drawing.Imaging;
 using System.Text;
 using System.Reflection;
 using System.Globalization;
+using Landscape.Client;
 
 namespace Landscape.Web
 {

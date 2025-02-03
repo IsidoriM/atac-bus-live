@@ -4,6 +4,7 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Microsoft.Ajax.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -23,7 +24,9 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserBadgeGetAsync(int AcsUserBadgeID, int AcsUserID, int AcsBadgeID, string AcsUserBadgeDateStart,
             string AcsUserBadgeDateEnd, bool? AcsUserBadgeActive, bool? AcsUserBadgeOffline, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsUserBadge/AcsUserBadgeGet/{AcsUserBadgeID.ToString()}/{AcsUserID.ToString()}/{AcsBadgeID.ToString()}/{AcsUserBadgeDateStart}/{AcsUserBadgeDateEnd}/{AcsUserBadgeActive.ToString()}/{AcsUserBadgeOffline.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+            string BadgeActive = (AcsUserBadgeActive == null) ? "null" : AcsUserBadgeActive.ToString().ToUpper();
+            string BadgeOffline = (AcsUserBadgeActive == null) ? "null": AcsUserBadgeActive.ToString().ToUpper();
+            string command = core.getUrl($"AcsUserBadge/AcsUserBadgeGet/{AcsUserBadgeID.ToString()}/{AcsUserID.ToString()}/{AcsBadgeID.ToString()}/{AcsUserBadgeDateStart}/{AcsUserBadgeDateEnd}/{BadgeActive}/{BadgeOffline}/{PageNumber.ToString()}/{PageSize.ToString()}");
             return bridge.CallGet(command);
         }
 

@@ -13,6 +13,7 @@ using CallBridge;
 using corespace;
 using System.Threading.Tasks;
 using CallingClasses;
+using Newtonsoft.Json;
 
 namespace Landscape.Server.Controllers
 {
@@ -46,6 +47,18 @@ namespace Landscape.Server.Controllers
             int TenantID = Global.GetCurrentTenantID(this);
             string command = core.getUrl($"Site/SiteInfoGet/{SiteID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
+            //HttpResponseMessage response = bridge.CallGet(command);
+            //if (response != null)
+            //{
+            //    var _response = response.Content.ReadAsStringAsync();
+
+            //    if (response.StatusCode.Equals(HttpStatusCode.OK))
+            //    {
+            //        var generatedcsResponce = JsonConvert.DeserializeObject<List<datiSite>>(_response.Result);
+            //        return Request.CreateResponse(HttpStatusCode.OK, generatedcsResponce);
+            //    }
+            //}
+            //return response;
         }
 
         [Authorize(Roles = "Admin")]
@@ -99,4 +112,21 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
     }
+
+    //public class datiSite
+    //{
+    //    public int SiteID { get; set; }
+    //    public string SiteName { get; set; }
+    //    public string SiteDescr { get; set; }
+    //    public decimal SiteLatitude { get; set; }
+    //    public decimal SiteLongitude { get; set; }
+    //    public int SiteImgIconID { get; set; }
+    //    public int Areas { get; set; }
+    //    public int Devices { get; set; }
+    //    public int Sensors { get; set; }
+    //    public int PMLs { get; set; }
+    //    public int Alarms { get; set; }
+    //    public int MultiAttribStatePriorityID { get; set; }
+    //    public string StatePriorityColorBg { get; set; }
+    //}
 }

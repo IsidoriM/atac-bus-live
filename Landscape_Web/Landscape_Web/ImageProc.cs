@@ -13,6 +13,7 @@ using TurboJpegWrapper;
 using AForge;
 using AForge.Imaging;
 using AForge.Imaging.Filters;
+using Landscape.Client;
 
 namespace Landscape.Web
 {
