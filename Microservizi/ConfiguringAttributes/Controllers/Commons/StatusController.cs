@@ -1,6 +1,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -45,7 +46,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 SiteLastUpdate.TryAdd(SiteID, DateTime.Now);
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("GetLastUpdate")]
         public HttpResponseMessage GetLastUpdate()
         {
@@ -53,14 +53,12 @@ namespace Landscape.ConfiguringAttributes.Controllers
         }
 
         //RDD datetime server UTC
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("GetServerTime")]
         public HttpResponseMessage GetServerTime()
         {
             return Request.CreateResponse(HttpStatusCode.OK, DateTime.UtcNow);
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("GetLastUpdate/{SiteID}")]
         public HttpResponseMessage GetLastUpdate(int SiteID)
         {
@@ -68,7 +66,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, GetSiteLastUpdate(SiteID));
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusDeviceGet")]
         public HttpResponseMessage StatusDeviceGet(StatusDeviceParam Params)
         {
@@ -85,7 +82,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -94,7 +91,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -104,7 +101,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusAlarmGet")]
         public HttpResponseMessage StatusAlarmGet(StatusAlarmParam Params)
         {
@@ -119,7 +115,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -128,7 +124,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -138,7 +134,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusAttribGet")]
         public HttpResponseMessage StatusAttribGet(StatusAttribParam Params)
         {
@@ -156,7 +151,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -165,7 +160,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -175,7 +170,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusHistoryGet")]
         public HttpResponseMessage StatusHistoryGet(StatusHistoryParam Params)
         {
@@ -189,7 +183,8 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.ConfiguringAttributes", e
+);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -198,7 +193,8 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.ConfiguringAttributes", e
+);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -208,7 +204,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGet")]
         public HttpResponseMessage StatusClassHistoryGet(StatusClassHistoryParam Params)
         {
@@ -222,7 +217,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -231,7 +226,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -241,7 +236,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGetNotify")]
         public HttpResponseMessage StatusClassHistoryGetNotify(StatusClassHistoryParam Params)
         {
@@ -255,7 +249,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -264,7 +258,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -274,7 +268,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, System")]
         [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
         public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
         {
@@ -292,7 +285,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -301,7 +294,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -311,7 +304,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpGet, Route("StatusAlarmNotifyLevelGet")]
         public HttpResponseMessage StatusAlarmNotifyLevelGet()
         {
@@ -325,7 +317,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -334,7 +326,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -344,7 +336,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator, System")]
         [HttpPost, Route("StatusUpd")]
         public HttpResponseMessage StatusUpd(StatusUpdParams Params)
         {
@@ -443,7 +434,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -452,7 +443,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -462,7 +453,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}")]
         public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID)
         {
@@ -483,7 +473,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -492,7 +482,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -502,7 +492,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpGet, Route("StatusNotifiedUpd/{StatusID}")]
         public HttpResponseMessage StatusNotifiedUpd(String StatusID)
         {
@@ -518,7 +507,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -527,7 +516,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -538,7 +527,6 @@ namespace Landscape.ConfiguringAttributes.Controllers
         }
 
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpGet, Route("StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}")]
         public HttpResponseMessage StatusClassHistoryNotifyFeedbackUpd(int StatusHistoryID, string FeedbackDate)
         {
@@ -555,7 +543,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -564,7 +552,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -573,7 +561,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
 
         }
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator,  Operator")]
+
         [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
         public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
         {
@@ -604,7 +592,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -613,7 +601,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

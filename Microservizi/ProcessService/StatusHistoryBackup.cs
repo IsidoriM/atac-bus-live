@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.ProcessService.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService
 {
@@ -32,15 +33,15 @@ namespace Landscape.ProcessService
                                                             Global.EnableHistoryClean,
                                                             Global.EnableHistoryBackup);
                 status_bll.CloseConnection();
-                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted));
+                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted), "StartBackup()", "StatusHistoryBackup", "Landscape.ProcessService");
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.ProcessService", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.ProcessService", ex);
             }
         }
 

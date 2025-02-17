@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.HistoricalDevicesData.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.HistoricalDevicesData
 {
@@ -32,15 +33,15 @@ namespace Landscape.HistoricalDevicesData
                                                             Global.EnableHistoryClean,
                                                             Global.EnableHistoryBackup);
                 status_bll.CloseConnection();
-                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted));
+                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted), "StartBackup()", "StatusHistoryBackup", "Landscape.HistoricalDevicesData");
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.HistoricalDevicesData", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.HistoricalDevicesData", ex);
             }
         }
 

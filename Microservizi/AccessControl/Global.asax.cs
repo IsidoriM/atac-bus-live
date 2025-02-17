@@ -12,6 +12,7 @@ using Landscape.AccessControl.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl
 {
@@ -32,7 +33,7 @@ namespace Landscape.AccessControl
         protected void Application_Start()
         {
             ONE_Config.ConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DBConnectionString"].ConnectionString;
-            
+
             Global.DebugMode = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["DebugMode"]);
             Global.EnableCheckAlive = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableCheckAlive"]);
             Global.EnableScheduler = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableScheduler"]);
@@ -102,7 +103,7 @@ namespace Landscape.AccessControl
                 DelayedStatus.Start();
 
             if (Global.EnableAcsCommandsUpdate)
-               AcsCommandsUpdate.Start();
+                AcsCommandsUpdate.Start();
 
             if (Global.EnableStatCount)
                 StatsCount.Start();
@@ -130,7 +131,7 @@ namespace Landscape.AccessControl
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("LANDSCAPE Server STARTED.");
+            Log.WriteInfo("Landscape AccessControl Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AccessControl");
         }
     }
 }

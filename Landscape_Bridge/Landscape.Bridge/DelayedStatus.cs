@@ -45,7 +45,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR DelayedStatus.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR DelayedStatus.Elapsed: " + ex.Message, "DelayedStatus", "View", "Landscape.Bridge", ex);
             }
         }
     }

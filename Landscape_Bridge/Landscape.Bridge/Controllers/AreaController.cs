@@ -1,21 +1,13 @@
-using System;
-using System.Web;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
-using System.Data.SqlClient;
-using System.Collections.Generic;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
-using System.Threading.Tasks;
+using Landscape.DB.DML;
+using System;
+using System.Net.Http;
+using System.Web.Http;
 
 namespace Landscape.Server.Controllers
 {
-	[RoutePrefix("Area")]
+    [RoutePrefix("Area")]
 	public class AreaController : ApiController
 	{
 		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]

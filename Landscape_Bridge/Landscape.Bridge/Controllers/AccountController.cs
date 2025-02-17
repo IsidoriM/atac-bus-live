@@ -1,33 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Threading.Tasks;
-using System.Net;
-using System.Web;
-using System.Web.Http;
-using System.Web.Http.ModelBinding;
+﻿using DocumentFormat.OpenXml.EMMA;
+using Landscape.ActiveDirectory.Lib.Services;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using Landscape.Server.Models;
+using Landscape.Server.Providers;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.EntityFramework;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.OAuth;
-using Landscape.Server.Models;
-using Landscape.Server.Providers;
-using Landscape.Server.Results;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Threading;
-using System.Security;
-using System.Web.SessionState;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
-using Landscape.ActiveDirectory.Lib.Services;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Http;
+using WriteLog.Core;
+using WriteLog.Models;
 using static Landscape.Server.Const;
-using Microsoft.AspNet.Identity.Owin;
 
 namespace Landscape.Server.Controllers
 {
@@ -65,7 +62,6 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize]
-     //   [HostAuthentication(DefaultAuthenticationTypes.ExternalBearer)]
         [Route("UserInfo")]
         public UserInfoViewModel GetUserInfo()
         {
@@ -111,7 +107,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AccountController.SetCurrentTenant: " + e.Message);
+                Log.WriteError("ERROR AccountController.SetCurrentTenant: " + e.Message, "Account", "SetCurrentTenant", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -124,8 +120,21 @@ namespace Landscape.Server.Controllers
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
+            LogParCom logCom = new LogParCom()
+            {
+                User = model.UserName,
+                IpAdress = "NoIpAdr",
+                Thread = "Account",
+                Microservizio = "Landscape.Bridge"
+            };
+            LogPar log = new LogPar()
+            {
+                Logger = "Login",
+                Message = "Richiesta di Login"
+            };
             try
             {
+                Logging.WriteLog(log, logCom, 4, null);
                 ClaimsIdentity oAuthIdentity, cookieIdentity;
                 IdentityUser user = null;
                 //RDD Active Directory
@@ -147,11 +156,6 @@ namespace Landscape.Server.Controllers
                         userName: config.ConfigValue3,
                         password: config.ConfigValue4,
                         impersonale: false
-                        //domain: "172.18.0.52",
-                        //node: "LDAP://172.18.0.52/CN=Users,DC=herasviluppo,DC=local",
-                        //userName: "administrator",
-                        //password: "Segreta2014",
-                        //impersonale: false
                         );
                     var userService = new UserService(configService);
                     if (userService.ValidateCredentials(model.UserName, model.Password))
@@ -163,12 +167,6 @@ namespace Landscape.Server.Controllers
                             if (user == null)
                             {
                                 var uN = userService.GetUserADProp(model.UserName);
-                                //uN = new UserService.UserADProp()
-                                //{
-                                //    GivenName = "testDanieleee",
-                                //    Surname = "cognome",
-                                //    EmailAddress = "1@1.it"
-                                //};
                                 IdentityUser NewUser;
                                 IdentityResult CreateResult;
                                 IdentityResult AddRoleResult;
@@ -189,8 +187,6 @@ namespace Landscape.Server.Controllers
                                 CreateResult = await UserManager.CreateAsync(NewUser);
                                 AddRoleResult = UserManager.AddToRole(NewUser.Id, reg.RoleName);
                                 User userAD = new User();
-                                //user.UserGivenName = model.GivenName;
-                                //user.UserSurname = model.Surname;
                                 userAD.UserName = reg.UserName;
                                 userAD.UserAspNetID = NewUser.Id;
                                 userAD.UserRoleID = reg.RoleID;
@@ -316,15 +312,12 @@ namespace Landscape.Server.Controllers
                         else
                         {
                             user = await UserManager.FindAsync(model.UserName, model.Password);
-                            //if (user == null)
-                            //    return Unauthorized();
+
                         }
                     }
                     else
                     {
                         user = await UserManager.FindAsync(model.UserName, model.Password);
-                        //if (user == null)
-                        //    return Unauthorized();
                     }
                 }
                 else
@@ -335,14 +328,15 @@ namespace Landscape.Server.Controllers
                     {
                         User_BLL user_bll = new User_BLL();
                         User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, model.UserName, null, null)[0];
-                        if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value) {
+                        if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
+                        {
+                            log.Message = "Login Non Autorizzato.";
+                            Logging.WriteLog(log, logCom, 4, null);
                             return Unauthorized();
                         }
                     }
 
                 }
-                //user = await UserManager.FindAsync(model.UserName, model.Password);
-                //RDD Active Directory fine
                 ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
 
                 bool hasRegistered = user != null;
@@ -382,13 +376,19 @@ namespace Landscape.Server.Controllers
                 }
                 else
                 {
+                    log.Message = "Login Non Autorizzato.";
+                    Logging.WriteLog(log, logCom, 4, null);
                     return Unauthorized();
                 }
                 LoggerOperator.StaticLog(LoggerOperator.Crud.LOGIN, LoggerOperator.Entity.USER, userID.ToString(), user.UserName, null, null, userID, userRoleID, userTenantID);
+                log.Message = "Login Autorizzato";
+                Logging.WriteLog(log, logCom, 4, null);
                 return Ok();
             }
             catch (Exception e)
             {
+                log.Message = "Login Non Autorizzato.";
+                Logging.WriteLog(log, logCom, 4, e);
                 return Unauthorized();
             }
 
@@ -397,6 +397,19 @@ namespace Landscape.Server.Controllers
         [Route("Logout")]
         public IHttpActionResult Logout()
         {
+            LogParCom logCom = new LogParCom()
+            {
+                User = Authentication.User.Identity.Name,
+                IpAdress = "NoIpAdr",
+                Thread = "Account",
+                Microservizio = "Landscape.Bridge"
+            };
+            LogPar log = new LogPar()
+            {
+                Logger = "Logout",
+                Message = "Disconnessione Utente"
+            };
+            Logging.WriteLog(log, logCom, 4, null);
             Authentication.SignOut(CookieAuthenticationDefaults.AuthenticationType);
             return Ok();
         }
@@ -463,7 +476,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangePassword: " + e.Message);
+                Log.WriteError("ERROR Account.ChangePassword: " + e.Message, "ChangePassword", "Account", "Landscape.Bridge", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
 
@@ -493,7 +506,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message);
+                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message, "Account", "ChangeMyPassword", "Landscape.Bridge", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
 
@@ -618,46 +631,6 @@ namespace Landscape.Server.Controllers
             return Ok();
         }
 
-        //[Authorize(Roles = "Admin")]
-        //[Route("AddExternalLogin")]
-        //public async Task<IHttpActionResult> AddExternalLogin(AddExternalLoginBindingModel model)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return BadRequest(ModelState);
-        //    }
-
-        //    Authentication.SignOut(DefaultAuthenticationTypes.ExternalCookie);
-
-        //    AuthenticationTicket ticket = AccessTokenFormat.Unprotect(model.ExternalAccessToken);
-
-        //    if (ticket == null || ticket.Identity == null || (ticket.Properties != null
-        //        && ticket.Properties.ExpiresUtc.HasValue
-        //        && ticket.Properties.ExpiresUtc.Value < DateTimeOffset.UtcNow))
-        //    {
-        //        return BadRequest("Errore di accesso esterno.");
-        //    }
-
-        //    ExternalLoginData externalData = ExternalLoginData.FromIdentity(ticket.Identity);
-
-        //    if (externalData == null)
-        //    {
-        //        return BadRequest("L'accesso esterno è già associato a un account.");
-        //    }
-
-        //    IdentityResult result = await UserManager.AddLoginAsync(User.Identity.GetUserId(),
-        //        new UserLoginInfo(externalData.LoginProvider, externalData.ProviderKey));
-
-        //    IHttpActionResult errorResult = GetErrorResult(result);
-
-        //    if (errorResult != null)
-        //    {
-        //        return errorResult;
-        //    }
-
-        //    return Ok();
-        //}
-
         [Authorize(Roles = "Admin")]
         [Route("RemoveLogin")]
         public async Task<IHttpActionResult> RemoveLogin(RemoveLoginBindingModel model)
@@ -689,7 +662,7 @@ namespace Landscape.Server.Controllers
             return Ok();
         }
 
- 
+
         [AllowAnonymous]
         [Route("ExternalLogins")]
         public IEnumerable<ExternalLoginViewModel> GetExternalLogins(string returnUrl, bool generateState = false)
@@ -819,7 +792,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.Register: " + e.Message);
+                Log.WriteError("ERROR Account.Register: " + e.Message, "Register", "Account", "Landscape.Bridge", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
 
@@ -867,7 +840,7 @@ namespace Landscape.Server.Controllers
             {
                 User_BLL user_bll = new User_BLL();
                 User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, request.Username, null, null)[0];
-                
+
                 IdentityResult result = await UserManager.ChangePasswordAsync(OneUser.UserAspNetID, request.OldPassword, request.NewPassword);
 
                 IHttpActionResult errorResult = GetErrorResult(result);
@@ -879,55 +852,18 @@ namespace Landscape.Server.Controllers
                 else
                 {
                     int ret = user_bll.UserPasswordChanged(OneUser.UserAspNetID);
-              
+
                 }
                 user_bll.CloseConnection();
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message);
+                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message, "ChangePasswordIS", "Account", "Landscape.Bridge", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
 
             return Request.CreateResponse(HttpStatusCode.OK, 1);
         }
-
-        //[OverrideAuthentication]
-        //[HostAuthentication(DefaultAuthenticationTypes.ExternalBearer)]
-        //[Route("RegisterExternal")]
-        //public async Task<IHttpActionResult> RegisterExternal(RegisterExternalBindingModel model)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return BadRequest(ModelState);
-        //    }
-
-            //    ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
-
-            //    if (externalLogin == null)
-            //    {
-            //        return InternalServerError();
-            //    }
-
-            //    IdentityUser user = new IdentityUser
-            //    {
-            //        UserName = model.UserName
-            //    };
-            //    user.Logins.Add(new IdentityUserLogin
-            //    {
-            //        LoginProvider = externalLogin.LoginProvider,
-            //        ProviderKey = externalLogin.ProviderKey
-            //    });
-            //    IdentityResult result = await UserManager.CreateAsync(user);
-            //    IHttpActionResult errorResult = GetErrorResult(result);
-
-            //    if (errorResult != null)
-            //    {
-            //        return errorResult;
-            //    }
-
-            //    return Ok();
-            //}
 
         protected override void Dispose(bool disposing)
         {

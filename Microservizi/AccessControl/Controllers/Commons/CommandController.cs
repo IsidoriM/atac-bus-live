@@ -12,6 +12,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
 using ClosedXML;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -59,7 +60,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandGet: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandGet: " + e.Message);
+                Log.WriteError("ERROR Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -120,7 +121,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -129,7 +130,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -151,7 +152,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -160,7 +161,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -183,7 +184,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -192,7 +193,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandClose: " + e.Message);
+                Log.WriteError("ERROR Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

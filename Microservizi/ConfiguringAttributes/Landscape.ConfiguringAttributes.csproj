@@ -320,6 +320,9 @@
       <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="WindowsBase" />
+    <Reference Include="WriteLog">
+      <HintPath>..\..\Landscape_Bridge\WriteLog\bin\Debug\WriteLog.dll</HintPath>
+    </Reference>
     <Reference Include="XLParser, Version=1.5.2.0, Culture=neutral, PublicKeyToken=63397e1e46bb91b4, processorArchitecture=MSIL">
       <HintPath>..\packages\XLParser.1.5.2\lib\net461\XLParser.dll</HintPath>
     </Reference>
@@ -393,12 +396,6 @@
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="index.html" />
-    <Content Include="log4net.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="log4net.xmx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <Content Include="logoConfiguringAttributes.png" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -442,6 +439,10 @@
     <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Condivisi\CallingClasses\CallingClasses.csproj">
+      <Project>{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}</Project>
+      <Name>CallingClasses</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Condivisi\Landscape_ActiveDirectory_Lib\Landscape_ActiveDirectory_Lib.csproj">
       <Project>{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}</Project>
       <Name>Landscape_ActiveDirectory_Lib</Name>

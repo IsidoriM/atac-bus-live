@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -14,7 +15,7 @@ namespace Landscape.Automation.Controllers
     [RoutePrefix("StatCount")]
     public class StatCountController : ApiController
     {
-        // [Authorize(Roles = "Admin, Operator")]
+
         [HttpGet, Route("StatCountGet/{StatCountID}/{StatCountEvent}/{StatCountDeviceID}/{StatCountAttributeID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage StatCountGet(int StatCountID, string StatCountEvent, int StatCountDeviceID, int StatCountAttributeID, int PageNumber, int PageSize)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatCount.StatCountGet: " + e.Message);
+                Log.WriteError("ERROR SQL StatCount.StatCountGet: " + e.Message, "StatCountGet", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatCount.StatCountGet: " + e.Message);
+                Log.WriteError("ERROR StatCount.StatCountGet: " + e.Message, "StatCountGet", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("StatCountUpd")]
         public HttpResponseMessage StatCountUpd(StatCount Item)
         {
@@ -61,7 +61,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatCount.StatCountUpd: " + e.Message);
+                Log.WriteError("ERROR SQL StatCount.StatCountUpd: " + e.Message, "StatCountUpd", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +70,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatCount.StatCountUpd: " + e.Message);
+                Log.WriteError("ERROR StatCount.StatCountUpd: " + e.Message, "StatCountUpd", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +80,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "System")]
         [HttpPost, Route("StatCountEvent")]
         public HttpResponseMessage StatCountEvent(StatCount Item)
         {
@@ -94,7 +93,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatCount.StatCountUpd: " + e.Message);
+                Log.WriteError("ERROR SQL StatCount.StatCountUpd: " + e.Message, "StatCountEvent", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +102,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatCount.StatCountUpd: " + e.Message);
+                Log.WriteError("ERROR StatCount.StatCountUpd: " + e.Message, "StatCountEvent", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -113,7 +112,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("StatCountDel/{StatCountID}")]
         public HttpResponseMessage StatCountDel(int StatCountID)
         {
@@ -127,7 +125,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatCount.StatCountDel: " + e.Message);
+                Log.WriteError("ERROR SQL StatCount.StatCountDel: " + e.Message, "StatCountDel", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -136,7 +134,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatCount.StatCountDel: " + e.Message);
+                Log.WriteError("ERROR StatCount.StatCountDel: " + e.Message, "StatCountDel", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -146,7 +144,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
         [HttpPost, Route("StatCountRGet")]
         public HttpResponseMessage StatCountRGet(StatCountParam Params)
         {
@@ -182,7 +179,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatCount.StatCountRGet: " + e.Message);
+                Log.WriteError("ERROR SQL StatCount.StatCountRGet: " + e.Message, "StatCountRGet", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -191,14 +188,13 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatCount.StatCountRGet: " + e.Message);
+                Log.WriteError("ERROR StatCount.StatCountRGet: " + e.Message, "StatCountRGet", "StatCount", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
     }
 }

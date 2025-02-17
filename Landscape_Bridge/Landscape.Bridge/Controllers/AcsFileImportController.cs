@@ -58,7 +58,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.RemoveOldRequests: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.RemoveOldRequests: " + e.Message, "RemoveOldRequests", "AcsFileImport", "Landscape.Bridge", e);
             }
         }
 
@@ -211,7 +211,8 @@ namespace Landscape.Server.Controllers
                         {
                             // aggiungo l'associazione utente-badge
                             ret = userBadge_BLL.AcsUserBadgeUpd(row.Badge.AcsBadgeTenantID,
-                                                                new AcsUserBadge() {
+                                                                new AcsUserBadge()
+                                                                {
                                                                     AcsUserID = acsUserID,
                                                                     AcsBadgeID = acsBadgeID,
                                                                     AcsUserBadgeActive = true
@@ -241,7 +242,8 @@ namespace Landscape.Server.Controllers
                         foreach (var categoryID in row.BadgeCategoryIds)
                         {
                             ret = badgeCategory_BLL.AcsBadgeCategoryUpd(row.Badge.AcsBadgeTenantID,
-                                                                        new AcsBadgeCategory() {
+                                                                        new AcsBadgeCategory()
+                                                                        {
                                                                             AcsBadgeID = acsBadgeID,
                                                                             AcsCategoryID = categoryID
                                                                         });
@@ -251,7 +253,7 @@ namespace Landscape.Server.Controllers
                                 result = false;
                                 break;
                             }
-                        }    
+                        }
                     }
                     else if (row.Action == AcsFileRowAction.Delete)
                     {
@@ -271,12 +273,12 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ImportRows: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ImportRows: " + e.Message, "ImportRows", "AcsFileImport", "Landscape.Bridge", e);
                 result = false;
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ImportRows: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ImportRows: " + e.Message, "ImportRows", "AcsFileImport", "Landscape.Bridge", e);
                 result = false;
             }
             finally
@@ -290,7 +292,7 @@ namespace Landscape.Server.Controllers
                         else
                             tran.Rollback();
                     }
-                   
+
                     if (user_BLL != null)
                         user_BLL.CloseConnection();
 
@@ -308,7 +310,7 @@ namespace Landscape.Server.Controllers
                 }
             }
 
-            Log.WriteInfo($"AcsFileImport.ImportRows() Completed.   Result = {result}   Rows = {rows.Count}");
+            Log.WriteInfo($"AcsFileImport.ImportRows() Completed.   Result = {result}   Rows = {rows.Count}", "ImportRows", "AcsFileImport", "Landscape.Bridge");
             return result;
         }
 
@@ -327,12 +329,12 @@ namespace Landscape.Server.Controllers
             int lastRowNumber, lastColumnNumber, resultColumnNumber = -1, errorColumnNumber = -1;
 
             string resultColumnName = "Esito";
-            string errorColumnName  = "Errore";
-            string msgDuplicateNic  = "Il Nic è presente più volte nel file.";
+            string errorColumnName = "Errore";
+            string msgDuplicateNic = "Il Nic è presente più volte nel file.";
 
             updatedFileData = null;
             rows = new List<AcsFileRow>();
-            
+
             try
             {
                 using (MemoryStream excelStream = new MemoryStream(fileData))
@@ -401,7 +403,7 @@ namespace Landscape.Server.Controllers
                                 {
                                     value = cellValue?.Value.ToString();
                                 }
-                                
+
                                 row.SetValue(colName, value);
                                 fileColumnsNames.Add(colName.ToLower());
                             }
@@ -415,10 +417,10 @@ namespace Landscape.Server.Controllers
                                 // ripulisco eventuale esito e messaggio di errore se 
                                 // già presenti nel file inviato dall'utente
 
-                                if(resultColumnNumber > -1)
+                                if (resultColumnNumber > -1)
                                     worksheet.Cell(row.CellRow, resultColumnNumber).Value = "";
 
-                                if(errorColumnNumber > -1)
+                                if (errorColumnNumber > -1)
                                     worksheet.Cell(row.CellRow, errorColumnNumber).Value = "";
 
                                 continue; // ignoro questa riga
@@ -517,7 +519,7 @@ namespace Landscape.Server.Controllers
                         }
 
                         resultColumnNumber = resultColumnNumber == -1 ? lastColumnNumber + 1 : resultColumnNumber;
-                        errorColumnNumber  = errorColumnNumber == -1  ? lastColumnNumber + 2 : errorColumnNumber;
+                        errorColumnNumber = errorColumnNumber == -1 ? lastColumnNumber + 2 : errorColumnNumber;
 
                         cell = worksheet.Cell(headerRow, resultColumnNumber);
                         cell.Value = resultColumnName;
@@ -548,7 +550,7 @@ namespace Landscape.Server.Controllers
 
                             worksheet.Cell(obj.CellRow, errorColumnNumber).Value = obj.ErrorMessage;
                             worksheet.Cell(obj.CellRow, resultColumnNumber).Value = $"{(obj.IsOk ? "OK" : "KO")}";
-                            worksheet.Cell(obj.CellRow, errorColumnNumber).Style.Font.FontColor  = obj.IsOk ? XLColor.Black : XLColor.Red;
+                            worksheet.Cell(obj.CellRow, errorColumnNumber).Style.Font.FontColor = obj.IsOk ? XLColor.Black : XLColor.Red;
                             worksheet.Cell(obj.CellRow, resultColumnNumber).Style.Font.FontColor = obj.IsOk ? XLColor.Black : XLColor.Red;
                         }
 
@@ -562,7 +564,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("AcsFileImport.ParseExcel: " + e.Message);
+                Log.WriteError("AcsFileImport.ParseExcel: " + e.Message, "ParseExcel", "AcsFileImport", "Landscape.Bridge", e);
                 return -1;
             }
 
@@ -575,6 +577,7 @@ namespace Landscape.Server.Controllers
             byte[] updatedFileData;
             rows = new List<AcsFileRow>();
             bool result = false;
+            string testo = string.Empty;
 
             try
             {
@@ -606,50 +609,21 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ParseFile: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ParseFile: " + e.Message, "ParseFile", "AcsFileImport", "Landscape.Bridge", e);
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ParseFile: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ParseFile: " + e.Message, "ParseFile", "AcsFileImport", "Landscape.Bridge", e);
             }
 
             item.Status = AcsFileStatus.PARSED;
-            Log.WriteInfo($"AcsFileImport.ParseFile() Completed. Result = {result}   UserID = {userID}   RequestID = {item.RequestID}   FileName = {item.FileName}   Total rows = {item.RowsToImport}   Errors = {item.RowsWithErrors}");
+            testo = $"AcsFileImport.ParseFile() Completed. Result = {result}   UserID = {userID}   RequestID = {item.RequestID}   FileName = {item.FileName}   Total rows = {item.RowsToImport}   Errors = {item.RowsWithErrors}";
+            Log.WriteInfo(testo, "ParseFile", $"AcsFileImport", "Landscape.Bridge");
 
             return result;
         }
 
-        void ProcessFile(int userID, ref AcsFile item)
-        {
-            try
-            {
-                List<AcsFileRow> rows;
-
-                item.Status = AcsFileStatus.PROCESSING;
-
-                // processo solo se il parse è andato bene
-                if (ParseFile(userID, ref item, out rows) && item.RowsToImport > 0 && item.RowsWithErrors == 0)
-                {
-                    if (!ImportRows(rows))
-                        item.RowsWithErrors = 1; // se fallisce l'import segnalo l'errore al client
-                }
-                else
-                {
-                    item.RowsWithErrors = 1; // se fallisce il parse segnalo l'errore al client
-                }
-
-                item.Status = AcsFileStatus.PROCESSED;
-            }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsFileImport.ProcessFile: " + e.Message);
-            }
-            catch (Exception e)
-            {
-                Log.WriteError("ERROR AcsFileImport.ProcessFile: " + e.Message);
-            }
-        }
-
+ 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)

@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
     [RoutePrefix("ViewLayout")]
     public class ViewLayoutController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("ViewLayoutGet/{ViewLayoutID}/{ViewLayoutName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage ViewLayoutGet(int ViewLayoutID, String ViewLayoutName, int PageNumber, int PageSize)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewLayout.ViewLayoutGet: " + e.Message);
+                Log.WriteError("ERROR SQL ViewLayout.ViewLayoutGet: " + e.Message, "ViewLayoutGet", "ViewLayout", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewLayout.ViewLayoutGet: " + e.Message);
+                Log.WriteError("ERROR ViewLayout.ViewLayoutGet: " + e.Message, "ViewLayoutGet", "ViewLayout", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

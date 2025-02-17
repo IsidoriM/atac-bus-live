@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.WebSite.Controllers
 {
 	[RoutePrefix("City")]
 	public class CityController : ApiController
 	{
-		//[AllowAnonymous] //[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
 		[HttpGet, Route("CityGet")]
 		public HttpResponseMessage CityGet()
 		{
@@ -28,7 +28,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL City.CityGet: " + e.Message);
+				Log.WriteError("ERROR SQL City.CityGet: " + e.Message, "CityGet", "City", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR City.CityGet: " + e.Message);
+				Log.WriteError("ERROR City.CityGet: " + e.Message, "CityGet", "City", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

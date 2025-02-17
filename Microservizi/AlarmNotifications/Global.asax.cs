@@ -12,6 +12,7 @@ using Landscape.AlarmNotifications.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.AlarmNotifications
 {
@@ -130,7 +131,7 @@ namespace Landscape.AlarmNotifications
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("LANDSCAPE Server STARTED.");
+            Log.WriteInfo("Landscape AlarmNotifications Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AlarmNotifications");
         }
     }
 }

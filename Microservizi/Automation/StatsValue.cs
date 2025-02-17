@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 
 namespace Landscape.Automation
@@ -42,7 +43,7 @@ namespace Landscape.Automation
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatsValue.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatsValue.Elapsed: " + ex.Message, "StatsTimer_Elapsed", "StatsValue", "Landscape.Automation", ex);
             }
         }
     }

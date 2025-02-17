@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ConfiguringAttributes.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribGet: " + e.Message);
+				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribGet: " + e.Message, "MultiAttribGet", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribGet: " + e.Message);
+				Log.WriteError("ERROR MultiAttrib.MultiAttribGet: " + e.Message, "MultiAttribGet", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribUpd: " + e.Message);
+				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribUpd: " + e.Message, "MultiAttribUpd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribUpd: " + e.Message);
+				Log.WriteError("ERROR MultiAttrib.MultiAttribUpd: " + e.Message, "MultiAttribUpd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribDel: " + e.Message);
+				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribDel: " + e.Message, "MultiAttribDel", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribDel: " + e.Message);
+				Log.WriteError("ERROR MultiAttrib.MultiAttribDel: " + e.Message, "MultiAttribDel", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -123,7 +124,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL MultiAttrib.MultiAttribChkAdd: " + e.Message);
+                Log.WriteError("ERROR SQL MultiAttrib.MultiAttribChkAdd: " + e.Message, "MultiAttribChkAdd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -132,7 +133,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttrib.MultiAttribChkAdd: " + e.Message);
+                Log.WriteError("ERROR MultiAttrib.MultiAttribChkAdd: " + e.Message, "MultiAttribChkAdd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("RuleConditionType")]
     public class RuleConditionTypeController : ApiController
     {
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("RuleConditionTypeGet/{RuleConditionTypeID}/{RuleConditionTypeDataTypeID}")]
         public HttpResponseMessage RuleConditionTypeGet(int RuleConditionTypeID, int RuleConditionTypeDataTypeID)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleConditionType.RuleConditionTypeGet: " + e.Message);
+                Log.WriteError("ERROR SQL RuleConditionType.RuleConditionTypeGet: " + e.Message, "RuleConditionTypeGet", "RuleConditionType", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleConditionType.RuleConditionTypeGet: " + e.Message);
+                Log.WriteError("ERROR RuleConditionType.RuleConditionTypeGet: " + e.Message, "RuleConditionTypeGet", "RuleConditionType", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

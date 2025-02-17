@@ -13,6 +13,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using System.IO;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -62,7 +63,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Playback.PlaybackInfoGet: " + e.Message);
+                Log.WriteError("ERROR SQL Playback.PlaybackInfoGet: " + e.Message, "PlaybackInfoGet", "Playback", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +72,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Playback.PlaybackInfoGet: " + e.Message);
+                Log.WriteError("ERROR Playback.PlaybackInfoGet: " + e.Message, "PlaybackInfoGet", "Playback", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

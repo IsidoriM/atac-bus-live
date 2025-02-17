@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureLog.ProcedureLogNewGet: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureLog.ProcedureLogNewGet: " + e.Message, "ProcedureLogNewGet", "ProcedureLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureLog.ProcedureLogNewGet: " + e.Message);
+                Log.WriteError("ERROR ProcedureLog.ProcedureLogNewGet: " + e.Message, "ProcedureLogNewGet", "ProcedureLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

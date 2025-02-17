@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.AlarmNotifications.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.AlarmNotifications
 {
@@ -32,15 +33,15 @@ namespace Landscape.AlarmNotifications
                                                             Global.EnableHistoryClean,
                                                             Global.EnableHistoryBackup);
                 status_bll.CloseConnection();
-                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted));
+                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted), "StartBackup", "StatusHistoryBackup", "Landscape.AlarmNotifications");
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup", "StatusHistoryBackup", "Landscape.AlarmNotifications", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup", "StatusHistoryBackup", "Landscape.AlarmNotifications", ex);
             }
         }
 

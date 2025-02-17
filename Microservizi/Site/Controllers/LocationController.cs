@@ -12,6 +12,7 @@ using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
 using Landscape.WebSite;
+using Landscape.LogController;
 
 namespace Landscape.Placement.Controllers
 {
@@ -32,7 +33,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationGet: " + e.Message, "LocationAdminGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -41,7 +42,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationGet: " + e.Message, "LocationAdminGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -66,7 +67,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationGet: " + e.Message, "LocationGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -75,7 +76,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationGet: " + e.Message, "LocationGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -98,7 +99,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationUserGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationUserGet: " + e.Message, "LocationUserGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -107,7 +108,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationUserGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationUserGet: " + e.Message, "LocationUserGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -130,7 +131,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationInfoGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationInfoGet: " + e.Message, "LocationInfoGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -139,7 +140,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationInfoGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationInfoGet: " + e.Message, "LocationInfoGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -162,7 +163,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationPlanThumbGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationPlanThumbGet: " + e.Message, "LocationPlanThumbGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -171,7 +172,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationPlanThumbGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationPlanThumbGet: " + e.Message, "LocationPlanThumbGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -195,7 +196,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationPlanImageGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationPlanImageGet: " + e.Message, "LocationPlanImageGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -204,7 +205,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationPlanImageGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationPlanImageGet: " + e.Message, "LocationPlanImageGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -239,7 +240,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationUpd: " + e.Message, "LocationUpd", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -248,7 +249,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationUpd: " + e.Message);
+                Log.WriteError("ERROR Location.LocationUpd: " + e.Message, "LocationUpd", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -271,7 +272,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationTenantsGet: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationTenantsGet: " + e.Message, "LocationTenantGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -280,7 +281,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationTenantsGet: " + e.Message);
+                Log.WriteError("ERROR Location.LocationTenantsGet: " + e.Message, "LocationTenantGet", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -323,7 +324,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Location.LocationDel: " + e.Message);
+                Log.WriteError("ERROR SQL Location.LocationDel: " + e.Message, "LocationDel", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -332,7 +333,7 @@ namespace Landscape.Placement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Location.LocationDel: " + e.Message);
+                Log.WriteError("ERROR Location.LocationDel: " + e.Message, "LocationDel", "Location", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

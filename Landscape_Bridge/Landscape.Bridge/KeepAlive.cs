@@ -58,7 +58,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.Start: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.Start: " + ex.Message, "KeepAlive.Start", "", "Landscape.Bridge", ex);
             }
         }
 
@@ -104,7 +104,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.TimerPML: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.TimerPML: " + ex.Message, "KeepAlive.Start", "", "Landscape.Bridge", ex);
             }
         }
 
@@ -118,7 +118,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.KeepAlive: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.KeepAlive: " + ex.Message, "KeepAlive.Start", "", "Landscape.Bridge", ex);
             }
         }
 

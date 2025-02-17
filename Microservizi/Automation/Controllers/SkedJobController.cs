@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("SkedJob")]
     public class SkedJobController : ApiController
     {
-        // [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
+
         [HttpGet, Route("SkedJobGet/{SkedJobID}/{SkedJobSiteID}/{SkedJobName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SkedJobGet(int SkedJobID, int SkedJobSiteID, String SkedJobName, int PageNumber, int PageSize)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedJobGet: " + e.Message);
+                Log.WriteError("ERROR SQL SkedJob.SkedJobGet: " + e.Message, "SkedJobGet", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedJobGet: " + e.Message);
+                Log.WriteError("ERROR SkedJob.SkedJobGet: " + e.Message, "SkedJobGet", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
         [HttpGet, Route("SkedDayJobGet/{SkedStartDate}/{SkedEndDate}/{SkedJobSiteID}")]
         public HttpResponseMessage SkedDayJobGet(String SkedStartDate, String SkedEndDate, int SkedJobSiteID)
         {
@@ -77,7 +77,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedDayJobGet: " + e.Message);
+                Log.WriteError("ERROR SQL SkedJob.SkedDayJobGet: " + e.Message, "SkedDayJobGet", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -86,7 +86,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedDayJobGet: " + e.Message);
+                Log.WriteError("ERROR SkedJob.SkedDayJobGet: " + e.Message, "SkedDayJobGet", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -95,7 +95,6 @@ namespace Landscape.Automation.Controllers
             }
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("SkedJobUpd")]
         public HttpResponseMessage SkedJobUpd(SkedJob Item)
         {
@@ -109,7 +108,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedJobUpd: " + e.Message);
+                Log.WriteError("ERROR SQL SkedJob.SkedJobUpd: " + e.Message, "SkedJobUpd", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -118,7 +117,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedJobUpd: " + e.Message);
+                Log.WriteError("ERROR SkedJob.SkedJobUpd: " + e.Message, "SkedJobUpd", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -128,7 +127,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("SkedJobDel/{SkedJobID}")]
         public HttpResponseMessage SkedJobDel(int SkedJobID)
         {
@@ -142,7 +140,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedJobDel: " + e.Message);
+                Log.WriteError("ERROR SQL SkedJob.SkedJobDel: " + e.Message, "SkedJobDel", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -151,16 +149,13 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedJobDel: " + e.Message);
+                Log.WriteError("ERROR SkedJob.SkedJobDel: " + e.Message, "SkedJobDel", "SkedJob", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-
     }
 }

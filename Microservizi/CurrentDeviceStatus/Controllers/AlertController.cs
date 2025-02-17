@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.CurrentDeviceStatus.Controllers
 {
     [RoutePrefix("Alert")]
     public class AlertController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("AlertGet/{AlertID}/{AlertSiteID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AlertGet(int AlertID, int AlertSiteID, int PageNumber, int PageSize)
         {
@@ -28,7 +28,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Alert.AlertGet: " + e.Message);
+                Log.WriteError("ERROR SQL Alert.AlertGet: " + e.Message, "AlertGet", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Alert.AlertGet: " + e.Message);
+                Log.WriteError("ERROR Alert.AlertGet: " + e.Message, "AlertGet", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpPost, Route("AlertUpd")]
         public HttpResponseMessage AlertUpd(Alert Item)
         {
@@ -61,7 +60,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Alert.AlertUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Alert.AlertUpd: " + e.Message, "AlertUpd", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +69,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Alert.AlertUpd: " + e.Message);
+                Log.WriteError("ERROR Alert.AlertUpd: " + e.Message, "AlertUpd", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +79,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpGet, Route("AlertDel/{AlertID}")]
         public HttpResponseMessage AlertDel(int AlertID)
         {
@@ -94,7 +92,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Alert.AlertDel: " + e.Message);
+                Log.WriteError("ERROR SQL Alert.AlertDel: " + e.Message, "AlertDel", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +101,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Alert.AlertDel: " + e.Message);
+                Log.WriteError("ERROR Alert.AlertDel: " + e.Message, "AlertDel", "Alert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -112,7 +110,5 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
 
         }
-
-
     }
 }

@@ -10,6 +10,7 @@ using CallingClasses;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 namespace Landscape.AccessControl.Controllers
 {
     [RoutePrefix("AcsUserBadgeDelivery")]
@@ -34,7 +35,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -43,7 +44,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message);
+                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -85,7 +86,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -94,7 +95,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message);
+                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -135,7 +136,7 @@ namespace Landscape.AccessControl.Controllers
                 if (!badge.AcsBadgeCode.StartsWith("00"))
                 {
                     var msg = "mobile badge non inzia con due zeri: " + badge.AcsBadgeCode;
-                    Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + msg);
+                    Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + msg, "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", null);
                     if (ONE_Config.DebugMode)
                         return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, msg);
                     else
@@ -176,7 +177,7 @@ namespace Landscape.AccessControl.Controllers
                     }
                     if (!tokenValido)
                     {
-                        Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + "nessun token generato è senza conflitto");
+                        Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + "nessun token generato è senza conflitto", "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", null);
                         if (ONE_Config.DebugMode)
                             return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, "nessun token generato è senza conflitto"));
                         else
@@ -211,7 +212,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message, "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -220,7 +221,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message);
+                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message, "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -256,7 +257,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message, "AcsUserBadgeDeliveryDel", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -265,7 +266,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message);
+                Log.WriteError("ERROR AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message, "AcsUserBadgeDeliveryDel", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -13,6 +13,7 @@ using System.Text.RegularExpressions;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -71,7 +72,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Wiegand24.Hash: " + e.Message);
+                Log.WriteError("ERROR Wiegand24.Hash: " + e.Message, "Hash", "Wiegand24", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

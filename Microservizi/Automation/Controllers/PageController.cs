@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("Page")]
     public class PageController : ApiController
     {
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("PageGet/{PageID}/{DeviceID}/{LocationID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage PageGet(int PageID, int DeviceID, int LocationID, int PageNumber, int PageSize)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Page.PageGet: " + e.Message);
+                Log.WriteError("ERROR SQL Page.PageGet: " + e.Message, "PageGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Page.PageGet: " + e.Message);
+                Log.WriteError("ERROR Page.PageGet: " + e.Message, "PageGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("PageDeviceNavGet/{DeviceID}/{SameModel}")]
         public HttpResponseMessage PageDeviceNavGet(int DeviceID, bool SameModel)
         {
@@ -63,7 +62,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Page.PageDeviceNavGet: " + e.Message);
+                Log.WriteError("ERROR SQL Page.PageDeviceNavGet: " + e.Message, "PageDeviceNavGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +71,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Page.PageDeviceNavGet: " + e.Message);
+                Log.WriteError("ERROR Page.PageDeviceNavGet: " + e.Message, "PageDeviceNavGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -82,7 +81,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("PageLocationGet/{PageID}")]
         public HttpResponseMessage PageLocationGet(int PageID)
         {
@@ -97,7 +95,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Page.PageLocationGet: " + e.Message);
+                Log.WriteError("ERROR SQL Page.PageLocationGet: " + e.Message, "PageLocationGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -106,7 +104,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Page.PageLocationGet: " + e.Message);
+                Log.WriteError("ERROR Page.PageLocationGet: " + e.Message, "PageLocationGet", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -116,7 +114,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpPost, Route("PageUpd")]
         public HttpResponseMessage PageUpd(Page Item)
         {
@@ -130,7 +127,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Page.PageUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Page.PageUpd: " + e.Message, "PageUpd", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -139,7 +136,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Page.PageUpd: " + e.Message);
+                Log.WriteError("ERROR Page.PageUpd: " + e.Message, "PageUpd", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -149,7 +146,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("PageDel/{PageID}")]
         public HttpResponseMessage PageDel(int PageID)
         {
@@ -163,7 +159,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Page.PageDel: " + e.Message);
+                Log.WriteError("ERROR SQL Page.PageDel: " + e.Message, "PageDel", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -172,7 +168,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Page.PageDel: " + e.Message);
+                Log.WriteError("ERROR Page.PageDel: " + e.Message, "PageDel", "Page", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

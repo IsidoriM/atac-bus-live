@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -28,7 +29,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorGet: " + e.Message);
+				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorGet: " + e.Message, "StatePriorityColorGet", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorGet: " + e.Message);
+				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorGet: " + e.Message, "StatePriorityColorGet", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorUpd: " + e.Message);
+				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorUpd: " + e.Message, "StatePriorityColorUpd", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorUpd: " + e.Message);
+				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorUpd: " + e.Message, "StatePriorityColorUpd", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -92,7 +93,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorDel: " + e.Message);
+				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorDel: " + e.Message, "StatePriorityColorDel", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -101,16 +102,13 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorDel: " + e.Message);
+				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorDel: " + e.Message, "StatePriorityColorDel", "StatePriorityColor", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
 				else
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
 			}
-
 		}
-
-
 	}
 }

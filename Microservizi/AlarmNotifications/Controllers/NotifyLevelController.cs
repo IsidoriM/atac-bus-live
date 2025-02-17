@@ -9,6 +9,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.AlarmNotifications.Controllers
 {
@@ -28,7 +29,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelGet: " + e.Message, "NotifyLevelGet", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevel.NotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR NotifyLevel.NotifyLevelGet: " + e.Message, "NotifyLevelGet", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelInfoGet: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelInfoGet: " + e.Message, "NotifyLevelInfoGet", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevel.NotifyLevelInfoGet: " + e.Message);
+                Log.WriteError("ERROR NotifyLevel.NotifyLevelInfoGet: " + e.Message, "NotifyLevelInfoGet", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -113,7 +114,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelUpd: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelUpd: " + e.Message, "NotifyLevelUpd", "NotifyLevel", "Landscape.AlarmNotifications", e);
                 NotifyLevel_bll.RollbackTran();
 
                 if (ONE_Config.DebugMode)
@@ -123,7 +124,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevel.NotifyLevelUpd: " + e.Message);
+                Log.WriteError("ERROR NotifyLevel.NotifyLevelUpd: " + e.Message, "NotifyLevelUpd", "NotifyLevel", "Landscape.AlarmNotifications", e);
                 NotifyLevel_bll.RollbackTran();
 
                 if (ONE_Config.DebugMode)
@@ -147,7 +148,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelDel: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyLevel.NotifyLevelDel: " + e.Message, "NotifyLevelDel", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -156,7 +157,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevel.NotifyLevelDel: " + e.Message);
+                Log.WriteError("ERROR NotifyLevel.NotifyLevelDel: " + e.Message, "NotifyLevelDel", "NotifyLevel", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -10,12 +10,13 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
-	[RoutePrefix("Command")]
-	public class CommandController : ApiController
-	{
+    [RoutePrefix("Command")]
+    public class CommandController : ApiController
+    {
         static ConcurrentDictionary<int, DateTime?> PmlLastUpdate = new ConcurrentDictionary<int, DateTime?>();
 
         DateTime? GetPmlLastUpdate(int PmlDeviceID)
@@ -37,7 +38,6 @@ namespace Landscape.DeviceConfiguration.Controllers
                 SetPmlLastUpdate(PmlDeviceID);
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("GetLastUpdate/{PmlDeviceID}")]
         public HttpResponseMessage GetLastUpdate(int PmlDeviceID)
         {
@@ -45,38 +45,38 @@ namespace Landscape.DeviceConfiguration.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, GetPmlLastUpdate(PmlDeviceID));
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
-		[HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
-		public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
-		{
-			try
-			{
-				List<Command> result;
-				Command_BLL command_bll = new Command_BLL();
-				result = command_bll.CommandGet(CommandID, PmlDeviceID);
-				command_bll.CloseConnection();
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Command.CommandGet: " + e.Message);
+        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
+        public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
+        {
+            try
+            {
+                List<Command> result;
+                Command_BLL command_bll = new Command_BLL();
+                result = command_bll.CommandGet(CommandID, PmlDeviceID);
+                command_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.DeviceConfiguration", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Command.CommandGet: " + e.Message);
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.DeviceConfiguration", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
 
-		}
+        }
 
         public static CommandResult CommandRun(Command Item, int UserID)
         {
@@ -104,7 +104,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             return cmdResult;
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, System, ReadOnly")]
         [HttpPost, Route("CommandAdd")]
         public HttpResponseMessage CommandAdd(Command Item)
         {
@@ -121,7 +120,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -130,7 +129,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -140,20 +139,20 @@ namespace Landscape.DeviceConfiguration.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpPost, Route("CommandAddBySystem")]
         public HttpResponseMessage CommandAddBySystem(Command Item)
         {
             try
             {
                 CommandResult cmdResult = new CommandResult();
+                //int UserID = Global.GetCurrentUserID(this);
                 cmdResult = CommandRun(Item, Item.CommandUserID);
 
                 return Request.CreateResponse(HttpStatusCode.OK, cmdResult);
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -162,7 +161,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message);
+                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -172,7 +171,6 @@ namespace Landscape.DeviceConfiguration.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, System")]
         [HttpPost, Route("CommandClose")]
         public HttpResponseMessage CommandClose(Command Item)
         {
@@ -186,7 +184,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message);
+                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -195,7 +193,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandClose: " + e.Message);
+                Log.WriteError("ERROR Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -206,5 +204,5 @@ namespace Landscape.DeviceConfiguration.Controllers
         }
 
 
-	}
+    }
 }

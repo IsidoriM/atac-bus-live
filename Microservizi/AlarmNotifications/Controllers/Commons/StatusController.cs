@@ -2,6 +2,7 @@ using CallingClasses;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -83,7 +84,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -92,7 +93,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -116,7 +117,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -125,7 +126,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -151,7 +152,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -160,7 +161,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -183,7 +184,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -192,7 +193,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -215,7 +216,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -224,7 +225,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -248,7 +249,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -257,7 +258,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -281,7 +282,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -290,7 +291,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -313,7 +314,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -322,7 +323,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -430,7 +431,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -439,7 +440,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -467,7 +468,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -476,7 +477,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -501,7 +502,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -510,7 +511,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -537,7 +538,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -546,7 +547,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -584,7 +585,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -593,7 +594,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

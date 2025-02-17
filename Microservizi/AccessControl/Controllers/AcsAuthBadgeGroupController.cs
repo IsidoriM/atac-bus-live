@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -27,7 +28,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupGet: " + e.Message, "AcsAuthBadgeGroupGet", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupGet: " + e.Message);
+                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupGet: " + e.Message,"AcsAuthBadgeGroupGet", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupUpd: " + e.Message, "AcsAuthBadgeGroupUpd", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupUpd: " + e.Message);
+                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupUpd: " + e.Message, "AcsAuthBadgeGroupUpd", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAuthBadgeGroup.AcsAuthBadgeGroupDel: " + e.Message, "AcsAuthBadgeGroupDel", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupDel: " + e.Message);
+                Log.WriteError("ERROR AcsAuthBadgeGroup.AcsAuthBadgeGroupDel: " + e.Message, "AcsAuthBadgeGroupDel", "AcsAuthBadgeGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

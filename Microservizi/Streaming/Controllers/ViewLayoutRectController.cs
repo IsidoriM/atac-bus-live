@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
     [RoutePrefix("ViewLayoutRect")]
     public class ViewLayoutRectController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("ViewLayoutRectGet/{ViewLayoutRectID}")]
         public HttpResponseMessage ViewLayoutRectGet(int ViewLayoutRectID)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewLayoutRect.ViewLayoutRectGet: " + e.Message);
+                Log.WriteError("ERROR SQL ViewLayoutRect.ViewLayoutRectGet: " + e.Message, "ViewLayoutRectGet", "ViewLayoutRect", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewLayoutRect.ViewLayoutRectGet: " + e.Message);
+                Log.WriteError("ERROR ViewLayoutRect.ViewLayoutRectGet: " + e.Message, "ViewLayoutRectGet", "ViewLayoutRect", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

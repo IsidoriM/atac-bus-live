@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 
 namespace Landscape.TicketManagement
@@ -32,11 +33,11 @@ namespace Landscape.TicketManagement
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL AcsCommands.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL AcsCommands.Elapsed: " + ex.Message, "CmdTimer_Elapsed", "AcsCommands", "Landscape.TicketManagement", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR AcsCommands.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR AcsCommands.Elapsed: " + ex.Message, "CmdTimer_Elapsed", "AcsCommands", "Landscape.TicketManagement", ex);
             }
         }
     }

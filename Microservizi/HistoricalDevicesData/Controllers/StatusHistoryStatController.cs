@@ -14,6 +14,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.HistoricalDevicesData.Controllers
 {
@@ -108,7 +109,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStat: " + e.Message);
+                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStat: " + e.Message, "StatusHistoryStatGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -117,7 +118,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStat: " + e.Message);
+                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStat: " + e.Message, "StatusHistoryStatGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -197,7 +198,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message);
+                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message, "StatusHistoryStatChartGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -206,7 +207,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message);
+                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message, "StatusHistoryStatChartGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

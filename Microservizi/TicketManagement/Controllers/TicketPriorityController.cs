@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
     [RoutePrefix("TicketPriority")]
     public class TicketPriorityController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+
         [HttpGet, Route("TicketPriorityGet")]
         public HttpResponseMessage TicketPriorityGet()
         {
@@ -28,7 +29,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TicketPriority.TicketPriorityGet: " + e.Message);
+                Log.WriteError("ERROR SQL TicketPriority.TicketPriorityGet: " + e.Message, "TicketPriorityGet", "TicketPriority", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TicketPriority.TicketPriorityGet: " + e.Message);
+                Log.WriteError("ERROR TicketPriority.TicketPriorityGet: " + e.Message, "TicketPriorityGet", "TicketPriority", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconGet: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconGet: " + e.Message, "DeviceStatusIconGet", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconGet: " + e.Message);
+                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconGet: " + e.Message, "DeviceStatusIconGet", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconUpd: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconUpd: " + e.Message, "DeviceStatusIconUpd", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconUpd: " + e.Message);
+                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconUpd: " + e.Message, "DeviceStatusIconUpd", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconDel: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceStatusIcon.DeviceStatusIconDel: " + e.Message, "DeviceStatusIconDel", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconDel: " + e.Message);
+                Log.WriteError("ERROR DeviceStatusIcon.DeviceStatusIconDel: " + e.Message, "DeviceStatusIconDel", "DeviceStatusIcon", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -27,7 +28,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message);
+                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message, "MultiAttribStateClassGet", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message);
+                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message, "MultiAttribStateClassGet", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message);
+                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message, "MultiAttribStateClassUpd", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message);
+                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message, "MultiAttribStateClassUpd", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message);
+                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message, "MultiAttribStateClassDel", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message);
+                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message, "MultiAttribStateClassDel", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

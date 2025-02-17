@@ -8,6 +8,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using System.Linq;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -29,7 +30,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsUserGate.AcsUserGateGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsUserGate.AcsUserGateGet: " + e.Message, "AcsUserGateGet", "AcsUserGate", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -38,7 +39,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUserGate.AcsUserGateGet: " + e.Message);
+                Log.WriteError("ERROR AcsUserGate.AcsUserGateGet: " + e.Message, "AcsUserGateGet", "AcsUserGate", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -85,7 +86,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsUserGate.AcsUserGatePmlGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsUserGate.AcsUserGatePmlGet: " + e.Message, "AcsUserGatePmlGet", "AcsUserGate", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -94,7 +95,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUserGate.AcsUserGatePmlGet: " + e.Message);
+                Log.WriteError("ERROR AcsUserGate.AcsUserGatePmlGet: " + e.Message, "AcsUserGatePmlGet", "AcsUserGate", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

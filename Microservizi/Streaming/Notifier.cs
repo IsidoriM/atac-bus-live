@@ -10,6 +10,7 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming
 {
@@ -48,7 +49,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.SendEmail: " + e.Message);
+                Log.WriteError("ERROR Notifier.SendEmail: " + e.Message, "SendEmail", "Notifier", "Landscape.Streaming", e);
                 return false;
             }
         }
@@ -87,7 +88,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyChangePassword: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyChangePassword: " + e.Message, "NotifyChangePassword", "Notifier", "Landscape.Streaming", e);
             }
         }
 
@@ -139,7 +140,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyTicket: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyTicket: " + e.Message, "NotifyTicket", "Notifier", "Landscape.Streaming", e);
             }
         }
 
@@ -209,7 +210,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyProcedure: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyProcedure: " + e.Message, "NotifyProcedure", "Notifier", "Landscape.Streaming", e);
             }
         }
         public static bool NotifyUserBadgeMobileUrl(AcsUserBadgeDelivery Item)
@@ -247,7 +248,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyUserBadgeMobileUrl: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyUserBadgeMobileUrl: " + e.Message, "NotifyUserBadgeMobileUrl", "Notifier", "Landscape.Streaming", e);
                 return ret;
             }
         }

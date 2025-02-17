@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -29,7 +30,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeGet: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeGet: " + e.Message, "NotifyTimeGet", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -38,7 +39,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyTime.NotifyTimeGet: " + e.Message);
+                Log.WriteError("ERROR NotifyTime.NotifyTimeGet: " + e.Message, "NotifyTimeGet", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -73,7 +74,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeUpd: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeUpd: " + e.Message, "NotifyTimeUpd", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -82,7 +83,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyTime.NotifyTimeUpd: " + e.Message);
+                Log.WriteError("ERROR NotifyTime.NotifyTimeUpd: " + e.Message, "NotifyTimeUpd", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -114,7 +115,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeDel: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyTime.NotifyTimeDel: " + e.Message, "NotifyTimeDel", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -123,7 +124,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyTime.NotifyTimeDel: " + e.Message);
+                Log.WriteError("ERROR NotifyTime.NotifyTimeDel: " + e.Message, "NotifyTimeDel", "NotifyTime", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

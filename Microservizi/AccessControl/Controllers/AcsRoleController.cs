@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -27,7 +28,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsRole.AcsRoleGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsRole.AcsRoleGet: " + e.Message, "AcsRoleGet", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsRole.AcsRoleGet: " + e.Message);
+                Log.WriteError("ERROR AcsRole.AcsRoleGet: " + e.Message, "AcsRoleGet", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsRole.AcsRoleUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsRole.AcsRoleUpd: " + e.Message, "AcsRoleUpd", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsRole.AcsRoleUpd: " + e.Message);
+                Log.WriteError("ERROR AcsRole.AcsRoleUpd: " + e.Message, "AcsRoleUpd", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -102,7 +103,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsRole.AcsRoleDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsRole.AcsRoleDel: " + e.Message, "AcsRoleDel", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -111,7 +112,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsRole.AcsRoleDel: " + e.Message);
+                Log.WriteError("ERROR AcsRole.AcsRoleDel: " + e.Message, "AcsRoleDel", "AcsRole", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -215,7 +215,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.Bridge", e);
             }
         }
         public void SetNewValue(int entityId, int optEntityId = default(int), LoggerOperatorAcsUserBadge ubNew = null)
@@ -378,7 +378,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.Bridge", e);
             }
         }
 
@@ -428,7 +428,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StoreLog", "LoggerOperator", "Landscape.Bridge", e);
             }
         }
 

@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.Streaming.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.Streaming
 {
@@ -57,11 +58,11 @@ namespace Landscape.Streaming
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.Streaming", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.Streaming", ex);
             }
         }
     }

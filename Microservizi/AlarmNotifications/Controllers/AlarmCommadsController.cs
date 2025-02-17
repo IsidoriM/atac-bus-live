@@ -9,6 +9,7 @@ using System.Net.Http;
 using System.Net;
 using System.Web;
 using System.Web.Http;
+using Landscape.LogController;
 
 namespace Landscape.AlarmNotifications.Controllers
 {
@@ -28,7 +29,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Command.AlarmCommandsGet: " + e.Message);
+                Log.WriteError("ERROR SQL Command.AlarmCommandsGet: " + e.Message, "AlarmCommandsGet", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.AlarmCommandsGet: " + e.Message);
+                Log.WriteError("ERROR Command.AlarmCommandsGet: " + e.Message, "AlarmCommandsGet", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsUpd: " + e.Message, "AlarmCommandsUpd", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AlarmCommands.AlarmCommandsUpd: " + e.Message);
+                Log.WriteError("ERROR AlarmCommands.AlarmCommandsUpd: " + e.Message, "AlarmCommandsUpd", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -92,7 +93,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsDel: " + e.Message);
+                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsDel: " + e.Message, "AlarmCommandsDel", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -101,7 +102,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AlarmCommands.AlarmCommandsDel: " + e.Message);
+                Log.WriteError("ERROR AlarmCommands.AlarmCommandsDel: " + e.Message, "AlarmCommandsDel", "AlarmCommands", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

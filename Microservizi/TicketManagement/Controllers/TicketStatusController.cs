@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
     [RoutePrefix("TicketStatus")]
     public class TicketStatusController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("TicketStatusGet")]
         public HttpResponseMessage TicketStatusGet()
         {
@@ -28,7 +28,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TicketStatus.TicketStatusGet: " + e.Message);
+                Log.WriteError("ERROR SQL TicketStatus.TicketStatusGet: " + e.Message, "TicketStatusGet", "TicketStatus", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TicketStatus.TicketStatusGet: " + e.Message);
+                Log.WriteError("ERROR TicketStatus.TicketStatusGet: " + e.Message, "TicketStatusGet", "TicketStatus", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

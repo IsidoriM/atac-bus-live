@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 
 namespace Landscape.DeviceConfiguration
@@ -42,7 +43,7 @@ namespace Landscape.DeviceConfiguration
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatsCount.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatsCount.Elapsed: " + ex.Message, "StatsTimer_Elapsed", "StatsCount", "Landscape.DeviceConfiguration", ex);
             }
         }
     }

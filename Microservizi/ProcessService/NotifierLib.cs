@@ -6,6 +6,7 @@ using System.Web;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService
 {
@@ -25,7 +26,7 @@ namespace Landscape.ProcessService
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetConfig: " + e.Message);
+                Log.WriteError("ERROR Notifier.GetConfig: " + e.Message, "GetConfig()", "NotifierLib", "Landscape.ProcessService", e);
                 return null;
             }
         }
@@ -38,7 +39,7 @@ namespace Landscape.ProcessService
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message);
+                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message, "UpdateConfig()", "NotifierLib", "Landscape.ProcessService", e);
             }
         }
 
@@ -55,7 +56,7 @@ namespace Landscape.ProcessService
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetOperators: " + e.Message);
+                Log.WriteError("ERROR Notifier.GetOperators: " + e.Message, "GetSiteOperators", "NotifierLib", "Landscape.ProcessService", e);
                 return null;
             }
         }

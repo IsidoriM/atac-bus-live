@@ -9,6 +9,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.HistoricalDevicesData.Controllers
 {
@@ -70,7 +71,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatValue.StatValueGet: " + e.Message);
+                Log.WriteError("ERROR SQL StatValue.StatValueGet: " + e.Message, "StatValueGet", "StatValue", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -79,7 +80,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatValue.StatValueGet: " + e.Message);
+                Log.WriteError("ERROR StatValue.StatValueGet: " + e.Message, "StatValueGet", "StatValue", "Landscape.HistoricalDevicesData", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

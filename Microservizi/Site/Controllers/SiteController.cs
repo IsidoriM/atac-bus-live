@@ -10,6 +10,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.WebSite.Controllers
 {
@@ -31,7 +32,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Site.SiteGet: " + e.Message);
+				Log.WriteError("ERROR SQL Site.SiteGet: " + e.Message, "SiteGet", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -40,7 +41,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteGet: " + e.Message);
+				Log.WriteError("ERROR Site.SiteGet: " + e.Message, "SiteGet", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -63,7 +64,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Site.SiteUserGet: " + e.Message);
+				Log.WriteError("ERROR SQL Site.SiteUserGet: " + e.Message, "SiteUserGet", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +73,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteUserGet: " + e.Message);
+				Log.WriteError("ERROR Site.SiteUserGet: " + e.Message, "SiteUserGet", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -95,7 +96,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Site.SiteInfoGet: " + e.Message);
+                Log.WriteError("ERROR SQL Site.SiteInfoGet: " + e.Message, "SiteInfoGet", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -104,7 +105,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SiteInfoGet: " + e.Message);
+                Log.WriteError("ERROR Site.SiteInfoGet: " + e.Message, "SiteInfoGet", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -139,7 +140,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Site.SiteUpd: " + e.Message);
+				Log.WriteError("ERROR SQL Site.SiteUpd: " + e.Message, "SiteUpd", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -148,7 +149,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteUpd: " + e.Message);
+				Log.WriteError("ERROR Site.SiteUpd: " + e.Message, "SiteUpd", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -182,7 +183,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Site.SitePositionUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Site.SitePositionUpd: " + e.Message, "SitePositionUpd", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -191,7 +192,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SitePositionUpd: " + e.Message);
+                Log.WriteError("ERROR Site.SitePositionUpd: " + e.Message, "SitePositionUpd", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -223,7 +224,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Site.SiteDel: " + e.Message);
+				Log.WriteError("ERROR SQL Site.SiteDel: " + e.Message, "SiteDel", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -232,7 +233,7 @@ namespace Landscape.WebSite.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteDel: " + e.Message);
+				Log.WriteError("ERROR Site.SiteDel: " + e.Message, "SiteDel", "Site", "Landscape.Site", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -255,7 +256,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Site.SiteTenantGet: " + e.Message);
+                Log.WriteError("ERROR SQL Site.SiteTenantGet: " + e.Message, "SiteTenantGet", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -264,7 +265,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SiteTenantGet: " + e.Message);
+                Log.WriteError("ERROR Site.SiteTenantGet: " + e.Message, "SiteTenantGet", "Site", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

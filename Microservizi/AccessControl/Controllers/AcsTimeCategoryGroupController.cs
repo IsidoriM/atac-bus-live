@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -27,7 +28,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupGet: " + e.Message, "AcsTimeCategoryGroupGet", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupGet: " + e.Message);
+                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupGet: " + e.Message, "AcsTimeCategoryGroupGet", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupUpd: " + e.Message, "AcsTimeCategoryGroupUpd", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupUpd: " + e.Message);
+                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupUpd: " + e.Message, "AcsTimeCategoryGroupUpd", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -93,7 +94,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsTimeCategoryGroup.AcsTimeCategoryGroupDel: " + e.Message, "AcsTimeCategoryGroupDel", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -102,7 +103,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupDel: " + e.Message);
+                Log.WriteError("ERROR AcsTimeCategoryGroup.AcsTimeCategoryGroupDel: " + e.Message, "AcsTimeCategoryGroupDel", "AcsTimeCategoryGroup", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

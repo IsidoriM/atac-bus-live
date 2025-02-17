@@ -1,52 +1,45 @@
-﻿using System;
-using log4net;
-using log4net.Config;
-
-[assembly: log4net.Config.XmlConfigurator(ConfigFile = "log4net.xmx", Watch = true)]
+﻿using DocumentFormat.OpenXml.EMMA;
+using System;
+using WriteLog.Core;
+using WriteLog.Models;
 
 namespace Landscape.Server
 {
-    public enum LogLevel : int
-    {
-        INFO,
-        WARN,
-        ERROR,
-        DEBUG,
-        FATAL
-    }
-
     public static class Log
     {
-        static ILog log;
 
-        static Log()
+        public static void WriteError(String text, string Logger, string Thread, string Microservizio, Exception ex)
         {
-            log = log4net.LogManager.GetLogger("SiKuro");
+            LogParCom logCom = new LogParCom()
+            {
+                User = "NoUser",
+                IpAdress = "NoIpAdr",
+                Thread = Thread,
+                Microservizio = Microservizio
+            };
+            LogPar log = new LogPar()
+            {
+                Logger = Logger,
+                Message = text
+            };
+            Logging.WriteLog(log, logCom, 4, ex);
         }
 
-        public static void WriteWarning(String text)
+        public static void WriteInfo(String text, string Logger, string Thread, string Microservizio)
         {
-            log.Warn(text);
-        }
-
-        public static void WriteDebug(String text)
-        {
-            log.Debug(text);
-        }
-
-        public static void WriteError(String text)
-        {
-            log.Error(text);
-        }
-
-        public static void WriteInfo(String text)
-        {
-            log.Info(text);
-        }
-
-        public static void WriteFatal(String text)
-        {
-            log.Fatal(text);
+            LogParCom logCom = new LogParCom()
+            {
+                User = "NoUser",
+                IpAdress = "NoIpAdr",
+                Thread = Thread,
+                Microservizio = Microservizio
+            };
+            LogPar log = new LogPar()
+            {
+                Logger = Logger,
+                Message = text
+            };
+            Logging.WriteLog(log, logCom, 4, null);
         }
     }
 }

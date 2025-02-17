@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.TicketManagement.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement
 {
@@ -57,11 +58,11 @@ namespace Landscape.TicketManagement
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message, "SkedExec", "Scheduler", "Landscape.TicketManagement", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message, "SkedExec", "Scheduler", "Landscape.TicketManagement", ex);
             }
         }
     }

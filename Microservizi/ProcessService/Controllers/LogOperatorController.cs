@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -30,7 +31,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL LogOperator.LogOperatorGet: " + e.Message);
+                Log.WriteError("ERROR SQL LogOperator.LogOperatorGet: " + e.Message, "LogOperatorGet", "LogOperator", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -39,7 +40,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LogOperator.LogOperatorGet: " + e.Message);
+                Log.WriteError("ERROR LogOperator.LogOperatorGet: " + e.Message, "LogOperatorGet", "LogOperator", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -62,7 +63,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL LogOperator.LogOperatorUpd: " + e.Message);
+                Log.WriteError("ERROR SQL LogOperator.LogOperatorUpd: " + e.Message, "LogOperatorUpd", "LogOperator", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +72,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LogOperator.LogOperatorUpd: " + e.Message);
+                Log.WriteError("ERROR LogOperator.LogOperatorUpd: " + e.Message, "LogOperatorUpd", "LogOperator", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

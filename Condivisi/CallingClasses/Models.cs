@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WriteLog.Models;
 
 namespace CallingClasses
 {
@@ -453,6 +454,16 @@ namespace CallingClasses
         public int TenantID { get; set; }
     }
 
+    public partial class logDati
+    {
+        public logDati()
+        {
+        }
+        public LogPar App { get; set; }
+        public LogParCom logCom { get; set; }
+        public int Tipo { get; set; }
+        public Exception Err { get; set; }
+    }
 
 }
 

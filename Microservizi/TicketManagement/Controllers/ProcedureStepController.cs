@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
     [RoutePrefix("ProcedureStep")]
     public class ProcedureStepController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("ProcedureStepGet/{ProcedureStepID}/{ProcedureStepProcedureID}/{PageNumber}/{PageSize}/{ProcedureStepDescr}")]
         public HttpResponseMessage ProcedureStepGet(int ProcedureStepID, int ProcedureStepProcedureID, int PageNumber, int PageSize, String ProcedureStepDescr)
         {
@@ -33,7 +33,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepGet: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepGet: " + e.Message, "ProcedureStepGet", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -42,7 +42,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStep.ProcedureStepGet: " + e.Message);
+                Log.WriteError("ERROR ProcedureStep.ProcedureStepGet: " + e.Message, "ProcedureStepGet", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -51,7 +51,6 @@ namespace Landscape.TicketManagement.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("ProcedureStepUpd")]
         public HttpResponseMessage ProcedureStepUpd(ProcedureStep Item)
         {
@@ -65,7 +64,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepUpd: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepUpd: " + e.Message, "ProcedureStepUpd", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -74,7 +73,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStep.ProcedureStepUpd: " + e.Message);
+                Log.WriteError("ERROR ProcedureStep.ProcedureStepUpd: " + e.Message, "ProcedureStepUpd", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -84,7 +83,6 @@ namespace Landscape.TicketManagement.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ProcedureStepDel/{ProcedureStepID}")]
         public HttpResponseMessage ProcedureStepDel(int ProcedureStepID)
         {
@@ -98,7 +96,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepDel: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepDel: " + e.Message, "ProcedureStepDel", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -107,7 +105,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStep.ProcedureStepDel: " + e.Message);
+                Log.WriteError("ERROR ProcedureStep.ProcedureStepDel: " + e.Message, "ProcedureStepDel", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -117,7 +115,6 @@ namespace Landscape.TicketManagement.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ProcedureStepSwp/{ProcedureStepID1}/{ProcedureStepID2}/{ProcedureStepOrder1}/{ProcedureStepOrder2}")]
         public HttpResponseMessage ProcedureStepSwp(int ProcedureStepID1, int ProcedureStepID2,
                                                     int ProcedureStepOrder1, int ProcedureStepOrder2)
@@ -133,7 +130,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepSwp: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStep.ProcedureStepSwp: " + e.Message, "ProcedureStepSwp", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -142,7 +139,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStep.ProcedureStepSwp: " + e.Message);
+                Log.WriteError("ERROR ProcedureStep.ProcedureStepSwp: " + e.Message, "ProcedureStepSwp", "ProcedureStep", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

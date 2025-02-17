@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -28,7 +29,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadgeClassification.AcsBadgeClassificationGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadgeClassification.AcsBadgeClassificationGet: " + e.Message, "AcsBadgeClassificationGet", "AcsBadgeClassification", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadgeClassification.AcsBadgeClassificationGet: " + e.Message);
+                Log.WriteError("ERROR AcsBadgeClassification.AcsBadgeClassificationGet: " + e.Message, "AcsBadgeClassificationGet", "AcsBadgeClassification", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadgeClassification.AcsUserBadgeClassificationGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadgeClassification.AcsUserBadgeClassificationGet: " + e.Message, "AcsUserBadgeClassificationGet", "AcsBadgeClassification", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadgeClassification.AcsUserBadgeClassificationGet: " + e.Message);
+                Log.WriteError("ERROR AcsBadgeClassification.AcsUserBadgeClassificationGet: " + e.Message, "AcsUserBadgeClassificationGet", "AcsBadgeClassification", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

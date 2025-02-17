@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TreeNode.TreeNodeGet: " + e.Message);
+                Log.WriteError("ERROR SQL TreeNode.TreeNodeGet: " + e.Message, "TreeNodeGet", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TreeNode.TreeNodeGet: " + e.Message);
+                Log.WriteError("ERROR TreeNode.TreeNodeGet: " + e.Message, "TreeNodeGet", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TreeNode.TreeNodeGetChildren: " + e.Message);
+                Log.WriteError("ERROR SQL TreeNode.TreeNodeGetChildren: " + e.Message, "TreeNodeGetParent", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TreeNode.TreeNodeGetChildren: " + e.Message);
+                Log.WriteError("ERROR TreeNode.TreeNodeGetChildren: " + e.Message, "TreeNodeGetParent", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TreeNode.TreeNodeUpd: " + e.Message);
+                Log.WriteError("ERROR SQL TreeNode.TreeNodeUpd: " + e.Message, "TreeNodeUpd", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TreeNode.TreeNodeUpd: " + e.Message);
+                Log.WriteError("ERROR TreeNode.TreeNodeUpd: " + e.Message, "TreeNodeUpd", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -123,7 +124,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TreeNode.TreeNodeDel: " + e.Message);
+                Log.WriteError("ERROR SQL TreeNode.TreeNodeDel: " + e.Message, "TreeNodeDel", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -132,7 +133,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TreeNode.TreeNodeDel: " + e.Message);
+                Log.WriteError("ERROR TreeNode.TreeNodeDel: " + e.Message, "TreeNodeDel", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -155,7 +156,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TreeNode.TreeNodeChkAdd: " + e.Message);
+                Log.WriteError("ERROR SQL TreeNode.TreeNodeChkAdd: " + e.Message, "TreeNodeChkAdd", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -164,16 +165,13 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TreeNode.TreeNodeChkAdd: " + e.Message);
+                Log.WriteError("ERROR TreeNode.TreeNodeChkAdd: " + e.Message, "TreeNodeChkAdd", "TreeNode", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-
     }
 }

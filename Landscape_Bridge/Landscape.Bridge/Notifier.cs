@@ -48,7 +48,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.SendEmail: " + e.Message);
+                Log.WriteError("ERROR Notifier.SendEmail: " + e.Message, "SendEmail", "Notifier", "Landscape.Bridge", e);
                 return false;
             }
         }
@@ -87,7 +87,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyChangePassword: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyChangePassword: " + e.Message, "NotifyUserPwdChangeRequired", "Notifier", "Landscape.Bridge", e);
             }
         }
 
@@ -139,7 +139,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyTicket: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyTicket: " + e.Message, "NotifyTicket", "Notifier", "Landscape.Bridge", e);
             }
         }
 
@@ -209,7 +209,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyProcedure: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyProcedure: " + e.Message, "NotifyProcedure", "Notifier", "Landscape.Bridge", e);
             }
         }
         public static bool NotifyUserBadgeMobileUrl(AcsUserBadgeDelivery Item)
@@ -247,7 +247,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.NotifyUserBadgeMobileUrl: " + e.Message);
+                Log.WriteError("ERROR Notifier.NotifyUserBadgeMobileUrl: " + e.Message, "NotifyUserBadgeMobileUrl", "Notifier", "Landscape.Bridge", e);
                 return ret;
             }
         }

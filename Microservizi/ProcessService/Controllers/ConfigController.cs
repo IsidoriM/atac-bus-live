@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
     [RoutePrefix("Config")]
     public class ConfigController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, System")]
         [HttpGet, Route("ConfigGet/{ConfigID}/{ConfigIDMin}/{ConfigIDMax}")]
         public HttpResponseMessage ConfigGet(int ConfigID, int ConfigIDMin, int ConfigIDMax)
         {
@@ -28,7 +28,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Config.ConfigGet: " + e.Message);
+                Log.WriteError("ERROR SQL Config.ConfigGet: " + e.Message, "ConfigGet", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Config.ConfigGet: " + e.Message);
+                Log.WriteError("ERROR Config.ConfigGet: " + e.Message, "ConfigGet", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, System")]
         [HttpGet, Route("ConfigGetByName/{ConfigName}")]
         public HttpResponseMessage ConfigGetByName(String ConfigName)
         {
@@ -61,7 +60,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Config.ConfigGet: " + e.Message);
+                Log.WriteError("ERROR SQL Config.ConfigGet: " + e.Message, "ConfigGetByName", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +69,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Config.ConfigGet: " + e.Message);
+                Log.WriteError("ERROR Config.ConfigGet: " + e.Message, "ConfigGetByName", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +79,6 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpPost, Route("ConfigUpd")]
         public HttpResponseMessage ConfigUpd(Config Item)
         {
@@ -94,7 +92,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Config.ConfigUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Config.ConfigUpd: " + e.Message, "ConfigUpd", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,14 +101,13 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Config.ConfigUpd: " + e.Message);
+                Log.WriteError("ERROR Config.ConfigUpd: " + e.Message, "ConfigUpd", "Config", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
     }
 }

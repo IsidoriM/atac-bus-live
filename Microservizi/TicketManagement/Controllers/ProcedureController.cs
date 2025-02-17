@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
@@ -48,7 +49,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Procedure.ProcedureGet: " + e.Message);
+                Log.WriteError("ERROR SQL Procedure.ProcedureGet: " + e.Message, "ProcedureGet", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -57,7 +58,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Procedure.ProcedureGet: " + e.Message);
+                Log.WriteError("ERROR Procedure.ProcedureGet: " + e.Message, "ProcedureGet", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -79,7 +80,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Procedure.ProcedureAlarmGet: " + e.Message);
+                Log.WriteError("ERROR SQL Procedure.ProcedureAlarmGet: " + e.Message, "ProcedureAlarmGet", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -88,7 +89,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Procedure.ProcedureAlarmGet: " + e.Message);
+                Log.WriteError("ERROR Procedure.ProcedureAlarmGet: " + e.Message, "ProcedureAlarmGet", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -110,7 +111,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Procedure.ProcedureUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Procedure.ProcedureUpd: " + e.Message, "ProcedureUpd", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -119,7 +120,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Procedure.ProcedureUpd: " + e.Message);
+                Log.WriteError("ERROR Procedure.ProcedureUpd: " + e.Message, "ProcedureUpd", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -143,7 +144,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Procedure.ProcedureDel: " + e.Message);
+                Log.WriteError("ERROR SQL Procedure.ProcedureDel: " + e.Message, "ProcedureDel", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -152,7 +153,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Procedure.ProcedureDel: " + e.Message);
+                Log.WriteError("ERROR Procedure.ProcedureDel: " + e.Message, "ProcedureDel", "Procedure", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

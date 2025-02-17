@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.HistoricalDevicesData.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.HistoricalDevicesData
 {
@@ -57,11 +58,11 @@ namespace Landscape.HistoricalDevicesData
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.HistoricalDevicesData", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.HistoricalDevicesData", ex);
             }
         }
     }

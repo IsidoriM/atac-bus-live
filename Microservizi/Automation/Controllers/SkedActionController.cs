@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("SkedAction")]
     public class SkedActionController : ApiController
     {
-        // [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
+
         [HttpGet, Route("SkedActionGet/{SkedActionID}/{SkedActionJobID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SkedActionGet(int SkedActionID, int SkedActionJobID, int PageNumber, int PageSize)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedAction.SkedActionGet: " + e.Message);
+                Log.WriteError("ERROR SQL SkedAction.SkedActionGet: " + e.Message, "SkedActionGet", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedAction.SkedActionGet: " + e.Message);
+                Log.WriteError("ERROR SkedAction.SkedActionGet: " + e.Message, "SkedActionGet", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("SkedActionUpd")]
         public HttpResponseMessage SkedActionUpd(SkedAction Item)
         {
@@ -61,7 +61,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedAction.SkedActionUpd: " + e.Message);
+                Log.WriteError("ERROR SQL SkedAction.SkedActionUpd: " + e.Message, "SkedActionUpd", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +70,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedAction.SkedActionUpd: " + e.Message);
+                Log.WriteError("ERROR SkedAction.SkedActionUpd: " + e.Message, "SkedActionUpd", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +80,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("SkedActionDel/{SkedActionID}")]
         public HttpResponseMessage SkedActionDel(int SkedActionID)
         {
@@ -94,7 +93,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedAction.SkedActionDel: " + e.Message);
+                Log.WriteError("ERROR SQL SkedAction.SkedActionDel: " + e.Message, "SkedActionDel", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +102,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedAction.SkedActionDel: " + e.Message);
+                Log.WriteError("ERROR SkedAction.SkedActionDel: " + e.Message, "SkedActionDel", "SkedAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

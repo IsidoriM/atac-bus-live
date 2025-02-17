@@ -37,6 +37,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.ProcessService", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallingClasses", "..\Condivisi\CallingClasses\CallingClasses.csproj", "{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Log", "Log", "{43A24016-6727-4527-B14B-80766058AD80}"
+	ProjectSection(SolutionItems) = preProject
+		..\Condivisi\Log\Log.cs = ..\Condivisi\Log\Log.cs
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -107,6 +112,7 @@ Global
 		{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1} = {B4DCA028-A8B1-4F07-85FA-5AFD462CC0A9}
 		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A} = {B4DCA028-A8B1-4F07-85FA-5AFD462CC0A9}
 		{7FF483E1-9EC2-49A4-BF8A-2A7F9456C297} = {B4DCA028-A8B1-4F07-85FA-5AFD462CC0A9}
+		{43A24016-6727-4527-B14B-80766058AD80} = {B4DCA028-A8B1-4F07-85FA-5AFD462CC0A9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E555B92B-8BC5-4FA0-A08B-1304264DDDB9}

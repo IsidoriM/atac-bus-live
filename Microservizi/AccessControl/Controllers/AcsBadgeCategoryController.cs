@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -27,7 +28,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryGet: " + e.Message, "AcsBadgeCategoryGet", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryGet: " + e.Message);
+                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryGet: " + e.Message, "AcsBadgeCategoryGet", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryUpd: " + e.Message, "AcsBadgeCategoryUpd", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryUpd: " + e.Message);
+                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryUpd: " + e.Message, "AcsBadgeCategoryUpd", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsBadgeCategory.AcsBadgeCategoryDel: " + e.Message, "AcsBadgeCategoryDel", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryDel: " + e.Message);
+                Log.WriteError("ERROR AcsBadgeCategory.AcsBadgeCategoryDel: " + e.Message, "AcsBadgeCategoryDel", "AcsBadgeCategory", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

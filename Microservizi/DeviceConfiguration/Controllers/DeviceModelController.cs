@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceModel.DeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceModel.DeviceModelGet: " + e.Message, "DeviceModelGet", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceModel.DeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR DeviceModel.DeviceModelGet: " + e.Message, "DeviceModelGet", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceModel.StatValueDeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceModel.StatValueDeviceModelGet: " + e.Message, "StatValueDeviceModelGet", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceModel.StatValueDeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR DeviceModel.StatValueDeviceModelGet: " + e.Message, "StatValueDeviceModelGet", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -90,7 +91,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceModel.DeviceModelUpd: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceModel.DeviceModelUpd: " + e.Message, "DeviceModelUpd", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -99,7 +100,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceModel.DeviceModelUpd: " + e.Message);
+                Log.WriteError("ERROR DeviceModel.DeviceModelUpd: " + e.Message, "DeviceModelUpd", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -122,7 +123,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceModel.DeviceModelDel: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceModel.DeviceModelDel: " + e.Message, "DeviceModelDel", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -131,7 +132,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceModel.DeviceModelDel: " + e.Message);
+                Log.WriteError("ERROR DeviceModel.DeviceModelDel: " + e.Message, "DeviceModelDel", "DeviceModel", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Icon.IconGet: " + e.Message);
+				Log.WriteError("ERROR SQL Icon.IconGet: " + e.Message, "IconGet", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Icon.IconGet: " + e.Message);
+				Log.WriteError("ERROR Icon.IconGet: " + e.Message, "IconGet", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Icon.IconUpd: " + e.Message);
+				Log.WriteError("ERROR SQL Icon.IconUpd: " + e.Message, "IconUpd", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Icon.IconUpd: " + e.Message);
+				Log.WriteError("ERROR Icon.IconUpd: " + e.Message, "IconUpd", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Icon.IconDel: " + e.Message);
+				Log.WriteError("ERROR SQL Icon.IconDel: " + e.Message, "IconDel", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,16 +101,13 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Icon.IconDel: " + e.Message);
+				Log.WriteError("ERROR Icon.IconDel: " + e.Message, "IconDel", "Icon", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
 				else
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
 			}
-
 		}
-
-
 	}
 }

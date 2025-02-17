@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -31,7 +32,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsArea.AcsAreaGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsArea.AcsAreaGet: " + e.Message, "AcsAreaGet", "AcsArea", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -40,7 +41,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsArea.AcsAreaGet: " + e.Message);
+                Log.WriteError("ERROR AcsArea.AcsAreaGet: " + e.Message, "AcsAreaGet", "AcsArea", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -63,7 +64,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsArea.AcsAreaUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsArea.AcsAreaUpd: " + e.Message, "AcsAreaUpd", "AcsArea", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +73,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsArea.AcsAreaUpd: " + e.Message);
+                Log.WriteError("ERROR AcsArea.AcsAreaUpd: " + e.Message, "AcsAreaUpd", "AcsArea", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -97,7 +98,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsArea.AcsAreaDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsArea.AcsAreaDel: " + e.Message, "AcsAreaDel", "AcsArea", "Landscape.AccessControl",e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -106,7 +107,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsArea.AcsAreaDel: " + e.Message);
+                Log.WriteError("ERROR AcsArea.AcsAreaDel: " + e.Message, "AcsAreaDel", "AcsArea", "Landscape.AccessControl",e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

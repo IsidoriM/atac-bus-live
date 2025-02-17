@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
@@ -17,7 +18,6 @@ namespace Landscape.Streaming.Controllers
         static object Lock = new object();
         static Dictionary<int, CamSnapshot> Snapshots = new Dictionary<int, CamSnapshot>();
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("StreamDestGet/{CamDeviceID}/{ViewID}/{DispatcherDeviceID}")]
         public HttpResponseMessage StreamDestGet(int CamDeviceID, int ViewID, int DispatcherDeviceID)
         {
@@ -32,7 +32,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Stream.StreamDestGet: " + e.Message);
+                Log.WriteError("ERROR SQL Stream.StreamDestGet: " + e.Message, "StreamDestGet", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -41,7 +41,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Stream.StreamDestGet: " + e.Message);
+                Log.WriteError("ERROR Stream.StreamDestGet: " + e.Message, "StreamDestGet", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -50,7 +50,6 @@ namespace Landscape.Streaming.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("StreamPmlDestGet/{PmlDeviceID}")]
         public HttpResponseMessage StreamPmlDestGet(int PmlDeviceID)
         {
@@ -64,7 +63,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Stream.StreamPmlDestGet: " + e.Message);
+                Log.WriteError("ERROR SQL Stream.StreamPmlDestGet: " + e.Message, "StreamPmlDestGet", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -73,7 +72,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Stream.StreamPmlDestGet: " + e.Message);
+                Log.WriteError("ERROR Stream.StreamPmlDestGet: " + e.Message, "StreamPmlDestGet", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -82,7 +81,6 @@ namespace Landscape.Streaming.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StreamAlive")]
         public HttpResponseMessage StreamAlive(CamAlive Alive)
         {
@@ -105,7 +103,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StreamAlive: " + e.Message);
+                Log.WriteError("ERROR Status.StreamAlive: " + e.Message, "StreamAlive", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -115,7 +113,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, System")]
         [HttpPost, Route("SetSnapshot")]
         public HttpResponseMessage SetSnapshot(CamSnapshot Snap)
         {
@@ -126,7 +123,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusUpd: " + e.Message, "SetSnapshot", "Stream", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -136,7 +133,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("GetSnapshot/{CommandID}")]
         public HttpResponseMessage GetSnapshot(int CommandID)
         {

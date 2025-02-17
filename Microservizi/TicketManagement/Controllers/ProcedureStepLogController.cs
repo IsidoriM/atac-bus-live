@@ -9,6 +9,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
@@ -28,7 +29,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStepLog.ProcedureStepLogNewGet: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStepLog.ProcedureStepLogNewGet: " + e.Message, "ProcedureStepLogNewGet", "ProcedureStepLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStepLog.ProcedureStepLogNewGet: " + e.Message);
+                Log.WriteError("ERROR ProcedureStepLog.ProcedureStepLogNewGet: " + e.Message, "ProcedureStepLogNewGet", "ProcedureStepLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -66,7 +67,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ProcedureStepLog.ProcedureStepLogUpd: " + e.Message);
+                Log.WriteError("ERROR SQL ProcedureStepLog.ProcedureStepLogUpd: " + e.Message, "ProcedureStepLogUpd", "ProcedureStepLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -75,7 +76,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ProcedureStepLog.ProcedureStepLogUpd: " + e.Message);
+                Log.WriteError("ERROR ProcedureStepLog.ProcedureStepLogUpd: " + e.Message, "ProcedureStepLogUpd", "ProcedureStepLog", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

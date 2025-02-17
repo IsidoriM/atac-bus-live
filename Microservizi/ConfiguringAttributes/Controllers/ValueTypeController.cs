@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ConfiguringAttributes.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeGet: " + e.Message);
+				Log.WriteError("ERROR SQL ValueType.ValueTypeGet: " + e.Message, "ValueTypeGet", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR ValueType.ValueTypeGet: " + e.Message);
+				Log.WriteError("ERROR ValueType.ValueTypeGet: " + e.Message, "ValueTypeGet", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeUpd: " + e.Message);
+				Log.WriteError("ERROR SQL ValueType.ValueTypeUpd: " + e.Message, "ValueTypeUpd", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR ValueType.ValueTypeUpd: " + e.Message);
+				Log.WriteError("ERROR ValueType.ValueTypeUpd: " + e.Message, "ValueTypeUpd", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeDel: " + e.Message);
+				Log.WriteError("ERROR SQL ValueType.ValueTypeDel: " + e.Message, "ValueTypeDel", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR ValueType.ValueTypeDel: " + e.Message);
+				Log.WriteError("ERROR ValueType.ValueTypeDel: " + e.Message, "ValueTypeDel", "ValueType", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

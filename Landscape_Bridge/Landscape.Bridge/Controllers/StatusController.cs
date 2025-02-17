@@ -86,7 +86,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -95,7 +95,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusDeviceGet: " + e.Message, "StatusDeviceGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -120,7 +120,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -129,7 +129,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmGet: " + e.Message, "StatusAlarmGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -157,7 +157,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -166,7 +166,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAttribGet: " + e.Message, "StatusAttribGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -190,7 +190,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -199,7 +199,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -223,7 +223,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -232,7 +232,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusHistoryGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -256,7 +256,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -265,7 +265,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryGet: " + e.Message, "StatusClassHistoryGetNotify", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -293,7 +293,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -302,7 +302,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusManintenanceGet: " + e.Message, "StatusManintenanceGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -326,7 +326,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -335,7 +335,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmNotifyLevelGet: " + e.Message, "StatusAlarmNotifyLevelGet", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -444,7 +444,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -453,7 +453,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusUpd: " + e.Message, "StatusUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -484,7 +484,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -493,7 +493,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusAlarmStateUpd: " + e.Message, "StatusAlarmStateUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -519,7 +519,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -528,7 +528,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusNotifyedUpd: " + e.Message, "StatusNotifiedUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -556,7 +556,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -565,7 +565,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusClassHistoryNotifyFeedbackUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -605,7 +605,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -614,7 +614,7 @@ namespace Landscape.WebSite.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message);
+                Log.WriteError("ERROR Status.StatusClassHistoryNotifyUpd: " + e.Message, "StatusHistoryUserFeedbackUpd", "Status", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

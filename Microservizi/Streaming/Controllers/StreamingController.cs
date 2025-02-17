@@ -12,6 +12,7 @@ using System.Drawing;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
@@ -33,7 +34,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Streaming.SetCameraFrame: " + e.Message);
+                Log.WriteError("ERROR SQL Streaming.SetCameraFrame: " + e.Message, "SetCameraFrame", "Streaming", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -42,7 +43,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Streaming.SetCameraFrame: " + e.Message);
+                Log.WriteError("ERROR Streaming.SetCameraFrame: " + e.Message, "SetCameraFrame", "Streaming", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -106,7 +107,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Streaming.GetCameraFrame: " + e.Message);
+                Log.WriteError("ERROR SQL Streaming.GetCameraFrame: " + e.Message, "GetCameraFrame", "Streaming", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -115,7 +116,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Streaming.GetCameraFrame: " + e.Message);
+                Log.WriteError("ERROR Streaming.GetCameraFrame: " + e.Message, "GetCameraFrame", "Streaming", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

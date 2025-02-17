@@ -10,6 +10,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -171,7 +172,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 AcsUser_bll.RollbackTran();
                 AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR SQL AcsMDG.AcsMDGUserBadgeUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsMDG.AcsMDGUserBadgeUpd: " + e.Message, "AcsMDGUserBadgeUpd", "AcsMDG", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -182,7 +183,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 AcsUser_bll.RollbackTran();
                 AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR AcsMDG.AcsMDGUserBadgeUpd: " + e.Message);
+                Log.WriteError("ERROR AcsMDG.AcsMDGUserBadgeUpd: " + e.Message, "AcsMDGUserBadgeUpd", "AcsMDG", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

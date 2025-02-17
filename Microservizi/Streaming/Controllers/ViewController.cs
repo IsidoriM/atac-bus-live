@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
     [RoutePrefix("View")]
     public class ViewController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+
         [HttpGet, Route("ViewGet/{ViewID}/{PageNumber}/{PageSize}/{ViewName}/{Patrol}")]
         public HttpResponseMessage ViewGet(int ViewID, int PageNumber, int PageSize, String ViewName, int Patrol)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewGet: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewGet: " + e.Message, "ViewGet", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewGet: " + e.Message);
+                Log.WriteError("ERROR View.ViewGet: " + e.Message, "ViewGet", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("ViewUpd")]
         public HttpResponseMessage ViewUpd(View Item)
         {
@@ -62,7 +62,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewUpd: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewUpd: " + e.Message, "ViewUpd", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +71,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewUpd: " + e.Message);
+                Log.WriteError("ERROR View.ViewUpd: " + e.Message, "ViewUpd", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -81,7 +81,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ViewDel/{ViewID}")]
         public HttpResponseMessage ViewDel(int ViewID)
         {
@@ -96,7 +95,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewDel: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewDel: " + e.Message, "ViewDel", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,7 +104,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewDel: " + e.Message);
+                Log.WriteError("ERROR View.ViewDel: " + e.Message, "ViewDel", "View", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -10,6 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.AlarmNotifications.Controllers
 {
@@ -29,7 +30,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupGet: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupGet: " + e.Message, "NotifyGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -38,7 +39,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupGet: " + e.Message);
+                Log.WriteError("ERROR NotifyGroup.NotifyGroupGet: " + e.Message, "NotifyGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -61,7 +62,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyLevelGroupGet: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyGroup.NotifyLevelGroupGet: " + e.Message, "NotifyLevelGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +71,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyLevelGroupGet: " + e.Message);
+                Log.WriteError("ERROR NotifyGroup.NotifyLevelGroupGet: " + e.Message, "NotifyLevelGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -176,7 +177,7 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 notifyGroup_bll.RollbackTran();
                 notifyGroup_bll.CloseConnection();
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupUpd: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupUpd: " + e.Message, "NotifyGroupUpd", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -187,7 +188,7 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 notifyGroup_bll.RollbackTran();
                 notifyGroup_bll.CloseConnection();
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupUpd: " + e.Message);
+                Log.WriteError("ERROR NotifyGroup.NotifyGroupUpd: " + e.Message, "NotifyGroupUpd", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -219,7 +220,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupDel: " + e.Message);
+                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupDel: " + e.Message, "NotifyGroupDel", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -228,7 +229,7 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupDel: " + e.Message);
+                Log.WriteError("ERROR NotifyGroup.NotifyGroupDel: " + e.Message, "NotifyGroupDel", "NotifyGroup", "Landscape.AlarmNotifications", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

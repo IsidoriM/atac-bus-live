@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Patrol.PatrolGet: " + e.Message);
+                Log.WriteError("ERROR SQL Patrol.PatrolGet: " + e.Message, "PatrolGet", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Patrol.PatrolGet: " + e.Message);
+                Log.WriteError("ERROR Patrol.PatrolGet: " + e.Message, "PatrolGet", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Patrol.PatrolUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Patrol.PatrolUpd: " + e.Message, "PatrolUpd", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Patrol.PatrolUpd: " + e.Message);
+                Log.WriteError("ERROR Patrol.PatrolUpd: " + e.Message, "PatrolUpd", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -78,7 +79,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpGet, Route("PatrolDel/{PatrolID}")]
         public HttpResponseMessage PatrolDel(int PatrolID)
         {
@@ -92,7 +92,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Patrol.PatrolDel: " + e.Message);
+                Log.WriteError("ERROR SQL Patrol.PatrolDel: " + e.Message, "PatrolDel", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -101,7 +101,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Patrol.PatrolDel: " + e.Message);
+                Log.WriteError("ERROR Patrol.PatrolDel: " + e.Message, "PatrolDel", "Patrol", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -30,7 +31,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceGet: " + e.Message);
+                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceGet: " + e.Message, "AreaDeviceGet", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -39,7 +40,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AreaDevice.AreaDeviceGet: " + e.Message);
+                Log.WriteError("ERROR AreaDevice.AreaDeviceGet: " + e.Message, "AreaDeviceGet", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -49,7 +50,6 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpPost, Route("AreaDeviceUpd")]
         public HttpResponseMessage AreaDeviceUpd(AreaDevice Item)
         {
@@ -63,7 +63,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceUpd: " + e.Message, "AreaDeviceUpd", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +72,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AreaDevice.AreaDeviceUpd: " + e.Message);
+                Log.WriteError("ERROR AreaDevice.AreaDeviceUpd: " + e.Message, "AreaDeviceUpd", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -82,7 +82,6 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin")]
         [HttpGet, Route("AreaDeviceDel/{AreaDeviceID}")]
         public HttpResponseMessage AreaDeviceDel(int AreaDeviceID)
         {
@@ -96,7 +95,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceDel: " + e.Message);
+                Log.WriteError("ERROR SQL AreaDevice.AreaDeviceDel: " + e.Message, "AreaDeviceDel", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,16 +104,13 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AreaDevice.AreaDeviceDel: " + e.Message);
+                Log.WriteError("ERROR AreaDevice.AreaDeviceDel: " + e.Message, "AreaDeviceDel", "AreaDevice", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-
     }
 }

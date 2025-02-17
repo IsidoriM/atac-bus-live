@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewGet: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewGet: " + e.Message, "ViewGet", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewGet: " + e.Message);
+                Log.WriteError("ERROR View.ViewGet: " + e.Message, "ViewGet", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewUpd: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewUpd: " + e.Message, "ViewUpd", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +71,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewUpd: " + e.Message);
+                Log.WriteError("ERROR View.ViewUpd: " + e.Message, "ViewUpd", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -96,7 +96,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL View.ViewDel: " + e.Message);
+                Log.WriteError("ERROR SQL View.ViewDel: " + e.Message, "ViewDel", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,7 +105,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR View.ViewDel: " + e.Message);
+                Log.WriteError("ERROR View.ViewDel: " + e.Message, "ViewDel", "View", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

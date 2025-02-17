@@ -9,13 +9,14 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("Rule")]
     public class RuleController : ApiController
     {
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+ 
         [HttpGet, Route("RuleGet/{RuleID}/{RuleSiteID}/{PageNumber}/{PageSize}/{RuleName}/{tenant}")]
         public HttpResponseMessage RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName, int tenant)
         {
@@ -30,7 +31,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Rule.RuleGet: " + e.Message);
+                Log.WriteError("ERROR SQL Rule.RuleGet: " + e.Message, "RuleGet", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -39,7 +40,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Rule.RuleGet: " + e.Message);
+                Log.WriteError("ERROR Rule.RuleGet: " + e.Message, "RuleGet", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -49,7 +50,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpPost, Route("RuleUpd")]
         public HttpResponseMessage RuleUpd(rule Item)
         {
@@ -63,7 +63,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Rule.RuleUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Rule.RuleUpd: " + e.Message, "RuleUpd", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +72,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Rule.RuleUpd: " + e.Message);
+                Log.WriteError("ERROR Rule.RuleUpd: " + e.Message, "RuleUpd", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -82,7 +82,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("RuleIsOrUpd/{RuleID}/{RuleIsOR}")]
         public HttpResponseMessage RuleIsOrUpd(int RuleID, int RuleIsOR)
         {
@@ -96,7 +95,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleIsOrUpd.RuleDel: " + e.Message);
+                Log.WriteError("ERROR SQL RuleIsOrUpd.RuleDel: " + e.Message, "RuleIsOrUpd", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,7 +104,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleIsOrUpd.RuleDel: " + e.Message);
+                Log.WriteError("ERROR RuleIsOrUpd.RuleDel: " + e.Message, "RuleIsOrUpd", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -115,7 +114,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("RuleDel/{RuleID}")]
         public HttpResponseMessage RuleDel(int RuleID)
         {
@@ -129,7 +127,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Rule.RuleDel: " + e.Message);
+                Log.WriteError("ERROR SQL Rule.RuleDel: " + e.Message, "RuleDel", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -138,7 +136,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Rule.RuleDel: " + e.Message);
+                Log.WriteError("ERROR Rule.RuleDel: " + e.Message, "RuleDel", "Rule", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

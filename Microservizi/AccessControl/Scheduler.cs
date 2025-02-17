@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.AccessControl.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl
 {
@@ -57,11 +58,11 @@ namespace Landscape.AccessControl
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.AccessControl", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.AccessControl", ex);
             }
         }
     }

@@ -12,6 +12,7 @@ using Landscape.DeviceConfiguration.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration
 {
@@ -124,13 +125,7 @@ namespace Landscape.DeviceConfiguration
             json.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Include;
 
             System.Threading.ThreadPool.SetMinThreads(100, 100);
-
-            //UpdateTimer = new ThreadTimer(60000);
-            //UpdateTimer.Elapsed += UpdateTimer_Elapsed;
-            //UpdateTimer.Start();
-            //UpdateTimer_Elapsed(null, null);
-
-            Log.WriteInfo("LANDSCAPE Server STARTED.");
+            Log.WriteInfo("Landscape DeviceConfiguration Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.DeviceConfiguration");
         }
     }
 }

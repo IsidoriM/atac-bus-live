@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("Sked")]
     public class SkedController : ApiController
     {
-        // [Authorize(Roles = "Admin, Operator")]
+
         [HttpPost, Route("SkedUpd")]
         public HttpResponseMessage SkedUpd(Sked Item)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Sked.SkedUpd: " + e.Message);
+                Log.WriteError("ERROR SQL Sked.SkedUpd: " + e.Message, "SkedUpd", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Sked.SkedUpd: " + e.Message);
+                Log.WriteError("ERROR Sked.SkedUpd: " + e.Message, "SkedUpd", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("SkedCloneDay")]
         public HttpResponseMessage SkedCloneDay(SkedCloneDay Item)
         {
@@ -61,7 +61,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Sked.SkedCloneDay: " + e.Message);
+                Log.WriteError("ERROR SQL Sked.SkedCloneDay: " + e.Message, "SkedCloneDay", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +70,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Sked.SkedCloneDay: " + e.Message);
+                Log.WriteError("ERROR Sked.SkedCloneDay: " + e.Message, "SkedCloneDay", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +80,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("SkedDel/{SkedID}/{SkedDate}")]
         public HttpResponseMessage SkedDel(int SkedID, String SkedDate)
         {
@@ -94,7 +93,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Sked.SkedDel: " + e.Message);
+                Log.WriteError("ERROR SQL Sked.SkedDel: " + e.Message, "SkedDel", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +102,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Sked.SkedDel: " + e.Message);
+                Log.WriteError("ERROR Sked.SkedDel: " + e.Message, "SkedDel", "Sked", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

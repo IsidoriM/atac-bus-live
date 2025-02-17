@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandGet: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandGet: " + e.Message, "DeviceBrandGet", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceBrand.DeviceBrandGet: " + e.Message);
+                Log.WriteError("ERROR DeviceBrand.DeviceBrandGet: " + e.Message, "DeviceBrandGet", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandUpd: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandUpd: " + e.Message, "DeviceBrandUpd", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceBrand.DeviceBrandUpd: " + e.Message);
+                Log.WriteError("ERROR DeviceBrand.DeviceBrandUpd: " + e.Message, "DeviceBrandUpd", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandDel: " + e.Message);
+                Log.WriteError("ERROR SQL DeviceBrand.DeviceBrandDel: " + e.Message, "DeviceBrandDel", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR DeviceBrand.DeviceBrandDel: " + e.Message);
+                Log.WriteError("ERROR DeviceBrand.DeviceBrandDel: " + e.Message, "DeviceBrandDel", "DeviceBrand", "Landscape.DeviceConfiguration", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

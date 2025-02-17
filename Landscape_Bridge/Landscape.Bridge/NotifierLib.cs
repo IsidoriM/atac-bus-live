@@ -25,7 +25,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetConfig: " + e.Message);
+                Log.WriteError("ERROR Notifier.GetConfig: " + e.Message, "GetConfig", "NotifierLib", "Landscape.Bridge", e);
                 return null;
             }
         }
@@ -38,7 +38,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message);
+                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message, "UpdateConfig", "NotifierLib", "Landscape.Bridge", e);
             }
         }
 
@@ -55,7 +55,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetOperators: " + e.Message);
+                Log.WriteError("ERROR Notifier.GetOperators: " + e.Message, "GetSiteOperators", "NotifierLib", "Landscape.Bridge", e);
                 return null;
             }
         }

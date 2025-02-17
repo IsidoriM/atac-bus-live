@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.CurrentDeviceStatus.Controllers
 {
@@ -29,7 +30,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL StatusAlert.StatusAlertGet: " + e.Message);
+                Log.WriteError("ERROR SQL StatusAlert.StatusAlertGet: " + e.Message, "StatusAlertGet", "StatusAlert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -38,7 +39,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatusAlert.StatusAlertGet: " + e.Message);
+                Log.WriteError("ERROR StatusAlert.StatusAlertGet: " + e.Message, "StatusAlertGet", "StatusAlert", "Landscape.CurrentDeviceStatus", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL User.UserGet: " + e.Message);
+                Log.WriteError("ERROR SQL User.UserGet: " + e.Message, "UserGet", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -51,7 +51,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserGet: " + e.Message);
+                Log.WriteError("ERROR User.UserGet: " + e.Message, "UserGet", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -102,7 +102,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL User.UserUpd: " + e.Message);
+                Log.WriteError("ERROR SQL User.UserUpd: " + e.Message, "UserUpd", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -111,7 +111,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserUpd: " + e.Message);
+                Log.WriteError("ERROR User.UserUpd: " + e.Message, "UserUpd", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -144,7 +144,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL User.UserDel: " + e.Message);
+                Log.WriteError("ERROR SQL User.UserDel: " + e.Message, "UserDel", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -153,7 +153,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserDel: " + e.Message);
+                Log.WriteError("ERROR User.UserDel: " + e.Message, "UserDel", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -177,7 +177,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL User.UserGet: " + e.Message);
+                Log.WriteError("ERROR SQL User.UserGet: " + e.Message, "UserTelegramGet", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -186,7 +186,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserGet: " + e.Message);
+                Log.WriteError("ERROR User.UserGet: " + e.Message, "UserTelegramGet", "User", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

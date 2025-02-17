@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -14,7 +15,7 @@ namespace Landscape.ProcessService.Controllers
     [RoutePrefix("CamRec")]
     public class CamRecController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+
         [HttpGet, Route("CamRecGet/{DeviceID}")]
         public HttpResponseMessage CamRecGet(int DeviceID)
         {
@@ -30,7 +31,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL CamRec.CamRecGet: " + e.Message);
+                Log.WriteError("ERROR SQL CamRec.CamRecGet: " + e.Message, "CamRecGet", "CamRec", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -39,7 +40,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR CamRec.CamRecGet: " + e.Message);
+                Log.WriteError("ERROR CamRec.CamRecGet: " + e.Message, "CamRecGet", "CamRec", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

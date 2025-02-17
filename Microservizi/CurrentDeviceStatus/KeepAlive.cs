@@ -11,6 +11,7 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.CurrentDeviceStatus
 {
@@ -57,7 +58,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.Start: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.Start: " + ex.Message, "Start()", "KeepAlive.cs", "Landscape.CurrentDeviceStatus", ex);
             }
         }
 
@@ -103,7 +104,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.TimerPML: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.TimerPML: " + ex.Message, "TimerPML_Elapse", "KeepAlive.cs", "Landscape.CurrentDeviceStatus", ex);
             }
         }
 
@@ -117,7 +118,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAlive.KeepAlive: " + ex.Message);
+                Log.WriteError("ERROR KeepAlive.KeepAlive: " + ex.Message, "KeepAlive", "KeepAlive.cs", "Landscape.CurrentDeviceStatus", ex);
             }
         }
 

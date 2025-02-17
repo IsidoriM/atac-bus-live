@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -55,7 +56,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.RemoveOldRequests: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.RemoveOldRequests: " + e.Message, "RemoveOldRequests", "AcsFileImport", "Landscape.AccessControl", e);
             }
         }
 
@@ -268,12 +269,12 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ImportRows: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ImportRows: " + e.Message, "ImportRows", "AcsFileImport", "Landscape.AccessControl", e);
                 result = false;
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ImportRows: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ImportRows: " + e.Message, "ImportRows", "AcsFileImport", "Landscape.AccessControl", e);
                 result = false;
             }
             finally
@@ -305,7 +306,7 @@ namespace Landscape.AccessControl.Controllers
                 }
             }
 
-            Log.WriteInfo($"AcsFileImport.ImportRows() Completed.   Result = {result}   Rows = {rows.Count}");
+            Log.WriteInfo($"AcsFileImport.ImportRows() Completed.   Result = {result}   Rows = {rows.Count}", "ImportRows", "AcsFileImport", "Landscape.AccessControl");
             return result;
         }
 
@@ -559,7 +560,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("AcsFileImport.ParseExcel: " + e.Message);
+                Log.WriteError("AcsFileImport.ParseExcel: " + e.Message, "ParseExcel", "AcsFileImport", "Landscape.AccessControl", e);
                 return -1;
             }
 
@@ -603,15 +604,15 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ParseFile: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ParseFile: " + e.Message, "ParseFile", "AcsFileImport", "Landscape.AccessControl", e);
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ParseFile: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ParseFile: " + e.Message, "ParseFile", "AcsFileImport", "Landscape.AccessControl", e);
             }
 
             item.Status = AcsFileStatus.PARSED;
-            Log.WriteInfo($"AcsFileImport.ParseFile() Completed. Result = {result}   UserID = {userID}   RequestID = {item.RequestID}   FileName = {item.FileName}   Total rows = {item.RowsToImport}   Errors = {item.RowsWithErrors}");
+            Log.WriteInfo($"AcsFileImport.ParseFile() Completed. Result = {result}   UserID = {userID}   RequestID = {item.RequestID}   FileName = {item.FileName}   Total rows = {item.RowsToImport}   Errors = {item.RowsWithErrors}", "ParseFile", "AcsFileImport", "Landscape.AccessControl");
 
             return result;
         }
@@ -639,11 +640,11 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ProcessFile: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ProcessFile: " + e.Message, "ProcessFile", "AcsFileImport", "Landscape.AccessControl", e);
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ProcessFile: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ProcessFile: " + e.Message, "ProcessFile", "AcsFileImport", "Landscape.AccessControl", e);
             }
         }
 
@@ -711,12 +712,12 @@ namespace Landscape.AccessControl.Controllers
                     RemoveOldRequests();
                 }).Start();
 
-                Log.WriteInfo($"AcsFileImport.ImportFile() Parsing started.   UserID = {Item.UserID}   RequestID = {xItem.RequestID}   FileName = {xItem.FileName}");
+                Log.WriteInfo($"AcsFileImport.ImportFile() Parsing started.   UserID = {Item.UserID}   RequestID = {xItem.RequestID}   FileName = {xItem.FileName}", "ImportFile", "AcsFileImport", "Landscape.AccessControl");
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ImportFile: " + e.Message);
+                Log.WriteError("ERROR SQL AcsFileImport.ImportFile: " + e.Message, "ImportFile", "AcsFileImport", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -725,7 +726,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsFileImport.ImportFile: " + e.Message);
+                Log.WriteError("ERROR AcsFileImport.ImportFile: " + e.Message, "ImportFile", "AcsFileImport", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

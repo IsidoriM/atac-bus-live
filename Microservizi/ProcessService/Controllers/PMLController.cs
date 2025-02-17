@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
     [RoutePrefix("PML")]
     public class PMLController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpGet, Route("Alive/{DeviceID}")]
         public HttpResponseMessage Alive(int DeviceID)
         {
@@ -25,12 +25,11 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR PML.Alive: " + e.Message);
+                Log.WriteError("ERROR PML.Alive: " + e.Message, "Alive", "PML", "Landscape.ProcessService", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "System")]
         [HttpGet, Route("PmlParent/{DeviceID}")]
         public HttpResponseMessage PmlParent(int DeviceID)
         {
@@ -44,7 +43,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR PML.Alive: " + e.Message);
+                Log.WriteError("ERROR PML.Alive: " + e.Message, "PmlParent", "PML", "Landscape.ProcessService", e);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
             }
         }

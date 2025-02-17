@@ -105,5 +105,11 @@
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WriteLog\WriteLog.csproj">
+      <Project>{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}</Project>
+      <Name>WriteLog</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

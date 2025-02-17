@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
                 TenantID = Global.GetCurrentTenantID(this),
             };
 
-            StringContent parameter = core.Content<AcsTime>(Item);
+            StringContent parameter = core.Content<acsTime>(acs);
             string command = core.getUrl("AcsTime/AcsTimeUpd");
             return bridge.CallPost(command, parameter);
         }

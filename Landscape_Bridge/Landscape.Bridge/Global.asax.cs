@@ -32,7 +32,7 @@ namespace Landscape.Server
         protected void Application_Start()
         {
             ONE_Config.ConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DBConnectionString"].ConnectionString;
-            
+
             Global.DebugMode = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["DebugMode"]);
             Global.EnableCheckAlive = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableCheckAlive"]);
             Global.EnableScheduler = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableScheduler"]);
@@ -102,7 +102,7 @@ namespace Landscape.Server
                 DelayedStatus.Start();
 
             if (Global.EnableAcsCommandsUpdate)
-               AcsCommandsUpdate.Start();
+                AcsCommandsUpdate.Start();
 
             if (Global.EnableStatCount)
                 StatsCount.Start();
@@ -130,7 +130,7 @@ namespace Landscape.Server
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("LANDSCAPE Bridge STARTED.");
+            Log.WriteInfo("Landscape Bridge Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.Bridge");
         }
     }
 }

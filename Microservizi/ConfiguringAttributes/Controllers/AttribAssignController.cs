@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ConfiguringAttributes.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignGet: " + e.Message);
+				Log.WriteError("ERROR SQL AttribAssign.AttribAssignGet: " + e.Message, "AttribAssignGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignGet: " + e.Message);
+				Log.WriteError("ERROR AttribAssign.AttribAssignGet: " + e.Message, "AttribAssignGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -59,7 +60,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceModelGet: " + e.Message, "AttribAssignDeviceModelGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -68,7 +69,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceModelGet: " + e.Message);
+                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceModelGet: " + e.Message, "AttribAssignDeviceModelGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -91,7 +92,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceTypeGet: " + e.Message);
+                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceTypeGet: " + e.Message, "AttribAssignDeviceTypeGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -100,7 +101,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceTypeGet: " + e.Message);
+                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceTypeGet: " + e.Message, "AttribAssignDeviceTypeGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -123,7 +124,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignUpd: " + e.Message);
+				Log.WriteError("ERROR SQL AttribAssign.AttribAssignUpd: " + e.Message, "AttribAssignUpd", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -132,7 +133,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignUpd: " + e.Message);
+				Log.WriteError("ERROR AttribAssign.AttribAssignUpd: " + e.Message, "AttribAssignUpd", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -155,7 +156,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignDel: " + e.Message);
+				Log.WriteError("ERROR SQL AttribAssign.AttribAssignDel: " + e.Message, "AttribAssignDel", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -164,7 +165,7 @@ namespace Landscape.ConfiguringAttributes.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignDel: " + e.Message);
+				Log.WriteError("ERROR AttribAssign.AttribAssignDel: " + e.Message, "AttribAssignDel", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

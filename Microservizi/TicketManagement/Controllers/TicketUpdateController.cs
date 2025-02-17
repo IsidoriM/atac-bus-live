@@ -9,6 +9,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {
@@ -42,7 +43,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateGet: " + e.Message);
+                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateGet: " + e.Message, "TicketUpdateGet", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -51,7 +52,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TicketUpdate.TicketUpdateGet: " + e.Message);
+                Log.WriteError("ERROR TicketUpdate.TicketUpdateGet: " + e.Message, "TicketUpdateGet", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -75,7 +76,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateUpd: " + e.Message);
+                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateUpd: " + e.Message, "TicketUpdateUpd", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -84,7 +85,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TicketUpdate.TicketUpdateUpd: " + e.Message);
+                Log.WriteError("ERROR TicketUpdate.TicketUpdateUpd: " + e.Message, "TicketUpdateUpd", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -107,7 +108,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateDel: " + e.Message);
+                Log.WriteError("ERROR SQL TicketUpdate.TicketUpdateDel: " + e.Message, "TicketUpdateDel", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -116,7 +117,7 @@ namespace Landscape.TicketManagement.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TicketUpdate.TicketUpdateDel: " + e.Message);
+                Log.WriteError("ERROR TicketUpdate.TicketUpdateDel: " + e.Message, "TicketUpdateDel", "TicketUpdate", "Landscape.TicketManagement", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

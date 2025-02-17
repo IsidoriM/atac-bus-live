@@ -7,6 +7,8 @@ using System.Net.Http;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using WriteLog.Core;
+using WriteLog.Models;
 
 
 namespace CallBridge
@@ -42,7 +44,7 @@ namespace corespace
     {
         public static string getUrl(string apiUrl)
         {
-           return Gateway.ports(apiUrl);
+            return Gateway.ports(apiUrl);
         }
         public static StringContent Content<Type>(Type data)
         {

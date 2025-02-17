@@ -17,6 +17,7 @@ using Microsoft.AspNet.Identity;
 using Microsoft.Owin.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Net.Security;
+using Landscape.LogController;
 
 [assembly: OwinStartup(typeof(Landscape.ConfiguringAttributes.Startup))]
 
@@ -176,7 +177,7 @@ namespace Landscape.ConfiguringAttributes
                             }
                             catch (Exception ex)
                             {
-                                Log.WriteError("ERROR insert user by LDA: " + ex.Message + ex.StackTrace);
+                                Log.WriteError("ERROR insert user by LDA: " + ex.Message + ex.StackTrace, "Configuration", "Startup", "Landscape.ConfiguringAttributes", ex);
                             }
                         }
                         //se utente esiste ma ha un ruolo diverso da quello indicato cambio ruolo

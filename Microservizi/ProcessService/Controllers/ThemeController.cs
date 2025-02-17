@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
     [RoutePrefix("Theme")]
     public class ThemeController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("ThemeGet")]
         public HttpResponseMessage ThemeGet()
         {
@@ -28,7 +28,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Theme.ThemeGet: " + e.Message);
+                Log.WriteError("ERROR SQL Theme.ThemeGet: " + e.Message, "ThemeGet", "Theme", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,16 +37,13 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Theme.ThemeGet: " + e.Message);
+                Log.WriteError("ERROR Theme.ThemeGet: " + e.Message, "ThemeGet", "Theme", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-
     }
 }

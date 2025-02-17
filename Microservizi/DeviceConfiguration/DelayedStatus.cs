@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 
 namespace Landscape.DeviceConfiguration
@@ -45,7 +46,7 @@ namespace Landscape.DeviceConfiguration
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR DelayedStatus.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR DelayedStatus.Elapsed: " + ex.Message, "StatusTimer_Elapsed", "DelayedStatus", "Landscape.DeviceConfiguration", ex);
             }
         }
     }

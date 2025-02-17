@@ -12,6 +12,7 @@ using Landscape.TicketManagement.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement
 {
@@ -130,7 +131,7 @@ namespace Landscape.TicketManagement
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("LANDSCAPE Server STARTED.");
+            Log.WriteInfo("Landscape TicketManagement Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.TicketManagement");
         }
     }
 }

@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
     [RoutePrefix("File")]
     public class FileController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("ProcedureStepFileGet/{FileID}/{ProcedureID}/{ProcedureStepID}")]
         public HttpResponseMessage ProcedureStepFileGet(int FileID, int ProcedureID, int ProcedureStepID)
         {
@@ -28,7 +28,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL File.FileGet: " + e.Message);
+                Log.WriteError("ERROR SQL File.FileGet: " + e.Message, "ProcedureStepFileGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR File.FileGet: " + e.Message);
+                Log.WriteError("ERROR File.FileGet: " + e.Message, "ProcedureStepFileGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -46,7 +46,6 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("TicketFileGet/{FileID}/{TicketID}")]
         public HttpResponseMessage TicketFileGet(int FileID, int TicketID)
         {
@@ -60,7 +59,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL File.TicketFileGet: " + e.Message);
+                Log.WriteError("ERROR SQL File.TicketFileGet: " + e.Message, "TicketFileGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +68,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR File.TicketFileGet: " + e.Message);
+                Log.WriteError("ERROR File.TicketFileGet: " + e.Message, "TicketFileGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -78,7 +77,6 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("FileDataGet/{FileID}")]
         public HttpResponseMessage FileDataGet(int FileID)
         {
@@ -92,7 +90,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL File.FileDataGet: " + e.Message);
+                Log.WriteError("ERROR SQL File.FileDataGet: " + e.Message, "FileDataGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -101,7 +99,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR File.FileDataGet: " + e.Message);
+                Log.WriteError("ERROR File.FileDataGet: " + e.Message, "FileDataGet", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -110,7 +108,6 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("FileUpd")]
         public HttpResponseMessage FileUpd(File Item)
         {
@@ -124,7 +121,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL File.FileUpd: " + e.Message);
+                Log.WriteError("ERROR SQL File.FileUpd: " + e.Message, "FileUpd", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -133,7 +130,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR File.FileUpd: " + e.Message);
+                Log.WriteError("ERROR File.FileUpd: " + e.Message, "FileUpd", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -143,7 +140,6 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("FileDel/{FileID}")]
         public HttpResponseMessage FileDel(int FileID)
         {
@@ -157,7 +153,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL File.FileDel: " + e.Message);
+                Log.WriteError("ERROR SQL File.FileDel: " + e.Message, "FileDel", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -166,7 +162,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR File.FileDel: " + e.Message);
+                Log.WriteError("ERROR File.FileDel: " + e.Message, "FileDel", "File", "Landscape.ProcessService", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

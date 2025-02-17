@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -28,7 +29,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL AlarmState.AlarmStateGet: " + e.Message);
+				Log.WriteError("ERROR SQL AlarmState.AlarmStateGet: " + e.Message, "AlarmStateGet", "AlarmState", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR AlarmState.AlarmStateGet: " + e.Message);
+				Log.WriteError("ERROR AlarmState.AlarmStateGet: " + e.Message, "AlarmStateGet", "AlarmState", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

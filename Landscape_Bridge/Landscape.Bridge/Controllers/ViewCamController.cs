@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamGet: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamGet: " + e.Message, "ViewCamGet", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamGet: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamGet: " + e.Message, "ViewCamGet", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamUpd: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamUpd: " + e.Message, "ViewCamUpd", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +71,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamUpd: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamUpd: " + e.Message, "ViewCamUpd", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -96,7 +96,7 @@ namespace Landscape.Server.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamDel: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamDel: " + e.Message, "ViewCamDel", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,7 +105,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamDel: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamDel: " + e.Message, "ViewCamDel", "ViewCam", "Landscape.Bridge", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

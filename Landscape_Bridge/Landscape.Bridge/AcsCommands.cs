@@ -32,11 +32,11 @@ namespace Landscape.Server
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL AcsCommands.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL AcsCommands.Elapsed: " + ex.Message, "CmdTimer_Elapsed", "AcsCommandsUpdate", "Landscape.Bridge", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR AcsCommands.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR AcsCommands.Elapsed: " + ex.Message, "CmdTimer_Elapsed", "AcsCommandsUpdate", "Landscape.Bridge", ex);
             }
         }
     }

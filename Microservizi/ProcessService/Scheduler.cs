@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.ProcessService.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService
 {
@@ -57,11 +58,11 @@ namespace Landscape.ProcessService
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR SQL Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.ProcessService", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message);
+                Log.WriteError("ERROR Scheduler.SkedExec: " + ex.Message, "TimerSked_Elapsed", "Scheduler", "Landscape.ProcessService", ex);
             }
         }
     }

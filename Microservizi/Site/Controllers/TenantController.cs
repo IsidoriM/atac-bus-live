@@ -10,6 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
 using Landscape.WebSite;
+using Landscape.LogController;
 
 namespace Landscape.TenantAPI.Controllers
 {
@@ -29,7 +30,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Tenant.TenantGet: " + e.Message);
+                Log.WriteError("ERROR SQL Tenant.TenantGet: " + e.Message, "TenantGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -38,7 +39,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Tenant.TenantGet: " + e.Message);
+                Log.WriteError("ERROR Tenant.TenantGet: " + e.Message, "TenantGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -61,7 +62,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Tenant.TenantUserGet: " + e.Message);
+                Log.WriteError("ERROR SQL Tenant.TenantUserGet: " + e.Message, "TenantUserGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +71,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Tenant.TenantUserGet: " + e.Message);
+                Log.WriteError("ERROR Tenant.TenantUserGet: " + e.Message, "TenantUserGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -93,7 +94,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Tenant.TenantImgGet: " + e.Message);
+                Log.WriteError("ERROR SQL Tenant.TenantImgGet: " + e.Message, "TenantImgGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -102,7 +103,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Tenant.TenantImgGet: " + e.Message);
+                Log.WriteError("ERROR Tenant.TenantImgGet: " + e.Message, "TenantImgGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -126,7 +127,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Tenant.TenantThumbGet: " + e.Message);
+                Log.WriteError("ERROR SQL Tenant.TenantThumbGet: " + e.Message, "TenantThumbGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -135,7 +136,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Tenant.TenantThumbGet: " + e.Message);
+                Log.WriteError("ERROR Tenant.TenantThumbGet: " + e.Message, "TenantThumbGet", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -170,7 +171,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL TenantUpd.SiteUpd: " + e.Message);
+                Log.WriteError("ERROR SQL TenantUpd.SiteUpd: " + e.Message, "TenantUpd", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -179,7 +180,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR TenantUpd.SiteUpd: " + e.Message);
+                Log.WriteError("ERROR TenantUpd.SiteUpd: " + e.Message, "TenantUpd", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -211,7 +212,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL Tenant.TenantDel: " + e.Message);
+                Log.WriteError("ERROR SQL Tenant.TenantDel: " + e.Message, "TenantDel", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -220,7 +221,7 @@ namespace Landscape.TenantAPI.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Tenant.TenantDel: " + e.Message);
+                Log.WriteError("ERROR Tenant.TenantDel: " + e.Message, "TenantDel", "Tenant", "Landscape.Site", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

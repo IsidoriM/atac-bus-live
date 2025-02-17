@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService.Controllers
 {
 	[RoutePrefix("Role")]
 	public class RoleController : ApiController
 	{
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
 		[HttpGet, Route("RoleGet/{RoleID}")]
 		public HttpResponseMessage RoleGet(int RoleID)
 		{
@@ -28,7 +28,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Role.RoleGet: " + e.Message);
+				Log.WriteError("ERROR SQL Role.RoleGet: " + e.Message, "RoleGet", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Role.RoleGet: " + e.Message);
+				Log.WriteError("ERROR Role.RoleGet: " + e.Message, "RoleGet", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.ProcessService.Controllers
 
 		}
 
-		//[AllowAnonymous] //[Authorize(Roles="Admin")]
 		[HttpPost, Route("RoleUpd")]
 		public HttpResponseMessage RoleUpd(Role Item)
 		{
@@ -61,7 +60,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Role.RoleUpd: " + e.Message);
+				Log.WriteError("ERROR SQL Role.RoleUpd: " + e.Message, "RoleUpd", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +69,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Role.RoleUpd: " + e.Message);
+				Log.WriteError("ERROR Role.RoleUpd: " + e.Message, "RoleUpd", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +79,6 @@ namespace Landscape.ProcessService.Controllers
 
 		}
 
-		//[AllowAnonymous] //[Authorize(Roles="Admin")]
 		[HttpGet, Route("RoleDel/{RoleID}")]
 		public HttpResponseMessage RoleDel(int RoleID)
 		{
@@ -94,7 +92,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL Role.RoleDel: " + e.Message);
+				Log.WriteError("ERROR SQL Role.RoleDel: " + e.Message, "RoleDel", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +101,7 @@ namespace Landscape.ProcessService.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Role.RoleDel: " + e.Message);
+				Log.WriteError("ERROR Role.RoleDel: " + e.Message, "RoleDel", "Role", "Landscape.ProcessService", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

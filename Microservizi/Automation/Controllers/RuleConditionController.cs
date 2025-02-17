@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("RuleCondition")]
     public class RuleConditionController : ApiController
     {
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("RuleConditionGet/{RuleConditionID}/{RuleConditionRuleID}")]
         public HttpResponseMessage RuleConditionGet(int RuleConditionID, int RuleConditionRuleID)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleCondition.RuleConditionGet: " + e.Message);
+                Log.WriteError("ERROR SQL RuleCondition.RuleConditionGet: " + e.Message, "RuleConditionGet", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleCondition.RuleConditionGet: " + e.Message);
+                Log.WriteError("ERROR RuleCondition.RuleConditionGet: " + e.Message, "RuleConditionGet", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpPost, Route("RuleConditionUpd")]
         public HttpResponseMessage RuleConditionUpd(RuleCondition Item)
         {
@@ -61,7 +60,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleCondition.RuleConditionUpd: " + e.Message);
+                Log.WriteError("ERROR SQL RuleCondition.RuleConditionUpd: " + e.Message, "RuleConditionUpd", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +69,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleCondition.RuleConditionUpd: " + e.Message);
+                Log.WriteError("ERROR RuleCondition.RuleConditionUpd: " + e.Message, "RuleConditionUpd", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +79,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("RuleConditionDel/{RuleConditionID}")]
         public HttpResponseMessage RuleConditionDel(int RuleConditionID)
         {
@@ -94,7 +92,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleCondition.RuleConditionDel: " + e.Message);
+                Log.WriteError("ERROR SQL RuleCondition.RuleConditionDel: " + e.Message, "RuleConditionDel", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +101,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleCondition.RuleConditionDel: " + e.Message);
+                Log.WriteError("ERROR RuleCondition.RuleConditionDel: " + e.Message, "RuleConditionDel", "RuleCondition", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

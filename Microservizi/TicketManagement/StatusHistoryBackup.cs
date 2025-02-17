@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 using Landscape.TicketManagement.Controllers;
+using Landscape.LogController;
 
 namespace Landscape.TicketManagement
 {
@@ -32,15 +33,15 @@ namespace Landscape.TicketManagement
                                                             Global.EnableHistoryClean,
                                                             Global.EnableHistoryBackup);
                 status_bll.CloseConnection();
-                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted));
+                Log.WriteInfo(String.Format("Status history backup completed ({0} records)", deleted), "StartBackup()", "StatusHistoryBackup", "Landscape.TicketManagement");
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR SQL StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.TicketManagement", ex);
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message);
+                Log.WriteError("ERROR StatusHistoryBackup.Elapsed: " + ex.Message, "StartBackup()", "StatusHistoryBackup", "Landscape.TicketManagement", ex);
             }
         }
 

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
@@ -27,7 +28,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL CommandType.CommandTypeGet: " + e.Message);
+				Log.WriteError("ERROR SQL CommandType.CommandTypeGet: " + e.Message, "CommandTypeGet", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -36,7 +37,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR CommandType.CommandTypeGet: " + e.Message);
+				Log.WriteError("ERROR CommandType.CommandTypeGet: " + e.Message, "CommandTypeGet", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -46,7 +47,6 @@ namespace Landscape.Automation.Controllers
 
 		}
 
-		// [Authorize(Roles="Admin")]
 		[HttpPost, Route("CommandTypeUpd")]
 		public HttpResponseMessage CommandTypeUpd(Landscape.DB.DML.CommandType Item)
 		{
@@ -60,7 +60,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL CommandType.CommandTypeUpd: " + e.Message);
+				Log.WriteError("ERROR SQL CommandType.CommandTypeUpd: " + e.Message, "CommandTypeUpd", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +69,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR CommandType.CommandTypeUpd: " + e.Message);
+				Log.WriteError("ERROR CommandType.CommandTypeUpd: " + e.Message, "CommandTypeUpd", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -79,7 +79,6 @@ namespace Landscape.Automation.Controllers
 
 		}
 
-		// [Authorize(Roles="Admin")]
 		[HttpGet, Route("CommandTypeDel/{CommandTypeID}")]
 		public HttpResponseMessage CommandTypeDel(int CommandTypeID)
 		{
@@ -93,7 +92,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (SqlException e)
 			{
-				Log.WriteError("ERROR SQL CommandType.CommandTypeDel: " + e.Message);
+				Log.WriteError("ERROR SQL CommandType.CommandTypeDel: " + e.Message, "CommandTypeDel", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -102,7 +101,7 @@ namespace Landscape.Automation.Controllers
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR CommandType.CommandTypeDel: " + e.Message);
+				Log.WriteError("ERROR CommandType.CommandTypeDel: " + e.Message, "CommandTypeDel", "CommandType", "Landscape.Automation", e);
 
 				if (ONE_Config.DebugMode)
 					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

@@ -8,13 +8,13 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
     [RoutePrefix("ViewCam")]
     public class ViewCamController : ApiController
     {
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("ViewCamGet/{ViewID}")]
         public HttpResponseMessage ViewCamGet(int ViewID)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamGet: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamGet: " + e.Message, "ViewCamGet", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +37,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamGet: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamGet: " + e.Message, "ViewCamGet", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +47,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("ViewCamUpd")]
         public HttpResponseMessage ViewCamUpd(ViewCam Item)
         {
@@ -62,7 +61,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamUpd: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamUpd: " + e.Message, "ViewCamUpd", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -71,7 +70,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamUpd: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamUpd: " + e.Message, "ViewCamUpd", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -81,7 +80,6 @@ namespace Landscape.Streaming.Controllers
 
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ViewCamDel/{ViewCamID}")]
         public HttpResponseMessage ViewCamDel(int ViewCamID)
         {
@@ -96,7 +94,7 @@ namespace Landscape.Streaming.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL ViewCam.ViewCamDel: " + e.Message);
+                Log.WriteError("ERROR SQL ViewCam.ViewCamDel: " + e.Message, "ViewCamDel", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -105,16 +103,13 @@ namespace Landscape.Streaming.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR ViewCam.ViewCamDel: " + e.Message);
+                Log.WriteError("ERROR ViewCam.ViewCamDel: " + e.Message, "ViewCamDel", "ViewCam", "Landscape.Streaming", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-
     }
 }

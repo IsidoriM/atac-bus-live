@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.Automation.Controllers
 {
     [RoutePrefix("RuleAction")]
     public class RuleActionController : ApiController
     {
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+
         [HttpGet, Route("RuleActionGet/{RuleActionID}/{RuleActionRuleID}")]
         public HttpResponseMessage RuleActionGet(int RuleActionID, int RuleActionRuleID)
         {
@@ -28,7 +29,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleAction.RuleActionGet: " + e.Message);
+                Log.WriteError("ERROR SQL RuleAction.RuleActionGet: " + e.Message, "RuleActionGet", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleAction.RuleActionGet: " + e.Message);
+                Log.WriteError("ERROR RuleAction.RuleActionGet: " + e.Message, "RuleActionGet", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -47,7 +48,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpPost, Route("RuleActionUpd")]
         public HttpResponseMessage RuleActionUpd(RuleAction Item)
         {
@@ -61,7 +61,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleAction.RuleActionUpd: " + e.Message);
+                Log.WriteError("ERROR SQL RuleAction.RuleActionUpd: " + e.Message, "RuleActionUpd", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -70,7 +70,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleAction.RuleActionUpd: " + e.Message);
+                Log.WriteError("ERROR RuleAction.RuleActionUpd: " + e.Message, "RuleActionUpd", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -80,7 +80,6 @@ namespace Landscape.Automation.Controllers
 
         }
 
-        // [Authorize(Roles = "Admin")]
         [HttpGet, Route("RuleActionDel/{RuleActionID}")]
         public HttpResponseMessage RuleActionDel(int RuleActionID)
         {
@@ -94,7 +93,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL RuleAction.RuleActionDel: " + e.Message);
+                Log.WriteError("ERROR SQL RuleAction.RuleActionDel: " + e.Message, "RuleActionDel", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -103,7 +102,7 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR RuleAction.RuleActionDel: " + e.Message);
+                Log.WriteError("ERROR RuleAction.RuleActionDel: " + e.Message, "RuleActionDel", "RuleAction", "Landscape.Automation", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

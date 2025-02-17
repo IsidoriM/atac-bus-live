@@ -6,6 +6,7 @@ using Google.Apis.Services;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -33,7 +34,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayGet: " + e.Message, "AcsHolidayGet", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -42,7 +43,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsHoliday.AcsHolidayGet: " + e.Message);
+                Log.WriteError("ERROR AcsHoliday.AcsHolidayGet: " + e.Message, "AcsHolidayGet", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -77,7 +78,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayUpd: " + e.Message, "AcsHolidayUpd", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -86,7 +87,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsHoliday.AcsHolidayUpd: " + e.Message);
+                Log.WriteError("ERROR AcsHoliday.AcsHolidayUpd: " + e.Message, "AcsHolidayUpd", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -118,7 +119,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayDel: " + e.Message, "AcsHolidayDel", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -127,7 +128,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsHoliday.AcsHolidayDel: " + e.Message);
+                Log.WriteError("ERROR AcsHoliday.AcsHolidayDel: " + e.Message, "AcsHolidayDel", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -214,7 +215,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsHoliday.AcsHolidayGet: " + e.Message, "AcsHolidayNationalGet", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -223,7 +224,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsHoliday.AcsHolidayGet: " + e.Message + " | " + e.InnerException.Message);
+                Log.WriteError("ERROR AcsHoliday.AcsHolidayGet: " + e.Message + " | " + e.InnerException.Message, "AcsHolidayNationalGet", "AcsHoliday", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

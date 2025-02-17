@@ -11,6 +11,7 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl
 {
@@ -29,7 +30,7 @@ namespace Landscape.AccessControl
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAliveCommand.Start: " + ex.Message);
+                Log.WriteError("ERROR KeepAliveCommand.Start: " + ex.Message, "Start", "KeepAliveCommand", "Landscape.AccessControl", ex);
             }
         }
 
@@ -56,7 +57,7 @@ namespace Landscape.AccessControl
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR KeepAliveCommand.TimerPML: " + ex.Message);
+                Log.WriteError("ERROR KeepAliveCommand.TimerPML: " + ex.Message, "SendAliveCommand", "KeepAliveCommand", "Landscape.AccessControl", ex);
             }
         }
 

@@ -12,6 +12,7 @@ using Landscape.ProcessService.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.LogController;
 
 namespace Landscape.ProcessService
 {
@@ -130,7 +131,7 @@ namespace Landscape.ProcessService
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("LANDSCAPE Server STARTED.");
+            Log.WriteInfo("Landscape ProcessService Server STARTED.", "Application_Start", "Global.asax.cs", "Landscape.ProcessService");
         }
     }
 }

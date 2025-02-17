@@ -10,6 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
+using Landscape.LogController;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -30,7 +31,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsAccessGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsAccessGet: " + e.Message, "AcsAccessGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -39,7 +40,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsAccessGet: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsAccessGet: " + e.Message, "AcsAccessGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -63,7 +64,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsAuthActiveGateGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsAuthActiveGateGet: " + e.Message, "AcsAuthActiveGateGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -72,7 +73,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsAuthActiveGateGet: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsAuthActiveGateGet: " + e.Message, "AcsAuthActiveGateGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -102,7 +103,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsAccessAuthGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsAccessAuthGet: " + e.Message, "AcsAccessAuthGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -111,7 +112,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsAccessAuthGet: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsAccessAuthGet: " + e.Message, "AcsAccessAuthGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -135,7 +136,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsAccessAdd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsAccessAdd: " + e.Message, "AcsAccessAdd", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -144,7 +145,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsAccessAdd: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsAccessAdd: " + e.Message, "AcsAccessAdd", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -169,7 +170,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsEventGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsEventGet: " + e.Message, "AcsEventGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -178,7 +179,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsEventGet: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsEventGet: " + e.Message, "AcsEventGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -193,15 +194,15 @@ namespace Landscape.AccessControl.Controllers
         {
             try
             {
-                if(Param.param.AcsAreaName==null && Param.param.AcsAreaID==0)
+                if (Param.param.AcsAreaName == null && Param.param.AcsAreaID == 0)
                 {
                     string Text = "ERROR AcsAccess.AcsAreaAccessGet: Miss specific Area to search";
-                    Log.WriteError(Text);
+                    Log.WriteError(Text, "AcsAreaAccessGet", "AcsAccess", "Landscape.AccessControl", null);
                     if (ONE_Config.DebugMode)
-                        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, Text ));
+                        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, Text));
                     else
                         return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-                } 
+                }
                 List<AcsAreaAccess> result;
                 AcsAccess_BLL AcsAccess_bll = new AcsAccess_BLL();
                 result = AcsAccess_bll.AcsAreaAccessGet(Param.UserID, Param.param);
@@ -224,7 +225,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsAccess.AcsAccessGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsAccess.AcsAccessGet: " + e.Message, "AcsAreaAccessGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -233,7 +234,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsAccess.AcsAccessGet: " + e.Message);
+                Log.WriteError("ERROR AcsAccess.AcsAccessGet: " + e.Message, "AcsAreaAccessGet", "AcsAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));

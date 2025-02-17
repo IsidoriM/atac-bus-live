@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -28,7 +29,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessGet: " + e.Message);
+                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessGet: " + e.Message, "AcsGroupFreeAccessGet", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -37,7 +38,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessGet: " + e.Message);
+                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessGet: " + e.Message, "AcsGroupFreeAccessGet", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -60,7 +61,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessUpd: " + e.Message);
+                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessUpd: " + e.Message, "AcsGroupFreeAccessUpd", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -69,7 +70,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessUpd: " + e.Message);
+                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessUpd: " + e.Message, "AcsGroupFreeAccessUpd", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
@@ -92,7 +93,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessDel: " + e.Message);
+                Log.WriteError("ERROR SQL AcsGroupFreeAccess.AcsGroupFreeAccessDel: " + e.Message, "AcsGroupFreeAccessDel", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
@@ -101,7 +102,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessDel: " + e.Message);
+                Log.WriteError("ERROR AcsGroupFreeAccess.AcsGroupFreeAccessDel: " + e.Message, "AcsGroupFreeAccessDel", "AcsGroupFreeAccess", "Landscape.AccessControl", e);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
