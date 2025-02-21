@@ -44,12 +44,9 @@
   <ItemGroup>
     <Compile Include="Models.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Servizio.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Landscape_Bridge\WriteLog\WriteLog.csproj">
-      <Project>{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}</Project>
-      <Name>WriteLog</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Landscape_DB\Landscape.DB\Landscape.DB.csproj">
       <Project>{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}</Project>
       <Name>Landscape.DB</Name>

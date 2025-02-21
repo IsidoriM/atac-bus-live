@@ -70,12 +70,17 @@
     <Compile Include="Models\appDbContext.cs" />
     <Compile Include="Models\Enumerators.cs" />
     <Compile Include="Models\LogLandscape.cs" />
-    <Compile Include="Models\Servizio.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Condivisi\CallingClasses\CallingClasses.csproj">
+      <Project>{7ff483e1-9ec2-49a4-bf8a-2a7f9456c297}</Project>
+      <Name>CallingClasses</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

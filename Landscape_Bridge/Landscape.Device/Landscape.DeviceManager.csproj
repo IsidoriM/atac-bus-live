@@ -9,12 +9,13 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Landscape.Server.DeviceManager</RootNamespace>
     <AssemblyName>Landscape.DeviceManager</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -48,7 +49,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Landscape_DB\Landscape.DB\Landscape.DB.csproj">
+    <ProjectReference Include="..\..\..\_Riccardo\Condivisi\Landscape_DB\Landscape.DB\Landscape.DB.csproj">
       <Project>{cb921ad9-bdd5-43b7-a012-bebcb2826c3a}</Project>
       <Name>Landscape.DB</Name>
     </ProjectReference>
