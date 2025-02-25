@@ -21,13 +21,13 @@ namespace Landscape.Placement.Controllers
     {
 
         [HttpGet, Route("LocationAdminGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}/{UserID}")]
-        public HttpResponseMessage LocationAdminGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int UserID)
+        public HttpResponseMessage LocationAdminGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int UserID, String SiteName)
         {
             try
             {
                 List<Location> result;
                 Location_BLL location_bll = new Location_BLL();
-                result = location_bll.LocationGet(UserID, -1, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, DF.Str(LocationName));
+                result = location_bll.LocationGet(UserID, -1, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, DF.Str(LocationName), DF.Str(SiteName));
                 location_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -53,7 +53,7 @@ namespace Landscape.Placement.Controllers
         }
 
         [HttpGet, Route("LocationGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}/{UserID}/{RoleID}/{GlobalTenantID}")]
-        public HttpResponseMessage LocationGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int UserID, int RoleID, int GlobalTenantID)
+        public HttpResponseMessage LocationGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, String SiteName, int UserID, int RoleID, int GlobalTenantID)
         {
             try
             {
@@ -61,7 +61,7 @@ namespace Landscape.Placement.Controllers
                 Location_BLL location_bll = new Location_BLL();
                 int TenantID = RoleID == (int)Const.UserRoles.Admin ? -1 : GlobalTenantID;
 
-                result = location_bll.LocationGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, DF.Str(LocationName));
+                result = location_bll.LocationGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, DF.Str(LocationName), DF.Str(SiteName));
                 location_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

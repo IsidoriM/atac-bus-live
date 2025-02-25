@@ -39,7 +39,7 @@
                                 <img id="searchText_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchText');" src="img/closeRed.png"/>
                             </th>
                             <th>§§TBL/SITE</th>
-                            <th>§§TBL/TENANT</th>
+<%--                            <th>§§TBL/TENANT</th>--%>
                         </tr>
                     </thead>
                     <tbody data-bind="foreach: page">          
@@ -47,7 +47,7 @@
                             <td style="width:4vw" data-bind="text: LocationID"></td>
                             <td style="width:13vw" data-bind="text: LocationName"></td>
                             <td style="width:13vw" data-bind="text: SiteName"></td>
-                            <td style="width:13vw" data-bind="text: Tenants"></td>
+<%--                            <td style="width:13vw" data-bind="text: Tenants"></td>--%>
                         </tr>
                     </tbody>
                 </table>
@@ -417,17 +417,17 @@
 
         function getNextPage() {
             pagingPageNumber++;
-            _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
+            _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText + "/" + searchSiteText, getItem);
         }
 
         function getPrevPage() {
             pagingPageNumber--;
-            _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
+            _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText + "/" + searchSiteText, getItem);
         }
 
         function getSite(result) {
-            sites = result;
-        }
+                sites = result;
+            }
 
         function getPlan(result) {
             plans = result;
@@ -448,7 +448,7 @@
         function dataGet() {
             _api("getList", "Site", "SiteGet", "0/0/0/NULL", getSite);
             _api("getList", "Plan", "PlanGet", "0/0/0/0/NULL/NULL", getPlan);
-            _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getParentLocation);
+            _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL/NULL", getParentLocation);
             _api("GetList", "View", "ViewGet", "0/0/0/NULL/0", getView);
             _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
         }
