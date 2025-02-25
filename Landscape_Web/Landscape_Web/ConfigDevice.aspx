@@ -53,10 +53,10 @@
                                 <img src="img/search.png" style="height:13px"/>&nbsp;
                                 <img id="searchTypeText_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTypeText');" src="img/closeRed.png"/>
                             </th>
-                            <th onclick="onTypeSearch()">§§TBL/SITE
-                            </th>
-                            <th onclick="onTypeSearch()">§§TBL/TENANT
-                            </th>
+<%--                            <th onclick="onTypeSearch()">§§TBL/SITE
+                            </th>--%>
+<%--                            <th onclick="onTypeSearch()">§§TBL/TENANT--%>
+<%--                            </th>--%>
                             <th onclick="onTypeSearch()">§§TBL/LOCATION
                             </th>
 
@@ -68,8 +68,8 @@
                             <td style="width:15vw" data-bind="text: DeviceName"></td>
                             
                             <td style="width:8vw" data-bind="text: DeviceTypeName"></td>
-                            <td style="width:8vw" data-bind="text: SiteName"></td>
-                            <td style="width:6vw" data-bind="text: TenantName"></td>
+<%--                            <td style="width:8vw" data-bind="text: SiteName"></td>
+                            <td style="width:6vw" data-bind="text: TenantName"></td>--%>
                             <td style="width:8vw" data-bind="text: LocationName"></td>
                         </tr>
                     </tbody>

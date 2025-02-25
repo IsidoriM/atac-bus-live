@@ -594,15 +594,15 @@ function getTag(result) {
 }
 
 function getPmlDevice(result) {
-    pmlDevice = result;
-}
+        pmlDevice = result;
+    }
 
 function getSite(result) {
-    sites = arrayObjDistinct(result, function (x) { return x.SiteID; });
-}
+        sites = arrayObjDistinct(result, function (x) { return x.SiteID; });
+    }
 
 function dataGet() {
-    _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
+    _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL/NULL", getLocation);
     _api("getList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", getDeviceModel);
     _api("GetList", "MultiAttribState", "MultiAttribStateGet", "0/0/0/0/0/NULL/NULL", getState);
     _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", getDeviceType);
