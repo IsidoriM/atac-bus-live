@@ -150,7 +150,7 @@ function updateStatus(locationID) {
 
 function getData() {
 
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", function (result) {
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", function (result) {
         sites = result;
 
         if (enabledSites.length > 0)

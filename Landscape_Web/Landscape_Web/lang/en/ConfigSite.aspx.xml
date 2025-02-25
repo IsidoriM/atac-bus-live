@@ -29,6 +29,14 @@
           <Name>CITY</Name>
           <Text>City</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>REGION</Name>
+			<Text>Region</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>PROVINCE</Name>
+			<Text>Province</Text>
+		</LangLabel>
         <LangLabel>
           <Name>LATI</Name>
           <Text>Latitude</Text>

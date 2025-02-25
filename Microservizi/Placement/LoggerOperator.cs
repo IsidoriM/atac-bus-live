@@ -106,7 +106,7 @@ namespace Landscape.Placement
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, 0, 0, null)[0];
+                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null, null, null, null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -171,7 +171,7 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is AcsCategory_BLL acsCategory_bll)
                 {
-                    var res = acsCategory_bll.AcsCategoryGet(this.userID, this.tenantID, entityId, null, null, null,null, 0, 0)[0];
+                    var res = acsCategory_bll.AcsCategoryGet(this.userID, this.tenantID, entityId, null, null, null, null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -180,7 +180,7 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is AcsBadge_BLL acsBadge_bll)
                 {
-                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId,null, null, null, 0, null,0, 0, 0)[0];
+                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId, null, null, null, 0, null, 0, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -189,7 +189,7 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is AcsUser_BLL acsUser_bll)
                 {
-                    var res = acsUser_bll.AcsUserGet(entityId, null, null, null, null, null, null, null, null, null, null,null,null, null,0,0, 0, 0)[0];
+                    var res = acsUser_bll.AcsUserGet(entityId, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -215,7 +215,7 @@ namespace Landscape.Placement
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.Placement", e);
             }
         }
         public void SetNewValue(int entityId, int optEntityId = default(int), LoggerOperatorAcsUserBadge ubNew = null)
@@ -250,10 +250,10 @@ namespace Landscape.Placement
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
                     if (this.crud == Crud.FEEDBACK)
                     {
-                        var res = statusAttrib_bll.StatusHistoryGet(userID, new StatusHistoryParam { StatusHistoryID = entityId , Tenants= new int[] { tenantID } })[0];
+                        var res = statusAttrib_bll.StatusHistoryGet(userID, new StatusHistoryParam { StatusHistoryID = entityId, Tenants = new int[] { tenantID } })[0];
                         newValue = res;
-                        this.entityID = res.StatusHistoryStatusID.ToString(); this.entityName =   res.DeviceName + "§" + res.MultiAttribName + ": " + res.MultiAttribStateName;
-                        
+                        this.entityID = res.StatusHistoryStatusID.ToString(); this.entityName = res.DeviceName + "§" + res.MultiAttribName + ": " + res.MultiAttribStateName;
+
                     }
                     else
                     {
@@ -273,7 +273,7 @@ namespace Landscape.Placement
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, 0, 0, null)[0];
+                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null, null, null, null, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -347,7 +347,7 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is AcsBadge_BLL acsBadge_bll)
                 {
-                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId, null,null, null, 0, null,0, 0, 0)[0];
+                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId, null, null, null, 0, null, 0, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -356,7 +356,7 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is AcsUser_BLL acsUser_bll)
                 {
-                    var res = acsUser_bll.AcsUserGet(entityId, null, null, null, null, null, null, null, null, null, null,null,null, null,0,0, 0, 0)[0];
+                    var res = acsUser_bll.AcsUserGet(entityId, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -373,12 +373,12 @@ namespace Landscape.Placement
                 }
                 else if (this.bll is Status_BLL status_BLL)
                 {
-                   
+
                 }
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.Placement", e);
             }
         }
 
@@ -428,7 +428,7 @@ namespace Landscape.Placement
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message);
+                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.Placement", e);
             }
         }
 

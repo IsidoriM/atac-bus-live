@@ -147,3 +147,26 @@ function updatePaging(totalCount, totalPages, data, selectionChanged, buildVmEva
         pagingViewModel.update.valueHasMutated();
     }
 }
+
+function OrderByBinding(defaultColumn) {
+    return  "self.OrderBy = ko.observable('" + defaultColumn + "');" +
+            "self.ChangeOrder = function (columnName) {" +
+                "if (self.OrderBy() == columnName) " +
+                    "return; " +
+                "self.OrderBy(columnName); " +
+                "pagingPageNumber = 0;" +
+                "getNextPage();" +
+            "}; " +
+            "self.OrderBySrc = function (thisColumn) {" +
+                "return ko.computed(function () {" +
+                    "if(self.OrderBy() == thisColumn)" +
+                        "return 'img/sortDesc.png';" +
+                    "else " +
+                        "return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wcAAgAB/ax3nUQAAAAASUVORK5CYII=';" + // trasparente
+                "}, this);" +
+            "};" +
+            "self.thLine = function (data, event) {" +
+                "event.target.style.textDecoration = event.type === 'mouseover' ? 'underline' : 'none';" +
+            "};";
+}
+

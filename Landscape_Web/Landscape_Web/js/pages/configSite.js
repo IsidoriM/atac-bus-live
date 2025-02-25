@@ -2,12 +2,16 @@
 var pageSize = 14;
 var imgOk = false;
 var searchText = null;
+var searchRegionText = null;
+var searchProvinceText = null;
 var siteTenants;
 var city;
 
 //RDD search
 var searchFilterDeafult = {
-    "searchText": null
+    "searchText": null,
+    "searchRegionText": null,
+    "searchProvinceText": null
 };
 function searchFilterDeafultReset(elem, param) {
     eval(param + "=" + searchFilterDeafult[param]);
@@ -145,8 +149,33 @@ function onSearch() {
     });
 }
 
-function getItem(result) {
+function onRegionSearch() {
+    bootbox.prompt({
+        title: msgItemFind,
+        value: searchRegionText,
+        callback: function (result) {
+            result != null ? $("#searchRegionText_Reset").css("display", "inline") : $("#searchRegionText_Reset").css("display", "none");
+            searchRegionText = result;
+            pagingPageNumber = 0;
+            getNextPage();
+        }
+    });
+}
 
+function onProvinceSearch() {
+    bootbox.prompt({
+        title: msgItemFind,
+        value: searchProvinceText,
+        callback: function (result) {
+            result != null ? $("#searchProvinceText_Reset").css("display", "inline") : $("#searchProvinceText_Reset").css("display", "none");
+            searchProvinceText = result;
+            pagingPageNumber = 0;
+            getNextPage();
+        }
+    });
+}
+
+function getItem(result) {
     if (result.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -156,10 +185,7 @@ function getItem(result) {
         $("#tdPaging")[0].style.visibility = "visible";
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
-
-
         $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
-
     }
 
     items = result;
@@ -176,12 +202,18 @@ function getItem(result) {
 
 function getNextPage() {
     pagingPageNumber++;
-    _api("GetList", "Site", "SiteGet", "0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
+
+    var orderBy = "NULL";
+
+    if (pagingViewModel)
+        orderBy = pagingViewModel.OrderBy();
+
+    _api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/" + orderBy + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getPrevPage() {
     pagingPageNumber--;
-    _api("GetList", "Site", "SiteGet", "0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
+    _api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/NULL/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getIcon(result) {
@@ -280,6 +312,7 @@ $(document).ready(function () {
                             "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
                             "self.City = ko.observableArray(" + JSON.stringify(city) + ");" +
                             "self.selectedSiteCityID = ko.observable();" +
+                            OrderByBinding("SiteName") +
                             "self.SiteTenants = ko.observableArray([]);";
 
             pagingPageSize = pageSize;

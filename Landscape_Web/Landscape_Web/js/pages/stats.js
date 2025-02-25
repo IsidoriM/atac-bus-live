@@ -95,7 +95,7 @@ function getAttrib(result) {
 }
 
 function getData() {
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
     _api("GetList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", getDeviceModel);
     _api("GetList", "Device", "DeviceGet", "0/0/0/0/0/0/0/NULL/NULL/NULL/0/0", getDevice);

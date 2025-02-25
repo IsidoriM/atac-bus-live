@@ -23,7 +23,7 @@ namespace Landscape.Server
                 Logger = Logger,
                 Message = text
             };
-            Logging.WriteLog(log, logCom, 4, ex);
+            Logging.WriteLog(log, logCom, 2, ex);
         }
 
         public static void WriteInfo(String text, string Logger, string Thread, string Microservizio)

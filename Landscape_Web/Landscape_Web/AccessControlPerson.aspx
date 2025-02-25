@@ -411,9 +411,14 @@
                                                 <input id="chkAcsUserBadgeActive" class="formCheckbox form_acsBadge" type="checkbox" />
                                             </td>
 
-                                            <td class="formLabel form_acsBadge cell_label"><span class="trAcsUserBadgeRevalHours" style="display:none">§§TBL/BADGE_REVAL</span></td>
+                                            <td class="formLabel form_acsBadge cell_label">
+                                                <span class="trAcsUserBadgeRevalHours" style="display:none">§§TBL/BADGE_REVAL</span>
+                                                <span class="trAcsUserBadgeRevalHours" style="font-size:0.7vw !important" id="revalInfo"></span>
+                                            </td>
                                             <td class="cell">
-                                                <input id="txtAcsUserBadgeRevalHours" class="formInput form_acsBadge trAcsUserBadgeRevalHours" style="width: 2.5vw !important;display:none" type="text" />
+                                                <input id="txtAcsUserBadgeRevalDays" class="formInput form_acsBadge trAcsUserBadgeRevalHours" style="width: 1.7vw !important;display:none" type="text" />
+                                                <input id="txtAcsUserBadgeRevalHours" class="formInput form_acsBadge trAcsUserBadgeRevalHours" style="width: 1.7vw !important;display:none" type="text" />
+                                                <input id="txtAcsUserBadgeRevalMinutes" class="formInput form_acsBadge trAcsUserBadgeRevalHours" style="width: 1.7vw !important;display:none" type="text" />
                                             </td>
                                              <td>
                                              <input type="button" class="formButton" id="btnSendToken" style="display:none" value="§§BTN/TOKEN" onclick="BtnSendToken();"/>

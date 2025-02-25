@@ -21,12 +21,12 @@ namespace Landscape.Server.Controllers
     public class SiteController : ApiController
     {
         [Authorize(Roles = "Admin, Operator, AcsOperator, ReadOnly, System, Technician")]
-        [HttpGet, Route("SiteGet/{SiteID}/{PageNumber}/{PageSize}/{SiteName}")]
-        public HttpResponseMessage SiteGetAsync(int SiteID, int PageNumber, int PageSize, String SiteName)
+        [HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}")]
+        public HttpResponseMessage SiteGetSiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
             int UserID = Global.GetCurrentUserID(this);
             int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Site/SiteGet/{SiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{SiteName}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Site/SiteGet/{SiteID.ToString()}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -47,18 +47,8 @@ namespace Landscape.Server.Controllers
             int TenantID = Global.GetCurrentTenantID(this);
             string command = core.getUrl($"Site/SiteInfoGet/{SiteID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
-            //HttpResponseMessage response = bridge.CallGet(command);
-            //if (response != null)
-            //{
-            //    var _response = response.Content.ReadAsStringAsync();
-
-            //    if (response.StatusCode.Equals(HttpStatusCode.OK))
-            //    {
-            //        var generatedcsResponce = JsonConvert.DeserializeObject<List<datiSite>>(_response.Result);
-            //        return Request.CreateResponse(HttpStatusCode.OK, generatedcsResponce);
-            //    }
-            //}
-            //return response;
+            //var xx = bridge.CallGet(command);
+            //return xx;
         }
 
         [Authorize(Roles = "Admin")]
@@ -112,21 +102,4 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
     }
-
-    //public class datiSite
-    //{
-    //    public int SiteID { get; set; }
-    //    public string SiteName { get; set; }
-    //    public string SiteDescr { get; set; }
-    //    public decimal SiteLatitude { get; set; }
-    //    public decimal SiteLongitude { get; set; }
-    //    public int SiteImgIconID { get; set; }
-    //    public int Areas { get; set; }
-    //    public int Devices { get; set; }
-    //    public int Sensors { get; set; }
-    //    public int PMLs { get; set; }
-    //    public int Alarms { get; set; }
-    //    public int MultiAttribStatePriorityID { get; set; }
-    //    public string StatePriorityColorBg { get; set; }
-    //}
 }

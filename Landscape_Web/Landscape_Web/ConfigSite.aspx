@@ -34,11 +34,29 @@
                     <thead>
                         <tr>
                             <th>§§TBL/ID</th>
-                            <th onclick="onSearch()">§§TBL/NAME&nbsp;
-                                <img src="img/search.png" style="height: 13px" />&nbsp;
+
+                            <th>
+                                <span data-bind="click: function() { ChangeOrder('SiteName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/NAME&nbsp;</span>
+                                <img src="img/search.png" onclick="onSearch()" style="height: 13px" />&nbsp;
                                 <img id="searchText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchText');" src="img/closeRed.png" />
+                                <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('SiteName') }" />
                             </th>
-                            <th>§§TBL/DESCR</th>
+
+                            <th>
+                                <span data-bind="click: function() { ChangeOrder('RegionName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/REGION&nbsp;</span>
+                                <img src="img/search.png" onclick="onRegionSearch()" style="height: 13px" />&nbsp;
+                                <img id="searchRegionText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchRegionText');" src="img/closeRed.png" />
+                                <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('RegionName') }" />
+                            </th>
+
+                             <th>
+                                 <span data-bind="click: function() { ChangeOrder('ProvinceName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/PROVINCE&nbsp;</span>
+                                 <img src="img/search.png" onclick="onProvinceSearch()" style="height: 13px" />&nbsp;
+                                 <img id="searchProvinceText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchProvinceText');" src="img/closeRed.png" />
+                                 <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('ProvinceName') }" />
+                             </th>
+
+                            <th>§§TBL/CITY</th>
                             <th>§§TBL/TENANT</th>
                         </tr>
                     </thead>
@@ -46,7 +64,9 @@
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td style="width: 4vw" data-bind="text: SiteID"></td>
                             <td style="width: 13vw" data-bind="text: SiteName"></td>
-                            <td data-bind="text: SiteDescr"></td>
+                            <td data-bind="text: RegionName"></td>
+                            <td data-bind="text: ProvinceName"></td>
+                             <td data-bind="text: CityName"></td>
                             <td data-bind="text: Tenants"></td>
                         </tr>
                     </tbody>
@@ -77,7 +97,7 @@
                     <tr>
                         <td class="formLabel">§§TBL/TENANT</td>
                         <td>
-                            <select multiple="multiple" id="ddlSiteTenantID" size="6" class="formInput" style="width:100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: SiteTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                            <select multiple="multiple" id="ddlSiteTenantID" size="6" class="formInput" style="width: 100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: SiteTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
                         </td>
                     </tr>
                     <tr>
@@ -134,7 +154,7 @@
     <% #endif %>
 </asp:Content>
 
-<asp:Content ID="Content3" ContentPlaceHolderID="ContentInfo" runat="server">
+<asp:Content ID="Content3" ContentPlaceHolderID="ContentInfo" runat="server">ABCDEFG
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="ContentAlarms" runat="server">

@@ -222,7 +222,7 @@ function getAttrib(result) {
 
 function getData() {
     $(this).unbind("ajaxStop");
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
     _api("GetList", "Device", "DeviceGet", "0/0/0/0/0/0/0/NULL/NULL/NULL/0/0", getDevice);
     _api("getList", "User", "UserGet", "0/0/0/0/0/NULL/NULL/NULL", getUser);

@@ -56,7 +56,7 @@ function initDefault() {
     if (defaultLocationID > 0)
         $.cookie("defaultLocationID", defaultLocationID);
    
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     $('#alarmTitle').html("");
     $('#divLocationAlarms').append($('<div style="height:100%"/>').load('controls/alarmEventTable.html?' + $.cookie("Version"), function () {
         alarmTableInit(onAlarmTableEnter);
