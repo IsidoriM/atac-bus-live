@@ -71,6 +71,10 @@
           <Name>ENTER_SN</Name>
           <Text>Inserire il NIC</Text>
         </LangLabel>
+		<LangLabel>
+		  <Name>ENTER_CLASS</Name>
+		  <Text>Selezionare la classe</Text>
+		</LangLabel>
         <LangLabel>
           <Name>BADGE_PRESENT_CODE</Name>
           <Text>E' presente un'altra chiave con lo stesso codice</Text>

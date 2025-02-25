@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new Site_DAL();
         }
 
-        public List<Site> SiteGet(int UserID, int TenantID, int SiteID, int PageNumber, int PageSize, String SiteName)
+        public List<Site> SiteGet(int UserID, int TenantID, int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
             Site _Item = default(Site);
             List<Site> Lista = new List<Site>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.SiteGet(UserID, TenantID, SiteID, PageNumber, PageSize, SiteName);
+                oReader = ItemDAL.SiteGet(UserID, TenantID, SiteID, SiteName, ProvinceName, RegionName, OrderBy, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new Site();
@@ -61,7 +61,7 @@ namespace Landscape.DB.BLL
                 while (oReader.Read())
                 {
                     _Item = new Site();
-                    _Item = PopulateFromReader(oReader);
+                    _Item = PopulateFromReaderUser(oReader);
                     Lista.Add(_Item);
                 }
                 oReader.Close();
@@ -146,10 +146,29 @@ namespace Landscape.DB.BLL
             Item.SiteLatitude = Util.NullDoubleToZero(dr["SiteLatitude"]);
             Item.SiteImgIconID = Util.NullNumberToZero(dr["SiteImgIconID"]);
             Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
-            if (Util.ColumnExists(dr, "TotalCount")) Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
-            if (Util.ColumnExists(dr, "TotalPages")) Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
+            Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+            Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             if (Util.ColumnExists(dr, "TenantID")) Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
-            if (Util.ColumnExists(dr, "Tenants")) Item.Tenants = Util.NullStringToEmpty(dr["Tenants"]);
+            Item.Tenants = Util.NullStringToEmpty(dr["Tenants"]);
+            Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
+            Item.CityName = Util.NullStringToEmpty(dr["CityName"]);
+            Item.RegionID = Util.NullNumberToZero(dr["RegionID"]);
+            Item.RegionName = Util.NullStringToEmpty(dr["RegionName"]);
+            Item.CityProvinceID = Util.NullNumberToZero(dr["CityProvinceID"]);
+            Item.ProvinceName = Util.NullStringToEmpty(dr["ProvinceName"]);
+            return Item;
+        }
+
+        Site PopulateFromReaderUser(SqlDataReader dr)
+        {
+            Site Item = new Site();
+            Item.SiteID = Util.NullNumberToZero(dr["SiteID"]);
+            Item.SiteName = Util.NullStringToEmpty(dr["SiteName"]);
+            Item.SiteDescr = Util.NullStringToEmpty(dr["SiteDescr"]);
+            Item.SiteLongitude = Util.NullDoubleToZero(dr["SiteLongitude"]);
+            Item.SiteLatitude = Util.NullDoubleToZero(dr["SiteLatitude"]);
+            Item.SiteImgIconID = Util.NullNumberToZero(dr["SiteImgIconID"]);
+            Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
             return Item;
         }
 

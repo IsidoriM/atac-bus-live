@@ -561,7 +561,7 @@ function getRole(result) {
 
 function dataGet() {
     _api("getList", "Role", "RoleGet", "0", getRole);
-    _api("getList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+    _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", getDeviceType);
     _api("GetList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", getDeviceModel);
     _api("GetList", "Device", "DeviceGet", "0/0/" + _currentSiteID() + "/0/0/0/0/NULL/NULL/NULL/0/0", getDevice);

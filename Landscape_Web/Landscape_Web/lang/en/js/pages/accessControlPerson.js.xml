@@ -54,10 +54,30 @@
           <Name>BIRTH_DATE_ERROR</Name>
           <Text>The Birth Date must be in the dd/mm/yyyy format</Text>
         </LangLabel>
-        <LangLabel>
-          <Name>REVAL_ERROR</Name>
-          <Text>The revalidation must be expressed in number of hours</Text>
+         <LangLabel>
+          <Name>REVAL_DD_ERROR</Name>
+          <Text>The revalidation days must be between 0 and 365</Text>
         </LangLabel>
+        <LangLabel>
+          <Name>REVAL_HH_ERROR</Name>
+          <Text>The revalidation hours must be between 0 and 23</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REVAL_MM_ERROR</Name>
+          <Text>The revalidation minutes must be between 0 and 59</Text>
+        </LangLabel>
+        <LangLabel>
+			<Name>REVAL_MM_MIN_ERROR</Name>
+			<Text>The minimum validation time is 5 minutes</Text>
+		</LangLabel>
+        <LangLabel>
+			<Name>BADGE_REVAL_INFO</Name>
+			<Text>(dd/hh/mm)</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>BADGE_REVAL_OFF</Name>
+			<Text>(unrequired)</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_BADGE</Name>
           <Text>Select at least one Key</Text>

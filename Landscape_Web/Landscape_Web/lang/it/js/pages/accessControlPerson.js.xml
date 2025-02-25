@@ -55,9 +55,29 @@
           <Text>La Data di nascita deve essere nel formato dd/mm/yyyy</Text>
         </LangLabel>
         <LangLabel>
-          <Name>REVAL_ERROR</Name>
-          <Text>La rivalidazione deve essere espressa in numero di ore</Text>
+          <Name>REVAL_DD_ERROR</Name>
+          <Text>I giorni di rivalidazione devono essere compresi tra 0 e 365</Text>
         </LangLabel>
+        <LangLabel>
+          <Name>REVAL_HH_ERROR</Name>
+          <Text>Le ore di rivalidazione devono essere comprese tra 0 e 23</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>REVAL_MM_ERROR</Name>
+          <Text>I minuti di rivalidazione devono compresi tra 0 e 59</Text>
+        </LangLabel>
+		<LangLabel>
+			<Name>REVAL_MM_MIN_ERROR</Name>
+			<Text>Il tempo minimo di validazione è di 5 minuti</Text>
+		</LangLabel>
+        <LangLabel>
+			<Name>BADGE_REVAL_INFO</Name>
+			<Text>(gg/hh/mm)</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>BADGE_REVAL_OFF</Name>
+			<Text>(non richiesta)</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_BADGE</Name>
           <Text>Nessuna chiave assegnata</Text>
@@ -112,7 +132,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>TIME_SUCESS</Name>
-			  <Text>si prega di attendere 1 minuto \n per il completamento della procedura di assegnazione \n  credenziali alle perifeche di sistema </Text>
+			  <Text>Attendere 10 minuti prima di effettuare la validazione della chiave</Text>
 		  </LangLabel>
       </Labels>
     </LangGroup>

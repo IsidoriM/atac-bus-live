@@ -71,6 +71,10 @@
           <Name>ENTER_SN</Name>
           <Text>Enter the serial number</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>ENTER_CLASS</Name>
+			<Text>Select the class type</Text>
+		</LangLabel>
         <LangLabel>
           <Name>BADGE_PRESENT_CODE</Name>
           <Text>Badge code alredy exists</Text>

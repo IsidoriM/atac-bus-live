@@ -6,7 +6,7 @@ namespace Landscape.DB.DML
     public class Site
     {
         #region attributes
-        int?        _SiteID;
+        int?    _SiteID;
         String  _SiteName;
         String  _SiteDescr;
         Double  _SiteLatitude;
@@ -14,6 +14,14 @@ namespace Landscape.DB.DML
         int     _SiteImgIconID;
         int[]   _SiteTenants;
         int     _SiteCityID;
+
+        string  _CityName;
+        int     _RegionID;
+        string  _RegionName;
+
+        int     _CityProvinceID;
+        string  _ProvinceName;
+
         int     _TenantID;
         int     _TotalPages;
         int     _TotalCount;
@@ -60,6 +68,31 @@ namespace Landscape.DB.DML
         {
             get { return _SiteCityID; }
             set { _SiteCityID = value; }
+        }
+        public string CityName
+        {
+            get { return _CityName; }
+            set { _CityName = value; }
+        }
+        public int RegionID
+        {
+            get { return _RegionID; }
+            set { _RegionID = value; }
+        }
+        public string RegionName
+        {
+            get { return _RegionName; }
+            set { _RegionName = value; }
+        }
+        public int CityProvinceID
+        {
+            get { return _CityProvinceID; }
+            set { _CityProvinceID = value; }
+        }
+        public string ProvinceName
+        {
+            get { return _ProvinceName; }
+            set { _ProvinceName = value; }
         }
         public int TenantID
         {

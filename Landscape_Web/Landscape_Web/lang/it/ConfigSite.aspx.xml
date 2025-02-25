@@ -29,6 +29,14 @@
           <Name>CITY</Name>
           <Text>Comune</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>REGION</Name>
+			<Text>Regione</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>PROVINCE</Name>
+			<Text>Provincia</Text>
+		</LangLabel>
         <LangLabel>
           <Name>LATI</Name>
           <Text>Latitudine</Text>

@@ -35,7 +35,7 @@ function initDivMap() {
 }
 
 function initMarkers() {
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", getSiteToMap);
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSiteToMap);
     //_api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocationToMap);
 }
 

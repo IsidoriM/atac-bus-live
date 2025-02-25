@@ -180,7 +180,9 @@ function clearTab(deleteTabAna) {
     $('#txtAcsUserBadgeDateEnd')[0].value = "";
     $('#txtAcsUserBadgeDateStart_Time')[0].value = "";
     $('#txtAcsUserBadgeDateEnd_Time')[0].value = "";
+    $('#txtAcsUserBadgeRevalDays')[0].value = "";
     $('#txtAcsUserBadgeRevalHours')[0].value = "";
+    $('#txtAcsUserBadgeRevalMinutes')[0].value = "";
     $("#chkAcsUserBadgeActive")[0].checked = false;
     $("#chkAcsUserBadgeOffline")[0].checked = false;
     $("#td_ddlAcsBadgeCategory").html('');
@@ -356,15 +358,13 @@ function xlsExportUser() {
     window.open('AccessControlPerson.aspx?par=' + JSON.stringify(param) + '&user=' + JSON.stringify(selectedID()) + '&format=xls', '_blank');
 }
 
-
-
 function itemUpd_ALL(result) {
     ret = result;
     $("#btnConfirm")[0].className = "formButton";
 
     if (ret > 0) {
         if (enableTimeMessage) {
-            $.alert(msgDataUpdated + "  §§MSG/TIME_SUCESS", { type: 'success', closeTime: 2000 });
+            $.alert(msgDataUpdated + ": §§MSG/TIME_SUCESS", { type: 'success', closeTime: 5000 });
         }
         else {
             $.alert(msgDataUpdated, { type: 'success' });
@@ -683,6 +683,11 @@ function checkTabKeyAndStore() {
     var dtS_T = $("#txtAcsUserBadgeDateStart_Time")[0].value;
     var dtE_T = $("#txtAcsUserBadgeDateEnd_Time")[0].value;
     var cod_Fiscale = $("#txtAcsUserFiscalCode")[0].value;
+
+    var revalDays = parseInt($("#txtAcsUserBadgeRevalDays")[0].value);
+    var revalHours = parseInt($("#txtAcsUserBadgeRevalHours")[0].value);
+    var revalMins = parseInt($("#txtAcsUserBadgeRevalMinutes")[0].value);
+
     if (dtS_D != "" || dtE_D != "" || dtS_T != "" || dtE_T != "") {
         var S_D_Ok = false;
         var E_D_Ok = false;
@@ -759,9 +764,21 @@ function checkTabKeyAndStore() {
         }
     }
 
-    if ($("#txtAcsUserBadgeRevalHours")[0].value != "" && !isInt($("#txtAcsUserBadgeRevalHours")[0].value)) {
-        msg = "§§MSG/REVAL_ERROR";
+    if ($("#txtAcsUserBadgeRevalDays")[0].value != "" && (isNaN(revalDays) || revalDays < 0 || revalDays > 365)) {
+        msg = "§§MSG/REVAL_DD_ERROR";
+        item = $("#txtAcsUserBadgeRevalDays")[0];
+    }
+    else if ($("#txtAcsUserBadgeRevalHours")[0].value != "" && (isNaN(revalHours) || revalHours < 0 || revalHours > 23)) {
+        msg = "§§MSG/REVAL_HH_ERROR";
         item = $("#txtAcsUserBadgeRevalHours")[0];
+    }
+    else if ($("#txtAcsUserBadgeRevalMinutes")[0].value != "" && (isNaN(revalMins) || revalMins < 0 || revalMins > 59)) {
+        msg = "§§MSG/REVAL_MM_ERROR";
+        item = $("#txtAcsUserBadgeRevalMinutes")[0];
+    }
+    else if (revalDays == 0 && revalHours == 0 && (revalMins > 0 && revalMins < 5) ) {
+        msg = "§§MSG/REVAL_MM_MIN_ERROR";
+        item = $("#txtAcsUserBadgeRevalMinutes")[0];
     }
 
     if (msg != "") {
@@ -782,7 +799,8 @@ function storeTabKey() {
     b_u.AcsUserBadgeDateStart = $("#txtAcsUserBadgeDateStart")[0].value + " " + $("#txtAcsUserBadgeDateStart_Time")[0].value;
     b_u.AcsUserBadgeDateEnd = $("#txtAcsUserBadgeDateEnd")[0].value + " " + $("#txtAcsUserBadgeDateEnd_Time")[0].value;
 
-    b_u.AcsUserBadgeRevalHours = $("#txtAcsUserBadgeRevalHours")[0].value;
+    // b_u.AcsUserBadgeRevalHours = $("#txtAcsUserBadgeRevalHours")[0].value;
+    b_u.AcsUserBadgeRevalHours = revalSum();
     b_u.AcsUserBadgeActive = $("#chkAcsUserBadgeActive")[0].checked;
     b_u.AcsUserBadgeOffline = $("#chkAcsUserBadgeOffline")[0].checked;
     b[strCategL].forEach(function (value, index) {
@@ -1087,6 +1105,33 @@ var setColorGetAcsBadgeClassification = function (b_id) {
         }
     }
 }
+
+function revalExtract(totMins) {
+    var mins = totMins % 60;
+    var hours = Math.floor(totMins / 60) % 24;
+    var days = Math.floor(totMins / (60 * 24));
+
+    mins = isNaN(mins) ? 0 : mins;
+    hours = isNaN(hours) ? 0 : hours;
+    days = isNaN(days) ? 0 : days;
+
+    $('#txtAcsUserBadgeRevalDays').val(days);
+    $('#txtAcsUserBadgeRevalHours').val(hours);
+    $('#txtAcsUserBadgeRevalMinutes').val(mins);
+
+    fmtReval('#txtAcsUserBadgeRevalDays');
+    fmtReval('#txtAcsUserBadgeRevalHours');
+    fmtReval('#txtAcsUserBadgeRevalMinutes');
+}
+
+function revalSum() {
+    var days = parseInt($('#txtAcsUserBadgeRevalDays').val());
+    var hours = parseInt($('#txtAcsUserBadgeRevalHours').val());
+    var mins = parseInt($('#txtAcsUserBadgeRevalMinutes').val());
+
+    return (days * 24 * 60) + (hours * 60) + mins;
+}
+
 //RDD fix performance
 function getDataGetAcsBadge(result) {
     allAcsBadge = result;
@@ -1219,10 +1264,7 @@ function getDataGetAcsBadge(result) {
                         $('.trAcsUserBadgeRevalHours').show();
                         $('.trAcsUserBadgeOffline').hide();
 
-                        if (b_ub.AcsUserID == 0)
-                            $('#txtAcsUserBadgeRevalHours').val("1"); // badge appena assegnato, imposto il valore di default
-                        else
-                            $('#txtAcsUserBadgeRevalHours').val((b_ub.AcsUserBadgeRevalHours == 0 ? "" : b_ub.AcsUserBadgeRevalHours));
+                        revalExtract(b_ub.AcsUserBadgeRevalHours);
                     }
                     else {
                         $('.trAcsUserBadgeRevalHours').hide();
@@ -1800,6 +1842,49 @@ parseCsv.getCsv();
 function btnImportClick() {
     $('#modalCsv').modal('show');
 }
+
+function setRevalInfo() {
+
+    var rDays, rHours, rMins;
+
+    rDays = $('#txtAcsUserBadgeRevalDays').val();
+    rDays = rDays == '' ? 0 : rDays;
+    rDays = parseInt(rDays, 10);
+
+    rHours = $('#txtAcsUserBadgeRevalHours').val();
+    rHours = rHours == '' ? 0 : rHours;
+    rHours = parseInt(rHours, 10);
+
+    rMins = $('#txtAcsUserBadgeRevalMinutes').val();
+    rMins = rMins == '' ? 0 : rMins;
+    rMins = parseInt(rMins, 10);
+
+    if (rDays == 0 && rHours == 0 && rMins == 0)
+        $('#revalInfo').text('§§MSG/BADGE_REVAL_OFF');
+    else
+        $('#revalInfo').text('§§MSG/BADGE_REVAL_INFO');
+}
+
+// formattazione a 2 cifre se intero
+function fmtReval(objName) {
+    var inputValue = $(objName).val().trim();
+    var intValue;
+
+    if (inputValue === '') {
+        $(objName).val('00');
+    } else {
+        intValue = parseInt(inputValue, 10);
+
+        if (!isNaN(intValue) && intValue >= 0)
+            $(objName).val((intValue < 10) ? `0${intValue}` : `${intValue}`);
+    }
+
+    setRevalInfo();
+}
+
+$(document).on('blur', '#txtAcsUserBadgeRevalDays,#txtAcsUserBadgeRevalHours,#txtAcsUserBadgeRevalMinutes', function (e) {
+    fmtReval('#' + e.currentTarget.id);
+});
 
 $(document).on('click', '#btnSendCsv', function () {
     if (importEnable == "True") {

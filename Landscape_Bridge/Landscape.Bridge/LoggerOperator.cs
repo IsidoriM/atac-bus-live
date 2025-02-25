@@ -106,7 +106,7 @@ namespace Landscape.Server
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, 0, 0, null)[0];
+                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null,null,null,null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -273,7 +273,7 @@ namespace Landscape.Server
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, 0, 0, null)[0];
+                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null, null, null, null, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -428,7 +428,7 @@ namespace Landscape.Server
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StoreLog", "LoggerOperator", "Landscape.Bridge", e);
+                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.Bridge", e);
             }
         }
 

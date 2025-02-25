@@ -11,6 +11,7 @@ var searchTextAcsBadgeTypeName = null;
 var searchTextAcsBadgeClassification = null;
 var plateBadgeTypeID = 5;
 var typeBadgeCode2 = "Badge";
+var typeBadgeCliq = "CLIQ";
 var allAcsBadgeClassification2 = [];
 
 //RDD search
@@ -109,7 +110,6 @@ function EnableBadgeOption(type) {
             pagingViewModel.selectedAcsBadgeClassificationID(undefined);
         else {
             pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
-            //$("#ddlAcsBadgeClassification")[0].value = pagingViewModel.selected().AcsBadgeClassificationID;
         }
     }
     else {
@@ -118,14 +118,18 @@ function EnableBadgeOption(type) {
             $("[name='trBadgeCode2']")[0].innerHTML = $("[name='trBadgeCode2']")[0].innerHTML.replace(badge2, '');
         }
        // $("#trAcsBadgeClassification").hide();
-        $("[name='trAcsBadgeClassification']")[0].style.visibility = "hidden";
-        $("[name='trAcsBadgeClassification']")[1].style.visibility = "hidden";
+        $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
+        $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
       //  $("#trBadgeCode2")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[1].style.visibility = "hidden";
-        pagingViewModel.selectedAcsBadgeClassificationID(undefined);
-        //$("#ddlAcsBadgeClassification")[0].value = 0;
         $("#txtAcsBadgeCode2")[0].value = "";
+
+        if (!pagingViewModel.selected() || pagingViewModel.selected().AcsBadgeClassificationID == 0)
+            pagingViewModel.selectedAcsBadgeClassificationID(undefined);
+        else {
+            pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
+        }
     }
 }
 
@@ -267,8 +271,6 @@ function xlsExport() {
 function continue_btnOnConfirm(result) {
     var msg = "", item;
 
-
-
     if ($("#ddlAcsBadgeType")[0].value == "") {
         msg = "§§MSG/SELECT_ACSBADGE_TYPE";
         item = $("#ddlAcsBadgeType")[0];
@@ -280,6 +282,10 @@ function continue_btnOnConfirm(result) {
     else if ($("#txtAcsBadgeSN")[0].value == "") {
         msg = "§§MSG/ENTER_SN";
         item = $("#txtAcsBadgeSN")[0];
+    }
+    else if ($("#ddlAcsBadgeClassification")[0].selectedIndex == 0) {
+        msg = "§§MSG/ENTER_CLASS";
+        item = $("#ddlAcsBadgeClassification")[0];
     }
     else if (result != 0) {
 
