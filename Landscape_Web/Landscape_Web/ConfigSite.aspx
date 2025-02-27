@@ -97,7 +97,7 @@
                     <tr>
                         <td class="formLabel">§§TBL/TENANT</td>
                         <td>
-                            <select multiple="multiple" id="ddlSiteTenantID" size="6" class="formInput" style="width: 100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: SiteTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                            <select multiple="multiple" id="ddlSiteTenantID" size="6" class="formInput" style="width:100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: SiteTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
                         </td>
                     </tr>
                     <tr>
@@ -154,7 +154,7 @@
     <% #endif %>
 </asp:Content>
 
-<asp:Content ID="Content3" ContentPlaceHolderID="ContentInfo" runat="server">ABCDEFG
+<asp:Content ID="Content3" ContentPlaceHolderID="ContentInfo" runat="server">
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="ContentAlarms" runat="server">

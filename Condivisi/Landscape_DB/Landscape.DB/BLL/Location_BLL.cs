@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new Location_DAL();
         }
 
-        public List<Location> LocationGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, string SiteName)
+        public List<Location> LocationGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
             Location _Item = default(Location);
             List<Location> Lista = new List<Location>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, LocationName, SiteName);
+                oReader = ItemDAL.LocationGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID, PageNumber, PageSize, LocationName);
                 while (oReader.Read())
                 {
                     _Item = new Location();

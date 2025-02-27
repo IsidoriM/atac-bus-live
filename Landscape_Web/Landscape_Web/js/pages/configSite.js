@@ -176,6 +176,7 @@ function onProvinceSearch() {
 }
 
 function getItem(result) {
+
     if (result.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");

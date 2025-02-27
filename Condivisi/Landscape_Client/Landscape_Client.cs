@@ -735,7 +735,7 @@ namespace Landscape.Client
             }
             else
             {
-                return null;
+                return new JArray();
             }
         }
 

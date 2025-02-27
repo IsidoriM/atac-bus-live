@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader LocationGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, String SiteName)
+        public SqlDataReader LocationGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -32,7 +32,6 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oComm.Parameters.Add("@LocationName", SqlDbType.VarChar).Value = LocationName;
-                oComm.Parameters.Add("@SiteName", SqlDbType.VarChar).Value = LocationName;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }
