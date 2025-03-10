@@ -134,8 +134,8 @@ namespace Landscape.Web
         }
         protected void Page_Load(object sender, EventArgs e)
         {
-            EnableTokenMobile = (bool)Application["EnableTokenMobile"];
-            ImportEnable = (bool)Application["ImportEnable"];
+            EnableTokenMobile = bool.Parse(Application["EnableTokenMobile"].ToString());
+            ImportEnable = bool.Parse(Application["ImportEnable"].ToString());
             if (
                 Request.QueryString["format"] == null ||
                 Request.QueryString["par"] == null ||
