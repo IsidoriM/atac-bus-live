@@ -16,7 +16,7 @@ namespace Landscape.ProcessService.Controllers
     [RoutePrefix("Dashboard")]
     public class DashboardController : ApiController
     {
-        [HttpGet, Route("Get/{UserID}")]
+        [HttpGet, Route("UsersTenantStatsGet/{UserID}")]
         public HttpResponseMessage UsersTenantStatsGet(int UserID)
         {
             try
