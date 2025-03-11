@@ -327,6 +327,7 @@
     <Folder Include="Properties\PublishProfiles\" />
     <Folder Include="Views\AcsArea\" />
     <Folder Include="Views\CamRec\" />
+    <Folder Include="Views\Dashboard\" />
     <Folder Include="Views\NotifyGroup\" />
   </ItemGroup>
   <ItemGroup>
@@ -345,6 +346,7 @@
     <Compile Include="Controllers\Commons\CommandController.cs" />
     <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\ConfigController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\FileController.cs" />
     <Compile Include="Controllers\IconController.cs" />
     <Compile Include="Controllers\LogOperatorController.cs" />

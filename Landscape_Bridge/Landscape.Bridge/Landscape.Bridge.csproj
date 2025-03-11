@@ -423,6 +423,7 @@
     <Folder Include="Properties\PublishProfiles\" />
     <Folder Include="Views\AcsArea\" />
     <Folder Include="Views\CamRec\" />
+    <Folder Include="Views\Dashboard\" />
     <Folder Include="Views\LogLandscape\" />
     <Folder Include="Views\Log\" />
     <Folder Include="Views\NotifyGroup\" />
@@ -477,6 +478,7 @@
     <Compile Include="Controllers\CommandController.cs" />
     <Compile Include="Controllers\CommandTypeController.cs" />
     <Compile Include="Controllers\ConfigController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DeviceBrandController.cs" />
     <Compile Include="Controllers\DeviceController.cs" />
     <Compile Include="Controllers\DeviceModelController.cs" />

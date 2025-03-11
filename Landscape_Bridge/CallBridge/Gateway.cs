@@ -299,6 +299,9 @@ namespace CallBridge
                     port = "5011"
                 ; break;
                 //*** port = "5012"
+                case "Dashboard":
+                    port = "5012"
+                ; break;
                 case "AlarmState":
                     port = "5012"
                 ; break;

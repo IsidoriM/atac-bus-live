@@ -1,0 +1,55 @@
+﻿using System;
+using System.Web;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using Landscape.LogController;
+
+namespace Landscape.ProcessService.Controllers
+{
+    [RoutePrefix("Dashboard")]
+    public class DashboardController : ApiController
+    {
+        [HttpGet, Route("Get/{UserID}")]
+        public HttpResponseMessage UsersTenantStatsGet(int UserID)
+        {
+            try
+            {
+                List<DashboardStats> result;
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+
+                result = dashboard_BLL.UsersTenantStatsGet(UserID);
+                dashboard_BLL.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.UsersTenantStatsGet: " + ex.Message, "UsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.UsersTenantStatsGet: " + ex.Message, "UsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+
+            }
+
+        }
+    }
+}
