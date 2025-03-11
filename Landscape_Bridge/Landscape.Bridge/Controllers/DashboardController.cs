@@ -19,7 +19,7 @@ namespace Landscape.Bridge.Controllers
     public class DashboardController : ApiController
     {
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
-        [HttpGet, Route("UsersTenantStatsGet/{UserID}")]
+        [HttpGet, Route("UsersTenantStatsGet")]
         public HttpResponseMessage UsersTenantStatsGetAsync()
         {
             int UserID = Global.GetCurrentUserID(this);
