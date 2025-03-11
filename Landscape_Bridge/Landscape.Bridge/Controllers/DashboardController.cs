@@ -19,11 +19,11 @@ namespace Landscape.Bridge.Controllers
     public class DashboardController : ApiController
     {
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
-        [HttpGet, Route("Get/{UserID}")]
-        public HttpResponseMessage DeviceBrandGetAsync()
+        [HttpGet, Route("UsersTenantStatsGet/{UserID}")]
+        public HttpResponseMessage UsersTenantStatsGetAsync()
         {
             int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Dashboard/Get/{UserID.ToString()}");
+            string command = core.getUrl($"Dashboard/UsersTenantStatsGet/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
     }
