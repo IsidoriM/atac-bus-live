@@ -51,5 +51,38 @@ namespace Landscape.ProcessService.Controllers
             }
 
         }
+
+        [HttpGet, Route("AcsUserCountByTenantGet/{UserID}")]
+        public HttpResponseMessage AcsUserCountByTenantGet(int UserID)
+        {
+            try
+            {
+                List<DashboardStats> result;
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+
+                result = dashboard_BLL.AcsUserCountByTenantGet(UserID);
+                dashboard_BLL.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.AcsUserCountByTenantGet: " + ex.Message, "AcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.AcsUserCountByTenantGet: " + ex.Message, "AcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
     }
 }

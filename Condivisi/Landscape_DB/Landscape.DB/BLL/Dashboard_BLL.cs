@@ -51,12 +51,42 @@ namespace Landscape.DB.BLL
 
         }
 
+        public List<DashboardStats> AcsUserCountByTenantGet(int UserID)
+        {
+            DashboardStats _Item = default(DashboardStats);
+            List<DashboardStats> Lista = new List<DashboardStats>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.AcsUserCountByTenantGet(UserID);
+                while (oReader.Read())
+                {
+                    _Item = new DashboardStats();
+                    _Item = PopulateFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
         DashboardStats PopulateFromReader(SqlDataReader dr)
         {
             DashboardStats Item = new DashboardStats();
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
-            Item.UserCount = Util.NullNumberToZero(dr["UserCount"]);
+
+            if (Util.ColumnExists(dr, "AcsUserCount"))
+                Item.AcsUserCount = Util.NullNumberToZero(dr["AcsUserCount"]);
+
+            if (Util.ColumnExists(dr, "UserCount"))
+                Item.UserCount = Util.NullNumberToZero(dr["UserCount"]);
+
             return Item;
         }
     }

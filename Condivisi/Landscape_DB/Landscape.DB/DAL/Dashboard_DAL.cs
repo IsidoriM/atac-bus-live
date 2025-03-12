@@ -31,6 +31,26 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader AcsUserCountByTenantGet(int UserID)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AcsUserCountByTenantGet";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
     }
 }

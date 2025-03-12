@@ -12,6 +12,7 @@ namespace Landscape.DB.DML
         int _TenantID;
         String _TenantName;
         int _UserCount;
+        int _AcsUserCount;
         #endregion
 
         #region properties
@@ -29,6 +30,11 @@ namespace Landscape.DB.DML
         {
             get { return _UserCount; }
             set { _UserCount = value; }
+        }
+        public int AcsUserCount
+        {
+            get { return _AcsUserCount; }
+            set { _AcsUserCount = value; }
         }
         #endregion
 
