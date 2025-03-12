@@ -10,6 +10,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.LogController;
+using Landscape.DB.DML.Dashboard;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -21,7 +22,7 @@ namespace Landscape.ProcessService.Controllers
         {
             try
             {
-                List<DashboardStats> result;
+                List<DashboardStatsUsersTenant> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
                 result = dashboard_BLL.UsersTenantStatsGet(UserID);
@@ -57,7 +58,7 @@ namespace Landscape.ProcessService.Controllers
         {
             try
             {
-                List<DashboardStats> result;
+                List<DashboardStatsAcsUser> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
                 result = dashboard_BLL.AcsUserCountByTenantGet(UserID);

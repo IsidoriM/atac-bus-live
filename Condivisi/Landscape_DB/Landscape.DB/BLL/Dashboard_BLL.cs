@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
+using Landscape.DB.DML.Dashboard;
 
 namespace Landscape.DB.BLL
 {
@@ -25,10 +26,9 @@ namespace Landscape.DB.BLL
             ItemDAL = new Dashboard_DAL();
         }
 
-        public List<DashboardStats> UsersTenantStatsGet(int UserID)
+        public List<DashboardStatsUsersTenant> UsersTenantStatsGet(int UserID)
         {
-            DashboardStats _Item = default(DashboardStats);
-            List<DashboardStats> Lista = new List<DashboardStats>();
+            List<DashboardStatsUsersTenant> Lista = new List<DashboardStatsUsersTenant>();
             SqlDataReader oReader;
 
             try
@@ -36,9 +36,14 @@ namespace Landscape.DB.BLL
                 oReader = ItemDAL.UsersTenantStatsGet(UserID);
                 while (oReader.Read())
                 {
-                    _Item = new DashboardStats();
-                    _Item = PopulateFromReader(oReader);
-                    Lista.Add(_Item);
+                    DashboardStatsUsersTenant item = new DashboardStatsUsersTenant
+                    {
+                        TenantID = Util.NullNumberToZero(oReader["TenantID"]),
+                        TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
+                        UserCount = Util.NullNumberToZero(oReader["UserCount"])
+                    };
+
+                    Lista.Add(item);
                 }
                 oReader.Close();
 
@@ -51,10 +56,9 @@ namespace Landscape.DB.BLL
 
         }
 
-        public List<DashboardStats> AcsUserCountByTenantGet(int UserID)
+        public List<DashboardStatsAcsUser> AcsUserCountByTenantGet(int UserID)
         {
-            DashboardStats _Item = default(DashboardStats);
-            List<DashboardStats> Lista = new List<DashboardStats>();
+            List<DashboardStatsAcsUser> Lista = new List<DashboardStatsAcsUser>();
             SqlDataReader oReader;
 
             try
@@ -62,9 +66,15 @@ namespace Landscape.DB.BLL
                 oReader = ItemDAL.AcsUserCountByTenantGet(UserID);
                 while (oReader.Read())
                 {
-                    _Item = new DashboardStats();
-                    _Item = PopulateFromReader(oReader);
-                    Lista.Add(_Item);
+                    DashboardStatsAcsUser item = new DashboardStatsAcsUser
+                    {
+                        TenantID = Util.NullNumberToZero(oReader["TenantID"]),
+                        TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
+                        AcsUserCount = Util.NullNumberToZero(oReader["AcsUserCount"]),
+                        IsCurrentUser = Util.NullNumberToZero(oReader["IsCurrentUser"]) == 1
+                    };
+
+                    Lista.Add(item);
                 }
                 oReader.Close();
             }
@@ -75,20 +85,23 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        DashboardStats PopulateFromReader(SqlDataReader dr)
-        {
-            DashboardStats Item = new DashboardStats();
-            Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
-            Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
+        //DashboardStats PopulateFromReader(SqlDataReader dr)
+        //{
+        //    DashboardStats Item = new DashboardStats();
+        //    Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
+        //    Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
 
-            if (Util.ColumnExists(dr, "AcsUserCount"))
-                Item.AcsUserCount = Util.NullNumberToZero(dr["AcsUserCount"]);
+        //    if (Util.ColumnExists(dr, "AcsUserCount"))
+        //        Item.AcsUserCount = Util.NullNumberToZero(dr["AcsUserCount"]);
 
-            if (Util.ColumnExists(dr, "UserCount"))
-                Item.UserCount = Util.NullNumberToZero(dr["UserCount"]);
+        //    if (Util.ColumnExists(dr, "UserCount"))
+        //        Item.UserCount = Util.NullNumberToZero(dr["UserCount"]);
 
-            return Item;
-        }
+        //    if (Util.ColumnExists(dr, "IsCurrentUser"))
+        //        Item.IsCurrentUser = Util.NullBooleanToFalse(dr["IsCurrentUser"]);
+
+        //    return Item;
+        //}
     }
 }
 

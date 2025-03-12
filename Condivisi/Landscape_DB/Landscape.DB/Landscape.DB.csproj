@@ -277,7 +277,9 @@
     <Compile Include="DML\AcsUserBadgeAssigment_DML.cs" />
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
-    <Compile Include="DML\DashboardStats_DML.cs" />
+    <Compile Include="DML\DashboardStatsBase_DML.cs" />
+    <Compile Include="DML\Dashboard\DashboardStatsAcsUser_DML.cs" />
+    <Compile Include="DML\Dashboard\DashboardStatsUsersTenant_DML.cs" />
     <Compile Include="DML\LogOperator_DML.cs" />
     <Compile Include="DML\AcsUserGatePml_DML.cs" />
     <Compile Include="DML\AcsUserGate_DML.cs" />
@@ -443,6 +445,7 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
