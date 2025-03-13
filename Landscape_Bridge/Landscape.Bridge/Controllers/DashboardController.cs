@@ -37,7 +37,7 @@ namespace Landscape.Bridge.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
-        [HttpGet, Route("SiteAndSubByTenantGet/{ConfigID}")]
+        [HttpGet, Route("SiteAndSubByTenantGet/{TenantID}")]
         public HttpResponseMessage SiteAndSubByTenantGetAsync(int TenantID)
         {
             string command = core.getUrl($"Dashboard/SiteAndSubByTenantGet/{TenantID.ToString()}");
