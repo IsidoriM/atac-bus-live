@@ -35,5 +35,13 @@ namespace Landscape.Bridge.Controllers
             string command = core.getUrl($"Dashboard/AcsUserCountByTenantGet/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [HttpGet, Route("SiteAndSubByTenantGet/{ConfigID}")]
+        public HttpResponseMessage SiteAndSubByTenantGetAsync(int TenantID)
+        {
+            string command = core.getUrl($"Dashboard/SiteAndSubByTenantGet/{TenantID.ToString()}");
+            return bridge.CallGet(command);
+        }
     }
 }

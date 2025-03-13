@@ -85,23 +85,38 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        //DashboardStats PopulateFromReader(SqlDataReader dr)
-        //{
-        //    DashboardStats Item = new DashboardStats();
-        //    Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
-        //    Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
+        public List<DashboardStatsSite> SiteAndSubByTenantGet(int TenantID)
+        {
+            List<DashboardStatsSite> Lista = new List<DashboardStatsSite>();
+            SqlDataReader oReader;
 
-        //    if (Util.ColumnExists(dr, "AcsUserCount"))
-        //        Item.AcsUserCount = Util.NullNumberToZero(dr["AcsUserCount"]);
+            try
+            {
+                oReader = ItemDAL.SiteAndSubByTenantGet(TenantID);
+                while (oReader.Read())
+                {
+                    DashboardStatsSite item = new DashboardStatsSite
+                    {
+                        TenantID = Util.NullNumberToZero(oReader["SiteID"]),
+                        TenantName = Util.NullStringToEmpty(oReader["SiteName"]),
+                        SiteSubtypeID = Util.NullNumberToZero(oReader["SiteSubtypeID"]),
+                        SiteSubtypeName = Util.NullStringToEmpty(oReader["SiteSubtypeName"]),
+                        SiteTypeID = Util.NullNumberToZero(oReader["SiteTypeID"]),
+                        SiteTypeName = Util.NullStringToEmpty(oReader["SiteTypeName"])
+                    };
 
-        //    if (Util.ColumnExists(dr, "UserCount"))
-        //        Item.UserCount = Util.NullNumberToZero(dr["UserCount"]);
+                    Lista.Add(item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
 
-        //    if (Util.ColumnExists(dr, "IsCurrentUser"))
-        //        Item.IsCurrentUser = Util.NullBooleanToFalse(dr["IsCurrentUser"]);
 
-        //    return Item;
-        //}
     }
 }
 

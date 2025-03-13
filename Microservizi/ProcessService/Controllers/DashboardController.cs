@@ -85,5 +85,37 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
+        [HttpGet, Route("SiteAndSubByTenantGet/{TenantID}")]
+        public HttpResponseMessage SiteAndSubByTenantGet(int TenantID)
+        {
+            try
+            {
+                List<DashboardStatsSite> result;
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+
+                result = dashboard_BLL.SiteAndSubByTenantGet(TenantID);
+                dashboard_BLL.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.SiteAndSubByTenantGet: " + ex.Message, "SiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.SiteAndSubByTenantGet: " + ex.Message, "SiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
     }
 }

@@ -51,6 +51,26 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader SiteAndSubByTenantGet(int TenantID)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteAndSubByTenantGet";
+                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
     }
 }
