@@ -6,9 +6,11 @@ using System.Threading.Tasks;
 
 namespace Landscape.DB.DML.Dashboard
 {
-    public class DashboardStatsSite : DashboardStatsBase
+    public class DashboardStatsSite
     {
         #region attributes
+        private int _SiteID;
+        private string _SiteName;
         private int _SiteSubtypeID;
         private string _SiteSubtypeName;
         private int _SiteTypeID;
@@ -16,6 +18,17 @@ namespace Landscape.DB.DML.Dashboard
         #endregion
 
         #region properties
+        public int SiteID
+        {
+            get { return _SiteID; }
+            set { _SiteID = value; }
+        }
+
+        public string SiteName
+        {
+            get { return _SiteName; }
+            set { _SiteName = value; }
+        }
         public int SiteSubtypeID
         {
             get { return _SiteSubtypeID; }

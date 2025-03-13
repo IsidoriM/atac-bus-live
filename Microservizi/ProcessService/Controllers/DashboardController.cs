@@ -117,5 +117,37 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
+        [HttpGet, Route("CountInfoForDashboardGet/{UserID}")]
+        public HttpResponseMessage CountInfoForDashboardGet(int UserID)
+        {
+            try
+            {
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+
+                DashboardStatsCountInfo result = dashboard_BLL.CountInfoForDashboardGet(UserID);
+               
+                dashboard_BLL.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.CountInfoForDashboardGet: " + ex.Message, "CountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.CountInfoForDashboardGet: " + ex.Message, "CountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
     }
 }

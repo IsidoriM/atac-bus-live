@@ -97,8 +97,8 @@ namespace Landscape.DB.BLL
                 {
                     DashboardStatsSite item = new DashboardStatsSite
                     {
-                        TenantID = Util.NullNumberToZero(oReader["SiteID"]),
-                        TenantName = Util.NullStringToEmpty(oReader["SiteName"]),
+                        SiteID = Util.NullNumberToZero(oReader["SiteID"]),
+                        SiteName = Util.NullStringToEmpty(oReader["SiteName"]),
                         SiteSubtypeID = Util.NullNumberToZero(oReader["SiteSubtypeID"]),
                         SiteSubtypeName = Util.NullStringToEmpty(oReader["SiteSubtypeName"]),
                         SiteTypeID = Util.NullNumberToZero(oReader["SiteTypeID"]),
@@ -114,6 +114,31 @@ namespace Landscape.DB.BLL
                 throw ex;
             }
             return Lista;
+        }
+
+        public DashboardStatsCountInfo CountInfoForDashboardGet(int UserID)
+        {
+            DashboardStatsCountInfo summary = new DashboardStatsCountInfo();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.CountInfoForDashboardGet(UserID);
+                if (oReader.Read())
+                {
+                    summary.TenantCount = Util.NullNumberToZero(oReader["TenantCount"]);
+                    summary.AcsUserCount = Util.NullNumberToZero(oReader["AcsUserCount"]);
+                    summary.DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"]);
+                    summary.AccessCount = Util.NullNumberToZero(oReader["AccessCount"]);
+                    summary.SiteCount = Util.NullNumberToZero(oReader["SiteCount"]);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return summary;
         }
 
 
