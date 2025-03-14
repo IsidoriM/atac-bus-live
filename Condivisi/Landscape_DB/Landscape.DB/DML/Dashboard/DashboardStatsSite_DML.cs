@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Landscape.DB.DML.Dashboard
 {
-    public class DashboardStatsSite
+    public class DashboardStatsSite : DashboardStatsBase
     {
         #region attributes
         private int _SiteID;

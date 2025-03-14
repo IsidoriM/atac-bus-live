@@ -17,22 +17,22 @@ namespace Landscape.ProcessService.Controllers
     [RoutePrefix("Dashboard")]
     public class DashboardController : ApiController
     {
-        [HttpGet, Route("UsersTenantStatsGet/{UserID}")]
-        public HttpResponseMessage UsersTenantStatsGet(int UserID)
+        [HttpGet, Route("DashUsersTenantStatsGet/{UserID}")]
+        public HttpResponseMessage DashUsersTenantStatsGet(int UserID)
         {
             try
             {
                 List<DashboardStatsUsersTenant> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                result = dashboard_BLL.UsersTenantStatsGet(UserID);
+                result = dashboard_BLL.DashUsersTenantStatsGet(UserID);
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
 
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Dashboard.UsersTenantStatsGet: " + ex.Message, "UsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR SQL Dashboard.DashUsersTenantStatsGet: " + ex.Message, "DashUsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
@@ -42,7 +42,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Dashboard.UsersTenantStatsGet: " + ex.Message, "UsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR Dashboard.DashUsersTenantStatsGet: " + ex.Message, "DashUsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
@@ -53,7 +53,7 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        [HttpGet, Route("AcsUserCountByTenantGet/{UserID}")]
+        [HttpGet, Route("DashAcsUserCountByTenantGet/{UserID}")]
         public HttpResponseMessage AcsUserCountByTenantGet(int UserID)
         {
             try
@@ -61,13 +61,13 @@ namespace Landscape.ProcessService.Controllers
                 List<DashboardStatsAcsUser> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                result = dashboard_BLL.AcsUserCountByTenantGet(UserID);
+                result = dashboard_BLL.DashAcsUserCountByTenantGet(UserID);
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Dashboard.AcsUserCountByTenantGet: " + ex.Message, "AcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR SQL Dashboard.DashAcsUserCountByTenantGet: " + ex.Message, "DashAcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
@@ -76,7 +76,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Dashboard.AcsUserCountByTenantGet: " + ex.Message, "AcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR Dashboard.DashAcsUserCountByTenantGet: " + ex.Message, "DashAcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
@@ -85,21 +85,21 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("SiteAndSubByTenantGet/{TenantID}")]
-        public HttpResponseMessage SiteAndSubByTenantGet(int TenantID)
+        [HttpGet, Route("DashSiteAndSubByTenantGet/{TenantID}")]
+        public HttpResponseMessage DashSiteAndSubByTenantGet(int TenantID)
         {
             try
             {
                 List<DashboardStatsSite> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                result = dashboard_BLL.SiteAndSubByTenantGet(TenantID);
+                result = dashboard_BLL.DashSiteAndSubByTenantGet(TenantID);
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Dashboard.SiteAndSubByTenantGet: " + ex.Message, "SiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR SQL Dashboard.DashSiteAndSubByTenantGet: " + ex.Message, "DashSiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
@@ -108,7 +108,7 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Dashboard.SiteAndSubByTenantGet: " + ex.Message, "SiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR Dashboard.DashSiteAndSubByTenantGet: " + ex.Message, "DashSiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
@@ -117,21 +117,21 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("CountInfoForDashboardGet/{UserID}")]
-        public HttpResponseMessage CountInfoForDashboardGet(int UserID)
+        [HttpGet, Route("DashCountInfoForDashboardGet/{UserID}")]
+        public HttpResponseMessage DashCountInfoForDashboardGet(int UserID)
         {
             try
             {
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                DashboardStatsCountInfo result = dashboard_BLL.CountInfoForDashboardGet(UserID);
+                DashboardStatsCountInfo result = dashboard_BLL.DashCountInfoForDashboardGet(UserID);
                
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL Dashboard.CountInfoForDashboardGet: " + ex.Message, "CountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR SQL Dashboard.DashCountInfoForDashboardGet: " + ex.Message, "DashCountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
@@ -140,7 +140,36 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR Dashboard.CountInfoForDashboardGet: " + ex.Message, "CountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
+                Log.WriteError("ERROR Dashboard.DashCountInfoForDashboardGet: " + ex.Message, "DashCountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
+        [HttpGet, Route("DashUserLoginHistoryGet/{UserID}/{TopN}")]
+        public HttpResponseMessage DashUserLoginHistoryGet(int UserID, int TopN)
+        {
+            try
+            {
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+                List<DashboardStatsUserLoginHistory> result = dashboard_BLL.DashUserLoginHistoryGet(UserID, TopN);
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));

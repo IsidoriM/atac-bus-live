@@ -26,14 +26,14 @@ namespace Landscape.DB.BLL
             ItemDAL = new Dashboard_DAL();
         }
 
-        public List<DashboardStatsUsersTenant> UsersTenantStatsGet(int UserID)
+        public List<DashboardStatsUsersTenant> DashUsersTenantStatsGet(int UserID)
         {
             List<DashboardStatsUsersTenant> Lista = new List<DashboardStatsUsersTenant>();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.UsersTenantStatsGet(UserID);
+                oReader = ItemDAL.DashUsersTenantStatsGet(UserID);
                 while (oReader.Read())
                 {
                     DashboardStatsUsersTenant item = new DashboardStatsUsersTenant
@@ -56,14 +56,14 @@ namespace Landscape.DB.BLL
 
         }
 
-        public List<DashboardStatsAcsUser> AcsUserCountByTenantGet(int UserID)
+        public List<DashboardStatsAcsUser> DashAcsUserCountByTenantGet(int UserID)
         {
             List<DashboardStatsAcsUser> Lista = new List<DashboardStatsAcsUser>();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.AcsUserCountByTenantGet(UserID);
+                oReader = ItemDAL.DashAcsUserCountByTenantGet(UserID);
                 while (oReader.Read())
                 {
                     DashboardStatsAcsUser item = new DashboardStatsAcsUser
@@ -85,14 +85,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<DashboardStatsSite> SiteAndSubByTenantGet(int TenantID)
+        public List<DashboardStatsSite> DashSiteAndSubByTenantGet(int TenantID)
         {
             List<DashboardStatsSite> Lista = new List<DashboardStatsSite>();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.SiteAndSubByTenantGet(TenantID);
+                oReader = ItemDAL.DashSiteAndSubByTenantGet(TenantID);
                 while (oReader.Read())
                 {
                     DashboardStatsSite item = new DashboardStatsSite
@@ -116,14 +116,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public DashboardStatsCountInfo CountInfoForDashboardGet(int UserID)
+        public DashboardStatsCountInfo DashCountInfoForDashboardGet(int UserID)
         {
             DashboardStatsCountInfo summary = new DashboardStatsCountInfo();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.CountInfoForDashboardGet(UserID);
+                oReader = ItemDAL.DashCountInfoForDashboardGet(UserID);
                 if (oReader.Read())
                 {
                     summary.TenantCount = Util.NullNumberToZero(oReader["TenantCount"]);
@@ -139,6 +139,32 @@ namespace Landscape.DB.BLL
                 throw ex;
             }
             return summary;
+        }
+
+        public List<DashboardStatsUserLoginHistory> DashUserLoginHistoryGet(int userId, int topN)
+        {
+            List<DashboardStatsUserLoginHistory> loginHistoryList = new List<DashboardStatsUserLoginHistory>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.DashUserLoginHistoryGet(userId, topN);
+                while (oReader.Read())
+                {
+                    DashboardStatsUserLoginHistory history = new DashboardStatsUserLoginHistory
+                    {
+                        LogOperatorDate = Util.NullDateTimeToMin(oReader["LogOperatorDate"])
+                    };
+                    loginHistoryList.Add(history);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return loginHistoryList;
         }
 
 

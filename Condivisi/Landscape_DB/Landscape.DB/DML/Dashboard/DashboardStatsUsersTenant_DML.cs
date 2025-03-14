@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Landscape.DB.DML.Dashboard
 {
-    public class DashboardStatsUsersTenant : DashboardStatsBase
+    public class DashboardStatsUsersTenant : DashboardStatsWithTenantBase
     {
         #region attributes
         private int _UserCount;
