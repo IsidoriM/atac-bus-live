@@ -54,7 +54,7 @@ namespace Landscape.ProcessService.Controllers
         }
 
         [HttpGet, Route("DashAcsUserCountByTenantGet/{UserID}")]
-        public HttpResponseMessage AcsUserCountByTenantGet(int UserID)
+        public HttpResponseMessage DashAcsUserCountByTenantGet(int UserID)
         {
             try
             {
