@@ -57,7 +57,7 @@ namespace Landscape.Bridge.Controllers
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
         [HttpGet, Route("DashUserLoginHistoryGet/{TopN}")]
-        public HttpResponseMessage DashUserLoginHistoryGet(int TopN)
+        public HttpResponseMessage DashUserLoginHistoryGetAsync(int TopN)
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{TopN.ToString()}");
