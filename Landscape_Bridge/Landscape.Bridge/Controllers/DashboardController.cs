@@ -69,7 +69,7 @@ namespace Landscape.Bridge.Controllers
         public HttpResponseMessage DashDeviceCountByTenantGetAsync(int TenantID)
         {
             int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Dashboard/DashDeviceCountByTenantGet/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
         }
     }
