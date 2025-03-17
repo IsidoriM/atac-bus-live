@@ -13,6 +13,8 @@ namespace Landscape.DB.DML.Dashboard
         private string _TenantName;
         private int _DeviceID;
         private string _DeviceName;
+        private string _DeviceModelName;
+        private string _DeviceTypeName;
         private string _DeviceStatus;
         private int _DeviceCount;
         #endregion
@@ -40,6 +42,18 @@ namespace Landscape.DB.DML.Dashboard
         {
             get { return _DeviceName; }
             set { _DeviceName = value; }
+        }
+
+        public string DeviceModelName
+        {
+            get { return _DeviceModelName; }
+            set { _DeviceModelName = value; }
+        }
+
+        public string DeviceTypeName
+        {
+            get { return _DeviceTypeName; }
+            set { _DeviceTypeName = value; }
         }
 
         public string DeviceStatus

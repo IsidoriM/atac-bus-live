@@ -183,6 +183,8 @@ namespace Landscape.DB.BLL
                         TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
                         DeviceID = Util.NullNumberToZero(oReader["DeviceID"]),
                         DeviceName = Util.NullStringToEmpty(oReader["DeviceName"]),
+                        DeviceModelName = Util.NullStringToEmpty(oReader["DeviceModelName"]),
+                        DeviceTypeName = Util.NullStringToEmpty(oReader["DeviceTypeName"]),
                         DeviceStatus = Util.NullStringToEmpty(oReader["DeviceStatus"]),
                         DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"])
                     };
