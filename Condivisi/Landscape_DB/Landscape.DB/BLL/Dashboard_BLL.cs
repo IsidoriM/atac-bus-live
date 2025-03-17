@@ -26,21 +26,21 @@ namespace Landscape.DB.BLL
             ItemDAL = new Dashboard_DAL();
         }
 
-        public List<DashboardStatsUsersTenant> DashUsersTenantStatsGet(int UserID)
+        public List<DashboardStatsUsersTenant> DashAcsUsersTenantStatsGet(int UserID)
         {
             List<DashboardStatsUsersTenant> Lista = new List<DashboardStatsUsersTenant>();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.DashUsersTenantStatsGet(UserID);
+                oReader = ItemDAL.DashAcsUsersTenantStatsGet(UserID);
                 while (oReader.Read())
                 {
                     DashboardStatsUsersTenant item = new DashboardStatsUsersTenant
                     {
                         TenantID = Util.NullNumberToZero(oReader["TenantID"]),
                         TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
-                        UserCount = Util.NullNumberToZero(oReader["UserCount"])
+                        AcsUserCount = Util.NullNumberToZero(oReader["AcsUserCount"])
                     };
 
                     Lista.Add(item);
@@ -165,6 +165,37 @@ namespace Landscape.DB.BLL
             }
 
             return loginHistoryList;
+        }
+
+        public List<DashDeviceCountByTenant> DashDeviceCountByTenantGet(int UserId, int TenantId)
+        {
+            List<DashDeviceCountByTenant> deviceList = new List<DashDeviceCountByTenant>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.DashDeviceCountByTenantGet(UserId, TenantId);
+                while (oReader.Read())
+                {
+                    DashDeviceCountByTenant deviceInfo = new DashDeviceCountByTenant
+                    {
+                        TenantID = Util.NullNumberToZero(oReader["TenantID"]),
+                        TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
+                        DeviceID = Util.NullNumberToZero(oReader["DeviceID"]),
+                        DeviceName = Util.NullStringToEmpty(oReader["DeviceName"]),
+                        DeviceStatus = Util.NullStringToEmpty(oReader["DeviceStatus"]),
+                        DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"])
+                    };
+                    deviceList.Add(deviceInfo);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return deviceList;
         }
 
 

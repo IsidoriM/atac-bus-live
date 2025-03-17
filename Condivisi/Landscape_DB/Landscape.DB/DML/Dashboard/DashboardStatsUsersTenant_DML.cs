@@ -9,14 +9,14 @@ namespace Landscape.DB.DML.Dashboard
     public class DashboardStatsUsersTenant : DashboardStatsWithTenantBase
     {
         #region attributes
-        private int _UserCount;
+        private int _AcsUserCount;
         #endregion
 
         #region properties
-        public int UserCount
+        public int AcsUserCount
         {
-            get { return _UserCount; }
-            set { _UserCount = value; }
+            get { return _AcsUserCount; }
+            set { _AcsUserCount = value; }
         }
         #endregion
     }

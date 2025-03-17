@@ -11,7 +11,7 @@ namespace Landscape.DB.DAL
     {
         public Dashboard_DAL() { }
 
-        public SqlDataReader DashUsersTenantStatsGet(int UserID)
+        public SqlDataReader DashAcsUsersTenantStatsGet(int UserID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -20,7 +20,7 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "UsersTenantStatsGet";
+                oComm.CommandText = "DashAcsUsersTenantStatsGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
@@ -40,7 +40,7 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "AcsUserCountByTenantGet";
+                oComm.CommandText = "DashAcsUserCountByTenantGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
@@ -60,7 +60,7 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "SiteAndSubByTenantGet";
+                oComm.CommandText = "DashSiteAndSubByTenantGet";
                 oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
@@ -80,7 +80,7 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "CountInfoForDashboardGet";
+                oComm.CommandText = "DashCountInfoForDashboardGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
@@ -100,9 +100,33 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "UserLoginHistoryGet";
+                oComm.CommandText = "DashUserLoginHistoryGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
                 oComm.Parameters.Add("@TopN", SqlDbType.Int).Value = topN;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader DashDeviceCountByTenantGet(int UserId, int TenantId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "DashDeviceCountByTenantGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserId;
+                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantId;
+
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

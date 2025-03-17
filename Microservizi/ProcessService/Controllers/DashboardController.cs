@@ -17,15 +17,15 @@ namespace Landscape.ProcessService.Controllers
     [RoutePrefix("Dashboard")]
     public class DashboardController : ApiController
     {
-        [HttpGet, Route("DashUsersTenantStatsGet/{UserID}")]
-        public HttpResponseMessage DashUsersTenantStatsGet(int UserID)
+        [HttpGet, Route("DashAcsUsersTenantStatsGet/{UserID}")]
+        public HttpResponseMessage DashAcsUsersTenantStatsGet(int UserID)
         {
             try
             {
                 List<DashboardStatsUsersTenant> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                result = dashboard_BLL.DashUsersTenantStatsGet(UserID);
+                result = dashboard_BLL.DashAcsUsersTenantStatsGet(UserID);
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
 
@@ -170,6 +170,35 @@ namespace Landscape.ProcessService.Controllers
             catch (Exception ex)
             {
                 Log.WriteError("ERROR Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
+        [HttpGet, Route("DashDeviceCountByTenantGet/{UserID}/{TenantID}")]
+        public HttpResponseMessage DashDeviceCountByTenantGet(int UserID, int TenantID)
+        {
+            try
+            {
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+                List<DashDeviceCountByTenant> result = dashboard_BLL.DashDeviceCountByTenantGet(UserID, TenantID);
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.DashDeviceCountByTenantGet: " + ex.Message, "DashDeviceCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.DashDeviceCountByTenantGet: " + ex.Message, "DashDeviceCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));

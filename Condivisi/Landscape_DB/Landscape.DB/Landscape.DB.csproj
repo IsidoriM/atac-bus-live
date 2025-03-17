@@ -284,6 +284,7 @@
     <Compile Include="DML\Dashboard\DashboardStatsUserLoginHistory.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsUsersTenant_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsWithTenantBase.cs" />
+    <Compile Include="DML\Dashboard\DashDeviceCountByTenant_DML.cs" />
     <Compile Include="DML\LogOperator_DML.cs" />
     <Compile Include="DML\AcsUserGatePml_DML.cs" />
     <Compile Include="DML\AcsUserGate_DML.cs" />

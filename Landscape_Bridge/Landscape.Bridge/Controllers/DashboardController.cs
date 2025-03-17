@@ -21,11 +21,11 @@ namespace Landscape.Bridge.Controllers
     public class DashboardController : ApiController
     {
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
-        [HttpGet, Route("DashUsersTenantStatsGet")]
-        public HttpResponseMessage DashUsersTenantStatsGetAsync()
+        [HttpGet, Route("DashAcsUsersTenantStatsGet")]
+        public HttpResponseMessage DashAcsUsersTenantStatsGetAsync()
         {
             int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Dashboard/DashUsersTenantStatsGet/{UserID.ToString()}");
+            string command = core.getUrl($"Dashboard/DashAcsUsersTenantStatsGet/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -61,6 +61,15 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{TopN.ToString()}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [HttpGet, Route("DashDeviceCountByTenantGet/{TenantID}")]
+        public HttpResponseMessage DashDeviceCountByTenantGetAsync(int TenantID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
         }
     }
