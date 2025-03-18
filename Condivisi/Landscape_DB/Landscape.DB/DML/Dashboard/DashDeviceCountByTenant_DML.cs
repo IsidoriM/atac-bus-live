@@ -15,6 +15,8 @@ namespace Landscape.DB.DML.Dashboard
         private string _DeviceTypeName;
         private string _DeviceStatus;
         private int _DeviceCount;
+        private int _IconID;
+
         #endregion
 
         #region Properties
@@ -53,6 +55,12 @@ namespace Landscape.DB.DML.Dashboard
         {
             get { return _DeviceCount; }
             set { _DeviceCount = value; }
+        }
+
+        public int IconID
+        {
+            get { return _IconID; }
+            set { _IconID = value; }
         }
         #endregion
     }

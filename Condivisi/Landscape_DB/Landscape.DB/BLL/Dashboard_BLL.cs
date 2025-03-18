@@ -186,7 +186,8 @@ namespace Landscape.DB.BLL
                         DeviceModelName = Util.NullStringToEmpty(oReader["DeviceModelName"]),
                         DeviceTypeName = Util.NullStringToEmpty(oReader["DeviceTypeName"]),
                         DeviceStatus = Util.NullStringToEmpty(oReader["DeviceStatus"]),
-                        DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"])
+                        DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"]),
+                        IconID = Util.NullNumberToZero(oReader["IconID"])
                     };
                     deviceList.Add(deviceInfo);
                 }

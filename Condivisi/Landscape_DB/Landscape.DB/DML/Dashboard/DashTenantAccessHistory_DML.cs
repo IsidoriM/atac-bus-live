@@ -36,6 +36,7 @@ namespace Landscape.DB.DML.Dashboard
             set { _AcsUserLastName = value; }
         }
 
+
         public string AcsEventName
         {
             get { return _AcsEventName; }
