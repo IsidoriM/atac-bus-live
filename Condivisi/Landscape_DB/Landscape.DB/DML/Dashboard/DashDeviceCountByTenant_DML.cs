@@ -6,11 +6,9 @@ using System.Threading.Tasks;
 
 namespace Landscape.DB.DML.Dashboard
 {
-    public class DashDeviceCountByTenant
+    public class DashDeviceCountByTenant : DashboardStatsWithTenantBase
     {
         #region Attributes
-        private int _TenantID;
-        private string _TenantName;
         private int _DeviceID;
         private string _DeviceName;
         private string _DeviceModelName;
@@ -20,18 +18,7 @@ namespace Landscape.DB.DML.Dashboard
         #endregion
 
         #region Properties
-        public int TenantID
-        {
-            get { return _TenantID; }
-            set { _TenantID = value; }
-        }
-
-        public string TenantName
-        {
-            get { return _TenantName; }
-            set { _TenantName = value; }
-        }
-
+        
         public int DeviceID
         {
             get { return _DeviceID; }

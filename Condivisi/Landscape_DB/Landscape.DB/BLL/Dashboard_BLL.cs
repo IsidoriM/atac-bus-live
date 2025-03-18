@@ -200,6 +200,60 @@ namespace Landscape.DB.BLL
             return deviceList;
         }
 
+        public List<DashTenantAccessHistory> DashTenantAccessHistoryGet(int userId, int tenantId, string startDate, string endDate)
+        {
+            List<DashTenantAccessHistory> accessList = new List<DashTenantAccessHistory>();
+            SqlDataReader oReader;
+
+
+            DateTime? parsedStartDate = null;
+            DateTime? parsedEndDate = null;
+
+            try
+            {
+
+                if (!string.IsNullOrEmpty(startDate))
+                {
+                    if (DateTime.TryParse(startDate, out DateTime parsedDate))
+                        parsedStartDate = parsedDate;
+                    else
+                        throw new ArgumentException("Formato StartDate non valido.");
+                }
+
+                if (!string.IsNullOrEmpty(endDate))
+                {
+                    if (DateTime.TryParse(endDate, out DateTime parsedDate))
+                        parsedEndDate = parsedDate;
+                    else
+                        throw new ArgumentException("Formato EndDate non valido.");
+                }
+
+                oReader = ItemDAL.DashTenantAccessHistoryGet(userId, tenantId, parsedStartDate, parsedEndDate);
+                while (oReader.Read())
+                {
+                    DashTenantAccessHistory accessInfo = new DashTenantAccessHistory
+                    {
+                        AcsAccessDate = Util.NullDateTimeToMin(oReader["AcsAccessDate"]),
+                        AcsUserName = Util.NullStringToEmpty(oReader["AcsUserName"]),
+                        AcsUserLastName = Util.NullStringToEmpty(oReader["AcsUserLastName"]),
+                        TenantID = Util.NullNumberToZero(oReader["TenantID"]),
+                        TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
+                        AcsEventName = Util.NullStringToEmpty(oReader["AcsEventName"]),
+                        AcsEventAuthorized = Util.NullStringToEmpty(oReader["AcsEventAuthorized"]),
+                        AccessCount = Util.NullNumberToZero(oReader["AccessCount"])
+                    };
+                    accessList.Add(accessInfo);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return accessList;
+        }
+
 
     }
 }

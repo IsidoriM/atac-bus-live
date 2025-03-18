@@ -1,16 +1,14 @@
-﻿using System;
-using System.Web;
+﻿using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML.Dashboard;
+using Landscape.DB.DML.Dashboard.Request;
+using Landscape.LogController;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
-using System.Data.SqlClient;
-using System.Collections.Generic;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
-using Landscape.LogController;
-using Landscape.DB.DML.Dashboard;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -125,7 +123,7 @@ namespace Landscape.ProcessService.Controllers
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
                 DashboardStatsCountInfo result = dashboard_BLL.DashCountInfoForDashboardGet(UserID);
-               
+
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -199,6 +197,45 @@ namespace Landscape.ProcessService.Controllers
             catch (Exception ex)
             {
                 Log.WriteError("ERROR Dashboard.DashDeviceCountByTenantGet: " + ex.Message, "DashDeviceCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
+        [HttpPost, Route("DashTenantAccessHistoryGet")]
+        public HttpResponseMessage DashTenantAccessHistoryGet([FromBody] DashTenantAccessHistoryRequestWithUser request)
+        {
+            try
+            {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
+
+                List<DashTenantAccessHistory> accessHistory = dashboard_BLL.DashTenantAccessHistoryGet(
+                    request.UserID,
+                    request.Param.TenantID,
+                    request.Param.StartDate,
+                    request.Param.EndDate
+                );
+
+                return Request.CreateResponse(HttpStatusCode.OK, accessHistory);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL Dashboard.DashTenantAccessHistoryGet: " + ex.Message, "DashTenantAccessHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR Dashboard.DashTenantAccessHistoryGet: " + ex.Message, "DashTenantAccessHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
 
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));

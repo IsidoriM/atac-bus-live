@@ -136,6 +136,40 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader DashTenantAccessHistoryGet(int userId, int tenantId, DateTime? startDate, DateTime? endDate)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "DashTenantAccessHistoryGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = tenantId;
+
+                if (startDate.HasValue)
+                    oComm.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = startDate.Value;
+                else
+                    oComm.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = DBNull.Value;
+
+                if (endDate.HasValue)
+                    oComm.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = endDate.Value;
+                else
+                    oComm.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = DBNull.Value;
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
     }
 }

@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
-
+using Landscape.DB.DML.Dashboard.Request;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using Landscape.Server;
 using CallingClasses;
 using DocumentFormat.OpenXml.Drawing.Charts;
+
 
 namespace Landscape.Bridge.Controllers
 {
@@ -71,6 +72,24 @@ namespace Landscape.Bridge.Controllers
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashDeviceCountByTenantGet/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [HttpPost, Route("DashTenantAccessHistoryGet")]
+        public HttpResponseMessage DashTenantAccessHistoryGet(DashTenantAccessHistoryRequest param)
+        {
+            DashTenantAccessHistoryRequestWithUser request = new DashTenantAccessHistoryRequestWithUser()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<DashTenantAccessHistoryRequestWithUser>(request);
+
+            string command = core.getUrl("Dashboard/DashTenantAccessHistoryGet");
+
+            return bridge.CallPost(command, parameter);
+            
         }
     }
 }
