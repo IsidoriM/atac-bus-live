@@ -279,9 +279,9 @@
     <Compile Include="DML\AlarmsCommand_DML.cs" />
     <Compile Include="DML\DashboardStatsBase_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsAcsUser_DML.cs" />
-    <Compile Include="DML\Dashboard\DashboardStatsCountInfo.cs" />
+    <Compile Include="DML\Dashboard\DashboardStatsCountInfo_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsSite_DML.cs" />
-    <Compile Include="DML\Dashboard\DashboardStatsUserLoginHistory.cs" />
+    <Compile Include="DML\Dashboard\DashboardStatsUserLoginHistory_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsUsersTenant_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsWithTenantBase.cs" />
     <Compile Include="DML\Dashboard\DashDeviceCountByTenant_DML.cs" />
