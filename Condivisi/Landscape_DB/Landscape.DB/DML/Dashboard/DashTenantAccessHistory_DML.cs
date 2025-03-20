@@ -15,6 +15,8 @@ namespace Landscape.DB.DML.Dashboard
         private string _AcsEventName;
         private string _AcsEventAuthorized;
         private int _AccessCount;
+        private int _AcsAccessID;
+        private int _TotalAccessCount;
         #endregion
 
         #region Properties
@@ -53,6 +55,18 @@ namespace Landscape.DB.DML.Dashboard
         {
             get { return _AccessCount; }
             set { _AccessCount = value; }
+        }
+
+        public int AcsAccessID
+        {
+            get { return _AcsAccessID; }
+            set { _AcsAccessID = value; }
+        }
+
+        public int TotalAccessCount
+        {
+            get { return _TotalAccessCount; }
+            set { _TotalAccessCount = value; }
         }
         #endregion
     }

@@ -241,7 +241,9 @@ namespace Landscape.DB.BLL
                         TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
                         AcsEventName = Util.NullStringToEmpty(oReader["AcsEventName"]),
                         AcsEventAuthorized = Util.NullStringToEmpty(oReader["AcsEventAuthorized"]),
-                        AccessCount = Util.NullNumberToZero(oReader["AccessCount"])
+                        AccessCount = Util.NullNumberToZero(oReader["AccessCount"]),
+                        AcsAccessID = Util.NullNumberToZero(oReader["AcsAccessID"]),
+                        TotalAccessCount = Util.NullNumberToZero(oReader["TotalAccessCount"])
                     };
                     accessList.Add(accessInfo);
                 }
