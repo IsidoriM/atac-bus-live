@@ -51,7 +51,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader DashSiteAndSubByTenantGet(int TenantID)
+        public SqlDataReader DashSiteAndSubByTenantGet(int UserID, int TenantID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -61,6 +61,8 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "DashSiteAndSubByTenantGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oReader = oComm.ExecuteReader();
                 return oReader;

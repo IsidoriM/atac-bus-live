@@ -43,7 +43,8 @@ namespace Landscape.Bridge.Controllers
         [HttpGet, Route("DashSiteAndSubByTenantGet/{TenantID}")]
         public HttpResponseMessage DashSiteAndSubByTenantGetAsync(int TenantID)
         {
-            string command = core.getUrl($"Dashboard/DashSiteAndSubByTenantGet/{TenantID.ToString()}");
+            int UserID = Global.GetCurrentUserID(this);
+            string command = core.getUrl($"Dashboard/DashSiteAndSubByTenantGet/{UserID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
         }
 

@@ -56,7 +56,7 @@ namespace Landscape.Web
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            ImportEnable = (bool)Application["ImportEnable"];
+            ImportEnable = bool.Parse(Application["ImportEnable"].ToString());
             if (
                 Request.QueryString["format"] == null ||
                 Session["VARS"] == null)

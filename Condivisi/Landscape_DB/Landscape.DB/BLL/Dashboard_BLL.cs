@@ -85,14 +85,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<DashboardStatsSite> DashSiteAndSubByTenantGet(int TenantID)
+        public List<DashboardStatsSite> DashSiteAndSubByTenantGet(int UserID, int TenantID)
         {
             List<DashboardStatsSite> Lista = new List<DashboardStatsSite>();
             SqlDataReader oReader;
 
             try
             {
-                oReader = ItemDAL.DashSiteAndSubByTenantGet(TenantID);
+                oReader = ItemDAL.DashSiteAndSubByTenantGet(UserID, TenantID);
                 while (oReader.Read())
                 {
                     DashboardStatsSite item = new DashboardStatsSite

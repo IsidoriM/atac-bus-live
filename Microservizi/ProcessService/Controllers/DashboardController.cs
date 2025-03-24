@@ -83,15 +83,15 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("DashSiteAndSubByTenantGet/{TenantID}")]
-        public HttpResponseMessage DashSiteAndSubByTenantGet(int TenantID)
+        [HttpGet, Route("DashSiteAndSubByTenantGet/{UserID}/{TenantID}")]
+        public HttpResponseMessage DashSiteAndSubByTenantGet(int UserID, int TenantID)
         {
             try
             {
                 List<DashboardStatsSite> result;
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
 
-                result = dashboard_BLL.DashSiteAndSubByTenantGet(TenantID);
+                result = dashboard_BLL.DashSiteAndSubByTenantGet(UserID, TenantID);
                 dashboard_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
