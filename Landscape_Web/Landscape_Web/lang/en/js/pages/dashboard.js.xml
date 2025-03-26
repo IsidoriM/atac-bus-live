@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>dashboard.js</FileName>
+	
+	<Groups>
+		
+		<!-- TIME LABELS-->
+		<LangGroup>
+			<Name>TIME</Name>
+			<Labels>
+				<LangLabel>
+					<Name>HOUR</Name>
+					<Text>Hour</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DAY</Name>
+					<Text>Day</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WEEK</Name>
+					<Text>Week</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MONTH</Name>
+					<Text>Month</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>YEAR</Name>
+					<Text>Year</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		
+		<!-- MESSAGGI D'AVVISO  -->
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>WRONG_START_DATE</Name>
+					<Text>Invalid start date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WRONG_END_DATE</Name>
+					<Text>Invalid end date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>COUNT</Name>
+					<Text>Devices found</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>IMPROVE_SEARCH</Name>
+					<Text>Refine search</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+ 
+		
+	</Groups>
+
+</LangFile>

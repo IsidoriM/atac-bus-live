@@ -249,6 +249,8 @@
     <Content Include="ConfigNotice.aspx" />
     <Content Include="ConfigNoticeGroup.aspx" />
     <Content Include="ConfigNoticeLevel.aspx" />
+    <Content Include="css\dashboard.css" />
+    <Content Include="Dashboard.aspx" />
     <Content Include="ConfigNoticeState.aspx" />
     <Content Include="ConfigNoticeTempl.aspx" />
     <Content Include="ConfigNoticeTime.aspx" />
@@ -400,6 +402,23 @@
     <Content Include="Gruntfile.js" />
     <Content Include="img\acs-import.png" />
     <Content Include="img\card-reader.png" />
+    <Content Include="img\dashboard\access_door.png" />
+    <Content Include="img\dashboard\access_door_white.png" />
+    <Content Include="img\dashboard\access_door_white4.png" />
+    <Content Include="img\dashboard\access_ko.png" />
+    <Content Include="img\dashboard\access_ok.png" />
+    <Content Include="img\dashboard\cabina_white.png" />
+    <Content Include="img\dashboard\device_white.png" />
+    <Content Include="img\dashboard\mappa_black.png" />
+    <Content Include="img\dashboard\device-meccatron.png" />
+    <Content Include="img\dashboard\new.png" />
+    <Content Include="img\dashboard\new0.png" />
+    <Content Include="img\dashboard\new2.png" />
+    <Content Include="img\dashboard\new5.png" />
+    <Content Include="img\dashboard\persons_white.png" />
+    <Content Include="img\dashboard\site_white.png" />
+    <Content Include="img\dashboard\users_4.png" />
+    <Content Include="img\dashboard\ut_white.png" />
     <Content Include="img\icon_disconnected.png" />
     <Content Include="img\ko.png" />
     <Content Include="img\logo_enel.png" />
@@ -418,6 +437,7 @@
     <Content Include="js\pages\configAlarmCommands.js" />
     <Content Include="js\pages\configNoticeTime.js" />
     <Content Include="js\pages\configNoticeGroup.js" />
+    <Content Include="js\pages\dashboard.js" />
     <Content Include="lang\en\AccessControlArea.aspx.xml" />
     <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\en\AccessControlAssignment.aspx.xml" />
@@ -430,6 +450,7 @@
     <Content Include="lang\en\ConfigNoticeTime.aspx.xml" />
     <Content Include="lang\en\ConfigNotifyMenu.xml" />
     <Content Include="lang\en\controls\cameraViewMini.html.xml" />
+    <Content Include="lang\en\Dashboard.aspx.xml" />
     <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAreaLog.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
@@ -440,6 +461,7 @@
     <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
+    <Content Include="lang\en\js\pages\dashboard.js.xml" />
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
     <Content Include="lang\it\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\it\AccessControlAssignment.aspx.xml" />
@@ -459,6 +481,8 @@
     <Content Include="lang\it\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\it\ConfigNotifyMenu.xml" />
     <Content Include="lang\it\js\pages\ConfigNoticeTime.js.xml" />
+    <Content Include="lang\it\Dashboard.aspx.xml" />
+    <Content Include="lang\it\js\pages\dashboard.js.xml" />
     <Content Include="libs\AForge.dll" />
     <Content Include="libs\AForge.Imaging.dll" />
     <Content Include="Logout.aspx" />
@@ -1371,6 +1395,13 @@
     </Compile>
     <Compile Include="ConfigNoticeLevel.aspx.designer.cs">
       <DependentUpon>ConfigNoticeLevel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="ConfigNoticeState.aspx.cs">
       <DependentUpon>ConfigNoticeState.aspx</DependentUpon>

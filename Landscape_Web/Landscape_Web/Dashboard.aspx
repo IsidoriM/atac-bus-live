@@ -1,0 +1,397 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Main.Master" AutoEventWireup="True" CodeBehind="Dashboard.aspx.cs" Inherits="Landscape.Web.Dashboard" %>
+
+<%@ Register Src="~/controls/NavMenu.ascx" TagPrefix="uc1" TagName="NavMenu" %>
+
+
+
+<asp:Content ID="Content1" ContentPlaceHolderID="LeftPanel" runat="server">
+    <section id="sidebar-menu" class="sidebar">
+        <!-- Sidebar user panel -->
+        <!-- Logo -->
+        <a href="./" class="logo">
+            <!-- mini logo for sidebar mini 50x50 pixels -->
+            <span class="logo-mini"></span>
+            <!-- logo for regular state and mobile devices -->
+            <span class="logo-lg"></span>
+            <img src="img/LandscapeLogo.png" />
+        </a>
+
+        <ul id="tblLeft" class="sidebar-menu" data-widget="tree">
+        </ul>
+    </section>
+
+</asp:Content>
+
+
+<asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
+
+    <div class="pageCentral" id="pageCentral">
+        <br />
+
+        <!-- Contatore TOTALITARIO -->
+        <div class="countsItems">
+            <!-- Unità Territoriali gestite -->
+            <div class="column">
+                <img src="img/dashboard/ut_white.png" id="imgUT" style="width: 50%;" />
+
+                <div class="counterIcon">
+                    <span class="circle-text" id="tot-ut"></span>
+                </div>
+                <h3 class="mb-0">§§COUNTERS_LABELS/UNIT_TITLE</h3>
+                <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/UNIT_DES</p>
+            </div>
+
+            <!-- Siti gestiti -->
+            <div class="column">
+                <img src="img/dashboard/site_white.png" id="imgCabina" style="width: 50%;" />
+
+                <div class="counterIcon">
+                    <span class="circle-text" id="tot-site"></span>
+                </div>
+                <h3 class="mb-0">§§COUNTERS_LABELS/SITE_TITLE</h3>
+                <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/SITE_DES</p>
+            </div>
+
+            <!-- Dispositivi assegnati -->
+            <div class="column">
+                <img src="img/dashboard/device_white.png" id="imgDevic0e" style="width: 50%; transform: scale(1.4);" />
+
+                <div class="counterIcon">
+                    <span class="circle-text" id="tot-device"></span>
+                </div>
+                <h3 class="mb-0">§§COUNTERS_LABELS/DEVICE_TITLE</h3>
+                <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/DEVICE_DES</p>
+            </div>
+
+            <!-- Persone assegnati -->
+            <div class="column">
+                <img src="img/dashboard/persons_white.png" id="imgPersons" style="width: 50%;" />
+
+                <div class="counterIcon">
+                    <span class="circle-text" id="tot-users"></span>
+                </div>
+                <h3 class="mb-0">§§COUNTERS_LABELS/PERSONS_TITLE</h3>
+                <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/PERSONS_DES</p>
+            </div>
+
+            <!-- Accessi eseguiti -->
+            <div class="column">
+                <img src="img/dashboard/access_door_white4.png" id="imgAccessTot" style="width: 50%; position: sticky; margin-right: 18px;" />
+
+                <div class="counterIcon">
+                    <div class="access-counter">
+
+                        <div id="period-count-access" class="partial-access-counter hidden-element">
+                            <i class="fa fa-info-circle fa-2x" id="tooltip-date" data-bs-toggle="tooltip" title="accessi relativi al periodo :"></i>
+                            <span class="circle-text" id="period-tot-access"></span>
+                        </div>
+
+                        <span class="circle-text" id="tot-access"></span>
+                    </div>
+                </div>
+                <h3 class="mb-0">§§COUNTERS_LABELS/ACCESS_TITLE</h3>
+                <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/ACCESS_DES</p>
+            </div>
+
+        </div>
+
+
+        <!-- Sezione generatrice Unità -->
+        <div id="openDetail">
+
+            <h2 style="justify-self: center;">§§PAGE_LABELS/UNIT </h2>
+            <br />
+            <div id="data-ut-unavailable" style="display: none; position: absolute;">
+                <h2 id="ut-unavailable"></h2>
+            </div>
+
+            <!-- Blocchi GU generati dinamicamente -->
+            <div id="containerTU" class="grid-container">
+            </div>
+
+            <!-- Dettaglio GU selezionati -->
+            <div id="detailsTU" class="details-section" hidden="hidden">
+
+                <!-- Spinner -->
+                <div class="overlay" id="overlay" hidden="hidden"></div>
+                <div class="loading-spinner" id="loadingSpinner" hidden="hidden"></div>
+
+                <div class="details-block-name" style="display: flex; justify-content: center; align-items: baseline;">
+                    <h4 id="chartNameGU1"></h4>
+                </div>
+
+                <br />
+
+                <!-- RIGA 1 Dettaglio -->
+                <div class="row-detail">
+
+                    <!-- Sezione Siti -->
+                    <div class="details-block card zoom" style="transform-origin: left;">
+
+                        <div class="column-partial">
+                            <img src="img/dashboard/site_white.png" id="imgCabina-partial" style="width: 50%;" />
+
+                            <div class="counterIcon">
+                                <span class="circle-text site-count" id="partial-site"></span>
+                            </div>
+                        </div>
+                        <h2 class="mb-0">Siti</h2>
+
+                        <div class="text-body-partial" id="chartSitiGU1"></div>
+
+                        <div id="data-site-unavailable" style="display: none; position: absolute; top: 50%;">
+                            <h2 id="site-unavailable"></h2>
+                        </div>
+
+                        <div id="site-graph-card" style="display: inline-flex; width: 100%">
+                            <div class="container-canv">
+                                <canvas id="sitesCake"></canvas>
+                            </div>
+                            <div class="box">
+                                <div>
+                                    <h3>§§PAGE_LABELS/GRAPH_DES</h3>
+                                </div>
+                                <div class="card-new">
+                                    <ul class="graph-site-list">
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-container">
+                            <a href="ConfigSite.aspx" class="button-link">§§PAGE_LABELS/SITES_LINK
+                                <span class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
+                                        <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Sezione Dispositivi -->
+                    <div class="details-block card zoom" style="transform-origin: right;">
+
+                        <div class="column-partial">
+                            <img src="img/dashboard/device_white.png" id="imgDevice" style="width: 50%; transform: scale(1.6);" />
+
+                            <div class="counterIcon">
+                                <span class="circle-text device-count" id="partial-device"></span>
+                            </div>
+                        </div>
+                        <h2 class="mb-0">Dispositivi</h2>
+
+                        <div class="text-body-partial" id="chartDispositiviGU1"></div>
+
+                        <div id="data-device-unavailable" style="display: none; position: absolute; top: 50%;">
+                            <h2 id="device-unavailable"></h2>
+                        </div>
+
+
+                        <div id="device-graph-card" style="display: inline-flex; width: 100%">
+                            <div class="container-canv">
+                                <canvas id="barDeviceChart"></canvas>
+                            </div>
+                            <div class="box">
+                                <div>
+                                    <h3>§§PAGE_LABELS/GRAPH_DES</h3>
+                                </div>
+                                <div class="card-new">
+                                    <ul class="graph-device-list">
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="button-container">
+                            <a href="ConfigDevice.aspx" class="button-link">§§PAGE_LABELS/DEVICE_LINK
+                                <span class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
+                                        <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGA 2 Dettaglio -->
+                <div class="row-detail">
+
+                    <!-- Sezione Utenti -->
+                    <div class="details-block card zoom" style="transform-origin: left;">
+                        <div class="column-partial">
+                            <img src="img/dashboard/persons_white.png" id="imgUsers-partial" style="width: 50%;" />
+
+                            <div class="counterIcon">
+                                <span class="circle-text users-count" id="partial-persons"></span>
+                            </div>
+                        </div>
+                        <h2 class="mb-0">§§COUNTERS_LABELS/UNIT_TITLE</h2>
+
+                        <div class="text-body-partial" id="chartUserGU1"></div>
+
+                        <div id="data-persons-unavailable" style="display: none; position: absolute; top: 50%;">
+                            <h2 id="persons-unavailable"></h2>
+                        </div>
+
+                        <div id="persons-graph-card" class="container-graph-table">
+                            <div class="container-canv" style="width: 80%;">
+                                <canvas id="doughnutPersons"></canvas>
+                            </div>
+                        </div>
+
+
+                        <div class="button-container">
+                            <a href="ConfigUser.aspx" class="button-link">§§PAGE_LABELS/PERSONS_LINK
+                                <span class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
+                                        <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sezione Accessi Temporali   -->
+                    <div class="details-block card zoom" style="transform-origin: right;">
+
+                        <div class="access-counts">
+                            <div class="column-partial">
+                                <img src="img/dashboard/access_door_white4.png" id="imgUsers-partial2" style="width: 50%;" />
+
+                                <div class="counterIcon">
+                                    <span class="circle-text access-count" id="partial-access"></span>
+                                </div>
+                            </div>
+                            <div class="column-partial" style="transform: scale(0.6)">
+                                <span class="circle-text">(</span>
+                                <img src="img/dashboard/access_ok.png" alt="Icona Accessi OK" style="width: 50%;" />
+
+                                <!-- Contatore Accessi OK -->
+                                <div>
+                                    <div class="counterIcon">
+                                        <span class="circle-text access-ok-count" id="partial-ok-access"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Contatore Accessi Negati -->
+                                <img src="img/dashboard/access_ko.png" alt="Icona Accessi Negati" style="width: 50%;" />
+
+                                <div>
+                                    <div class="counterIcon">
+                                        <span class="circle-text access-denied-count" id="partial-ko-access"></span>
+                                    </div>
+                                </div>
+                                <span class="circle-text">)</span>
+                            </div>
+                        </div>
+
+                        <!-- Titolo della sezione -->
+                        <h2 class="mb-0">Accessi</h2>
+                        <div class="text-body-partial" id="chartAccessiGU1"></div>
+
+                        <div id="data-access-unavailable" style="display: none; position: absolute; top: 50%;">
+                            <h2 id="access-unavailable"></h2>
+                        </div>
+
+                        <div>
+
+                            <div id="access-graph-card" class="container-graph-table" style="display: flex; width: 100%;">
+
+                                <div class="container-canv" style="flex-direction: column">
+
+                                    <div class="singleContainer">
+                                        <canvas id="seriesAccess"></canvas>
+                                    </div>
+
+                                </div>
+
+                                <div class="box">
+                                    <div>
+                                        <h3>§§PAGE_LABELS/GRAPH_DES</h3>
+                                    </div>
+                                    <div class="card-new">
+                                        <ul class="graph-access-list">
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="access-footer-graph">
+                            <div class="date-filter time-container">
+                                <div class="formLabel" style="padding: 5px;">
+                                    §§PAGE_LABELS/ACCESS_START<br />
+                                    <input type="text" id="txtDtStart" class="formInput" style="width: 6.5vw" />
+                                    <input type="button" id="btnDtStart" class="formButtonDate" value=">>" />
+                                </div>
+                                <div class="formLabel" style="padding: 5px;">
+                                    §§PAGE_LABELS/ACCESS_END<br />
+                                    <input type="text" id="txtDtEnd" class="formInput" style="width: 6.5vw" />
+                                    <input type="button" id="btnDtEnd" class="formButtonDate" value=">>" />
+                                </div>
+                            </div>
+                            <div class="button-container">
+
+                                <a href="AccessControlLog.aspx" class="button-link">§§PAGE_LABELS/ACCESS_LINK
+                                    <span class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
+                                            <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Sezione info utente loggato -->
+        <div id="container">
+            <br />
+            <!-- Container per elementi -->
+            <div class="container-log">
+                <div class="box zoom" style="transform-origin: left;">
+                    <div>
+                        <h3>§§PAGE_LABELS/GRAPH_LOG</h3>
+                    </div>
+                    <div class="card-new">
+                        <ul class="log-access">
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <br />
+    </div>
+    
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        initPage();
+    });
+
+</script>
+
+</asp:Content>
+
+<asp:Content ID="Content4" ContentPlaceHolderID="ContentAlarms" runat="server" Visible="false">
+</asp:Content>

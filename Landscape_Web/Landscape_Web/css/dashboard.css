@@ -1,0 +1,743 @@
+﻿/* CLASSI */
+
+.pageCentral {
+    height: inherit;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+
+/* Link */
+
+/* Contenitore del bottone */
+.button-container {
+    margin-top: 35px;
+    align-self: flex-end;
+    justify-self: flex-end;
+}
+
+/* Stile del bottone */
+.button-link {
+    display: inline-flex;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 19px;
+    transition: background-color 0.3s ease;
+}
+
+    .button-link:hover {
+        background-color: #333333;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .button-link .icon {
+        display: inline-flex;
+        margin-left: 8px;
+        font-size: 16px;
+        color: #ffffff;
+        flex-wrap: wrap;
+        align-content: space-between;
+    }
+
+/* ScrollBar */
+::-webkit-scrollbar {
+    width: 17px;
+    background-color: #f0f0f0;
+}
+
+/* Stile del "thumb" (la parte che si muove) */
+::-webkit-scrollbar-thumb {
+    background-color: #888; /* Colore del "thumb" */
+    border-radius: 10px; /* Arrotondamento */
+    border: 2px solid #f0f0f0; /* Spazio tra il "thumb" e il bordo */
+}
+
+    /* Stile al passaggio del mouse sul "thumb" */
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: #555; /* Cambia colore quando ci passi sopra */
+    }
+/* Stile per Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f0f0f0;
+}
+
+.access-counts {
+    display: flex;
+    gap: 25px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+.countsItems {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid;
+    border-radius: 6px;
+    margin: 20px 20px;
+}
+
+
+.column {
+    text-align: center;
+    flex: 1;
+    max-width: 150px;
+}
+
+.column-partial {
+    text-align: center;
+    max-width: 125px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom:15px;
+}
+
+.text-body-secondary {
+    font-size: large;
+    inline-size: max-content;
+    place-self: center;
+}
+
+.text-body-partial {
+    font-size: large;
+    inline-size: max-content;
+    margin-top: 15px;
+}
+
+.counterIcon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px;
+}
+
+.circle {
+    width: 80px;
+    height: 80px;
+    background-color: #ccc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto 10px;
+}
+
+.circle-text {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #ccc; /*  #000; */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+.li-graph-details {
+    display: flex;
+    align-items: baseline !important;
+    margin-bottom: 10px;
+}
+
+.span-graph-details {
+    display: grid;
+    width: max-content;
+    flex: 1;
+}
+
+.strong-graph-title {
+    width: 100%;
+    text-align: left;
+    color: white;
+}
+
+.site-details-graph {
+    width: 100%;
+    text-align: start;
+}
+
+.device-details-graph-ac {
+    width: 45%;
+    text-align: start;
+}
+
+.device-details-graph-in {
+    width: 50%;
+    text-align: start;
+}
+.row-access-details {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+}
+
+.round-details {
+    min-width: 1rem;
+    min-height: 1rem;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+    .site-details span {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+.graph-site-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid;
+    padding-bottom: 10px;
+    font-size: large;
+}
+
+.graph-device-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid;
+    padding-bottom: 10px;
+    font-size: large;
+}
+
+.span-access-title {
+    font-size: x-large;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.div-count-icon-access {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.ul-div-access-graph {
+    margin-bottom: 5px;
+    border-bottom: 1px solid white;
+    padding-bottom: 12px;
+}
+
+.access-counter {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hidden-element {
+    width: 0px;
+    visibility: hidden !important;
+}
+
+.partial-access-counter {
+    display: flex;
+    gap: 7px;
+    font-weight: 500;
+    align-items: self-start;
+}
+
+.circle-mini {
+    width: 50px;
+    height: 50px;
+    background-color: #ccc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto 10px;
+}
+
+.circle-text-mini {
+    font-size: large;
+    font-weight: bold;
+    color: #ccc; /*  #000; */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+.mb-0 {
+    margin-bottom: 0 !important;
+    margin-top: 0px;
+}
+
+.containerTU span, p, h4, div {
+    color: #b8c7ce;
+}
+
+/* Container per due grafici */
+.container-2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Container per un singolo elemento */
+.container-log {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    /* justify-content: flex-start; */
+    /* justify-content: center; */
+    justify-items: center;
+    height: 500px;
+    width: 30%;
+}
+
+.container-canv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    /* justify-content: flex-start; */
+    /* justify-content: center; */
+    justify-items: center;
+    height: 500px;
+    width: 60%;
+}
+
+/* Container per tre elementi */
+.container-3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.box {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    /*     background-color: #f8f9fa;*/
+    border-radius: 10px;
+    border: 4px groove #ccc; /*  1px solid #ccc; */
+}
+
+.box-resize {
+    flex: 0;
+    width: 10%;
+}
+
+.box-link {
+    width: 25%;
+    border: 1px groove #ccc;
+    height: 25px;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+    float: right;
+    background-color: #ccc;
+}
+
+.container-resize {
+    width: 90%;
+}
+
+
+.row-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 10px;
+}
+
+
+.date-filter {
+    display: flex;
+    align-self: flex-start;
+}
+
+.details-block {
+    transition: transform 0.4s ease-in-out !important;
+    position: relative !important; /* Necessario per posizionare il bottone relativo al contenitore -- OLD => relative*/
+    flex: 1 1 calc(50% - 10px); /* Mantiene il layout attuale */
+    box-sizing: border-box;
+    border: 1px solid;
+    padding: 10px;
+    min-width: 200px;
+    min-height: 400px;
+}
+
+.details-block-name {
+    padding-bottom: 15px;
+    font-size-adjust: 1.1;
+}
+
+.details-block.card {
+    padding: 20px;
+    flex: 1 1 calc(50% - 10px); /* Divide dinamicamente in due */
+    transition: flex-basis 0.3s ease; /* Transizione fluida nei cambi di dimensione */
+}
+
+@media (max-width: 768px) {
+    .details-block {
+        flex: 1 1 100%; /* Su schermi più piccoli, occupa l'intera riga */
+    }
+}
+.access-footer-graph {
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-container {
+    position: static; /* Posizionamento assoluto rispetto a .details-block */
+    bottom: 15px; /* Posizionamento dal fondo */
+    right: 15px; /* Posizionamento dalla destra */
+}
+
+.time-container {
+    position: static; /* Posizionamento assoluto rispetto a .details-block */
+    bottom: 15px; /* Posizionamento dal fondo */
+    left: 30px; /* Posizionamento dalla sx */
+}
+
+/* SPINNER */
+#containerTU {
+    display: flex;
+    flex-wrap: wrap; /* Permette di avvolgere i blocchi su righe multiple */
+    gap: 10px; /* Spaziatura uniforme tra i blocchi */
+}
+
+#detailsTU {
+    max-height: 0;
+    /* Nasconde il contenuto durante la transizione */
+    overflow: visible; /* Nasconde i contenuti durante la chiusura */
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out; /* Effetto di scorrimento fluido */
+    padding: 0; /* Inizialmente senza padding */
+    position: relative; /* Necessario per posizionare overlay */
+    margin-bottom: 50px;
+}
+
+    #detailsTU.show {
+        max-height: 100%; /* Altezza massima desiderata per il contenuto */
+        padding: 10px; /* Ripristina il padding durante l'apertura */
+    }
+
+    /* Stato chiuso per detailsTU */
+    #detailsTU.details-closed {
+        transition: max-height 0.5s ease, padding 0.3s ease;
+        max-height: 0;
+        padding: 0;
+        overflow: hidden; /* Evita che il contenuto strabordi */
+    }
+
+    /* Stato aperto per detailsTU */
+    #detailsTU.details-open {
+        transition: max-height 0.5s ease, padding 0.3s ease;
+        max-height: 1000px; /* Un valore massimo sufficiente */
+        padding: 10px;
+    }
+#openDetail {
+    border: 1px solid;
+    margin: 20px;
+}
+
+
+.loading-spinner {
+    width: 150px;
+    height: 150px;
+    border: 30px solid transparent;
+    border-top: 30px solid #ccc; /* Colore dello spinner */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: absolute; /* Centrato sopra il filtro */
+    top: 47%;
+    left: 47%;
+    transform: translate(-44%, -47%);
+    z-index: 2;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Grigio trasparente */
+    z-index: 1;
+}
+
+    .overlay.active {
+        display: block;
+    }
+
+    .overlay[hidden],
+    .loading-spinner[hidden] {
+        display: none;
+    }
+/* END SPINNER */
+
+.card {
+    background: #4d535d;
+    /* border-radius: .1rem; */
+    border-color: white;
+    box-shadow: 0 1px 20px rgba(0, 0, 0, .1), 0 1px 20px rgba(0, 0, 0, .1);
+}
+
+.title-card-count {
+    display: flex;
+    justify-content: space-between;
+}
+
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+/* Ultima riga (allineamento a sinistra per righe incomplete) */
+.group-container {
+    display: flex;
+    flex-wrap: wrap; /* Disposizione su più righe */
+    justify-content: flex-start; /* Blocchi allineati a sinistra */
+    gap: 10px;
+}
+
+.group-header {
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.block-container {
+    border: 1px solid #ccc;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #252A31 !important; /* Gradient per un effetto di illuminazione darkred */
+    /* box-shadow: 0 1px 6px rgba(0, 0, 0, .6), 0 1px 20px rgba(0, 0, 0, .6); */
+}
+/* Blocchi */
+.block-container, .block-container-disabled {
+    flex: 0 1 calc(100% / 13 - 10px); /* Larghezza uniforme (12 per riga) */
+    height: 80px; /* Altezza fissa  rapporto 1.5 ottimale */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #2c2c2c;
+    border: 2px groove #ccc !important;
+    padding: 14px;
+    transition: transform 0.6s ease, border-radius 0.6s ease;
+    cursor: pointer;
+    border-radius: 1.50em;
+    box-sizing: border-box; /* Include padding e bordo nelle dimensioni */
+}
+
+.block-container-disabled {
+    background: #444; /* Colore per indicare disabilitazione */
+    opacity: 0.6; /* Effetto visivo di disabilitazione */
+    cursor: not-allowed; /* Modifica il cursore */
+}
+
+.block-area {
+    border: 2px solid #7b7f83 !important;
+}
+
+/* getire classe removeClass addCLass cambia nome */
+.block-container:hover {
+    border-radius: 1.75em;
+    transform: scale(1.2); /* Scala il div al 120% quando ci passi sopra */
+    position: relative; /* Crea un nuovo stacking context */
+    z-index: 10;
+}
+
+.block-container.active {
+    border: 6px solid #ffffff !important;
+}
+
+.block-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #b8c7ce;
+}
+
+.block-disabled {
+    cursor: not-allowed !important;
+    background-color: rgba(128, 128, 128, 0.5);
+}
+
+.block-counter {
+    margin-top: 10px;
+}
+
+
+
+.details-section {
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+    margin: 25px;
+}
+
+/* Nuova classe per la card con maggiore spazio */
+.card-new {
+    background: #4d535d;
+    border-color: white;
+    box-shadow: 0 1px 20px rgba(0, 0, 0, .1), 0 1px 20px rgba(0, 0, 0, .1);
+    max-height: 330px; /* Maggiore altezza per più spazio */
+    overflow-y: auto;
+    padding: 20px; /* Più spazio interno */
+    margin-top: 5%;
+    border-radius: .1rem;
+}
+
+/* Stile migliorato per la lista */
+/* Stili condivisi tra log-access e log-join */
+.log-access, .log-join {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .log-access li, .log-join li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .log-access .icon, .log-join .icon {
+        width: 18px; /* Dimensioni del pallino */
+        height: 16px;
+        background-color: rgba(54, 162, 235, 0.7);
+        border-radius: 50%; /* Forma circolare */
+        margin-right: 5px; /* Spazio tra il pallino e il testo */
+    }
+
+    .log-access .date, .log-join .date {
+        color: white;
+        font-size: 16px; /* Dimensione testo */
+        font-family: Arial, sans-serif;
+    }
+
+    .log-access .date {
+        width: 25%; /* La data occupa il 30% dello spazio disponibile */
+        white-space: nowrap; /* Impedisce che il testo vada a capo */
+        text-align: center;
+    }
+
+
+    .log-access .time {
+        width: 15%; /* L'ora occupa il 15% */
+        white-space: nowrap;
+        text-align: left;
+    }
+
+    .log-access .divider {
+        width: 5%; /* Trattino al centro */
+        text-align: center;
+    }
+
+    .log-access .ip-address {
+        width: 65%; /* Indirizzo IP */
+        text-align: left;
+    }
+
+
+.graph-user-list {
+    list-style: none; /* Rimuove lo stile predefinito */
+    padding: 0;
+}
+
+    .graph-user-list .list-item {
+        position: relative;
+        padding-left: 20px;
+        margin: 5px 0;
+    }
+
+        .graph-user-list .list-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background-color: green; /* Pallino verde */
+            border-radius: 50%; /* Forma circolare */
+        }
+
+
+/* OBJ */
+
+canvas {
+    transform-origin: top left; /* Origine in alto a sinistra */
+    height: 100%;
+    width: 100%;
+    box-shadow: 3px 6px 6px 7px rgba(0, 0, 0, 0.1);
+    padding: 5px;
+}
+
+h3, h2 {
+    color: white !important;
+}
+
+/* ID */
+
+#container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Spaziatura tra i diversi container */
+}
+
+/* Stili specifici per i grafici */
+#graficoContainer, #linearContainer {
+    width: 50%;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+    #linearContainer input {
+        margin: 10px;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        width: 80%;
+    }
+
+#provaLinear {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    margin: auto;
+}
+
+.singleContainer {
+    text-align: center;
+    width: 100%;
+    height: 450px;
+    padding: 5px;
+    background-color: transparent;
+    border-radius: 15px;
+    /* box-shadow: 5px 6px 6px 7px rgba(0, 0, 0, 0.1);*/
+}
