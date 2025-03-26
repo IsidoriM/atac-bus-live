@@ -79,6 +79,9 @@
             $.cookie("multicastStreaming", "<%=Application["EnableMulticastStreaming"].ToString()%>");
             $.cookie("psimMode", "<%=Application["PsimMode"].ToString()%>");
 
+            if (!$.cookie("zoomable"))
+                $.cookie("zoomable", "<%=Application["Zoomable"].ToString()%>");
+
             $.cookie("camWidthAttribID", "<%=Application["CamWidthAttribID"].ToString()%>");
             $.cookie("camHeightAttribID", "<%=Application["CamHeightAttribID"].ToString()%>");
             $.cookie("camPtzEnabledMultiAttribStateID", "<%=Application["CamPtzEnabledMultiAttribStateID"].ToString()%>");
@@ -101,6 +104,7 @@
 
             $.cookie("activeTenantID", "");
         }
+
     </script>
 
     <% #if DEBUG %>
@@ -186,6 +190,8 @@
     <script type="text/javascript" src="js/tooltipster.bundle.js?v=<%=Application["Version"].ToString()%>"></script>
     <%--RDD FullCalendar fork year view--%>
     <link rel="stylesheet" href="css/fullcalendar.css?v=<%=Application["Version"].ToString()%>" />
+        <link rel="stylesheet" href="css/dashboard.css?v=<%=Application["Version"].ToString()%>" />
+
     <%--<link rel="stylesheet" href="css/fullcalendar.print.css?v=<%=Application["Version"].ToString()%>" media="print"/>--%>
     <script type="text/javascript" src="js/moment-with-locales.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/fullcalendar_year/2.2/fullcalendar.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -371,6 +377,11 @@
                     </div>
                     <%} %>
                 </nav>
+           
+                <div id="zoomWidget" class="zoomWidget">
+                     <i class="fa fa-2x fa-search-plus"></i> 
+                </div>
+
             </header>
 
             <!-- Left side column. contains the logo and sidebar -->
@@ -381,11 +392,12 @@
                 </div>
             </aside>
             <!-- Content Wrapper. Contains page content -->
-            <div class="content-wrapper" <%if (isPageExt) {%> style="margin-left: 0 !important;"<%} %>>
+                        <div class="content-wrapper" <%if (isPageExt | isPageOnlyLeft) {%> style="margin-left: 0 !important;"<% } %>>
+
                 <!-- Content Header (Page header) -->
 
-                <!-- Main content -->
-                <section id="sectionContent" class="content background_gray_434A54">
+                <!-- Main content --> 
+                <section id="sectionContent" class="content background_gray_434A54" <%if ( isPageOnlyLeft) {%> style="right: 0px !important;"<%} %>>
                     <div id="tdMainContent" style="border-left: 0px solid #d5d3d3; border-right: 0px solid #d5d3d3; height: 100%">
                         <div id="tdContent" style="height: 100%; overflow: hidden; vertical-align: top;">
                             <asp:ContentPlaceHolder ID="Content" runat="server" />
@@ -408,19 +420,21 @@
             </div>
 
             <!-- Right Alarms and Event -->
-            <aside id="tdMainRight" class="control-sidebar control-sidebar-dark control-sidebar-open" style="height: 60% <%if (isPageExt) {%>; display:none <%} %>">
-                <div style="height: 100%">
-                    <asp:ContentPlaceHolder ID="ContentAlarms" runat="server" />
-                </div>
-            </aside>
+        <aside id="tdMainRight" class="control-sidebar control-sidebar-dark control-sidebar-open" 
+               style="<%= isPageExt  | isPageOnlyLeft ? "display:none;" : "height:60%;" %>">
+            <div style="height: 100%">
+                <asp:ContentPlaceHolder ID="ContentAlarms" runat="server" />
+            </div>
+        </aside>
+
 
             
            
             <!-- Add the sidebar's background. This div must be placed
                immediately after the control sidebar -->
-            <div class="control-sidebar-bg" <%if (isPageExt) {%> style="display:none" <%} %>></div>
+            <div class="control-sidebar-bg" <%if (isPageExt  | isPageOnlyLeft) {%> style="display:none" <%} %>></div>
         </div>
-        <%if (!isPageExt) {%>
+        <%if (!isPageExt | isPageOnlyLeft) {%>
         <footer id="idMainFooter" class="main-footer">
             <div class="pull-right hidden-xs">
                 <span id="divCurrentTime" style="font-size: 16px; float: right; font-weight: 100;"></span>
@@ -500,4 +514,125 @@
     </div>
 
 </body>
+    <script>
+        // ZOOM WIDGET
+
+        const widgetASPX = document.getElementById('zoomWidget');
+        let isDragging = false;
+        let offsetX, offsetY;
+
+        // Posizione iniziale (basso a destra)
+        let initialRight = 25; // Margine destro
+        let initialBottom = 40; // Margine inferiore
+        let isClicked = false; // Flag per indicare se è stato mosso dall'utente
+
+        let windowWidth = window.innerWidth;
+        let windowHeight = window.innerHeight;
+
+        widgetASPX.style.right = `${initialRight}px`;
+        widgetASPX.style.bottom = `${initialBottom}px`;
+        widgetASPX.style.left = 'auto';
+        widgetASPX.style.top = 'auto';
+
+        widgetASPX.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            //console.log("MAIN-MASTER  mousedown");
+            isClicked = true;
+            isDragging = true;
+            offsetX = e.clientX - widgetASPX.getBoundingClientRect().left;
+            offsetY = e.clientY - widgetASPX.getBoundingClientRect().top;
+            widgetASPX.style.cursor = 'grabbing';
+            isMovedByUser = true;
+        });
+
+        widgetASPX.addEventListener('click', function (e) {
+             //console.log("MAIN-MASTER  click");
+
+            if (!isDragging && isClicked) {
+                // Gestisci il click per abilitare/disabilitare lo zoom
+                _zoomable = !_zoomable;
+                $.cookie("zoomable", _zoomable ? "True" : "False");
+
+                toggleZoomableClass(_zoomable);
+                toggleWidgetClass(_zoomable);
+            }
+        });
+
+        document.addEventListener('mouseup', function () {
+            //console.log("MAIN-MASTER  mouseup");
+            isDragging = false;
+            widgetASPX.style.cursor = 'pointer';
+          
+        });
+
+
+        document.addEventListener('mousemove', function (e) {
+            //console.log("MAIN-MASTER  mousemove");
+            isClicked = false;
+            if (isDragging) {
+                e.preventDefault();
+
+                // Calcola nuove posizioni
+                let newLeft = e.clientX - offsetX;
+                let newTop = e.clientY - offsetY;
+
+                // Verifica i limiti della finestra
+                const widgetWidth = widgetASPX.offsetWidth;
+                const widgetHeight = widgetASPX.offsetHeight;
+
+                if (newLeft < 0) {
+                    newLeft = 0; // Limite sinistro
+                } else if (newLeft + widgetWidth > windowWidth) {
+                    newLeft = windowWidth - widgetWidth; // Limite destro
+                }
+
+                if (newTop < 0) {
+                    newTop = 0; // Limite superiore
+                } else if (newTop + widgetHeight > windowHeight) {
+                    newTop = windowHeight - widgetHeight; // Limite inferiore
+                }
+
+                // Applica le nuove posizioni
+                widgetASPX.style.left = `${newLeft}px`;
+                widgetASPX.style.top = `${newTop}px`;
+                widgetASPX.style.right = 'auto';
+                widgetASPX.style.bottom = 'auto';
+            }
+            isMovedByUser = false;
+        });
+ 
+        // Gestione del Resize
+        window.addEventListener('resize', function () {
+            const rect = widgetASPX.getBoundingClientRect();
+            const newWindowWidth = window.innerWidth;
+            const newWindowHeight = window.innerHeight;
+
+            // Calcola le proporzioni relative alla finestra attuale
+            const proportionX = rect.left / windowWidth;
+            const proportionY = rect.top / windowHeight;
+
+            // Nuove posizioni calcolate
+            let newLeft = proportionX * newWindowWidth;
+            let newTop = proportionY * newWindowHeight;
+
+            // Controlla i limiti (evita valori negativi o fuori dalla finestra)
+            newLeft = Math.max(0, Math.min(newLeft, newWindowWidth - rect.width));
+            newTop = Math.max(0, Math.min(newTop, newWindowHeight - rect.height));
+
+            // Applica le nuove posizioni
+            widgetASPX.style.left = `${newLeft}px`;
+            widgetASPX.style.top = `${newTop}px`;
+            widgetASPX.style.right = 'auto';
+            widgetASPX.style.bottom = 'auto';
+
+            // Aggiorna le dimensioni della finestra
+            windowWidth = newWindowWidth;
+            windowHeight = newWindowHeight;
+        });
+
+
+
+ 
+    </script>
+
 </html>

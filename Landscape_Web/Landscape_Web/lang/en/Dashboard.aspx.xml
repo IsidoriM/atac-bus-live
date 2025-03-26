@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>Dashboard.aspx</FileName>
+
+	<Groups>
+		
+		<!-- TIME Labels ... forse servono non per ora...-->
+		<LangGroup>
+			<Name>TIME</Name>
+			<Labels>
+				<LangLabel>
+					<Name>HOUR</Name>
+					<Text>Hour</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DAY</Name>
+					<Text>Day</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WEEK</Name>
+					<Text>Week</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MONTH</Name>
+					<Text>Month</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>YEAR</Name>
+					<Text>Year</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<!-- Labels Contatori  -->
+		<LangGroup>
+			<Name>COUNTERS_LABELS</Name>
+			<Labels>
+
+				<!-- Unità  -->
+				<LangLabel>
+					<Name>UNIT_TITLE</Name>
+					<Text>Units</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>UNIT_DES</Name>
+					<Text>Managed Units</Text>
+				</LangLabel>
+
+				<!-- SITI  USATE PAGINA  -->
+				<LangLabel>
+					<Name>SITE_TITLE</Name>
+					<Text>Sites</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITE_DES</Name>
+					<Text>Managed Sites</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITE_GRAPH</Name>
+					<Text>Site Graph</Text>
+				</LangLabel>
+
+				<!-- DISPOSITIVI -->
+				<LangLabel>
+					<Name>DEVICE_TITLE</Name>
+					<Text>Devices</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE_DES</Name>
+					<Text>Assigned Devices</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE_GRAPH</Name>
+					<Text>Device Graph</Text>
+				</LangLabel>
+
+				<!-- PERSONE -->
+				<LangLabel>
+					<Name>PERSONS_TITLE</Name>
+					<Text>People</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSONS_DES</Name>
+					<Text>Assigned People</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSONS_GRAPH</Name>
+					<Text>People Graph</Text>
+				</LangLabel>
+
+				<!-- ACCESSI -->
+				<LangLabel>
+					<Name>ACCESS_TITLE</Name>
+					<Text>Annual Accesses</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_DES</Name>
+					<Text>Annual Accesses Performed</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_GRAPH</Name>
+					<Text>Access Graph</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<!-- Labels PAGE    Titoli + text link + text button-->
+		<LangGroup>
+			<Name>PAGE_LABELS</Name>
+			<Labels>
+				<LangLabel>
+					<Name>UNIT</Name>
+					<Text>UNITS</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GRAPH_DES</Name>
+					<Text>Graph Info</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GRAPH_LOG</Name>
+					<Text>Login Log</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SITES_LINK</Name>
+					<Text>Go to Sites</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEVICE_LINK</Name>
+					<Text>Go to Devices</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSONS_LINK</Name>
+					<Text>Go to Staff</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_LINK</Name>
+					<Text>Go to Accesses</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_START</Name>
+					<Text>Start</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_END</Name>
+					<Text>End</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+	</Groups>
+</LangFile>

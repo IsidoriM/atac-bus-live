@@ -115,7 +115,8 @@ namespace Landscape.Web
                 ClientSecret = "secretlandscape_acs";
             }
 
-            if (Properties.Settings.Default.EnableIdentityServer)
+       
+                if (Properties.Settings.Default.EnableIdentityServer)
             {
 
                 //GlobalHost.HubPipeline.RequireAuthentication();
@@ -218,7 +219,9 @@ namespace Landscape.Web
             Application["DefaultSiteID"] = Properties.Settings.Default.DefaultSiteID;
             Application["EnableMulticastStreaming"] = Properties.Settings.Default.EnableMulticastStreaming;
             Application["PsimMode"] = Properties.Settings.Default.PsimMode;
- 			Application["EnableIdentityServer"] = Properties.Settings.Default.EnableIdentityServer;
+            Application["Zoomable"] = Properties.Settings.Default.Zoomable;
+
+            Application["EnableIdentityServer"] = Properties.Settings.Default.EnableIdentityServer;
             Application["EnableTokenMobile"] = Properties.Settings.Default.EnableTokenMobile;
 
             Application["CamWidthAttribID"] = Properties.Settings.Default.CamWidthAttribID;

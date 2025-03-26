@@ -20,6 +20,8 @@ namespace Landscape.Web
         protected List<DB.DML.Tenant> tenants= new List<DB.DML.Tenant>();
         protected bool isLogged = false;
         protected bool isPageExt = false;
+        protected bool isPageOnlyLeft = false;
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -146,6 +148,10 @@ namespace Landscape.Web
             if (currentPageName == "ViewLocationExt.aspx" || currentPageName == "CameraViewLiteExt.aspx" || currentPageName == "PlaybackExt.aspx" || currentPageName == "DevicePageExt.aspx")
             {
                 isPageExt = true;
+            }
+            if (currentPageName == "Dashboard.aspx")
+            {
+                isPageOnlyLeft = true;
             }
         }
     }

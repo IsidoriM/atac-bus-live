@@ -77,6 +77,14 @@
           <Name>AC</Name>
           <Text>Controllo Accessi</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>DASH</Name>
+			  <Text>Dashboard</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TREE</Name>
+			  <Text>Vista ad Albero</Text>
+		  </LangLabel>
 		<LangLabel>
 			<Name>NOTIFY</Name>
 			<Text>Notifiche</Text>
