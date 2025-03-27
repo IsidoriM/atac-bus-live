@@ -37,6 +37,14 @@
           <Name>SELECT_DEV_MODEL</Name>
           <Text>Selezionare il modello del dispositivo</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>SELECT_DEV_TENANT</Name>
+			<Text>Selezionare l'unità territoriale del dispositivo</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>SELECT_DEV_SITE</Name>
+			<Text>Selezionare il sito del dispositivo</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_DEV_LOC</Name>
           <Text>Selezionare l'ubicazione del dispositivo</Text>

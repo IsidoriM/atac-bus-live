@@ -4,7 +4,7 @@ var pageSize = 14;
 var imgOk = false;
 var searchText = null;
 var searchTypeText = null;
-var locations, deviceModels, parentDevices, attribs, multiAttribStates, statusAttrib, tag, pmlDevice, sites;
+var locations, deviceModels, parentDevices, attribs, multiAttribStates, statusAttrib, tag, pmlDevice, sites, tenants, siteTenants;
 var buildVmEval;
 var attribObjects = [];
 var currentDeviceID = 0;
@@ -116,7 +116,7 @@ function onSelectionChanged() {
         else
             pagingViewModel.selectedPmlDeviceID(undefined);
 
-
+        pagingViewModel.selectedTenantID(selDevice.DeviceTenantID);
         pagingViewModel.selectedSiteID(selDevice.DeviceSiteID);
 
         pagingViewModel.selectedLocationID(undefined);
@@ -462,6 +462,14 @@ function btnOnConfirm() {
         msg = "§§MSG/SELECT_DEV_NAME";
         item = $("#txtDeviceName")[0];
     }
+    else if ($("#ddlTenantID")[0].selectedIndex == 0) {
+        msg = "§§MSG/SELECT_DEV_TENANT";
+        item = $("#ddlTenantID")[0];
+    }
+    else if ($("#ddlSiteID")[0].selectedIndex == 0) {
+        msg = "§§MSG/SELECT_DEV_SITE";
+        item = $("#ddlSiteID")[0];
+    }
     else if ($("#ddlDeviceLocationID")[0].selectedIndex == 0) {
         msg = "§§MSG/SELECT_DEV_LOC";
         item = $("#ddlDeviceLocationID")[0];
@@ -594,12 +602,20 @@ function getTag(result) {
 }
 
 function getPmlDevice(result) {
-        pmlDevice = result;
-    }
+    pmlDevice = result;
+}
 
 function getSite(result) {
-        sites = arrayObjDistinct(result, function (x) { return x.SiteID; });
-    }
+    sites = result;
+}
+
+function getTenant(result) {
+    tenants = result;
+}
+
+function getSiteTenant(result) {
+    siteTenants = result;
+}
 
 function dataGet() {
     _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
@@ -609,6 +625,8 @@ function dataGet() {
     _api("GetList", "Tag", "TagGet", "0/0/0/NULL", getTag);
     _api("GetList", "Device", "DeviceGet", "0/3/0/0/0/0/0/NULL/NULL/NULL/0/0", getPmlDevice);
     _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
+    _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
+    _api("getList", "Site", "SiteTenantGet", "0", getSiteTenant);
 }
 
 function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buildVmEval) {
@@ -629,6 +647,7 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buil
         pagingViewModel.selectedDeviceShowTree = ko.observable();
         pagingViewModel.selectedDeviceSkipParentAttribs = ko.observable();
         pagingViewModel.tagEnabled = ko.observable(false);
+        pagingViewModel.selectedTenantID = ko.observable();
         pagingViewModel.selectedSiteID = ko.observable();
         pagingViewModel.selectedLocationID = ko.observable();
 
@@ -664,13 +683,28 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buil
 
         }, this);
 
+        pagingViewModel.filteredSites = ko.computed(function () {
+            if (!self.selectedTenantID())
+                return [];
+
+            var result = sites.filter(s =>
+                siteTenants.some(st =>
+                    st.TenantID === self.selectedTenantID() && st.SiteID === s.SiteID
+                )
+            );
+
+            return result;
+        }, this);
+
         pagingViewModel.filteredLocations = ko.computed(function () {
             if (!self.selectedSiteID())
                 return [];
 
-            return ko.utils.arrayFilter(self.Location(), function (x) {
+            var result = ko.utils.arrayFilter(self.Location(), function (x) {
                 return (x.LocationSiteID === self.selectedSiteID());
             });
+
+            return result;
         }, this);
 
         pagingViewModel.selectedSubLocationID = ko.computed(function () {
@@ -740,6 +774,7 @@ $(document).ready(function () {
                         "self.DeviceType = ko.observableArray(" + JSON.stringify(deviceTypes) + ");" +
                         "self.Tag = ko.observableArray(" + JSON.stringify(tag) + ");" +
                         "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
+                        "self.Tenant = ko.observableArray(" + JSON.stringify(tenants) + ");" +
                         "self.PmlDevice = ko.observableArray(" + JSON.stringify(pmlDevice) + ");";
 
         pagingPageSize = pageSize;

@@ -97,14 +97,6 @@
                                 </h1>
                                 <div style="height:72vh; text-align:center">
                                     <table border="0" class="formTable" style="border:0;box-shadow:0px 0px 0px #999; border-collapse:separate; border-spacing: 0 0.7vh;">
-                                         <tr>
-                                            <td class="formLabel" style="width:6vw;">§§TBL/TENANT</td>
-                                            <td colspan="2">
-                                                <div style="width:300px; display: inline-flex; white-space:nowrap;" >
-                                                    <div class="formLabel" style="float: left;font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div>
-                                                </div>
-                                            </td>
-                                        </tr>
                                         <tr style="height:2vw">
                                             <td style="width:7.5vw; text-align:left" class="formLabel">§§TBL/NAME</td>
                                             <td style="text-align:left"><input id="txtDeviceName" class="formInput" style="width:9vw" type="text" data-bind="value: selected() ? selected().DeviceName : ''" /></td>
@@ -121,8 +113,12 @@
                                             <td colspan="2" style="text-align:left"><input id="txtDeviceSerialNumb"  class="formInput" style="width:9vw" type="text" data-bind="value: selected() ? selected().DeviceSerialNumb : ''" /></td>
                                         </tr>
                                         <tr style="height:2vw">
+                                             <td class="formLabel" style="text-align:left">§§TBL/TENANT</td>
+                                             <td colspan="2" style="text-align:left"><select id="ddlTenantID" class="formInput" data-bind="options: Tenant, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption"></select></td>
+                                        </tr>
+                                        <tr style="height:2vw">
                                              <td class="formLabel" style="text-align:left">§§TBL/SITE</td>
-                                             <td colspan="2" style="text-align:left"><select id="ddlSiteID" class="formInput" data-bind="options: Site, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select></td>
+                                             <td colspan="2" style="text-align:left"><select id="ddlSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select></td>
                                         </tr>
                                         <tr style="height:2vw">
                                              <td class="formLabel" style="text-align:left">§§TBL/LOC</td>

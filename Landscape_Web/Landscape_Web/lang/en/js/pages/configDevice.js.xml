@@ -37,6 +37,14 @@
           <Name>SELECT_DEV_MODEL</Name>
           <Text>Select the device model</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>SELECT_DEV_TENANT</Name>
+			<Text>Select the device Terr. Unit</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>SELECT_DEV_SITE</Name>
+			<Text>Select the device site</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_DEV_LOC</Name>
           <Text>Select the device location</Text>
