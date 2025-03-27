@@ -159,11 +159,15 @@
 				<!-- Device legend -->
 				<LangLabel>
 					<Name>ACTIVE</Name>
-					<Text>Attivi</Text>
+					<Text>Operativo</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>DEACTIVE</Name>
-					<Text>Disattivi</Text>
+					<Text>In Sospeso</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>JOIN_PERSON</Name>
+					<Text>Persone</Text>
 				</LangLabel>
 
 				<!-- Person legend -->

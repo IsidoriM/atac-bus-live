@@ -789,7 +789,6 @@ function initializeZoomable() {
     // Leggi lo stato iniziale dallo switch o dal cookie
     const condition = $.cookie("zoomable") !== "False";
     _zoomable = condition;
-    debugger;
 
     // Imposta lo stato iniziale del widget (aggiunge la classe 'zoomWidgetSELECT' se abilitato)
     toggleZoomableClass(condition);

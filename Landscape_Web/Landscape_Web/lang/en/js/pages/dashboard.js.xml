@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	<FileName>dashboard.js</FileName>
-	
+
 	<Groups>
-		
-		<!-- TIME LABELS-->
+
+		<!-- TIME Labels -->
 		<LangGroup>
 			<Name>TIME</Name>
 			<Labels>
@@ -30,10 +30,11 @@
 				</LangLabel>
 			</Labels>
 		</LangGroup>
-		
+
 		<!-- MESSAGGI D'AVVISO  -->
 		<LangGroup>
 			<Name>MSG</Name>
+
 			<Labels>
 				<LangLabel>
 					<Name>WRONG_START_DATE</Name>
@@ -44,6 +45,14 @@
 					<Text>Invalid end date</Text>
 				</LangLabel>
 				<LangLabel>
+					<Name>WRONG_END_DATE_GT_START</Name>
+					<Text>The start date cannot be greater than the end date.</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NO_DATA</Name>
+					<Text>Data not available</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>COUNT</Name>
 					<Text>Devices found</Text>
 				</LangLabel>
@@ -52,9 +61,186 @@
 					<Text>Refine search</Text>
 				</LangLabel>
 			</Labels>
+
 		</LangGroup>
- 
-		
+
+
+		<!-- TOOLTIP  -->
+		<LangGroup>
+			<Name>TOOLTIP</Name>
+
+			<Labels>
+				<LangLabel>
+					<Name>MSG_ACCESS_TIME</Name>
+					<Text>Period FROM-X - TO-Y</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>REPLACE_ACCESS_MSG_FIRST</Name>
+					<Text>FROM-X</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>REPLACE_ACCESS_MSG_SECOND</Name>
+					<Text>TO-Y</Text>
+				</LangLabel>
+			</Labels>
+
+		</LangGroup>
+
+		<!-- Labels PAGE  -->
+		<LangGroup>
+			<Name>PAGE_LABELS</Name>
+			<Labels>
+
+				<LangLabel>
+					<Name>ALL_TENANT_NAME</Name>
+					<Text>ALL</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>UNIT</Name>
+					<Text>UNIT</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>GRAPH_DES</Name>
+					<Text>Graph Info</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>GRAPH_LOG</Name>
+					<Text>Login Log</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>SITES_LINK</Name>
+					<Text>Go to Sites</Text>
+				</LangLabel>
+
+
+				<LangLabel>
+					<Name>DEVICE_LINK</Name>
+					<Text>Go to Devices</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSONS_LINK</Name>
+					<Text>Go to Personnel</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_LINK</Name>
+					<Text>Go to Accesses</Text>
+				</LangLabel>
+
+				<!-- LABELS GRAPH-->
+				<LangLabel>
+					<Name>GRAPH_SITES_LABELS</Name>
+					<Text>Site Types</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GRAPH_PERSONS_LABELS</Name>
+					<Text>Assigned Personnel</Text>
+				</LangLabel>
+
+
+				<LangLabel>
+					<Name>ACCESS_START</Name>
+					<Text>Start</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_END</Name>
+					<Text>End</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<!-- Legend -->
+		<LangGroup>
+			<Name>LEGEND</Name>
+			<Labels>
+				<!-- Device legend -->
+				<LangLabel>
+					<Name>ACTIVE</Name>
+					<Text>Active</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEACTIVE</Name>
+					<Text>Suspended</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>JOIN_PERSON</Name>
+					<Text>Workers assoc.</Text>
+				</LangLabel>
+
+
+				<!-- Person legend -->
+				<LangLabel>
+					<Name>OTHERS</Name>
+					<Text>Others</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>PERSONS_ASSIGNED</Name>
+					<Text>Assigned Persons</Text>
+				</LangLabel>
+
+				<!-- Access legend -->
+				<LangLabel>
+					<Name>ACCESS_OK</Name>
+					<Text>Successful Accesses</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_KO</Name>
+					<Text>Failed Accesses</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACCESS_GRAPH_LABEL</Name>
+					<Text>N° Accesses</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+
+		<!-- Labels Contatori  -->
+		<LangGroup>
+			<Name>COUNTERS_LABELS</Name>
+			<Labels>
+
+
+				<!-- Unità -->
+				<LangLabel>
+					<Name>UNIT_TITLE</Name>
+					<Text>Units</Text>
+				</LangLabel>
+
+
+				<!-- SITI -->
+
+				<LangLabel>
+					<Name>SITE_GRAPH</Name>
+					<Text>Site Graph</Text>
+				</LangLabel>
+
+				<!-- DISPOSITIVI -->
+
+				<LangLabel>
+					<Name>DEVICE_GRAPH</Name>
+					<Text>Device Graph</Text>
+				</LangLabel>
+
+				<!-- PERSONE -->
+
+				<LangLabel>
+					<Name>PERSONS_GRAPH</Name>
+					<Text>Person Graph</Text>
+				</LangLabel>
+
+				<!-- ACCESSI -->
+				<LangLabel>
+					<Name>ACCESS_GRAPH</Name>
+					<Text>Access Graph</Text>
+				</LangLabel>
+
+			</Labels>
+		</LangGroup>
 	</Groups>
+
 
 </LangFile>
