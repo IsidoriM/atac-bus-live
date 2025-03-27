@@ -16,11 +16,12 @@ namespace Landscape.DB.DML.Dashboard
         private string _DeviceStatus;
         private int _DeviceCount;
         private int _IconID;
+        private int _AcsUsersCount;
 
         #endregion
 
         #region Properties
-        
+
         public int DeviceID
         {
             get { return _DeviceID; }
@@ -62,6 +63,13 @@ namespace Landscape.DB.DML.Dashboard
             get { return _IconID; }
             set { _IconID = value; }
         }
+
+        public int AcsUsersCount
+        {
+            get { return _AcsUsersCount; }
+            set { _AcsUsersCount = value; }
+        }   
+   
         #endregion
     }
 }
