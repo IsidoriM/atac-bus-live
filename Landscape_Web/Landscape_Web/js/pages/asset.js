@@ -187,7 +187,7 @@ function getSite(result) { ko.mapping.fromJS(result, {}, pagingViewModel.sites);
 function getDeviceBrand(result) { ko.mapping.fromJS(result, {}, pagingViewModel.deviceBrands); }
 
 function getData() {
-    _api("GetList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+    _api("GetList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
     _api("GetList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", getDeviceModel);
     _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", getDeviceType);

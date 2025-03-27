@@ -602,13 +602,13 @@ function getSite(result) {
     }
 
 function dataGet() {
-    _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL/NULL", getLocation);
+    _api("getList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getLocation);
     _api("getList", "DeviceModel", "DeviceModelGet", "0/0/0/NULL", getDeviceModel);
     _api("GetList", "MultiAttribState", "MultiAttribStateGet", "0/0/0/0/0/NULL/NULL", getState);
     _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", getDeviceType);
     _api("GetList", "Tag", "TagGet", "0/0/0/NULL", getTag);
     _api("GetList", "Device", "DeviceGet", "0/3/0/0/0/0/0/NULL/NULL/NULL/0/0", getPmlDevice);
-    _api("GetList", "Site", "SiteInfoGet", "0", getSite);
+    _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
 }
 
 function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buildVmEval) {

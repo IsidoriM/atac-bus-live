@@ -17,14 +17,14 @@ namespace Landscape.WebSite.Controllers
 	[RoutePrefix("Site")]
 	public class SiteController : ApiController
 	{
-		[HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{GlobalTenantID}")]
-		public HttpResponseMessage SiteGetSiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize, int UserID, int GlobalTenantID)
+		[HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}/{GlobalTenantID}")]
+		public HttpResponseMessage SiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize, int UserID, int RoleID, int GlobalTenantID)
 		{
 			try
 			{
 				List<Site> result;
 				Site_BLL site_bll = new Site_BLL();
-				int TenantID = GlobalTenantID == (int)Const.UserRoles.Admin ? -1 : GlobalTenantID;
+				int TenantID = RoleID == (int)Const.UserRoles.Admin ? -1 : GlobalTenantID;
 				result = site_bll.SiteGet(UserID, TenantID, SiteID, DF.Str(SiteName), DF.Str(ProvinceName), DF.Str(RegionName), DF.Str(OrderBy), PageNumber, PageSize);
 
 				site_bll.CloseConnection();

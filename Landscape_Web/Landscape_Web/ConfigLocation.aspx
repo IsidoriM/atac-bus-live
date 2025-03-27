@@ -310,7 +310,6 @@
 
         function getPlanImg(result) {
 
-            debugger
             if (result == -1)
                 return;
 
@@ -446,7 +445,7 @@
         }
 
         function dataGet() {
-            _api("getList", "Site", "SiteGet", "0/0/0/NULL", getSite);
+            _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
             _api("getList", "Plan", "PlanGet", "0/0/0/0/NULL/NULL", getPlan);
             _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getParentLocation);
             _api("GetList", "View", "ViewGet", "0/0/0/NULL/0", getView);
