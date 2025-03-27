@@ -578,7 +578,6 @@ function getDeviceModel(result) {
 }
 
 function getLocation(result) {
-    debugger
     locations = result;
 }
 
@@ -609,7 +608,7 @@ function dataGet() {
     _api("GetList", "DeviceType", "DeviceTypeGet", "0/0/0/NULL", getDeviceType);
     _api("GetList", "Tag", "TagGet", "0/0/0/NULL", getTag);
     _api("GetList", "Device", "DeviceGet", "0/3/0/0/0/0/0/NULL/NULL/NULL/0/0", getPmlDevice);
-    _api("GetList", "Site", "SiteInfoGet", "0", getSite);
+    _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
 }
 
 function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buildVmEval) {

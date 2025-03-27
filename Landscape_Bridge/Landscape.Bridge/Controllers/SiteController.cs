@@ -26,7 +26,8 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Site/SiteGet/{SiteID.ToString()}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            int RoleID = Global.GetCurrentRoleID(this);
+            string command = core.getUrl($"Site/SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}/{TenantID}");
             return bridge.CallGet(command);
         }
 

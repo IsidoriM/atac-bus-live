@@ -310,7 +310,6 @@
 
         function getPlanImg(result) {
 
-            debugger
             if (result == -1)
                 return;
 
@@ -426,7 +425,6 @@
         }
 
         function getSite(result) {
-            debugger
             sites = result;
         }
 
