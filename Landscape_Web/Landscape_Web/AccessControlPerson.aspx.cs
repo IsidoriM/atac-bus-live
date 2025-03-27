@@ -16,7 +16,6 @@ namespace Landscape.Web
         public bool ImportEnable = false;
         LangFile lbl;
 
-
         void GetDataPDF(Dictionary<string, List<string>> NameValue, string[] Param)
         {
             try
