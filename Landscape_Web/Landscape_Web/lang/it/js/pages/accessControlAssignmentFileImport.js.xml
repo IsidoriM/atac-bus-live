@@ -65,11 +65,11 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>FAILED_IMPORT_REPORT</Name>
-					<Text>il report per visualizzare i dettagli,</Text>
+					<Text>Problemi rilevati:</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>FAILED_IMPORT_RETRY</Name>
-					<Text>correggi le incongruenze e riprova ad importare il file.</Text>
+					<Text>Correggi il file e riprova ad importarlo.</Text>
 				</LangLabel>
 				
 				<LangLabel>

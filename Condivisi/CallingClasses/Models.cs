@@ -106,15 +106,6 @@ namespace CallingClasses
         public int TenantID { get; set; }
     }
 
-    public partial class acsFile
-    {
-        public acsFile()
-        {
-        }
-        public AcsFile item { get; set; }
-        public int UserID { get; set; }
-    }
-
     public partial class acsUser
     {
         public acsUser()

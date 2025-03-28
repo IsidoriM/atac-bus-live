@@ -1,13 +1,9 @@
-﻿using CallingClasses;
-using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Office2010.ExcelAc;
-using DocumentFormat.OpenXml.Spreadsheet;
+﻿using ClosedXML.Excel;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
 using Landscape.LogController;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
 using System.Data.SqlClient;
@@ -18,8 +14,6 @@ using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web.Http;
-using System.Web.Http.Results;
-using WebGrease.Activities;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -35,6 +29,7 @@ namespace Landscape.AccessControl.Controllers
         List<AcsUser> users;
         List<AcsBadge> badges;
         AcsUserBadge userBadge;
+        List<AcsUserBadge> userBadgeAssigned;
         List<AcsBadgeType> types;
         List<AcsCompany> companies;
         List<AcsCategory> categories;
@@ -169,7 +164,163 @@ namespace Landscape.AccessControl.Controllers
                     if (row.User == null || row.Badge == null)
                         throw new Exception("Riga con dati mancanti");
 
-                    if (row.Action == AcsFileRowAction.Add || row.Action == AcsFileRowAction.Update || row.Action == AcsFileRowAction.Replace)
+                    if (row.Action == AcsFileRowAction.None)
+                    {
+                        throw new Exception("Riga con azione mancante");
+                    }
+                    else if (row.Action == AcsFileRowAction.DeleteKey)
+                    {
+                        ret = badge_BLL.AcsBadgeDel(row.Badge.AcsBadgeTenantID, row.Badge.AcsBadgeID);
+
+                        if (ret < 1)
+                        {
+                            result = false;
+                            break;
+                        }
+                    }
+                    else if (row.Action == AcsFileRowAction.AddKey)
+                    {
+                        // inserisco il badge
+                        acsBadgeID = badge_BLL.AcsBadgeUpd(row.Badge.AcsBadgeTenantID, row.Badge);
+
+                        if (acsBadgeID < 1)
+                        {
+                            result = false;
+                            break;
+                        }
+                    }
+                    else if (row.Action == AcsFileRowAction.ReplaceCategory)
+                    {
+
+                        // ottengo le categorie associate al badge attualmente assegnato all'utente 
+                        categories = badgeCategory_BLL.AcsBadgeCategoryGet(row.Badge.AcsBadgeTenantID, 0, row.UserBadgeAssigned.AcsBadgeID, 0, 0, 0);
+
+                        // elimino  le categorie associate al badge attualmente assegnato all'utente 
+                        foreach (AcsBadgeCategory category in categories)
+                        {
+                            ret = badgeCategory_BLL.AcsBadgeCategoryDel(row.Badge.AcsBadgeTenantID, category.AcsBadgeCategoryID);
+
+                            if (ret < 1)
+                            {
+                                result = false;
+                                break;
+                            }
+                        }
+
+                        // assegno le categorie richieste al badge attualmente assegnato all'utente 
+                        foreach (var categoryID in row.BadgeCategoryIds)
+                        {
+                            ret = badgeCategory_BLL.AcsBadgeCategoryUpd(row.Badge.AcsBadgeTenantID,
+                                                                        new AcsBadgeCategory()
+                                                                        {
+                                                                            AcsBadgeID = row.UserBadgeAssigned.AcsBadgeID,
+                                                                            AcsCategoryID = categoryID
+                                                                        });
+
+                            if (ret < 1)
+                            {
+                                result = false;
+                                break;
+                            }
+                        }
+
+                    }
+                    else if (row.Action == AcsFileRowAction.ReplaceKey)
+                    {
+                        if (row.UserBadge?.AcsUserID == row.User.AcsUserID)
+                        {
+                            // badge già assegnato alla persona richiesta: salto la riga
+                            continue;
+                        }
+                        else // badge assegnato ad un altra persona
+                        {
+                            // ottengo le categorie associate al badge attualmente assegnato all'utente 
+                            categories = badgeCategory_BLL.AcsBadgeCategoryGet(row.Badge.AcsBadgeTenantID, 0, row.UserBadgeAssigned.AcsBadgeID, 0, 0, 0);
+
+                            // elimino  le categorie associate al badge attualmente assegnato all'utente 
+                            foreach (AcsBadgeCategory category in categories)
+                            {
+                                ret = badgeCategory_BLL.AcsBadgeCategoryDel(row.Badge.AcsBadgeTenantID, category.AcsBadgeCategoryID);
+
+                                if (ret < 1)
+                                {
+                                    result = false;
+                                    break;
+                                }
+                            }
+
+                            // ottengo le categorie associate al badge da assegnare 
+                            var currCategories = badgeCategory_BLL.AcsBadgeCategoryGet(row.Badge.AcsBadgeTenantID, 0, row.Badge.AcsBadgeID, 0, 0, 0);
+
+                            // elimino  le categorie associate al badge da assegnare
+                            foreach (AcsBadgeCategory category in currCategories)
+                            {
+                                ret = badgeCategory_BLL.AcsBadgeCategoryDel(row.Badge.AcsBadgeTenantID, category.AcsBadgeCategoryID);
+
+                                if (ret < 1)
+                                {
+                                    result = false;
+                                    break;
+                                }
+                            }
+
+                            // disassocio il badge attualmente assegnato
+                            ret = userBadge_BLL.AcsUserBadgeDel(row.UserBadgeAssigned.AcsUserBadgeID);
+
+                            if (ret < 1)
+                            {
+                                result = false;
+                                break;
+                            }
+
+                            if (row.UserBadge?.AcsUserBadgeID > 0)
+                            {
+                                // disassocio il nuovo badge nel caso sia assegnato ad altri
+                                ret = userBadge_BLL.AcsUserBadgeDel(row.UserBadge.AcsUserBadgeID);
+
+                                if (ret < 1)
+                                {
+                                    result = false;
+                                    break;
+                                }
+                            }
+
+                            // associo il badge richiesto
+                            ret = userBadge_BLL.AcsUserBadgeUpd(row.Badge.AcsBadgeTenantID,
+                                                                new AcsUserBadge()
+                                                                {
+                                                                    AcsUserID = row.User.AcsUserID,
+                                                                    AcsBadgeID = row.Badge.AcsBadgeID,
+                                                                    AcsUserBadgeActive = true
+                                                                });
+                            if (ret < 1)
+                            {
+                                result = false;
+                                break;
+                            }
+
+
+
+                            // assegno le precedenti categorie al nuovo badge
+                            foreach (var cat in categories)
+                            {
+                                ret = badgeCategory_BLL.AcsBadgeCategoryUpd(row.Badge.AcsBadgeTenantID,
+                                                                            new AcsBadgeCategory()
+                                                                            {
+                                                                                AcsBadgeID = row.Badge.AcsBadgeID,
+                                                                                AcsCategoryID = cat.AcsCategoryID
+                                                                            });
+                                if (ret < 1)
+                                {
+                                    result = false;
+                                    break;
+                                }
+                            }
+
+                            row.UserBadge = null;
+                        }
+                    }
+                    else if (row.Action == AcsFileRowAction.UpdateUserKey)
                     {
                         // l'utente non ha un AcsUserID, quindi o è da inserire, o è stato già inserito in questo ciclo, quindi lo recupero dal codice fiscale
                         if (row.User.AcsUserID == 0 && row.User.AcsUserFiscalCode != null && row.User.AcsUserFiscalCode.Length > 0)
@@ -204,12 +355,27 @@ namespace Landscape.AccessControl.Controllers
                             break;
                         }
 
-                        // il badge non è associato all'utente
-                        if (row.AcsUserBadgeID == 0)
+                        // il badge è assegnato ad un altra persona, lo disassegno 
+                        if (row.UserBadge != null && row.UserBadge?.AcsUserID != acsUserID)
+                        {
+                            ret = userBadge_BLL.AcsUserBadgeDel(row.UserBadge.AcsUserBadgeID);
+
+                            if (ret < 1)
+                            {
+                                result = false;
+                                break;
+                            }
+
+                            row.UserBadge = null;
+                        }
+
+                        // il badge non è assegnato
+                        if (row.UserBadge == null)
                         {
                             // aggiungo l'associazione utente-badge
                             ret = userBadge_BLL.AcsUserBadgeUpd(row.Badge.AcsBadgeTenantID,
-                                                                new AcsUserBadge() {
+                                                                new AcsUserBadge()
+                                                                {
                                                                     AcsUserID = acsUserID,
                                                                     AcsBadgeID = acsBadgeID,
                                                                     AcsUserBadgeActive = true
@@ -239,7 +405,8 @@ namespace Landscape.AccessControl.Controllers
                         foreach (var categoryID in row.BadgeCategoryIds)
                         {
                             ret = badgeCategory_BLL.AcsBadgeCategoryUpd(row.Badge.AcsBadgeTenantID,
-                                                                        new AcsBadgeCategory() {
+                                                                        new AcsBadgeCategory()
+                                                                        {
                                                                             AcsBadgeID = acsBadgeID,
                                                                             AcsCategoryID = categoryID
                                                                         });
@@ -249,22 +416,9 @@ namespace Landscape.AccessControl.Controllers
                                 result = false;
                                 break;
                             }
-                        }    
-                    }
-                    else if (row.Action == AcsFileRowAction.Delete)
-                    {
-                        ret = badge_BLL.AcsBadgeDel(row.Badge.AcsBadgeTenantID, row.Badge.AcsBadgeID);
-
-                        if (ret < 1)
-                        {
-                            result = false;
-                            break;
                         }
                     }
-                    else
-                    {
-                        throw new Exception("Riga con azione mancante");
-                    }
+                    
                 }
             }
             catch (SqlException e)
@@ -327,6 +481,7 @@ namespace Landscape.AccessControl.Controllers
             string resultColumnName = "Esito";
             string errorColumnName  = "Errore";
             string msgDuplicateNic  = "Il Nic è presente più volte nel file.";
+            string msgDuplicateUid = "L'UID è presente più volte nel file.";
 
             updatedFileData = null;
             rows = new List<AcsFileRow>();
@@ -409,32 +564,23 @@ namespace Landscape.AccessControl.Controllers
                                 return -2;
 
                             if (emptyRow) // nessuna colonna tra quelle aspettate è valorizzata, quindi la riga è vuota
-                            {
-                                // ripulisco eventuale esito e messaggio di errore se 
-                                // già presenti nel file inviato dall'utente
-
-                                if(resultColumnNumber > -1)
-                                    worksheet.Cell(row.CellRow, resultColumnNumber).Value = "";
-
-                                if(errorColumnNumber > -1)
-                                    worksheet.Cell(row.CellRow, errorColumnNumber).Value = "";
-
                                 continue; // ignoro questa riga
-                            }
 
                             if (row.IsOk) // se ho tutti i dati richiesti e non ci sono errori, verifico incongruenze con utente e chiave
                             {
-                                badge = badges.FirstOrDefault(_ => _.AcsBadgeSN.ToUpper() == row.Badge.AcsBadgeSN.ToUpper());
-                                user = users.FirstOrDefault(_ => _.AcsUserFiscalCode.ToUpper() == row.User.AcsUserFiscalCode.ToUpper());
+                                badge = badges.FirstOrDefault(_ => _.AcsBadgeSN.ToUpper() == row.Badge?.AcsBadgeSN?.ToUpper());
+                                user = users.FirstOrDefault(_ => _.AcsUserFiscalCode.ToUpper() == row.User.AcsUserFiscalCode?.ToUpper());
                                 userBadge = badge != null ? userBadges.FirstOrDefault(_ => _.AcsBadgeID == badge.AcsBadgeID) : null;
+                                userBadgeAssigned = userBadges.Where(_ => _.AcsUserID == user?.AcsUserID).ToList();
                                 currentUser = userBadge != null ? users.FirstOrDefault(_ => _.AcsUserID == userBadge.AcsUserID) : null;
-                                duplicatedCode = badges.Count(_ => _.AcsBadgeSN.ToUpper() != row.Badge.AcsBadgeSN.ToUpper() && _.AcsBadgeCode == row.Badge.AcsBadgeCode) > 0;
+                                duplicatedCode = badges.Count(_ => _.AcsBadgeSN.ToUpper() != row.Badge.AcsBadgeSN?.ToUpper() && _.AcsBadgeCode == row.Badge.AcsBadgeCode) > 0;
                                 cfWithMultipleUsers = rows.Any(_ => _.User != null && _.User.AcsUserFiscalCode == row.User.AcsUserFiscalCode &&
                                                       (row.User.AcsUserName != _.User.AcsUserName || row.User.AcsUserLastName != _.User.AcsUserLastName));
 
                                 row.User.AcsUserID = user != null ? user.AcsUserID : 0;
                                 row.Badge.AcsBadgeID = badge != null ? badge.AcsBadgeID : 0;
-                                row.AcsUserBadgeID = userBadge != null ? userBadge.AcsUserBadgeID : 0;
+                                row.UserBadge = userBadge;
+                                row.UserBadgeAssigned = userBadgeAssigned.Count == 1 ? userBadgeAssigned[0] : null;
 
                                 if (row.User.AcsUserID > 0 && user.AcsUserTenantID != row.User.AcsUserTenantID)
                                 {
@@ -450,64 +596,87 @@ namespace Landscape.AccessControl.Controllers
                                 }
                                 else // nessun problema generico
                                 {
-                                    if (row.Action == AcsFileRowAction.Add)
+                                    if (row.Action == AcsFileRowAction.UpdateUserKey)
                                     {
-                                        if (user != null && userBadge != null)
-                                        {
-                                            if (userBadge.AcsUserID == user.AcsUserID)
-                                                row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata alla persona richiesta.";
-                                            else if (userBadge.AcsUserID != user.AcsUserID)
-                                            {
-                                                if (currentUser != null && badge.AcsBadgeClassificationID == TEMPORARY_KEY && String.IsNullOrEmpty(currentUser.AcsUserFiscalCode))
-                                                    row.ErrorMessage = $"E' già presente una chiave provvisoria con NIC \"{row.Badge.AcsBadgeSN}\" assegnata alla persona \"{currentUser.AcsUserName} {currentUser.AcsUserLastName}\", per sostituire entrambe indicare l'azione \"Sostituisci\".";
-                                                else
-                                                    row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata ad un'atra persona.";
-                                            }
-                                        }
-                                        else
-                                        {
-                                            if (userBadge != null)
-                                                row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata ad un'atra persona.";
-                                        }
+                                        /* if (user != null && userBadge != null)
+                                         {
+                                             if (userBadge.AcsUserID == user.AcsUserID)
+                                                 row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata alla persona richiesta.";
+                                             else if (userBadge.AcsUserID != user.AcsUserID)
+                                             {
+                                                 if (currentUser != null && badge.AcsBadgeClassificationID == TEMPORARY_KEY && String.IsNullOrEmpty(currentUser.AcsUserFiscalCode))
+                                                     row.ErrorMessage = $"E' già presente una chiave provvisoria con NIC \"{row.Badge.AcsBadgeSN}\" assegnata alla persona \"{currentUser.AcsUserName} {currentUser.AcsUserLastName}\", per sostituire entrambe indicare l'azione \"Sostituisci\".";
+                                                 else
+                                                     row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata ad un'atra persona.";
+                                             }
+                                         }
+                                         else
+                                         {
+                                             if (userBadge != null)
+                                                 row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" è già assegnata ad un'atra persona.";
+                                         }*/
 
                                         if (duplicatedCode)
                                             row.ErrorMessage = $"Il codice \"{row.Badge.AcsBadgeCode}\" è già assegnato ad un'altra chiave.";
                                     }
-                                    else if (row.Action == AcsFileRowAction.Update || row.Action == AcsFileRowAction.Delete)
+                                    else if (row.Action == AcsFileRowAction.DeleteKey)
                                     {
                                         if (badge == null)
-                                            row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" non è associato a nessuna chiave conosciuta. Verificarne la correttezza o se si tratta di una nuova chiave utilizzare l'azione \"Aggiungi\".";
-                                        else if (row.Action == AcsFileRowAction.Update && currentUser != null && badge.AcsBadgeClassificationID == TEMPORARY_KEY && String.IsNullOrEmpty(currentUser.AcsUserFiscalCode))
-                                            row.ErrorMessage = $"E' già presente una chiave provvisoria con NIC \"{row.Badge.AcsBadgeSN}\" assegnata alla persona \"{currentUser.AcsUserName} {currentUser.AcsUserLastName}\", per sostituire entrambe indicare l'azione \"Sostituisci\".";
+                                            row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" non è associato a nessuna chiave conosciuta.";
                                         else if (user == null)
                                             row.ErrorMessage = $"Il codice fiscale \"{row.User.AcsUserFiscalCode}\" non è associato a nessuna persona conosciuta.";
                                         else if (userBadge == null)
                                             row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" non è assegnata a nessuna persona.";
                                         else if (userBadge.AcsUserID != user.AcsUserID)
                                             row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" non è assegnata alla persona con Codice fiscale \"{row.User.AcsUserFiscalCode}\".";
-                                        else if (row.Action == AcsFileRowAction.Update && duplicatedCode)
-                                            row.ErrorMessage = $"Il codice \"{row.Badge.AcsBadgeCode}\" è già assegnato ad un'altra chiave.";
                                     }
-                                    else // Replace
+                                    else if (row.Action == AcsFileRowAction.AddKey)
                                     {
-                                        if (badge == null)
-                                            row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" non è associato a nessuna chiave conosciuta. Verificarne la correttezza o se si tratta di una nuova chiave utilizzare l'azione \"Aggiungi\".";
-                                        else if (userBadge == null)
-                                            row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" non è assegnata a nessuna persona.";
+                                        if (badge != null)
+                                            row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" è già assegnato ad una chiave.";
                                         else if (duplicatedCode)
                                             row.ErrorMessage = $"Il codice \"{row.Badge.AcsBadgeCode}\" è già assegnato ad un'altra chiave.";
-                                        else if (currentUser == null || badge.AcsBadgeClassificationID != TEMPORARY_KEY || !String.IsNullOrEmpty(currentUser.AcsUserFiscalCode))
-                                            row.ErrorMessage = "L'azione di sostituzione è consentita solo se la chiave con il NIC indicato è provvisoria e già assegnata ad una persona fittizia.";
-                                        else if (row.Badge.AcsBadgeClassificationID == TEMPORARY_KEY)
-                                            row.ErrorMessage = "La sostituzione richiede una classificazione non provvisoria.";
-                                        else if (user != null)
-                                            row.ErrorMessage = $"Il codice fiscale \"{row.User.AcsUserFiscalCode}\" è già assegnato ad un'altra persona.";
-                                        else
-                                        {
-                                            // è tutto corretto, quindi i dati anagrafici vanno aggiornati alla persona fittizia a cui è assegnato il badge provvisorio
-                                            row.User.AcsUserID = currentUser.AcsUserID;
-                                        }
                                     }
+                                    else if (row.Action == AcsFileRowAction.ReplaceKey)
+                                    {
+                                        if (badge == null)
+                                            row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" non è associato a nessuna chiave conosciuta.";
+                                        else if (user == null)
+                                            row.ErrorMessage = $"Il codice fiscale \"{row.User.AcsUserFiscalCode}\" non è associato a nessuna persona conosciuta.";
+                                        else if (userBadgeAssigned.Count == 0)
+                                            row.ErrorMessage = $"La persona a cui sostituire la chiave non ha nessuna chiave assegnata.";
+                                        else if (userBadgeAssigned.Count > 1)
+                                            row.ErrorMessage = $"La persona a cui sostituire la chiave, ha più di una chiave assegnata.";
+                                    }
+                                    else if (row.Action == AcsFileRowAction.ReplaceCategory)
+                                    {
+                                        if (user == null)
+                                            row.ErrorMessage = $"Il codice fiscale \"{row.User.AcsUserFiscalCode}\" non è associato a nessuna persona conosciuta.";
+                                        else if (userBadgeAssigned.Count == 0)
+                                            row.ErrorMessage = $"La persona a cui modificare le categorie non ha nessuna chiave assegnata.";
+                                        else if (userBadgeAssigned.Count > 1)
+                                            row.ErrorMessage = $"La persona a cui modificare le categorie ha più di una chiave assegnata.";
+                                    }
+                                    //else // ReplaceKey
+                                    //{
+                                    //    if (badge == null)
+                                    //        row.ErrorMessage = $"Il Nic \"{row.Badge.AcsBadgeSN}\" non è associato a nessuna chiave conosciuta. Verificarne la correttezza o se si tratta di una nuova chiave utilizzare l'azione \"Aggiungi\".";
+                                    //    else if (userBadge == null)
+                                    //        row.ErrorMessage = $"La chiave con Nic \"{row.Badge.AcsBadgeSN}\" non è assegnata a nessuna persona.";
+                                    //    else if (duplicatedCode)
+                                    //        row.ErrorMessage = $"Il codice \"{row.Badge.AcsBadgeCode}\" è già assegnato ad un'altra chiave.";
+                                    //    else if (currentUser == null || badge.AcsBadgeClassificationID != TEMPORARY_KEY || !String.IsNullOrEmpty(currentUser.AcsUserFiscalCode))
+                                    //        row.ErrorMessage = "L'azione di sostituzione è consentita solo se la chiave con il NIC indicato è provvisoria e già assegnata ad una persona fittizia.";
+                                    //    else if (row.Badge.AcsBadgeClassificationID == TEMPORARY_KEY)
+                                    //        row.ErrorMessage = "La sostituzione richiede una classificazione non provvisoria.";
+                                    //    else if (user != null)
+                                    //        row.ErrorMessage = $"Il codice fiscale \"{row.User.AcsUserFiscalCode}\" è già assegnato ad un'altra persona.";
+                                    //    else
+                                    //    {
+                                    //        // è tutto corretto, quindi i dati anagrafici vanno aggiornati alla persona fittizia a cui è assegnato il badge provvisorio
+                                    //        row.User.AcsUserID = currentUser.AcsUserID;
+                                    //    }
+                                    //}
                                 }
                             }
 
@@ -517,37 +686,23 @@ namespace Landscape.AccessControl.Controllers
                         resultColumnNumber = resultColumnNumber == -1 ? lastColumnNumber + 1 : resultColumnNumber;
                         errorColumnNumber  = errorColumnNumber == -1  ? lastColumnNumber + 2 : errorColumnNumber;
 
-                        cell = worksheet.Cell(headerRow, resultColumnNumber);
-                        cell.Value = resultColumnName;
-                        cell.Style.Font.SetBold();
-                        cell.Style.Fill.BackgroundColor = XLColor.Cyan;
-
-                        cell = worksheet.Cell(headerRow, errorColumnNumber);
-                        cell.Value = errorColumnName;
-                        cell.Style.Font.SetBold();
-                        cell.Style.Fill.BackgroundColor = XLColor.Cyan;
-                        worksheet.Column(errorColumnNumber).Width = 130;
-
                         foreach (var obj in rows)
                         {
-                            if (obj.Action != AcsFileRowAction.Delete &&
-                                rows.Any(_ => _.Action != AcsFileRowAction.Delete && _.Badge?.AcsBadgeSN == obj.Badge?.AcsBadgeSN &&
+                            if (obj.Action != AcsFileRowAction.DeleteKey &&
+                                rows.Any(_ => _.Action != AcsFileRowAction.DeleteKey && _.Badge?.AcsBadgeSN == obj.Badge?.AcsBadgeSN &&
                                 _.CellRow != obj.CellRow))
                             {
                                 // non devono esserci righe di aggiunta o aggiornamento badge con lo stesso Nic
                                 obj.ErrorMessage = obj.ErrorMessage != "" ? $"{obj.ErrorMessage} Inoltre {msgDuplicateNic}" : msgDuplicateNic;
                             }
 
-                            // valorizzo nel file excel l'esito ed eventuale messaggio di errore della riga
-
-                            worksheet.Cell(obj.CellRow, resultColumnNumber).Style.Font.Bold = true;
-                            worksheet.Cell(obj.CellRow, resultColumnNumber).Style.Font.FontSize = 12;
-                            worksheet.Cell(obj.CellRow, errorColumnNumber).Style.Font.FontSize = 8;
-
-                            worksheet.Cell(obj.CellRow, errorColumnNumber).Value = obj.ErrorMessage;
-                            worksheet.Cell(obj.CellRow, resultColumnNumber).Value = $"{(obj.IsOk ? "OK" : "KO")}";
-                            worksheet.Cell(obj.CellRow, errorColumnNumber).Style.Font.FontColor  = obj.IsOk ? XLColor.Black : XLColor.Red;
-                            worksheet.Cell(obj.CellRow, resultColumnNumber).Style.Font.FontColor = obj.IsOk ? XLColor.Black : XLColor.Red;
+                            if (obj.Action != AcsFileRowAction.DeleteKey &&
+                               rows.Any(_ => _.Action != AcsFileRowAction.DeleteKey && _.Badge?.AcsBadgeCode == obj.Badge?.AcsBadgeCode &&
+                               _.CellRow != obj.CellRow))
+                            {
+                                // non devono esserci righe di aggiunta o aggiornamento badge con lo stesso codice
+                                obj.ErrorMessage = obj.ErrorMessage != "" ? $"{obj.ErrorMessage} Inoltre {msgDuplicateUid}" : msgDuplicateUid;
+                            }
                         }
 
                         using (MemoryStream updatedExcelStream = new MemoryStream())
@@ -596,8 +751,8 @@ namespace Landscape.AccessControl.Controllers
                 {
                     item.RowsToImport = rows.Count(_ => _.IsOk);
                     item.RowsWithErrors = rows.Count(_ => !_.IsOk);
-                    // restituisco al client l'excel modificato solo se ci sono righe con errori
-                    item.ProcessedData = item.RowsWithErrors == 0 ? null : updatedFileData;
+                    item.RowsErrors = rows.Where(_ => _.ErrorMessage.Length > 0).Select(_ => new AcsFileRowError(_.CellRow, _.ErrorMessage)).ToArray();
+
                     item.ErrorMessage = "";
                     result = true;
                 }
@@ -640,7 +795,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL AcsFileImport.ProcessFile: " + e.Message, "ProcessFile", "AcsFileImport", "Landscape.AccessControl", e);
+               Log.WriteError("ERROR SQL AcsFileImport.ProcessFile: " + e.Message, "ProcessFile", "AcsFileImport", "Landscape.AccessControl", e);
             }
             catch (Exception e)
             {
@@ -648,7 +803,6 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
-        //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)
         {
@@ -668,7 +822,7 @@ namespace Landscape.AccessControl.Controllers
         }
 
         [HttpGet, Route("ProcessFile/{RequestID}/{UserID}")]
-        public HttpResponseMessage ProcessFile(string RequestID, int userID)
+        public HttpResponseMessage ProcessFile(string RequestID, int UserID)
         {
             AcsFile result = null;
 
@@ -679,7 +833,7 @@ namespace Landscape.AccessControl.Controllers
                 if (result.Status == AcsFileStatus.PARSED)
                 {
                     new Thread(() => {
-                        ProcessFile(userID, ref result);
+                        ProcessFile(UserID, ref result);
                     }).Start();
                 }
             }
@@ -690,29 +844,28 @@ namespace Landscape.AccessControl.Controllers
         }
 
         [HttpPost, Route("ImportFile")]
-        public HttpResponseMessage ImportFile(acsFile Item)
+        public HttpResponseMessage ImportFile(AcsFile Item)
         {
             try
             {
                 List<AcsFileRow> rows;
-                AcsFile xItem = Item.item;
                 AcsFile result = new AcsFile();
-                xItem.RequestDate = DateTime.Now;
+                Item.RequestDate = DateTime.Now;
 
-                if (xItem.RequestID == null || xItem.RequestID.Length < 8)
+                if (Item.RequestID == null || Item.RequestID.Length < 8)
                 {
                     result.ErrorMessage = "RequestID non fornito.";
                     return Request.CreateResponse(HttpStatusCode.OK, result);
                 }
 
-                requests.Add(xItem.RequestID, xItem);
+                requests.Add(Item.RequestID, Item);
 
                 new Thread(() => {
-                    ParseFile(Item.UserID, ref xItem, out rows);
+                    ParseFile(Item.UserID, ref Item, out rows);
                     RemoveOldRequests();
                 }).Start();
 
-                Log.WriteInfo($"AcsFileImport.ImportFile() Parsing started.   UserID = {Item.UserID}   RequestID = {xItem.RequestID}   FileName = {xItem.FileName}", "ImportFile", "AcsFileImport", "Landscape.AccessControl");
+                Log.WriteInfo($"AcsFileImport.ImportFile() Parsing started.   UserID = {Item.UserID}   RequestID = {Item.RequestID}   FileName = {Item.FileName}", "ImportFile", "AcsFileImport", "Landscape.AccessControl");
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException e)

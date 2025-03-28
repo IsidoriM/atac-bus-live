@@ -429,8 +429,8 @@ function redrawMarkers() {
         marker = markers[i];
         pos = toViewPos(marker.top, marker.left);
 
-        newWidth = 1.1 + (divPlanZoom * 0.1);
-        //newWidth = 1.22 + (divPlanZoom * 0.2);
+        newWidth = 0.5 + (divPlanZoom * 0.1); // marker piccoli per planimetrie ampie
+        //newWidth = 1.1 + (divPlanZoom * 0.1);
         newHeight = newWidth;
 
         markers[i].div.style.left = pos.left + 'px';
@@ -949,6 +949,7 @@ function zoomIn(x, y) {
     //divPlan.style.transition = "background-size .2s ease-in, background-position .2s ease-in";
 
     setTimeout(resetQuality, 500);
+
     if (divPlanZoom + 1 <= divPlanMaxZoom) {
 
         divPlanBgPositionX -= (x - divPlanBgPositionX) * (divPlanZoomSize - 1);
@@ -2027,8 +2028,6 @@ $(document).ready(function () {
     _api("GetList", "Location", "LocationPlanImageGet", locationID + "/0/0",
         function (result) {
 
-            var format = "data:image";
-
             var divPlan = document.getElementById("divPlan");
             var loc = result;
 
@@ -2038,33 +2037,20 @@ $(document).ready(function () {
                 return;
             }
 
-            var isSvg = loc[0].PlanFileName.indexOf('.svg') > -1;
-
-            if (isSvg) {
-                format = "data:image/svg+xml";
-                divPlanMaxZoom = 19;
-            }
-
             // get real size of plan image
             var imgTmp = document.getElementById('imgTmp');
-            imgTmp.src = format + ";base64," + loc[0].PlanImage;
+            imgTmp.src = "data:image;base64," + loc[0].PlanImage;
 
             imgTmp.onload = function () {
                 planImgWidth = imgTmp.naturalWidth;
                 planImgHeight = imgTmp.naturalHeight;
                 imgTmp.src = "";
-                divPlan.style.backgroundImage = "url(" + format + ";base64," + loc[0].PlanImage + ")";
+                divPlan.style.backgroundImage = "url(data:image;base64," + loc[0].PlanImage + ")";
                 fitPlan();
                 addWheelHandler();
-                setTimeout(function () {
-                    if (isSvg)
-                        $("#divPlan").attr('class', 'fadeInSvg');
-                    else
-                        $("#divPlan").attr('class', 'fadeIn');
-                }, 250);
+                setTimeout(function () { $("#divPlan").attr('class', 'fadeIn'); }, 250);
                 initViewLocation();
                 planLoaded = true;
-                //setTimeout(function () { $("#divPlan").addClass("shadowz"); }, 3000);
             }
         }
     );
@@ -2087,13 +2073,7 @@ function getLocationTree(result) {
     if (locationTree != undefined) {
         //var locationActual = locationTree.find(x => x.LocationID === parseInt(locationID));
         var locationActual = locationTree.find(function (x) { return x.LocationID === parseInt(locationID) });
-        pageViewModel.locationTree(locationTree);
-
         if (locationActual != undefined) {
-
-            pageViewModel.currentLocationName(locationActual.LocationName);
-            pageViewModel.currentLocationID(locationActual.LocationID);
-
             $("#locationActual_Name").html(locationActual.LocationName);
             var linkLocationBase = "ViewLocation.aspx?id=";
             var locationActual_Parent = undefined;
@@ -2103,10 +2083,6 @@ function getLocationTree(result) {
                 locationActual_Parent = locationTree.find(function (x) { return x.LocationID === locationActual_Parent_ID });
                 $("#locationActual_Parent").attr("title", locationActual_Parent.LocationName);
                 $("#locationActual_Parent").attr("onclick", "window.location.href='" + linkLocationBase + locationActual_Parent_ID + "'");
-
-                pageViewModel.parentLocationName(locationActual_Parent.LocationName);
-                pageViewModel.parentLocationID(locationActual_Parent.LocationID);
-
             } else {
                 $("#locationActual_Parent").css('color', 'gray');
             }
@@ -2121,9 +2097,6 @@ function getLocationTree(result) {
             if (locationActual_Brothers.length > 0) {
                 //var locationActual_Index = locationActual_Brothers.findIndex(x => x.LocationID === locationActual.LocationID);
                 var locationActual_Index = locationActual_Brothers.findIndex(function (x) { return x.LocationID === locationActual.LocationID });
-
-                pageViewModel.setNextPrevLocations(locationActual_Brothers, locationActual_Index);
-
                 if (locationActual_Index > 0) {
                     var locationActual_Brother_Left = locationActual_Brothers[locationActual_Index - 1];
                     $("#locationActual_Brother_Left").attr("title", locationActual_Brother_Left.LocationName);

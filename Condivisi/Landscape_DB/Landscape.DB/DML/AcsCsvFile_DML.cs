@@ -14,10 +14,11 @@ namespace Landscape.DB.DML
 {
     public enum AcsFileRowAction
     {
-        Add,
-        Update,
-        Delete,
-        Replace,
+        UpdateUserKey,
+        ReplaceCategory,
+        AddKey,
+        DeleteKey,
+        ReplaceKey,
         None
     }
 
@@ -31,7 +32,7 @@ namespace Landscape.DB.DML
         CODE,
         [Description("pin")]
         PIN,
-        [Description("azione chiave")]
+        [Description("azione")]
         KEY_ACTION,
         [Description("tipo")]
         TYPE,
@@ -76,7 +77,7 @@ namespace Landscape.DB.DML
         public int CellRow;
         public AcsUser User;
         public AcsBadge Badge;
-        public int AcsUserBadgeID;
+        public AcsUserBadge UserBadge, UserBadgeAssigned;
         public AcsFileRowAction Action;
         public List<int> BadgeCategoryIds;
         public string ErrorMessage;
@@ -122,6 +123,10 @@ namespace Landscape.DB.DML
 
                 if (transformedWord.Contains("'"))
                 {
+                    //se l'apice è all'inizio o alla fine, non faccio lo split
+                    if (transformedWord.Substring(0, 1) == "'" || transformedWord.Substring(transformedWord.Length - 1, 1) == "'")
+                        return transformedWord;
+
                     var splitWords = transformedWord.Split('\'');
                     return string.Join("'", splitWords.Select(w => char.ToUpper(w[0]) + w.Substring(1)));
                 }
@@ -162,10 +167,15 @@ namespace Landscape.DB.DML
             return !value.Contains(" ");
         }
 
+        //public static bool CheckUID(string input)
+        //{
+        //    //NOTA: questo formato è specifico per COMDATA
+        //    return new Regex("^[0-9A-F]{8}$").IsMatch(input);
+        //}
+
         public static bool CheckUID(string input)
         {
-            //NOTA: questo formato è specifico per COMDATA
-            return new Regex("^[0-9A-F]{8}$").IsMatch(input);
+            return input.Length > 3;
         }
 
         public static bool CheckPin(string input)
@@ -209,6 +219,17 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.NICK))
             {
+                if (Action == AcsFileRowAction.ReplaceCategory)
+                {
+                    if (value.Length > 0)
+                    {
+                        ErrorMessage = "Nic non necessario.";
+                        return false;
+                    }
+
+                    return true;
+                }
+
                 if (value.Length == 0)
                 {
                     ErrorMessage = "Nic non valorizzato.";
@@ -224,6 +245,17 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.CODE))
             {
+                if (Action == AcsFileRowAction.ReplaceKey || Action == AcsFileRowAction.ReplaceCategory)
+                { 
+                    if (value.Length > 0)
+                    {
+                        ErrorMessage = "Codice esadecimale (UID) non necessario.";
+                        return false;
+                    }
+
+                    return true;
+                }
+
                 if (value.Length == 0)
                 {
                     ErrorMessage = "Codice esadecimale (UID) non valorizzato.";
@@ -252,22 +284,28 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.KEY_ACTION))
             {
-                if (value.ToLower() == "aggiungi")
-                    Action = AcsFileRowAction.Add;
-                //else if (value.ToLower() == "aggiorna")
-                //    Action = AcsFileRowAction.Update;
-                else if (value.ToLower() == "elimina")
-                    Action = AcsFileRowAction.Delete;
-                else if (value.ToLower() == "sostituisci")
-                    Action = AcsFileRowAction.Replace;
+                if (value.ToLower() == "aggiorna chiave-persona")
+                    Action = AcsFileRowAction.UpdateUserKey;
+                else if (value.ToLower() == "modifica categoria")
+                    Action = AcsFileRowAction.ReplaceCategory;
+                else if (value.ToLower() == "aggiungi chiave")
+                    Action = AcsFileRowAction.AddKey;
+                else if (value.ToLower() == "elimina chiave")
+                    Action = AcsFileRowAction.DeleteKey;
+                else if (value.ToLower() == "sostituisci chiave")
+                    Action = AcsFileRowAction.ReplaceKey;
                 else
                 {
+                    Action = AcsFileRowAction.None;
                     ErrorMessage = $"Azione chiave non valida. Valori possibili: Aggiungi, Sostituisci, Elimina.";
                     return false;
                 }
             }
             else if (columnName == ColumnHeader(AcsFileColumns.TYPE))
             {
+                if (Action == AcsFileRowAction.ReplaceKey || Action == AcsFileRowAction.ReplaceCategory)
+                    return true;
+                
                 AcsBadgeType type = BadgeTypes.FirstOrDefault(_ => _.AcsBadgeTypeName.ToLower() == value.ToLower());
 
                 if (type != null)
@@ -280,6 +318,9 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.CLASS))
             {
+                if (Action == AcsFileRowAction.ReplaceKey || Action == AcsFileRowAction.ReplaceCategory)
+                    return true;
+
                 AcsBadgeClassification badgeClass = BadgeClasses.FirstOrDefault(_ => _.AcsBadgeClassificationName.ToLower() == value.ToLower());
 
                 if (badgeClass != null)
@@ -295,6 +336,32 @@ namespace Landscape.DB.DML
                 AcsCategory category;
                 List<string> catNames = value.Split(categorySeparator).Select(_ => _.ToLower().Trim()).ToList();
 
+                if (Action == AcsFileRowAction.ReplaceCategory)
+                {
+                    if (value == "")
+                    {
+                        ErrorMessage = "Se si vuole rimuovere ogni catergoria associata alla persona specificata, digitare il carattere \"*\" (asterisco) nella colonna delle Categorie. ";
+                        return false;
+                    }
+                    else if (value == "*")
+                    {
+                        return true;
+                    }
+                }
+
+                if (Action == AcsFileRowAction.UpdateUserKey)
+                {
+                    if (value == "")
+                    {
+                        ErrorMessage = "Se si vuole rimuovere ogni catergoria associata alla chiave specificata, digitare il carattere \"*\" (asterisco) nella colonna delle Categorie. ";
+                        return false;
+                    }
+                    else if (value == "*")
+                    {
+                        return true;
+                    }
+                }
+
                 foreach (string catName in catNames)
                 {
                     category = Categories.FirstOrDefault(_ => _.AcsCategoryName.ToLower() == catName.ToLower());
@@ -306,7 +373,7 @@ namespace Landscape.DB.DML
                     {
                         BadgeCategoryIds.Add(category.AcsCategoryID);
                     }
-                    else if (Action != AcsFileRowAction.Delete) // in caso di eliminazione la categoria non è obbligatoria
+                    else if (Action != AcsFileRowAction.DeleteKey) // in caso di eliminazione la categoria non è obbligatoria
                     {
                         ErrorMessage =  $"Categoria \"{catName}\" non valida. " +
                                         $"Accedere alla funzionalità Categorie per visualizzare quelle disponibili. ";
@@ -375,6 +442,9 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.NAME))
             {
+                if (Action == AcsFileRowAction.AddKey || Action == AcsFileRowAction.ReplaceKey || Action == AcsFileRowAction.ReplaceCategory)
+                    return true;
+
                 if (value.Length == 0)
                 {
                     ErrorMessage = "Nome non valorizzato.";
@@ -385,6 +455,9 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.LAST_NAME))
             {
+                if (Action == AcsFileRowAction.AddKey || Action == AcsFileRowAction.ReplaceKey || Action == AcsFileRowAction.ReplaceCategory)
+                    return true;
+
                 if (value.Length == 0)
                 {
                     ErrorMessage = "Cognome non valorizzato.";
@@ -395,6 +468,9 @@ namespace Landscape.DB.DML
             }
             else if (columnName == ColumnHeader(AcsFileColumns.FISCAL_CODE))
             {
+                if (Action == AcsFileRowAction.AddKey)
+                    return true;
+
                 if (value.Length == 0)
                 {
                     ErrorMessage = "Codice fiscale non valorizzato.";
@@ -489,17 +565,34 @@ namespace Landscape.DB.DML
         PROCESSED = 4
     }
 
+    public class AcsFileRowError
+    {
+        public int RowIndex { get; set; }
+        public string ErrMessage { get; set; }
+
+        public AcsFileRowError() { }
+
+        public AcsFileRowError(int rowIndex, string errMessage)
+        {
+            RowIndex = rowIndex;
+            ErrMessage = errMessage;
+        }
+    }
+
+
     public class AcsFile
     {
         #region attributes
         string  _RequestID;
         DateTime _RequestDate;
         String _FileName;
+        int _UserID;
         byte[] _Data;
         byte[] _ProcessedData;
         String _ErrorMessage;
         int    _RowsToImport;
         int    _RowsWithErrors;
+        AcsFileRowError[] _RowsErrors;
         AcsFileStatus _Status = AcsFileStatus.PARSING;
         #endregion
 
@@ -523,6 +616,7 @@ namespace Landscape.DB.DML
             _ErrorMessage = acsFile.ErrorMessage;
             _RowsToImport = acsFile.RowsToImport;
             _RowsWithErrors = acsFile.RowsWithErrors;
+            _RowsErrors = acsFile.RowsErrors;
             _Status = acsFile.Status;
         }
 
@@ -541,6 +635,11 @@ namespace Landscape.DB.DML
         {
             get { return _FileName; }
             set { _FileName = value; }
+        }
+        public int UserID
+        {
+            get { return _UserID; }
+            set { _UserID = value; }
         }
         public byte[] Data
         {
@@ -566,6 +665,12 @@ namespace Landscape.DB.DML
         {
             get { return _ErrorMessage; }
             set { _ErrorMessage = value; }
+        }
+
+        public AcsFileRowError[] RowsErrors
+        {
+            get { return _RowsErrors; }
+            set { _RowsErrors = value; }
         }
         public AcsFileStatus Status
         {

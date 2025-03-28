@@ -56,9 +56,18 @@ function showImportDialog() {
                                 '</div>' +
                                 '<div id="divImport" style="display: table-cell; vertical-align: middle; text-align: center; line-height: 130%">' +
                                 '</div>' +
+                               
                             '</div>' +
                         '</td>' +
                     '</tr>' +
+
+                    '<tr>' +
+                        '<td>' +
+                            '<table id="tblFileErrors" class="dataTable" border="0" style="width:100%; display: block; max-height: 25vh; overflow-y: auto;">' +
+                            '</table>'
+                        '</td>' +
+                    '</tr>' +
+
                 '</table>';
 
     importDialog = bootbox.dialog({
@@ -101,13 +110,25 @@ function importMsg(text, type) {
 function manageParsed(result) {
     if (result.RowsWithErrors > 0) { // presenti righe con errori
 
-        if (!result.ProcessedData) {
-            importMsg("§§MSG/MISSING_FILE", msgType.Error);
-            return;
-        }
+        importMsg('§§MSG/FAILED_IMPORT_REPORT ' + result.RowsWithErrors + '. §§MSG/FAILED_IMPORT_RETRY', msgType.Error);
+        $('#tblFileErrors').html('');
 
-        importMsg(  '§§MSG/FAILED_IMPORT<br><a class="aAcsImp" href="#" onclick="downloadBase64File();">§§MSG/FAILED_IMPORT_DOWNLOAD</a> §§MSG/FAILED_IMPORT_REPORT</br>' +
-                    '§§MSG/FAILED_IMPORT_RETRY', msgType.Error);
+        var thead = $('<thead style="position: sticky; top: 0; z-index: 1;">');
+        var row = $('<tr>');
+        row.append($('<th style="padding-left:0; font-size: 0.6vw; background-color:darkred; width: 100%; white-space: nowrap; line-height: 3.5; display: inline-block;">').text('N. riga'));
+        row.append($('<th style="padding-left:0; font-size: 0.6vw; background-color:darkred; width: 100%; white-space: nowrap; line-height: 3.5">').text('Errore'));
+        thead.append(row);
+        $('#tblFileErrors').append(thead);
+
+        $.each(result.RowsErrors, function (index, obj) {
+            //for (i = 0; i < 100; i++) {
+
+                row = $('<tr>');
+                row.append($('<td style="padding-left:0">').text(obj.RowIndex));
+                row.append($('<td style="padding-left:0">').text(obj.ErrMessage));
+                $('#tblFileErrors').append(row);
+            //}
+        });
 
         lastReceivedFileData = result.ProcessedData;
         lastReceivedFileName = result.FileName;

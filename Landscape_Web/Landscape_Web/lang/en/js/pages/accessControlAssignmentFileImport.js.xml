@@ -66,11 +66,11 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>FAILED_IMPORT_REPORT</Name>
-					<Text>the report to view the details,</Text>
+					<Text>Detected issues:</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>FAILED_IMPORT_RETRY</Name>
-					<Text>correct the inconsistencies and try again to import the file.</Text>
+					<Text>Correct the file and try importing it again.</Text>
 				</LangLabel>
 				
 				<LangLabel>
