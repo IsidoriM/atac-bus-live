@@ -1,9 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Main.Master" AutoEventWireup="True" CodeBehind="Dashboard.aspx.cs" Inherits="Landscape.Web.Dashboard" %>
 
 <%@ Register Src="~/controls/NavMenu.ascx" TagPrefix="uc1" TagName="NavMenu" %>
-
-
-
+ 
 <asp:Content ID="Content1" ContentPlaceHolderID="LeftPanel" runat="server">
     <section id="sidebar-menu" class="sidebar">
         <!-- Sidebar user panel -->
@@ -24,7 +22,7 @@
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
-
+ 
     <div class="pageCentral" id="pageCentral">
         <br />
 
@@ -37,7 +35,7 @@
                 <div class="counterIcon">
                     <span class="circle-text" id="tot-ut"></span>
                 </div>
-                <h3 class="mb-0">§§COUNTERS_LABELS/UNIT_TITLE</h3>
+                <h3 class="mb-0 title-count">§§COUNTERS_LABELS/UNIT_TITLE</h3>
                 <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/UNIT_DES</p>
             </div>
 
@@ -48,7 +46,7 @@
                 <div class="counterIcon">
                     <span class="circle-text" id="tot-site"></span>
                 </div>
-                <h3 class="mb-0">§§COUNTERS_LABELS/SITE_TITLE</h3>
+                <h3 class="mb-0 title-count">§§COUNTERS_LABELS/SITE_TITLE</h3>
                 <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/SITE_DES</p>
             </div>
 
@@ -59,7 +57,7 @@
                 <div class="counterIcon">
                     <span class="circle-text" id="tot-device"></span>
                 </div>
-                <h3 class="mb-0">§§COUNTERS_LABELS/DEVICE_TITLE</h3>
+                <h3 class="mb-0 title-count">§§COUNTERS_LABELS/DEVICE_TITLE</h3>
                 <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/DEVICE_DES</p>
             </div>
 
@@ -70,7 +68,7 @@
                 <div class="counterIcon">
                     <span class="circle-text" id="tot-users"></span>
                 </div>
-                <h3 class="mb-0">§§COUNTERS_LABELS/PERSONS_TITLE</h3>
+                <h3 class="mb-0 title-count">§§COUNTERS_LABELS/PERSONS_TITLE</h3>
                 <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/PERSONS_DES</p>
             </div>
 
@@ -89,7 +87,7 @@
                         <span class="circle-text" id="tot-access"></span>
                     </div>
                 </div>
-                <h3 class="mb-0">§§COUNTERS_LABELS/ACCESS_TITLE</h3>
+                <h3 class="mb-0 title-count">§§COUNTERS_LABELS/ACCESS_TITLE</h3>
                 <p class="text-body-secondary fs-9 mb-0">§§COUNTERS_LABELS/ACCESS_DES</p>
             </div>
 
@@ -99,7 +97,7 @@
         <!-- Sezione generatrice Unità -->
         <div id="openDetail">
 
-            <h2 style="justify-self: center;">§§PAGE_LABELS/UNIT </h2>
+            <h2 style="justify-self: center;font-size:1.5vw;">§§PAGE_LABELS/UNIT </h2>
             <br />
             <div id="data-ut-unavailable" style="display: none; position: absolute;">
                 <h2 id="ut-unavailable"></h2>
@@ -132,7 +130,7 @@
                             <img src="img/dashboard/site_white.png" id="imgCabina-partial" style="width: 50%;" />
 
                             <div class="counterIcon">
-                                <span class="circle-text site-count" id="partial-site"></span>
+                                <span class="circle-text-mini site-count" id="partial-site"></span>
                             </div>
                         </div>
                         <h2 class="mb-0">Siti</h2>
@@ -143,7 +141,7 @@
                             <h2 id="site-unavailable"></h2>
                         </div>
 
-                        <div id="site-graph-card" style="display: inline-flex; width: 100%">
+                        <div id="site-graph-card" class="graph-card-layout">
                             <div class="container-canv">
                                 <canvas id="sitesCake"></canvas>
                             </div>
@@ -177,7 +175,7 @@
                             <img src="img/dashboard/device_white.png" id="imgDevice" style="width: 50%; transform: scale(1.6);" />
 
                             <div class="counterIcon">
-                                <span class="circle-text device-count" id="partial-device"></span>
+                                <span class="circle-text-mini device-count" id="partial-device"></span>
                             </div>
                         </div>
                         <h2 class="mb-0">Dispositivi</h2>
@@ -189,7 +187,7 @@
                         </div>
 
 
-                        <div id="device-graph-card" style="display: inline-flex; width: 100%">
+                        <div id="device-graph-card" class="graph-card-layout">
                             <div class="container-canv">
                                 <canvas id="barDeviceChart"></canvas>
                             </div>
@@ -227,7 +225,7 @@
                             <img src="img/dashboard/persons_white.png" id="imgUsers-partial" style="width: 50%;" />
 
                             <div class="counterIcon">
-                                <span class="circle-text users-count" id="partial-persons"></span>
+                                <span class="circle-text-mini users-count" id="partial-persons"></span>
                             </div>
                         </div>
                         <h2 class="mb-0">§§COUNTERS_LABELS/UNIT_TITLE</h2>
@@ -238,7 +236,7 @@
                             <h2 id="persons-unavailable"></h2>
                         </div>
 
-                        <div id="persons-graph-card" class="container-graph-table">
+                        <div id="persons-graph-card" class="container-graph-table"> 
                             <div class="container-canv" style="width: 80%;">
                                 <canvas id="doughnutPersons"></canvas>
                             </div>
@@ -264,26 +262,26 @@
                                 <img src="img/dashboard/access_door_white4.png" id="imgUsers-partial2" style="width: 50%;" />
 
                                 <div class="counterIcon">
-                                    <span class="circle-text access-count" id="partial-access"></span>
+                                    <span class="circle-text-mini access-count" id="partial-access"></span>
                                 </div>
                             </div>
                             <div class="column-partial" style="transform: scale(0.6)">
                                 <span class="circle-text">(</span>
-                                <img src="img/dashboard/access_ok.png" alt="Icona Accessi OK" style="width: 50%;" />
+                                <img src="img/dashboard/access_ok.png" alt="Icona Accessi OK" style="width: 40%;" />
 
                                 <!-- Contatore Accessi OK -->
                                 <div>
                                     <div class="counterIcon">
-                                        <span class="circle-text access-ok-count" id="partial-ok-access"></span>
+                                        <span class="circle-text-mini access-ok-count" id="partial-ok-access"></span>
                                     </div>
                                 </div>
 
                                 <!-- Contatore Accessi Negati -->
-                                <img src="img/dashboard/access_ko.png" alt="Icona Accessi Negati" style="width: 50%;" />
+                                <img src="img/dashboard/access_ko.png" alt="Icona Accessi Negati" style="width: 40%;" />
 
                                 <div>
                                     <div class="counterIcon">
-                                        <span class="circle-text access-denied-count" id="partial-ko-access"></span>
+                                        <span class="circle-text-mini access-denied-count" id="partial-ko-access"></span>
                                     </div>
                                 </div>
                                 <span class="circle-text">)</span>
@@ -300,7 +298,7 @@
 
                         <div>
 
-                            <div id="access-graph-card" class="container-graph-table" style="display: flex; width: 100%;">
+                            <div id="access-graph-card" class="container-graph-table graph-card-layout">
 
                                 <div class="container-canv" style="flex-direction: column">
 
@@ -364,6 +362,7 @@
                     <div>
                         <h3>§§PAGE_LABELS/GRAPH_LOG</h3>
                     </div>
+                     
                     <div class="card-new">
                         <ul class="log-access">
                         </ul>
@@ -384,7 +383,7 @@
 <script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
 
 <script type="text/javascript">
-
+ 
     $(document).ready(function () {
         initPage();
     });

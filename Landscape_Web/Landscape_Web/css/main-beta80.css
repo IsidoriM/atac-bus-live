@@ -3060,7 +3060,6 @@ div.bootbox-body {
  
 /* ZOOM */
 .zoomable {
-    position: static !important;
     /* Rimuove il vincolo dai genitori, permettendogli di essere posizionato ovunque 
         - attenzione a questo valore che puo dare problmei static*/
     overflow: visible;
@@ -3072,6 +3071,7 @@ div.bootbox-body {
         transform: scale(1.5); /* Aumenta la dimensione durante il passaggio del mouse */
         left: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
         top: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
+        position: static !important;
     }
 
 .zoomWidget {

@@ -23,15 +23,15 @@ let default_tooltip_chart = {
     borderColor: '#fff',
     borderWidth: 0,
     padding: 10,
-    titleFont: { size: 25, weight: 'bold' },
-    bodyFont: { size: 23 }
+    titleFont: { size: 22, weight: 'bold' },
+    bodyFont: { size: 18 }
 };
 let default_legend_chart = {
     labels: {
         usePointStyle: true,
         color: 'white',
         font: {
-            size: 23
+            size: 17,
         },
         pointStyle: 'rectRounded'
 
@@ -285,7 +285,7 @@ function changeView_NoData(data, name) {
     const graph_msg = document.getElementById(`${name}-unavailable`);
 
     // Controlla se ci sono dati
-    if (data === -1 || data.length == 0) {
+    if (data === -1 || data.length == 0 || (name == 'access') && data[0].AcsAccessID == 0) {
         GraphCard.style.display = "none";
         dataUnavailableDiv.style.display = "block";
         graph_msg.textContent = "§§MSG/NO_DATA";
@@ -952,7 +952,7 @@ async function getAccessHistoryOfTenants(id_tenant) {
     await _api("GetListObj", "Dashboard", "DashTenantAccessHistoryGet", obj, function (result) {
         
         var res = prepareDataForChart(result);
-        debugger;
+
         var count_period = result.length > 0 ? result[0].TotalAccessCount : 0;
 
         let div_access_partial = document.getElementById('period-count-access');
@@ -1010,7 +1010,7 @@ function prepareDataForChart(data) {
         return result;
     }
 
-    debugger;
+
     data.forEach(entry => {
         const cleanedDate = entry.AcsAccessDate.split('T')[0]; // Rimuovi solo la data per il grafico
         const fullDateTime = entry.AcsAccessDate; // Mantieni la data completa con orario
@@ -1051,6 +1051,7 @@ function GenerateTimeLineDoubleDiagram(result) {
     document.getElementById('partial-access').textContent = partial_ok + partial_ko;
     document.getElementById('partial-ok-access').textContent = partial_ok;
     document.getElementById('partial-ko-access').textContent = partial_ko;
+
 
 
     // Combina tutte le date in modo univoco + // Ordina le date
@@ -1104,6 +1105,8 @@ function GenerateTimeLineDoubleDiagram(result) {
                 intersect: true // Rimane anche se il mouse non è perfettamente sopra il punto
             },
             plugins: {
+                // per andare a capo nel tooltip bisogna dargli un array
+
                 tooltip: {
                     ...default_tooltip_chart,
                     sticky: true, 
@@ -1124,18 +1127,59 @@ function GenerateTimeLineDoubleDiagram(result) {
 
                             // Prendi i dettagli temporali dal dataset
                             const detailedTimes = dataset[dateKey] || [];
-                            const timeList = detailedTimes.map(dateTime => {
-                                const time = new Date(dateTime).toLocaleTimeString('it-IT', {
+                            const timeList = detailedTimes.map(value => {
+                                const time = new Date(value.time).toLocaleTimeString('it-IT', {
                                     hour: '2-digit',
                                     minute: '2-digit'
                                 });
                                 return time;
                             });
                             // Mostra gli orari nel tooltip
-                            const maxDisplayTimes = 4; // Numero massimo di orari da mostrare
-                            const additionalTimes = detailedTimes.length > maxDisplayTimes ? `... e altri ${detailedTimes.length - maxDisplayTimes}` : '';
+                            const maxDisplayTimes = 4; // Numero massimo di gruppi di orari da mostrare
+                            const groupSize = 3; // Numero di orari da mostrare per riga
+                            const groupedTimes = []; // Array dei gruppi di orari
 
-                            return `${label}: ${value}\nOrari:\n${timeList.slice(0, maxDisplayTimes).join(', ')} ${additionalTimes}`;
+                            // Raggruppa gli orari in gruppi di 3
+                            for (let i = 0; i < Math.min(timeList.length, maxDisplayTimes * groupSize); i += groupSize) {
+                                groupedTimes.push(timeList.slice(i, i + groupSize).join(', '));
+                            }
+
+                            const additionalTimes =
+                                detailedTimes.length > maxDisplayTimes * groupSize
+                                    ? `... e altri ${detailedTimes.length - maxDisplayTimes * groupSize}`
+                                    : '';
+
+                            // Ritorna un array di stringhe per il tooltip
+                            return [
+                                `${label}: ${value}`, // Prima riga
+                                `Orari:`, // Seconda riga
+                                ...groupedTimes, // Raggruppi di orari (righe separate)
+                                additionalTimes // Righe extra se ci sono troppi orari
+                            ];
+                        },
+                        external: function (context) {
+                            const tooltipModel = context.tooltip;
+                            const chartArea = context.chart.chartArea;
+
+                            if (tooltipModel.opacity === 0) {
+                                return; // Tooltip nascosto, niente da fare
+                            }
+
+                            // Controlla e correggi la posizione del tooltip
+                            let positionX = tooltipModel.caretX;
+                            let positionY = tooltipModel.caretY;
+
+                            if (positionX + tooltipModel.width > chartArea.right) {
+                                positionX = chartArea.right - tooltipModel.width; // Evita overflow a destra
+                            }
+                            if (positionY + tooltipModel.height > chartArea.bottom) {
+                                positionY = chartArea.bottom - tooltipModel.height; // Evita overflow in basso
+                            }
+
+                            // Applica le correzioni al tooltip
+                            const tooltipEl = document.getElementById('custom-tooltip');
+                            tooltipEl.style.left = `${positionX}px`;
+                            tooltipEl.style.top = `${positionY}px`;
                         }
                      }
                 },
@@ -1246,15 +1290,7 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
         const allDates = Array.from(new Set([...Object.keys(detailedOk), ...Object.keys(detailedKo)]))
             .sort((a, b) => new Date(b) - new Date(a)); // Ordinamento decrescente
 
-        // Itera su tutte le date ordinate
-        allDates.forEach(dateKey => {
-            const okEvents = includeOk ? (detailedOk[dateKey] || []) : []; // Recupera eventi "ok" se inclusi
-            const koEvents = includeKo ? (detailedKo[dateKey] || []) : []; // Recupera eventi "ko" se inclusi
-
-            // Qui puoi gestire il rendering o l'elaborazione degli eventi
-           // console.log(`Data: ${dateKey}, OK: ${okEvents.length}, KO: ${koEvents.length}`);
-        });
-
+         
         // Itera su tutte le date
         allDates.forEach(dateKey => {
             const okEvents = includeOk ? (detailedOk[dateKey] || []) : []; // Recupera eventi "ok" se inclusi
@@ -1279,30 +1315,34 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
             // Ordina gli eventi per data
             combinedEvents.sort((a, b) => b.date - a.date);
             // Crea il rendering degli eventi ordinati
-            debugger;
+
             combinedEvents.forEach(event => {
                 const time = event.date.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
                 const item = document.createElement('div');
                 item.classList.add('row-access-details');
-               /*
-                item.style.display = "flex";
-                item.style.alignItems = "baseline";
-                item.style.justifyContent = "flex-start";
-               */
 
                 const dot = document.createElement('span');
                 dot.classList.add('round-details');
                 dot.style.backgroundColor = event.type === 'ok' ? "#5ef06a" : "#f54343"; // Verde per "ok", rosso per "ko"
 
                 const text_time = document.createElement('span');
-                text_time.textContent = time + ' - ' ;
-                text_time.style.fontSize = "large";
-                text_time.style.minWidth = "25%";
+
+                // Dividi l'orario nei suoi componenti (ora:minute e secondi)
+                const [hourMinute, seconds] = time.split(':').reduce((acc, part, index) => {
+                    if (index < 2) acc[0].push(part); // Ore e minuti
+                    else acc[1] = part; // Secondi
+                    return acc;
+                }, [[], ""]);
+
+                // Unisci ore e minuti, e crea uno span per i secondi
+                text_time.innerHTML = `${hourMinute.join(':')}<span class="access-details-time-sec">:${seconds}</span>`;
+                text_time.classList.add("access-details-time-hour")
+
 
                 const text_name = document.createElement('span');
-                text_name.textContent = event.name;
+                text_name.textContent = event.name.trim();
                 text_name.style.fontSize = "large";
-                text_name.style.textAlign = "justify";
+                text_name.style.textAlign = "start";
 
                 item.appendChild(dot);
                 item.appendChild(text_time);
@@ -1310,6 +1350,7 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
 
                 dateContainer.appendChild(item);
             });
+
    
             const countItem = document.createElement('li');
             var txt = '( <img src="img/dashboard/access_ok.png" style="width:20px;"/>:' + okEvents.length + '  <img src="img/dashboard/access_ko.png" style="width:20px;"/>:' + koEvents.length + ' )';
@@ -1373,7 +1414,6 @@ function ProcessDataDevice(result) {
         
     }
 
-
     result.forEach(item => {
        
         const model = item.DeviceModelName;
@@ -1384,10 +1424,10 @@ function ProcessDataDevice(result) {
              const baseColor = colorMapping[count]|| 'rgba(128, 128, 128, 0.5)'; // Grigio se non mappato
             // Genera una variante di colore basata sul SiteSubtypeID
             modelColorMapping[model] = baseColor; 
-
             groupedData[model] = {
                 activeCount: 0,
                 inactiveCount: 0,
+                acsUsersCount: item.AcsUsersCount ?? 0,
                 color: baseColor,
                 deviceID: item.DeviceID,
                 tenant: item.TenantName, // Per mantenere il contesto del tenant
@@ -1484,15 +1524,17 @@ function GenerateBarDiagramX(result) {
                     stacked: true,
                     beginAtZero: true,
                     ticks: {
-                        color: '#fff', font: { size: 25 }, }
+                        color: '#fff', font: { size: 18 }, }
                 }
             },
             plugins: {
                 tooltip: {
                     ...default_tooltip_chart,
+                    usePointStyle: true,           
                     sticky: true,
                     callbacks: {
                         label: function (context) {
+                            console.log(context)
                             return `${context.chart.data.labels[context.dataIndex]} - ${context.dataset.label}: ${context.raw}`;
                         }
                     }
@@ -1532,7 +1574,7 @@ function GenerateBarDiagramX(result) {
                         },
                         color: '#fff',
                         font: {
-                            size: 23
+                            size: 17
                         }
                     },
 
@@ -1772,9 +1814,26 @@ function renderDeviceListFiltered(chart, deviceDictionary, listSelector) {
 
         deviceDetails.innerHTML = `
             <strong class='strong-graph-title'>${deviceID}</strong>
-            <div style='display: flex'>
-            <div class="device-details-graph-ac"> §§LEGEND/ACTIVE : ${device.activeCount}   </div>
-            <div class='device-details-graph-in'> §§LEGEND/DEACTIVE : ${device.inactiveCount}  </div>  
+            <div style='display: list-item'>
+          
+            <div class="device-details-graph-ac full-width">
+            <span class="align-left">§§LEGEND/ACTIVE :</span>
+            <span class="align-right">${device.activeCount ?? 0}</span>
+            </div>
+
+
+            <div class="device-details-graph-ac full-width">
+            <span class="align-left">§§LEGEND/DEACTIVE :</span>
+            <span class="align-right">${device.inactiveCount ?? 0}</span>
+            </div>
+
+
+            <div class="device-details-graph-ac full-width">
+            <span class="align-left">§§LEGEND/JOIN_PERSON :</span>
+            <span class="align-right">${device.acsUsersCount ?? 0}</span>
+            </div>
+
+
              </div> 
         `;
 

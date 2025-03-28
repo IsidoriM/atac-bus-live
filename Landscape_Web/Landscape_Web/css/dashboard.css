@@ -79,8 +79,8 @@ html {
     gap: 10px;
     padding: 10px;
     border: 1px solid;
-    border-radius: 6px;
-    margin: 20px 20px;
+    margin: 0px 20px;
+    border-bottom: none;
 }
 
 
@@ -100,7 +100,7 @@ html {
 }
 
 .text-body-secondary {
-    font-size: large;
+    font-size: medium;
     inline-size: max-content;
     place-self: center;
 }
@@ -131,7 +131,7 @@ html {
 }
 
 .circle-text {
-    font-size: 5rem;
+    font-size: 4rem;
     font-weight: bold;
     color: #ccc; /*  #000; */
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
@@ -170,11 +170,42 @@ html {
     width: 50%;
     text-align: start;
 }
+/* Contenitore principale */
+.device-details-graph-ac {
+    display: flex;
+    width: 80%;
+}
+
+/* Per il testo a sinistra */
+.align-left {
+    text-align: left; /* Allinea il testo a sinistra */
+    flex-grow: 1; /* Lascia che occupi lo spazio disponibile a sinistra */
+    white-space: pre;
+}
+
+/* Per i numeri a destra */
+.align-right {
+    text-align: right; /* Allinea i numeri a destra */
+    min-width: 50px; /* Assicura un'area minima per i numeri */
+}
+
+
 .row-access-details {
     display: flex;
     align-items: baseline;
     justify-content: flex-start;
 }
+.access-details-time-sec {
+    font-size: small;
+    font-family: monospace;
+    
+}
+.access-details-time-hour {
+   font-size: large;
+    min-width: 30%;
+    padding-right: 12px;
+}
+
 
 .round-details {
     min-width: 1rem;
@@ -259,7 +290,7 @@ html {
 }
 
 .circle-text-mini {
-    font-size: large;
+    font-size: 3rem;
     font-weight: bold;
     color: #ccc; /*  #000; */
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
@@ -270,6 +301,10 @@ html {
     margin-bottom: 0 !important;
     margin-top: 0px;
 }
+.title-count {
+    font-size: large;
+}
+
 
 .containerTU span, p, h4, div {
     color: #b8c7ce;
@@ -293,6 +328,7 @@ html {
     justify-items: center;
     height: 500px;
     width: 30%;
+    margin-left: 0.3rem;
 }
 
 .container-canv {
@@ -318,9 +354,10 @@ html {
     flex: 1;
     text-align: center;
     padding: 15px;
-    /*     background-color: #f8f9fa;*/
+    background-color: #434a54;
     border-radius: 10px;
     border: 4px groove #ccc; /*  1px solid #ccc; */
+    overflow-x: auto;
 }
 
 .box-resize {
@@ -392,13 +429,13 @@ html {
 }
 
 .button-container {
-    position: static; /* Posizionamento assoluto rispetto a .details-block */
+    position: absolute !important; /* Posizionamento assoluto rispetto a .details-block */
     bottom: 15px; /* Posizionamento dal fondo */
     right: 15px; /* Posizionamento dalla destra */
 }
 
 .time-container {
-    position: static; /* Posizionamento assoluto rispetto a .details-block */
+    position: absolute !important; /* Posizionamento assoluto rispetto a .details-block */
     bottom: 15px; /* Posizionamento dal fondo */
     left: 30px; /* Posizionamento dalla sx */
 }
@@ -441,7 +478,7 @@ html {
     }
 #openDetail {
     border: 1px solid;
-    margin: 20px;
+    margin: 0px 20px;
 }
 
 
@@ -621,12 +658,14 @@ html {
         gap: 15px;
     }
 
+
     .log-access .icon, .log-join .icon {
-        width: 18px; /* Dimensioni del pallino */
-        height: 16px;
         background-color: rgba(54, 162, 235, 0.7);
-        border-radius: 50%; /* Forma circolare */
-        margin-right: 5px; /* Spazio tra il pallino e il testo */
+        min-width: 1.4rem;
+        min-height: 1.4rem;
+        border-radius: 50%;
+        margin-right: 5px;
+
     }
 
     .log-access .date, .log-join .date {
@@ -658,6 +697,11 @@ html {
         text-align: left;
     }
 
+.graph-card-layout {
+    display: inline-flex;
+    width: 100%;
+    justify-content: space-between;
+}
 
 .graph-user-list {
     list-style: none; /* Rimuove lo stile predefinito */
@@ -689,7 +733,6 @@ canvas {
     transform-origin: top left; /* Origine in alto a sinistra */
     height: 100%;
     width: 100%;
-    box-shadow: 3px 6px 6px 7px rgba(0, 0, 0, 0.1);
     padding: 5px;
 }
 
@@ -731,6 +774,9 @@ h3, h2 {
     height: 400px;
     margin: auto;
 }
+
+
+ 
 
 .singleContainer {
     text-align: center;
