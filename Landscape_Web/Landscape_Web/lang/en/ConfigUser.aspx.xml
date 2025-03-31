@@ -87,11 +87,11 @@
         </LangLabel>
         <LangLabel>
           <Name>DEFAULT_TENANT_ID</Name>
-          <Text>Default tenant</Text>
+          <Text>Default Terr. Unit</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANTS</Name>
-          <Text>Tenant</Text>
+          <Text>Terr. Units</Text>
         </LangLabel>
         <LangLabel>
           <Name>AUTHTYPE</Name>
@@ -186,15 +186,15 @@
         </LangLabel>
         <LangLabel>
           <Name>NO_TENANTS</Name>
-          <Text>Please select at least one tenant to enable</Text>
+          <Text>Please select at least one territorial unit to enable</Text>
         </LangLabel>
         <LangLabel>
           <Name>NO_DEFAULT_TENANT</Name>
-          <Text>Please select the default tenant</Text>
+          <Text>Please select the default territorial unit</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_DEFAULT_TENANT</Name>
-          <Text>The default tenant must be among those enabled</Text>
+          <Text>The default territorial unit must be among those enabled</Text>
         </LangLabel>
         <LangLabel>
           <Name>SITE</Name>

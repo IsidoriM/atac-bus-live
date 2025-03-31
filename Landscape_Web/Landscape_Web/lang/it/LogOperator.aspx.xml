@@ -55,7 +55,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenants</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
       </Labels>
     </LangGroup>
@@ -192,7 +192,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenant</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>DEVICE</Name>

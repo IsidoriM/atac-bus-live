@@ -79,7 +79,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT_ID</Name>
-          <Text>Assegnazione Tenant</Text>
+          <Text>Assegnazione Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>BADGE_CLASS_ID</Name>
@@ -87,11 +87,11 @@
         </LangLabel>
         <LangLabel>
           <Name>DEFAULT_TENANT_ID</Name>
-          <Text>Tenant predefinito</Text>
+          <Text>Unità Terr. predefinita</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANTS</Name>
-          <Text>Tenant</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>AUTHTYPE</Name>
@@ -186,15 +186,15 @@
         </LangLabel>
         <LangLabel>
           <Name>NO_TENANTS</Name>
-          <Text>Assegnare all'utente almeno un tenant</Text>
+          <Text>Assegnare all'utente almeno una unita' territoriale</Text>
         </LangLabel>
         <LangLabel>
           <Name>NO_DEFAULT_TENANT</Name>
-          <Text>Selezionare il tenant predefinito</Text>
+          <Text>Selezionare l'unita' territoriale predefinita</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_DEFAULT_TENANT</Name>
-          <Text>Il tenant predefinito deve essere tra quelli assegnati</Text>
+          <Text>L'unita' territoriale predefinita deve essere tra quelle assegnate</Text>
         </LangLabel>
         <LangLabel>
           <Name>SITE</Name>

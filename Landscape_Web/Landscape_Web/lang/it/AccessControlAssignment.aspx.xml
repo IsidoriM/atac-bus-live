@@ -60,7 +60,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>INFO</Name>
-					<Text><![CDATA[La funzionalità consente di importare un file Excel contenente le assegnazioni tra persone e chiavi all'interno dei tenant di propria competenza.<br/>I dati possono essere aggiunti, aggiornati e nel caso delle chiavi anche eliminati.]]></Text>
+					<Text><![CDATA[La funzionalità consente di importare un file Excel contenente le assegnazioni tra persone e chiavi all'interno delle unita' territoriali di propria competenza.<br/>I dati possono essere aggiunti, aggiornati e nel caso delle chiavi anche eliminati.]]></Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>LINKS</Name>

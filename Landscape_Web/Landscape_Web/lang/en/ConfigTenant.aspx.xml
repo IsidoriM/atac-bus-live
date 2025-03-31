@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TITLE</Name>
-          <Text>Tenant</Text>
+          <Text>Terr. Unit</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -27,11 +27,11 @@
         </LangLabel>
         <LangLabel>
           <Name>HELP_THEME</Name>
-          <Text>The theme is a combination of graphic elements applied to the the application  when a tenant is selected.</Text>
+          <Text>The theme is a combination of graphic elements applied to the the application when a territorial unit is selected.</Text>
         </LangLabel>
         <LangLabel>
           <Name>HELP_IMG</Name>
-          <Text>Please select the tenant image. If map visualization is disabled, this image will be shown in its place.</Text>
+          <Text>Please select the territorial unit image. If map visualization is disabled, this image will be shown in its place.</Text>
         </LangLabel>
         <LangLabel>
           <Name>HELP_GRID</Name>
@@ -43,11 +43,11 @@
         </LangLabel>
         <LangLabel>
           <Name>TITLE_HELP_TENANT</Name>
-          <Text>Tenant online Help</Text>
+          <Text>Territorial unit online Help</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANT_DESCRIPTION</Name>
-          <Text>The tenant let you you to define a group of resources that acts as a filter in the user visualization. You can assign tenants to the user to further refine the visualization of resource to user level.</Text>
+          <Text>The territorial unit let you you to define a group of resources that acts as a filter in the user visualization. You can assign tenants to the user to further refine the visualization of resource to user level.</Text>
         </LangLabel>
         
       </Labels>

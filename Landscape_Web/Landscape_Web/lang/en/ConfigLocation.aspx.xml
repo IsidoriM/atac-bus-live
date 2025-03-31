@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenant</Text>
+          <Text>Terr. Unit</Text>
         </LangLabel>
         <LangLabel>
           <Name>PARENT</Name>
@@ -55,7 +55,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenants</Text>
+          <Text>Terr. Units</Text>
         </LangLabel>
       </Labels>
     </LangGroup>
@@ -97,7 +97,7 @@
         </LangLabel>
         <LangLabel>
           <Name>SELECT_TENANT</Name>
-          <Text>Select the tenant</Text>
+          <Text>Select the territorial unit</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_LATITUDE</Name>

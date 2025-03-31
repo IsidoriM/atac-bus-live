@@ -254,7 +254,7 @@ function createCalendar(result) {
                     });
                 }
                 else {
-                    var dialog = bootbox.dialog({ title: '§§TBL/ACCESS_DENIED', message: '§§TBL/CANNOT_MODIFY_HOLIDAY' });
+                    var dialog = bootbox.dialog({ title: "§§TBL/ACCESS_DENIED", message: "§§TBL/CANNOT_MODIFY_HOLIDAY" });
                 }
             },
             eventLimit: true, // allow "more" link when too many events

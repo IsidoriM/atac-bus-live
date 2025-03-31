@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenant</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>PARENT</Name>
@@ -51,11 +51,11 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT_ID</Name>
-          <Text>Tenant abilitati</Text>
+          <Text>Unità Terr. abilitati</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenant abilitati</Text>
+          <Text>Unità Terr. abilitate</Text>
         </LangLabel>
       </Labels>
     </LangGroup>
@@ -97,7 +97,7 @@
         </LangLabel>
         <LangLabel>
           <Name>SELECT_TENANT</Name>
-          <Text>Selezionare il tenant dell'ubicazione</Text>
+          <Text>Selezionare l'unita' territoriale dell'ubicazione</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_LATITUDE</Name>

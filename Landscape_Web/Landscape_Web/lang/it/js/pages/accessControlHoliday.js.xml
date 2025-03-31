@@ -47,9 +47,10 @@
         </LangLabel>
         <LangLabel>
           <Name>CANNOT_MODIFY_HOLIDAY</Name>
-          <Text>Non puoi modificare festività che non sono del tenant corrente</Text>
+          <Text>Non puoi modificare festività che non sono dell'unità territoriale corrente</Text>
         </LangLabel>
       </Labels>
     </LangGroup>
   </Groups>
 </LangFile>
+

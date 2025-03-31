@@ -15,11 +15,11 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT_LOCK_PERSON</Name>
-          <Text>I dati sono modificabili solo dal tenant di appartenenza della persona</Text>
+          <Text>I dati sono modificabili solo dall'unita' territoriale di appartenenza della persona</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANT_LOCK_BADGE</Name>
-          <Text>I dati sono modificabili solo dal tenant proprietario del badge</Text>
+          <Text>I dati sono modificabili solo dall'unita' territoriale proprietaria del badge</Text>
         </LangLabel>
         <LangLabel>
           <Name>CLASS_LOCK_BADGE</Name>
@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Tenant</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>LASTNAME</Name>

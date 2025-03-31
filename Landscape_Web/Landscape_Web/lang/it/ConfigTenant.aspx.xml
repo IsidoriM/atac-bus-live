@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TITLE</Name>
-          <Text>Tenant</Text>
+          <Text>Unità territoriale</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -27,11 +27,11 @@
         </LangLabel>
         <LangLabel>
           <Name>HELP_THEME</Name>
-          <Text>Il tema è una combinazione di elementi grafici utilizzata nell'applicazione quando un determinato tenant è attivo.</Text>
+          <Text>Il tema è una combinazione di elementi grafici utilizzata nell'applicazione quando una determinata unita' territoriale è attiva</Text>
         </LangLabel>
         <LangLabel>
           <Name>HELP_IMG</Name>
-          <Text>Selezionare l'immagine da associare al tenant. Se la visualizzazione della mappa è disabilitata, questa immagine verrà visualizzata al suo posto</Text>
+          <Text>Selezionare l'immagine da associare alla unita' territoriale. Se la visualizzazione della mappa è disabilitata, questa immagine verrà visualizzata al suo posto</Text>
         </LangLabel>
         <LangLabel>
           <Name>HELP_GRID</Name>
@@ -43,11 +43,11 @@
         </LangLabel>
         <LangLabel>
           <Name>TITLE_HELP_TENANT</Name>
-          <Text>Tenant online Help</Text>
+          <Text>Unità Terr. online Help</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANT_DESCRIPTION</Name>
-          <Text>Il tenant permette di raggruppare un sottoinsieme delle risorse. Il tenant è successivamente associabile agli utenti nel caso in cui si voglia raffinare la visibilità delle risorse a livello utente.</Text>
+          <Text>L'unita' territoriale permette di raggruppare un sottoinsieme delle risorse. Essa è successivamente associabile agli utenti nel caso in cui si voglia raffinare la visibilità delle risorse a livello utente.</Text>
         </LangLabel>
       </Labels>
     </LangGroup>
