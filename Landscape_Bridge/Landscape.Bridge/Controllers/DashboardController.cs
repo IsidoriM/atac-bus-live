@@ -71,7 +71,7 @@ namespace Landscape.Bridge.Controllers
             StringContent parameter = core.Content<DashUserLoginHistoryRequestWithUser>(request);
 
             string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet");
-            return bridge.CallGet(command);
+            return bridge.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
