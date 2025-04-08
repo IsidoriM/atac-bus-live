@@ -114,8 +114,12 @@ link:hover {
 }
 
 .trAlarmTable:hover td {
-    background-color: black !important; /* #d7e9ff !important;*/
+    background-color: #2c2c2ccc !important; /* #d7e9ff !important;*/
     cursor: default;
+}
+
+#liUser span{
+    color:#FFFFFF;
 }
 
 .trAlarm {
