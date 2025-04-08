@@ -229,6 +229,10 @@
 			  <Name>ASSIGNMENT</Name>
 			  <Text>Assegnazioni</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>IMPORT</Name>
+			  <Text>Import Massivi</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
 

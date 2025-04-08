@@ -144,8 +144,8 @@ html {
     margin-bottom: 10px;
 }
 li.li-graph-details:hover, .row-access-details:hover {
-    background-color: black;
-    box-shadow: -3px 1px 13px -1px black;
+    background-color: #2c2c2ccc;
+    box-shadow: -3px 1px 13px -1px #2c2c2ccc;
     border-radius: 5px;
     transition: background-color 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease, padding-left 0.3s ease,padding-right 0.3s ease;
 }
@@ -313,7 +313,10 @@ li.li-graph-details:hover, .row-access-details:hover {
 }
 
 
-.containerTU span, p, h4, div {
+.pageCentral span,
+.pageCentral p,
+.pageCentral h4,
+.pageCentral div {
     color: #b8c7ce;
 }
 
