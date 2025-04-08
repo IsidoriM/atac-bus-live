@@ -1,0 +1,43 @@
+trigger:
+- Release
+
+pool:
+  name: 'Default' 
+
+variables:
+  buildConfiguration: 'Release'
+  solution: '**/*.sln'
+  project: 'AccessControl/Landscape.AccessControl.csproj'
+  publishProfile: 'FolderProfile'
+  publishDir: '$(Build.ArtifactStagingDirectory)/publish'
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '2.1.x'
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+- task: NuGetToolInstaller@1
+
+- task: NuGetCommand@2
+  inputs:
+    restoreSolution: '$(solution)'
+
+- task: VSBuild@1
+  inputs:
+    solution: '$(solution)'
+    msbuildArgs: '/p:DeployOnBuild=true /p:PublishProfile=$(publishProfile)'
+    platform: 'Any CPU'
+    configuration: '$(buildConfiguration)'
+
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)/AccessControl/bin/Release/PublishOutput'
+    Contents: '**'
+    TargetFolder: '$(publishDir)'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(publishDir)'
+    ArtifactName: 'drop'
