@@ -1401,7 +1401,7 @@ a {
         position: absolute;
         right: 0;
         left: auto;
-    }
+    } 
 
 @media (max-width: 991px) {
     .navbar-custom-menu > .navbar-nav {
@@ -3057,22 +3057,42 @@ div.bootbox-body {
 .modal-map .labelFirst, .inputX, .inputY {
     color: red !important;
 }
+.card-user-info {
+    background: #2b517a;
+    border-color: white;
+}
+.user-name-info {
+    display: ruby;
+}
+.user-info {
+    width: 2rem;
+    height: 2rem;
+    background-color: green;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
  
 /* ZOOM */
-.zoomable {
+    .zoomable {
     /* Rimuove il vincolo dai genitori, permettendogli di essere posizionato ovunque 
         - attenzione a questo valore che puo dare problmei static*/
     overflow: visible;
     /*     Porta l'elemento al livello massimo, sopra a tutto */
     transition: transform 0.3s ease-in-out, top 0.3s ease-in-out, left 0.3s ease-in-out; /* Anima lo zoom */
 }
-    .zoomable:hover {
-        z-index: 9999;
-        transform: scale(1.5); /* Aumenta la dimensione durante il passaggio del mouse */
-        left: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
-        top: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
-        position: static !important;
-    }
+        .zoomable:hover {
+            z-index: 1029; /* 1029 per aver lo widget dello zoom sopra ..  per farlo sempre dominare basta alzarlo*/
+            transform: scale(1.5); /* Aumenta la dimensione durante il passaggio del mouse */
+            left: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
+            top: 50%; /* Posiziona l'elemento al centro (esempio, puoi personalizzarlo) */
+            position: static !important;
+        }
 
 .zoomWidget {
     position: fixed;
@@ -3087,7 +3107,7 @@ div.bootbox-body {
     justify-content: center; /* Centro orizzontale al passaggio del mouse */
     transition: transform 0.3s ease-in-out;
     padding: 10px;
-    z-index:10000;
+    z-index:10001;
 }
 .zoomWidget:hover{
      transform:scale(2)
@@ -3100,5 +3120,6 @@ div.bootbox-body {
 .zoomWidgetSELECT i {
     color: #32dd3f; /* Colore iniziale dell'icona */
 }
- 
+
+
 

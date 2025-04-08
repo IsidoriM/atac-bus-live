@@ -9,6 +9,9 @@ let barChart = null;
 let doughnutChart = null;
 let linearSeriesChart = null;
 
+let timelineLogChart = null;
+let pieLogChart = null;
+
 //Oggetti per info grafici
 const legendIndexToSiteID = {};
 const legendIndexToDeviceID = {};
@@ -33,8 +36,8 @@ let default_legend_chart = {
         font: {
             size: 17,
         },
-        pointStyle: 'rectRounded'
-
+        pointStyle: 'rectRounded',
+        strokeStyle: 'white'
     },
     position: 'top',
 };
@@ -257,6 +260,7 @@ function parseDate(dateString) {
     const [day, month, year] = dateString.split('/').map(Number); 
     return new Date(year, month - 1, day);  
 }
+
 // Gestione Dinamica testo tooltip Cont MAX Access
 function updateTooltipDate() {
     //'tooltip-date';
@@ -304,6 +308,9 @@ function changeView_NoData(data, name) {
 /*   INIT PAGE */
 
 function initPage() {
+    const overlay_log = document.getElementById("overlayLog");
+    overlay_log.hidden = false;
+
     // Attivazione tooltip pagina
     activeTooltip()
     initFilterDateInput();// init button-date  //     updateTooltipDate();  messo nell api
@@ -333,6 +340,7 @@ function GetUsersTenants_Active() {
 }
 function GenerateBlockTerritorialUnit(result) {
 
+    debugger;
     const numeroGU = result.length; // Numero totale di blocchi
     const guXRiga = 13; // Numero di blocchi per riga  modificare anche nel css  .block-container-disabled flex:
     const container = document.getElementById("containerTU"); // Contenitore principale
@@ -513,12 +521,8 @@ function UpdateDetails(details, guID, name) {
     if (guID == 0)
         name = "§§PAGE_LABELS/ALL_TENANT_NAME"
 
-    
     details.querySelector("#chartNameGU1").textContent = `§§COUNTERS_LABELS/UNIT_TITLE ${name}`;
-    details.querySelector("#chartSitiGU1").textContent = `§§COUNTERS_LABELS/SITE_GRAPH ${name}`;
-    details.querySelector("#chartDispositiviGU1").textContent = `§§COUNTERS_LABELS/DEVICE_GRAPH ${name}`;
-    details.querySelector("#chartUserGU1").textContent = `§§COUNTERS_LABELS/PERSONS_GRAPH ${name}`;
-    details.querySelector("#chartAccessiGU1").textContent = `§§COUNTERS_LABELS/ACCESS_GRAPH ${name}`;
+
 }
 // Chiamate per dettaglio + sistema layout
 const startProcess = async (guID) => {
@@ -563,33 +567,460 @@ function getAllCountsOfMyUt() {
 /*  LOG-LOGIN  */
 
 // API    LOG-LOGIN  Footer pagina
+let logs_mem = [];
+let logs_original = [];
+let filter_log = false;
 function GetMyLogs() {
-    _api("getList", "Dashboard", "DashUserLoginHistoryGet", 50, populateLogs);
+    debugger;
+    var tgStart = document.getElementById("txtDtStart").value;
+    var tgEnd = document.getElementById("txtDtEnd").value;
+
+    var obj = {
+        StartDate: "02/02/2024",
+        EndDate: "02/02/2025"
+    }
+    _api("getList", "Dashboard", "DashUserLoginHistoryGet", 50, setCopyLogs);
 }
+function setCopyLogs(logs) {
+
+    debugger;
+    // Array con alcuni indirizzi IP di test
+    const testIPs = ["192.168.1.100", "10.0.0.50"];
+
+
+    // Ciclo che aggiunge una proprietà "ip" a ciascun log
+    logs.forEach((log, index) => {
+        log.ip = testIPs[index % testIPs.length];
+    });
+    console.log(logs)
+
+    // filterIP
+   
+    const selectElement = document.getElementById('filterIP');
+    const clearButton = document.querySelector('.clear-btn[data-target="filterIP"]');
+
+    // Popola la select con IP univoci
+    const uniqueIPs = new Set(logs.map(log => log.ip)); // Filtra IP duplicati
+    uniqueIPs.forEach(ip => {
+        const option = document.createElement('option');
+        option.value = ip;
+        option.textContent = ip;
+        selectElement.appendChild(option);
+    });
+
+    // Gestione del comportamento della selezione
+    selectElement.addEventListener('change', () => {
+        const selectedOptions = Array.from(selectElement.selectedOptions).map(option => option.value);
+        console.log("Selected IPs:", selectedOptions); // Visualizza gli IP selezionati
+    });
+
+    // Pulsante per ripristinare la selezione
+    clearButton.addEventListener('click', () => {
+        Array.from(selectElement.options).forEach(option => option.selected = false);
+        console.log("Selection cleared."); // Ripristina la selezione
+    });
+    logs_mem = logs;
+    logs_original = logs.slice();  // Salva una copia completa
+    populateLogs(logs);
+    initTimelineChart(logs);
+    initCakeChart(logs);
+    const overlay_log = document.getElementById("overlayLog");
+    overlay_log.hidden = true;
+}
+
+ 
+
 function populateLogs(logs) {
     const logList = document.querySelector('.log-access');
     logList.innerHTML = '';  
-
+     
     logs.forEach(log => {
         // Separa la data e l'ora  & Mantiene solo fino ai secondi
         const [date, time] = log.LogOperatorDate.split('T'); 
         const timeWithoutMilliseconds = time.split('.')[0]; 
+        let ip = log.ip ?? "Undefined";
 
         const listItem = document.createElement('li');
+        listItem.classList.add('row-access-details')
         listItem.innerHTML = `
             <span class="icon"></span>
             <span class="date">${date}</span> 
             <span class="time">${timeWithoutMilliseconds}</span>
             <span class="divider">-</span>
-            <span class="ip-address">127.0.18</span>
+            <span class="ip-address">${ip}</span>
         `;
         logList.appendChild(listItem);
     });
 }
 
+// Gestisce la visibilità del pannello filtro usando una classe (es. show-filter)
+function filterLog() {
+    const filterSection = document.querySelector('#sectionFilterLog');
+    const parentCard = document.querySelector('#blockLog');
+    filter_log = !filter_log;
 
+    if (filter_log) {
+        filterSection.classList.add('show-filter');
+        parentCard.style.height = `${parentCard.scrollHeight + filterSection.scrollHeight}px`; // Calcola nuova altezza
+        parentCard.style.marginBottom = '20px'; // Sposta gli elementi sotto
+    } else {
+        filterSection.classList.remove('show-filter');
+        parentCard.style.height = ''; // Ripristina altezza originale
+        parentCard.style.marginBottom = ''; // Ripristina margine originale
+    }
 
+    // Associa gli eventi agli input e ai pulsanti clear per aggiornare la ricerca
+    document.getElementById('filterDate').addEventListener('input', searchLogs);
+    document.getElementById('filterTime').addEventListener('input', searchLogs);
+    document.getElementById('filterIP').addEventListener('input', searchLogs);
+
+    document.querySelectorAll('.clear-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const targetId = this.getAttribute('data-target');
+            document.getElementById(targetId).value = '';
+            searchLogs();
+        });
+    });
+}
+
+// Funzione che filtra i log in base ai valori degli input e aggiorna lista e grafici
+function searchLogs() {
+    const dateFilter = document.getElementById('filterDate').value; // formato: YYYY-MM-DD
+    const timeFilter = document.getElementById('filterTime').value; // formato: HH:MM
+    const ipFilter = document.getElementById('filterIP').value.trim().toLowerCase();
+
+    // Filtra partendo sempre dall'array completo logs_original
+    let filteredLogs = logs_original.filter(log => {
+        const [logDate, logTimeFull] = log.LogOperatorDate.split('T');
+        const logTime = logTimeFull.split('.')[0]; // es.: "14:35:22"
+
+        let match = true;
+        if (dateFilter && logDate !== dateFilter) {
+            match = false;
+        }
+        if (timeFilter && !logTime.startsWith(timeFilter)) {
+            match = false;
+        }
+        // Usa includes() anziché contains()
+        if (ipFilter && (!log.ip || !log.ip.toLowerCase().includes(ipFilter))) {
+            match = false;
+        }
+        return match;
+    });
+
+    logs_mem = filteredLogs;  // Aggiorna anche la variabile logs_mem con la selezione filtrata
+    populateLogs(filteredLogs);
+    // Aggiorna ciascun grafico con i log filtrati
+    updateTimelineChart(filteredLogs);
+    updateCakeChart(filteredLogs);
+}
+
+/*  GRAFICI LOG */
+//GRAFICO LINEA (line)
+// Inizializza il grafico a linea sul canvas con id 'logTimeLine'
+function initTimelineChart(logs) {
+    const ctxTimeline = document.getElementById('logTimeLine').getContext('2d');
+
+    timelineChart = new Chart(ctxTimeline, {
+        type: 'line',
+        data: {
+            labels: [], // verranno impostate in updateTimelineChart()
+            datasets: [{
+                label: 'Logs per Data',
+                data: [], // verrà riempito in updateTimelineChart()
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0, 0, 255, 0.1)',
+                borderWidth: 4,
+                spanGaps: true,
+                pointRadius: 6,
+                pointHoverRadius: 11,
+                tension: 0.2,
+                pointHoverBorderWidth: 6, 
+            }]
+        },
+        options: {
+            devicePixelRatio: 2,
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'nearest',       // Il tooltip segue il punto più vicino
+                axis: 'x',             // Considera solo l'asse X
+                intersect: true        // È richiesto l'intersezione con il punto
+            },
+            plugins: {
+                tooltip: {
+                    ...default_tooltip_chart,
+                    sticky: true,
+                    usePointStyle: true,       
+                    pointStyle: true,
+                    callbacks: {
+                        labelColor: function (context) {
+                            return {
+                                //borderColor: context.dataset.borderColor, // Usa lo stesso colore del borderColor
+                                backgroundColor: context.dataset.borderColor,
+                                borderWidth: 0 // Nessun bordo
+                            };
+                        },
+                        title: function (tooltipItems) {
+                            // Converte la label (che si suppone sia una data) nel formato "DD/MM/YYYY"
+                            const date = new Date(tooltipItems[0].label);
+                            return date.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        },
+                        label: function (context) {
+                            const label = context.dataset.label || '';
+                            const value = context.raw;
+                            return `${label}: ${value}`;
+                        }
+                        // Puoi aggiungere ulteriore logica qui se vuoi un callback 'external'
+                    }
+                },
+                legend: {
+                    ...default_legend_chart,
+
+                    position: 'top',
+                    onClick: function (event, legendItem, chart) {
+                        let chart_effective = chart.chart;
+                        // Alterna la visibilità del dataset cliccato
+                        const datasetIndex = legendItem.datasetIndex;
+                        const meta = chart_effective.getDatasetMeta(datasetIndex);
+                        meta.hidden = meta.hidden === null ? !chart_effective.data.datasets[datasetIndex].hidden : null;
+                        chart_effective.update();
+                        // Se hai una funzione per aggiornare la lista dei log in base ai dataset visibili, chiamala qui:
+                        if (typeof updateLogListBasedOnDatasets === 'function') {
+                            updateLogListBasedOnDatasets();
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    type: 'time',
+                    time: {
+                        unit: 'day',
+                        displayFormats: {
+                            day: 'DD/MM' // Mostra solo giorno/mese/anno
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: ' ',
+                        color: 'white',
+                        font: {
+                            size: 25
+                        }
+                    },
+                    ticks: {
+                        color: '#b8c7ce',
+                        font: { size: 23 }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "§§LEGEND/ACCESS_GRAPH_LABEL",
+                        color: 'white',
+                        font: {
+                            size: 25
+                        }
+                    },
+                    ticks: {
+                        color: '#b8c7ce',
+                        font: { size: 23 }
+                    }
+                }
+            
+            },
+            onClick: function (event, elements) {
+                // Se viene cliccato almeno un punto...
+                if (elements && elements.length > 0) {
+                    const index = elements[0].index;
+                    const clickedDate = this.data.labels[index];
+                    console.log(clickedDate)
+                    // Se esiste, chiama una funzione per aggiornare la lista dei log in base alla data cliccata.
+                    // Recupera il valore dall'input (assicurati che l'ID sia corretto)
+                    const inputField = document.getElementById("filterDate");
+                    const selectedDate = inputField ? inputField.value : "";
+
+                    if (clickedDate === selectedDate) {
+                        // Se la data cliccata è la stessa dell'input, resetta il campo
+                        inputField.value = "";
+                        // Qui puoi eventualmente richiamare una funzione per aggiornare la lista dei log
+                        // a partire dalla rimozione del filtro sulla data, ad esempio:
+                        if (typeof updateLogListForDate === "function") {
+                            debugger;
+                            updateLogListForDate(null);
+                        }
+                    }else 
+                    if (typeof updateLogListForDate === 'function') {
+                        updateLogListForDate(clickedDate);
+                    }
+                }
+            }
+        }
+    });
+
+    // Dopo l'inizializzazione, aggiorna il grafico a linea con i dati dei log
+    updateTimelineChart(logs);
+}
+// Aggiorna il grafico a linea in base ai dati dei log
+function updateTimelineChart(logs) {
+    let dateCounts = {};
+    logs.forEach(log => {
+        const date = log.LogOperatorDate.split('T')[0];
+        dateCounts[date] = (dateCounts[date] || 0) + 1;
+    });
+    const timelineLabels = Object.keys(dateCounts).sort();
+    const timelineData = timelineLabels.map(date => dateCounts[date]);
+
+    timelineChart.data.labels = timelineLabels;
+    timelineChart.data.datasets[0].data = timelineData;
+    timelineChart.update();
+}
+// Aggiorna la lista dei log
+function updateLogListForDate(date) {
+    debugger
+    const temp = document.getElementById('filterDate');
+    temp.value = date;
+    if (!document.getElementById('sectionFilterLog').classList.contains('show-filter')) {
+        filterLog()
+    }
+    debugger
+    searchLogs()
+}
  
+//GRAFICO A TORTA (CAKE)
+// Inizializza il grafico a torta sul canvas con id 'logCake'
+function initCakeChart(logs) {
+    const ctxCake = document.getElementById('logCake').getContext('2d');
+    cakeChart = new Chart(ctxCake, {
+        type: "pie",
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Distribuzione IP',
+                data: [],
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#8AFF33', '#FF33EC']
+            }]
+        },
+        options: {
+            devicePixelRatio: 2,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    ...default_tooltip_chart,
+                    usePointStyle: true,
+                    callbacks: {
+                        labelColor: function (context) {
+                            const bgColor = Array.isArray(context.dataset.backgroundColor)
+                                ? context.dataset.backgroundColor[context.dataIndex]
+                                : context.dataset.backgroundColor;
+                            const brColor = Array.isArray(context.dataset.borderColor)
+                                ? context.dataset.borderColor[context.dataIndex]
+                                : context.dataset.borderColor;
+
+                            return {
+                                borderColor: brColor,
+                                backgroundColor: bgColor,
+                                borderWidth: 0
+                            };
+                        },
+
+                        labelTextColor: () => '#ccc',
+
+                        label: function (context) {
+                            const label = context.dataset.label || '';
+                            const value = context.raw;
+                            const datasetData = context.chart.data.datasets[context.datasetIndex].data;
+                            const total = datasetData.reduce((sum, val) => sum + val, 0);
+                            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                            return `${label}: ${value} (${percentage}%)`;
+                            //return [` - N° ${value}`, ` - ${percentage}%`];
+                        }
+                    }
+                },
+                legend: {
+
+                    position: "right", // Legenda a destra
+
+                    labels: {
+                        ...default_legend_chart.labels, // Mantieni le impostazioni predefinite come usePointStyle, font, ecc.
+
+                    }
+
+
+
+                },
+
+                datalabels: {
+                    ...default_data_labels_chart,
+                    formatter: function (value) {
+                        return Math.round(value) + '%';
+                    },
+                }
+             
+            },
+            onResize: (chart, size) => {
+                const fontSize = size.width < 400 ? 12 : 18;
+                chart.options.plugins.datalabels.font.size = fontSize;
+                chart.update();
+            }
+        },
+        plugins: [ChartDataLabels]
+
+    });
+    updateCakeChart(logs);
+}
+
+// Aggiorna il grafico a torta in base ai dati dei log
+function updateCakeChart(logs) {
+    let ipCounts = {};
+    logs.forEach(log => {
+        const ip = log.ip || 'Unknown';
+        ipCounts[ip] = (ipCounts[ip] || 0) + 1;
+    });
+    const cakeLabels = Object.keys(ipCounts);
+    const cakeData = cakeLabels.map(ip => ipCounts[ip]);
+
+    cakeChart.data.labels = cakeLabels;
+    cakeChart.data.datasets[0].data = cakeData;
+    cakeChart.update();
+}
+
+/* 
+   Eventi per i filtri:
+   Questi eventi sono associati agli input (ad esempio, in un pannello dei filtri) e ai pulsanti “clear”.
+*/
+function filterLog() {
+    const filterSection = document.querySelector('#sectionFilterLog');
+    // In questo esempio usiamo solo la gestione delle classi per la visibilità tramite opacità/altezza
+    filter_log = !filter_log;
+    if (filter_log) {
+        filterSection.classList.add('show-filter');
+    } else {
+        filterSection.classList.remove('show-filter');
+    }
+
+    // Associa gli eventi "input" per aggiornare il filtraggio dinamico
+    document.getElementById('filterDate').addEventListener('input', searchLogs);
+    document.getElementById('filterTime').addEventListener('input', searchLogs);
+    document.getElementById('filterIP').addEventListener('input', searchLogs);
+
+    // Associa gli eventi "click" per i pulsanti "clear"
+    document.querySelectorAll('.clear-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            debugger;
+            const targetId = this.getAttribute('data-target');
+            document.getElementById(targetId).value = '';
+            searchLogs();
+        });
+    });
+}
+
+
+
+
 /*  SITI  */
 
 // API per il recupero dei SITI
@@ -658,8 +1089,8 @@ function GeneratePieDiagram(siteDictionary) {
                 label: "§§PAGE_LABELS/GRAPH_SITES_LABELS",
                 data: data,
                 backgroundColor: backgroundColors,
-                borderColor: backgroundColors.map(color => color.replace("0.5", "1")), // Contorni più opachi
-                borderWidth: 1
+                borderColor: "grey",// borderColor: backgroundColors.map(color => color.replace("0.5", "1")), // Contorni più opachi
+               // borderWidth: 1
             }]
         },
         options: {
@@ -669,12 +1100,27 @@ function GeneratePieDiagram(siteDictionary) {
             plugins: {
                 tooltip: {
                     ...default_tooltip_chart,
+                    usePointStyle: true,
                     callbacks: {
+                        labelColor: function (context) {
+                            const bgColor = Array.isArray(context.dataset.backgroundColor)
+                                ? context.dataset.backgroundColor[context.dataIndex]
+                                : context.dataset.backgroundColor;
+                            const brColor = Array.isArray(context.dataset.borderColor)
+                                ? context.dataset.borderColor[context.dataIndex]
+                                : context.dataset.borderColor;
+
+                            return {
+                                borderColor: brColor,
+                                backgroundColor: bgColor,
+                                borderWidth: 0  
+                            };
+                        },
                         labelTextColor: () => '#ccc',
                         label: function (context) {
                             const siteIndex = context.dataIndex;
                             const site = siteDictionary[Object.keys(siteDictionary)[siteIndex]];
-                            return `${site.siteName}: ${site.siteType} - ${site.siteSubtype}`;
+                            return ["","- " + site.siteType, "- " + site.siteSubtype];
                         }
                     }
                 },
@@ -699,7 +1145,7 @@ function GeneratePieDiagram(siteDictionary) {
                                     lineWidth: 1,
                                     fontColor: default_legend_chart.labels.color,
                                     pointStyle: default_legend_chart.labels.pointStyle,
-                                    strokeStyle: hidden ? "transparent" : "transparent", // Rimuovi il bordo rosso
+                                    strokeStyle: hidden ? "transparent" : default_legend_chart.labels.strokeStyle,
                                     textDecoration: hidden ? "line-through" : "none", // Aggiungi la logica per barratura
                                     index: index,
                                     siteID: siteID // Aggiungi il siteID qui
@@ -1072,10 +1518,10 @@ function GenerateTimeLineDoubleDiagram(result) {
                 data: access_ok_values,
                 borderColor: '#5ef06a', //'rgba(54, 162, 235, 1)',
                 borderWidth: 4,
-                fill: false,
                 spanGaps: true,
                 pointRadius: 6,
                 pointHoverRadius: 11,
+                tension: 0.2,
                 pointHoverBorderWidth: 6, // Larghezza bordo punti in hover
             },
             {
@@ -1084,9 +1530,9 @@ function GenerateTimeLineDoubleDiagram(result) {
                 borderColor: '#f54343', //rgba(255, 99, 132, 1)',
                 borderWidth: 4,
                 borderDash: [5, 5],
-                fill: false,
                 spanGaps: true,
                 pointRadius: 6,
+                tension: 0.2,
                 pointHoverRadius: 11,
             }
         ]
@@ -1109,8 +1555,16 @@ function GenerateTimeLineDoubleDiagram(result) {
 
                 tooltip: {
                     ...default_tooltip_chart,
+                    usePointStyle: true,       
                     sticky: true, 
                     callbacks: {
+                        labelColor: function (context) {
+                            return {
+                                //borderColor: context.dataset.borderColor, // Usa lo stesso colore del borderColor
+                                backgroundColor: context.dataset.borderColor,
+                                borderWidth: 0 // Nessun bordo
+                            };
+                        },
                         title: function (tooltipItems) {
                             // Usa il primo elemento del tooltip
                             const date = new Date(tooltipItems[0].label);
@@ -1478,14 +1932,16 @@ function GenerateBarDiagramX(result) {
                 data: activeData,
                 backgroundColor: modelColors.map(color => color.replace('TRANSPARENCY', '0.9')),
                 borderColor: modelColors.map(color => color.replace('TRANSPARENCY', '1')),
-                borderWidth: 1
+                borderWidth: 1,
+                position: 'bottom'
             },
             {
                 label: "§§LEGEND/DEACTIVE",
                 data: inactiveData,
                 backgroundColor: modelColors.map(color => color.replace('TRANSPARENCY', '0.4')),
                 borderColor: modelColors.map(color => color.replace('TRANSPARENCY', '0.8')),
-                borderWidth: 1
+                borderWidth: 1,
+                position:'top'
             }
         ]
     };
@@ -1533,9 +1989,18 @@ function GenerateBarDiagramX(result) {
                     usePointStyle: true,           
                     sticky: true,
                     callbacks: {
+                        title: () => '',
                         label: function (context) {
                             console.log(context)
-                            return `${context.chart.data.labels[context.dataIndex]} - ${context.dataset.label}: ${context.raw}`;
+                            var content = [];
+                            /// Ver 1
+                            content.push([`${context.chart.data.labels[context.dataIndex]}`]);
+                            content.push([` - ${context.dataset.label}: ${context.raw}`]);
+
+                            // Ver 1.2
+
+
+                            return content;//`${context.chart.data.labels[context.dataIndex]} - ${context.dataset.label}: ${context.raw}`;
                         }
                     }
                 },
@@ -1547,7 +2012,7 @@ function GenerateBarDiagramX(result) {
                             /* Legenda - Attivi/Disattivi */
                             const datasets = chart.data.datasets.map((dataset, datasetIndex) => ({
 
-                                text: dataset.label,
+                                text: dataset.label +"                    ",
                                 fontColor: '#fff', // Colore del testo
                                 fillStyle: datasetIndex === 0
                                     ? 'rgba(255, 255, 255, 0.9)' // Bianco quasi pieno per "Attivi"  // star nasconde queste impos
@@ -1570,7 +2035,11 @@ function GenerateBarDiagramX(result) {
                                 pointStyle: 'rectRounded',
                             }));
 
-                            return [...datasets, ...models];
+
+                            return [
+                                ...datasets,
+                                ...models
+                            ];
                         },
                         color: '#fff',
                         font: {
@@ -1773,7 +2242,6 @@ function createXAxisTooltip() {
     tooltipEl.style.borderRadius = '5px';
     tooltipEl.style.padding = '10px';
     tooltipEl.style.pointerEvents = 'auto';
-    tooltipEl.style.transition = 'opacity 0.2s ease';
     tooltipEl.style.whiteSpace = 'nowrap';
     tooltipEl.style.zIndex = 10000;
     tooltipEl.classList.add('zoom')

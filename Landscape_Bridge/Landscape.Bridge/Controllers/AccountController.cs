@@ -84,6 +84,8 @@ namespace Landscape.Server.Controllers
             {
                 UserID = Global.GetCurrentUserID(this),
                 UserName = user.UserName,
+                UserGivenName = user.UserGivenName,
+                UserSurname = user.UserSurname,
                 HasRegistered = externalLogin == null,
                 LoginProvider = externalLogin != null ? externalLogin.LoginProvider : null,
                 RoleID = UserRoleID,

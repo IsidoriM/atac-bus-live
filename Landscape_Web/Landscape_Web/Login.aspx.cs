@@ -167,6 +167,8 @@ namespace Landscape.Web
                     SessionVariables Vars =
                         new SessionVariables(   UserInfo.UserID,
                                                 username.Text.Trim(),
+                                                UserInfo.UserGivenName,
+                                                UserInfo.UserSurname,
                                                 UserInfo.RoleID,
                                                 SiteID,
                                                 new SiteInfo(),
