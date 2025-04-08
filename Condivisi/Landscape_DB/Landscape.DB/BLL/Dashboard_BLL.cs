@@ -141,14 +141,33 @@ namespace Landscape.DB.BLL
             return summary;
         }
 
-        public List<DashboardStatsUserLoginHistory> DashUserLoginHistoryGet(int userId, int topN)
+        public List<DashboardStatsUserLoginHistory> DashUserLoginHistoryGet(int userId, string startDate, string endDate)
         {
             List<DashboardStatsUserLoginHistory> loginHistoryList = new List<DashboardStatsUserLoginHistory>();
             SqlDataReader oReader;
 
+            DateTime? parsedStartDate = null;
+            DateTime? parsedEndDate = null;
+
             try
             {
-                oReader = ItemDAL.DashUserLoginHistoryGet(userId, topN);
+                if (!string.IsNullOrEmpty(startDate))
+                {
+                    if (DateTime.TryParse(startDate, out DateTime parsedDate))
+                        parsedStartDate = parsedDate;
+                    else
+                        throw new ArgumentException("Formato StartDate non valido.");
+                }
+
+                if (!string.IsNullOrEmpty(endDate))
+                {
+                    if (DateTime.TryParse(endDate, out DateTime parsedDate))
+                        parsedEndDate = parsedDate;
+                    else
+                        throw new ArgumentException("Formato EndDate non valido.");
+                }
+
+                oReader = ItemDAL.DashUserLoginHistoryGet(userId, parsedStartDate, parsedEndDate);
                 while (oReader.Read())
                 {
                     DashboardStatsUserLoginHistory history = new DashboardStatsUserLoginHistory

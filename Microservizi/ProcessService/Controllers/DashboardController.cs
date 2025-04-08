@@ -147,16 +147,17 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("DashUserLoginHistoryGet/{UserID}/{TopN}")]
-        public HttpResponseMessage DashUserLoginHistoryGet(int UserID, int TopN)
+        [HttpGet, Route("DashUserLoginHistoryGet/{UserID}/{StartDate?}/{EndDate?}")]
+        public HttpResponseMessage DashUserLoginHistoryGet(int UserID, string StartDate = null, string EndDate = null)
         {
             try
             {
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
-                List<DashboardStatsUserLoginHistory> result = dashboard_BLL.DashUserLoginHistoryGet(UserID, TopN);
+                List<DashboardStatsUserLoginHistory> result = dashboard_BLL.DashUserLoginHistoryGet(UserID, StartDate, EndDate);
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException ex)
+
             {
                 Log.WriteError("ERROR SQL Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
 
