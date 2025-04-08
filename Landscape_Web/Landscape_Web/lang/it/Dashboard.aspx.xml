@@ -94,7 +94,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>ACCESS_DES</Name>
-					<Text>Accessi annuali eseguiti</Text>
+					<Text>Accessi eseguiti</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>ACCESS_GRAPH</Name>
@@ -118,7 +118,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>GRAPH_LOG</Name>
-					<Text>LOG Login</Text>
+					<Text>Registro Accessi</Text>
 				</LangLabel>
 				<LangLabel>
 					
@@ -137,7 +137,10 @@
 					<Name>ACCESS_LINK</Name>
 					<Text>Vai agli accessi</Text>
 				</LangLabel>
-
+				<LangLabel>
+					<Name>LOGIN_LINK</Name>
+					<Text>Vai ai LOG</Text>
+				</LangLabel>
 				
 				<LangLabel>
 					<Name>ACCESS_START</Name>

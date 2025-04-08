@@ -143,7 +143,14 @@ html {
     align-items: baseline !important;
     margin-bottom: 10px;
 }
-
+li.li-graph-details:hover, .row-access-details:hover {
+    background-color: black;
+    box-shadow: -3px 1px 13px -1px black;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease, padding-left 0.3s ease,padding-right 0.3s ease;
+}
+    
+  
 .span-graph-details {
     display: grid;
     width: max-content;
@@ -323,12 +330,11 @@ html {
     justify-content: center;
     align-items: center;
     padding: 10px;
-    /* justify-content: flex-start; */
-    /* justify-content: center; */
     justify-items: center;
     height: 500px;
-    width: 30%;
+    width: 40%;
     margin-left: 0.3rem;
+    margin-bottom: 20px;
 }
 
 .container-canv {
@@ -506,6 +512,16 @@ html {
     }
 }
 
+.overlayLog {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    left: 0px;
+    top: 0px;
+}
+
 .overlay {
     position: absolute;
     top: 0;
@@ -516,11 +532,11 @@ html {
     z-index: 1;
 }
 
-    .overlay.active {
+    .overlay.active, .overlayLog.active {
         display: block;
     }
 
-    .overlay[hidden],
+    .overlay[hidden], .overlayLog[hidden],
     .loading-spinner[hidden] {
         display: none;
     }
@@ -538,6 +554,23 @@ html {
     justify-content: space-between;
 }
 
+#sectionFilterLog {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+    max-height: 0; /* Pannello chiuso */
+    opacity: 0; /* Invisibile */
+    transition: max-height 1s ease, opacity 0.5s ease;
+}
+
+
+.show-filter {
+    max-height: 300px !important;
+    opacity: 1 !important;
+    height: auto; /* Adatta l'altezza */
+    margin-bottom: 20px; /* Sposta gli elementi sotto */
+    overflow: hidden; /* Per evitare che il contenitore occupi spazio inatteso */
+}
 .grid-container {
     display: flex;
     flex-direction: column;
@@ -558,6 +591,25 @@ html {
     font-size: 20px;
     margin-bottom: 15px;
     text-align: center;
+}
+
+.card-header {
+    padding: 5px 0px 20px 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.login-ip-select {
+    width: 100%;
+    clip-path: padding-box;
+    height: auto;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #333333;
+    box-sizing: border-box;
 }
 
 .block-container {
@@ -621,8 +673,7 @@ html {
     margin-top: 10px;
 }
 
-
-
+ 
 .details-section {
     border-top: 1px solid #ddd;
     margin-top: 10px;
@@ -635,11 +686,11 @@ html {
     background: #4d535d;
     border-color: white;
     box-shadow: 0 1px 20px rgba(0, 0, 0, .1), 0 1px 20px rgba(0, 0, 0, .1);
-    max-height: 330px; /* Maggiore altezza per più spazio */
+    max-height: 400px; /* Maggiore altezza per più spazio */
     overflow-y: auto;
     padding: 20px; /* Più spazio interno */
     margin-top: 5%;
-    border-radius: .1rem;
+    border-radius: 1rem;
 }
 
 /* Stile migliorato per la lista */
@@ -656,6 +707,9 @@ html {
         margin-bottom: 20px;
         flex-direction: row;
         gap: 15px;
+        border-bottom: 1px solid white;
+        padding-top: 0.3vw;
+        padding-bottom: 0.3vw;
     }
 
 
@@ -696,6 +750,12 @@ html {
         width: 65%; /* Indirizzo IP */
         text-align: left;
     }
+
+.filter-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
 
 .graph-card-layout {
     display: inline-flex;
@@ -786,4 +846,10 @@ h3, h2 {
     background-color: transparent;
     border-radius: 15px;
     /* box-shadow: 5px 6px 6px 7px rgba(0, 0, 0, 0.1);*/
+}
+
+.clear-btn:hover {
+    color: #f00;
+    cursor: context-menu;
+    transform: scale(1.5);
 }

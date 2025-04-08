@@ -283,7 +283,34 @@
         initMasterPage();
 
     </script>
+    <style>
+       /* Mantiene lo stile originale di dropdown-menu */
+.dropdown-menu {
+    box-shadow: none;
+    border-color: #eee;
+}
 
+.dropdown-menu > li > a {
+    color: #FFF;
+}
+
+.dropdown-menu > li > a > .glyphicon,
+.dropdown-menu > li > a > .fa,
+.dropdown-menu > li > a > .ion {
+    margin-right: 10px;
+}
+
+.dropdown-menu > li > a:hover {
+    background-color: #e1e3e9;
+    color: #333;
+}
+
+.dropdown-menu > .divider {
+    background-color: #eee;
+}
+
+ 
+    </style>
     <form id="form1" runat="server" style="height: 100%">
 
         <asp:ScriptManager ID="ScriptManagerMain" runat="server" EnablePageMethods="true" />
@@ -332,46 +359,52 @@
                                 <li class="infoBarCount" id="infoBarAreasLink"></li>
                                 <li class="infoBarCount" id="infoBarAlarmsLink"></li>
 
-                                <%--Tenant--%>
-                                <li id="liTenant" class="dropdown user user-menu" style="font-size: large !important;">
-                                    <a href="#" id="tenantLink" class="dropdown-toggle" data-toggle="dropdown">
-                                        <i class="fa fa-sitemap"></i>
-                                        <span id="tenantName" class="hidden-xs"><%= currentTenant == null ? "" : currentTenant.TenantName%></span>
-                                    </a>
-                                    <ul id="ulTenants" class="dropdown-menu">
-                                        <% foreach (var t in tenants)
-                                            {
-                                                if (t.TenantID == currentTenant.TenantID)
-                                                    continue;
-                                                else
-                                                {
-                                                %>
-                                                <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;">
-                                                    <a href='#' onclick="changeTenant(<%= t.TenantID%>)"><i class="fa fa-exchange"></i><span><%= t.TenantName%></span></a>
-                                                </li>
-                                                <%}
-                                            } %>
-                                    </ul>
-                                </li>
-
+                                
 
                                 <!-- User Account -->
 
                                 <li id="liUser" class="dropdown user user-menu" style="font-size: large !important;">
                                     <a href="#" id="userLink" class="dropdown-toggle" data-toggle="dropdown">
-                                        <i id="iconUserName"  class="fa fa-user-circle-o"></i>
-                                        <span id="divUserName" class="hidden-xs"></span>
+                                        <!--   <i id="iconUserName"  class="fa fa-user-circle-o"></i>   -->
+                                         <span class="user-icon user-info">
+                                             LM
+                                         </span>
+                                        <span id="divUserName" class="hidden-xs" style="display:none;"></span>
                                     </a>
                                     <ul id="ulLogout" class="dropdown-menu">
-                                        <li id="liMenuLock" style="display: none; font-size: large !important;">
+                                            <li id="liMenuLock" style="display: none; font-size: large !important;">
                                             <a href='' onclick="_lockApp()"><i class="fa fa-lock"></i><span>LOCK</span></a>
                                         </li>
-                                        <li style="font-size: large !important;">
-                                            <a href='Login.aspx?logout=1'><i class="fa fa-sign-out"></i><span>SIGN OUT</span></a>
-                                        </li>
+                                            <li style="font-size: large !important;">
+                                                    <span class="card-user-info">
+                                                        <span class="user-name-info">
+                                                    
+                                                        <!-- Dettagli utente -->
+                                                        <span>Luca Mipoko</span> 
+                                                            </span>
+                                                        <span>Amministratore</span> 
+
+                                                    </span>
+  
+                                                 <ul id="ulTenants" class="dropdown-menu grid-layout" style="display:contents !important">
+                                                     <li id="zeroT" style="font-size: large !important;"> &nbsp;</li>
+                                                     <% foreach (var t in tenants)
+                                                         {
+                                                           
+                                                             %>
+                                                             <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;">
+                                                                <span><%= t.TenantName%></span>
+                                                             </li>
+                                                             <%
+                                                         } %>
+                                                 </ul>
+                                              </li>
+                                            <li style="font-size: large !important;">
+                                                <a href='Login.aspx?logout=1'><i class="fa fa-sign-out"></i><span>SIGN OUT</span></a>
+                                            </li>         
+
                                     </ul>
                                 </li>
-
                             </ul>
                         </div>
                     </div>
@@ -568,6 +601,7 @@
 
         document.addEventListener('mousemove', function (e) {
             //console.log("MAIN-MASTER  mousemove");
+            e.preventDefault();
             isClicked = false;
             if (isDragging) {
                 e.preventDefault();
