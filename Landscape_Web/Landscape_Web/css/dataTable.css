@@ -62,9 +62,10 @@ table.dataTable tr.dataTableSelectedRow {
 	-moz-border-radius-bottomleft:0px;
 	-webkit-border-bottom-left-radius:0px;
 	border-bottom-left-radius:0px;
-}.dataTable tr:hover td{
-	
 }
+	.dataTable tr:hover td {
+		background-color: #2c2c2ccc !important;
+	}
     .dataTable tr:nth-child(odd) {
         /*RDD*/
         background-color: rgba(255,255,255,0.05)

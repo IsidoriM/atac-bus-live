@@ -576,11 +576,11 @@ function GetMyLogs() {
     var tgEnd = document.getElementById("txtDtEnd").value;
 
     var obj = {
-        StartDate: "02/02/2024",
-        EndDate: "02/02/2025"
+        StartDate: "2024/02/02",
+        EndDate: "2025/02/02"
     }
-    _api("getList", "Dashboard", "DashUserLoginHistoryGet", 50, setCopyLogs);
-}
+    _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
+} 
 function setCopyLogs(logs) {
 
     debugger;
@@ -955,9 +955,17 @@ function initCakeChart(logs) {
 
                 datalabels: {
                     ...default_data_labels_chart,
-                    formatter: function (value) {
-                        return Math.round(value) + '%';
-                    },
+                    formatter: (value, ctx) => {
+                        const meta = ctx.chart.getDatasetMeta(ctx.datasetIndex); // Ottieni il metadato del dataset
+                        const dataPoint = meta.data[ctx.dataIndex]; // Ottieni il punto dati
+                        if (dataPoint.hidden) {
+                            return null; // Non mostrare DataLabel per punti nascosti
+                        }
+
+                        const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`;
+                    }
                 }
              
             },

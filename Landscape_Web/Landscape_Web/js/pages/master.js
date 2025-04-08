@@ -617,8 +617,8 @@ $(document).ready(function () {
                 $('#divUserName')[0].innerHTML = _vars.Username;
                 $('#divUserMenu')[0].style.visibility = "visible";
 
-                if (_vars.RoleID == adminRoleID)
-                    $('#iconUserName')[0].style.color = 'red';
+               // if (_vars.RoleID == adminRoleID)
+               //     $('#divUserName')[0].style.color = 'red';
             }
         }
     }));

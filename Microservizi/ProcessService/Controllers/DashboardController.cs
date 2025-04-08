@@ -147,13 +147,22 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("DashUserLoginHistoryGet/{UserID}/{StartDate?}/{EndDate?}")]
-        public HttpResponseMessage DashUserLoginHistoryGet(int UserID, string StartDate = null, string EndDate = null)
+        [HttpPost, Route("DashUserLoginHistoryGet")]
+        public HttpResponseMessage DashUserLoginHistoryGet([FromBody] DashUserLoginHistoryRequestWithUser request)
         {
             try
             {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
                 Dashboard_BLL dashboard_BLL = new Dashboard_BLL();
-                List<DashboardStatsUserLoginHistory> result = dashboard_BLL.DashUserLoginHistoryGet(UserID, StartDate, EndDate);
+
+                List<DashboardStatsUserLoginHistory> result = dashboard_BLL.DashUserLoginHistoryGet(
+                        request.UserID,
+                        request.Param.StartDate,
+                        request.Param.EndDate
+                    );
+
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException ex)
