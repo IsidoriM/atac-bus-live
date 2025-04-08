@@ -93,7 +93,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader DashUserLoginHistoryGet(int userId, int topN)
+        public SqlDataReader DashUserLoginHistoryGet(int userId, DateTime? startDate, DateTime? endDate)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -103,8 +103,19 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "DashUserLoginHistoryGet";
+
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
-                oComm.Parameters.Add("@TopN", SqlDbType.Int).Value = topN;
+                
+                if (startDate.HasValue)
+                    oComm.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = startDate.Value;
+                else
+                    oComm.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = DBNull.Value;
+
+                if (endDate.HasValue)
+                    oComm.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = endDate.Value;
+                else
+                    oComm.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = DBNull.Value;
+
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

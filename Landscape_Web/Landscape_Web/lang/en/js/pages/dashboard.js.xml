@@ -129,7 +129,11 @@
 					<Name>ACCESS_LINK</Name>
 					<Text>Go to Accesses</Text>
 				</LangLabel>
-
+				<LangLabel>
+					<Name>LOGIN_LINK</Name>
+					<Text>Go to LOG</Text>
+				</LangLabel>
+				
 				<!-- LABELS GRAPH-->
 				<LangLabel>
 					<Name>GRAPH_SITES_LABELS</Name>

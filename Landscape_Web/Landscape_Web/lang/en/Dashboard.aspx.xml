@@ -95,7 +95,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>ACCESS_DES</Name>
-					<Text>Annual Accesses Performed</Text>
+					<Text>Total Accesses</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>ACCESS_GRAPH</Name>
@@ -135,6 +135,10 @@
 				<LangLabel>
 					<Name>ACCESS_LINK</Name>
 					<Text>Go to Accesses</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LOGIN_LINK</Name>
+					<Text>Go to LOG</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>ACCESS_START</Name>

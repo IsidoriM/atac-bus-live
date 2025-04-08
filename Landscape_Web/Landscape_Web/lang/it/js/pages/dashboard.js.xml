@@ -108,7 +108,7 @@
 				
 				<LangLabel>
 					<Name>GRAPH_LOG</Name>
-					<Text>LOG Login</Text>
+					<Text>Access LOG</Text>
 				</LangLabel>
 
 				<LangLabel>
@@ -129,7 +129,10 @@
 					<Name>ACCESS_LINK</Name>
 					<Text>Vai agli accessi</Text>
 				</LangLabel>
-
+				<LangLabel>
+					<Name>LOGIN_LINK</Name>
+					<Text>Vai ai LOG</Text>
+				</LangLabel>
 				<!-- LABELS GRAPH-->
 				<LangLabel>
 					<Name>GRAPH_SITES_LABELS</Name>

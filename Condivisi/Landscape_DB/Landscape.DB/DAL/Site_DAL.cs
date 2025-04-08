@@ -85,13 +85,28 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader RegionGet()
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "RegionGet";
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public int SiteUpd(Site Item)
         {
-            DataRow row;
             SqlCommand oComm = null;
-            var table = new DataTable();
-            table.Columns.Add("Value", typeof(int));
-
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
@@ -109,18 +124,8 @@ namespace Landscape.DB.DAL
             if (Item.SiteCityID > 0)
                 oComm.Parameters.Add("@SiteCityID", SqlDbType.Int).Value = Item.SiteCityID;
 
-            foreach (int t in Item.SiteTenants)
-            {
-                row = table.NewRow();
-                row["Value"] = t;
-                table.Rows.Add(row);
-            }
-
-            var parameter = oComm.CreateParameter();
-            parameter.TypeName = "Table_INT";
-            parameter.Value = table;
-            parameter.ParameterName = "@Tenants";
-            oComm.Parameters.Add(parameter);
+            if (Item.SiteSubtypeID > 0)
+                oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = Item.SiteSubtypeID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
@@ -132,6 +137,27 @@ namespace Landscape.DB.DAL
             {
                 oComm.ExecuteNonQuery();
                 return int.Parse(oParamOutput.Value.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader SiteSubtypeGet()
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteSubtypeGet";
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
             }
             catch (Exception ex)
             {

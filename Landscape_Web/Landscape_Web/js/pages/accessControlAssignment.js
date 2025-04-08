@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 15;
+var pageSize = 18;
 var imgOk = false;
 var searchTextAcsUserLastName = null;
 var searchTextAcsUserName = null;
@@ -227,10 +227,6 @@ function ondblclickUser() {
 
 function ondblclickKey() {
     window.open("AccessControlKey.aspx?id=" + pagingViewModel.selected().AcsBadgeID, '_blank');
-}
-
-function btnOnImport() {
-    showImportDialog();
 }
 
 function getItem(result) {

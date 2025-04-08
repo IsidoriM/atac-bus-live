@@ -1,5 +1,6 @@
 ﻿var items;
 var themes;
+var regions;
 var pageSize = 14;
 var imgOk = false;
 var searchText = null;
@@ -70,24 +71,11 @@ function setNewItemMode() {
     $("#txtTenantName")[0].value = "";
     $("#txtTenantDescr")[0].value = "";
     $("#ddlThemeID")[0].selectedIndex = 0;
-    $("#files")[0].value = "";
     $("#imgTenantImage")[0].src = emptyImageSrc;
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
-    /* Aggiunto da Alessio Chiocchetti 26-10-20 */
-    $("#changeThemeTenant")[0].value = "§§BTN/PREVIEW";
     $("#btnDelete")[0].className = "formButtonDisabled";
     setDefaultFocus();
-}
-
-
-
-function getTenantImg(result) {
-    if (result == -1)
-        return;
-
-    imgData = result[0].TenantImage;
-    $("#imgTenantImage")[0].src = 'data:image;base64,' + imgData;
 }
 
 function onSelectionChanged() {
@@ -95,14 +83,25 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton";
-        $("#files")[0].value = "";
-
-        _api("getList", "Tenant", "TenantImgGet", selectedID(), getTenantImg);
     }
+
+    // aggiorno le associazioni regione-tenant
+    dataGet();
 }
 
 function btnOnNew() {
     setNewItemMode();
+}
+
+function getSelectedRegions() {
+    var selectedRegions = [];
+
+    $('.formCheckbox:checked').each(function() {
+        var regionID = ko.dataFor(this).RegionID;
+        selectedRegions.push(regionID);
+    });
+
+    return selectedRegions;
 }
 
 function updateItem() {
@@ -110,8 +109,7 @@ function updateItem() {
         TenantID: selectedID(),
         TenantName: $("#txtTenantName")[0].value,
         TenantDescr: $("#txtTenantDescr")[0].value,
-        TenantThemeID: $("#ddlThemeID")[0].value,
-        TenantImage: getBase64Data($("#imgTenantImage")[0].src)
+        SiteRegions: getSelectedRegions()
     }, itemUpd);
 }
 
@@ -121,14 +119,6 @@ function btnOnConfirm() {
     if ($("#txtTenantName")[0].value == "") {
         msg = "§§MSG/SELECT_NAME";
         item = $("#txtTenantName")[0];
-    }
-    else if ($("#imgTenantImage")[0].src.length < 128) {
-        msg = "§§MSG/SELECT_IMG";
-        item = $("#files")[0];
-    }
-    else if ($("#files")[0].value != "" && !imgOk) {
-        msg = "§§MSG/IMG_ERROR";
-        item = $("#files")[0];
     }
 
     if (msg != "")
@@ -194,120 +184,15 @@ function getPrevPage() {
     _api("GetList", "Tenant", "TenantGet", "0/" + searchText + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
-function getTheme(result) {
-    themes = result;
+function getRegion(result) {
+    regions = result;
+
+    if(pagingViewModel)
+        pagingViewModel.Region(regions);
 }
 
 function dataGet() {
-    _api("GetList", "Theme", "ThemeGet", "", getTheme);
-}
-
-function onFileSelect(evt) {
-    var files = evt.target.files;
-
-    for (var i = 0, f; f = files[i]; i++) {
-
-        if (!f.type.match('image.*')) {
-
-            imgOk = false;
-            continue;
-        }
-
-        var reader = new FileReader();
-
-        reader.onload = (function (theFile) {
-            return function (e) {
-
-                var image = new Image();
-                image.src = e.target.result;
-
-                if (image.width > maxImageWidth || image.height > maxImageWidth) {
-                    bootbox.alert("§§MSG/IMG_WIDTH " + maxImageWidth + " pixels.");
-                    return;
-                }
-                if (e.loaded / 1000000 > maxImageSize) {
-                    bootbox.alert("§§MSG/IMG_SIZE " + maxImageSize + "MB.");
-                    return;
-                }
-
-                $("#imgTenantImage")[0].src = e.target.result;
-                imgOk = true;
-            };
-        })(f);
-
-        reader.readAsDataURL(f);
-    }
-}
-
-/* Aggiunto da Alessio Chiocchetti 28-10-20 */
-function applyPreviewTenantTheme(themeName) {
-    var themeSelected = "";
-    if (themeName !== undefined) {
-        themeSelected = themeName;
-    }
-    else {
-        var selectList = document.getElementById('ddlThemeID');
-        if (selectList !== null) {
-            themeSelected = selectList.options[selectList.selectedIndex].label;
-        }
-    }
-    var head = document.getElementsByTagName('HEAD')[0];
-    if (document.getElementById("linkCssMain") !== null || document.getElementById("linkCssSkin") !== null) {
-        document.getElementById("linkCssMain").remove();
-        document.getElementById("linkCssSkin").remove();
-    }
-    var linkMain = document.createElement('link');
-    var linkSkin = document.createElement('link');
-    linkMain.rel = 'stylesheet';
-    linkMain.type = 'text/css';
-    linkSkin.rel = 'stylesheet';
-    linkSkin.type = 'text/css';
-    linkMain.setAttribute("id", "linkCssMain");
-    linkSkin.setAttribute("id", "linkCssSkin");
-    if (themeSelected !== "Default") {
-        linkMain.href = 'css/main-beta80-' + themeSelected + '.css';
-        linkSkin.href = 'css/skin-beta80-' + themeSelected + '.css';
-    }
-    else {
-        linkMain.href = 'css/main-beta80.css';
-        linkSkin.href = 'css/skin-beta80.css';
-    }
-    head.appendChild(linkMain);
-    head.appendChild(linkSkin);
-}
-
-/* Aggiunto da Alessio Chiocchetti 28-10-20 */
-function changeTenantThemeOnSelection(data) {
-    var themeTenantID = 0;
-    var themeName = "";
-    var nameTenant = "";
-    for (var k = 0; k < data[0].children.length; k++) {
-        if (data[0].children[k].className === "tenantName") {
-            nameTenant = data[0].children[k].innerText;
-
-        }
-    }
-    for (var i = 0; i < items.length; i++) {
-        if (items[i].TenantName === nameTenant) {
-            themeTenantID = items[i].TenantThemeID;
-        }
-    }
-    for (var j = 0; j < themes.length; j++) {
-        if (themes[j].ThemeID == themeTenantID) {
-            themeName = themes[j].ThemeName;
-        }
-    }
-    applyPreviewTenantTheme(themeName);
-    enableButtonPreview(false);
-}
-
-function enableButtonPreview(active) {
-    if (active) {
-        $('#changeThemeTenant').removeAttr('disabled');
-    }
-    else {
-        $('#changeThemeTenant').attr('disabled', 'disabled');
-    }
+    _api("getList", "Site", "RegionGet", "", getRegion);
 }
 
 $(document).ready(function () {
@@ -317,11 +202,19 @@ $(document).ready(function () {
 
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
-            buildVmEval = "self.Theme = ko.observableArray(" + JSON.stringify(themes) + ");";
+            buildVmEval =   "self.Region = ko.observableArray(" + JSON.stringify(regions) + ");" +
+                            "self.regionChecked = function(item) {" +
+                                "var b = self.Region();" +
+                                "if (!self.selected())" +
+                                    "return false;" +
+                                "return item.TenantID === self.selected().TenantID;" +
+                            "};"
+
             pagingPageSize = pageSize;
             getNextPage();
             setDefaultFocus();
-            $("#files")[0].addEventListener('change', onFileSelect, false);
+
+            $('#btnNew').className = 'btnConfirm';
         });
     });
 });

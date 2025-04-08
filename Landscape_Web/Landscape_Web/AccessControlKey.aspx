@@ -117,8 +117,7 @@
                    
                         <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE*</td>
                         <td class="formLabel cell" style="white-space: nowrap">
-                            <input id="txtAcsBadgeCode" class="formInput" style="width: 88%" type="text" data-bind="value: selected() ? selected().AcsBadgeCode : '', css: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'formInputDisabled' : 'formInput'" />
-                            <img src="img/swipe-card.png" id="imgReadCard" style="width:9%; margin-left:1%; vertical-align:middle" />
+                            <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().AcsBadgeCode : '', css: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'formInputDisabled' : 'formInput'" />
                         </td>
                     
                     <%--<td  style="display:flex; padding-top: 14px; width: fit-content;">--%>

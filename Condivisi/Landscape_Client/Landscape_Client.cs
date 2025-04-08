@@ -86,6 +86,8 @@ namespace Landscape.Client
     {
         public int UserID { get; set; }
         public string UserName { get; set; }
+        public String UserSurname { get; set; }
+        public String UserGivenName { get; set; }
         public bool HasRegistered { get; set; }
         public string LoginProvider { get; set; }
         public int RoleID { get; set; }

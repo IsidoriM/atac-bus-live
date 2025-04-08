@@ -20,7 +20,14 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
-
+    <style>
+        .ui-autocomplete {
+            max-height: 50vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+    </style>
+    
     <table id="tblPaging" border="0" style="top: 0; position: relative; width: 100%; height: 100%; display: none;" data-bind="visible: true">
 
         <tr style="text-align: center">
@@ -66,8 +73,8 @@
                             <td style="width: 13vw" data-bind="text: SiteName"></td>
                             <td data-bind="text: RegionName"></td>
                             <td data-bind="text: ProvinceName"></td>
-                             <td data-bind="text: CityName"></td>
-                            <td data-bind="text: Tenants"></td>
+                            <td data-bind="text: CityName"></td>
+                            <td data-bind="text: SiteTenantName"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -87,40 +94,64 @@
                     <tr>
                         <td class="formLabel">§§TBL/NAME</td>
                         <td>
-                            <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+                            <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                        </td>
                     </tr>
                     <tr>
                         <td class="formLabel">§§TBL/DESCR</td>
                         <td>
-                            <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+                            <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                        </td>
                     </tr>
+
+                     <tr>
+                         <td class="formLabel">§§TBL/SITE_SUBTYPE</td>
+                          <td>
+                              <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: Subtype, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption"></select>
+                          </td>
+                     </tr>
+
                     <tr>
-                        <td class="formLabel">§§TBL/TENANT</td>
+                        <td class="formLabel">§§TBL/SITE_TYPE</td>
                         <td>
-                            <select multiple="multiple" id="ddlSiteTenantID" size="6" class="formInput" style="width:100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: SiteTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                            <div style="width:300px; display: inline-flex; white-space:nowrap;" >
+                                <div class="formLabel" style="float: left" id="lblSiteType" data-bind="text: Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()) ? Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()).SiteTypeName : ''"></div>
+                            </div>
                         </td>
                     </tr>
                     <tr>
                         <td class="formLabel">§§TBL/CITY</td>
                         <td>
-                             <input type="text" id="ddlSiteCity" style="width:100%" class="formInput" data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-                            <%--<select id="ddlSiteCity" class="formInput" data-bind="options: City, optionsText: 'CityName', optionsValue: 'CityID', value: selected() ? selected().SiteCityID : 0, optionsCaption: selCaption"></select>--%>
+                             <input type="text" id="ddlSiteCity" style="width:100%" class="formInput" data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
                         </td>
                     </tr>
                     <tr>
+                    <td class="formLabel">§§TBL/REGION</td>
+                        <td>
+                            <div style="width:300px; display: inline-flex; white-space:nowrap;" >
+                                <div class="formLabel" style="float: left;" id="lblRegionName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).RegionName : ''"></div>
+                            </div>
+                        </td>
+                    </tr>
+                     <tr>
+                         <td class="formLabel">§§TBL/TENANT</td>
+                         <td>
+                             <div style="width:300px; display: inline-flex; white-space:nowrap;" >
+                                 <div class="formLabel" style="float: left;font-weight: bold" id="lblTenantName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).TenantName : ''"></div>
+                             </div>
+                         </td>
+                     </tr>
+                    <tr>
                         <td class="formLabel">§§TBL/LATI</td>
                         <td>
-                            <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+                            <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                        </td>
                     </tr>
                     <tr>
                         <td class="formLabel">§§TBL/LONGI</td>
                         <td>
-                            <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/IMG</td>
-                        <td>
-                            <select id="ddlSiteImgIconID" class="formInput" data-bind="options: Icon, optionsText: 'IconName', optionsValue: 'IconID', value: selected() ? selected().SiteImgIconID : 0, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                            <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                        </td>
                     </tr>
                     <tr data-bind="visible: _vars.RoleID == adminRoleID">
                         <td colspan="2" style="text-align: center;">

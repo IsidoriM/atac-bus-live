@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlImport.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>LBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DLG_TITLE</Name>
+          <Text>IMPORTAZIONE BADGE UTENTE</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DLG_CANCEL</Name>
+          <Text>ANNULLA</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DLG_CLOSE</Name>
+          <Text>CHIUDI</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VERIFYNG</Name>
+          <Text>VERIFICA IN CORSO...</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UPLOADING</Name>
+          <Text>UPLOAD DEL FILE...</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMPORTING</Name>
+          <Text>IMPORTAZIONE IN CORSO...</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MISSING_FILE</Name>
+          <Text>Errore durante l'acquisizione del file. Download non disponibile.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>Il file non contiene righe valide da importare.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUCCESS</Name>
+          <Text>Importazione completata con successo.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_RESPONSE</Name>
+          <Text>Risposta non valida dal server.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT</Name>
+          <Text>Importazione fallita.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT_REPORT</Name>
+          <Text>Righe con errori:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT_RETRY</Name>
+          <Text>Correggi le righe errate e riprova.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UNKNOWN_ERROR</Name>
+          <Text>Errore sconosciuto durante l'importazione. Contatta l'amministratore.</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

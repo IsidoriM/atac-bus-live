@@ -18,9 +18,9 @@ namespace Landscape.DB.DML
         String  _SiteName;
         Double  _LocationLatitude;
         Double  _LocationLongitude;
-        int     _TenantID;
+        int     _SiteTenantID;
+        string  _SiteTenantName;
         int     _LocationViewID;
-        int[]   _LocationTenants;
         int     _TotalPages;
         int     _TotalCount;
         int     _AlarmCount;
@@ -78,16 +78,6 @@ namespace Landscape.DB.DML
             get { return _SiteName; }
             set { _SiteName = value; }
         }
-        public int TotalPages
-        {
-            get { return _TotalPages; }
-            set { _TotalPages = value; }
-        }
-        public int TotalCount
-        {
-            get { return _TotalCount; }
-            set { _TotalCount = value; }
-        }
         public int AlarmCount
         {
             get { return _AlarmCount; }
@@ -108,20 +98,25 @@ namespace Landscape.DB.DML
             get { return _LocationViewID; }
             set { _LocationViewID = value; }
         }
-        public int[] LocationTenants
+        public int SiteTenantID
         {
-            get { return _LocationTenants; }
-            set { _LocationTenants = value; }
+            get { return _SiteTenantID; }
+            set { _SiteTenantID = value; }
         }
-        public int TenantID
+        public string SiteTenantName
         {
-            get { return _TenantID; }
-            set { _TenantID = value; }
+            get { return _SiteTenantName; }
+            set { _SiteTenantName = value; }
         }
-        public String Tenants
+        public int TotalPages
         {
-            get { return _Tenants; }
-            set { _Tenants = value; }
+            get { return _TotalPages; }
+            set { _TotalPages = value; }
+        }
+        public int TotalCount
+        {
+            get { return _TotalCount; }
+            set { _TotalCount = value; }
         }
         #endregion
     }

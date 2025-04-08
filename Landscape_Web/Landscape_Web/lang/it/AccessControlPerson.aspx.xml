@@ -91,7 +91,7 @@
         </LangLabel>
         <LangLabel>
           <Name>BADGE_CODE</Name>
-          <Text>Codice</Text>
+          <Text>Marcatura</Text>
         </LangLabel>
 		  <LangLabel>
 			  <Name>BADGE_CODE_LF</Name>
@@ -103,7 +103,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>BADGE_SN</Name>
-			  <Text>Nic</Text>
+			  <Text>Etichetta</Text>
 		  </LangLabel>
 		  <LangLabel>
           <Name>BADGE_DATE_START</Name>

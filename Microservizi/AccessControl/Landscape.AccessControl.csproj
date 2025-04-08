@@ -360,8 +360,10 @@
     <Compile Include="Controllers\AcsTimeController.cs" />
     <Compile Include="Controllers\AcsUserBadgeController.cs" />
     <Compile Include="Controllers\AcsUserBadgeDeliveryController.cs" />
+    <Compile Include="Controllers\AcsUserBadgeImportController.cs" />
     <Compile Include="Controllers\AcsUserController.cs" />
     <Compile Include="Controllers\AcsUserGateController.cs" />
+    <Compile Include="Controllers\BaseFileImportController.cs" />
     <Compile Include="Controllers\Commons\CommandController.cs" />
     <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\EncodingSeleaController.cs" />
@@ -385,6 +387,7 @@
     <Compile Include="Models\CSVModels\CsvAcsBadge.cs" />
     <Compile Include="Models\CSVModels\CsvAcsUser.cs" />
     <Compile Include="Models\CSVModels\CsvResponse.cs" />
+    <Compile Include="Models\GenericFileImport.cs" />
     <Compile Include="Models\ModelMDGUserBadge.cs" />
     <Compile Include="Notifier.cs" />
     <Compile Include="NotifierLib.cs" />

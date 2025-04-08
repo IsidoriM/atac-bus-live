@@ -200,44 +200,21 @@
     <script type="text/javascript" src="js/jquery.inputmask.bundle.js?v=<%=Application["Version"].ToString()%>"></script>
     
     <script src="js/custombox.min.js?v=<%=Application["Version"].ToString()%>"></script>
-    <!-- NEW BETA80-->
-    <%--            <link href="css/main-beta80.css" rel="stylesheet" />
-        <link href="css/skin-beta80.css" rel="stylesheet" />--%>
-
-    <% if (!isLogged) { %>
-        <link href="css/main-beta80.css" rel="stylesheet" />
-        <link href="css/skin-beta80.css" rel="stylesheet" />
-    <% } else {%>
-    <%
-            if (currentTenant != null) {
-                if (currentTenant.TenantThemeID == 1) { %>
-                    <link href="css/main-beta80.css" rel="stylesheet" />
-                    <link href="css/skin-beta80.css" rel="stylesheet" />
-                <% } %>
-                <% else { %>
-                        <link href="css/main-beta80-<%= currentTenant.ThemeName%>.css" rel="stylesheet" />
-                        <link href="css/skin-beta80-<%= currentTenant.ThemeName%>.css" rel="stylesheet" />
-                 <% } %>
-            <% } else {
-                    //isLogged = false;%>
-                    <link href="css/main-beta80.css" rel="stylesheet" />
-                    <link href="css/skin-beta80.css" rel="stylesheet" />
-            <%} %>
-    <%} %>
+    
+    <link href="css/main-beta80.css" rel="stylesheet" />
+    <link href="css/skin-beta80.css" rel="stylesheet" />
+              
     <link href="css/layout_paging.css" rel="stylesheet" />
     <script src="js/main-beta80.js"></script>
     <link href="css/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
     <script src="js/d3.v3.min.js"></script>
     <script src="js/d3-tree-diagram.js"></script>
     <link href="css/d3-tree.css" rel="stylesheet" />
-    <%--RDD--%>
     <script src="js/header.js"></script>
-    <%--RDD map--%>
     <link rel="stylesheet" href="css/leaflet/leaflet.css?v=<%=Application["Version"].ToString()%>" />
     <script src="js/leaflet/leaflet.js"></script>
     <script src="js/leaflet/Leaflet.Coordinates-0.1.5.min.js"></script>
     <link rel="stylesheet" href="css/leaflet/Leaflet.Coordinates-0.1.5.css?v=<%=Application["Version"].ToString()%>" />
-    <!-- END NEW BETA80 -->
     <% #else %>
 
     <link rel="stylesheet" href="dist/landscape.min.css?v=<%=Application["Version"].ToString()%>" />
@@ -283,7 +260,34 @@
         initMasterPage();
 
     </script>
+    <style>
+       /* Mantiene lo stile originale di dropdown-menu */
+.dropdown-menu {
+    box-shadow: none;
+    border-color: #eee;
+}
 
+.dropdown-menu > li > a {
+    color: #FFF;
+}
+
+.dropdown-menu > li > a > .glyphicon,
+.dropdown-menu > li > a > .fa,
+.dropdown-menu > li > a > .ion {
+    margin-right: 10px;
+}
+
+.dropdown-menu > li > a:hover {
+    background-color: #e1e3e9;
+    color: #333;
+}
+
+.dropdown-menu > .divider {
+    background-color: #eee;
+}
+
+ 
+    </style>
     <form id="form1" runat="server" style="height: 100%">
 
         <asp:ScriptManager ID="ScriptManagerMain" runat="server" EnablePageMethods="true" />
@@ -332,46 +336,52 @@
                                 <li class="infoBarCount" id="infoBarAreasLink"></li>
                                 <li class="infoBarCount" id="infoBarAlarmsLink"></li>
 
-                                <%--Tenant--%>
-                                <li id="liTenant" class="dropdown user user-menu" style="font-size: large !important;">
-                                    <a href="#" id="tenantLink" class="dropdown-toggle" data-toggle="dropdown">
-                                        <i class="fa fa-sitemap"></i>
-                                        <span id="tenantName" class="hidden-xs"><%= currentTenant == null ? "" : currentTenant.TenantName%></span>
-                                    </a>
-                                    <ul id="ulTenants" class="dropdown-menu">
-                                        <% foreach (var t in tenants)
-                                            {
-                                                if (t.TenantID == currentTenant.TenantID)
-                                                    continue;
-                                                else
-                                                {
-                                                %>
-                                                <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;">
-                                                    <a href='#' onclick="changeTenant(<%= t.TenantID%>)"><i class="fa fa-exchange"></i><span><%= t.TenantName%></span></a>
-                                                </li>
-                                                <%}
-                                            } %>
-                                    </ul>
-                                </li>
-
+                                
 
                                 <!-- User Account -->
 
                                 <li id="liUser" class="dropdown user user-menu" style="font-size: large !important;">
                                     <a href="#" id="userLink" class="dropdown-toggle" data-toggle="dropdown">
-                                        <i id="iconUserName"  class="fa fa-user-circle-o"></i>
-                                        <span id="divUserName" class="hidden-xs"></span>
+                                        <!--   <i id="iconUserName"  class="fa fa-user-circle-o"></i>   -->
+                                         <span class="user-icon user-info">
+                                             LM
+                                         </span>
+                                        <span id="divUserName" class="hidden-xs" style="display:none;"></span>
                                     </a>
                                     <ul id="ulLogout" class="dropdown-menu">
-                                        <li id="liMenuLock" style="display: none; font-size: large !important;">
+                                            <li id="liMenuLock" style="display: none; font-size: large !important;">
                                             <a href='' onclick="_lockApp()"><i class="fa fa-lock"></i><span>LOCK</span></a>
                                         </li>
-                                        <li style="font-size: large !important;">
-                                            <a href='Login.aspx?logout=1'><i class="fa fa-sign-out"></i><span>SIGN OUT</span></a>
-                                        </li>
+                                            <li style="font-size: large !important;">
+                                                    <span class="card-user-info">
+                                                        <span class="user-name-info">
+                                                    
+                                                        <!-- Dettagli utente -->
+                                                        <span>Luca Mipoko</span> 
+                                                            </span>
+                                                        <span>Amministratore</span> 
+
+                                                    </span>
+  
+                                                 <ul id="ulTenants" class="dropdown-menu grid-layout" style="display:contents !important">
+                                                     <li id="zeroT" style="font-size: large !important;"> &nbsp;</li>
+                                                     <% foreach (var t in tenants)
+                                                         {
+                                                           
+                                                             %>
+                                                             <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;">
+                                                                <span><%= t.TenantName%></span>
+                                                             </li>
+                                                             <%
+                                                         } %>
+                                                 </ul>
+                                              </li>
+                                            <li style="font-size: large !important;">
+                                                <a href='Login.aspx?logout=1'><i class="fa fa-sign-out"></i><span>SIGN OUT</span></a>
+                                            </li>         
+
                                     </ul>
                                 </li>
-
                             </ul>
                         </div>
                     </div>
@@ -449,14 +459,9 @@
                 <span style="font-weight: 100; font-size: 16px;">off-line</span>
             </div>
             <a style="font-weight:100; font-size: 16px;cursor:help" id="link-about">Beta80Group &copy; 2019</a>
-            <%--RDD--%>
-            <%--<i id="link-embedded-technological-tree" class="fa fa-sitemap fa-lg fa-rotate-270" style="position:absolute;font-size:20px; left:50%; bottom: 8px; display:none;" aria-hidden="true" ></i>--%>
-
-            <%--<img id="link-embedded-technological-tree" src="img\map.png" alt="" style="position:absolute; left:50%" aria-hidden="true"/>--%>
-            <%--<input type='button' value="Embed" id="link-embedded-technological-tree" style="position:absolute; left:50%" aria-hidden="true" onclick="mapBarShowHide(this)"/>--%>
             <i id="button_mapBar" class="fa fa-angle-double-down fa-2x" style="position: absolute; font-size: 26px; bottom: 2px; left: 75%; display: none;" aria-hidden="true" onclick="mapBarShowHide(this)"></i>
         </footer>
-         <%} %>>
+         <%} %>
     </form>
 
 
@@ -568,6 +573,7 @@
 
         document.addEventListener('mousemove', function (e) {
             //console.log("MAIN-MASTER  mousemove");
+            e.preventDefault();
             isClicked = false;
             if (isDragging) {
                 e.preventDefault();

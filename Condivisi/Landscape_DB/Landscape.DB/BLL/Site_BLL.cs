@@ -49,6 +49,30 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
+        public List<SiteSubtype> SiteSubtypeGet()
+        {
+            SiteSubtype _Item = default(SiteSubtype);
+            List<SiteSubtype> Lista = new List<SiteSubtype>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.SiteSubtypeGet();
+                while (oReader.Read())
+                {
+                    _Item = new SiteSubtype();
+                    _Item = PopulateFromReaderType(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
         public List<Site> SiteUserGet(int UserID)
         {
             Site _Item = default(Site);
@@ -86,6 +110,30 @@ namespace Landscape.DB.BLL
                 {
                     _Item = new SiteInfo();
                     _Item = PopulateInfoFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Lista;
+        }
+
+        public List<Region> RegionGet()
+        {
+            Region _Item = default(Region);
+            List<Region> Lista = new List<Region>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RegionGet();
+                while (oReader.Read())
+                {
+                    _Item = new Region();
+                    _Item = PopulateRegionFromReader(oReader);
                     Lista.Add(_Item);
                 }
                 oReader.Close();
@@ -148,14 +196,15 @@ namespace Landscape.DB.BLL
             Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
-            if (Util.ColumnExists(dr, "TenantID")) Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
-            Item.Tenants = Util.NullStringToEmpty(dr["Tenants"]);
             Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
+            Item.SiteTenantID = Util.NullNumberToZero(dr["SiteTenantID"]);
+            Item.SiteTenantName = Util.NullStringToEmpty(dr["SiteTenantName"]);
             Item.CityName = Util.NullStringToEmpty(dr["CityName"]);
             Item.RegionID = Util.NullNumberToZero(dr["RegionID"]);
             Item.RegionName = Util.NullStringToEmpty(dr["RegionName"]);
             Item.CityProvinceID = Util.NullNumberToZero(dr["CityProvinceID"]);
             Item.ProvinceName = Util.NullStringToEmpty(dr["ProvinceName"]);
+            Item.SiteSubtypeID = Util.NullNumberToZero(dr["SiteSubtypeID"]);
             return Item;
         }
 
@@ -169,6 +218,28 @@ namespace Landscape.DB.BLL
             Item.SiteLatitude = Util.NullDoubleToZero(dr["SiteLatitude"]);
             Item.SiteImgIconID = Util.NullNumberToZero(dr["SiteImgIconID"]);
             Item.SiteCityID = Util.NullNumberToZero(dr["SiteCityID"]);
+            return Item;
+        }
+
+        Region PopulateRegionFromReader(SqlDataReader dr)
+        {
+            Region Item = new Region();
+            Item.RegionID = Util.NullNumberToZero(dr["RegionID"]);
+            Item.RegionName = Util.NullStringToEmpty(dr["RegionName"]);
+            Item.RegionDescr = Util.NullStringToEmpty(dr["RegionDescr"]);
+            Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
+            Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
+            Item.TenantCodTerr = Util.NullStringToEmpty(dr["TenantCodTerr"]);
+            return Item;
+        }
+
+        SiteSubtype PopulateFromReaderType(SqlDataReader dr)
+        {
+            SiteSubtype Item = new SiteSubtype();
+            Item.SiteSubtypeID = Util.NullNumberToZero(dr["SiteSubtypeID"]);
+            Item.SiteSubtypeName = Util.NullStringToEmpty(dr["SiteSubtypeName"]);
+            Item.SiteTypeID = Util.NullNumberToZero(dr["SiteTypeID"]);
+            Item.SiteTypeName = Util.NullStringToEmpty(dr["SiteTypeName"]);
             return Item;
         }
 

@@ -866,6 +866,7 @@ namespace Landscape.AccessControl.Controllers
                 }).Start();
 
                 Log.WriteInfo($"AcsFileImport.ImportFile() Parsing started.   UserID = {Item.UserID}   RequestID = {Item.RequestID}   FileName = {Item.FileName}", "ImportFile", "AcsFileImport", "Landscape.AccessControl");
+
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException e)

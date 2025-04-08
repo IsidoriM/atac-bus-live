@@ -213,11 +213,8 @@ namespace Landscape.DB.BLL
             if (Util.ColumnExists(dr, "AlarmCount"))
                 Item.AlarmCount = Util.NullNumberToZero(dr["AlarmCount"]);
 
-            if (Util.ColumnExists(dr, "TenantID"))
-                Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
-
-            if (Util.ColumnExists(dr, "Tenants"))
-                Item.Tenants = Util.NullStringToEmpty(dr["Tenants"]);
+            Item.SiteTenantID = Util.NullNumberToZero(dr["SiteTenantID"]);
+            Item.SiteTenantName = Util.NullStringToEmpty(dr["SiteTenantName"]);
 
             return Item;
         }
