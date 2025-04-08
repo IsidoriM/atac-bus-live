@@ -324,7 +324,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="bin\" />
     <Folder Include="log\" />
-    <Folder Include="Properties\PublishProfiles\" />
     <Folder Include="Views\AcsArea\" />
     <Folder Include="Views\CamRec\" />
     <Folder Include="Views\NotifyGroup\" />
@@ -394,6 +393,7 @@
     <Content Include="logoTicketManagement.png" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
