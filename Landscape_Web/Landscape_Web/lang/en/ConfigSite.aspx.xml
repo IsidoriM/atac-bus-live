@@ -21,6 +21,16 @@
           <Name>DESCR</Name>
           <Text>Description</Text>
         </LangLabel>
+
+		<LangLabel>
+			<Name>SITE_TYPE</Name>
+			<Text>Type</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>SITE_SUBTYPE</Name>
+			<Text>Sub-type</Text>
+		</LangLabel>
+		  
         <LangLabel>
           <Name>TENANT</Name>
           <Text>Terr. Unit</Text>

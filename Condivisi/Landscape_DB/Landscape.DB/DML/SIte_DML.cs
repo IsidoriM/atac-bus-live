@@ -12,8 +12,9 @@ namespace Landscape.DB.DML
         Double  _SiteLatitude;
         Double  _SiteLongitude;
         int     _SiteImgIconID;
-        int[]   _SiteTenants;
         int     _SiteCityID;
+        int     _SiteTenantID;
+        string  _SiteTenantName;
 
         string  _CityName;
         int     _RegionID;
@@ -22,10 +23,10 @@ namespace Landscape.DB.DML
         int     _CityProvinceID;
         string  _ProvinceName;
 
-        int     _TenantID;
+        int     _SiteSubtypeID;
+
         int     _TotalPages;
         int     _TotalCount;
-        string  _Tenants;
         #endregion
 
         #region properties
@@ -54,10 +55,15 @@ namespace Landscape.DB.DML
             get { return _SiteLongitude; }
             set { _SiteLongitude = value; }
         }
-        public int[] SiteTenants
+        public int SiteTenantID
         {
-            get { return _SiteTenants; }
-            set { _SiteTenants = value; }
+            get { return _SiteTenantID; }
+            set { _SiteTenantID = value; }
+        }
+        public string SiteTenantName
+        {
+            get { return _SiteTenantName; }
+            set { _SiteTenantName = value; }
         }
         public int SiteImgIconID
         {
@@ -94,10 +100,10 @@ namespace Landscape.DB.DML
             get { return _ProvinceName; }
             set { _ProvinceName = value; }
         }
-        public int TenantID
+        public int SiteSubtypeID
         {
-            get { return _TenantID; }
-            set { _TenantID = value; }
+            get { return _SiteSubtypeID; }
+            set { _SiteSubtypeID = value; }
         }
         public int TotalPages
         {
@@ -108,11 +114,6 @@ namespace Landscape.DB.DML
         {
             get { return _TotalCount; }
             set { _TotalCount = value; }
-        }
-        public string Tenants
-        {
-            get { return _Tenants; }
-            set { _Tenants = value; }
         }
         #endregion
     }

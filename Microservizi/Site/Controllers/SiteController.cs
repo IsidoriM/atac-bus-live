@@ -83,7 +83,38 @@ namespace Landscape.WebSite.Controllers
 
 		}
 
-		[HttpGet, Route("SiteInfoGet/{SiteID}/{UserID}/{TenantID}")]
+        [HttpGet, Route("SiteSubtypeGet")]
+        public HttpResponseMessage SiteSubtypeGet()
+        {
+            try
+            {
+                List<SiteSubtype> result;
+                Site_BLL Site_bll = new Site_BLL();
+                result = Site_bll.SiteSubtypeGet();
+                Site_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Site.SiteSubtypeGet: " + e.Message, "SiteSubtypeGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Site.SiteSubtypeGet: " + e.Message, "SiteSubtypeGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
+        [HttpGet, Route("SiteInfoGet/{SiteID}/{UserID}/{TenantID}")]
 		public HttpResponseMessage SiteInfoGet(int SiteID, int UserID, int TenantID)
 		{
 			try
@@ -115,7 +146,39 @@ namespace Landscape.WebSite.Controllers
 
 		}
 
-		[HttpPost, Route("SiteUpd")]
+        [HttpGet, Route("RegionGet")]
+        public HttpResponseMessage RegionGet()
+        {
+            try
+            {
+                List<Region> result;
+                Site_BLL site_bll = new Site_BLL();
+                result = site_bll.RegionGet();
+                site_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Site.RegionGet: " + e.Message, "RegionGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Site.RegionGet: " + e.Message, "RegionGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+
+        }
+
+        [HttpPost, Route("SiteUpd")]
 		public HttpResponseMessage SiteUpd(site Item)
 		{
 			try

@@ -19,11 +19,11 @@
         </LangLabel>
         <LangLabel>
           <Name>CODE</Name>
-          <Text>Codice A </Text>
+          <Text>Marcatura</Text>
         </LangLabel>
         <LangLabel>
           <Name>SN</Name>
-          <Text>NIC/Targa</Text>
+          <Text>Etichetta</Text>
         </LangLabel>
         <LangLabel>
           <Name>TYPE</Name>
@@ -111,7 +111,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>CODE</Name>
-			  <Text>Codice A</Text>
+			  <Text>Marcatura</Text>
 		  </LangLabel>
 			  <LangLabel>
 				  <Name>CODE2</Name>
@@ -119,7 +119,7 @@
 			  </LangLabel>
 		  <LangLabel>
 			  <Name>SN</Name>
-			  <Text>Nic</Text>
+			  <Text>Etichetta</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>TYPE</Name>

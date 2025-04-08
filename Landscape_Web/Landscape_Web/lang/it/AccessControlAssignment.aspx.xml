@@ -27,7 +27,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_CODE</Name>
-					<Text>Codice</Text>
+					<Text>Marcatura</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_CODE2</Name>
@@ -35,7 +35,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_SN</Name>
-					<Text>Nic</Text>
+					<Text>Etichetta</Text>
 				</LangLabel>
 			<LangLabel>
 					<Name>BADGE_CODE2</Name>
@@ -43,11 +43,11 @@
 				</LangLabel>
 			<LangLabel>
 					<Name>TENANT_USER</Name>
-					<Text>Ten. Persone</Text>
+					<Text>U.T. Persone</Text>
 				</LangLabel>	
 			<LangLabel>
 					<Name>TENANT_BADGE</Name>
-					<Text>Ten. Chiavi</Text>
+					<Text>U.T. Chiavi</Text>
 				</LangLabel>
 			</Labels>
 		</LangGroup>

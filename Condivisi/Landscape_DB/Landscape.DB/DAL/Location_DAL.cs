@@ -159,16 +159,6 @@ namespace Landscape.DB.DAL
             DataRow row;
             SqlCommand oComm = null;
 
-            var table = new DataTable();
-            table.Columns.Add("Value", typeof(int));
-
-            foreach (int t in Item.LocationTenants)
-            {
-                row = table.NewRow();
-                row["Value"] = t;
-                table.Rows.Add(row);
-            }
-
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
@@ -194,12 +184,6 @@ namespace Landscape.DB.DAL
 
             if (Item.LocationViewID != 0)
                 oComm.Parameters.Add("@LocationViewID", SqlDbType.Int).Value = Item.LocationViewID;
-
-            var parameter = oComm.CreateParameter();
-            parameter.TypeName = "Table_INT";
-            parameter.Value = table;
-            parameter.ParameterName = "@Tenants";
-            oComm.Parameters.Add(parameter);
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;

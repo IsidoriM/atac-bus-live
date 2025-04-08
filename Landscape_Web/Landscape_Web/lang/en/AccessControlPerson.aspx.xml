@@ -139,7 +139,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>BADGE_SN</Name>
-			  <Text>Nic</Text>
+			  <Text>Label</Text>
 		  </LangLabel>
 		  <LangLabel>
           <Name>ACCESS_DATA</Name>
@@ -151,7 +151,7 @@
         </LangLabel>
         <LangLabel>
           <Name>ACCESS_CODE</Name>
-          <Text>Code</Text>
+          <Text>Marking</Text>
         </LangLabel>
         <LangLabel>
           <Name>ACCESS_LOCATION</Name>

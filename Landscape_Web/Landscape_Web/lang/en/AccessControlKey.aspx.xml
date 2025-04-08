@@ -19,11 +19,11 @@
         </LangLabel>
 		  <LangLabel>
 			  <Name>CODE</Name>
-			  <Text>Code A</Text>
-		  </LangLabel>
+			  <Text>Marking</Text>
+		  </LangLabel
 		  <LangLabel>
 			  <Name>SN</Name>
-			  <Text>NIC/Plate</Text>
+			  <Text>Label</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>TYPE</Name>
@@ -109,7 +109,6 @@
 	  <LangGroup>
 		  <Name>PDF</Name>
 		  <Labels>
-			  
 			  <LangLabel>
 				  <Name>ID</Name>
 				  <Text>ID</Text>
@@ -120,11 +119,11 @@
 			  </LangLabel>
 			  <LangLabel>
 				  <Name>CODE</Name>
-				  <Text>Code MIFARE</Text>
+				  <Text>Marking</Text>
 			  </LangLabel>
 			  <LangLabel>
 				  <Name>SN</Name>
-				  <Text>Nic</Text>
+				  <Text>Label</Text>
 			  </LangLabel>
 			  <LangLabel>
 				  <Name>TYPE</Name>
