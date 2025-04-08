@@ -1,6 +1,10 @@
 trigger:
 - Release
 
+pool:
+  name: Default
+  demands:
+    - agent.name -equals SRV-RM-LANDSCAP
 
 variables:
   buildConfiguration: 'Release'
