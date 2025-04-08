@@ -83,7 +83,10 @@ namespace Landscape.DB.DAL
 
         public int TenantUpd(Tenant Item)
         {
+            DataRow row;
             SqlCommand oComm = null;
+            var table = new DataTable();
+            table.Columns.Add("Value", typeof(int));
 
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
@@ -94,19 +97,23 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@TenantName", SqlDbType.VarChar).Value = Item.TenantName;
             oComm.Parameters.Add("@TenantDescr", SqlDbType.VarChar).Value = Item.TenantDescr;
 
-            if(Item.TenantThemeID > 0)
-                oComm.Parameters.Add("@TenantThemeID", SqlDbType.Int).Value = Item.TenantThemeID;
-
-
-            if (Item.TenantImage != null)
-                oComm.Parameters.Add("@TenantImage", SqlDbType.VarBinary).Value = Item.TenantImage;
-
-            if (Item.TenantThumb != null)
-                oComm.Parameters.Add("@TenantThumb", SqlDbType.VarBinary).Value = Item.TenantThumb;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
             oComm.Parameters.Add(oParamOutput);
+
+            foreach (int t in Item.SiteRegions)
+            {
+                row = table.NewRow();
+                row["Value"] = t;
+                table.Rows.Add(row);
+            }
+
+            var parameter = oComm.CreateParameter();
+            parameter.TypeName = "Table_INT";
+            parameter.Value = table;
+            parameter.ParameterName = "@Regions";
+            oComm.Parameters.Add(parameter);
 
             oComm.Transaction = DAL_Tran;
 

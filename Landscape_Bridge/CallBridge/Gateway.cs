@@ -55,6 +55,9 @@ namespace CallBridge
                 case "AcsFileImport":
                     port = "5002"
                 ; break;
+                case "AcsUserBadgeImport":
+                    port = "5002"
+                ; break;
                 case "AcsGateGroup":
                     port = "5002"
                 ; break;

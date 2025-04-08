@@ -7,12 +7,9 @@ namespace Landscape.DB.DML
     {
         #region attributes
         int?     _TenantID;
-        int     _TenantThemeID;
         string  _TenantName;
-        string  _ThemeName;
         string  _TenantDescr;
-        byte[] _TenantImage;
-        byte[] _TenantThumb;
+        int[]   _SiteRegions;
         #endregion
 
         #region properties
@@ -31,25 +28,10 @@ namespace Landscape.DB.DML
             get { return _TenantDescr; }
             set { _TenantDescr = value; }
         }
-        public int TenantThemeID
+       public int[] SiteRegions
         {
-            get { return _TenantThemeID; }
-            set { _TenantThemeID = value; }
-        }
-        public string ThemeName
-        {
-            get { return _ThemeName; }
-            set { _ThemeName = value; }
-        }
-        public byte[] TenantImage
-        {
-            get { return _TenantImage; }
-            set { _TenantImage = value; }
-        }
-        public byte[] TenantThumb
-        {
-            get { return _TenantThumb; }
-            set { _TenantThumb = value; }
+            get { return _SiteRegions; }
+            set { _SiteRegions = value; }
         }
         #endregion
     }

@@ -36,7 +36,23 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SiteUserGetAsync()
         {
             int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Site/SiteUserGet/{UserID.ToString()}");
+            string command = core.getUrl($"Site/SiteUserGet/{UserID}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("SiteSubtypeGet")]
+        public HttpResponseMessage SiteSubtypeGet()
+        {
+            string command = core.getUrl($"Site/SiteSubtypeGet");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("RegionGet")]
+        public HttpResponseMessage RegionGet()
+        {
+            string command = core.getUrl($"Site/RegionGet");
             return bridge.CallGet(command);
         }
 
@@ -46,7 +62,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Site/SiteInfoGet/{SiteID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Site/SiteInfoGet/{SiteID}/{UserID}/{TenantID}");
             return bridge.CallGet(command);
             //var xx = bridge.CallGet(command);
             //return xx;

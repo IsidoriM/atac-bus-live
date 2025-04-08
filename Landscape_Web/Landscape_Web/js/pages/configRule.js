@@ -745,7 +745,7 @@ function getState(result) {
 }
 
 function getSite(result) {
-    sites = arrayObjDistinct(result, function (x) { return x.SiteID; });
+    sites = result;
 }
 
 function dataGet() {
@@ -754,7 +754,7 @@ function dataGet() {
     _api("GetList", "RuleConditionType", "RuleConditionTypeGet", "0/0", getConditionType);
     _api("GetList", "CommandType", "CommandTypeGet", "0/0/0/NULL", getCommandType);
     _api("GetList", "MultiAttribState", "MultiAttribStateGet", "0/0/0/0/0/NULL/NULL", getState);
-    _api("GetList", "Site", "SiteInfoGet", "0", getSite);
+    _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
 }
 
 $(document).ready(function () {

@@ -22,6 +22,10 @@
           <Name>SELECT_NAME</Name>
           <Text>Enter the site name</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>SELECT_SUBTYPE</Name>
+			<Text>Select the sub-type</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_CITY</Name>
           <Text>Select city</Text>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileName>accessControlImport.js</FileName>
+  <Groups>
+    <LangGroup>
+      <Name>LBL</Name>
+      <Labels>
+        <LangLabel>
+          <Name>DLG_TITLE</Name>
+          <Text>Massive Import</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DLG_CANCEL</Name>
+          <Text>Cancel</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>DLG_CLOSE</Name>
+          <Text>Close</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>CONFIRM</Name>
+          <Text>Confirm</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>VERIFYNG</Name>
+          <Text>Verifying data...</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UPLOADING</Name>
+          <Text>Uploading file...</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>IMPORTING</Name>
+          <Text>Importing...</Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+    <LangGroup>
+      <Name>MSG</Name>
+      <Labels>
+        <LangLabel>
+          <Name>MISSING_FILE</Name>
+          <Text>Error reading file. Download unavailable.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>EMPTY</Name>
+          <Text>The file does not contain any rows to import.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>SUCCESS</Name>
+          <Text>File imported successfully.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>WRONG_RESPONSE</Name>
+          <Text>The server did not respond correctly.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT</Name>
+          <Text>Import failed.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT_DOWNLOAD</Name>
+          <Text>Download</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT_REPORT</Name>
+          <Text>Issues detected:</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>FAILED_IMPORT_RETRY</Name>
+          <Text>Fix the file and try importing again.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARSED_OK</Name>
+          <Text>No issues found in the file.</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARSED_CONFIRM</Name>
+          <Text>Do you want to confirm the import of</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>PARSED_ROWS</Name>
+          <Text>rows</Text>
+        </LangLabel>
+        <LangLabel>
+          <Name>UNKNOWN_ERROR</Name>
+          <Text><![CDATA[The file could not be imported.<br/>Other users may have interfered with the process.<br/>Try importing again to get a more detailed error.]]></Text>
+        </LangLabel>
+      </Labels>
+    </LangGroup>
+  </Groups>
+</LangFile>

@@ -27,11 +27,11 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_CODE</Name>
-					<Text>Code</Text>
+					<Text>Marcatura</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_SN</Name>
-					<Text>Nic</Text>
+					<Text>Etichetta</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>TENANT_USER</Name>

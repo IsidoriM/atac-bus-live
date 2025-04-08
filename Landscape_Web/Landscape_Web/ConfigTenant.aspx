@@ -20,36 +20,25 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
-<div id="name_help_content" class="help-content" > 
-    <div class="help-content-title">
-        <button type="button" class=" help-content-title close" onclick="Custombox.modal.close();">&times;</button>
-        <h3> §§TBL/TITLE_HELP_TENANT</h3>
-    </div>
-    <div>
-        <p> §§TBL/TENANT_DESCRIPTION </p>
-    </div>
-</div>
-<div id="theme_help_content" class="help-content" > 
-    <div>
-        <p> §§TBL/HELP_THEME </p>
-    </div>
-</div>
-<div id="image_help_content" class="help-content" > 
-    <div>
-        <p> §§TBL/HELP_IMG </p>
-    </div>
-</div>
-<div id="grid_help_content" class="help-content" > 
-    <div>
-        <p> §§TBL/HELP_GRID </p>
-    </div>
-</div>
+
+    <!-- disattivo tutti i pulsanti in modo permanente -->
+    <style>
+        .formButton {
+            font-family: Arial;
+            color: gray !important;
+            font-size: 1vw;
+            background: #333333 !important;
+            border: solid darkgray 1px;
+            text-decoration: none;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+    </style>
 
     <table id="tblPaging" border="0" style="top: 0; position: relative; width: 100%; height: 100%; display: none;" data-bind="visible: true">
 
         <tr style="text-align: center">
             <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE
-                                            <i id="name_help" class="fa fa-question-circle fa-fw help-icon" aria-hidden="true"></i>
             </td>
         </tr>
         <tr style="text-align: center">
@@ -63,16 +52,11 @@
                                 <img src="img/search.png" style="height: 13px" />&nbsp;
                                 <img id="searchText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchText');" src="img/closeRed.png" />
                             </th>
-
-
-                            <th>§§TBL/DESCR
-                            <i id="grid_help" class="fa fa-question-circle fa-fw help-icon" aria-hidden="true"></i>
-
-                            </th>
+                            <th>§§TBL/DESCR</th>
                         </tr>
                     </thead>
                     <tbody data-bind="foreach: page">
-                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }" onclick="changeTenantThemeOnSelection($(this));">
+                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td style="width: 4vw" data-bind="text: TenantID"></td>
                             <td style="width: 13vw" class="tenantName" data-bind="text: TenantName"></td>
                             <td data-bind="text: TenantDescr"></td>
@@ -102,33 +86,20 @@
                         <td>
                             <input id="txtTenantDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().TenantDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
                     </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/THEME</td>
-                        <td>
-                            <select id="ddlThemeID" class="formInput" data-bind="options: Theme, optionsText: 'ThemeName', optionsValue: 'ThemeID', value: selected() ? selected().TenantThemeID : 1, css: { formInputDisabled: _vars.RoleID != adminRoleID }" onclick="enableButtonPreview(true);"></select>
-                            <input type="button" class="formButton" id="changeThemeTenant" value="§§BTN/PREVIEW" onclick="applyPreviewTenantTheme()" disabled="disabled" data-bind="css: { formButtonDisabled: _vars.RoleID != adminRoleID }" />
-                            <i id="theme_help" class="fa fa-question-circle help-icon" aria-hidden="true"></i>
 
-                        </td>
-                        <td>
-
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/IMG</td>
-                        <td>
-                            <div style="display:flex; flex-direction:row">
-                                <input class="formInput" type="file" id="files" name="files[]" style="margin-top: 5px" data-bind="css: { formButtonDisabled: _vars.RoleID != adminRoleID }"/>
-                                <i id="image_help" class="fa fa-question-circle help-icon" aria-hidden="true"></i>
-
-                            </div>
-                            <div style="width: 500px; color: white; margin-top: 10px" >
-
-                            </div>
-
-                            <img id="imgTenantImage" style="height: 10vw; max-width:500px" />
-                        </td>
-                    </tr>
+                     <tr>
+                         <td class="formLabel">§§TBL/REGIONS<br />
+                             
+                         </td>
+                         <td>
+                             <ul data-bind="foreach: Region" style="background-color: #333333">
+                                <li>
+                                    <input type="checkbox" class="formCheckbox" style="vertical-align: -3px;" value="" data-bind="checkedValue: RegionID, checked: regionChecked($data), enable: false"/><span class="formInput" style="padding-left:2px" data-bind="text: RegionName, style: { color: regionChecked($data) ? 'white' : '#666666' }"></span>
+                                </li>
+                            </ul>
+                         </td>
+                     </tr>
+                   
                     <tr data-bind="visible: _vars.RoleID == adminRoleID">
                         <td colspan="2" style="text-align: center;">
                             <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
@@ -169,59 +140,6 @@
     <script type="text/javascript">
         $(document).ready(function () {
             initAnagConfigMenu();
-
-            $('#name_help').on('click', function (e) {
-                new Custombox.modal({
-                    content: {
-                        effect: 'fadein',
-                        target: '#name_help_content',
-                        width: '300px'
-                    }
-                }).open();
-
-                e.preventDefault();
-                return false;
-            });
-
-            $('#theme_help').on('click', function (e) {
-                new Custombox.modal({
-                    content: {
-                        effect: 'fadein',
-                        target: '#theme_help_content',
-                        width: '300px'
-                    }
-                }).open();
-
-                e.preventDefault();
-                return false;
-            });
-
-            $('#image_help').on('click', function (e) {
-                new Custombox.modal({
-                    content: {
-                        effect: 'fadein',
-                        target: '#image_help_content',
-                        width: '300px'
-                    }
-                }).open();
-
-                e.preventDefault();
-                return false;
-            });
-
-            $('#grid_help').on('click', function (e) {
-                new Custombox.modal({
-                    content: {
-                        effect: 'fadein',
-                        target: '#grid_help_content',
-                        width: '300px'
-                    }
-                }).open();
-
-                e.preventDefault();
-                return false;
-            });
-
         });
 
     </script>

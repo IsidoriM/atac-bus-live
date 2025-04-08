@@ -91,8 +91,6 @@
                                 <img id="searchAcsBadgeTenant_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchAcsBadgeTenantID');" src="img/closeRed.png"/>
                             
                              </th>
-                            
-                            
                         </tr>
                     </thead>
                      <tbody data-bind="foreach: page">
@@ -140,32 +138,12 @@
 
     </table>
 
-    <div style="position:absolute; bottom: 0.5vh; width: 94%; left: 50%; transform: translateX(-50%);">
-        <ul class="nav nav-tabs nav-justified" style="width: 100%; min-width: 24vw; margin: 0 auto; vertical-align: top;">
-            <li class="active" style="width: 50%; border-left: -5px"><a data-toggle="tab" href="#tabs_AcsUser-Registry" style="text-transform: uppercase;">§§IMPORT/TITLE</a></li>
-        </ul>
-        <div class="tab-content tab_acsPerson" style="width: 100%; margin: 0 auto; vertical-align: top;">
-            <div id="tabs_AcsUser-Registry" class="tab-pane fade in active" style="height:100%; max-width:100%">
-                <table border="0" class="formTable tab_acsPerson" style="width:100%; height:8vh; border-spacing:0px; border-collapse:collapse;">
-                    <tr>
-                        <td class="formLabel" style="text-align:center">
-                            §§IMPORT/INFO<br/>§§IMPORT/LINKS
-                            <input type="file" id="files" name = "files[]" style="display:none" accept=".xlsx" />
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
-
     <script id="paging-control" type="text/html"></script>
 
     <% #if DEBUG %>
     <script type="text/javascript" src="js/pages/accessControlAssignment.js?v=<%=Application["Version"].ToString()%>"></script>
-    <script type="text/javascript" src="js/pages/accessControlAssignmentFileImport.js?v=<%=Application["Version"].ToString()%>"></script>
     <% #else %>
     <script type="text/javascript" src="dist/pages/accessControlAssignment.min.js?v=<%=Application["Version"].ToString()%>"></script>
-    <script type="text/javascript" src="dist/pages/accessControlAssignmentFileImport.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <% #endif %>
 </asp:Content>
 

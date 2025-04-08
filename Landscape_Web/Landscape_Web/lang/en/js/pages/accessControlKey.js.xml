@@ -37,7 +37,7 @@
       <Labels>
 		  <LangLabel>
 			  <Name>NIC</Name>
-			  <Text>NIC/targa</Text>
+			  <Text>Label</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>WHITE_SPACE</Name>
@@ -45,7 +45,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>CODE</Name>
-			  <Text>Badge code</Text>
+			  <Text>Marking</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>CODE_LF</Name>

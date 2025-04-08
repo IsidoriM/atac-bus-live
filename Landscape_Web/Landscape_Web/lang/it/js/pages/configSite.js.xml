@@ -22,10 +22,18 @@
           <Name>SELECT_NAME</Name>
           <Text>Inserire il nome del sito</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>SELECT_SUBTYPE</Name>
+			<Text>Selezionare il sotto-tipo</Text>
+		</LangLabel>
         <LangLabel>
           <Name>SELECT_CITY</Name>
-          <Text>Selezionare il comune di appartenenza</Text>
+          <Text>Selezionare la città del sito</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>DELETE</Name>
+			  <Text>L'operazione eliminerà tutte le eventuali ubicazioni associate e relativi dispositivi. Continuare?</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

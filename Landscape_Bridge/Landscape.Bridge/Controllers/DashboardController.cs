@@ -58,11 +58,11 @@ namespace Landscape.Bridge.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
-        [HttpGet, Route("DashUserLoginHistoryGet/{TopN}")]
-        public HttpResponseMessage DashUserLoginHistoryGetAsync(int TopN)
+        [HttpGet, Route("DashUserLoginHistoryGet/{StartDate}/{EndDate}")]
+        public HttpResponseMessage DashUserLoginHistoryGetAsync(string StartDate, string EndDate)
         {
             int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{TopN.ToString()}");
+            string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet/{UserID.ToString()}/{StartDate}/{EndDate}");
             return bridge.CallGet(command);
         }
 

@@ -21,13 +21,23 @@
           <Name>DESCR</Name>
           <Text>Descrizione</Text>
         </LangLabel>
+
+		<LangLabel>
+			<Name>SITE_TYPE</Name>
+			<Text>Tipo</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>SITE_SUBTYPE</Name>
+			<Text>Sotto-tipo</Text>
+		</LangLabel>
+		  
         <LangLabel>
           <Name>TENANT</Name>
           <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>CITY</Name>
-          <Text>Comune</Text>
+          <Text>Città</Text>
         </LangLabel>
 		<LangLabel>
 			<Name>REGION</Name>
