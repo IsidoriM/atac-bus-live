@@ -37,7 +37,7 @@
       <Labels>
 		  <LangLabel>
 			  <Name>NIC</Name>
-			  <Text>NIC/targa</Text>
+			  <Text>Etichetta</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>WHITE_SPACE</Name>
@@ -45,7 +45,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>CODE</Name>
-			  <Text>Codice A</Text>
+			  <Text>Marcatura</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>CODE_LF</Name>
@@ -65,11 +65,11 @@
         </LangLabel>
         <LangLabel>
           <Name>ENTER_CODE</Name>
-          <Text>Inserire il codice</Text>
+          <Text>Inserire la marcatura</Text>
         </LangLabel>
         <LangLabel>
           <Name>ENTER_SN</Name>
-          <Text>Inserire il NIC</Text>
+          <Text>Inserire l'etichetta</Text>
         </LangLabel>
 		<LangLabel>
 		  <Name>ENTER_CLASS</Name>
@@ -77,11 +77,11 @@
 		</LangLabel>
         <LangLabel>
           <Name>BADGE_PRESENT_CODE</Name>
-          <Text>E' presente un'altra chiave con lo stesso codice</Text>
+          <Text>E' presente un'altra chiave con la stessa mercatura</Text>
         </LangLabel>
         <LangLabel>
           <Name>BADGE_PRESENT_SN</Name>
-          <Text>E' presente un'altra chiave con lo stesso NIC</Text>
+          <Text>E' presente un'altra chiave con la stessa etichetta</Text>
         </LangLabel>
 		  <LangLabel>
 			  <Name>TIMEOUT</Name>

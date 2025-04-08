@@ -99,39 +99,37 @@ function loadSidebarMenu() {
     var lNotify = menuAuth(menuLinkNotify);
 
     strMenuConfig = (lAccessControl ? "<li><a href='Dashboard.aspx'><i class='fa fa-dashboard'></i> <span>§§MENU/DASH</span></a></li>" : "") +
-        (lAlarms || lAlarmsLog ? "<li class='treeview'><a href='#'><i class='fa fa-bullhorn'></i><span>§§MENU/ALARMS</span></a>" +
-            "<ul class='treeview-menu'>" +
-            (lAlarms ? "<li><a href='Alarms.aspx'><i class='fa fa-archive'></i>§§MENU/CURRENT</a></li>" : "") +
-            (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><i class='fa fa-archive'></i>§§MENU/ARCHIVE</a></li>" : "") +
-            "</ul>" +
-            "</li>" : "") +
-        //(lTiket ? "<li><a href='Ticket.aspx?status=open'><i class='fa fa-ticket'></i> <span>§§MENU/TICKET</span></a></li>" : "") +
-        (lStats || lUserLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
-            "<ul class='treeview-menu'>" +
-            //(lStatsCount ? "<li><a href='StatsCount.aspx'><i class='fa fa-industry'></i> <span>§§MENU/STATS_COUNT</span></a></li>" : "") +
-            (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
-            (lStatsVal ? "<li><a href='StatsValue.aspx'><i class='fa fa-thermometer-quarter'></i><span>§§MENU/STATS_SENS</span></a></li>" : "") +
-            (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
-            //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
-            "</ul>" +
-            "</li>" : "") +
-        (lCfSys || lCfAnag || lAsset || lSked ? "<li class='treeview'><a href='#'><i class='fa fa-briefcase'></i> <span>§§MENU/MANAG</span></a>" +
-            "<ul class='treeview-menu'>" +
-            (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><i class='fa fa-desktop'></i> <span>§§MENU/SYS</span></a></li>" : "") +
-            (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><i class='fa fa-archive'></i> <span>§§MENU/REG</span></a></li>" : "") +
-            (lAsset ? "<li><a href='Asset.aspx'><i class='fa fa-plug'></i> <span>§§MENU/ASSET</span></a></li>" : "") +
-            "</ul>" +
-            "</li>" : "") +
-        (lNotify ? "<li><a href='ConfigNotifyMenu.aspx'><i class='fa fa-envelope-o'></i> <span>§§MENU/NOTIFY</span></a></li>" : "") +
-        (lAccessControl ? "<li><a href='AccessControl.aspx'><i class='fa fa-id-badge'></i> <span>§§MENU/AC</span></a></li>" : "") +
-        (lSked ? "<li class='treeview'><a href='#'><i class='fa fa-calendar'></i><span>§§MENU/CAL</span></a>" +
-            "<ul class='treeview-menu'>" +
-            "<li><a href='Sked.aspx'><i class='fa fa-calendar-plus-o'></i> <span>§§MENU/PLAN</span></a></li>" +
-            "<li><a href='SkedJob.aspx'><i class='fa fa-th-list'></i> <span>§§MENU/PROGRAM</span></a></li>" +
-            "</ul>" +
-            "</li>" : "");
-
-
+                    (lAlarms || lAlarmsLog ? "<li class='treeview'><a href='#'><i class='fa fa-bullhorn'></i><span>§§MENU/ALARMS</span></a>" +
+                        "<ul class='treeview-menu'>" +
+                            (lAlarms ? "<li><a href='Alarms.aspx'><i class='fa fa-archive'></i>§§MENU/CURRENT</a></li>" : "") +
+                            (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><i class='fa fa-archive'></i>§§MENU/ARCHIVE</a></li>" : "") +
+                        "</ul>" +
+                    "</li>" : "") +
+                    //(lTiket ? "<li><a href='Ticket.aspx?status=open'><i class='fa fa-ticket'></i> <span>§§MENU/TICKET</span></a></li>" : "") +
+                    (lStats || lUserLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
+                        "<ul class='treeview-menu'>" +
+                            //(lStatsCount ? "<li><a href='StatsCount.aspx'><i class='fa fa-industry'></i> <span>§§MENU/STATS_COUNT</span></a></li>" : "") +
+                            (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
+                            (lStatsVal ? "<li><a href='StatsValue.aspx'><i class='fa fa-thermometer-quarter'></i><span>§§MENU/STATS_SENS</span></a></li>" : "") +
+                            (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                            //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                        "</ul>" +
+                        "</li>" : "") +
+                    (lCfSys || lCfAnag || lAsset || lSked ? "<li class='treeview'><a href='#'><i class='fa fa-briefcase'></i> <span>§§MENU/MANAG</span></a>" +
+                        "<ul class='treeview-menu'>" +
+                            (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><i class='fa fa-desktop'></i> <span>§§MENU/SYS</span></a></li>" : "") +
+                            (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><i class='fa fa-archive'></i> <span>§§MENU/REG</span></a></li>" : "") +
+                            (lAsset ? "<li><a href='Asset.aspx'><i class='fa fa-plug'></i> <span>§§MENU/ASSET</span></a></li>" : "") +
+                        "</ul>" +
+                    "</li>" : "") +
+                    (lNotify ? "<li><a href='ConfigNotifyMenu.aspx'><i class='fa fa-envelope-o'></i> <span>§§MENU/NOTIFY</span></a></li>" : "") +
+                    (lAccessControl ? "<li><a href='AccessControl.aspx'><i class='fa fa-id-badge'></i> <span>§§MENU/AC</span></a></li>" : "") +
+                    (lSked ? "<li class='treeview'><a href='#'><i class='fa fa-calendar'></i><span>§§MENU/CAL</span></a>" +
+                        "<ul class='treeview-menu'>" +
+                            "<li><a href='Sked.aspx'><i class='fa fa-calendar-plus-o'></i> <span>§§MENU/PLAN</span></a></li>" +
+                            "<li><a href='SkedJob.aspx'><i class='fa fa-th-list'></i> <span>§§MENU/PROGRAM</span></a></li>" +
+                        "</ul>" +
+                    "</li>" : "");
 
     $('#sidebar-menu .sidebar-menu').prepend(strMenuConfig);
 
@@ -147,7 +145,7 @@ function loadSidebarMenu() {
     $('#sidebar-menu .sidebar-menu').append(
         '<li>' +
             '<a href="#" id="link-embedded-technological-tree">' +
-        '<i class="fa fa-sitemap fa-rotate-270"></i>' +
+                '<i class="fa fa-sitemap fa-rotate-270"></i>' +
                 '<span>§§MENU/TREE</span>'+
             '</a>' +
         '</li>');
@@ -171,45 +169,44 @@ function updateSiteInfo() {
     var lSked = menuAuth(menuLinkSked);
     var lAccessControl = menuAuth(menuLinkAccessControl) && !psimMode;
     var lStatsCount = menuAuth(menuLinkStatsCount);
-    //RDD
     updateHeader();
-
     if (_siteInfo != undefined) {
         if (_menuInitDone != (_siteInfo ? 1 : 2)) {
-            strMenuConfig = (lAlarms || lAlarmsLog ? "<li class='has-sub'><a href='#'><span>§§MENU/ALARMS</span></a>" +
-                "<ul>" +
-                (lAlarms ? "<li><a href='Alarms.aspx'><span>§§MENU/CURRENT</span></a></li>" : "") +
-                (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><span>§§MENU/ARCHIVE</span></a></li>" : "") +
-                "</ul>" +
+            strMenuConfig =
+                (lAlarms || lAlarmsLog ? "<li class='has-sub'><a href='#'><span>§§MENU/ALARMS</span></a>" +
+                    "<ul>" +
+                        (lAlarms ? "<li><a href='Alarms.aspx'><span>§§MENU/CURRENT</span></a></li>" : "") +
+                        (lAlarmsLog ? "<li><a href='AlarmsLog.aspx'><span>§§MENU/ARCHIVE</span></a></li>" : "") +
+                    "</ul>" +
                 "</li>" : "") +
                 (lTiket ? "<li><a href='Ticket.aspx'><span>§§MENU/TICKET</span></a></li>" : "") +
                 (lStats || lUserLog ? "<li class='has-sub'><a href='#'><span>§§MENU/REPORT</span></a>" +
-                "<ul>" +
-                    (lStatsCount ? "<li><a href='StatsCount.aspx'><span>§§MENU/STATS_COUNT</span></a></li>" : "") +
-                    (lStats ? "<li><a href='Stats.aspx'><span>§§MENU/STATS</span></a></li>" : "") +
-                    (lStatsVal ? "<li><a href='StatsValue.aspx'><span>§§MENU/STATS_SENS</span></a></li>" : "") +
-                    (lUserLog ? "<li><a href='LogOperator.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
-                    //(lUserLog ? "<li><a href='UserLog.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                    "<ul>" +
+                        (lStatsCount ? "<li><a href='StatsCount.aspx'><span>§§MENU/STATS_COUNT</span></a></li>" : "") +
+                        (lStats ? "<li><a href='Stats.aspx'><span>§§MENU/STATS</span></a></li>" : "") +
+                        (lStatsVal ? "<li><a href='StatsValue.aspx'><span>§§MENU/STATS_SENS</span></a></li>" : "") +
+                        (lUserLog ? "<li><a href='LogOperator.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                        //(lUserLog ? "<li><a href='UserLog.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
                     "</ul>" +
-                    "</li>" : "") +
+                "</li>" : "") +
                 (lCfSys || lCfAnag || lAsset || lSked ? "<li class='has-sub'><a href='#'><span>§§MENU/MANAG</span></a>" +
                     "<ul>" +
-                    (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><span>§§MENU/SYS</span></a></li>" : "") +
-                    (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><span>§§MENU/REG</span></a></li>" : "") +
-                    (lAsset ? "<li><a href='Asset.aspx'><span>§§MENU/ASSET</span></a></li>" : "") +
-                    (lSked ? "<li><a href='Sked.aspx'><span>§§MENU/CAL</span></a></li>" : "") +
+                        (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><span>§§MENU/SYS</span></a></li>" : "") +
+                        (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><span>§§MENU/REG</span></a></li>" : "") +
+                        (lAsset ? "<li><a href='Asset.aspx'><span>§§MENU/ASSET</span></a></li>" : "") +
+                        (lSked ? "<li><a href='Sked.aspx'><span>§§MENU/CAL</span></a></li>" : "") +
                     "</ul>" +
-                    "</li>" : "")+
+                "</li>" : "")+
                 (lAccessControl ? "<li class='treeview'><a href='AccessControl.aspx'><span>§§MENU/AC</span></a></li>" : "");
 
 
             strMenu = "<div class='imgHome' onclick='goHome();'>&nbsp;</div>" +
-                "<div id='cssmenu'>" +
-                "<ul>" +
-                "<li class='active'><a href='./'><span>" + _siteInfo.SiteName + "</span></a></li>" +
-                strMenuConfig +
-                "</ul>" +
-                "</div>";
+                        "<div id='cssmenu'>" +
+                            "<ul>" +
+                                "<li class='active'><a href='./'><span>" + _siteInfo.SiteName + "</span></a></li>" +
+                                strMenuConfig +
+                            "</ul>" +
+                        "</div>";
 
             //RDD
             //if (typeof setInfoBar != undefined)
@@ -404,15 +401,15 @@ function selViewInit() {
         render: {
             option: function (item, escape) {
                 return "<div class='viewItem' data-patroltime='" + item.PatrolTime + "' data-viewid='" + item.ViewID + "' style='display:inline-block'>" +
-                    "<div class='viewItemChild' style='/*background-color:cyan;*/ text-align:center'>" +
-                    (
-                        !item.IsPatrol ?
-                            "<img style='width: 2.3vw' class='viewItemImg' src='data:image;base64," + item.ViewLayoutThumb + "' />" :
-                            "<img style='width: 2.3vw' class='viewItemImg' src='img/patrol.png' />"
-                    ) +
-                    "<div class='viewItemName' style='font-size:0.6vw; color:lightgray'>" + item.ViewName + "</div>" +
-                    "</div>";
-                "</div>";
+                            "<div class='viewItemChild' style='/*background-color:cyan;*/ text-align:center'>" +
+                            (
+                                !item.IsPatrol ?
+                                    "<img style='width: 2.3vw' class='viewItemImg' src='data:image;base64," + item.ViewLayoutThumb + "' />" :
+                                    "<img style='width: 2.3vw' class='viewItemImg' src='img/patrol.png' />"
+                            ) +
+                            "<div class='viewItemName' style='font-size:0.6vw; color:lightgray'>" + item.ViewName + "</div>" +
+                            "</div>" +
+                        "</div>";
             }
         }
     });
@@ -717,69 +714,69 @@ $(document).ready(function () {
 
 
 // Zoomable
-/*
-function initializeZoomable() {
 
-    const styleSheet = document.styleSheets[0];
-    const zoomRuleIndex = Array.from(styleSheet.cssRules).findIndex(rule => rule.selectorText === '.zoomable');
-    const zoomHoverRuleIndex = Array.from(styleSheet.cssRules).findIndex(rule => rule.selectorText === '.zoomable:hover');
+//function initializeZoomable() {
 
-    var condition = $.cookie("zoomable") !== "False";
-    _zoomable = condition;
+//    const styleSheet = document.styleSheets[0];
+//    const zoomRuleIndex = Array.from(styleSheet.cssRules).findIndex(rule => rule.selectorText === '.zoomable');
+//    const zoomHoverRuleIndex = Array.from(styleSheet.cssRules).findIndex(rule => rule.selectorText === '.zoomable:hover');
+
+//    var condition = $.cookie("zoomable") !== "False";
+//    _zoomable = condition;
  
-    $('#zoomSwitch').prop('checked', condition); 
+//    $('#zoomSwitch').prop('checked', condition); 
  
 
-    // Verifica lo stato iniziale dello switch
-    if ($('#zoomSwitch').is(':checked')) {
-        // Abilita lo zoom all'avvio
-        if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
-        styleSheet.insertRule('.zoomable { transition: transform 0.3s ease !important; overflow: visible; }', styleSheet.cssRules.length);
+//    // Verifica lo stato iniziale dello switch
+//    if ($('#zoomSwitch').is(':checked')) {
+//        // Abilita lo zoom all'avvio
+//        if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
+//        styleSheet.insertRule('.zoomable { transition: transform 0.3s ease !important; overflow: visible; }', styleSheet.cssRules.length);
 
-        if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
-        styleSheet.insertRule('.zoomable:hover { transform: scale(1.4) !important; overflow: visible; }', styleSheet.cssRules.length);
+//        if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
+//        styleSheet.insertRule('.zoomable:hover { transform: scale(1.4) !important; overflow: visible; }', styleSheet.cssRules.length);
 
-        console.log('Zoom abilitato all\'avvio.');
-    } else {
-        // Disabilita lo zoom all'avvio
-        if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
-        styleSheet.insertRule('.zoomable { transition: none !important; overflow: visible; }', styleSheet.cssRules.length);
+//        console.log('Zoom abilitato all\'avvio.');
+//    } else {
+//        // Disabilita lo zoom all'avvio
+//        if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
+//        styleSheet.insertRule('.zoomable { transition: none !important; overflow: visible; }', styleSheet.cssRules.length);
 
-        if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
-        styleSheet.insertRule('.zoomable:hover { transform: none !important; overflow: visible; }', styleSheet.cssRules.length);
+//        if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
+//        styleSheet.insertRule('.zoomable:hover { transform: none !important; overflow: visible; }', styleSheet.cssRules.length);
 
-        console.log('Zoom disabilitato all\'avvio.');
-    }
+//        console.log('Zoom disabilitato all\'avvio.');
+//    }
 
-    // Aggiungi l'evento change per gestire i clic dello switch
-    $(document).on('change', '#zoomSwitch', function () {
-        let res = this.checked ? "True" : "False";
-        _zoomable = res;
-        $.cookie("zoomable", res);
+//    // Aggiungi l'evento change per gestire i clic dello switch
+//    $(document).on('change', '#zoomSwitch', function () {
+//        let res = this.checked ? "True" : "False";
+//        _zoomable = res;
+//        $.cookie("zoomable", res);
 
-        _zoomable = this.checked;
-        if (this.checked) {
-            // Abilita lo zoom
-            if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
-            styleSheet.insertRule('.zoomable { transition: transform 0.3s ease !important; overflow: visible; }', styleSheet.cssRules.length);
+//        _zoomable = this.checked;
+//        if (this.checked) {
+//            // Abilita lo zoom
+//            if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
+//            styleSheet.insertRule('.zoomable { transition: transform 0.3s ease !important; overflow: visible; }', styleSheet.cssRules.length);
 
-            if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
-            styleSheet.insertRule('.zoomable:hover { transform: scale(1.4) !important; overflow: visible; }', styleSheet.cssRules.length);
+//            if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
+//            styleSheet.insertRule('.zoomable:hover { transform: scale(1.4) !important; overflow: visible; }', styleSheet.cssRules.length);
 
-            console.log('Zoom abilitato.');
-        } else {
-            // Disabilita lo zoom
-            if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
-            styleSheet.insertRule('.zoomable { transition: none !important; overflow: visible; }', styleSheet.cssRules.length);
+//            console.log('Zoom abilitato.');
+//        } else {
+//            // Disabilita lo zoom
+//            if (zoomRuleIndex !== -1) styleSheet.deleteRule(zoomRuleIndex);
+//            styleSheet.insertRule('.zoomable { transition: none !important; overflow: visible; }', styleSheet.cssRules.length);
 
-            if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
-            styleSheet.insertRule('.zoomable:hover { transform: none !important; overflow: visible; }', styleSheet.cssRules.length);
+//            if (zoomHoverRuleIndex !== -1) styleSheet.deleteRule(zoomHoverRuleIndex);
+//            styleSheet.insertRule('.zoomable:hover { transform: none !important; overflow: visible; }', styleSheet.cssRules.length);
 
-            console.log('Zoom disabilitato.');
-        }
-    });
-}
-*/
+//            console.log('Zoom disabilitato.');
+//        }
+//    });
+//}
+
 
 
  

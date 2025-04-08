@@ -1,4 +1,4 @@
-﻿var items, icons, tenants;
+﻿var items, tenants, siteSubtype;
 var pageSize = 14;
 var imgOk = false;
 var searchText = null;
@@ -67,8 +67,11 @@ function setNewItemMode() {
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled";
     $("#btnSetPosition")[0].className = "formButtonDisabled";
-    $("#ddlSiteImgIconID")[0].selectedIndex = 0;
+    $("#ddlSiteSubtypeID")[0].selectedIndex = 0;
+    pagingViewModel.selectedSiteCityID._manualChange = false;
     pagingViewModel.selectedSiteCityID(0);
+    pagingViewModel.selectedSiteCityID._manualChange = true;
+    pagingViewModel.selectedSubtypeID(0);
     setDefaultFocus();
 }
 
@@ -78,24 +81,16 @@ function onSelectionChanged() {
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton";
         $("#btnSetPosition")[0].className = "formButton";
-        $("#ddlSiteImgIconID")[0].selectedIndex = 0;
         siteTenantGet();
+        pagingViewModel.selectedSiteCityID._manualChange = false;
         pagingViewModel.selectedSiteCityID(pagingViewModel.selected().SiteCityID);
+        pagingViewModel.selectedSiteCityID._manualChange = true;
+        pagingViewModel.selectedSubtypeID(pagingViewModel.selected().SiteSubtypeID);
     }
 }
 
 function btnOnNew() {
     setNewItemMode();
-}
-
-function getSelectedTenants() {
-    var tenants = [];
-
-    $('#ddlSiteTenantID > option:selected').each(function () {
-        tenants.push($(this)[0].value);
-    });
-
-    return tenants;
 }
 
 function updateItem() {
@@ -105,9 +100,8 @@ function updateItem() {
         SiteDescr: $("#txtSiteDescr")[0].value,
         SiteLatitude: $("#txtSiteLatitude")[0].value,
         SiteLongitude: $("#txtSiteLongitude")[0].value,
-        SiteImgIconID: $("#ddlSiteImgIconID")[0].value,
         SiteCityID: pagingViewModel.selectedSiteCityID(),
-        SiteTenants: getSelectedTenants()
+        SiteSubtypeID: pagingViewModel.selectedSubtypeID()
     }, itemUpd);
 }
 
@@ -118,7 +112,11 @@ function btnOnConfirm() {
         msg = "§§MSG/SELECT_NAME";
         item = $("#txtSiteName")[0];
     }
-    else if (pagingViewModel.selectedSiteCityID() < 1) {
+    else if (!pagingViewModel.selectedSubtypeID()) {
+        msg = "§§MSG/SELECT_SUBTYPE";
+        item = $("#ddlSiteSubtypeID")[0];
+    }
+    else if (!pagingViewModel.selectedSiteCityID()) {
         msg = "§§MSG/SELECT_CITY";
         item = $("#ddlSiteCity")[0];
     }
@@ -130,7 +128,7 @@ function btnOnConfirm() {
 }
 
 function btnOnDelete() {
-    bootbox.confirm(msgItemDeleteConfirm, function (result) {
+    bootbox.confirm("§§MSG/DELETE", function (result) {
         if (result)
             _api("GetInt", "Site", "SiteDel", selectedID(), itemUpd);
     });
@@ -176,7 +174,6 @@ function onProvinceSearch() {
 }
 
 function getItem(result) {
-
     if (result.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -217,10 +214,6 @@ function getPrevPage() {
     _api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/NULL/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
-function getIcon(result) {
-    icons = result;
-}
-
 function getTenant(result) {
     tenants = result;
 }
@@ -229,10 +222,14 @@ function getCity(result) {
     city = result;
 }
 
+function getSiteSubtype(result) {
+    siteSubtype = result;
+}
+
 function dataGet() {
-    _api("GetList", "Icon", "IconGet", "0/0/0/0/NULL", getIcon);
     _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
     _api("getList", "City", "CityGet", "", getCity);
+    _api("getList", "Site", "SiteSubtypeGet", "", getSiteSubtype);
 }
 
 function getSiteTenant(result) {
@@ -302,6 +299,25 @@ function openMapSelectLatLong() {
     });
 }
 
+$('#ddlSiteCity').on('keydown', function (event) {
+    if (event.key === "Tab")
+        return;
+
+    // resetta l'ID della città selezionata
+    pagingViewModel.selectedSiteCityID(0);
+
+    $('#txtSiteLatitude').val("");
+    $('#txtSiteLongitude').val("");
+});
+
+function updateFields(selectedCity) {
+    if (selectedCity) {
+        console.log("COORDINATE");
+        $('#txtSiteLatitude').val(selectedCity.CityLatitude);
+        $('#txtSiteLongitude').val(selectedCity.CityLongitude);
+    }
+}
+
 $(document).ready(function () {
     $(document).ready(function () {
 
@@ -309,12 +325,19 @@ $(document).ready(function () {
 
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
-            buildVmEval =   "self.Icon = ko.observableArray(" + JSON.stringify(icons) + ");" +
-                            "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
+            buildVmEval =   "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
                             "self.City = ko.observableArray(" + JSON.stringify(city) + ");" +
+                            "self.Subtype = ko.observableArray(" + JSON.stringify(siteSubtype) + ");" +
                             "self.selectedSiteCityID = ko.observable();" +
+                            "self.selectedSubtypeID = ko.observable();" +
                             OrderByBinding("SiteName") +
-                            "self.SiteTenants = ko.observableArray([]);";
+                            "self.selectedSiteCityID.subscribe(function(newValue) {" +
+                                "var selectedCity = self.City().find(function(city) {" +
+                                    "return city.CityID === newValue;" +
+                                "});" +
+                                "if (self.selectedSiteCityID._manualChange) " +
+                                    "updateFields(selectedCity);" +
+                            "});";
 
             pagingPageSize = pageSize;
             getNextPage();

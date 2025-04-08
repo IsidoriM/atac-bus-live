@@ -484,28 +484,28 @@ function setFirstItem() {
 }
 
 $(document).ready(function () {
-    if (importEnable=="True") {
+
+    if (importEnable=="True")
         $('#divImport').show();
-
-    }
-    else {
+    else 
         $('#divImport').hide();
-    }
-        dataGetAcsBadgeType();
-        DataGetAcsBadgeClassification();
+    
+    dataGetAcsBadgeType();
+    DataGetAcsBadgeClassification();
+
     $(document).ajaxStop(function () {
-            searchTextAcsBadgeID = getParam("id") ? getParam("id") : 0;
-            $(this).unbind("ajaxStop");
+        searchTextAcsBadgeID = getParam("id") ? getParam("id") : 0;
+        $(this).unbind("ajaxStop");
 
-            buildVmEval = "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " +
-                "self.selectedAcsBadgeTypeID = ko.observable();" + "self.BadgeCode2Enabled = ko.observable(false);" +
-                "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + "); " +
-                "self.selectedAcsBadgeClassificationID = ko.observable();";
+        buildVmEval =   "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " +
+                        "self.selectedAcsBadgeTypeID = ko.observable();" + "self.BadgeCode2Enabled = ko.observable(false);" +
+                        "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + "); " +
+                        "self.selectedAcsBadgeClassificationID = ko.observable();";
 
-            pagingPageSize = pageSize;
-            getNextPage();
-            setDefaultFocus();
-        });
+        pagingPageSize = pageSize;
+        getNextPage();
+        setDefaultFocus();
+    });
         
     if (!String.prototype.format) {
         String.prototype.format = function () {
@@ -518,7 +518,15 @@ $(document).ready(function () {
             });
         };
     }
-     
+
+    // temporaneo: nascondo i pulsanti se non si è amministratore.
+    // dopo l'importazione automatica delle chiavi con la PML,
+    // questo pulsanti verranno completamente rimossi
+    if (!_vars.RoleID == adminRoleID) {
+        $("#btnConfirm").css("display", "none");;
+        $("#btnDelete").css("display", "none");;
+        $("#btnNew").css("display", "none");;
+    }
 });
 function uploadDealcsv() { };
 var csvdata;

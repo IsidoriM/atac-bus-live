@@ -47,7 +47,7 @@
                             <td style="width:4vw" data-bind="text: LocationID"></td>
                             <td style="width:13vw" data-bind="text: LocationName"></td>
                             <td style="width:13vw" data-bind="text: SiteName"></td>
-                            <td style="width:13vw" data-bind="text: Tenants"></td>
+                            <td style="width:13vw" data-bind="text: SiteTenantName"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -73,8 +73,20 @@
                         <td><input id="txtLocationDescr" class="formInput" style="width:100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }"/></td>
                     </tr>
                     <tr>
+                    <td class="formLabel">§§TBL/TENANT_ID</td>
+                        <td>
+                            <select id="ddlLocationTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                        </td>
+                    </tr>
+                    <tr>
                         <td class="formLabel">§§TBL/SITE</td>
-                         <td><select id="ddlLocationSiteID" class="formInput" data-bind="options: Site, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                        <td><select id="ddlLocationSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                    </tr>
+                     <tr data-bind="visible: filteredLocations().length>0">
+                        <td class="formLabel">§§TBL/PARENT</td>
+                        <td >
+                            <select id="ddlParentLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                        </td>
                     </tr>
                     <tr>
                         <td class="formLabel">§§TBL/PLAN</td>
@@ -83,21 +95,10 @@
                             <input class="formInput" type="file" id="files" name="files[]" style="margin-top:5px" />
                             <img id="imgPlanImage" style="height:10vw"/>
                         </td>
-
-                    </tr>
-                     <tr>
-                        <td class="formLabel">§§TBL/PARENT</td>
-                        <td><select id="ddlParentLocationID" class="formInput" data-bind="options: ParentLocation, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
                     </tr>
                     <tr style="visibility:collapse">
                         <td class="formLabel">§§TBL/VIEW</td>
                          <td><select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/TENANT_ID</td>
-                        <td>
-                            <select multiple="multiple" id="ddlLocationTenantID" size="6" class="formInput" style="width:100%" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: LocationTenants, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
-                        </td>
                     </tr>
                     <tr data-bind="visible: _vars.RoleID == adminRoleID">
                         <td colspan="2" style="text-align:center;">
@@ -130,15 +131,10 @@
         var searchSiteText = null;
         var parentLocations = null;
         var tenants = null;
-        var locationTenants;
         var savedImageId = null;
-
-
         var maxImageWidth = 8000;
         var maxImageSize = 3;
 
-
-        //RDD search
         var searchFilterDeafult = {
             "searchText": null,
             "searchSiteText": null
@@ -164,7 +160,7 @@
 
             if (ret > 0) {
                 $.alert(msgDataUpdated, { type: 'success' });
-                setNewItemMode();
+                //setNewItemMode();
             }
             else
                 $.alert(msgDataUpdateError);
@@ -174,6 +170,10 @@
         }
 
         function selectedID() {
+
+            if (!pagingViewModel)
+                return null;
+
             var item = pagingViewModel.selected();
             if (item == null) return null;
             return typeof item.LocationID == "function" ? item.LocationID() : item.LocationID;
@@ -195,7 +195,7 @@
             $("#btnNew")[0].style.visibility = "hidden";
             $("#btnConfirm")[0].value = "§§BTN/CREATE";
             $("#btnDelete")[0].className = "formButtonDisabled";
-            $("#ddlLocationTenantID")[0].selectedIndex = -1;
+            $("#ddlLocationTenantID")[0].selectedIndex = 0;
             // pulizia della parte di selezione
             $("#files")[0].value = "";
             $("#imgPlanImage")[0].src = emptyImageSrc;
@@ -208,20 +208,16 @@
                 $("#btnNew")[0].style.visibility = "visible";
                 $("#btnConfirm")[0].value = "§§BTN/SAVE";
                 $("#btnDelete")[0].className = "formButton";
-                //$("#ddlParentLocationID")[0].selectedIndex = 0;
-                $("#ddlLocationViewID")[0].selectedIndex = 0;
+
+                pagingViewModel.selectedTenantID(pagingViewModel.selected().SiteTenantID);
                 pagingViewModel.selectedSiteID(pagingViewModel.selected().LocationSiteID);
-                pagingViewModel.selectedSiteID.valueHasMutated();
-                pagingViewModel.selectedViewID(pagingViewModel.selected().LocationViewID);
-                pagingViewModel.selectedViewID.valueHasMutated();
                 pagingViewModel.selectedParentLocationID(pagingViewModel.selected().ParentLocationID);
-                pagingViewModel.selectedParentLocationID.valueHasMutated();
-                locationTenantGet();
+                pagingViewModel.selectedViewID(pagingViewModel.selected().LocationViewID);
+                
                 $("#imgPlanImage")[0].src = emptyImageSrc;
 
                 if (pagingViewModel.selected().LocationPlanID)
                     _api("getList", "Plan", "PlanImgGet", pagingViewModel.selected().LocationPlanID + "/0", getPlanImg);
-
             }
         }
 
@@ -249,8 +245,7 @@
                 ParentLocationID: $("#ddlParentLocationID")[0].value,
                 LocationLongitude: 0,
                 LocationLatitude: 0,
-                LocationViewID: $("#ddlLocationViewID")[0].value,
-                LocationTenants: getSelectedTenants()
+                LocationViewID: $("#ddlLocationViewID")[0].value
             }, itemUpd);
         }
 
@@ -397,8 +392,6 @@
                 $("#tdPaging")[0].style.visibility = "visible";
                 $("#divEmpty")[0].style.visibility = "collapse";
                 $("#divTotale")[0].style.visibility = "visible";
-
-
                 $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
             }
 
@@ -452,19 +445,6 @@
             _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
         }
 
-        function getLocationTenant(result) {
-
-            if (result == -1)
-                return;
-
-            locationTenants = result.map(function (s) { return s.TenantID; });
-            ko.mapping.fromJS(locationTenants, {}, pagingViewModel.LocationTenants);
-        }
-
-        function locationTenantGet() {
-            _api("getList", "Location", "LocationTenantGet", selectedID(), getLocationTenant);
-        }
-
         var currPlanFileName;
 
         function onFileSelect(evt) {
@@ -507,7 +487,7 @@
             }
         }
 
-
+        var isUpdating = false;
 
         $(document).ready(function () {
 
@@ -516,23 +496,35 @@
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
 
-                buildVmEval = "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
-                    "self.Plan = ko.observableArray(" + JSON.stringify(plans) + ");" +
-                    "self.View = ko.observableArray(" + JSON.stringify(views) + ");" +
-                    "self.selectedPlanFileName = ko.observable();" +
-                    "self.ParentLocation = ko.observableArray(" + JSON.stringify(parentLocations) + ");" +
-                    "self.selectedSiteID = ko.observable();" +
-                    "self.selectedViewID = ko.observable();" +
-                    "self.selectedParentLocationID = ko.observable();" +
-                    "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
-                    "self.LocationTenants = ko.observableArray([]);" +
-                    "self.filteredPlans = ko.computed(function () {" +
-                    "if (!self.selectedSiteID())" +
-                    "return self.Plan();" +
-                    "return ko.utils.arrayFilter(self.Plan(), function (x) {" +
-                    "return (x.PlanSiteID === self.selectedSiteID());" +
-                    "});" +
-                    "}, this);";
+                buildVmEval =   "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
+                                "self.Plan = ko.observableArray(" + JSON.stringify(plans) + ");" +
+                                "self.View = ko.observableArray(" + JSON.stringify(views) + ");" +
+                                "self.selectedPlanFileName = ko.observable();" +
+                                "self.ParentLocation = ko.observableArray(" + JSON.stringify(parentLocations) + ");" +
+                                "self.selectedSiteID = ko.observable();" +
+                                "self.selectedViewID = ko.observable();" +
+                                "self.selectedParentLocationID = ko.observable();" +
+                                "self.selectedTenantID = ko.observable();" +
+                                "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
+                                "self.filteredPlans = ko.computed(function () {" +
+                                    "if (!self.selectedSiteID())" +
+                                        "return self.Plan();" +
+                                    "return ko.utils.arrayFilter(self.Plan(), function (x) {" +
+                                    "return (x.PlanSiteID === self.selectedSiteID());" +
+                                "});}, this);" +
+                                "self.filteredSites = ko.computed(function () {" +
+                                    "if (!self.selectedTenantID())" +
+                                        "return self.Site();" +
+                                    "return ko.utils.arrayFilter(self.Site(), function (x) {" +
+                                    "return (x.SiteTenantID === self.selectedTenantID());" +
+                                "});}, this);" +
+                                "self.filteredLocations = ko.computed(function () {" +
+                                    "if (!self.selected() || !self.selectedSiteID())" +
+                                        "return [];" +
+                                     "return ko.utils.arrayFilter(self.ParentLocation(), function (x) {" +
+                                     "return (x.LocationSiteID === self.selectedSiteID()) && (x.LocationID !== self.selected().LocationID);" +
+                                "});}, this);";
+
 
                 pagingPageSize = pageSize;
                 getNextPage();

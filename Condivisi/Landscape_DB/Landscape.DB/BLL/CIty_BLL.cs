@@ -54,6 +54,15 @@ namespace Landscape.DB.BLL
             City Item = new City();
             Item.CityID = Util.NullNumberToZero(dr["CityID"]);
             Item.CityName = Util.NullStringToEmpty(dr["CityName"]);
+
+            Item.CityLatitude = Util.NullDoubleToZero(dr["CityLatitude"]);
+            Item.CityLongitude = Util.NullDoubleToZero(dr["CityLongitude"]);
+            Item.RegionID = Util.NullNumberToZero(dr["RegionID"]);
+            Item.RegionName = Util.NullStringToEmpty(dr["RegionName"]);
+            Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
+            Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
+            Item.TenantCodTerr = Util.NullStringToEmpty(dr["TenantCodTerr"]);
+
             return Item;
         }
     }

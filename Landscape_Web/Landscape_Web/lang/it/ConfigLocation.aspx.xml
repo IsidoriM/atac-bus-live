@@ -51,11 +51,11 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT_ID</Name>
-          <Text>Unità Terr. abilitati</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Unità Terr. abilitate</Text>
+          <Text>Unità Terr.</Text>
         </LangLabel>
       </Labels>
     </LangGroup>

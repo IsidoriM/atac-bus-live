@@ -71,8 +71,8 @@ var menuLinkStatsCount          = 12;
 var menuLinkNotify              = 13;
 
 var menuAdmin = [menuLinkAlarms, menuLinkAlarmsLog, menuLinkTiket, /*menuLinkStats,*/ /*menuLinkStatsValue*/, menuLinkUserLog, menuLinkConfSys, menuLinkConfAnag, menuLinkAsset, menuLinkSked, menuLinkAccessControl, menuLinkStatsCount, menuLinkNotify];
-var menuoperator = [menuLinkAlarms, menuLinkAlarmsLog, menuLinkTiket, /*menuLinkStats,*/ /*menuLinkStatsValue*/, menuLinkAccessControl, menuLinkStatsCount, menuLinkConfAnag, menuLinkNotify];
-var menuAcsOperator = [menuLinkAlarms, menuLinkAlarmsLog, menuLinkTiket,/* menuLinkStats,*/ /*menuLinkStatsValue*/, menuLinkAccessControl, menuLinkStatsCount];
+var menuoperator = [/*menuLinkAlarms, menuLinkAlarmsLog, menuLinkTiket, menuLinkStats, /*menuLinkStatsValue*/, menuLinkAccessControl, menuLinkStatsCount, menuLinkConfAnag, menuLinkNotify];
+var menuAcsOperator = [/*menuLinkAlarms, menuLinkAlarmsLog, menuLinkTiket, menuLinkStats, menuLinkStatsValue*/, menuLinkAccessControl, menuLinkStatsCount];
 var menuReadOnly = [menuLinkAlarms, menuLinkAlarmsLog];
 var menuSystemRoleID = [];
 var menuTechnician = [menuLinkAlarms, menuLinkAlarmsLog];

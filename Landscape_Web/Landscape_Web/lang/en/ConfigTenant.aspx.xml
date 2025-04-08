@@ -41,6 +41,10 @@
           <Name>THEME</Name>
           <Text>Theme</Text>
         </LangLabel>
+		<LangLabel>
+			<Name>REGIONS</Name>
+			<Text>Regions</Text>
+		</LangLabel>
         <LangLabel>
           <Name>TITLE_HELP_TENANT</Name>
           <Text>Territorial unit online Help</Text>

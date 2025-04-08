@@ -117,9 +117,7 @@ namespace Landscape.DB.BLL
             Tenant Item = new Tenant();
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
-            Item.ThemeName = Util.NullStringToEmpty(dr["ThemeName"]);
             Item.TenantDescr = Util.NullStringToEmpty(dr["TenantDescr"]);
-            Item.TenantThemeID = Util.NullNumberToZero(dr["TenantThemeID"]);
             return Item;
         }
         Tenant PopulateFromReaderImg(SqlDataReader dr)
@@ -128,8 +126,6 @@ namespace Landscape.DB.BLL
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
             Item.TenantDescr = Util.NullStringToEmpty(dr["TenantDescr"]);
-            Item.TenantThemeID = Util.NullNumberToZero(dr["TenantThemeID"]);
-            Item.TenantImage = !dr.IsDBNull(dr.GetOrdinal("TenantImage")) ? dr.GetSqlBinary(dr.GetOrdinal("TenantImage")).Value : null;
             return Item;
         }
 
@@ -139,8 +135,6 @@ namespace Landscape.DB.BLL
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
             Item.TenantDescr = Util.NullStringToEmpty(dr["TenantDescr"]);
-            Item.TenantThemeID = Util.NullNumberToZero(dr["TenantThemeID"]);
-            Item.TenantThumb = !dr.IsDBNull(dr.GetOrdinal("TenantThumb")) ? dr.GetSqlBinary(dr.GetOrdinal("TenantThumb")).Value : null;
             return Item;
         }
     }
