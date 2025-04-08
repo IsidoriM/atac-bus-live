@@ -14,6 +14,8 @@ namespace Landscape.Web
         public int UserID { get; set; }
         public int RoleID { get; set; }
         public int SiteID { get; set; }
+        public String UserSurname { get; set; }
+        public String UserGivenName { get; set; }
         public String ClientID { get; set; }
         public SiteInfo SiteInfo {get; set;}
         public String Temp { get; set; }
@@ -28,7 +30,7 @@ namespace Landscape.Web
         public SessionVariables()
         { }
 
-        public SessionVariables(int _UserID, String _Username, int _RoleID, int _SiteID, SiteInfo _SiteInfo,
+        public SessionVariables(int _UserID, String _Username, string _UserGivenName, string _UserSurname, int _RoleID, int _SiteID, SiteInfo _SiteInfo,
                                 String _ClientID, bool _CommandsEnabled, bool _MaskPrivacy, bool _PwdChangeRequired,
                                 int _TenantID, List<Tenant> _Tenants, bool _UserVirtualReception)
         {
@@ -36,8 +38,11 @@ namespace Landscape.Web
             Username = _Username;
             RoleID = _RoleID;
             SiteID = _SiteID;
+            UserGivenName = _UserGivenName;
+            UserSurname = _UserSurname;
             SiteInfo = _SiteInfo;
             ClientID = _ClientID;
+
             Temp = null;
             CommandsEnabled = _CommandsEnabled;
             MaskPrivacy = _MaskPrivacy;

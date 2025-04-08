@@ -131,6 +131,8 @@ namespace Landscape.Web
                 SessionVariables Vars =
                     new SessionVariables(UserInfo.UserID,
                                             UserInfo.UserName,
+                                            UserInfo.UserGivenName,
+                                            UserInfo.UserSurname,
                                             UserInfo.RoleID,
                                             ((SessionVariables)HttpContext.Current.Session["VARS"]).SiteID,
                                             new SiteInfo(),
@@ -206,6 +208,8 @@ namespace Landscape.Web
                     SessionVariables Vars =
                         new SessionVariables(   UserInfo.UserID,
                                                 U,
+                                                UserInfo.UserGivenName,
+                                                UserInfo.UserSurname,
                                                 UserInfo.RoleID,
                                                 -1,
                                                 new SiteInfo(),
