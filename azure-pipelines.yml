@@ -1,5 +1,5 @@
 trigger:
-- Release
+- main
 
 pool:
   name: Default
@@ -12,6 +12,8 @@ variables:
   project: 'AccessControl/Landscape.AccessControl.csproj'
   publishProfile: 'FolderProfile'
   publishDir: '$(Build.ArtifactStagingDirectory)/publish'
+  dockerRegistry: '172.18.0.144:5000'
+  dockerImageName: 'landscape-accesscontrol'
 
 steps:
 - task: UseDotNet@2
@@ -43,3 +45,18 @@ steps:
   inputs:
     PathtoPublish: '$(publishDir)'
     ArtifactName: 'drop'
+
+- task: Docker@2
+  inputs:
+    containerRegistry: '$(dockerRegistry)'
+    repository: '$(dockerImageName)'
+    command: 'buildAndPush'
+    Dockerfile: '$(Build.SourcesDirectory)/AccessControl/Dockerfile'
+    buildContext: '$(publishDir)'
+    tags: |
+      $(Build.BuildId)
+
+- script: |
+    docker login $(dockerRegistry) -u Administrator -p Segreta2014
+    docker push $(dockerRegistry)/$(dockerImageName):$(Build.BuildId)
+  displayName: 'Push Docker Image to Registry'
