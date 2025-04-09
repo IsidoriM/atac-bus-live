@@ -40,7 +40,9 @@ namespace Landscape.DB.BLL
                     {
                         TenantID = Util.NullNumberToZero(oReader["TenantID"]),
                         TenantName = Util.NullStringToEmpty(oReader["TenantName"]),
-                        AcsUserCount = Util.NullNumberToZero(oReader["AcsUserCount"])
+                        AcsUserCount = Util.NullNumberToZero(oReader["AcsUserCount"]),
+                        DeviceCount = Util.NullNumberToZero(oReader["DeviceCount"]),
+                        SiteCount = Util.NullNumberToZero(oReader["SiteCount"])
                     };
 
                     Lista.Add(item);

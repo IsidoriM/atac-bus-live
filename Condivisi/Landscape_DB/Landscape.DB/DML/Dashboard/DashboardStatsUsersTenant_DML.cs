@@ -10,6 +10,8 @@ namespace Landscape.DB.DML.Dashboard
     {
         #region attributes
         private int _AcsUserCount;
+        private int _DeviceCount;
+        private int _SiteCount;
         #endregion
 
         #region properties
@@ -17,6 +19,18 @@ namespace Landscape.DB.DML.Dashboard
         {
             get { return _AcsUserCount; }
             set { _AcsUserCount = value; }
+        }
+
+        public int DeviceCount
+        {
+            get { return _DeviceCount; }
+            set { _DeviceCount = value; }
+        }
+
+        public int SiteCount
+        {
+            get { return _SiteCount; }
+            set { _SiteCount = value; }
         }
         #endregion
     }
