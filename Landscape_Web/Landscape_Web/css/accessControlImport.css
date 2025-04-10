@@ -1,0 +1,149 @@
+﻿/* CLASSI */
+
+
+/* Presente anche in dashboard.css*/
+.block-container-import {
+    border: 1px solid #ccc;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #252A31 !important; /* Gradient per un effetto di illuminazione darkred */
+    /* box-shadow: 0 1px 6px rgba(0, 0, 0, .6), 0 1px 20px rgba(0, 0, 0, .6); */
+}
+/* Blocchi */
+.block-container-import, .block-container-import-disabled {
+    flex: 0 1 calc(100% / 4 - 10px); /* Larghezza uniforme (12 per riga) */
+    height: 80px; /* Altezza fissa  rapporto 1.5 ottimale */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #2c2c2c;
+    border: 2px groove #ccc !important;
+    padding: 14px;
+    transition: transform 0.6s ease, border-radius 0.6s ease;
+    cursor: pointer;
+    border-radius: 1.50em;
+    box-sizing: border-box; /* Include padding e bordo nelle dimensioni */
+}
+
+.block-container-import-disabled {
+    background: #444; /* Colore per indicare disabilitazione */
+    opacity: 0.6; /* Effetto visivo di disabilitazione */
+    cursor: not-allowed; /* Modifica il cursore */
+}
+
+.block-area-import {
+    border: 2px solid #7b7f83 !important;
+}
+
+/* getire classe removeClass addCLass cambia nome */
+.block-container-import:hover {
+    border-radius: 1.75em;
+    transform: scale(1.2); /* Scala il div al 120% quando ci passi sopra */
+    position: relative; /* Crea un nuovo stacking context */
+    z-index: 10;
+}
+
+.block-container-import.active {
+    border: 6px solid #ffffff !important;
+}
+
+.block-title-import {
+    font-weight: bold;
+    font-size: 18px;
+    color: #b8c7ce;
+}
+
+.block-import-disabled {
+    cursor: not-allowed !important;
+    background-color: rgba(128, 128, 128, 0.5);
+}
+
+.block-import-counter {
+    margin-top: 10px;
+}
+
+.blockHeaderImport-title {
+    text-align: center;
+    margin-bottom:15px;
+}
+
+.card-log-import {
+    display: table;
+    justify-self: center;
+    padding: 15px;
+    /* border: 1px solid white;  */
+}
+.image-file-type-import {
+    /* width: 2vw; */
+
+    display: flex;
+    justify-self: center;
+}
+
+.image-import {
+    /* width: 2vw; */
+    width:45px;
+    height:45px;
+    transition: width 0.3s ease, height 0.3s ease; /* Transizione fluida su larghezza e altezza */
+}
+
+.image-tab-import {
+    width: 40%;
+    padding: 5px;
+}
+
+.tdDownload {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+    .tdDownload img {
+        transition: transform 0.3s ease;
+    }
+    .tdDownload img:hover {
+        transform: scale(1.4)
+    }
+
+.details-import {
+    display: flex;
+    gap: 10px;
+}
+.details-import-header {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    color: #FFFFFF;
+}
+/* ID */
+#pageCentralImport {
+    padding: 25px;
+}
+    #pageCentralImport i {
+        color: #b8c7ce;
+    }
+#containerIMPORT{
+    padding:30px;
+    margin-bottom:15px;
+}
+
+#block-import-area {
+    opacity: 0; /* Nascosto inizialmente */
+    visibility: hidden; /* Rimuove il div dal layout finché non è visibile */
+    transition: opacity 0.5s ease, visibility 0.5s ease; /* Transizione fluida */
+}
+
+    #block-import-area.active {
+        opacity: 1; /* Mostra il div */
+        visibility: visible; /* Rende il div cliccabile/visibile */
+    }
+
+#div-gif a {
+    transition: transform 0.3s ease;  
+}
+#div-gif a:hover {
+    transform:scale(1.5)
+     
+}

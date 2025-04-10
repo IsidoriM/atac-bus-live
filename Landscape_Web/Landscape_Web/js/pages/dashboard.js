@@ -1,6 +1,6 @@
-﻿var activeBlock = null; // Tieni traccia del blocco attivo
+﻿let activeBlock = null; // Tieni traccia del blocco attivo
 let isTransitioning = false; // Variabile globale per controllare lo stato delle transizioni
-var workers_areas = null;  // oggetto che contiene conattori zone
+let workers_areas = null;  // oggetto che contiene conattori zone
 let idIconDevicePath = []; // salva le icone
 
 // grafici 
@@ -50,6 +50,25 @@ let default_data_labels_chart = {
     },
     clip: false,
 };
+
+// contatori 
+const contatoriData = [
+    {
+        src: "img/dashboard/site_white.png",
+        id: "imgCabina",
+        style: "width: 30px;height:30px;",
+    },
+    {
+        src: "img/dashboard/device_white.png",
+        id: "imgDevice",
+        style: "width: 30px;height:30px; transform: scale(1.4);",
+    },
+    {
+        src: "img/dashboard/persons_white.png",
+        id: "imgPersons",
+        style: "width: 30px;height:30px;",
+    }
+];
 
 // Recupero info dal file traduzione
 //    "§§MSG/WRONG_START_DATE"    ==>  §§ + Name of LangGroup + Name LangLabel
@@ -423,12 +442,15 @@ function initPage() {
     // Attivazione tooltip pagina
     activeTooltip();
     initFilterDateInput();// init button-date  //     updateTooltipDate();  messo nell api
-    
-    // Recupera tenants/UT validi
-    GetUsersTenants_Active();  // Genera i blocchi attivi
-    getAllCountsOfMyUt();  // Recupera i contatori tot
-    UsersTenantStatsGet();// Recupera contatori persone
-    GetMyLogs();  // Recupera i log
+
+    UsersTenantStatsGet().then((value) => {
+
+        GetUsersTenants_Active();  // Genera i blocchi attivi
+        getAllCountsOfMyUt();  // Recupera i contatori tot
+        GetMyLogs();  // Recupera i log
+    });// Recupera contatori tenants
+
+   
 }
 //Active Tooltip on Page
 function activeTooltip() {
@@ -465,6 +487,10 @@ function GenerateBlockTerritorialUnit(result) {
         return; // Esci dalla funzione
     }  
 
+    
+    const group = document.createElement("div");
+    /* disattivatio per mettere link vicino label titolo
+    // ALL => blocco recap
     const temp = { TenantName: '0' };
     const block_all = document.createElement("div");
     block_all.classList.add("block-container");
@@ -473,16 +499,16 @@ function GenerateBlockTerritorialUnit(result) {
     // Aggiungi titolo al blocco
     const title = document.createElement("div");
     title.classList.add("block-title");
-
     title.textContent = "§§PAGE_LABELS/ALL_TENANT_NAME";
 
     block_all.appendChild(title);
     attachBlockEventListener(block_all, temp)
-    const group = document.createElement("div");
+    */
+   // group.appendChild(block_all);
 
-    group.appendChild(block_all);
-
-
+    if (workers_areas != null) {
+        console.log(workers_areas)
+    }
     for (let i = 0; i < numeroGU; i += guXRiga) {
         group.classList.add("group-container");
 
@@ -497,6 +523,44 @@ function GenerateBlockTerritorialUnit(result) {
             title.classList.add("block-title");
             title.textContent = result[count].TenantName;
             block.appendChild(title);
+
+           // / Crea il contenitore per i contatori
+            const countersContainer = document.createElement("div");
+            countersContainer.classList.add("counters-container");
+
+            const countUnit = workers_areas.filter(x => x.TenantID == result[count].TenantID)[0];
+            // Crea i contatori
+            // Aggiungi ogni immagine e numero come contatore
+
+            
+               contatoriData.forEach(contatore => {
+                const counter = document.createElement("div"); // Contenitore per il contatore
+                counter.classList.add("counter");
+                counter.style.display = "flex"; // Dispone l'immagine e il numero in riga
+                counter.style.alignItems = "center"; // Centra verticalmente i contenuti
+                counter.style.justifyContent = "space-between";
+                // Crea l'immagine
+                const img = document.createElement("img");
+                img.src = contatore.src;
+                img.id = contatore.id;
+                img.style = contatore.style;
+
+                // Crea il numero
+                const c = contatore.id == "imgDevice" ? countUnit.DeviceCount : contatore.id == "imgCabina" ? countUnit.SiteCount : contatore.id == "imgPersons" ? countUnit.AcsUserCount :0;
+                const numeroSpan = document.createElement("span");
+                numeroSpan.textContent = c; //  ` ${contatore.numero}`; // Spazio e numero
+                numeroSpan.style.marginLeft = "10px"; // Spazio tra immagine e numero
+
+                // Aggiungi l'immagine e il numero al contatore
+                counter.appendChild(img);
+                counter.appendChild(numeroSpan);
+
+                // Aggiungi il contatore al contenitore principale
+                countersContainer.appendChild(counter);
+            });
+            block.appendChild(countersContainer);
+            
+            
 
             // Disabilita blocchi specifici
             if (!result[count].IsCurrentUser) {
@@ -520,7 +584,32 @@ function GenerateBlockTerritorialUnit(result) {
         const lastGroup = container.lastElementChild;
         lastGroup.classList.add("group-container-last"); // Classe per l'ultima riga
     }
+    const blocks = document.querySelectorAll('.block-container');
+    let maxHeight = 0;
+
+    // Trova il blocco più alto
+    blocks.forEach(block => {
+        console.log(block.style.height);
+        maxHeight = Math.max(maxHeight, block.height);
+    });
+    console.log(maxHeight);
+
+    // Imposta tutti i blocchi alla stessa altezza
+    blocks.forEach(block => {
+        block.style.height = `${maxHeight}px`;
+    });
+
+    const block_link = document.getElementById('block-all');
+    if (block_link)
+        addLinksToBlocks(block_link);
 }
+
+async function addLinksToBlocks(obj) {
+    obj.setAttribute("data-id", `0`);
+    console.log(obj)
+    attachBlockEventListener(obj, { TenantName: '0' })
+ }
+
 // evento click blocchi UT
 function attachBlockEventListener(block, detail_tenant) {
     block.addEventListener("click", () => {
@@ -1437,8 +1526,8 @@ function renderSiteList(siteDictionary, listSelector) {
 /*  PERSONE */
 
 // API recupero utenti
-function UsersTenantStatsGet() {
-    _api("getList", "Dashboard", "DashAcsUsersTenantStatsGet", "", setCountersPersonal);
+async function UsersTenantStatsGet() {
+   await  _api("getList", "Dashboard", "DashAcsUsersTenantStatsGet", "", setCountersPersonal);
 }
 //Setta var d'ambiente 
 function setCountersPersonal(result) {
