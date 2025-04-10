@@ -11,27 +11,7 @@ Write-Host "====================================================================
 Write-Host "Inizio dello script Landscape.ps1"
 Write-Host "==============================================================================="
 
-# Log per descrivere cosa sta facendo lo script
-Write-Host "Determinazione del sistema operativo..."
-# Determina se si è su Windows o Unix
-$IsWindowsOS = $env:OS -eq "Windows_NT"
-
-Write-Host "Impostazione del percorso di destinazione in base al sistema operativo..."
-# Verifica se si è su Windows o Unix e adatta il percorso di destinazione
-if ($IsWindowsOS) {
-    $baseDestinationFolder = "C:\Beta80\release"
-}
-else {
-    $baseDestinationFolder = "/home/beta80/release"
-
-    Write-Host "Verifica se il comando sudo è disponibile su Unix..."
-    # Verifica se il comando sudo è disponibile su Unix
-    if (-not $IsWindowsOS -and -not (Get-Command sudo -ErrorAction SilentlyContinue)) {
-        Write-Host "Errore: il comando 'sudo' non è disponibile. Non è possibile creare la cartella con privilegi elevati."
-        exit 1
-    }
-
-}
+$baseDestinationFolder = "C:\Beta80\release"
 
 Write-Host "Creazione della cartella di destinazione se non esiste..."
 # Creazione della cartella di destinazione generale con privilegi elevati
@@ -50,6 +30,50 @@ if (-not (Test-Path $baseDestinationFolder -PathType Container)) {
         exit 1
     }
 }
+
+Write-Host "==============================================================================="
+Write-Host "Impostazione delle variabili d'ambiente da .env..."
+Write-Host "==============================================================================="
+
+# Percorso del file .env
+$envFilePath = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape\Microservizi\AccessControl\.env"
+
+# Leggi il contenuto del file .env
+$envFileContent = Get-Content -Path $envFilePath
+
+# Imposta le variabili d'ambiente
+foreach ($line in $envFileContent) {
+    if ($line -match "^(.*?)=(.*)$") {
+        $name = $matches[1]
+        $value = $matches[2]
+        [System.Environment]::SetEnvironmentVariable($name, $value, [System.EnvironmentVariableTarget]::Machine)
+    }
+}
+
+# Verifica che le variabili d'ambiente siano state impostate correttamente
+$allVariablesSet = $true
+foreach ($line in $envFileContent) {
+    if ($line -match "^(.*?)=(.*)$") {
+        $name = $matches[1]
+        $expectedValue = $matches[2]
+        $actualValue = [System.Environment]::GetEnvironmentVariable($name, [System.EnvironmentVariableTarget]::Machine)
+        if ($actualValue -ne $expectedValue) {
+            Write-Output "Errore: La variabile d'ambiente '$name' non è stata impostata correttamente."
+            $allVariablesSet = $false
+        }
+    }
+}
+
+if ($allVariablesSet) {
+    Write-Output "Tutte le variabili d'ambiente sono state impostate correttamente."
+} else {
+    Write-Output "Alcune variabili d'ambiente non sono state impostate correttamente."
+}
+
+
+Write-Host "==============================================================================="
+write-host "Inizio del download e della clonazione dei repository..."
+Write-Host "==============================================================================="
 
 # Scarica nuget.exe se non esiste già
 $nugetPath = Join-Path -Path $baseDestinationFolder -ChildPath "nuget.exe"
@@ -88,9 +112,12 @@ foreach ($repositoryUrl in $repositories.Keys) {
 }
 
 Write-Host "Tutte le operazioni di clonazione dei repository sono state completate."
+
+Write-Host "==============================================================================="
+Write-Host "Ripristino della solution nella cartella Microservizi..."
 Write-Host "==============================================================================="
 
-Write-Host "Ripristino della solution nella cartella Microservizi..."
+# Percorso della cartella Microservizi
 $microserviziFolder = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape\Microservizi"
 Write-Host "Percorso della cartella Microservizi: $microserviziFolder"
 if (-not (Test-Path $microserviziFolder -PathType Container)) {
@@ -172,7 +199,40 @@ foreach ($subfolder in $microserviziSubfolders) {
 }
 
 Write-Host "Deploy completato per tutte le sottocartelle di Microservizi."
+
+Write-Host "==============================================================================="
+Write-Host "Esecuzione di docker-compose up --build nella directory Docker..."
 Write-Host "==============================================================================="
 
+# Percorso della cartella Docker
+$dockerComposeFolder = "C:\Beta80\release\Landscape\Docker"
+
+# Verifica se la cartella esiste
+if (-not (Test-Path $dockerComposeFolder -PathType Container)) {
+    Write-Host "Errore: la cartella Docker non esiste al percorso $dockerComposeFolder." -ForegroundColor Red
+    exit 1
+}
+
+# Spostati nella directory Docker ed esegui il comando docker-compose
+try {
+    Set-Location -Path $dockerComposeFolder
+    docker-compose up --build
+    Write-Host "Comando docker-compose up --build eseguito con successo."
+} catch {
+    Write-Host "Errore durante l'esecuzione di docker-compose: $_" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "==============================================================================="
+Write-Host "Script Landscape.ps1 completato con successo."
+Write-Host "==============================================================================="
+# Fine dello script
+# Assicurati di eseguire questo script con i privilegi necessari per evitare problemi di autorizzazione.
+# Puoi eseguire questo script in PowerShell con il comando:
+# .\Landscape.ps1 -username "tuo_username" -password "tuo_password"
+# Assicurati di sostituire "tuo_username" e "tuo_password" con le credenziali corrette.
+# Inoltre, assicurati di avere i permessi necessari per eseguire i comandi e accedere alle cartelle specificate.
+# Se hai bisogno di eseguire questo script con privilegi elevati, puoi farlo in PowerShell come amministratore.
+# Assicurati di avere installato Git, NuGet e Docker prima di eseguire questo script.
 
 
