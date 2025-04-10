@@ -129,6 +129,28 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader LogAcsFileImportDetailGet(int ImportLogId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = CommandType.StoredProcedure;
+                oComm.CommandText = "LogAcsFileImportDetailGet";
+
+                oComm.Parameters.Add("@ImportLogId", SqlDbType.Int).Value = ImportLogId;
+                
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
 
 

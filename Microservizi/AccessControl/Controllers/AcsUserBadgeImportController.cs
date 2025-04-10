@@ -105,9 +105,31 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
+        [HttpGet, Route("LogAcsFileImportDetailGet/{importLogId}")]
+        public HttpResponseMessage LogAcsFileImportDetailGet(int importLogId)
+        {
+            try
+            {
+                List<LogAcsFileImportDetail> result;
+                var bll = new LogAcsFileImport_BLL();
+                result = bll.LogAcsFileImportDetailGet(importLogId);
+                bll.CloseConnection();
+
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("SQL ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore SQL");
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore generico");
+            }
+        }
 
 
-       
 
         private void SaveRequest(string requestId, GenericFileImport item)
         {

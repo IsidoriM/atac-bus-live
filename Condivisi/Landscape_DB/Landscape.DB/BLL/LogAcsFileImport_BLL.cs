@@ -86,7 +86,42 @@ namespace Landscape.DB.BLL
             {
                 throw new Exception("Errore durante la lettura dei log di importazione: " + ex.Message, ex);
             }
-           
+
+
+            return result;
+        }
+
+        public List<LogAcsFileImportDetail> LogAcsFileImportDetailGet(int importLogId)
+        {
+            List<LogAcsFileImportDetail> result = new List<LogAcsFileImportDetail>();
+            SqlDataReader reader = null;
+
+            try
+            {
+                reader = ItemDAL.LogAcsFileImportDetailGet(importLogId);
+
+                while (reader.Read())
+                {
+                    var item = new LogAcsFileImportDetail
+                    {
+                        Id = Util.NullNumberToZero(reader["Id"]),
+                        ImportLogId = Util.NullNumberToZero(reader["ImportLogId"]),
+                        RowIndex = Util.NullNumberToZero(reader["RowIndex"]),
+                        ValidationStatus = Util.NullStringToEmpty(reader["ValidationStatus"]),
+                        OriginalData = Util.NullStringToEmpty(reader["OriginalData"]),
+                        RowErrMessage = Util.NullStringToEmpty(reader["RowErrMessage"]),
+                        IsRowImportedOk = Util.NullBooleanToFalse(reader["IsRowImportedOk"])
+                    };
+
+                    result.Add(item);
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante la lettura dei log di importazione: " + ex.Message, ex);
+            }
+
 
             return result;
         }
@@ -94,5 +129,5 @@ namespace Landscape.DB.BLL
 
 
 
-    }
+    }   
 }
