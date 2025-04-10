@@ -162,10 +162,26 @@ function generateVariantColorHSL(baseColor, variationIndex) {
         return `${Math.min(100, newLightness)}%)`; // Limita a un massimo del 100%
     });
 }
+// Colori in base all'Ip
+function generateColorFromIP(ip) {
+    let hash = 0;
+    for (let i = 0; i < ip.length; i++) {
+        hash = ip.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    const h = Math.abs(hash % 360); // Tonalità (0-360 gradi)
+    const s = 80 + (hash % 20); // Saturazione vivace (80%-100%)
+    const l = 50; // Luminosità vivace
+
+    return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
 
 
 
 /* DATE buttons */
+/*
+
 $(document).on('change', "#txtDtStart", function (e) {
     if (dateFormat($("#txtDtStart")[0].value, dateFormatString)) { return; }
     bootbox.alert("§§MSG/WRONG_START_DATE",
@@ -182,9 +198,28 @@ $(document).on('change', "#txtDtEnd", function (e) {
         });
 });
 
+*/
+
+$(document).on('change', "#txtDtStart, #txtDtStartLog", function (e) {
+    if (dateFormat(this.value, dateFormatString)) { return; }
+    bootbox.alert("§§MSG/WRONG_START_DATE",
+        function (result) {
+            setTimeout(function () { $(e.target).focus(); }, 100);
+        });
+});
+
+$(document).on('change', "#txtDtEnd, #txtDtEndLog", function (e) {
+    if (dateFormat(this.value, dateFormatString)) { return; }
+    bootbox.alert("§§MSG/WRONG_END_DATE",
+        function (result) {
+            setTimeout(function () { $(e.target).focus(); }, 100);
+        });
+});
+
+
 function initFilterDateInput() {
     // Gestione filtri date
-    $('#txtDtStart, #txtDtEnd').change(function () {
+    $('#txtDtStart, #txtDtEnd',).change(function () {
         checkHasValues();
     });
 
@@ -256,6 +291,77 @@ function checkHasValues(){
             }
         }
 }
+
+// LOG AREA
+function initFilterDateInputLog() {
+    // Gestione filtri date
+    $('#txtDtStartLog, #txtDtEndLog',).change(function () {
+        checkHasValuesLog();
+        GetMyLogs();
+    });
+
+    $("#btnDtStartLog").datepicker({
+        format: dateFormatString,
+        language: datePickerLanguage,
+        autoclose: true,
+        todayHighlight: true,
+        toggleActive: false
+    }).on('hide', dtStartChangedLog);
+
+    $('#btnDtStartLog').click(function () {
+        $('#btnDtStartLog').datepicker('show');
+    });
+
+    $("#btnDtEndLog").datepicker({
+        format: dateFormatString,
+        language: datePickerLanguage,
+        autoclose: true,
+        todayHighlight: true,
+        toggleActive: false
+    }).on('hide', dtEndChangedLog);
+
+    $('#btnDtEndLog').click(function () {
+        $('#btnDtEndLog').datepicker('show');
+    });
+}
+function dtStartChangedLog(ev) {
+    $(this).datepicker("hide");
+    if (typeof ev.date == "undefined")
+        return;
+    $(this)[0].value = ">>";
+    $("#txtDtStartLog")[0].value = ev.date.formatDate(dateFormatString);
+    checkHasValuesLog();
+    GetMyLogs();
+
+}
+function dtEndChangedLog(ev) {
+    $(this).datepicker("hide");
+    if (typeof ev.date == "undefined")
+        return;
+    $(this)[0].value = ">>";
+    $("#txtDtEndLog")[0].value = ev.date.formatDate(dateFormatString);
+    checkHasValuesLog();
+    GetMyLogs();
+
+}
+function checkHasValuesLog() {
+
+    if ($("#txtDtStartLog")[0].value != null && $("#txtDtEndLog")[0].value != null &&
+        $("#txtDtStartLog")[0].value != '' && $("#txtDtEndLog")[0].value != '') {
+
+        const startDate = parseDate($("#txtDtStartLog")[0].value);
+        const endDate = parseDate($("#txtDtEndLog")[0].value);
+
+        // Verifica se la data di start è maggiore della data di endw
+        if (startDate > endDate)
+            bootbox.alert("§§MSG/WRONG_END_DATE_GT_START",
+                function (result) {
+                    setTimeout(function () { $("#txtDtStartLog")[0].focus() }, 100);
+                });
+
+
+    }
+}
 function parseDate(dateString) {
     const [day, month, year] = dateString.split('/').map(Number); 
     return new Date(year, month - 1, day);  
@@ -311,10 +417,13 @@ function initPage() {
     const overlay_log = document.getElementById("overlayLog");
     overlay_log.hidden = false;
 
+    setTimeHistory('txtDtStartLog', 'txtDtEndLog');
+    initFilterDateInputLog(); 
+
     // Attivazione tooltip pagina
-    activeTooltip()
+    activeTooltip();
     initFilterDateInput();// init button-date  //     updateTooltipDate();  messo nell api
- 
+    
     // Recupera tenants/UT validi
     GetUsersTenants_Active();  // Genera i blocchi attivi
     getAllCountsOfMyUt();  // Recupera i contatori tot
@@ -340,7 +449,6 @@ function GetUsersTenants_Active() {
 }
 function GenerateBlockTerritorialUnit(result) {
 
-    debugger;
     const numeroGU = result.length; // Numero totale di blocchi
     const guXRiga = 13; // Numero di blocchi per riga  modificare anche nel css  .block-container-disabled flex:
     const container = document.getElementById("containerTU"); // Contenitore principale
@@ -511,7 +619,7 @@ function attachBlockEventListener(block, detail_tenant) {
 function UpdateDetails(details, guID, name) {
 
     //Prima di recuperare l'history verifica presenza End - Start
-    setTimeHistory();
+    setTimeHistory('txtDtStart','txtDtEnd');
  
     // Avvia tutte le chiamate asincrone e aspetta che finiscano tutte per sistemare il layout
      startProcess(guID)
@@ -571,19 +679,18 @@ let logs_mem = [];
 let logs_original = [];
 let filter_log = false;
 function GetMyLogs() {
-    debugger;
-    var tgStart = document.getElementById("txtDtStart").value;
-    var tgEnd = document.getElementById("txtDtEnd").value;
+
+    var tgStart = document.getElementById("txtDtStartLog").value;
+    var tgEnd = document.getElementById("txtDtEndLog").value;
 
     var obj = {
-        StartDate: "2024/02/02",
-        EndDate: "2025/02/02"
+        StartDate: tgStart,
+        EndDate: tgEnd
     }
     _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
 } 
 function setCopyLogs(logs) {
 
-    debugger;
     // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
 
@@ -598,6 +705,7 @@ function setCopyLogs(logs) {
    
     const selectElement = document.getElementById('filterIP');
     const clearButton = document.querySelector('.clear-btn[data-target="filterIP"]');
+    selectElement.innerHTML = '';
 
     // Popola la select con IP univoci
     const uniqueIPs = new Set(logs.map(log => log.ip)); // Filtra IP duplicati
@@ -619,6 +727,9 @@ function setCopyLogs(logs) {
         Array.from(selectElement.options).forEach(option => option.selected = false);
         console.log("Selection cleared."); // Ripristina la selezione
     });
+
+    console.log(logs.length)
+    debugger;
     logs_mem = logs;
     logs_original = logs.slice();  // Salva una copia completa
     populateLogs(logs);
@@ -653,8 +764,12 @@ function populateLogs(logs) {
     });
 }
 
+/*
+
+
 // Gestisce la visibilità del pannello filtro usando una classe (es. show-filter)
 function filterLog() {
+
     const filterSection = document.querySelector('#sectionFilterLog');
     const parentCard = document.querySelector('#blockLog');
     filter_log = !filter_log;
@@ -681,7 +796,7 @@ function filterLog() {
             searchLogs();
         });
     });
-}
+}*/
 
 // Funzione che filtra i log in base ai valori degli input e aggiorna lista e grafici
 function searchLogs() {
@@ -720,6 +835,11 @@ function searchLogs() {
 // Inizializza il grafico a linea sul canvas con id 'logTimeLine'
 function initTimelineChart(logs) {
     const ctxTimeline = document.getElementById('logTimeLine').getContext('2d');
+
+    if (typeof timelineChart !== "undefined" && timelineChart !== null) {
+        timelineChart.destroy();
+    }
+
 
     timelineChart = new Chart(ctxTimeline, {
         type: 'line',
@@ -780,12 +900,7 @@ function initTimelineChart(logs) {
                     position: 'top',
                     onClick: function (event, legendItem, chart) {
                         let chart_effective = chart.chart;
-                        // Alterna la visibilità del dataset cliccato
-                        const datasetIndex = legendItem.datasetIndex;
-                        const meta = chart_effective.getDatasetMeta(datasetIndex);
-                        meta.hidden = meta.hidden === null ? !chart_effective.data.datasets[datasetIndex].hidden : null;
                         chart_effective.update();
-                        // Se hai una funzione per aggiornare la lista dei log in base ai dataset visibili, chiamala qui:
                         if (typeof updateLogListBasedOnDatasets === 'function') {
                             updateLogListBasedOnDatasets();
                         }
@@ -848,7 +963,6 @@ function initTimelineChart(logs) {
                         // Qui puoi eventualmente richiamare una funzione per aggiornare la lista dei log
                         // a partire dalla rimozione del filtro sulla data, ad esempio:
                         if (typeof updateLogListForDate === "function") {
-                            debugger;
                             updateLogListForDate(null);
                         }
                     }else 
@@ -879,13 +993,13 @@ function updateTimelineChart(logs) {
 }
 // Aggiorna la lista dei log
 function updateLogListForDate(date) {
-    debugger
+
     const temp = document.getElementById('filterDate');
     temp.value = date;
     if (!document.getElementById('sectionFilterLog').classList.contains('show-filter')) {
         filterLog()
     }
-    debugger
+
     searchLogs()
 }
  
@@ -893,6 +1007,11 @@ function updateLogListForDate(date) {
 // Inizializza il grafico a torta sul canvas con id 'logCake'
 function initCakeChart(logs) {
     const ctxCake = document.getElementById('logCake').getContext('2d');
+
+    if (typeof cakeChart !== "undefined" && cakeChart !== null) {
+        cakeChart.destroy();
+    }
+
     cakeChart = new Chart(ctxCake, {
         type: "pie",
         data: {
@@ -900,7 +1019,7 @@ function initCakeChart(logs) {
             datasets: [{
                 label: 'Distribuzione IP',
                 data: [],
-                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#8AFF33', '#FF33EC']
+                backgroundColor: [] // ['#FF6384', '#36A2EB', '#FFCE56', '#8AFF33', '#FF33EC']
             }]
         },
         options: {
@@ -984,15 +1103,23 @@ function initCakeChart(logs) {
 // Aggiorna il grafico a torta in base ai dati dei log
 function updateCakeChart(logs) {
     let ipCounts = {};
+    let backgroundColors = []
+
     logs.forEach(log => {
         const ip = log.ip || 'Unknown';
         ipCounts[ip] = (ipCounts[ip] || 0) + 1;
     });
+
     const cakeLabels = Object.keys(ipCounts);
     const cakeData = cakeLabels.map(ip => ipCounts[ip]);
+    cakeLabels.forEach(ip => {
+        backgroundColors.push(generateColorFromIP(ip));
+    });
 
     cakeChart.data.labels = cakeLabels;
     cakeChart.data.datasets[0].data = cakeData;
+    cakeChart.data.datasets[0].backgroundColor = backgroundColors;
+
     cakeChart.update();
 }
 
@@ -1000,16 +1127,54 @@ function updateCakeChart(logs) {
    Eventi per i filtri:
    Questi eventi sono associati agli input (ad esempio, in un pannello dei filtri) e ai pulsanti “clear”.
 */
+
+function monitorTransition(filterSection, tabSection) {
+    const filterHeight = filterSection.offsetHeight; // Altezza del filtro
+    const tabHeight = tabSection.offsetHeight; // Altezza della tabella
+   // tabSection.style.transition = "height 1.3s ease"; // Assicura una transizione fluida
+
+    tabSection.style.height = `${tabHeight - filterHeight}px`;
+
+    console.log('Monitoraggio altezza durante la transizione...');
+    console.log('Altezza filtro: ' + filterHeight);
+    console.log('Nuova altezza tabella: ' + tabSection.style.height);
+
+    if (filterHeight > 70) {
+        console.log('Transizione completata!');
+        return; // Interrompi quando la transizione è completa
+    }
+
+    requestAnimationFrame(() => monitorTransition(filterSection, tabSection));
+}
+
 function filterLog() {
+
     const filterSection = document.querySelector('#sectionFilterLog');
+    const tabSection = document.getElementById('tab-log');
+
+
     // In questo esempio usiamo solo la gestione delle classi per la visibilità tramite opacità/altezza
     filter_log = !filter_log;
     if (filter_log) {
+        requestAnimationFrame(() => monitorTransition(filterSection, tabSection));
+
         filterSection.classList.add('show-filter');
     } else {
         filterSection.classList.remove('show-filter');
-    }
 
+        // Ripristina l'altezza con transizione fluida
+        const filterHeight = filterSection.scrollHeight; // Altezza completa del filtro
+        const tabHeight = tabSection.offsetHeight; // Altezza attuale della tabella
+
+        tabSection.style.transition = "height 0.2s ease"; // Assicura una transizione fluida
+        tabSection.style.height = `${tabHeight + filterHeight}px`; // Ripristina l'altezza dinamicamente
+
+        // Elimina la transizione al termine per evitare scatti
+        setTimeout(() => {
+            tabSection.style.transition = ""; // Rimuove la transizione
+            tabSection.style.height = ""; // Torna all'altezza originale
+        }, 100);
+    }
     // Associa gli eventi "input" per aggiornare il filtraggio dinamico
     document.getElementById('filterDate').addEventListener('input', searchLogs);
     document.getElementById('filterTime').addEventListener('input', searchLogs);
@@ -1018,7 +1183,7 @@ function filterLog() {
     // Associa gli eventi "click" per i pulsanti "clear"
     document.querySelectorAll('.clear-btn').forEach(button => {
         button.addEventListener('click', function () {
-            debugger;
+
             const targetId = this.getAttribute('data-target');
             document.getElementById(targetId).value = '';
             searchLogs();
@@ -1087,6 +1252,8 @@ function GeneratePieDiagram(siteDictionary) {
     if (typeof pieChart !== "undefined" && pieChart !== null) {
         pieChart.destroy();
     }
+
+   
  
     // Crea il grafico
     pieChart = new Chart(ControlloGrafico, {
@@ -1193,7 +1360,9 @@ function GeneratePieDiagram(siteDictionary) {
                         const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
                         const percentage = ((value / total) * 100).toFixed(1);
                         return `${percentage}%`;
-                    }
+                    },
+            
+                   
                 }
             },
             onResize: (chart, size) => {
@@ -1421,7 +1590,7 @@ async function getAccessHistoryOfTenants(id_tenant) {
 
 }
 // Funzione per controllare periodo hisotry
-function setTimeHistory(){
+function setTimeHistory(startInput,endInput){
 
     const today = new Date(); 
     const endDate = new Date(today);
@@ -1438,8 +1607,8 @@ function setTimeHistory(){
         return `${day}/${month}/${year}`;
     };
 
-    const tgStart = document.getElementById("txtDtStart");
-    const tgEnd = document.getElementById("txtDtEnd");
+    const tgStart = document.getElementById(startInput);
+    const tgEnd = document.getElementById(endInput);
 
     if (!tgStart.value) {
         tgStart.value = formatDate(startDate);

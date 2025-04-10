@@ -16,6 +16,8 @@
     justify-self: flex-end;
 }
 
+
+
 /* Stile del bottone */
 .button-link {
     display: inline-flex;
@@ -329,16 +331,19 @@ li.li-graph-details:hover, .row-access-details:hover {
 
 /* Container per un singolo elemento */
 .container-log {
+    position: relative; /* Contenitore ancorato */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Allineamento dall'alto */
     padding: 10px;
-    justify-items: center;
-    height: 500px;
+    height: 500px; /* Altezza fissa */
     width: 40%;
     margin-left: 0.3rem;
     margin-bottom: 20px;
 }
+
+
+
 
 .container-canv {
     display: flex;
@@ -563,16 +568,19 @@ li.li-graph-details:hover, .row-access-details:hover {
     overflow: hidden;
     max-height: 0; /* Pannello chiuso */
     opacity: 0; /* Invisibile */
-    transition: max-height 1s ease, opacity 0.5s ease;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
 }
 
 
-.show-filter {
-    max-height: 300px !important;
-    opacity: 1 !important;
-    height: auto; /* Adatta l'altezza */
-    margin-bottom: 20px; /* Sposta gli elementi sotto */
-    overflow: hidden; /* Per evitare che il contenitore occupi spazio inatteso */
+    #sectionFilterLog.show-filter {
+        max-height: 300px !important;
+        opacity: 1 !important;
+        height: auto; /* Adatta l'altezza */
+        margin-bottom: 20px; /* Sposta gli elementi sotto */
+        overflow: hidden; /* Per evitare che il contenitore occupi spazio inatteso */
+    }
+#tab-log {
+    transition: height 0.3s ease; /* Transizione fluida sull'altezza */
 }
 .grid-container {
     display: flex;
@@ -598,9 +606,7 @@ li.li-graph-details:hover, .row-access-details:hover {
 
 .card-header {
     padding: 5px 0px 20px 20px;
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
+    display: grid;
 }
 
 .login-ip-select {
