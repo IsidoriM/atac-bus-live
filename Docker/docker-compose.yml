@@ -9,92 +9,92 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
 
-  # alarmnotifications:
-  #   build:
-  #     context: ./AlarmNotifications
-  #     dockerfile: ../AlarmNotifications/Dockerfile
-  #   ports:
-  #     - "5008:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  alarmnotifications:
+    build:
+      context: ../Microservizi/AlarmNotifications
+      dockerfile: ../AlarmNotifications/Dockerfile
+    ports:
+      - "5008:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
   
-  # autonomation:
-  #   build:
-  #     context: ./Automation
-  #     dockerfile: ../Automation/Dockerfile
-  #   ports:
-  #     - "5003:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  autonomation:
+    build:
+      context: ../Microservizi/Automation
+      dockerfile: ../Automation/Dockerfile
+    ports:
+      - "5003:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
 
-  # configuringattributes:
-  #   build:
-  #     context: ./ConfiguringAttributes
-  #     dockerfile: ../ConfiguringAttributes/Dockerfile
-  #   ports:
-  #     - "5004:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  configuringattributes:
+    build:
+      context: ../Microservizi/ConfiguringAttributes
+      dockerfile: ../ConfiguringAttributes/Dockerfile
+    ports:
+      - "5004:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
 
-  # currentdevicestatus:
-  #   build:
-  #     context: ./CurrentDeviceStatus
-  #     dockerfile: ../CurrentDeviceStatus/Dockerfile
-  #   ports:
-  #     - "5009:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  currentdevicestatus:
+    build:
+      context: ../Microservizi/CurrentDeviceStatus
+      dockerfile: ../CurrentDeviceStatus/Dockerfile
+    ports:
+      - "5009:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
 
-  # deviceconfiguration:
-  #   build:
-  #     context: ./DeviceConfiguration
-  #     dockerfile: ../DeviceConfiguration/Dockerfile
-  #   ports:
-  #     - "5005:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  deviceconfiguration:
+    build:
+      context: ../Microservizi/DeviceConfiguration
+      dockerfile: ../DeviceConfiguration/Dockerfile
+    ports:
+      - "5005:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       
-  # historicaldevicesdata:
-  #   build:
-  #     context: ./HistoricalDevicesData
-  #     dockerfile: ../HistoricalDevicesData/Dockerfile
-  #   ports:
-  #     - "5006:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  historicaldevicesdata:
+    build:
+      context: ../Microservizi/HistoricalDevicesData
+      dockerfile: ../HistoricalDevicesData/Dockerfile
+    ports:
+      - "5006:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       
-  # processservice:
-  #   build:
-  #     context: ./ProcessService
-  #     dockerfile: ../ProcessService/Dockerfile
-  #   ports:
-  #     - "5012:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  processservice:
+    build:
+      context: ../Microservizi/ProcessService
+      dockerfile: ../ProcessService/Dockerfile
+    ports:
+      - "5012:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       
-  # site:
-  #   build:
-  #     context: ./Site
-  #     dockerfile: ../Site/Dockerfile
-  #   ports:
-  #     - "5010:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  site:
+    build:
+      context: ../Microservizi/Site
+      dockerfile: ../Site/Dockerfile
+    ports:
+      - "5010:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       
-  # streaming:
-  #   build:
-  #     context: ./Streaming
-  #     dockerfile: ../Streaming/Dockerfile
-  #   ports:
-  #     - "5011:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  streaming:
+    build:
+      context: ../Microservizi/Streaming
+      dockerfile: ../Streaming/Dockerfile
+    ports:
+      - "5011:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
       
-  # ticketmanagement:
-  #   build:
-  #     context: ./TicketManagement
-  #     dockerfile: ../TicketManagement/Dockerfile
-  #   ports:
-  #     - "5007:80"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Production
+  ticketmanagement:
+    build:
+      context: ../Microservizi/TicketManagement
+      dockerfile: ../TicketManagement/Dockerfile
+    ports:
+      - "5007:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
