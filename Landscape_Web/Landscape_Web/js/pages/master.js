@@ -618,6 +618,9 @@ $(document).ready(function () {
         console.log(_vars);
         if (_vars) {
             const initial_letter = (_vars.UserGivenName[0] ?? '') + (_vars.UserSurname[0] ?? '');
+            if (initial_letter == '' && _vars.Username.length > 0)
+                initial_letter = _vars.Username[0].toUpperCase();
+
             const role_item = roleList_array.filter(x => x.id == _vars.RoleID)[0] ?? null;
 
             const globeName = document.getElementById('initialUser')
