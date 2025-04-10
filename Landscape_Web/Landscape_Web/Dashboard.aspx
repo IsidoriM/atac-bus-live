@@ -94,8 +94,12 @@
 
         <!-- Sezione generatrice Unità -->
         <div id="openDetail">
+            <div class="header-unit-dash">
+                  <h2 style="justify-self: center; font-size: 1.5vw;">§§PAGE_LABELS/UNIT </h2>
+                                <a id="block-all"  class="button-link block-container"  style="background-color: transparent !important;border: 0px solid transparent !important;    box-shadow: none;"> (Tutte) </a>
+            </div>
+          
 
-            <h2 style="justify-self: center; font-size: 1.5vw;">§§PAGE_LABELS/UNIT </h2>
             <br />
             <div id="data-ut-unavailable" style="display: none; position: absolute;">
                 <h2 id="ut-unavailable"></h2>

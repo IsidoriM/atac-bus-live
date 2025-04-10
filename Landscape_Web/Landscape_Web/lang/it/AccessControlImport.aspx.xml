@@ -2,6 +2,19 @@
 <LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <FileName>AccessControlImport.aspx</FileName>
   <Groups>
+	  <LangGroup>
+		  <Name>LBL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>DLG_TITLE</Name>
+				  <Text>IMPORTAZIONE MASSIVA</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TAB_DETAILS</Name>
+				  <Text>Dettaglio</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
     <LangGroup>
       <Name>BTN</Name>
       <Labels>
@@ -26,6 +39,26 @@
           <Name>TITLE</Name>
           <Text>Importazione Badge Utente</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>RESULT</Name>
+			  <Text>ESITO</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DATE</Name>
+			  <Text>DATA AZIONE</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>TIPOLOGIA</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>PERSON</Name>
+			  <Text>PERSONA</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>FILE</Name>
+			  <Text>FILE</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
   </Groups>

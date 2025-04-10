@@ -581,6 +581,11 @@ function getTenantImgBackground(result) {
 //RDD cambio tenant
 function changeTenant(tenantID) {
     $.cookie("activeTenantID", tenantID);
+
+    // mod temporanea
+    let rf = document.getElementById('liTenants_' + tenantID);
+    rf.style.backgroundColor = 'black';
+    debugger;
     _apiSetCurrentTenant(tenantID, changeTenantSuccess);
 }
 
@@ -612,6 +617,31 @@ $(document).ready(function () {
         _addSiteStatusChangedListener(updateSiteInfo);
         console.log(_vars);
         if (_vars) {
+            const initial_letter = (_vars.UserGivenName[0] ?? '') + (_vars.UserSurname[0] ?? '');
+            if (initial_letter == '' && _vars.Username.length > 0)
+                initial_letter = _vars.Username[0].toUpperCase();
+
+            const role_item = roleList_array.filter(x => x.id == _vars.RoleID)[0] ?? null;
+
+            const globeName = document.getElementById('initialUser')
+            if (globeName) {
+                if (role_item)
+                    globeName.style.backgroundColor = role_item.color;
+                globeName.innerHTML = initial_letter;
+            }
+
+            const userName = document.getElementById('userNameActual') // userNameActual
+            if (userName)
+                userName.innerHTML = _vars.Username;
+
+            const fullName = document.getElementById('fullNameActual') // fullNameActual
+            if (fullName)
+                fullName.innerHTML = _vars.UserGivenName + ' ' + _vars.UserSurname;
+
+            const roleUser = document.getElementById('roleActual') // userNameActual
+            if (roleUser)
+                roleUser.innerHTML = role_item.role ;
+
             //RDD
             if ($('#divUserName').length != 0) {
                 $('#divUserName')[0].innerHTML = _vars.Username;

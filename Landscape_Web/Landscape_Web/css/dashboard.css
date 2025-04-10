@@ -621,6 +621,17 @@ li.li-graph-details:hover, .row-access-details:hover {
     box-sizing: border-box;
 }
 
+.header-unit-dash {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+}
+.button-unit-dash {
+    background-color: transparent !important;
+    border: 0px solid transparent !important;
+}
+
+/* Presente anche in accessControlImput.css*/
 .block-container {
     border: 1px solid #ccc;
     padding: 20px;
@@ -652,6 +663,7 @@ li.li-graph-details:hover, .row-access-details:hover {
 }
 
 .block-area {
+    display: inline-table;
     border: 2px solid #7b7f83 !important;
 }
 
@@ -668,7 +680,10 @@ li.li-graph-details:hover, .row-access-details:hover {
 }
 
 .block-title {
+    margin-bottom: 25px;
     font-weight: bold;
+    inline-size: auto;
+    display: ruby-text;
     font-size: 18px;
     color: #b8c7ce;
 }
