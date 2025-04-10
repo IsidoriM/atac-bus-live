@@ -19,10 +19,10 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("ProcessFile/{RequestID}")]
-        public HttpResponseMessage ProcessFile(string RequestID)
+        [HttpGet, Route("LogAcsFileImportGet/{Logger}")]
+        public HttpResponseMessage LogAcsFileImportGet(string Logger)
         {
-            string command = core.getUrl($"AcsUserBadgeImport/ProcessFile/{RequestID}/{Global.GetCurrentUserID(this)}");
+            string command = core.getUrl($"AcsUserBadgeImport/LogAcsFileImportGet/{Logger}");
             return bridge.CallGet(command);
         }
 
