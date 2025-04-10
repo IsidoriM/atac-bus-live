@@ -60,6 +60,7 @@
     <Compile Include="BLL\AcsUserBadgeDelivery_BLL.cs" />
     <Compile Include="BLL\AlarmCommands_BLL.cs" />
     <Compile Include="BLL\Dashboard_BLL.cs" />
+    <Compile Include="BLL\LogAcsFileImport_BLL.cs" />
     <Compile Include="BLL\LogOperator_BLL.cs" />
     <Compile Include="BLL\AcsUserGate_BLL.cs" />
     <Compile Include="BLL\CamRecState_BLL.cs" />
@@ -163,6 +164,7 @@
     <Compile Include="DAL\AcsUserBadgeDelivery_DAL.cs" />
     <Compile Include="DAL\AlarmCommands_DAL.cs" />
     <Compile Include="DAL\Dashboard_DAL.cs" />
+    <Compile Include="DAL\LogAcsFileImport_DAL.cs" />
     <Compile Include="DAL\LogOperator_DAL.cs" />
     <Compile Include="DAL\AcsUserGate_DAL.cs" />
     <Compile Include="DAL\CamRecState_DAL.cs" />
@@ -290,6 +292,9 @@
     <Compile Include="DML\Dashboard\Request\DashTenantAccessHistoryRequestWithUser.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequest.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequestWithUser.cs" />
+    <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
+    <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
+    <Compile Include="DML\LogAcsFileImport\LogAcsFileImportGridView.cs" />
     <Compile Include="DML\LogOperator_DML.cs" />
     <Compile Include="DML\AcsUserGatePml_DML.cs" />
     <Compile Include="DML\AcsUserGate_DML.cs" />
