@@ -1,8 +1,10 @@
 using ClosedXML.Excel;
+using Google.Apis.Logging;
 using Landscape.AccessControl.Models;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.LogAcsFileImport;
 using Landscape.LogController;
 using System;
 using System.Collections.Generic;
@@ -51,49 +53,61 @@ namespace Landscape.AccessControl.Controllers
 
             await Task.Run(() =>
             {
-                List<ImportRow> rows;
-                bool success = ParseFile(item.UserID, ref item, out rows);
-                if (success && rows.All(r => r.IsValid))
-                {
-                    bool importOk = ImportRows(ref item, rows);
-                    if (!importOk)
-                    {
-                        item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
-                        item.RowsWithErrors = 1;
-                    }
-                }
+                var logBll = new LogAcsFileImport_BLL();
+                var logImport = CreateLogImport(item);
+                int logId = logBll.LogAcsFileImportAdd(logImport);
+                logImport.Id = logId;
+
+                if (!ParseAndLog(item, logBll, logImport, out List<ImportRow> rows))
+                    return;
+
+                SaveDetails(rows, logBll, logId);
+
+                ImportData(item, rows, logBll, logId);
                 RemoveOldRequests(i => i.RequestDate);
             });
 
             item.Data = null;
+            item.Status = (int)FileStatus.PROCESSED;
             return Request.CreateResponse(HttpStatusCode.OK, item);
         }
 
-        [HttpGet, Route("ProcessFile/{RequestID}")]
-        public HttpResponseMessage ProcessFile(string RequestID)
+        [HttpGet, Route("LogAcsFileImportGet/{Logger}")]
+        public HttpResponseMessage LogAcsFileImportGet(string Logger)
         {
-            if (requests.ContainsKey(RequestID))
+            try
             {
-                var item = requests[RequestID];
-                
-                item.Status = (int)FileStatus.PROCESSED;
+                List<LogAcsFileImportGridView> result;
+                var logBll = new LogAcsFileImport_BLL();
 
-                return Request.CreateResponse(HttpStatusCode.OK, item);
+                result = logBll.LogAcsFileImportGet(Logger);
+                logBll.CloseConnection();
+
+                return Request.CreateResponse(HttpStatusCode.OK, result);
             }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL LogAcsFileImportGet: " + ex.Message, "LogAcsFileImportGet", "LogImport", "Landscape.AccessControl", ex);
 
-            return Request.CreateResponse(HttpStatusCode.OK, new { ErrorMessage = "Richiesta non trovata." });
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR LogAcsFileImportGet: " + ex.Message, "LogAcsFileImportGet", "LogImport", "Landscape.AccessControl", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
         }
 
-        [HttpGet, Route("GetResponse/{RequestID}")]
-        public HttpResponseMessage GetResponse(string RequestID)
-        {
-            if (requests.ContainsKey(RequestID))
-            {
-                return Request.CreateResponse(HttpStatusCode.OK, requests[RequestID]);
-            }
 
-            return Request.CreateResponse(HttpStatusCode.OK, new { ErrorMessage = "Richiesta non trovata." });
-        }
+
+       
 
         private void SaveRequest(string requestId, GenericFileImport item)
         {
@@ -111,19 +125,30 @@ namespace Landscape.AccessControl.Controllers
                 requests[kvp.Key] = kvp.Value;
         }
 
-        private bool ParseFile(int userID, ref GenericFileImport item, out List<ImportRow> rows)
+        private bool ParseFile(int userID, ref GenericFileImport item, LogAcsFileImport_BLL logBll, int logId, out List<ImportRow> rows)
         {
             rows = new List<ImportRow>();
             LoadData();
 
             int result = ParseExcel(item.Data, out rows);
 
-            bool hasParseError = result != 0;
-            bool isOpenError = result == -1;
+            switch (result)
+            {
+                case 0:
+                    item.ErrorMessage = null;
+                    break;
+                case -1:
+                    item.ErrorMessage = "Impossibile aprire il file";
+                    break;
+                case -2:
+                    item.ErrorMessage = $"Il file supera il numero massimo di righe consentite ({MAX_ROWS})";
+                    break;
+                default:
+                    item.ErrorMessage = "Errore non specificato durante il parsing";
+                    break;
+            }
 
-            item.ErrorMessage = hasParseError
-                ? (isOpenError ? "Impossibile aprire il file" : $"Il file supera il numero massimo di righe consentite ({MAX_ROWS})")
-                : null;
+            bool hasParseError = result != 0;
 
             item.RowsToImport = hasParseError ? 0 : rows.Count;
             item.RowsWithErrors = rows.Count(r => !r.IsValid);
@@ -135,7 +160,6 @@ namespace Landscape.AccessControl.Controllers
             item.Status = (int)FileStatus.PARSED;
 
             return !hasParseError;
-
         }
 
         private void LoadData()
@@ -330,5 +354,171 @@ namespace Landscape.AccessControl.Controllers
             Log.WriteInfo($"ImportRows completed. Result = {result}, Rows = {rows.Count}", "ImportRows", "UserBadgeImport", "Landscape.AccessControl");
             return result;
         }
+
+        private void ImportData(GenericFileImport item, List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
+        {
+            if (rows.All(r => r.IsValid))
+            {
+                bool importOk = ImportRows(ref item, rows);
+
+                if (!importOk)
+                {
+                    item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, item.ErrorMessage);
+                }
+                else
+                {
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, "Importazione completata con successo.");
+                }
+            }
+            else
+            {
+                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, "Errore durante il parsing dei dati");
+            }
+        }
+
+        private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
+        {
+            foreach (var (row, index) in rows.Select((r, i) => (r, i)))
+            {
+                var detail = new LogAcsFileImportDetail
+                {
+                    ImportLogId = logId,
+                    RowIndex = index + 2,
+                    RowErrMessage = row.Error,
+                    IsRowImportedOk = row.IsValid,
+                    ValidationStatus = row.IsValid ? "VALID" : "INVALID",
+                    OriginalData = $"Badge:{row.AcsBadgeCode}, CF:{row.FiscalCode}, Matricola:{row.IdentCode}"
+                };
+
+                logBll.LogAcsFileImportDetailAdd(detail);
+            }
+        }
+
+        private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)
+        {
+            bool success = ParseFile(item.UserID, ref item, logBll, logImport.Id, out rows);
+
+            logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
+
+            if (!success)
+            {
+                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, item.ErrorMessage ?? "Errore durante il parsing dei dati");
+                return false;
+            }
+
+            return true;
+        }
+
+        private LogAcsFileImport CreateLogImport(GenericFileImport item)
+        {
+            return new LogAcsFileImport
+            {
+                Microservice = "AccessControl",
+                ImportType = "UserBadge",
+                EntityTargeted = "AcsUserBadge",
+                LevelLog = LevelLog.INFO,
+                Logger = "AcsUserBadgeImport",
+                ImportStatus = ImportStatus.PARSING,
+                LogOperatorUserID = item.UserID,
+                FileName = item.FileName,
+                FileData = item.Data,
+                RowsToImport = 0,
+                RowsWithErrors = 0
+            };
+        }
+
+        //[HttpPost, Route("ImportFile")]
+        //public async Task<HttpResponseMessage> ImportFile(GenericFileImport item)
+        //{
+        //    if (string.IsNullOrWhiteSpace(item.RequestID))
+        //    {
+        //        item.ErrorMessage = "RequestID non fornito.";
+        //        return Request.CreateResponse(HttpStatusCode.OK, item);
+        //    }
+
+        //    item.RequestDate = DateTime.Now;
+        //    SaveRequest(item.RequestID, item);
+
+
+        //    await Task.Run(() =>
+        //    {
+        //        var logImport = new LogAcsFileImport
+        //        {
+        //            Microservice = "AccessControl",
+        //            ImportType = "UserBadge",
+        //            EntityTargeted = "AcsUserBadge",
+        //            LevelLog = LevelLog.INFO,
+        //            Logger = "AcsUserBadgeImport",
+        //            ImportStatus = ImportStatus.PARSING,
+        //            LogOperatorUserID = item.UserID,
+        //            FileName = item.FileName,
+        //            RowsToImport = 0,
+        //            RowsWithErrors = 0,
+        //            FileData = item.Data
+        //        };
+
+        //        var logBll = new LogAcsFileImport_BLL();
+        //        int logId = logBll.LogAcsFileImportAdd(logImport);
+        //        logImport.Id = logId;
+
+        //        List<ImportRow> rows;
+        //        bool success = ParseFile(item.UserID, ref item, logBll, logId, out rows);
+
+        //        logBll.LogAcsFileImportUpdate(logId, ImportStatus.PARSED, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
+
+        //        if (!success)
+        //        {
+        //            logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, item.ErrorMessage ?? "Errore durante il parsing dei dati");
+        //            return;
+        //        }
+
+        //        foreach (var (row, index) in rows.Select((r, i) => (r, i)))
+        //        {
+        //            var detail = new LogAcsFileImportDetail
+        //            {
+        //                ImportLogId = logId,
+        //                RowIndex = index + 2,
+        //                RowErrMessage = row.Error,
+        //                IsRowImportedOk = row.IsValid,
+        //                ValidationStatus = row.IsValid ? "VALID" : "INVALID",
+        //                OriginalData = $"Badge:{row.AcsBadgeCode}, CF:{row.FiscalCode}, Matricola:{row.IdentCode}"
+        //            };
+
+        //            logBll.LogAcsFileImportDetailAdd(detail);
+        //        }
+
+
+        //        if (success && rows.All(r => r.IsValid))
+        //        {
+        //            bool importOk = ImportRows(ref item, rows);
+
+        //            if (!importOk)
+        //            {
+        //                item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
+        //                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, item.ErrorMessage);
+
+        //            }
+        //            else
+        //            {
+        //                logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, "Importazione completata con successo.");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, "Errore durante il parsing dei dati");
+        //        }
+
+        //        RemoveOldRequests(i => i.RequestDate);
+        //    });
+
+        //    item.Data = null;
+        //    item.Status = (int)FileStatus.PROCESSED;
+        //    return Request.CreateResponse(HttpStatusCode.OK, item);
+        //}
+
+
+
+
     }
 }
