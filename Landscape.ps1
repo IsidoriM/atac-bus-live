@@ -17,12 +17,7 @@ Write-Host "Creazione della cartella di destinazione se non esiste..."
 # Creazione della cartella di destinazione generale con privilegi elevati
 if (-not (Test-Path $baseDestinationFolder -PathType Container)) {
     try {
-        if ($IsWindowsOS) {
-            Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile", "-Command", "New-Item -Path '$baseDestinationFolder' -ItemType Directory -Force" -Verb RunAs -Wait
-        }
-        else {
-            sudo mkdir -p $baseDestinationFolder
-        }
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile", "-Command", "New-Item -Path '$baseDestinationFolder' -ItemType Directory -Force" -Verb RunAs -Wait
         Write-Host "Cartella creata con successo: $baseDestinationFolder"
     }
     catch {
@@ -30,46 +25,6 @@ if (-not (Test-Path $baseDestinationFolder -PathType Container)) {
         exit 1
     }
 }
-
-Write-Host "==============================================================================="
-Write-Host "Impostazione delle variabili d'ambiente da .env..."
-Write-Host "==============================================================================="
-
-# Percorso del file .env
-$envFilePath = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape\Microservizi\AccessControl\.env"
-
-# Leggi il contenuto del file .env
-$envFileContent = Get-Content -Path $envFilePath
-
-# Imposta le variabili d'ambiente
-foreach ($line in $envFileContent) {
-    if ($line -match "^(.*?)=(.*)$") {
-        $name = $matches[1]
-        $value = $matches[2]
-        [System.Environment]::SetEnvironmentVariable($name, $value, [System.EnvironmentVariableTarget]::Machine)
-    }
-}
-
-# Verifica che le variabili d'ambiente siano state impostate correttamente
-$allVariablesSet = $true
-foreach ($line in $envFileContent) {
-    if ($line -match "^(.*?)=(.*)$") {
-        $name = $matches[1]
-        $expectedValue = $matches[2]
-        $actualValue = [System.Environment]::GetEnvironmentVariable($name, [System.EnvironmentVariableTarget]::Machine)
-        if ($actualValue -ne $expectedValue) {
-            Write-Output "Errore: La variabile d'ambiente '$name' non è stata impostata correttamente."
-            $allVariablesSet = $false
-        }
-    }
-}
-
-if ($allVariablesSet) {
-    Write-Output "Tutte le variabili d'ambiente sono state impostate correttamente."
-} else {
-    Write-Output "Alcune variabili d'ambiente non sono state impostate correttamente."
-}
-
 
 Write-Host "==============================================================================="
 write-host "Inizio del download e della clonazione dei repository..."
@@ -112,6 +67,46 @@ foreach ($repositoryUrl in $repositories.Keys) {
 }
 
 Write-Host "Tutte le operazioni di clonazione dei repository sono state completate."
+
+Write-Host "==============================================================================="
+Write-Host "Impostazione delle variabili d'ambiente da .env..."
+Write-Host "==============================================================================="
+
+# Percorso del file .env
+$envFilePath = Join-Path -Path $baseDestinationFolder -ChildPath "\Landscape\Microservizi\AccessControl\.env"
+
+# Leggi il contenuto del file .env
+$envFileContent = Get-Content -Path $envFilePath
+
+# Imposta le variabili d'ambiente
+foreach ($line in $envFileContent) {
+    if ($line -match "^(.*?)=(.*)$") {
+        $name = $matches[1]
+        $value = $matches[2]
+        [System.Environment]::SetEnvironmentVariable($name, $value, [System.EnvironmentVariableTarget]::Machine)
+    }
+}
+
+# Verifica che le variabili d'ambiente siano state impostate correttamente
+$allVariablesSet = $true
+foreach ($line in $envFileContent) {
+    if ($line -match "^(.*?)=(.*)$") {
+        $name = $matches[1]
+        $expectedValue = $matches[2]
+        $actualValue = [System.Environment]::GetEnvironmentVariable($name, [System.EnvironmentVariableTarget]::Machine)
+        if ($actualValue -ne $expectedValue) {
+            Write-Output "Errore: La variabile d'ambiente '$name' non è stata impostata correttamente."
+            $allVariablesSet = $false
+        }
+    }
+}
+
+if ($allVariablesSet) {
+    Write-Output "Tutte le variabili d'ambiente sono state impostate correttamente."
+} else {
+    Write-Output "Alcune variabili d'ambiente non sono state impostate correttamente."
+    return;
+}
 
 Write-Host "==============================================================================="
 Write-Host "Ripristino della solution nella cartella Microservizi..."
