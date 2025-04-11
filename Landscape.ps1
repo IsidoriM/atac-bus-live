@@ -196,6 +196,25 @@ foreach ($subfolder in $microserviziSubfolders) {
 Write-Host "Deploy completato per tutte le sottocartelle di Microservizi."
 
 Write-Host "==============================================================================="
+Write-Host "Verifica dell'esistenza della rete Docker 'landscape_default'..."
+Write-Host "==============================================================================="
+
+# Verifica dell'esistenza della rete Docker 'landscape_default'
+try {
+    $networkExists = docker network ls --filter "name=^landscape_default$" --format "{{.Name}}" | Select-String -Pattern "^landscape_default$"
+    if ($networkExists) {
+        Write-Host "La rete 'landscape_default' esiste. Rimozione in corso..."
+        docker network rm landscape_default
+        Write-Host "Rete 'landscape_default' rimossa con successo."
+    } else {
+        Write-Host "La rete 'landscape_default' non esiste. Nessuna azione necessaria."
+    }
+} catch {
+    Write-Host "Errore durante la verifica o la rimozione della rete 'landscape_default': $_" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "==============================================================================="
 Write-Host "Esecuzione di docker-compose up --build nella directory Docker..."
 Write-Host "==============================================================================="
 
@@ -221,6 +240,7 @@ try {
 Write-Host "==============================================================================="
 Write-Host "Script Landscape.ps1 completato con successo."
 Write-Host "==============================================================================="
+
 # Fine dello script
 # Assicurati di eseguire questo script con i privilegi necessari per evitare problemi di autorizzazione.
 # Puoi eseguire questo script in PowerShell con il comando:
@@ -229,5 +249,6 @@ Write-Host "====================================================================
 # Inoltre, assicurati di avere i permessi necessari per eseguire i comandi e accedere alle cartelle specificate.
 # Se hai bisogno di eseguire questo script con privilegi elevati, puoi farlo in PowerShell come amministratore.
 # Assicurati di avere installato Git, NuGet e Docker prima di eseguire questo script.
+
 
 
