@@ -617,7 +617,7 @@ $(document).ready(function () {
         _addSiteStatusChangedListener(updateSiteInfo);
         console.log(_vars);
         if (_vars) {
-            const initial_letter = (_vars.UserGivenName[0] ?? '') + (_vars.UserSurname[0] ?? '');
+            let initial_letter = (_vars.UserGivenName[0] ?? '') + (_vars.UserSurname[0] ?? '');
             if (initial_letter == '' && _vars.Username.length > 0)
                 initial_letter = _vars.Username[0].toUpperCase();
 
