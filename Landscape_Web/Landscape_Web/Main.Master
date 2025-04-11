@@ -191,6 +191,7 @@
     <%--RDD FullCalendar fork year view--%>
     <link rel="stylesheet" href="css/fullcalendar.css?v=<%=Application["Version"].ToString()%>" />
         <link rel="stylesheet" href="css/dashboard.css?v=<%=Application["Version"].ToString()%>" />
+            <link rel="stylesheet" href="css/accessControlImport.css?v=<%=Application["Version"].ToString()%>" />
 
     <%--<link rel="stylesheet" href="css/fullcalendar.print.css?v=<%=Application["Version"].ToString()%>" media="print"/>--%>
     <script type="text/javascript" src="js/moment-with-locales.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -343,23 +344,25 @@
                                 <li id="liUser" class="dropdown user user-menu" style="font-size: large !important;">
                                     <a href="#" id="userLink" class="dropdown-toggle" data-toggle="dropdown">
                                         <!--   <i id="iconUserName"  class="fa fa-user-circle-o"></i>   -->
-                                         <span class="user-icon user-info">
-                                             LM
+                                         <span id="initialUser" class="user-icon user-info">
+                                             
                                          </span>
                                         <span id="divUserName" class="hidden-xs" style="display:none;"></span>
                                     </a>
-                                    <ul id="ulLogout" class="dropdown-menu">
+                                    <ul id="ulLogout" class="dropdown-menu" style="inline-size: max-content;">
                                             <li id="liMenuLock" style="display: none; font-size: large !important;">
                                             <a href='' onclick="_lockApp()"><i class="fa fa-lock"></i><span>LOCK</span></a>
                                         </li>
                                             <li style="font-size: large !important;">
                                                     <span class="card-user-info">
-                                                        <span class="user-name-info">
-                                                    
-                                                        <!-- Dettagli utente -->
-                                                        <span>Luca Mipoko</span> 
-                                                            </span>
-                                                        <span>Amministratore</span> 
+                                                    <span class="user-name-info">
+                                                    <!-- Dettagli utente -->
+                                                        <span>Username: </span>
+                                                        <span id="userNameActual"></span> 
+                                                        
+                                                    </span>
+                                                        <span id="fullNameActual"></span> 
+                                                        <span  id="roleActual" style="font-weight: bold;"></span> 
 
                                                     </span>
   
@@ -369,8 +372,16 @@
                                                          {
                                                            
                                                              %>
-                                                             <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;">
-                                                                <span><%= t.TenantName%></span>
+                                                             <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;" >
+                                                                   <a href='#' onclick="changeTenant(<%= t.TenantID%>)"><i class="fa fa-exchange"></i><span><%= t.TenantName%> 
+                                                                       
+                                                                       <!-- Asterisco temporaneo ... -->
+                                                                       <%= currentTenant.TenantName == t.TenantName ? "*" : ""%> </span></a>
+                                                                                                    
+                                                                 
+                                                                 
+
+                                                             <!-- <span>< %= t.TenantName% ></span> -->   
                                                              </li>
                                                              <%
                                                          } %>

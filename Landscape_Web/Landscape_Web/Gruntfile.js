@@ -175,7 +175,8 @@
                         'css/leaflet/leaflet.css',
                         'css/leaflet/Leaflet.Coordinates-0.1.5.css',
                         'css/layout_paging.css',
-                        'css/dashboard.css'
+                        'css/dashboard.css',
+                        'css/accessControlImport.css'
 
                         //'css/fullcalendar.print.css'
 

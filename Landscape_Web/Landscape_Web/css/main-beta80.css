@@ -3060,6 +3060,7 @@ div.bootbox-body {
 .card-user-info {
     background: #2b517a;
     border-color: white;
+    display: grid;
 }
 .user-name-info {
     display: ruby;

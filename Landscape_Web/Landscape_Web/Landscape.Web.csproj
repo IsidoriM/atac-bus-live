@@ -250,6 +250,7 @@
     <Content Include="ConfigNotice.aspx" />
     <Content Include="ConfigNoticeGroup.aspx" />
     <Content Include="ConfigNoticeLevel.aspx" />
+    <Content Include="css\accessControlImport.css" />
     <Content Include="css\dashboard.css" />
     <Content Include="Dashboard.aspx" />
     <Content Include="ConfigNoticeState.aspx" />
@@ -420,7 +421,11 @@
     <Content Include="img\dashboard\site_white.png" />
     <Content Include="img\dashboard\users_4.png" />
     <Content Include="img\dashboard\ut_white.png" />
+    <Content Include="img\download_import.gif" />
+    <Content Include="img\download_import.png" />
     <Content Include="img\icon_disconnected.png" />
+    <Content Include="img\import_file.gif" />
+    <Content Include="img\import_file.png" />
     <Content Include="img\ko.png" />
     <Content Include="img\logo_enel.png" />
     <Content Include="img\ok.png" />

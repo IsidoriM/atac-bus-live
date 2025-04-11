@@ -241,6 +241,10 @@
     <LangGroup>
       <Name>ROLE</Name>
       <Labels>
+		  <LangLabel>
+			  <Name>SUPER_ADMIN</Name>
+			  <Text>Super Amministratore</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>ADMIN</Name>
           <Text>Amministratore</Text>
@@ -249,6 +253,10 @@
           <Name>OPERATOR</Name>
           <Text>Operatore</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ACS_OPERATOR</Name>
+			  <Text>Acs Operatore</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>READ_ONLY</Name>
           <Text>Sola lettura</Text>

@@ -46,14 +46,15 @@ var weekDayList = ['§§WEEK/DAY_0', '§§WEEK/DAY_1', '§§WEEK/DAY_2',
                     '§§WEEK/DAY_3', '§§WEEK/DAY_4', '§§WEEK/DAY_5',
                     '§§WEEK/DAY_6'];
 
-var roleList = ['§§ROLE/ADMIN', '§§ROLE/OPERATOR', '§§ROLE/READ_ONLY', '§§ROLE/SYSTEM', '§§ROLE/TECH'];
+var roleList = ['§§ROLE/SUPER_ADMIN','§§ROLE/ADMIN', '§§ROLE/OPERATOR', '§§ROLE/READ_ONLY', '§§ROLE/SYSTEM', '§§ROLE/TECH'];
 
-var roleList_color = [
-    { role: '§§ROLE/ADMIN', color: '#4285F4' },      // Blu
-    { role: '§§ROLE/OPERATOR', color: '#34A853' },  // Verde
-    { role: '§§ROLE/READ_ONLY', color: '#FBBC05' }, // Giallo
-    { role: '§§ROLE/SYSTEM', color: '#EA4335' },    // Rosso
-    { role: '§§ROLE/TECH', color: '#A142F4' }       // Viola
+var roleList_array = [
+    { id: 1, role: '§§ROLE/SUPER_ADMIN', color: '#a42318' },      // Rosso
+    { id: 2, role: '§§ROLE/ADMIN', color: '#0c54cc' },      // Blu
+    { id: 3, role: '§§ROLE/READ_ONLY', color: '#d19c01' }, // Giallo
+    { id: 4, role: '§§ROLE/SYSTEM', color: '#000000' },    // Rosso
+    { id: 5, role: '§§ROLE/TECH', color: '#A142F4' },       // Viola
+    { id: 6, role: '§§ROLE/ACS_OPERATOR', color: '#34A853' },  // Verde
 ];
 
 var adminRoleID                 = 1;
