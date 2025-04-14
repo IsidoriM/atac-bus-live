@@ -13,6 +13,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web.Http;
 
@@ -126,6 +127,38 @@ namespace Landscape.AccessControl.Controllers
             {
                 Log.WriteError("ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore generico");
+            }
+        }
+
+        [HttpGet, Route("LogAcsFileImportDownloadFile/{importId}")]
+        public HttpResponseMessage LogAcsFileImportDownloadFile(int importLogId)
+        {
+            try
+            {
+                var bll = new LogAcsFileImport_BLL();
+                var fileResult = bll.LogAcsFileImportDownloadFile(importLogId);
+                bll.CloseConnection();
+
+                if (fileResult == null || fileResult.FileData == null)
+                {
+                    return Request.CreateErrorResponse(HttpStatusCode.NotFound, "File non trovato.");
+                }
+
+                HttpResponseMessage response = new HttpResponseMessage(HttpStatusCode.OK);
+                response.Content = new ByteArrayContent(fileResult.FileData);
+                response.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
+                {
+                    FileName = fileResult.FileName
+                };
+                response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR LogAcsFileImportDownloadFile: " + ex.Message, "LogAcsFileImportDownloadFile", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
             }
         }
 
