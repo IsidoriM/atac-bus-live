@@ -421,6 +421,20 @@ namespace Landscape.AccessControl.Controllers
         {
             bool success = ParseFile(item.UserID, ref item, logBll, logImport.Id, out rows);
 
+            if (success && rows.Count == 0)
+            {
+                string errorMsg = "Il file non contiene righe da importare.";
+                item.ErrorMessage = errorMsg;
+                item.Status = (int)FileStatus.PARSED;
+                item.RowsToImport = 0;
+                item.RowsWithErrors = 0;
+                item.RowsErrors = new FileRowError[0];
+
+                // Log in tabella principale
+                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, errorMsg, 0, 0);
+                return false;
+            }
+
             logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
 
             if (!success)
