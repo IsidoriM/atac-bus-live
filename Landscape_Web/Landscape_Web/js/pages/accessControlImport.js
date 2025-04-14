@@ -1,10 +1,10 @@
 ﻿const msgType = { Message: 1, Completed: 2, Error: 3 };
 
 const type_IMPORT = [
-  //  { name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', img_style: 'width: 20%;' },
-    { name: 'CHIAVI-PERSONE', call: 'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
-  //  { name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;' },
-  //  { name: 'SITI', call: '', img: 'img/dashboard/site_white.png', img_style: 'width: 15%;' }
+    { status: '0', name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', img_style: 'width: 20%;' },
+    { status: '1', name: 'CHIAVI-PERSONE', call: 'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
+    { status: '0', name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;' },
+    { status: '0',  name: 'SITI', call: '', img: 'img/dashboard/site_white.png', img_style: 'width: 15%;' }
 ];
 
 var blockSelected = null;
@@ -128,7 +128,6 @@ function activeSelector() {
     });
 }
 
-activeSelector();
 
 
 /* Crea blocchi tipologie Import massivo */
@@ -167,7 +166,13 @@ function generateBlockImport() {
         // aggancio nel div
         group.appendChild(block);
         container.appendChild(group)
-        attachBlockEventListener(block);
+        if (type_IMPORT[j].status == '1')
+            attachBlockEventListener(block);
+        else {
+            block.style.opacity = '0.7';
+            block.style.cursor = 'no-drop'
+            
+        }
     }
 
 
