@@ -53,8 +53,8 @@
 			  <Text>TYPE</Text>
 		  </LangLabel>
 		  <LangLabel>
-			  <Name>PERSON</Name>
-			  <Text>PERSON</Text>
+			  <Name>USERS</Name>
+			  <Text>Users</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>FILE</Name>

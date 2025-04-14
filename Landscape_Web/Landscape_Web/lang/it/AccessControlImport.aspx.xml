@@ -52,8 +52,8 @@
 			  <Text>TIPOLOGIA</Text>
 		  </LangLabel>
 		  <LangLabel>
-			  <Name>PERSON</Name>
-			  <Text>PERSONA</Text>
+			  <Name>USERS</Name>
+			  <Text>UTENTI</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>FILE</Name>
