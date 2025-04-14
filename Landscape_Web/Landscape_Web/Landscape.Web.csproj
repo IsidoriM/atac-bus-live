@@ -404,6 +404,8 @@
     <Content Include="Gruntfile.js" />
     <Content Include="img\acs-import.png" />
     <Content Include="img\card-reader.png" />
+    <Content Include="img\chiave_categoria.png" />
+    <Content Include="img\chiave_persone.png" />
     <Content Include="img\dashboard\access_door.png" />
     <Content Include="img\dashboard\access_door_white.png" />
     <Content Include="img\dashboard\access_door_white4.png" />

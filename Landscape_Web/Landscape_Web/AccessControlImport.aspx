@@ -47,16 +47,65 @@
                 <br />
 
                 <div id="div-gif" style="display: flex; gap: 50px;">
-                    <a class="aAcsImp" href="Template_ACS_Import.xlsx">
-                        <img src="img/download_import.png" title="Scarica modello xls" class="image-import" />
 
-                        Scarica modello
-                    </a>
+                    
+
+<!-- 
+     <div class="circle-container">
+    
+<div class="circle-background">
+    <span class="circle-number">1</span>
+</div>
+<a class="aAcsImp" href="Template_ACS_Import.xlsx">
+    <img src="img/download_import.png" title="Scarica modello xls" class="image-import" />
+
+    Scarica modello
+</a>
+
+</div>
+ <div class="circle-container">
+      <div class="circle-background">
+        <span class="circle-number">2</span>
+    </div>
+     
+    <a class="aAcsImp">Carica dataset
+ <img src="img/import_file.png" title="Carica il file xls" class="image-import" />
+    </a>
+
+</div>
+    -->
+                  <div class="interactive-layout">
+                      <div style="display: inline-flex;">
+                           <!-- Cerchio opzione 1 -->
+                             <div class="circle-container">
+                                 <div class="circle-import active" data-id="action-import-1" data-label="Scarica modello">
+                                     1
+                                 </div>
+                                 <div class="connector-line"></div>
+                             </div>
+
+                             <!-- Cerchio opzione 2 -->
+                             <div class="circle-container">
+                                 <div class="circle-import" data-id="action-import-2" data-label="Carica dataset">
+                                     2
+                                 </div>
+                                  
+                             </div>
+
+                      </div>
+                   
+                    <!-- Contenuto dinamico centrale -->
+                    <div class="dynamic-content">
+                        <label class="dynamic-label">
+                            <a class="aAcsImp action-link" href="Template_UserBadgeImport.xlsx">
+                                <img src="img/download_import.png" alt="Scarica modello" class="dynamic-icon"/>
+                                    <span class="dynamic-span"> Scarica modello </span>
+                            </a>
+                        </label>
+                    </div>
+                </div>
 
 
-                        <a class="aAcsImp">Carica dataset
-                     <img src="img/import_file.png" title="Carica il file xls" class="image-import" />
-                        </a>
 
                 </div>
             </div>
@@ -65,41 +114,20 @@
             <div>
                 <div class="details-import">
                     <!-- Div per la tabella -->
-                    <div class="dataTable" style="width: 70%;">
-                        <table>
-                            <thead>
+                    <div  class="dataTable" style="width: 70%;">
+                        <table id="fix-tabel-import">
+                            <thead style="display: table;width: 100%;">
                                 <tr>
-                                    <th>§§TBL/RESULT </th>
-                                    <th>§§TBL/DATE </th>
-                                    <th>§§TBL/TYPE </th>
-                                    <th>§§TBL/PERSON </th>
-                                    <th>§§TBL/FILE </th>
+                                    <th style="width:15%">§§TBL/RESULT </th>
+                                    <th style="width:30%">§§TBL/DATE </th>
+                                    <th style="width:20%">§§TBL/TYPE </th>
+                                    <th style="width:20%">§§TBL/PERSON </th>
+                                    <th style="width:15%">§§TBL/FILE </th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id ="import-tbody-details" class="fixed-table" >
                                 <!-- Esempio di riga; questa sarà riempita dinamicamente -->
-                                <tr>
-                                    <td style="width: 10%">
-                                        <img src="img/dashboard/access_ok.png" alt="Icona Accessi Negati" class="image-tab-import" />
-                                    </td>
-                                    <td>13/02/2025</td>
-                                    <td>Chiavi persone</td>
-                                    <td>Mario Girolamo</td>
-                                    <td class="tdDownload">
-                                        <img src="img/download_import.png" title="Scarica modello inserito" class="image-import" /></td>
-                                </tr>
-                                <tr>
-                                    <td style="width: 10%">
-                                        <img src="img/dashboard/access_ko.png" alt="Icona Accessi Negati" class="image-tab-import" />
-                                    </td>
-                                    <td>13/02/2025</td>
-                                    <td>Chiavi persone</td>
-                                    <td>Anna Rossi</td>
-
-                                    <td class="tdDownload">
-                                        <img src="img/download_import.png" title="Scarica modello inserito" class="image-import" /></td>
-
-                                </tr>
+                            
                             </tbody>
                         </table>
                     </div>
