@@ -247,11 +247,8 @@ if (-not (Test-Path $releaseFolder)) {
     New-Item -Path $releaseFolder -ItemType Directory | Out-Null
 }
 
-# Percorso della cartella Beta80
-$beta80Folder = "C:\Beta80"
-
 # Percorso della cartella Landscape
-$landscapeFolder = Join-Path -Path $beta80Folder -ChildPath "Landscape"
+$landscapeFolder = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape"
 
 # Percorso della cartella Microservizi
 $microserviziFolder = Join-Path -Path $landscapeFolder -ChildPath "Microservizi"
@@ -264,13 +261,13 @@ if (Test-Path $tempPackageFolder) {
 New-Item -Path $tempPackageFolder -ItemType Directory | Out-Null
 
 # Copia lo script Landscape:Release.ps1
-Write-Host "Copia dello script Landscape:Release.ps1..."
-$releaseScriptPath = Join-Path -Path $landscapeFolder -ChildPath "Landscape:Release.ps1"
+Write-Host "Copia dello script Landscape_Release.ps1..."
+$releaseScriptPath = Join-Path -Path $landscapeFolder -ChildPath "Landscape_Release.ps1"
 if (Test-Path $releaseScriptPath) {
     Copy-Item -Path $releaseScriptPath -Destination $tempPackageFolder
 }
 else {
-    Write-Host "Errore: Landscape:Release.ps1 non trovato." -ForegroundColor Red
+    Write-Host "Errore: Landscape_Release.ps1 non trovato." -ForegroundColor Red
     exit 1
 }
 

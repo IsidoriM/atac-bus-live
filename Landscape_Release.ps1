@@ -298,7 +298,7 @@ try {
 }
 
 Write-Host "==============================================================================="
-Write-Host "Esecuzione di docker-compose up --build con isolamento Hyper-V nella directory Docker..."
+Write-Host "Esecuzione di docker-compose up --build nella directory Docker..."
 Write-Host "==============================================================================="
 
 # Percorso della cartella Docker
@@ -314,7 +314,7 @@ if (-not (Test-Path $dockerComposeFolder -PathType Container)) {
 try {
     Set-Location -Path $dockerComposeFolder
     docker-compose up --build
-    Write-Host "Comando docker-compose up --build eseguito con successo con isolamento Hyper-V."
+    Write-Host "Comando docker-compose up --build eseguito con successo."
 } catch {
     Write-Host "Errore durante l'esecuzione di docker-compose: $_" -ForegroundColor Red
     exit 1
