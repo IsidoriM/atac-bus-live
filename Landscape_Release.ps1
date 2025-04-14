@@ -1,8 +1,15 @@
 param (
-    [string]$username,
-    [string]$password
+    [string]$username
 )
 
+$password = Read-Host "Inserisci la password" -AsSecureString
+$baseDestinationFolder = "C:\Beta80\release"
+$possibleMsBuildPaths = @(
+            "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
+            "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
+            "${env:ProgramFiles}\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe",
+            "${env:ProgramFiles}\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe"
+        )
 $repositories = @{
     "http://172.18.0.144/Landscape/Landscape/_git/Landscape" = "Landscape"
 } 
@@ -10,8 +17,6 @@ $repositories = @{
 Write-Host "==============================================================================="
 Write-Host "Inizio dello script Landscape.ps1"
 Write-Host "==============================================================================="
-
-$baseDestinationFolder = "C:\Beta80\release"
 
 Write-Host "Creazione della cartella di destinazione se non esiste..."
 # Creazione della cartella di destinazione generale con privilegi elevati
@@ -27,7 +32,35 @@ if (-not (Test-Path $baseDestinationFolder -PathType Container)) {
 }
 
 Write-Host "==============================================================================="
-write-host "Inizio del download e della clonazione dei repository..."
+Write-Host "Verifica della presenza di MSBuild..."
+Write-Host "==============================================================================="
+
+# Verifica se MSBuild esiste nel percorso predefinito
+function Get-MSBuildPath {
+    # Cerca msbuild.exe nei percorsi registrati in PATH
+    $msbuildPath = Get-Command msbuild.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
+
+    if (-not $msbuildPath) {
+        foreach ($path in $possibleMsBuildPaths) {
+            if (Test-Path $path) {
+                $msbuildPath = $path
+                break
+            }
+        }
+    }
+
+    if ($msbuildPath) {
+        Write-Host "MSBuild trovato al percorso: $msbuildPath" -ForegroundColor Green
+        return $msbuildPath
+    } else {
+        Write-Host "MSBuild non trovato. Assicurati che sia installato." -ForegroundColor Red
+        return $null
+    }
+}
+$msbuildPath = Get-MSBuildPath
+
+Write-Host "==============================================================================="
+write-host "Download nuget..."
 Write-Host "==============================================================================="
 
 # Scarica nuget.exe se non esiste già
@@ -44,11 +77,54 @@ if (-not (Test-Path $nugetPath)) {
     }
 }
 
+Write-Host "==============================================================================="
+write-host "Download git..."
+Write-Host "==============================================================================="
+
+# Verifica se Git è già installato nel sistema
+$gitCommand = Get-Command git -ErrorAction SilentlyContinue
+if ($gitCommand) {
+    $systemGitPath = $gitCommand.Source
+    Write-Host "Git è già installato nel sistema: $systemGitPath"
+    $gitPath = $systemGitPath
+} else {
+    # Scarica Git se non esiste già
+    $gitPath = Join-Path -Path $baseDestinationFolder -ChildPath "PortableGit\bin\git.exe"
+    if (-not (Test-Path $gitPath)) {
+        Write-Host "Scaricamento di Git in $baseDestinationFolder..."
+        try {
+            $gitZipPath = Join-Path -Path $baseDestinationFolder -ChildPath "PortableGit-2.49.0-64-bit.7z.exe"
+            Invoke-WebRequest -Uri "https://github.com/git-for-windows/git/releases/download/v2.49.0.windows.1/PortableGit-2.49.0-64-bit.7z.exe" -OutFile $gitZipPath
+            Write-Host "Git scaricato con successo in $gitZipPath. Estrazione in corso..."
+            
+            # Percorso di estrazione
+            $gitExtractPath = Join-Path -Path $baseDestinationFolder -ChildPath "git"
+
+            # Esegui l'estrazione utilizzando il file autoestraente con /VERYSILENT
+            Start-Process -FilePath $gitZipPath -ArgumentList "/VERYSILENT", "/DIR=$gitExtractPath" -Wait
+            Write-Host "Git estratto con successo in $gitExtractPath."
+        }
+        catch {
+            Write-Host "Errore durante il download o l'estrazione di Git: $_" -ForegroundColor Red
+            exit 1
+        }
+    }
+}
+
+Write-Host "==============================================================================="
+write-host "Clonazione dei repository..."
+Write-Host "==============================================================================="
+
 Write-Host "Inizio clonazione dei repository..."
 # Funzione per mostrare lo stato di avanzamento
 function Show-Progress($message, $current, $total) {
     Write-Host "$message [$current / $total]"
 }
+
+# Converti la password in una stringa in chiaro
+$plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+    [Runtime.InteropServices.Marshal]::SecureStringToBSTR($password)
+)
 
 # Itera attraverso gli URL dei repository e clonali nelle cartelle corrispondenti
 foreach ($repositoryUrl in $repositories.Keys) {
@@ -57,8 +133,8 @@ foreach ($repositoryUrl in $repositories.Keys) {
     Show-Progress "Clonazione di ${repositoryUrl}" ($repositories.Keys.IndexOf($repositoryUrl) + 1) $repositories.Count
 
     try {
-        $authUrl = $repositoryUrl -replace "^(http[s]?://)", "`$1${username}:${password}@"
-        git clone $authUrl $destinationFolder -b Release
+        $authUrl = $repositoryUrl -replace "^(http[s]?://)", "`$1${username}:${plainPassword}@"
+        & $gitPath clone $authUrl $destinationFolder -b Release
         Write-Host "Clonazione completata: $destinationFolder"
     }
     catch {
@@ -74,6 +150,12 @@ Write-Host "====================================================================
 
 # Percorso del file .env
 $envFilePath = Join-Path -Path $baseDestinationFolder -ChildPath "\Landscape\Microservizi\AccessControl\.env"
+
+# Verifica l'esistenza del file .env
+if (-not (Test-Path -Path $envFilePath)) {
+    Write-Host "Errore: Il file .env non esiste al percorso $envFilePath." -ForegroundColor Red
+    exit 1
+}
 
 # Leggi il contenuto del file .env
 $envFileContent = Get-Content -Path $envFilePath
@@ -141,14 +223,8 @@ try {
 }
 
 Write-Host "Esecuzione della build per la solution..."
-$msbuildPath = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe"
-
-if (-not (Test-Path $msbuildPath)) {
-    Write-Host "Errore: MSBuild non trovato al percorso $msbuildPath" -ForegroundColor Red
-    exit 1
-}
-
 try {
+    # Usa il percorso di MSBuild determinato (scaricato o predefinito)
     & $msbuildPath $solutionFile.FullName /p:Configuration=Release /p:Platform="Any CPU"
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Errore durante la build della solution: $($solutionFile.FullName)" -ForegroundColor Red
@@ -165,6 +241,13 @@ $microserviziSubfolders = Get-ChildItem -Path $microserviziFolder -Directory
 
 foreach ($subfolder in $microserviziSubfolders) {
     $publishProfilePath = Join-Path -Path $subfolder.FullName -ChildPath "Properties\PublishProfiles\FolderProfile.pubxml"
+    $appPublishPath = Join-Path -Path $subfolder.FullName -ChildPath "bin\app.publish"
+
+    # Salta il deploy se la cartella app.publish esiste già
+    if (Test-Path $appPublishPath) {
+        Write-Host "La cartella app.publish esiste già per $($subfolder.Name). Skipping deploy..." -ForegroundColor Yellow
+        continue
+    }
 
     if (-not (Test-Path $publishProfilePath)) {
         Write-Host "Nessun file FolderProfile.pubxml trovato in $($subfolder.FullName). Skipping..." -ForegroundColor Yellow
@@ -215,7 +298,7 @@ try {
 }
 
 Write-Host "==============================================================================="
-Write-Host "Esecuzione di docker-compose up --build nella directory Docker..."
+Write-Host "Esecuzione di docker-compose up --build con isolamento Hyper-V nella directory Docker..."
 Write-Host "==============================================================================="
 
 # Percorso della cartella Docker
@@ -231,7 +314,7 @@ if (-not (Test-Path $dockerComposeFolder -PathType Container)) {
 try {
     Set-Location -Path $dockerComposeFolder
     docker-compose up --build
-    Write-Host "Comando docker-compose up --build eseguito con successo."
+    Write-Host "Comando docker-compose up --build eseguito con successo con isolamento Hyper-V."
 } catch {
     Write-Host "Errore durante l'esecuzione di docker-compose: $_" -ForegroundColor Red
     exit 1
@@ -244,11 +327,12 @@ Write-Host "====================================================================
 # Fine dello script
 # Assicurati di eseguire questo script con i privilegi necessari per evitare problemi di autorizzazione.
 # Puoi eseguire questo script in PowerShell con il comando:
-# .\Landscape.ps1 -username "tuo_username" -password "tuo_password"
-# Assicurati di sostituire "tuo_username" e "tuo_password" con le credenziali corrette.
+# .\Landscape.ps1 -username "tuo_username"
+# Assicurati di sostituire "tuo_username" con le credenziali corrette.
 # Inoltre, assicurati di avere i permessi necessari per eseguire i comandi e accedere alle cartelle specificate.
 # Se hai bisogno di eseguire questo script con privilegi elevati, puoi farlo in PowerShell come amministratore.
 # Assicurati di avere installato Git, NuGet e Docker prima di eseguire questo script.
+
 
 
 

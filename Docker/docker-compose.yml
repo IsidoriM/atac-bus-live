@@ -6,6 +6,7 @@ services:
       dockerfile: ../AccessControl/Dockerfile
     ports:
       - "5002:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
 
@@ -15,6 +16,7 @@ services:
       dockerfile: ../AlarmNotifications/Dockerfile
     ports:
       - "5008:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
   
@@ -24,6 +26,7 @@ services:
       dockerfile: ../Automation/Dockerfile
     ports:
       - "5003:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
 
@@ -33,6 +36,7 @@ services:
       dockerfile: ../ConfiguringAttributes/Dockerfile
     ports:
       - "5004:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
 
@@ -42,6 +46,7 @@ services:
       dockerfile: ../CurrentDeviceStatus/Dockerfile
     ports:
       - "5009:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
 
@@ -51,6 +56,7 @@ services:
       dockerfile: ../DeviceConfiguration/Dockerfile
     ports:
       - "5005:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       
@@ -60,6 +66,7 @@ services:
       dockerfile: ../HistoricalDevicesData/Dockerfile
     ports:
       - "5006:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       
@@ -69,6 +76,7 @@ services:
       dockerfile: ../ProcessService/Dockerfile
     ports:
       - "5012:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       
@@ -78,6 +86,7 @@ services:
       dockerfile: ../Site/Dockerfile
     ports:
       - "5010:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       
@@ -87,6 +96,7 @@ services:
       dockerfile: ../Streaming/Dockerfile
     ports:
       - "5011:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       
@@ -96,5 +106,6 @@ services:
       dockerfile: ../TicketManagement/Dockerfile
     ports:
       - "5007:80"
+    isolation: hyperv
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
