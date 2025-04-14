@@ -16,6 +16,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.Http.Results;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -130,13 +131,14 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
-        [HttpGet, Route("LogAcsFileImportDownloadFile/{importId}")]
+        [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
         public HttpResponseMessage LogAcsFileImportDownloadFile(int importLogId)
         {
             try
             {
+                LogAcsFileImportDownloadFile fileResult;
                 var bll = new LogAcsFileImport_BLL();
-                var fileResult = bll.LogAcsFileImportDownloadFile(importLogId);
+                fileResult = bll.LogAcsFileImportDownloadFile(importLogId);
                 bll.CloseConnection();
 
                 if (fileResult == null || fileResult.FileData == null)
@@ -144,16 +146,16 @@ namespace Landscape.AccessControl.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.NotFound, "File non trovato.");
                 }
 
-                HttpResponseMessage response = new HttpResponseMessage(HttpStatusCode.OK);
-                response.Content = new ByteArrayContent(fileResult.FileData);
-                response.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
-                {
-                    FileName = fileResult.FileName
-                };
-                response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                //HttpResponseMessage response = new HttpResponseMessage(HttpStatusCode.OK);
+                //response.Content = new ByteArrayContent(fileResult.FileData);
+                //response.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
+                //{
+                //    FileName = fileResult.FileName
+                //};
+                //response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
-
-                return response;
+                return Request.CreateResponse(HttpStatusCode.OK, fileResult);
+                //return response;
             }
             catch (Exception ex)
             {
