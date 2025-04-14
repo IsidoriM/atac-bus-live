@@ -1,108 +1,24 @@
 ﻿const msgType = { Message: 1, Completed: 2, Error: 3 };
 
-const type_IMPORT = ['CHIAVI-CATEGORIE', 'CHIAVI-PERSONE', 'PERSONE', 'SITI'];
+const type_IMPORT = [
+    { status: '0', name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', img_style: 'width: 20%;' },
+    { status: '1', name: 'CHIAVI-PERSONE', call: 'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
+    { status: '0', name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;' },
+    { status: '0',  name: 'SITI', call: '', img: 'img/dashboard/site_white.png', img_style: 'width: 15%;' }
+];
 
 var blockSelected = null;
 var importDialog;
 var lastRequestID;
 var lastSelectedFileName;
 var lastSelectedFileData = [];
-
-// esito (Ko/Ok) - data azione -  tipologia - persona (nome-cognome) - message (ID-messaggio) - File (ID-File)
-const listaAzioni = [
-    {
-        esito: "Ok",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Mario Girolamo",
-        message: "Import andato bene"
-    },
-    {
-        esito: "Ko",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Anna Rossi",
-        message: {
-            "1": "Codice fiscale errato",
-            "2": "Dati mancanti nella colonna Nome"
-        }
-    },
-    {
-        esito: "Ok",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Luca Bianchi",
-        message: "Import andato bene"
-    },
-    {
-        esito: "Ko",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Sara Verdi",
-        message: {
-            "3": "Errore nel formato della data",
-            "4": "Chiave duplicata"
-        }
-    },
-    {
-        esito: "Ok",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Claudio Neri",
-        message: "Import andato bene"
-    },
-    {
-        esito: "Ko",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Giulia Ferri",
-        message: {
-            "5": "Errore di connessione",
-            "6": "Dati non validi"
-        }
-    },
-    {
-        esito: "Ok",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Marco De Luca",
-        message: "Import andato bene"
-    },
-    {
-        esito: "Ko",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Federica Morelli",
-        message: {
-            "7": "Nome troppo lungo",
-            "8": "Codice fiscale duplicato"
-        }
-    },
-    {
-        esito: "Ok",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Roberto Parisi",
-        message: "Import andato bene"
-    },
-    {
-        esito: "Ko",
-        dataAzione: "13/02/2025",
-        tipologia: "Chiavi persone",
-        persona: "Alessandra Monti",
-        message: {
-            "9": "Errore nella chiave primaria",
-            "10": "Valore mancante nella colonna Cognome"
-        }
-    }
-];
-
-
+ 
 
 
 /*  INIT PAGE */
 function initAccessControlImport() {
-    debugger;
+
+    activeSelector();
     activeTooltip()
     generateBlockImport();
 
@@ -116,6 +32,102 @@ function activeTooltip() {
         placement: 'top' // Fissa la posizione del tooltip
     });
 }
+
+let isAnimating = false; // Flag per impedire animazioni multiple
+
+function activeSelector() {
+    const line = document.querySelector(".connector-line");
+    const circles = document.querySelectorAll(".circle-import");
+
+    circles.forEach(circle => {
+        circle.addEventListener("click", () => {
+            if (isAnimating) return; // Blocca ulteriori clic durante l'animazione
+            isAnimating = true;
+
+            const dynamicContent = document.querySelector(".dynamic-content");
+            const actionLink = dynamicContent.querySelector(".action-link");
+            const dynamicIcon = dynamicContent.querySelector(".dynamic-icon");
+            const dynamicSpan = dynamicContent.querySelector(".dynamic-span");
+            const dynamicLabel = dynamicContent.querySelector('.dynamic-label');
+
+            // create file input
+            const input_file = document.createElement("input");
+            input_file.type = 'file';
+            input_file.id = 'files';
+            input_file.accept = '.xlsx';
+            input_file.style.display = 'none'
+
+
+            // Disabilita temporaneamente tutti i cerchi
+            circles.forEach(c => c.classList.add("disable-pointer"));
+
+            // Rimuovi lo stato "active" da tutti i cerchi
+            circles.forEach(opt => {
+                opt.classList.remove("active");
+                opt.style.opacity = "0.5"; 
+            });
+
+            // Aggiungi lo stato "active" e ripristina opacità al cerchio cliccato
+            circle.classList.add("active");
+            circle.style.opacity = "1";
+
+            // Determina la direzione del flusso
+            const id = circle.getAttribute("data-id");
+            const previousActive = line.dataset.active || "action-import-1"; // Default partendo dall'1
+
+            // Gestione della direzione
+            if (id === "action-import-1" && previousActive === "action-import-2") {
+                line.classList.remove("flowing-to-2");
+                line.classList.add("flowing-to-1");
+            } else if (id === "action-import-2" && previousActive === "action-import-1") {
+                line.classList.remove("flowing-to-1");
+                line.classList.add("flowing-to-2");
+            }
+
+            line.dataset.active = id; // Aggiorna il punto attivo nella linea
+
+            // Aggiorna il contenuto dinamico centrale
+         
+            const jk = document.getElementById('files');
+            if (jk)
+                actionLink.removeChild(jk);
+            if (id === "action-import-1") {
+
+               
+
+                actionLink.href = "Template_UserBadgeImport.xlsx";
+                dynamicIcon.src = "img/download_import.png";
+                dynamicIcon.alt = "Scarica modello";
+
+                dynamicLabel.setAttribute('for', '')
+                dynamicSpan.textContent = "Scarica modello";
+            } else if (id === "action-import-2") {
+                debugger;
+                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+               
+                actionLink.appendChild(input_file);
+
+                actionLink.removeAttribute('href')
+                dynamicIcon.src = "img/import_file.png";
+                dynamicIcon.alt = "Carica dataset";
+
+                dynamicLabel.setAttribute('for', 'files')
+                dynamicSpan.textContent = "Carica dataset";
+            }
+
+            // Rimuove la classe "flowing" e ripristina interazioni
+            setTimeout(() => {
+                line.classList.remove("flowing-to-1");
+                line.classList.remove("flowing-to-2");
+                isAnimating = false; // Permette nuove animazioni
+
+                // Riabilita tutti i cerchi
+                circles.forEach(c => c.classList.remove("disable-pointer"));
+            }, 500); // Tempo della transizione
+        });
+    });
+}
+
 
 
 /* Crea blocchi tipologie Import massivo */
@@ -133,20 +145,34 @@ function generateBlockImport() {
         // Blocco
         const block = document.createElement("div");
         block.classList.add("block-container-import");
-        block.setAttribute("data-id", `${type_IMPORT[j]}-${j}`);
+        block.setAttribute("data-id", `${type_IMPORT[j].name}_${j}`);
 
         // Titolo
         const title = document.createElement("div");
         title.classList.add("block-title-import");
-        title.textContent = type_IMPORT[j];
+        title.textContent = type_IMPORT[j].name;
+
+        // Crea l'immagine
+        const img = document.createElement("img");
+        img.src = type_IMPORT[j].img;
+        img.id = 'img_' + j + '_' + type_IMPORT[j].name;
+        img.style = type_IMPORT[j].img_style;
+
 
         block.classList.add("block-area-import");
         block.appendChild(title);  
+        block.appendChild(img);  
 
         // aggancio nel div
         group.appendChild(block);
         container.appendChild(group)
-        attachBlockEventListener(block);
+        if (type_IMPORT[j].status == '1')
+            attachBlockEventListener(block);
+        else {
+            block.style.opacity = '0.7';
+            block.style.cursor = 'no-drop'
+            
+        }
     }
 
 
@@ -191,7 +217,7 @@ function attachBlockEventListener(block) {
         }
 
 
-
+        getLogImport("")
 
 
         /*  GESTIRE ricarica tab LOG */
@@ -261,7 +287,7 @@ function showImportDialog() {
         <div style="text-align:center;max-height: 600px;overflow: auto;">
             <img id="imgCompleted" src="img/ok.png" style="display:none;width:40px;" />
             <img id="imgFailed" src="img/ko.png" style="display:none;width:40px;" />
-            <div id="divImport" style="margin-top: 10px;"></div>'
+            <div id="divImport" style="margin-top: 10px;"></div>
             <table id="tblFileErrors" class="dataTable" style="width:100%;display:none;margin-top:20px;">
              
                                 <div id="loading" style="display:none; width:100%; height:100%">
@@ -323,6 +349,192 @@ function sendFile(fileName, data) {
         } else {
             importMsg("§§MSG/SUCCESS", msgType.Completed);
         }
+    });
+}
+
+function getLogImport() {
+
+    if (blockSelected != null) {
+ 
+        let name_id = blockSelected.getAttribute("data-id").split('_')[0];
+        let obj = type_IMPORT.filter(x => x.name == name_id)[0];
+        const body = document.getElementById('import-tbody-details');
+
+        while (body.firstChild) {
+            body.removeChild(body.firstChild); // Rimuove ogni elemento figlio
+        }
+
+        if (obj && obj.call != '') {
+            _api("getList", obj.call, "LogAcsFileImportGet", obj.call, function (result) {
+                console.log("Risposta ricevuta:", result);
+
+                const body = document.getElementById('import-tbody-details');
+
+                while (body.firstChild) {
+                    body.removeChild(body.firstChild); // Rimuove ogni elemento figlio
+                }
+                for (let i = 0; i < result.length; i++) {
+
+                    // Crea la riga (<tr>)
+                    const tr = document.createElement("tr");
+
+                    // Immagine (<td>)
+                    const tdImage = document.createElement("td");
+                    const img = document.createElement("img");
+                    img.src = result[i].ImportStatus === "COMPLETED" ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+                    img.alt = result[i].ImportStatus === "COMPLETED" ? "Icona Accessi Ok" : "Icona Accessi Negati";
+                    img.classList.add("image-tab-import");
+                    tdImage.appendChild(img);
+
+                    // datetime (<td>)
+                    const tdDate = document.createElement("td");
+                    const date = new Date(result[i].DateLog);
+                    const formattedDate = `${date.toLocaleDateString()}`;
+                    const formattedTime = `${date.toLocaleTimeString()}`;
+                    tdDate.innerHTML = `${formattedDate} <span style="font-size: smaller; display: block;">${formattedTime}</span>`;
+
+                    // type (<td>)
+                    const tdType = document.createElement("td");
+                    tdType.textContent = obj.name;
+
+                    // name (<td>)
+                    const tdFullName = document.createElement("td");
+                    tdFullName.textContent = result[i].FullName;
+
+                    // download file (<td>)
+                    
+                    const tdDownload = document.createElement("td");
+                    tdDownload.classList.add("tdDownload");
+                    const imgDownload = document.createElement("img");
+                    imgDownload.src = "img/download_import.png";
+                    imgDownload.title = "Scarica modello inserito";
+                    imgDownload.classList.add("image-import");
+                    imgDownload.setAttribute("data-id", `idFileImport-${result[i].Id}`);
+                    tdDownload.appendChild(imgDownload);
+
+                    // Aggiungi le colonne alla riga
+                    tr.appendChild(tdImage);
+                    tr.appendChild(tdDate);
+                    tr.appendChild(tdType);
+                    tr.appendChild(tdFullName);
+                    tr.appendChild(tdDownload);
+
+                    tr.onclick = function () {
+                        getDetailsImport(result[i].Id); // La funzione viene chiamata solo al click
+                    };                    // Aggiungi la riga al tbody
+                    body.appendChild(tr);
+
+                }
+
+                syncTableColumnWidths()
+                adjustTableHeadAlignment()
+                showGifAnimate() 
+            });
+        }
+    }
+      
+}
+async function getDetailsImport(id) {
+    console.log(id);
+    await _api("getList", "AcsUserBadgeImport", "LogAcsFileImportDetailGet", id, function (result) {
+        console.log(result);
+        renderImportDetails(result, '.graph-site-list');
+    });
+}
+
+function renderImportDetails(importData, listSelector) {
+    try {
+        const listElement = document.querySelector(listSelector); // Seleziona la lista tramite il selettore
+        if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
+
+        // Pulisce la lista prima di aggiungere i dati
+        listElement.innerHTML = '';
+
+        // Itera sui dati per creare gli elementi della lista
+        importData.forEach(item => {
+            // Crea un elemento <li> per ciascuna riga
+            const listItem = document.createElement('li');
+            listItem.classList.add('li-import-details');
+            listItem.style.justifyContent = 'center';
+
+
+            // Aggiungi il contenuto della riga con dettagli
+            const rowDetails = document.createElement('span');
+            rowDetails.classList.add('span-import-details');
+            let message_err = item.RowErrMessage.length > 0 ?
+                `<br />` +
+                `<span class="import-details-message">  ${item.RowErrMessage}</span> ` :
+                `<span class="import-details-message">  ${item.RowErrMessage}</span> `;
+
+            rowDetails.innerHTML = ` 
+                <strong class="strong-import-title">${item.RowIndex}: </strong>` +
+                message_err +
+                `<br />` +
+                `<span class="import-details-data"> - ${item.OriginalData}</span>`
+            ;
+
+            // Aggiungi il pulsante di associazione dinamico
+            const actionButton = document.createElement('button');
+            actionButton.classList.add('btn-import-action');
+            actionButton.textContent = "Dettagli";
+            actionButton.setAttribute("data-id", `idFileImport-${item.Id}`);
+            actionButton.onclick = () => {
+                console.log(`Dettagli cliccati per ID: ${item.Id}`);
+                // Puoi gestire ulteriori azioni qui
+            };
+
+            // Componi l'elemento della lista
+            listItem.appendChild(rowDetails); // Aggiungi i dettagli della riga
+            //listItem.appendChild(actionButton); // Aggiungi il pulsante azione
+
+            // Aggiungi l'elemento <li> alla lista
+            listElement.appendChild(listItem);
+        });
+
+        console.log("Lista popolata con successo!");
+    } catch (error) {
+        console.error("Errore durante il rendering della lista:", error);
+        alert("Si è verificato un problema durante il caricamento della lista. Controlla la console per maggiori dettagli.");
+    }
+}
+
+function adjustTableHeadAlignment() {
+    const table = document.querySelector("#fix-tabel-import");
+    const thead = table.querySelector("thead");
+    const tbody = table.querySelector("tbody");
+
+    // Calcola la larghezza della scrollbar
+    const scrollbarWidth = tbody.clientWidth * 100 / tbody.offsetWidth;
+    debugger;
+    // Applica margine o padding al thead per compensare la scrollbar
+    if (scrollbarWidth > 0) {
+        thead.style.width = `${scrollbarWidth}%`;
+    } else {
+        thead.style.width = '100%'
+    }
+}
+
+function syncTableColumnWidths() {
+    // Seleziona le celle del thead
+    const table = document.querySelector("#fix-tabel-import");
+    const thead = table.querySelector("thead");
+    const tbody = table.querySelector("tbody");
+
+    // Ottieni larghezze delle colonne del thead
+    const headerCells = thead.querySelectorAll("th");
+    const bodyRows = tbody.querySelectorAll("tr");
+
+    debugger;
+    // Applica larghezze corrispondenti ai td nel tbody
+    bodyRows.forEach(row => {
+        const bodyCells = row.querySelectorAll("td");
+        headerCells.forEach((headerCell, index) => {
+
+            // Applica larghezza della cella del thead alla cella corrispondente nel tbody
+            if (bodyCells[index]) {
+                bodyCells[index].style.width = `${headerCell.offsetWidth}px`;
+            }
+        });
     });
 }
 

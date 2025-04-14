@@ -24,7 +24,7 @@
     <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none;" data-bind="visible: true">
 
         <tr style="text-align: center">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100%;">§§TBL/TITLE</td>
         </tr>
 
         <tr style="text-align: center">
