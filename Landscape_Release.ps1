@@ -11,6 +11,8 @@ $encodedPassword = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetByt
     ))
 $baseDestinationFolder = "C:\Beta80\release"
 $microserviziFolder = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape\Microservizi"
+$nugetPath = Join-Path -Path $baseDestinationFolder -ChildPath "nuget.exe"
+$envFilePath = Join-Path -Path $microserviziFolder -ChildPath "AccessControl\.env"
 $possibleMsBuildPaths = @(
     "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
     "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
@@ -101,7 +103,6 @@ if ($modalitaNoGit -eq $false) {
     Write-Host "==============================================================================="
 
     # Scarica nuget.exe se non esiste già
-    $nugetPath = Join-Path -Path $baseDestinationFolder -ChildPath "nuget.exe"
     if (-not (Test-Path $nugetPath)) {
         Write-Host "Scaricamento di nuget.exe in $nugetPath..."
         try {
@@ -179,14 +180,114 @@ if ($modalitaNoGit -eq $false) {
     }
 
     Write-Host "Tutte le operazioni di clonazione dei repository sono state completate."
+
+    
+    Write-Host "==============================================================================="
+    Write-Host "Ripristino della solution nella cartella Microservizi..."
+    Write-Host "==============================================================================="
+
+    Write-Host "Percorso della cartella Microservizi: $microserviziFolder"
+    if (-not (Test-Path $microserviziFolder -PathType Container)) {
+        Write-Host "Errore: la cartella Microservizi non esiste." -ForegroundColor Red
+        exit 1
+    }
+    $solutionFile = Get-ChildItem -Path $microserviziFolder -Recurse -Filter "*.sln" | Select-Object -First 1
+
+    if ($null -eq $solutionFile) {
+        Write-Host "Avviso: Nessun file .sln trovato nella cartella Microservizi. Passaggio saltato." -ForegroundColor Yellow
+    }
+    else {
+        Write-Host "Trovato il file solution: $($solutionFile.FullName)"
+        
+        # Verifica che il percorso di nuget.exe sia valido
+        if (-not (Test-Path $nugetPath)) {
+            Write-Host "Errore: nuget.exe non trovato al percorso $nugetPath." -ForegroundColor Red
+            exit 1
+        }
+
+        try {
+            Write-Host "Ripristino dei pacchetti NuGet per la solution..."
+            & $nugetPath restore $solutionFile.FullName
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "Errore durante il ripristino dei pacchetti NuGet per la solution." -ForegroundColor Red
+                exit 1
+            }
+            Write-Host "Ripristino completato con successo per la solution."
+        }
+        catch {
+            Write-Host "Errore durante il ripristino della solution: $_" -ForegroundColor Red
+            exit 1
+        }
+
+        # Verifica che il percorso di MSBuild sia valido
+        if (-not (Test-Path $msbuildPath)) {
+            Write-Host "Errore: MSBuild non trovato al percorso $msbuildPath." -ForegroundColor Red
+            exit 1
+        }
+
+        Write-Host "Esecuzione della build per la solution..."
+        try {
+            & $msbuildPath $solutionFile.FullName /p:Configuration=Release /p:Platform="Any CPU"
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "Errore durante la build della solution: $($solutionFile.FullName)" -ForegroundColor Red
+                exit 1
+            }
+            Write-Host "Build completata con successo per la solution: $($solutionFile.FullName)"
+        }
+        catch {
+            Write-Host "Errore durante la build della solution: $_" -ForegroundColor Red
+            exit 1
+        }
+
+        Write-Host "Inizio del deploy per ogni sottocartella di Microservizi..."
+        $microserviziSubfolders = Get-ChildItem -Path $microserviziFolder -Directory
+
+        foreach ($subfolder in $microserviziSubfolders) {
+            $publishProfilePath = Join-Path -Path $subfolder.FullName -ChildPath "Properties\PublishProfiles\FolderProfile.pubxml"
+            $appPublishPath = Join-Path -Path $subfolder.FullName -ChildPath "bin\app.publish"
+
+            # Salta il deploy se la cartella app.publish esiste già
+            if (Test-Path $appPublishPath) {
+                Write-Host "La cartella app.publish esiste già per $($subfolder.Name). Skipping deploy..." -ForegroundColor Yellow
+                continue
+            }
+
+            if (-not (Test-Path $publishProfilePath)) {
+                Write-Host "Nessun file FolderProfile.pubxml trovato in $($subfolder.FullName). Skipping..." -ForegroundColor Yellow
+                continue
+            }
+
+            Write-Host "Trovato il file FolderProfile.pubxml in $($subfolder.FullName). Esecuzione del deploy..."
+            try {
+                & $msbuildPath $solutionFile.FullName `
+                    /p:DeployOnBuild=true `
+                    /p:PublishProfile=$publishProfilePath `
+                    /p:Configuration=Release `
+                    /p:Platform="Any CPU" `
+                    /p:VisualStudioVersion=16.0 `
+                    /p:AllowUntrustedCertificate=true `
+                    /p:UseWPP_CopyWebApplication=true `
+                    /p:PipelineDependsOnBuild=false
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host "Errore durante il deploy per $($subfolder.FullName)." -ForegroundColor Red
+                    exit 1
+                }
+                Write-Host "Deploy completato con successo per $($subfolder.FullName)."
+            }
+            catch {
+                Write-Host "Errore durante il deploy per $($subfolder.FullName): $_" -ForegroundColor Red
+                exit 1
+            }
+        }
+
+        Write-Host "Deploy completato per tutte le sottocartelle di Microservizi."
+        
+    }
 }
 
 Write-Host "==============================================================================="
 Write-Host "Impostazione delle variabili d'ambiente da .env..."
 Write-Host "==============================================================================="
-
-# Percorso del file .env
-$envFilePath = Join-Path -Path $baseDestinationFolder -ChildPath "\Landscape\Microservizi\AccessControl\.env"
 
 # Verifica l'esistenza del file .env
 if (-not (Test-Path -Path $envFilePath)) {
@@ -229,97 +330,6 @@ else {
 }
 
 Write-Host "==============================================================================="
-Write-Host "Ripristino della solution nella cartella Microservizi..."
-Write-Host "==============================================================================="
-
-Write-Host "Percorso della cartella Microservizi: $microserviziFolder"
-if (-not (Test-Path $microserviziFolder -PathType Container)) {
-    Write-Host "Errore: la cartella Microservizi non esiste." -ForegroundColor Red
-    exit 1
-}
-$solutionFile = Get-ChildItem -Path $microserviziFolder -Recurse -Filter "*.sln" | Select-Object -First 1
-
-if ($null -eq $solutionFile) {
-    Write-Host "Avviso: Nessun file .sln trovato nella cartella Microservizi. Passaggio saltato." -ForegroundColor Yellow
-}
-else {
-    
-    Write-Host "Trovato il file solution: $($solutionFile.FullName)"
-    try {
-        Write-Host "Ripristino dei pacchetti NuGet per la solution..."
-        & $nugetPath restore $solutionFile.FullName
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "Errore durante il ripristino dei pacchetti NuGet per la solution." -ForegroundColor Red
-            exit 1
-        }
-        Write-Host "Ripristino completato con successo per la solution."
-    }
-    catch {
-        Write-Host "Errore durante il ripristino della solution: $_" -ForegroundColor Red
-        exit 1
-    }
-
-    Write-Host "Esecuzione della build per la solution..."
-    try {
-        # Usa il percorso di MSBuild determinato (scaricato o predefinito)
-        & $msbuildPath $solutionFile.FullName /p:Configuration=Release /p:Platform="Any CPU"
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "Errore durante la build della solution: $($solutionFile.FullName)" -ForegroundColor Red
-            exit 1
-        }
-        Write-Host "Build completata con successo per la solution: $($solutionFile.FullName)"
-    }
-    catch {
-        Write-Host "Errore durante la build della solution: $_" -ForegroundColor Red
-        exit 1
-    }
-
-    Write-Host "Inizio del deploy per ogni sottocartella di Microservizi..."
-    $microserviziSubfolders = Get-ChildItem -Path $microserviziFolder -Directory
-
-    foreach ($subfolder in $microserviziSubfolders) {
-        $publishProfilePath = Join-Path -Path $subfolder.FullName -ChildPath "Properties\PublishProfiles\FolderProfile.pubxml"
-        $appPublishPath = Join-Path -Path $subfolder.FullName -ChildPath "bin\app.publish"
-
-        # Salta il deploy se la cartella app.publish esiste già
-        if (Test-Path $appPublishPath) {
-            Write-Host "La cartella app.publish esiste già per $($subfolder.Name). Skipping deploy..." -ForegroundColor Yellow
-            continue
-        }
-
-        if (-not (Test-Path $publishProfilePath)) {
-            Write-Host "Nessun file FolderProfile.pubxml trovato in $($subfolder.FullName). Skipping..." -ForegroundColor Yellow
-            continue
-        }
-
-        Write-Host "Trovato il file FolderProfile.pubxml in $($subfolder.FullName). Esecuzione del deploy..."
-        try {
-            & $msbuildPath $solutionFile.FullName `
-                /p:DeployOnBuild=true `
-                /p:PublishProfile=$publishProfilePath `
-                /p:Configuration=Release `
-                /p:Platform="Any CPU" `
-                /p:VisualStudioVersion=16.0 `
-                /p:AllowUntrustedCertificate=true `
-                /p:UseWPP_CopyWebApplication=true `
-                /p:PipelineDependsOnBuild=false
-            if ($LASTEXITCODE -ne 0) {
-                Write-Host "Errore durante il deploy per $($subfolder.FullName)." -ForegroundColor Red
-                exit 1
-            }
-            Write-Host "Deploy completato con successo per $($subfolder.FullName)."
-        }
-        catch {
-            Write-Host "Errore durante il deploy per $($subfolder.FullName): $_" -ForegroundColor Red
-            exit 1
-        }
-    }
-
-    Write-Host "Deploy completato per tutte le sottocartelle di Microservizi."
-    
-}
-
-Write-Host "==============================================================================="
 Write-Host "Verifica dell'esistenza della rete Docker 'landscape_default'..."
 Write-Host "==============================================================================="
 
@@ -339,15 +349,6 @@ catch {
     Write-Host "Errore durante la verifica o la rimozione della rete 'landscape_default': $_" -ForegroundColor Red
     exit 1
 }
-
-
-
-
-
-
-
-
-
 
 Write-Host "==============================================================================="
 Write-Host "Build delle immagini Docker e avvio dei container..."
@@ -373,6 +374,8 @@ foreach ($service in $services) {
     $containerName = $service.Name
     $contextPath = $service.Context
     $port = $service.Port
+
+    Write-Error "${port}"
 
     Write-Host "==============================================================================="
 
@@ -417,8 +420,8 @@ foreach ($service in $services) {
         }
 
         # Avvia il container con isolamento Hyper-V e flag -it
-        Write-Host "Esecuzione comando: docker run -d --name $containerName -p $port:80 -it --isolation=hyperv $imageName"
-        & docker run -d --name $containerName -p $port:80 -it --isolation=hyperv $imageName
+        Write-Host "Esecuzione comando: docker run -d --name $containerName -p $($port):80 --isolation=hyperv $imageName"
+        & docker run -d --name "$containerName" -p "$($port):80" --isolation=hyperv "$imageName"
         Write-Host "Container $containerName avviato con successo sulla porta $port."
     }
     catch {
@@ -442,8 +445,4 @@ Write-Host "====================================================================
 # Assicurati di sostituire "tuo_username" con le credenziali corrette.
 # Inoltre, assicurati di avere i permessi necessari per eseguire i comandi e accedere alle cartelle specificate.
 # Se hai bisogno di eseguire questo script con privilegi elevati, puoi farlo in PowerShell come amministratore.
-# Assicurati di avere installato Git, NuGet e Docker prima di eseguire questo script.
-
-
-
-
+# Assicurati di avere installato Git, NuGet e Docker prima di eseguire questo script
