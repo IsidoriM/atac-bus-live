@@ -13,7 +13,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
-      
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
 
   alarmnotifications:
     build:
@@ -28,7 +42,22 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
-  
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
+
   autonomation:
     build:
       context: ../Microservizi/Automation
@@ -42,6 +71,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
 
   configuringattributes:
     build:
@@ -56,6 +100,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
 
   currentdevicestatus:
     build:
@@ -70,6 +129,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
 
   deviceconfiguration:
     build:
@@ -84,6 +158,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
       
   historicaldevicesdata:
     build:
@@ -98,6 +187,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
       
   processservice:
     build:
@@ -112,6 +216,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
       
   site:
     build:
@@ -126,6 +245,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
       
   streaming:
     build:
@@ -140,6 +274,21 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "
       
   ticketmanagement:
     build:
@@ -154,3 +303,18 @@ services:
       - LOG_URL=http://172.18.0.144:5759/
       - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+    entrypoint: >
+      powershell.exe -NoProfile -Command "
+        try {
+          New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
+          net user enel Admin_2024! /add;
+          net localgroup Administrators enel /add;
+          icacls \"C:\\inetpub\\wwwroot\" /grant \"Everyone:(OI)(CI)F\" /T;
+          icacls \"C:\\inetpub\\wwwroot\\*\" /grant \"Everyone:(OI)(CI)F\" /T;
+          Get-ChildItem -Path \"C:\\inetpub\\wwwroot\" -Recurse | Out-File -FilePath \"C:\\inetpub\\wwwroot\\log\\filelist.log\";
+          Start-Service w3svc;
+        } catch {
+          Write-Host \"Errore durante l'esecuzione dello script di entrypoint\";
+        }
+        while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+      "

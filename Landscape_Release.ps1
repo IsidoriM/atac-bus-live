@@ -13,6 +13,7 @@ $baseDestinationFolder = "C:\Beta80\release"
 $microserviziFolder = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape\Microservizi"
 $nugetPath = Join-Path -Path $baseDestinationFolder -ChildPath "nuget.exe"
 $envFilePath = Join-Path -Path $microserviziFolder -ChildPath "AccessControl\.env"
+$dockerComposeFolder = "C:\Beta80\release\Landscape\Docker"
 $possibleMsBuildPaths = @(
     "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
     "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe",
