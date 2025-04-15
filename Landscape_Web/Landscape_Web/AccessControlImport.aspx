@@ -48,62 +48,37 @@
 
                 <div id="div-gif" style="display: flex; gap: 50px;">
 
-                    
 
-<!-- 
-     <div class="circle-container">
-    
-<div class="circle-background">
-    <span class="circle-number">1</span>
-</div>
-<a class="aAcsImp" href="Template_ACS_Import.xlsx">
-    <img src="img/download_import.png" title="Scarica modello xls" class="image-import" />
+                    <div class="interactive-layout">
+                        <div style="display: inline-flex;">
+                            <!-- Cerchio opzione 1 -->
+                            <div class="circle-container">
+                                <div class="circle-import active" data-id="action-import-1" data-label="Scarica modello">
+                                    1
+                                </div>
+                                <div class="connector-line"></div>
+                            </div>
 
-    Scarica modello
-</a>
+                            <!-- Cerchio opzione 2 -->
+                            <div class="circle-container">
+                                <div class="circle-import" data-id="action-import-2" data-label="Carica dataset">
+                                    2
+                                </div>
 
-</div>
- <div class="circle-container">
-      <div class="circle-background">
-        <span class="circle-number">2</span>
-    </div>
-     
-    <a class="aAcsImp">Carica dataset
- <img src="img/import_file.png" title="Carica il file xls" class="image-import" />
-    </a>
+                            </div>
 
-</div>
-    -->
-                  <div class="interactive-layout">
-                      <div style="display: inline-flex;">
-                           <!-- Cerchio opzione 1 -->
-                             <div class="circle-container">
-                                 <div class="circle-import active" data-id="action-import-1" data-label="Scarica modello">
-                                     1
-                                 </div>
-                                 <div class="connector-line"></div>
-                             </div>
+                        </div>
 
-                             <!-- Cerchio opzione 2 -->
-                             <div class="circle-container">
-                                 <div class="circle-import" data-id="action-import-2" data-label="Carica dataset">
-                                     2
-                                 </div>
-                                  
-                             </div>
-
-                      </div>
-                   
-                    <!-- Contenuto dinamico centrale -->
-                    <div class="dynamic-content">
-                        <label class="dynamic-label">
-                            <a class="aAcsImp action-link" href="Template_UserBadgeImport.xlsx">
-                                <img src="img/download_import.png" alt="Scarica modello" class="dynamic-icon"/>
-                                    <span class="dynamic-span"> Scarica modello </span>
-                            </a>
-                        </label>
+                        <!-- Contenuto dinamico centrale -->
+                        <div class="dynamic-content">
+                            <label class="dynamic-label">
+                                <a class="aAcsImp action-link" href="Template_UserBadgeImport.xlsx">
+                                    <img src="img/download_import.png" alt="Scarica modello" class="dynamic-icon" />
+                                    <span class="dynamic-span">Scarica modello </span>
+                                </a>
+                            </label>
+                        </div>
                     </div>
-                </div>
 
 
 
@@ -113,21 +88,23 @@
             <!-- Sezione tabella in attesa...della chimaata.. -->
             <div>
                 <div class="details-import">
+         <div class="overlay" id="overlay-import" hidden="hidden"></div>
+
                     <!-- Div per la tabella -->
-                    <div  class="dataTable" style="width: 60%;">
+                    <div class="dataTable" style="width: 60%;">
                         <table id="fix-tabel-import">
-                            <thead style="display: table;width: 100%;">
+                            <thead style="display: table; width: 100%;">
                                 <tr>
-                                    <th style="width:10%">§§TBL/RESULT </th>
-                                    <th style="width:20%">§§TBL/DATE </th>
-                                    <th style="width:20%">§§TBL/TYPE </th>
-                                    <th style="width:20%">§§TBL/USERS </th>
-                                    <th style="width:15%">§§TBL/FILE </th>
+                                    <th style="width: 10%">§§TBL/RESULT </th>
+                                    <th style="width: 20%">§§TBL/DATE </th>
+                                    <th style="width: 20%">§§TBL/TYPE </th>
+                                    <th style="width: 20%">§§TBL/USERS </th>
+                                    <th style="width: 15%">§§TBL/FILE </th>
                                 </tr>
                             </thead>
-                            <tbody id ="import-tbody-details" class="fixed-table" >
+                            <tbody id="import-tbody-details" class="fixed-table">
                                 <!-- Esempio di riga; questa sarà riempita dinamicamente -->
-                            
+
                             </tbody>
                         </table>
                     </div>
@@ -139,7 +116,7 @@
                             <h4>§§LBL/TAB_DETAILS</h4>
                         </div>
                         <div class="card-new">
-                            <ul class="graph-site-list">
+                            <ul class="graph-import-list">
                             </ul>
                         </div>
                     </div>
@@ -151,23 +128,6 @@
 
         </div>
 
-
-        <%--  
-                    <input type="file" id="files" style="display: none;" accept=".xlsx" />
-            <label for="files" class="formButton" style="cursor: pointer;">
-                 §§BTN/IMPORT
-             </label>  
-            <label for="files">  
-             <span class="formButton">§§BTN/IMPORT</span>
-            </label>
-
-        --%>
-
-
-
-
-
-        <%--<button class="formButton orizontal_button" onclick="$('#files').click();">§§BTN/IMPORT</button>--%>
     </div>
 
 
