@@ -287,7 +287,7 @@ function showImportDialog() {
         <div style="text-align:center;max-height: 600px;overflow: auto;">
             <img id="imgCompleted" src="img/ok.png" style="display:none;width:40px;" />
             <img id="imgFailed" src="img/ko.png" style="display:none;width:40px;" />
-            <div id="divImport" style="margin-top: 10px;"></div>'
+            <div id="divImport" style="margin-top: 10px;"></div>
             <table id="tblFileErrors" class="dataTable" style="width:100%;display:none;margin-top:20px;">
              
                                 <div id="loading" style="display:none; width:100%; height:100%">
@@ -455,6 +455,8 @@ function renderImportDetails(importData, listSelector) {
             // Crea un elemento <li> per ciascuna riga
             const listItem = document.createElement('li');
             listItem.classList.add('li-import-details');
+            listItem.style.justifyContent = 'center';
+
 
             // Aggiungi il contenuto della riga con dettagli
             const rowDetails = document.createElement('span');
@@ -464,8 +466,8 @@ function renderImportDetails(importData, listSelector) {
                 `<span class="import-details-message">  ${item.RowErrMessage}</span> ` :
                 `<span class="import-details-message">  ${item.RowErrMessage}</span> `;
 
-            rowDetails.innerHTML = `
-                <strong class="strong-import-title">Riga ${item.RowIndex}</strong>` +
+            rowDetails.innerHTML = ` 
+                <strong class="strong-import-title">${item.RowIndex}: </strong>` +
                 message_err +
                 `<br />` +
                 `<span class="import-details-data"> - ${item.OriginalData}</span>`

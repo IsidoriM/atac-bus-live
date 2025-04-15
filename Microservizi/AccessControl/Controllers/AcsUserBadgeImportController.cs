@@ -13,8 +13,10 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.Http.Results;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -126,6 +128,39 @@ namespace Landscape.AccessControl.Controllers
             {
                 Log.WriteError("ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore generico");
+            }
+        }
+
+        [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
+        public HttpResponseMessage LogAcsFileImportDownloadFile(int importLogId)
+        {
+            try
+            {
+                LogAcsFileImportDownloadFile fileResult;
+                var bll = new LogAcsFileImport_BLL();
+                fileResult = bll.LogAcsFileImportDownloadFile(importLogId);
+                bll.CloseConnection();
+
+                if (fileResult == null || fileResult.FileData == null)
+                {
+                    return Request.CreateErrorResponse(HttpStatusCode.NotFound, "File non trovato.");
+                }
+
+                //HttpResponseMessage response = new HttpResponseMessage(HttpStatusCode.OK);
+                //response.Content = new ByteArrayContent(fileResult.FileData);
+                //response.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
+                //{
+                //    FileName = fileResult.FileName
+                //};
+                //response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+                return Request.CreateResponse(HttpStatusCode.OK, fileResult);
+                //return response;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR LogAcsFileImportDownloadFile: " + ex.Message, "LogAcsFileImportDownloadFile", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
             }
         }
 
@@ -420,6 +455,20 @@ namespace Landscape.AccessControl.Controllers
         private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)
         {
             bool success = ParseFile(item.UserID, ref item, logBll, logImport.Id, out rows);
+
+            if (success && rows.Count == 0)
+            {
+                string errorMsg = "Il file non contiene righe da importare.";
+                item.ErrorMessage = errorMsg;
+                item.Status = (int)FileStatus.PARSED;
+                item.RowsToImport = 0;
+                item.RowsWithErrors = 0;
+                item.RowsErrors = new FileRowError[0];
+
+                // Log in tabella principale
+                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, errorMsg, 0, 0);
+                return false;
+            }
 
             logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
 

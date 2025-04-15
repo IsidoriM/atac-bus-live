@@ -114,14 +114,14 @@
             <div>
                 <div class="details-import">
                     <!-- Div per la tabella -->
-                    <div  class="dataTable" style="width: 70%;">
+                    <div  class="dataTable" style="width: 60%;">
                         <table id="fix-tabel-import">
                             <thead style="display: table;width: 100%;">
                                 <tr>
-                                    <th style="width:15%">§§TBL/RESULT </th>
-                                    <th style="width:30%">§§TBL/DATE </th>
+                                    <th style="width:10%">§§TBL/RESULT </th>
+                                    <th style="width:20%">§§TBL/DATE </th>
                                     <th style="width:20%">§§TBL/TYPE </th>
-                                    <th style="width:20%">§§TBL/PERSON </th>
+                                    <th style="width:20%">§§TBL/USERS </th>
                                     <th style="width:15%">§§TBL/FILE </th>
                                 </tr>
                             </thead>

@@ -294,6 +294,7 @@
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequestWithUser.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
+    <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDownloadFile.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportGridView.cs" />
     <Compile Include="DML\LogOperator_DML.cs" />
     <Compile Include="DML\AcsUserGatePml_DML.cs" />

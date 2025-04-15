@@ -90,7 +90,7 @@
 }
 
 .image-tab-import {
-    width: 25%;
+    width: 35%;
     padding: 5px;
 }
 
@@ -325,6 +325,6 @@
     color: #a9a9a9;
 }
 .import-details-message {
-    color: #f0ffff;
+    color: #cd5c5c;
 }
    
