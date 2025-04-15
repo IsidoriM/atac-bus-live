@@ -362,7 +362,7 @@ $services = @(
     @{ Name = "configuringattributes"; Context = Join-Path $microserviziFolder "ConfiguringAttributes"; Image = "beta80/configuringattributes"; Tag = "dev"; Port = 5004 },
     @{ Name = "currentdevicestatus"; Context = Join-Path $microserviziFolder "CurrentDeviceStatus"; Image = "beta80/currentdevicestatus"; Tag = "dev"; Port = 5009 },
     @{ Name = "deviceconfiguration"; Context = Join-Path $microserviziFolder "DeviceConfiguration"; Image = "beta80/deviceconfiguration"; Tag = "dev"; Port = 5005 },
-    @{ Name = "historicaldevicesdata"; Context = Join-Path $microserviziFolder "HistoricalDevicesData"; Image = "beta80/historicaldevicesdata"; Tag = "dev"; Port = 5006 },
+    @{ Name = "historicaldevicesData"; Context = Join-Path $microserviziFolder "HistoricalDevicesData"; Image = "beta80/historicaldevicesdata"; Tag = "dev"; Port = 5006 },
     @{ Name = "processservice"; Context = Join-Path $microserviziFolder "ProcessService"; Image = "beta80/processservice"; Tag = "dev"; Port = 5012 },
     @{ Name = "site"; Context = Join-Path $microserviziFolder "Site"; Image = "beta80/site"; Tag = "dev"; Port = 5010 },
     @{ Name = "streaming"; Context = Join-Path $microserviziFolder "Streaming"; Image = "beta80/streaming"; Tag = "dev"; Port = 5011 },
@@ -419,7 +419,14 @@ foreach ($service in $services) {
 
         # Avvia il container con isolamento Hyper-V e flag -it
         Write-Host "Esecuzione comando: docker run -d --name $containerName -p $($port):80 --isolation=hyperv $imageName"
-        & docker run -d --name "$containerName" -p "$($port):80" --isolation=hyperv "$imageName"
+        & docker run -d --name "$containerName" -p "$($port):80" --isolation=hyperv --entrypoint "powershell.exe" "$imageName" -Command @"
+            New-Item -Path 'C:\inetpub\wwwroot\log' -ItemType Directory -Force;
+            net user enel Admin_2024! /add;
+            net localgroup Administrators enel /add;
+            icacls 'C:\inetpub\wwwroot' /grant 'Everyone:(OI)(CI)F' /T;
+            Start-Service w3svc;
+            while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+"@
         Write-Host "Container $containerName avviato con successo sulla porta $port."
     }
     catch {
