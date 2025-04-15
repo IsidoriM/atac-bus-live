@@ -1030,7 +1030,7 @@ function getNextPage() {
     }
 
     pagingPageNumber++;
-    _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + searchTextBadge +
+    _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + safeParam(searchTextBadge) +
         "/NULL/" + searchTextAcsUserStartWorkDate + "/" + searchTextAcsUserEndWorkDate + "/" + searchusercompanyId + "/" + searchuserRoleId + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 

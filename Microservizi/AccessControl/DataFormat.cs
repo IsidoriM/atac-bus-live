@@ -16,7 +16,7 @@ namespace Landscape.AccessControl
 
         public static String Str(String value)
         {
-            return value.ToUpper() == "NULL" ? null : Regex.Replace(value, "^\'|\'$", "");
+            return value.ToUpper() == "NULL" ? null : Regex.Replace(value, "^\'|\'$", "").Replace('~', '/');
         }
 
         public static bool CheckNumbersStr(String value) // check string with comma separated numbers

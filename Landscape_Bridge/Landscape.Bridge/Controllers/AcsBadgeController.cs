@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsBadgeGetAsync(int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
             int UserID = TenantID > 0 ? Global.GetCurrentUserID(this) : 0;
-            string command = core.getUrl($"AcsBadge/AcsBadgeGet/{TenantID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID.ToString()}/{AcsBadgeTypeName}/{AcsBadgeClassificationID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}");
+            string command = core.getUrl($"AcsBadge/AcsBadgeGet/{TenantID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}");
             return bridge.CallGet(command);
         }
 

@@ -27,10 +27,18 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("LogAcsFileImportDetailGet/{Logger}")]
+        [HttpGet, Route("LogAcsFileImportDetailGet/{importLogId}")]
         public HttpResponseMessage LogAcsFileImportDetailGet(string importLogId)
         {
             string command = core.getUrl($"AcsUserBadgeImport/LogAcsFileImportDetailGet/{importLogId}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
+        public HttpResponseMessage LogAcsFileImportDownloadFile(string importLogId)
+        {
+            string command = core.getUrl($"AcsUserBadgeImport/LogAcsFileImportDownloadFile/{importLogId}");
             return bridge.CallGet(command);
         }
 

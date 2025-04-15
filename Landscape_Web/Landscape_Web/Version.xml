@@ -22,7 +22,7 @@
 
 		<release>
 			<release-date>2025-04-15</release-date>
-			<release-number>1.0.0</release-number>
+			<release-number>1.1.0</release-number>
 			<release-info>
 				Adeguamento alla logica delle unità territoriali, Dashboard, importazione massiva chiave-persona.
 			</release-info>

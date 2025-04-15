@@ -536,3 +536,12 @@ function currentTenantName() {
     else
         return "?";
 }
+
+// sostituisce caratteri speciali per non interrompere la url durante le GET
+
+function safeParam(inputString) {
+    if (inputString)
+        return inputString.replace(/\//g, '~');
+    else
+        return inputString;
+}
