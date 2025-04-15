@@ -375,8 +375,6 @@ foreach ($service in $services) {
     $contextPath = $service.Context
     $port = $service.Port
 
-    Write-Error "${port}"
-
     Write-Host "==============================================================================="
 
     # Imposta il percorso completo al Dockerfile
