@@ -15,6 +15,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
+using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -51,6 +52,22 @@ namespace Landscape.AccessControl.Controllers
             }
 
             item.RequestDate = DateTime.Now;
+
+            if (!IsValidXlsxFile(item.Data))
+            {
+                var logBll = new LogAcsFileImport_BLL();
+
+                item.ErrorMessage = "Il file non è in formato .xlsx. L'importazione è stata annullata.";
+                item.Status = (int)FileStatus.ERROR;
+                item.Data = null;
+
+                var logErrore = CreateLogImportErroreEstensione(item);
+                logBll.LogAcsFileImportAdd(logErrore);
+                logBll.CloseConnection();
+                                
+                return Request.CreateResponse(HttpStatusCode.OK, item);
+            }
+
             SaveRequest(item.RequestID, item);
 
             await Task.Run(() =>
@@ -155,7 +172,8 @@ namespace Landscape.AccessControl.Controllers
                 };
                 response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
-                return response;
+                return Request.CreateResponse(HttpStatusCode.OK, fileResult);
+                //return response;
             }
             catch (Exception ex)
             {
@@ -199,6 +217,9 @@ namespace Landscape.AccessControl.Controllers
                     break;
                 case -2:
                     item.ErrorMessage = $"Il file supera il numero massimo di righe consentite ({MAX_ROWS})";
+                    break;
+                case -3:
+                    item.ErrorMessage = "Le intestazioni del file non sono corrette. Le colonne attese sono: 'Codice chiave', 'Codice fiscale', 'Matricola'.";
                     break;
                 default:
                     item.ErrorMessage = "Errore non specificato durante il parsing";
@@ -244,6 +265,18 @@ namespace Landscape.AccessControl.Controllers
                 using (var workbook = new XLWorkbook(stream))
                 {
                     var ws = workbook.Worksheet(1);
+
+                    var expectedHeaders = new[] { "Codice chiave", "Codice fiscale", "Matricola" };
+
+                    for (int i = 0; i < expectedHeaders.Length; i++)
+                    {
+                        var header = ws.Cell(1, i + 1).GetString().Trim();
+                        if (!string.Equals(header, expectedHeaders[i], StringComparison.OrdinalIgnoreCase))
+                        {
+                            return -3; 
+                        }
+                    }
+
                     var lastRow = ws.LastRowUsed().RowNumber();
                     if (lastRow > MAX_ROWS)
                         return -2;
@@ -421,16 +454,16 @@ namespace Landscape.AccessControl.Controllers
                 if (!importOk)
                 {
                     item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, item.ErrorMessage);
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
                 }
                 else
                 {
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, "Importazione completata con successo.");
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, "Importazione completata con successo.");
                 }
             }
             else
             {
-                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, "Errore durante il parsing dei dati");
+                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante il parsing dei dati");
             }
         }
 
@@ -465,15 +498,15 @@ namespace Landscape.AccessControl.Controllers
                 item.RowsWithErrors = 0;
                 item.RowsErrors = new FileRowError[0];
 
-                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, errorMsg, 0, 0);
+                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, LevelLog.ERROR, errorMsg, 0, 0);
                 return false;
             }
 
-            logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
+            logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, LevelLog.INFO, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
 
             if (!success)
             {
-                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, item.ErrorMessage ?? "Errore durante il parsing dei dati");
+                logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage ?? "Errore durante il parsing dei dati");
                 return false;
             }
 
@@ -494,8 +527,49 @@ namespace Landscape.AccessControl.Controllers
                 FileName = item.FileName,
                 FileData = item.Data,
                 RowsToImport = 0,
+                RowsWithErrors = 0,
+                FileMimeType = MimeMapping.GetMimeMapping(item.FileName),
+            };
+        }
+
+        private bool IsValidXlsxFile(byte[] fileData)
+        {
+            try
+            {
+                using (var stream = new MemoryStream(fileData))
+                using (var archive = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Read, true))
+                {
+                    return archive.Entries.Any(e => e.FullName.Equals("xl/workbook.xml", StringComparison.OrdinalIgnoreCase));
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private LogAcsFileImport CreateLogImportErroreEstensione(GenericFileImport item)
+        {
+            return new LogAcsFileImport
+            {
+                Microservice = "AccessControl",
+                ImportType = "UserBadge",
+                EntityTargeted = "AcsUserBadge",
+                LevelLog = LevelLog.ERROR,
+                Logger = "AcsUserBadgeImport",
+                ImportStatus = ImportStatus.ERROR,
+                LogOperatorUserID = item.UserID,
+                FileName = item.FileName,
+                Message = item.ErrorMessage,
+                FileMimeType = MimeMapping.GetMimeMapping(item.FileName),
+                FileData = null,
+                RowsToImport = 0,
                 RowsWithErrors = 0
             };
         }
+
+
     }
 }
+
+

@@ -49,11 +49,12 @@ namespace Landscape.DB.BLL
         public void LogAcsFileImportUpdate(
             int importLogId,
             ImportStatus? status = null,
+            LevelLog? levelLog = null,
             string message = null,
             int? rowsToImport = null,
             int? rowsWithErrors = null)
         {
-            ItemDAL.LogAcsFileImportUpdate(importLogId, status, message, rowsToImport, rowsWithErrors);
+            ItemDAL.LogAcsFileImportUpdate(importLogId, status, levelLog, message, rowsToImport, rowsWithErrors);
         }
 
         public List<LogAcsFileImportGridView> LogAcsFileImportGet(string logger)
