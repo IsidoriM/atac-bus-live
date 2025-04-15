@@ -36,7 +36,7 @@ namespace Landscape.Server.Controllers
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
-        public HttpResponseMessage LogAcsFileImportDownloadFile(int importLogId)
+        public HttpResponseMessage LogAcsFileImportDownloadFile(string importLogId)
         {
             string command = core.getUrl($"AcsUserBadgeImport/LogAcsFileImportDownloadFile/{importLogId}");
             return bridge.CallGet(command);
