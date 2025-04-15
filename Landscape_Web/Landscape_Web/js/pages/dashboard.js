@@ -783,11 +783,14 @@ function setCopyLogs(logs) {
     // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
 
+    console.log('LOG IN ARRIVO: ')
+    console.log(logs)
 
     // Ciclo che aggiunge una proprietà "ip" a ciascun log
     logs.forEach((log, index) => {
         log.ip = testIPs[index % testIPs.length];
     });
+    console.log('LOG MODIFICATI TEMP: ')
     console.log(logs)
 
     // filterIP
