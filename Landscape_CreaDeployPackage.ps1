@@ -254,13 +254,13 @@ $landscapeFolder = Join-Path -Path $baseDestinationFolder -ChildPath "Landscape"
 $microserviziFolder = Join-Path -Path $landscapeFolder -ChildPath "Microservizi"
 
 # Percorso della cartella temporanea per il pacchetto
-$tempPackageFolder = Join-Path -Path $releaseFolder -ChildPath "Beta80_Package"
+$tempPackageFolder = Join-Path -Path $releaseFolder -ChildPath "Beta80\Release\Landscape"
 if (Test-Path $tempPackageFolder) {
     Remove-Item -Recurse -Force -Path $tempPackageFolder
 }
-New-Item -Path $tempPackageFolder -ItemType Directory | Out-Null
+New-Item -Path $tempPackageFolder -ItemType Directory -Force | Out-Null
 
-# Copia lo script Landscape:Release.ps1
+# Copia lo script Landscape_Release.ps1
 Write-Host "Copia dello script Landscape_Release.ps1..."
 $releaseScriptPath = Join-Path -Path $landscapeFolder -ChildPath "Landscape_Release.ps1"
 if (Test-Path $releaseScriptPath) {
@@ -274,16 +274,16 @@ else {
 # Copia la cartella Microservizi
 Write-Host "Copia della cartella Microservizi..."
 $microserviziDestination = Join-Path -Path $tempPackageFolder -ChildPath "Microservizi"
-New-Item -Path $microserviziDestination -ItemType Directory | Out-Null
+New-Item -Path $microserviziDestination -ItemType Directory -Force | Out-Null
 
 foreach ($subfolder in Get-ChildItem -Path $microserviziFolder -Directory) {
     $subfolderDestination = Join-Path -Path $microserviziDestination -ChildPath $subfolder.Name
-    New-Item -Path $subfolderDestination -ItemType Directory | Out-Null
+    New-Item -Path $subfolderDestination -ItemType Directory -Force | Out-Null
 
     # Copia la cartella bin/app.publish
     $appPublishPath = Join-Path -Path $subfolder.FullName -ChildPath "bin\app.publish"
     if (Test-Path $appPublishPath) {
-        Copy-Item -Path $appPublishPath -Destination (Join-Path -Path $subfolderDestination -ChildPath "app.publish") -Recurse
+        Copy-Item -Path $appPublishPath -Destination (Join-Path -Path $subfolderDestination -ChildPath "bin/app.publish") -Recurse
     }
     else {
         Write-Host "Avviso: bin/app.publish non trovato per $($subfolder.Name)." -ForegroundColor Yellow
@@ -322,7 +322,7 @@ Write-Host "Copia della cartella Docker..."
 $dockerFolderPath = Join-Path -Path $landscapeFolder -ChildPath "Docker"
 $dockerDestination = Join-Path -Path $tempPackageFolder -ChildPath "Docker"
 if (Test-Path $dockerFolderPath) {
-    New-Item -Path $dockerDestination -ItemType Directory | Out-Null
+    New-Item -Path $dockerDestination -ItemType Directory -Force | Out-Null
     $dockerComposePath = Join-Path -Path $dockerFolderPath -ChildPath "docker-compose.yml"
     if (Test-Path $dockerComposePath) {
         Copy-Item -Path $dockerComposePath -Destination $dockerDestination
@@ -341,12 +341,14 @@ $zipFilePath = Join-Path -Path $releaseFolder -ChildPath "Beta80_Release.zip"
 if (Test-Path $zipFilePath) {
     Remove-Item -Path $zipFilePath -Force
 }
-Compress-Archive -Path $tempPackageFolder\* -DestinationPath $zipFilePath
+
+Compress-Archive -Path (Join-Path -Path $releaseFolder -ChildPath "Beta80") -DestinationPath $zipFilePath
+
 
 Write-Host "Pacchetto di rilascio creato con successo: $zipFilePath"
 
 # Rimuovi la cartella temporanea
-Remove-Item -Recurse -Force -Path $tempPackageFolder
+Remove-Item -Recurse -Force -Path (Join-Path -Path $releaseFolder -ChildPath "Beta80")
 
 Write-Host "==============================================================================="
 Write-Host "Script Landscape_CreaDeployPackage.ps1 completato con successo."

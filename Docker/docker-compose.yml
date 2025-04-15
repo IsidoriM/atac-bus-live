@@ -4,6 +4,7 @@ services:
     build:
       context: ../Microservizi/AccessControl
       dockerfile: ../AccessControl/Dockerfile
+    image: beta80/accesscontrol:dev
     ports:
       - "5002:80"
     isolation: 'hyperv'
@@ -14,6 +15,7 @@ services:
     build:
       context: ../Microservizi/AlarmNotifications
       dockerfile: ../AlarmNotifications/Dockerfile
+    image: beta80/alarmnotifications:dev
     ports:
       - "5008:80"
     isolation: 'hyperv'
@@ -24,6 +26,7 @@ services:
     build:
       context: ../Microservizi/Automation
       dockerfile: ../Automation/Dockerfile
+    image: beta80/autonomation:dev
     ports:
       - "5003:80"
     isolation: 'hyperv'
@@ -34,6 +37,7 @@ services:
     build:
       context: ../Microservizi/ConfiguringAttributes
       dockerfile: ../ConfiguringAttributes/Dockerfile
+    image: beta80/configuringattributes:dev
     ports:
       - "5004:80"
     isolation: 'hyperv'
@@ -44,6 +48,7 @@ services:
     build:
       context: ../Microservizi/CurrentDeviceStatus
       dockerfile: ../CurrentDeviceStatus/Dockerfile
+    image: beta80/currentdevicestatus:dev
     ports:
       - "5009:80"
     isolation: 'hyperv'
@@ -54,6 +59,7 @@ services:
     build:
       context: ../Microservizi/DeviceConfiguration
       dockerfile: ../DeviceConfiguration/Dockerfile
+    image: beta80/deviceconfiguration:dev
     ports:
       - "5005:80"
     isolation: 'hyperv'
@@ -64,6 +70,7 @@ services:
     build:
       context: ../Microservizi/HistoricalDevicesData
       dockerfile: ../HistoricalDevicesData/Dockerfile
+    image: beta80/historicaldevicesdata:dev
     ports:
       - "5006:80"
     isolation: 'hyperv'
@@ -74,6 +81,7 @@ services:
     build:
       context: ../Microservizi/ProcessService
       dockerfile: ../ProcessService/Dockerfile
+    image: beta80/processservice:dev
     ports:
       - "5012:80"
     isolation: 'hyperv'
@@ -84,6 +92,7 @@ services:
     build:
       context: ../Microservizi/Site
       dockerfile: ../Site/Dockerfile
+    image: beta80/site:dev
     ports:
       - "5010:80"
     isolation: 'hyperv'
@@ -94,6 +103,7 @@ services:
     build:
       context: ../Microservizi/Streaming
       dockerfile: ../Streaming/Dockerfile
+    image: beta80/streaming:dev
     ports:
       - "5011:80"
     isolation: 'hyperv'
@@ -104,6 +114,7 @@ services:
     build:
       context: ../Microservizi/TicketManagement
       dockerfile: ../TicketManagement/Dockerfile
+    image: beta80/ticketmanagement:dev
     ports:
       - "5007:80"
     isolation: 'hyperv'
