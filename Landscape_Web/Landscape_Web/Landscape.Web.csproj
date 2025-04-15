@@ -322,7 +322,9 @@
     <Content Include="dist\pages\accessControlAssignmentFileImport.min.js" />
     <Content Include="dist\pages\accessControlCategory.min.js" />
     <Content Include="dist\pages\accessControlCompany.min.js" />
+    <Content Include="dist\pages\accessControlGates.min.js" />
     <Content Include="dist\pages\accessControlHoliday.min.js" />
+    <Content Include="dist\pages\accessControlImport.min.js" />
     <Content Include="dist\pages\accessControlKey.min.js" />
     <Content Include="dist\pages\accessControlLog.min.js" />
     <Content Include="dist\pages\accessControlPerson.min.js" />
@@ -349,6 +351,7 @@
     <Content Include="dist\pages\configSite.min.js" />
     <Content Include="dist\pages\configTenant.min.js" />
     <Content Include="dist\pages\configView.min.js" />
+    <Content Include="dist\pages\dashboard.min.js" />
     <Content Include="dist\pages\default.min.js" />
     <Content Include="dist\pages\devicePage.min.js" />
     <Content Include="dist\pages\editPage.min.js" />
@@ -1078,6 +1081,7 @@
     <Content Include="Version.xml" />
     <Content Include="Video.ashx" />
     <Content Include="Template_ACS_Import.xlsx" />
+    <Content Include="Template_UserBadgeImport.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

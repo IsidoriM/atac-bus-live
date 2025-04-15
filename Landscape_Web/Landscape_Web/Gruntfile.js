@@ -65,6 +65,8 @@
                     'dist/pages/accessControlArea.min.js': ['js/pages/accessControlArea.js'],
                     'dist/pages/statsCount.min.js': ['js/pages/statsCount.js'],
                     'dist/pages/cameraViewLiteExt.min.js': ['js/pages/cameraViewLiteExt.js'],
+                    'dist/pages/dashboard.min.js': ['js/pages/dashboard.js'],
+                    'dist/pages/accessControlImport.min.js': ['js/pages/accessControlImport.js'],
                     'dist/page.min.js': ['js/page.js'],
                     'dist/date.min.js': ['js/date.js'],
                     'dist/const.min.js': ['js/const.js'],
