@@ -540,10 +540,8 @@ function currentTenantName() {
 // sostituisce caratteri speciali per non interrompere la url durante le GET
 
 function safeParam(inputString) {
-    if (inputString) {
+    if (inputString)
         return inputString.replace(/\//g, '~');
-    } else {
-        console.error("Input string is null or undefined");
+    else
         return inputString;
-    }
 }
