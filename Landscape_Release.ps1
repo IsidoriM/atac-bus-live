@@ -354,86 +354,96 @@ Write-Host "====================================================================
 Write-Host "Build delle immagini Docker e avvio dei container..."
 Write-Host "==============================================================================="
 
-# Definizione dei servizi con nome immagine, tag e porta
-$services = @(
-    @{ Name = "accesscontrol"; Context = Join-Path $microserviziFolder "AccessControl"; Image = "beta80/accesscontrol"; Tag = "dev"; Port = 5002 },
-    @{ Name = "alarmnotifications"; Context = Join-Path $microserviziFolder "AlarmNotifications"; Image = "beta80/alarmnotifications"; Tag = "dev"; Port = 5008 },
-    @{ Name = "autonomation"; Context = Join-Path $microserviziFolder "Automation"; Image = "beta80/autonomation"; Tag = "dev"; Port = 5003 },
-    @{ Name = "configuringattributes"; Context = Join-Path $microserviziFolder "ConfiguringAttributes"; Image = "beta80/configuringattributes"; Tag = "dev"; Port = 5004 },
-    @{ Name = "currentdevicestatus"; Context = Join-Path $microserviziFolder "CurrentDeviceStatus"; Image = "beta80/currentdevicestatus"; Tag = "dev"; Port = 5009 },
-    @{ Name = "deviceconfiguration"; Context = Join-Path $microserviziFolder "DeviceConfiguration"; Image = "beta80/deviceconfiguration"; Tag = "dev"; Port = 5005 },
-    @{ Name = "historicaldevicesData"; Context = Join-Path $microserviziFolder "HistoricalDevicesData"; Image = "beta80/historicaldevicesdata"; Tag = "dev"; Port = 5006 },
-    @{ Name = "processservice"; Context = Join-Path $microserviziFolder "ProcessService"; Image = "beta80/processservice"; Tag = "dev"; Port = 5012 },
-    @{ Name = "site"; Context = Join-Path $microserviziFolder "Site"; Image = "beta80/site"; Tag = "dev"; Port = 5010 },
-    @{ Name = "streaming"; Context = Join-Path $microserviziFolder "Streaming"; Image = "beta80/streaming"; Tag = "dev"; Port = 5011 },
-    @{ Name = "ticketmanagement"; Context = Join-Path $microserviziFolder "TicketManagement"; Image = "beta80/ticketmanagement"; Tag = "dev"; Port = 5007 }
-)
-
-foreach ($service in $services) {
-    $imageName = "$($service.Image):$($service.Tag)"
-    $containerName = $service.Name
-    $contextPath = $service.Context
-    $port = $service.Port
-
-    Write-Host "==============================================================================="
-
-    # Imposta il percorso completo al Dockerfile
-    $dockerfilePath = Join-Path -Path (Resolve-Path $contextPath).Path -ChildPath "Dockerfile"
-
-    # Verifica se il percorso di contesto esiste
-    if (-not (Test-Path $contextPath -PathType Container)) {
-        Write-Host "Errore: Il percorso di contesto $contextPath per il servizio $containerName non esiste." -ForegroundColor Red
-        continue
-    }
-
-    # Verifica se esiste un Dockerfile nel percorso di contesto
-    if (-not (Test-Path $dockerfilePath)) {
-        Write-Host "Errore: Nessun Dockerfile trovato in $dockerfilePath per il servizio $containerName." -ForegroundColor Red
-        continue
-    }
-
-    Write-Host "Build dell'immagine Docker per il servizio $containerName utilizzando il Dockerfile..."
-    try {
-        Write-Host "Esecuzione comando: docker build -t $imageName -f $dockerfilePath $contextPath"
-        & docker build -t $imageName -f $dockerfilePath $contextPath
-        Write-Host "Immagine $imageName costruita con successo."
-    }
-    catch {
-        Write-Host "Errore durante la build dell'immagine ${imageName}: $_" -ForegroundColor Red
-        exit 1
-    }
-
-    Write-Host "Avvio del container Docker per il servizio $containerName..."
-    try {
-        # Verifica che la porta sia specificata correttamente
-        if (-not $port) {
-            Write-Host "Errore: Nessuna porta specificata per il servizio $containerName." -ForegroundColor Red
-            continue
-        }
-
-        # Rimuovi eventuali container esistenti con lo stesso nome
-        if (docker ps -a --filter "name=^${containerName}$" --format "{{.Names}}" | Select-String -Pattern "^${containerName}$") {
-            Write-Host "Rimozione del container esistente con nome $containerName..."
-            & docker rm -f $containerName
-        }
-
-        # Avvia il container con isolamento Hyper-V e flag -it
-        Write-Host "Esecuzione comando: docker run -d --name $containerName -p $($port):80 --isolation=hyperv $imageName"
-        & docker run -d --name "$containerName" -p "$($port):80" --isolation=hyperv --entrypoint "powershell.exe" "$imageName" -Command @"
-            New-Item -Path 'C:\inetpub\wwwroot\log' -ItemType Directory -Force;
-            net user enel Admin_2024! /add;
-            net localgroup Administrators enel /add;
-            icacls 'C:\inetpub\wwwroot' /grant 'Everyone:(OI)(CI)F' /T;
-            Start-Service w3svc;
-            while (1 -eq 1) { Start-Sleep -Seconds 3600 }
-"@
-        Write-Host "Container $containerName avviato con successo sulla porta $port."
-    }
-    catch {
-        Write-Host "Errore durante l'avvio del container ${containerName}: $_" -ForegroundColor Red
-        exit 1
-    }
+# Spostati nella directory Docker ed esegui il comando docker-compose
+try {
+    Set-Location -Path $dockerComposeFolder
+    docker-compose up --build
+    Write-Host "Comando docker-compose up --build eseguito con successo."
+} catch {
+    Write-Host "Errore durante l'esecuzione di docker-compose: $_" -ForegroundColor Red
+    exit 1
 }
+
+# # Definizione dei servizi con nome immagine, tag e porta
+# $services = @(
+#     @{ Name = "accesscontrol"; Context = Join-Path $microserviziFolder "AccessControl"; Image = "beta80/accesscontrol"; Tag = "dev"; Port = 5002 },
+#     @{ Name = "alarmnotifications"; Context = Join-Path $microserviziFolder "AlarmNotifications"; Image = "beta80/alarmnotifications"; Tag = "dev"; Port = 5008 },
+#     @{ Name = "autonomation"; Context = Join-Path $microserviziFolder "Automation"; Image = "beta80/autonomation"; Tag = "dev"; Port = 5003 },
+#     @{ Name = "configuringattributes"; Context = Join-Path $microserviziFolder "ConfiguringAttributes"; Image = "beta80/configuringattributes"; Tag = "dev"; Port = 5004 },
+#     @{ Name = "currentdevicestatus"; Context = Join-Path $microserviziFolder "CurrentDeviceStatus"; Image = "beta80/currentdevicestatus"; Tag = "dev"; Port = 5009 },
+#     @{ Name = "deviceconfiguration"; Context = Join-Path $microserviziFolder "DeviceConfiguration"; Image = "beta80/deviceconfiguration"; Tag = "dev"; Port = 5005 },
+#     @{ Name = "historicaldevicesData"; Context = Join-Path $microserviziFolder "HistoricalDevicesData"; Image = "beta80/historicaldevicesdata"; Tag = "dev"; Port = 5006 },
+#     @{ Name = "processservice"; Context = Join-Path $microserviziFolder "ProcessService"; Image = "beta80/processservice"; Tag = "dev"; Port = 5012 },
+#     @{ Name = "site"; Context = Join-Path $microserviziFolder "Site"; Image = "beta80/site"; Tag = "dev"; Port = 5010 },
+#     @{ Name = "streaming"; Context = Join-Path $microserviziFolder "Streaming"; Image = "beta80/streaming"; Tag = "dev"; Port = 5011 },
+#     @{ Name = "ticketmanagement"; Context = Join-Path $microserviziFolder "TicketManagement"; Image = "beta80/ticketmanagement"; Tag = "dev"; Port = 5007 }
+# )
+
+# foreach ($service in $services) {
+#     $imageName = "$($service.Image):$($service.Tag)"
+#     $containerName = $service.Name
+#     $contextPath = $service.Context
+#     $port = $service.Port
+
+#     Write-Host "==============================================================================="
+
+#     # Imposta il percorso completo al Dockerfile
+#     $dockerfilePath = Join-Path -Path (Resolve-Path $contextPath).Path -ChildPath "Dockerfile"
+
+#     # Verifica se il percorso di contesto esiste
+#     if (-not (Test-Path $contextPath -PathType Container)) {
+#         Write-Host "Errore: Il percorso di contesto $contextPath per il servizio $containerName non esiste." -ForegroundColor Red
+#         continue
+#     }
+
+#     # Verifica se esiste un Dockerfile nel percorso di contesto
+#     if (-not (Test-Path $dockerfilePath)) {
+#         Write-Host "Errore: Nessun Dockerfile trovato in $dockerfilePath per il servizio $containerName." -ForegroundColor Red
+#         continue
+#     }
+
+#     Write-Host "Build dell'immagine Docker per il servizio $containerName utilizzando il Dockerfile..."
+#     try {
+#         Write-Host "Esecuzione comando: docker build -t $imageName -f $dockerfilePath $contextPath"
+#         & docker build -t $imageName -f $dockerfilePath $contextPath
+#         Write-Host "Immagine $imageName costruita con successo."
+#     }
+#     catch {
+#         Write-Host "Errore durante la build dell'immagine ${imageName}: $_" -ForegroundColor Red
+#         exit 1
+#     }
+
+#     Write-Host "Avvio del container Docker per il servizio $containerName..."
+#     try {
+#         # Verifica che la porta sia specificata correttamente
+#         if (-not $port) {
+#             Write-Host "Errore: Nessuna porta specificata per il servizio $containerName." -ForegroundColor Red
+#             continue
+#         }
+
+#         # Rimuovi eventuali container esistenti con lo stesso nome
+#         if (docker ps -a --filter "name=^${containerName}$" --format "{{.Names}}" | Select-String -Pattern "^${containerName}$") {
+#             Write-Host "Rimozione del container esistente con nome $containerName..."
+#             & docker rm -f $containerName
+#         }
+
+#         # Avvia il container con isolamento Hyper-V e flag -it
+#         Write-Host "Esecuzione comando: docker run -d --name $containerName -p $($port):80 --isolation=hyperv $imageName"
+#         & docker run -d --name "$containerName" -p "$($port):80" --isolation=hyperv --entrypoint "powershell.exe" "$imageName" -Command @"
+#             New-Item -Path 'C:\inetpub\wwwroot\log' -ItemType Directory -Force;
+#             net user enel Admin_2024! /add;
+#             net localgroup Administrators enel /add;
+#             icacls 'C:\inetpub\wwwroot' /grant 'Everyone:(OI)(CI)F' /T;
+#             Start-Service w3svc;
+#             while (1 -eq 1) { Start-Sleep -Seconds 3600 }
+# "@
+#         Write-Host "Container $containerName avviato con successo sulla porta $port."
+#     }
+#     catch {
+#         Write-Host "Errore durante l'avvio del container ${containerName}: $_" -ForegroundColor Red
+#         exit 1
+#     }
+# }
 
 Write-Host "==============================================================================="
 Write-Host "Tutte le immagini sono state costruite e i container avviati con successo."

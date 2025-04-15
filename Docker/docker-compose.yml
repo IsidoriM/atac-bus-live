@@ -10,6 +10,10 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      
 
   alarmnotifications:
     build:
@@ -21,6 +25,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
   
   autonomation:
     build:
@@ -32,6 +39,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
 
   configuringattributes:
     build:
@@ -43,6 +53,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
 
   currentdevicestatus:
     build:
@@ -54,6 +67,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
 
   deviceconfiguration:
     build:
@@ -65,6 +81,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       
   historicaldevicesdata:
     build:
@@ -76,6 +95,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       
   processservice:
     build:
@@ -87,6 +109,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       
   site:
     build:
@@ -98,6 +123,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       
   streaming:
     build:
@@ -109,6 +137,9 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
       
   ticketmanagement:
     build:
@@ -120,3 +151,6 @@ services:
     isolation: 'hyperv'
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_URL=http://172.18.0.144:5759/
+      - DB_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
+      - DEFAULT_CONNECTION_STRING=Data Source=172.18.0.144,1433;Initial Catalog=Landscape_Enel;Persist Security Info=True;User ID=enel;Encrypt=False;Password=Contr_24#Ass@
