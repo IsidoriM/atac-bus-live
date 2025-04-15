@@ -130,7 +130,14 @@
     font-size: 0.9vw;
 }
 
- 
+.graph-import-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid;
+    padding-bottom: 10px;
+    font-size: large;
+}
 
 .circle-background {
     position: absolute;

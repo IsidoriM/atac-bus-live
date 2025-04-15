@@ -35,6 +35,8 @@ namespace Landscape.AccessControl.Models
         PARSING = 1,
         PARSED = 2,
         PROCESSING = 3,
-        PROCESSED = 4
+        PROCESSED = 4,
+        ERROR = 5,
+
     }
 }

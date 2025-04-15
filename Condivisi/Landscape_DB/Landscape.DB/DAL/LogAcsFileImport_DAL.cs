@@ -83,6 +83,7 @@ namespace Landscape.DB.DAL
         public void LogAcsFileImportUpdate(
                                             int importLogId,
                                             ImportStatus? status = null,
+                                            LevelLog? levelLog = null,
                                             string message = null,
                                             int? rowsToImport = null,
                                             int? rowsWithErrors = null)
@@ -96,6 +97,9 @@ namespace Landscape.DB.DAL
 
             oComm.Parameters.Add("@ImportStatus", SqlDbType.NVarChar, 20).Value =
                 status.HasValue ? (object)status.ToString() : DBNull.Value;
+
+            oComm.Parameters.Add("@LevelLog", SqlDbType.NVarChar, 20).Value =
+                status.HasValue ? (object)levelLog.ToString() : DBNull.Value;
 
             oComm.Parameters.Add("@Message", SqlDbType.NVarChar, -1).Value =
                 message != null ? (object)message : DBNull.Value;

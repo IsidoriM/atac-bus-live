@@ -123,10 +123,13 @@ namespace Landscape.Server.Controllers
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
+            string clientIp = HttpContext.Current.Request.UserHostAddress ??
+                "NoIpAdr";
+
             LogParCom logCom = new LogParCom()
             {
                 User = model.UserName,
-                IpAdress = "NoIpAdr",
+                IpAdress = clientIp,
                 Thread = "Account",
                 Microservizio = "Landscape.Bridge"
             };

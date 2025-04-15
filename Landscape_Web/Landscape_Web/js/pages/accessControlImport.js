@@ -331,7 +331,7 @@ function sendFile(fileName, data) {
         Data: data
     }, function (result) {
         console.log("Risposta ricevuta:", result);
-        $('#loading').hide(); 
+        $('#loading').hide();
 
         if (!result || result === -1) {
             importMsg("§§MSG/WRONG_RESPONSE", msgType.Error);
@@ -349,6 +349,9 @@ function sendFile(fileName, data) {
         } else {
             importMsg("§§MSG/SUCCESS", msgType.Completed);
         }
+    }).then((result) => {
+        // reload tab....
+        getLogImport()
     });
 }
 
@@ -359,20 +362,21 @@ function getLogImport() {
         let name_id = blockSelected.getAttribute("data-id").split('_')[0];
         let obj = type_IMPORT.filter(x => x.name == name_id)[0];
         const body = document.getElementById('import-tbody-details');
+        let overlay = document.getElementById('overlay-import');
 
         while (body.firstChild) {
             body.removeChild(body.firstChild); // Rimuove ogni elemento figlio
         }
 
         if (obj && obj.call != '') {
-            _api("getList", obj.call, "LogAcsFileImportGet", obj.call, function (result) {
+            debugger
+            overlay.removeAttribute("hidden");
+
+          
+             _api("getList", obj.call, "LogAcsFileImportGet", obj.call, function (result) {
                 console.log("Risposta ricevuta:", result);
 
-                const body = document.getElementById('import-tbody-details');
-
-                while (body.firstChild) {
-                    body.removeChild(body.firstChild); // Rimuove ogni elemento figlio
-                }
+                
                 for (let i = 0; i < result.length; i++) {
 
                     // Crea la riga (<tr>)
@@ -409,6 +413,7 @@ function getLogImport() {
                     imgDownload.src = "img/download_import.png";
                     imgDownload.title = "Scarica modello inserito";
                     imgDownload.classList.add("image-import");
+                    imgDownload.onclick = function () { getFile(result[i].Id) };
                     imgDownload.setAttribute("data-id", `idFileImport-${result[i].Id}`);
                     tdDownload.appendChild(imgDownload);
 
@@ -428,17 +433,43 @@ function getLogImport() {
 
                 syncTableColumnWidths()
                 adjustTableHeadAlignment()
-                showGifAnimate() 
+                 showGifAnimate() 
+
+                 overlay.setAttribute('hidden', true)
+
             });
         }
     }
       
 }
-async function getDetailsImport(id) {
+
+function getFile(id) {
     console.log(id);
+    debugger;
+
+    _api("getObj", "AcsUserBadgeImport", "LogAcsFileImportDownloadFile", id, function (result) {
+
+        const binaryString = atob(result.FileData); 
+        const binaryData = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+            binaryData[i] = binaryString.charCodeAt(i);
+        }
+        const blob = new Blob([binaryData]);
+        const url = window.URL.createObjectURL(blob);
+        var a = document.createElement("a"); 
+        a.href = url;
+        a.download = result.FileName;
+        a.click(); 
+    });
+ 
+}
+
+async function getDetailsImport(id) {
+   
+
     await _api("getList", "AcsUserBadgeImport", "LogAcsFileImportDetailGet", id, function (result) {
-        console.log(result);
-        renderImportDetails(result, '.graph-site-list');
+
+        renderImportDetails(result, '.graph-import-list');
     });
 }
 
@@ -491,6 +522,13 @@ function renderImportDetails(importData, listSelector) {
             listElement.appendChild(listItem);
         });
 
+        if (importData.length == 0) {
+            const noItem = document.createElement('h3');
+
+            noItem.textContent = "Dati non disponibili";
+            listElement.appendChild(noItem);
+        }
+
         console.log("Lista popolata con successo!");
     } catch (error) {
         console.error("Errore durante il rendering della lista:", error);
@@ -505,7 +543,7 @@ function adjustTableHeadAlignment() {
 
     // Calcola la larghezza della scrollbar
     const scrollbarWidth = tbody.clientWidth * 100 / tbody.offsetWidth;
-    debugger;
+    
     // Applica margine o padding al thead per compensare la scrollbar
     if (scrollbarWidth > 0) {
         thead.style.width = `${scrollbarWidth}%`;
@@ -524,7 +562,6 @@ function syncTableColumnWidths() {
     const headerCells = thead.querySelectorAll("th");
     const bodyRows = tbody.querySelectorAll("tr");
 
-    debugger;
     // Applica larghezze corrispondenti ai td nel tbody
     bodyRows.forEach(row => {
         const bodyCells = row.querySelectorAll("td");
@@ -557,7 +594,13 @@ function onFileSelect(evt) {
     console.log("File selezionato");
     var file = evt.files[0];
     //if (!file) return;
-
+    if (file.type != 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        && file.type != 'application/vnd.ms-excel'
+        && file.type != 'text/csv' ) {
+        importMsg("§§MSG/WRONG_FILE_TYPE",'');
+        return;
+    }
+    debugger;
     lastSelectedFileName = file.name;
     var reader = new FileReader();
     importMsg("§§LBL/UPLOADING", msgType.Message);
