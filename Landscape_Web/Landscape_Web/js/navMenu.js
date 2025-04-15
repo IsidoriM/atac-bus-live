@@ -340,7 +340,9 @@ function initAccessControlMenu() {
         addMenuItemRedirect("§§AC_MENU/ACCESS_LOG", "AccessControlLog.aspx");
         addMenuItemRedirect("§§AC_MENU/COMPANY", "AccessControlCompany.aspx");
         addMenuItemRedirect("§§AC_MENU/ROLE", "AccessControlRole.aspx");
-        addMenuItemRedirect("§§AC_MENU/IMPORT", "AccessControlImport.aspx");
+
+        if (_vars.RoleID == adminRoleID)
+            addMenuItemRedirect("§§AC_MENU/IMPORT", "AccessControlImport.aspx");
 
     }
     if ($.cookie("AreaEnable") == "True") {

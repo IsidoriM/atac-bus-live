@@ -273,7 +273,7 @@ function getPrevPage() {
 function getUserBadgeData() {
 
     _api("getList", "AcsUserBadge", "AcsUserBadgeAssignmentGet", "0/0/0/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName +
-        "/" + searchTextAcsUserFiscalCode + "/" + searchAcsUserTenantID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/" + searchAcsBadgeTenantID + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+        "/" + searchTextAcsUserFiscalCode + "/" + searchAcsUserTenantID + "/" + safeParam(searchTextAcsBadgeCode) + "/" + safeParam(searchTextAcsBadgeCode2) + "/" + searchTextAcsBadgeSN + "/" + searchAcsBadgeTenantID + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getDataInfo() {
