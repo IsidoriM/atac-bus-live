@@ -38,13 +38,7 @@
             <!-- Sezione immagini png/gif -->
             <div id="table-img-log" class="card-log-import">
 
-                <div class="image-file-type-import">
-                    <img src="img/fileType/xls.png" title="File xls" />
-                    <i class="fa fa-info-circle" id="tooltip-xls" data-bs-toggle="tooltip" title="Scarica il modello xls, o carica il dataset completato."></i>
-                </div>
 
-                <br />
-                <br />
 
                 <div id="div-gif" style="display: flex; gap: 50px;">
 
@@ -53,7 +47,7 @@
                         <div style="display: inline-flex;">
                             <!-- Cerchio opzione 1 -->
                             <div class="circle-container">
-                                <div class="circle-import active" data-id="action-import-1" data-label="Scarica modello">
+                                <div class="circle-import active" data-id="action-import-1" data-label="Scarica modello" data-bs-toggle="tooltip" title="Scarica il modello xls.">
                                     1
                                 </div>
                                 <div class="connector-line"></div>
@@ -61,7 +55,7 @@
 
                             <!-- Cerchio opzione 2 -->
                             <div class="circle-container">
-                                <div class="circle-import" data-id="action-import-2" data-label="Carica dataset">
+                                <div class="circle-import" data-id="action-import-2" data-label="Carica dataset" data-bs-toggle="tooltip" title="Carica il dataset completato.">
                                     2
                                 </div>
 
@@ -88,7 +82,7 @@
             <!-- Sezione tabella in attesa...della chimaata.. -->
             <div>
                 <div class="details-import">
-         <div class="overlay" id="overlay-import" hidden="hidden"></div>
+                    <div class="overlay" id="overlay-import" hidden="hidden"></div>
 
                     <!-- Div per la tabella -->
                     <div class="dataTable" style="width: 60%;">
@@ -96,10 +90,11 @@
                             <thead style="display: table; width: 100%;">
                                 <tr>
                                     <th style="width: 10%">§§TBL/RESULT </th>
-                                    <th style="width: 20%">§§TBL/DATE </th>
+                                    <th style="width: 15%">§§TBL/DATE </th>
+                                    <th style="width: 10%">§§TBL/TIME </th>
                                     <th style="width: 20%">§§TBL/TYPE </th>
                                     <th style="width: 20%">§§TBL/USERS </th>
-                                    <th style="width: 15%">§§TBL/FILE </th>
+                                    <th style="width: 10%">§§TBL/FILE </th>
                                 </tr>
                             </thead>
                             <tbody id="import-tbody-details" class="fixed-table">
@@ -139,17 +134,11 @@
     <script type="text/javascript" src="dist/pages/accessControlImport.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <% #endif %>
 
-    <script>
+
+    <script type="text/javascript">
         $(document).ready(function () {
-            console.log("READY OK");
-
-            $("#files").on("change", function (e) {
-                console.log("CAMBIATO IL FILE");
-            });
-
-            $("#files").on("click", function () {
-                console.log("CLICK SUL FILE");
-            });
+            initAccessControlMenu();
+            initAccessControlImport();
         });
     </script>
 </asp:Content>
@@ -160,12 +149,6 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="ContentAlarms" runat="server">
     <uc1:NavMenu runat="server" ID="NavMenu" />
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-            initAccessControlMenu();
-            initAccessControlImport();
-        });
-    </script>
 </asp:Content>
 
 

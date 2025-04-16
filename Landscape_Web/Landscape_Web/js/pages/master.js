@@ -552,6 +552,8 @@ $(document).on('click', "#link-about", function (e) {
 
 });
 
+
+
 function initMasterPage() {
     if (!sessionStorage.icons)
         _getIcons(iconsGet);
@@ -878,6 +880,8 @@ window.addEventListener('resize', function () {
         if (rect.top < 0) {
             widget.style.top = '0px'; // Posiziona al bordo superiore
         }
+       
+
     } else {
         console.error('Elemento con classe "zoomWidget" non trovato!');
     }

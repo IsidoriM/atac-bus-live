@@ -238,6 +238,34 @@ li.li-graph-details:hover, .row-access-details:hover {
     font-size: large;
 }
 
+.log-user-filter-header-interval {
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    gap: 10px;
+}
+    .log-user-filter-header-interval h4 {
+        display: inline-block;
+        min-width: 50px;
+        max-width: 100px;
+    }
+
+.log-dash-filter-day {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10%;
+}
+
+    .log-dash-filter-day > .log-user-filter-header-interval:first-child {
+        margin-left: 0; /* Sposta il primo elemento completamente a sinistra */
+        align-self: flex-start; /* Assicurati che sia allineato a sinistra */
+    }
+
+    .log-dash-filter-day > .log-user-filter-header-interval:nth-child(2) {
+        margin: 0% 0% 0% 5%;
+        text-align: start;
+    }
+
 .graph-device-list li {
     display: flex;
     align-items: center;
@@ -337,7 +365,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     align-items: flex-start; /* Allineamento dall'alto */
     padding: 10px;
     height: 500px; /* Altezza fissa */
-    width: 40%;
+    width: 35%;
     margin-left: 0.3rem;
     margin-bottom: 20px;
 }
@@ -566,8 +594,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     display: flex;
     gap: 10px;
     overflow: hidden;
-    max-height: 0; /* Pannello chiuso */
-    opacity: 0; /* Invisibile */
+ 
     transition: max-height 0.5s ease, opacity 0.5s ease;
 }
 
@@ -730,7 +757,7 @@ li.li-graph-details:hover, .row-access-details:hover {
         align-items: center;
         margin-bottom: 20px;
         flex-direction: row;
-        gap: 15px;
+        gap: 26px;
         border-bottom: 1px solid white;
         padding-top: 0.3vw;
         padding-bottom: 0.3vw;
@@ -753,6 +780,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     }
 
     .log-access .date {
+        letter-spacing: 1px;
         width: 25%; /* La data occupa il 30% dello spazio disponibile */
         white-space: nowrap; /* Impedisce che il testo vada a capo */
         text-align: center;
@@ -781,6 +809,11 @@ li.li-graph-details:hover, .row-access-details:hover {
     gap: 3px;
 }
 
+.info-log-dash-row-graph {
+    display: inline-flex;
+    gap: 30px;
+    width: 98%;
+}
 .graph-card-layout {
     display: inline-flex;
     width: 100%;
