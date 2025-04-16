@@ -1045,6 +1045,7 @@ a {
 
     .dropdown-menu > li > a {
         color: #FFF;
+        padding: 3px 3px;
     }
 
         .dropdown-menu > li > a > .glyphicon,
@@ -1399,8 +1400,11 @@ a {
 
     .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
         position: absolute;
-        right: 0;
+        right: 50px;
         left: auto;
+        padding: 14px;
+        border-radius: 2px 0px 0px 30px;
+        border: 1px solid #ddd;
     } 
 
 @media (max-width: 991px) {
@@ -1414,10 +1418,9 @@ a {
 
             .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
                 position: absolute;
-                right: 5%;
+                right: 51px;
                 left: auto;
                 border: 1px solid #ddd;
-                background: #fff;
             }
 }
 

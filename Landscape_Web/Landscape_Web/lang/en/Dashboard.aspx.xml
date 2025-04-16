@@ -109,6 +109,18 @@
 			<Name>PAGE_LABELS</Name>
 			<Labels>
 				<LangLabel>
+					<Name>DATE_INTERVAL</Name>
+					<Text>Date Intervals</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TIME_INTERVAL</Name>
+					<Text>Time Intervals</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DAY_SELECTED</Name>
+					<Text>Selected day</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>UNIT</Name>
 					<Text>Territorial Units</Text>
 				</LangLabel>

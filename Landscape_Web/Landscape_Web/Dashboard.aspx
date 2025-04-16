@@ -95,10 +95,10 @@
         <!-- Sezione generatrice Unità -->
         <div id="openDetail">
             <div class="header-unit-dash">
-                  <h2 style="justify-self: center; font-size: 1.5vw;">§§PAGE_LABELS/UNIT </h2>
-                                <a id="block-all"  class="button-link block-container"  style="background-color: transparent !important;border: 0px solid transparent !important;    box-shadow: none;"> (Tutte) </a>
+                <h2 style="justify-self: center; font-size: 1.5vw;">§§PAGE_LABELS/UNIT </h2>
+                <a id="block-all" class="button-link block-container" style="background-color: transparent !important; border: 0px solid transparent !important; box-shadow: none;">(Tutte) </a>
             </div>
-          
+
 
             <br />
             <div id="data-ut-unavailable" style="display: none; position: absolute;">
@@ -350,8 +350,9 @@
 
             <br />
             <div id="blockLog" class="details-block card" style="transform-origin: left; margin: 0px 20px;">
-                <div class="overlayLog" id="overlayLog"></div>
 
+                <div class="overlayLog" id="overlayLog">
+                </div>
 
                 <div id="data-logs-unavailable" style="display: none; position: absolute; top: 50%;">
                     <h2 id="logs-unavailable"></h2>
@@ -359,9 +360,11 @@
 
 
                 <header class="card-header">
-                    <h3>Log dell'Utente</h3>
-                    <div>
-                        <h4 style="margin-bottom: 0px;">Periodo</h4>
+                    <h3>§§PAGE_LABELS/GRAPH_LOG</h3>
+
+                    <!--INTERVALLO DATE -->
+                    <div class="log-user-filter-header-interval">
+                        <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/DATE_INTERVAL</h4>
 
                         <div class="date-filter">
                             <div class="formLabel" style="padding: 5px;">
@@ -377,33 +380,63 @@
                         </div>
                     </div>
 
-                </header>
 
-                <div style="display: inline-flex; gap: 30px;">
-                    <div class="container-log">
-                        <div class="box zoom" style="transform-origin: left;">
-                            <div style="display: flex; justify-content: center;">
-                                <h3>§§PAGE_LABELS/GRAPH_LOG</h3>
-                                <i class="fa fa-filter" aria-hidden="true" style="font-size: 2em; cursor: pointer;" onclick="filterLog()"></i>
+                    <div class="log-dash-filter-day">
+
+
+                        <!--INTERVALLO ORE -->
+                        <div class="log-user-filter-header-interval"style="width:30%">
+                            <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/TIME_INTERVAL</h4>
+
+                            <div class="date-filter">
+                                <div class="formLabel" style="padding: 5px;">
+                                    §§PAGE_LABELS/ACCESS_START<br />
+                                    <div class="filter-input-wrapper">
+                                        <input type="time" id="filterTime-start" class="formInput" placeholder="Orario" value="00:00" />
+                                        <span class="clear-btn" data-target="filterTime-start">&times;</span>
+                                    </div>
+                                </div>
+                                <div class="formLabel" style="padding: 5px;">
+                                    §§PAGE_LABELS/ACCESS_END<br />
+                                    <div class="filter-input-wrapper">
+                                        <input type="time" id="filterTime-end" class="formInput" placeholder="Orario" value="23:59" />
+                                        <span class="clear-btn" data-target="filterTime-end">&times;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filtro giorno -->
+                        <div class="log-user-filter-header-interval" style="width:60%">
+                            <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/DAY_SELECTED</h4>
+
+                            <div class="date-filter">
+                                <div class="formLabel" style="padding: 5px;">
+                                    <br />
+                                    <input type="text" id="txtDtSelectedLog" class="formInput" style="width: 6.5vw" />
+                                    <input type="button" id="btnDtSelectedLog" class="formButtonDate" value=">>" />
+                                </div>
+
 
                             </div>
 
-                            <div id="sectionFilterLog">
-                                <div class="filter-input-wrapper">
-                                    <input type="date" id="filterDate" class="formInput" placeholder="Data" />
-                                    <span class="clear-btn" data-target="filterDate">&times;</span>
-                                </div>
-                                <!-- Campo Orario -->
-                                <div class="filter-input-wrapper">
-                                    <input type="time" id="filterTime" class="formInput" placeholder="Orario" />
-                                    <span class="clear-btn" data-target="filterTime">&times;</span>
-                                </div>
-                                <!-- Campo IP -->
-                                <div class="filter-input-wrapper">
-                                    <select id="filterIP" class="formSelect login-ip-select" multiple="multiple"></select>
-                                    <span class="clear-btn" data-target="filterIP">&times;</span>
-                                </div>
+                        </div>
 
+                        <div style="width:10%"></div>
+                    </div>
+
+                </header>
+
+
+                <div class="info-log-dash-row-graph">
+
+                    <div class="container-log">
+                        <div class="box zoom" style="transform-origin: left;">
+
+
+
+                            <div id="sectionFilterLog">
+                                <!-- filtro nel dettaglio log -->
                             </div>
 
                             <div id="tab-log" class="card-new">
@@ -415,35 +448,39 @@
 
                     </div>
 
-                    <div class="container-canv zoom" style="width: 40%;">
-                        <canvas id="logTimeLine"></canvas>
+                    <div class="container-canv zoom" style="width: 35%;">
+                        <canvas id="logTimeLine" style="z-index: 5;"></canvas>
                     </div>
 
-                    <div class="container-canv zoom" style="width: 40%;">
+                    <div class="container-canv zoom" style="width: 28%;">
                         <canvas id="logCake"></canvas>
                     </div>
-
-
-
 
                 </div>
 
                 <div class="button-container">
                     <a href="LogOperator.aspx" class="button-link">§§PAGE_LABELS/LOGIN_LINK
-             <span class="icon">
-                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
-                     <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
-                 </svg>
-             </span>
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h14v-6q0-.425.288-.712T20 12t.713.288T21 13v6q0 .825-.587 1.413T19 21zM19 6.4L10.4 15q-.275.275-.7.275T9 15t-.275-.7t.275-.7L17.6 5H15q-.425 0-.712-.288T14 4t.288-.712T15 3h5q.425 0 .713.288T21 4v5q0 .425-.288.713T20 10t-.712-.288T19 9z"></path>
+                            </svg>
+                        </span>
                     </a>
                 </div>
             </div>
-            <!-- Container per elementi -->
+
+
+
+
 
         </div>
 
-        <br />
+
+
     </div>
+
+
+
 
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -451,11 +488,11 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
 
-     <% #if DEBUG %>
-     <script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
-     <% #else %>
-     <script type="text/javascript" src="dist/pages/dashboard.min.js?v=<%=Application["Version"].ToString()%>"></script>
-     <% #endif %>
+    <% #if DEBUG %>
+    <script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
+    <% #else %>
+    <script type="text/javascript" src="dist/pages/dashboard.min.js?v=<%=Application["Version"].ToString()%>"></script>
+    <% #endif %>
 
     <script type="text/javascript">
 

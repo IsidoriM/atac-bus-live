@@ -102,7 +102,7 @@ function activeSelector() {
                 dynamicLabel.setAttribute('for', '')
                 dynamicSpan.textContent = "Scarica modello";
             } else if (id === "action-import-2") {
-                debugger;
+
                 //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
                
                 actionLink.appendChild(input_file);
@@ -369,7 +369,7 @@ function getLogImport() {
         }
 
         if (obj && obj.call != '') {
-            debugger
+            
             overlay.removeAttribute("hidden");
 
           
@@ -395,7 +395,12 @@ function getLogImport() {
                     const date = new Date(result[i].DateLog);
                     const formattedDate = `${date.toLocaleDateString()}`;
                     const formattedTime = `${date.toLocaleTimeString()}`;
-                    tdDate.innerHTML = `${formattedDate} <span style="font-size: smaller; display: block;">${formattedTime}</span>`;
+                    tdDate.innerHTML = `${formattedDate}`;
+
+
+                    // Time (<td>)
+                    const tdTime = document.createElement("td");
+                    tdTime.innerHTML = `<span style="font-size: smaller; display: block;">${formattedTime}</span>`;
 
                     // type (<td>)
                     const tdType = document.createElement("td");
@@ -420,6 +425,7 @@ function getLogImport() {
                     // Aggiungi le colonne alla riga
                     tr.appendChild(tdImage);
                     tr.appendChild(tdDate);
+                    tr.appendChild(tdTime);
                     tr.appendChild(tdType);
                     tr.appendChild(tdFullName);
                     tr.appendChild(tdDownload);
@@ -445,7 +451,7 @@ function getLogImport() {
 
 function getFile(id) {
     console.log(id);
-    debugger;
+
 
     _api("getObj", "AcsUserBadgeImport", "LogAcsFileImportDownloadFile", id, function (result) {
 
@@ -498,25 +504,14 @@ function renderImportDetails(importData, listSelector) {
                 `<span class="import-details-message">  ${item.RowErrMessage}</span> `;
 
             rowDetails.innerHTML = ` 
-                <strong class="strong-import-title">${item.RowIndex}: </strong>` +
+                <strong class="strong-import-title">${item.RowIndex} </strong>` +
                 message_err +
                 `<br />` +
                 `<span class="import-details-data"> - ${item.OriginalData}</span>`
             ;
 
-            // Aggiungi il pulsante di associazione dinamico
-            const actionButton = document.createElement('button');
-            actionButton.classList.add('btn-import-action');
-            actionButton.textContent = "Dettagli";
-            actionButton.setAttribute("data-id", `idFileImport-${item.Id}`);
-            actionButton.onclick = () => {
-                console.log(`Dettagli cliccati per ID: ${item.Id}`);
-                // Puoi gestire ulteriori azioni qui
-            };
-
             // Componi l'elemento della lista
             listItem.appendChild(rowDetails); // Aggiungi i dettagli della riga
-            //listItem.appendChild(actionButton); // Aggiungi il pulsante azione
 
             // Aggiungi l'elemento <li> alla lista
             listElement.appendChild(listItem);
@@ -600,7 +595,7 @@ function onFileSelect(evt) {
         importMsg("§§MSG/WRONG_FILE_TYPE",'');
         return;
     }
-    debugger;
+
     lastSelectedFileName = file.name;
     var reader = new FileReader();
     importMsg("§§LBL/UPLOADING", msgType.Message);

@@ -219,7 +219,7 @@ $(document).on('change', "#txtDtEnd", function (e) {
 
 */
 
-$(document).on('change', "#txtDtStart, #txtDtStartLog", function (e) {
+$(document).on('change', "#txtDtStart, #txtDtStartLog, #txtDtSelectedLog", function (e) {
     if (dateFormat(this.value, dateFormatString)) { return; }
     bootbox.alert("§§MSG/WRONG_START_DATE",
         function (result) {
@@ -319,6 +319,7 @@ function initFilterDateInputLog() {
         GetMyLogs();
     });
 
+    // start day
     $("#btnDtStartLog").datepicker({
         format: dateFormatString,
         language: datePickerLanguage,
@@ -327,6 +328,7 @@ function initFilterDateInputLog() {
         toggleActive: false
     }).on('hide', dtStartChangedLog);
 
+    // end day
     $('#btnDtStartLog').click(function () {
         $('#btnDtStartLog').datepicker('show');
     });
@@ -342,6 +344,20 @@ function initFilterDateInputLog() {
     $('#btnDtEndLog').click(function () {
         $('#btnDtEndLog').datepicker('show');
     });
+
+    // selected day  // txtDtSelectedLog
+    $("#btnDtSelectedLog").datepicker({
+        format: dateFormatString,
+        language: datePickerLanguage,
+        autoclose: true,
+        todayHighlight: true,
+        toggleActive: false
+    }).on('hide', dtSelectedChangedLog);
+
+    $('#btnDtSelectedLog').click(function () {
+        $('#btnDtSelectedLog').datepicker('show');
+    });
+
 }
 function dtStartChangedLog(ev) {
     $(this).datepicker("hide");
@@ -361,6 +377,15 @@ function dtEndChangedLog(ev) {
     $("#txtDtEndLog")[0].value = ev.date.formatDate(dateFormatString);
     checkHasValuesLog();
     GetMyLogs();
+
+}
+function dtSelectedChangedLog(ev) {
+    $(this).datepicker("hide");
+    if (typeof ev.date == "undefined")
+        return;
+    $(this)[0].value = ">>";
+    $("#txtDtSelectedLog")[0].value = ev.date.formatDate(dateFormatString);
+    
 
 }
 function checkHasValuesLog() {
@@ -438,6 +463,8 @@ function initPage() {
 
     setTimeHistory('txtDtStartLog', 'txtDtEndLog');
     initFilterDateInputLog(); 
+    filterLog();
+
 
     // Attivazione tooltip pagina
     activeTooltip();
@@ -786,15 +813,26 @@ function setCopyLogs(logs) {
     console.log('LOG IN ARRIVO: ')
     console.log(logs)
 
-    // Ciclo che aggiunge una proprietà "ip" a ciascun log
-    logs.forEach((log, index) => {
-        log.ip = testIPs[index % testIPs.length];
-    });
-    console.log('LOG MODIFICATI TEMP: ')
-    console.log(logs)
+    if (logs != -1) {
+        // Ciclo che aggiunge una proprietà "ip" a ciascun log
+        logs.forEach((log, index) => {
+            log.ip = testIPs[index % testIPs.length];
+        });
+        console.log('LOG MODIFICATI TEMP: ')
+        console.log(logs)
+        console.log(logs.length)
 
-    // filterIP
+
+
+        logs_mem = logs;
+        logs_original = logs.slice();  // Salva una copia completa
+        populateLogs(logs);
+        initTimelineChart(logs);
+        initCakeChart(logs);
+    }
    
+    // filterIP
+   /*
     const selectElement = document.getElementById('filterIP');
     const clearButton = document.querySelector('.clear-btn[data-target="filterIP"]');
     selectElement.innerHTML = '';
@@ -820,13 +858,9 @@ function setCopyLogs(logs) {
         console.log("Selection cleared."); // Ripristina la selezione
     });
 
-    console.log(logs.length)
-    debugger;
-    logs_mem = logs;
-    logs_original = logs.slice();  // Salva una copia completa
-    populateLogs(logs);
-    initTimelineChart(logs);
-    initCakeChart(logs);
+   */
+   
+
     const overlay_log = document.getElementById("overlayLog");
     overlay_log.hidden = true;
 }
@@ -842,12 +876,13 @@ function populateLogs(logs) {
         const [date, time] = log.LogOperatorDate.split('T'); 
         const timeWithoutMilliseconds = time.split('.')[0]; 
         let ip = log.ip ?? "Undefined";
+        const formatted_logDate = new Date(date).toLocaleDateString("it-IT");
 
         const listItem = document.createElement('li');
         listItem.classList.add('row-access-details')
         listItem.innerHTML = `
             <span class="icon"></span>
-            <span class="date">${date}</span> 
+            <span class="date">${formatted_logDate}</span> 
             <span class="time">${timeWithoutMilliseconds}</span>
             <span class="divider">-</span>
             <span class="ip-address">${ip}</span>
@@ -856,65 +891,42 @@ function populateLogs(logs) {
     });
 }
 
-/*
-
-
-// Gestisce la visibilità del pannello filtro usando una classe (es. show-filter)
-function filterLog() {
-
-    const filterSection = document.querySelector('#sectionFilterLog');
-    const parentCard = document.querySelector('#blockLog');
-    filter_log = !filter_log;
-
-    if (filter_log) {
-        filterSection.classList.add('show-filter');
-        parentCard.style.height = `${parentCard.scrollHeight + filterSection.scrollHeight}px`; // Calcola nuova altezza
-        parentCard.style.marginBottom = '20px'; // Sposta gli elementi sotto
-    } else {
-        filterSection.classList.remove('show-filter');
-        parentCard.style.height = ''; // Ripristina altezza originale
-        parentCard.style.marginBottom = ''; // Ripristina margine originale
-    }
-
-    // Associa gli eventi agli input e ai pulsanti clear per aggiornare la ricerca
-    document.getElementById('filterDate').addEventListener('input', searchLogs);
-    document.getElementById('filterTime').addEventListener('input', searchLogs);
-    document.getElementById('filterIP').addEventListener('input', searchLogs);
-
-    document.querySelectorAll('.clear-btn').forEach(button => {
-        button.addEventListener('click', function () {
-            const targetId = this.getAttribute('data-target');
-            document.getElementById(targetId).value = '';
-            searchLogs();
-        });
-    });
-}*/
-
+ 
 // Funzione che filtra i log in base ai valori degli input e aggiorna lista e grafici
 function searchLogs() {
-    const dateFilter = document.getElementById('filterDate').value; // formato: YYYY-MM-DD
-    const timeFilter = document.getElementById('filterTime').value; // formato: HH:MM
-    const ipFilter = document.getElementById('filterIP').value.trim().toLowerCase();
+    // Day selected
+    const dateFilter = document.getElementById('txtDtSelectedLog').value; // formato: YYYY-MM-DD
+
+    // Time start
+    const timeFilter_start = document.getElementById('filterTime-start').value || "00:00"; // HH:MM    
+    // Time end
+    const timeFilter_end = document.getElementById('filterTime-end').value || "23:59"; // HH:MM
+
 
     // Filtra partendo sempre dall'array completo logs_original
     let filteredLogs = logs_original.filter(log => {
         const [logDate, logTimeFull] = log.LogOperatorDate.split('T');
         const logTime = logTimeFull.split('.')[0]; // es.: "14:35:22"
 
+        const formatted_logDate = new Date(logDate).toLocaleDateString("it-IT");
+
+        // Converti gli orari in oggetti Date fittizi per il confronto
+        const timeStart = new Date(`1970-01-01T${timeFilter_start}:00`);
+        const timeEnd = new Date(`1970-01-01T${timeFilter_end}:00`);
+        const logTimeDate = new Date(`1970-01-01T${logTime}`);
+
         let match = true;
-        if (dateFilter && logDate !== dateFilter) {
+        if (dateFilter && formatted_logDate !== dateFilter) {
             match = false;
         }
-        if (timeFilter && !logTime.startsWith(timeFilter)) {
+        if (logTimeDate < timeStart || logTimeDate > timeEnd) {
             match = false;
         }
-        // Usa includes() anziché contains()
-        if (ipFilter && (!log.ip || !log.ip.toLowerCase().includes(ipFilter))) {
-            match = false;
-        }
+        
         return match;
     });
 
+    debugger;
     logs_mem = filteredLogs;  // Aggiorna anche la variabile logs_mem con la selezione filtrata
     populateLogs(filteredLogs);
     // Aggiorna ciascun grafico con i log filtrati
@@ -1043,13 +1055,15 @@ function initTimelineChart(logs) {
                 if (elements && elements.length > 0) {
                     const index = elements[0].index;
                     const clickedDate = this.data.labels[index];
+                    const formatted_clickedDate = new Date(clickedDate).toLocaleDateString("it-IT")
                     console.log(clickedDate)
                     // Se esiste, chiama una funzione per aggiornare la lista dei log in base alla data cliccata.
                     // Recupera il valore dall'input (assicurati che l'ID sia corretto)
-                    const inputField = document.getElementById("filterDate");
+
+                    const inputField = document.getElementById("txtDtSelectedLog");
                     const selectedDate = inputField ? inputField.value : "";
 
-                    if (clickedDate === selectedDate) {
+                    if (formatted_clickedDate === selectedDate) {
                         // Se la data cliccata è la stessa dell'input, resetta il campo
                         inputField.value = "";
                         // Qui puoi eventualmente richiamare una funzione per aggiornare la lista dei log
@@ -1059,7 +1073,7 @@ function initTimelineChart(logs) {
                         }
                     }else 
                     if (typeof updateLogListForDate === 'function') {
-                        updateLogListForDate(clickedDate);
+                        updateLogListForDate(formatted_clickedDate);
                     }
                 }
             }
@@ -1085,12 +1099,11 @@ function updateTimelineChart(logs) {
 }
 // Aggiorna la lista dei log
 function updateLogListForDate(date) {
+    //  $('#txtDtSelectedLog').val()
+    const temp = document.getElementById('txtDtSelectedLog'); 
 
-    const temp = document.getElementById('filterDate');
     temp.value = date;
-    if (!document.getElementById('sectionFilterLog').classList.contains('show-filter')) {
-        filterLog()
-    }
+     
 
     searchLogs()
 }
@@ -1241,49 +1254,23 @@ function monitorTransition(filterSection, tabSection) {
 
 function filterLog() {
 
-    const filterSection = document.querySelector('#sectionFilterLog');
-    const tabSection = document.getElementById('tab-log');
-
-
-    // In questo esempio usiamo solo la gestione delle classi per la visibilità tramite opacità/altezza
-    filter_log = !filter_log;
-    if (filter_log) {
-        requestAnimationFrame(() => monitorTransition(filterSection, tabSection));
-
-        filterSection.classList.add('show-filter');
-    } else {
-        filterSection.classList.remove('show-filter');
-
-        // Ripristina l'altezza con transizione fluida
-        const filterHeight = filterSection.scrollHeight; // Altezza completa del filtro
-        const tabHeight = tabSection.offsetHeight; // Altezza attuale della tabella
-
-        tabSection.style.transition = "height 0.2s ease"; // Assicura una transizione fluida
-        tabSection.style.height = `${tabHeight + filterHeight}px`; // Ripristina l'altezza dinamicamente
-
-        // Elimina la transizione al termine per evitare scatti
-        setTimeout(() => {
-            tabSection.style.transition = ""; // Rimuove la transizione
-            tabSection.style.height = ""; // Torna all'altezza originale
-        }, 100);
-    }
+   
     // Associa gli eventi "input" per aggiornare il filtraggio dinamico
-    document.getElementById('filterDate').addEventListener('input', searchLogs);
-    document.getElementById('filterTime').addEventListener('input', searchLogs);
-    document.getElementById('filterIP').addEventListener('input', searchLogs);
+    document.getElementById('txtDtSelectedLog').addEventListener('input', searchLogs);
+    document.getElementById('filterTime-start').addEventListener('input', searchLogs);
+    document.getElementById('filterTime-end').addEventListener('input', searchLogs);
 
     // Associa gli eventi "click" per i pulsanti "clear"
     document.querySelectorAll('.clear-btn').forEach(button => {
         button.addEventListener('click', function () {
-
+            console.log('Button clicckkattooo');
             const targetId = this.getAttribute('data-target');
             document.getElementById(targetId).value = '';
             searchLogs();
         });
     });
 }
-
-
+ 
 
 
 /*  SITI  */
@@ -2019,6 +2006,7 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
             const okEvents = includeOk ? (detailedOk[dateKey] || []) : []; // Recupera eventi "ok" se inclusi
             const koEvents = includeKo ? (detailedKo[dateKey] || []) : []; // Recupera eventi "ko" se inclusi
 
+            const formatted_dateKey = new Date(dateKey).toLocaleDateString("it-IT");
             // Se non ci sono eventi per questa data, salta
             if (okEvents.length === 0 && koEvents.length === 0) return;
 
@@ -2028,7 +2016,7 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
 
             const dateTitle = document.createElement('span');
             dateTitle.classList.add('span-access-title')
-            dateTitle.textContent = `${dateKey}`;
+            dateTitle.textContent = `${formatted_dateKey}`;
             dateContainer.appendChild(dateTitle);
 
             // Combina gli eventi "ok" e "ko" in un unico array

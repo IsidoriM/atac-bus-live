@@ -107,7 +107,18 @@
 		<LangGroup>
 			<Name>PAGE_LABELS</Name>
 			<Labels>
-				 
+				<LangLabel>
+					<Name>DATE_INTERVAL</Name>
+					<Text>Intervallo Date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TIME_INTERVAL</Name>
+					<Text>Intervallo orario</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DAY_SELECTED</Name>
+					<Text>Giorno selezionato</Text>
+				</LangLabel>
 				<LangLabel>
 					<Name>UNIT</Name>
 					<Text>Unità Territoriali</Text>

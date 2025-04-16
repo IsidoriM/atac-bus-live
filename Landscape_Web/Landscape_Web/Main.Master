@@ -279,7 +279,7 @@
 }
 
 .dropdown-menu > li > a:hover {
-    background-color: #e1e3e9;
+    background-color: #a0a0a075;
     color: #333;
 }
 
@@ -332,10 +332,10 @@
                             <img id="imgSiteAlert" class="imgSiteAlert" src="img/siteAlert.png" onclick="_showAlertWindow();" style="float: left; margin-right: 15px; right:1vw; top:1vh; height:3vh; display:none;"/>
                             <ul class="nav navbar-nav">
 
-                                <li class="infoBarCount" id="infoBarDevicesLink"></li>
-                                <li class="infoBarCount" id="infoBarSensorsLink"></li>
-                                <li class="infoBarCount" id="infoBarAreasLink"></li>
-                                <li class="infoBarCount" id="infoBarAlarmsLink"></li>
+                                <li class="infoBarCount" id="infoBarDevicesLink" data-bs-toggle="tooltip-main" title="Device"></li>
+                                <li class="infoBarCount" id="infoBarSensorsLink" data-bs-toggle="tooltip-main" title="Sensori"></li>
+                                <li class="infoBarCount" id="infoBarAreasLink" data-bs-toggle="tooltip-main" title="Aree"></li>
+                                <li class="infoBarCount" id="infoBarAlarmsLink" data-bs-toggle="tooltip-main" title="Allarmi"></li>
 
                                 
 
@@ -353,11 +353,12 @@
                                             <li id="liMenuLock" style="display: none; font-size: large !important;">
                                             <a href='' onclick="_lockApp()"><i class="fa fa-lock"></i><span>LOCK</span></a>
                                         </li>
-                                            <li style="font-size: large !important;">
+                                            <li style="font-size: large !important;text-align: center;">
+                                                <i class="fa fa-user" aria-hidden="true" style="color:white !important;"></i>
                                                     <span class="card-user-info">
                                                     <span class="user-name-info">
                                                     <!-- Dettagli utente -->
-                                                        <span>Username: </span>
+                                                        
                                                         <span id="userNameActual"></span> 
                                                         
                                                     </span>
@@ -386,7 +387,9 @@
                                                              <%
                                                          } %>
                                                  </ul>
+                                                <br />
                                               </li>
+                                        
                                             <li style="font-size: large !important;">
                                                 <a href='Login.aspx?logout=1'><i class="fa fa-sign-out"></i><span>SIGN OUT</span></a>
                                             </li>         

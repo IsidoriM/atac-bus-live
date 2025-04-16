@@ -45,7 +45,11 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>DATE</Name>
-			  <Text>DATA AZIONE</Text>
+			  <Text>DATA</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TIME</Name>
+			  <Text>ORARIO</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>TYPE</Name>
