@@ -8,6 +8,7 @@ services:
     ports:
       - "5002:80"
     isolation: 'hyperv'
+    user: "ContainerAdministrator"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - LOG_URL=http://172.18.0.144:5759/
@@ -16,6 +17,8 @@ services:
     entrypoint: >
       powershell.exe -NoProfile -Command "
         try {
+          New-Item -Path \"C:\\Windows\\Fonts\" -ItemType Directory -Force;
+          Copy-Item -Path \"C:\\inetpub\\wwwroot\\fonts\\*\" -Destination \"C:\\Windows\\Fonts\" -Recurse -Force;
           New-Item -Path \"C:\\inetpub\\wwwroot\\log\" -ItemType Directory -Force;
           net user enel Admin_2024! /add;
           net localgroup Administrators enel /add;
