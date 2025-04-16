@@ -264,7 +264,7 @@ namespace Landscape.AccessControl.Controllers
             try
             {
                 //evita problemi font mancanti nel microservizio
-                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Arial");
+                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Lucon");
 
                 using (var stream = new MemoryStream(fileData))
                 using (var workbook = new XLWorkbook(stream))
