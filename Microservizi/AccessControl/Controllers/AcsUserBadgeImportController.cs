@@ -1,4 +1,5 @@
 using ClosedXML.Excel;
+using ClosedXML.Graphics;
 using Google.Apis.Logging;
 using Landscape.AccessControl.Models;
 using Landscape.DB.BLL;
@@ -258,9 +259,13 @@ namespace Landscape.AccessControl.Controllers
         private int ParseExcel(byte[] fileData, out List<ImportRow> rows)
         {
             rows = new List<ImportRow>();
+            
 
             try
             {
+                //evita problemi font mancanti nel microservizio
+                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Arial");
+
                 using (var stream = new MemoryStream(fileData))
                 using (var workbook = new XLWorkbook(stream))
                 {

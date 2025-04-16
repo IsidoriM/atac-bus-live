@@ -201,6 +201,7 @@ function btnOnConfirm() {
             },
             callback: function (result) {
                 if (result) {
+                    debugger
                     var cod_badge = $("#txtAcsBadgeCode")[0].value;
                     var sn_badge = $("#txtAcsBadgeSN")[0].value;
                     checkBadge(cod_badge, sn_badge, continue_btnOnConfirm)
@@ -209,6 +210,7 @@ function btnOnConfirm() {
         });
     }
     else {
+        debugger
         var cod_badge = $("#txtAcsBadgeCode")[0].value;
         var sn_badge = $("#txtAcsBadgeSN")[0].value;
         checkBadge(cod_badge, sn_badge, continue_btnOnConfirm)
@@ -456,7 +458,7 @@ function getPrevPage() {
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {
     var currID = selectedID() == null ? 0 : selectedID();
-    _api("GetInt", "AcsBadge", "AcsBadgeExists", currID + '/' + acsBadgeCode + "/" + acsBadgeSN, continueCheck);
+    _api("GetInt", "AcsBadge", "AcsBadgeExists", currID + '/' + safeParam(acsBadgeCode) + "/" + safeParam(acsBadgeSN), continueCheck);
 }
 
 function getAcsBadgeType(result) {

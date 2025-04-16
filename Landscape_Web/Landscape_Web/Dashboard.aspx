@@ -450,7 +450,12 @@
     <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
-    <script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
+
+     <% #if DEBUG %>
+     <script type="text/javascript" src="js/pages/dashboard.js?v=<%=Application["Version"].ToString()%>"></script>
+     <% #else %>
+     <script type="text/javascript" src="dist/pages/dashboard.min.js?v=<%=Application["Version"].ToString()%>"></script>
+     <% #endif %>
 
     <script type="text/javascript">
 
