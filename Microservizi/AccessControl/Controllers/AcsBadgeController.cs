@@ -66,7 +66,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                result = AcsBadge_bll.AcsBadgeExists(AcsBadgeID, AcsBadgeCode, AcsBadgeSN);
+                result = AcsBadge_bll.AcsBadgeExists(AcsBadgeID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeSN));
                 AcsBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
