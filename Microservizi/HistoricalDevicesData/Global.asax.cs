@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using System.Web.SessionState;
+using System.Configuration;
 
 using Landscape.HistoricalDevicesData.Controllers;
 using Landscape.DB.BLL;
@@ -32,50 +33,51 @@ namespace Landscape.HistoricalDevicesData
 
         protected void Application_Start()
         {
-            ONE_Config.ConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DBConnectionString"].ConnectionString;
+            Utils.UpdatePropertiesFromEnv(ConfigurationManager.AppSettings);
+            ONE_Config.ConnectionString = ConfigurationManager.AppSettings["DBConnectionString"];
             
-            Global.DebugMode = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["DebugMode"]);
-            Global.EnableCheckAlive = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableCheckAlive"]);
-            Global.EnableScheduler = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableScheduler"]);
+            Global.DebugMode = bool.Parse(ConfigurationManager.AppSettings["DebugMode"]);
+            Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
+            Global.EnableScheduler = bool.Parse(ConfigurationManager.AppSettings["EnableScheduler"]);
 
-            Global.EnableHistoryClean = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableHistoryClean"]);
-            Global.HistoryRetentionDays = int.Parse(System.Configuration.ConfigurationManager.AppSettings["HistoryRetentionDays"]);
-            Global.EnableHistoryBackup = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableHistoryBackup"]);
+            Global.EnableHistoryClean = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryClean"]);
+            Global.HistoryRetentionDays = int.Parse(ConfigurationManager.AppSettings["HistoryRetentionDays"]);
+            Global.EnableHistoryBackup = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryBackup"]);
 
-            Global.PmlNetworkStatusAttribID = int.Parse(System.Configuration.ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
-            Global.PmlOnlineMultiAttribStateID = int.Parse(System.Configuration.ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
-            Global.PmlOfflineMultiAttribStateID = int.Parse(System.Configuration.ConfigurationManager.AppSettings["PmlOfflineMultiAttribStateID"]);
-            Global.KeepAliveTimeoutMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["KeepAliveTimeoutMs"]);
-            Global.CheckAliveMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["CheckAliveMs"]);
-            Global.CheckAliveStartDelayMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["CheckAliveStartDelayMs"]);
-            Global.CommandAliveMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["CommandAliveMs"]);
-            Global.DateFormat = System.Configuration.ConfigurationManager.AppSettings["DateFormat"];
-            Global.PlaybackPath = System.Configuration.ConfigurationManager.AppSettings["PlaybackPath"];
-            Global.EnableReadOnlyRoleCommands = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableReadOnlyRoleCommands"]);
-            Global.StatValueSampleMins = int.Parse(System.Configuration.ConfigurationManager.AppSettings["StatValueSampleMins"]);
-            Global.EnableStatValue = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableStatValue"]);
-            Global.EnableStatClean = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableStatClean"]);
-            Global.StatCleanMaxMonths = int.Parse(System.Configuration.ConfigurationManager.AppSettings["StatCleanMaxMonths"]);
-            Global.EnableCommandUpdateLoop = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableCommandUpdateLoop"]);
-            Global.EnableDelayedStatus = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableDelayedStatus"]);
-            Global.CheckDelayedStatusMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["CheckDelayedStatusMs"]);
+            Global.PmlNetworkStatusAttribID = int.Parse(ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
+            Global.PmlOnlineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
+            Global.PmlOfflineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOfflineMultiAttribStateID"]);
+            Global.KeepAliveTimeoutMs = int.Parse(ConfigurationManager.AppSettings["KeepAliveTimeoutMs"]);
+            Global.CheckAliveMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveMs"]);
+            Global.CheckAliveStartDelayMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveStartDelayMs"]);
+            Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
+            Global.DateFormat = ConfigurationManager.AppSettings["DateFormat"];
+            Global.PlaybackPath = ConfigurationManager.AppSettings["PlaybackPath"];
+            Global.EnableReadOnlyRoleCommands = bool.Parse(ConfigurationManager.AppSettings["EnableReadOnlyRoleCommands"]);
+            Global.StatValueSampleMins = int.Parse(ConfigurationManager.AppSettings["StatValueSampleMins"]);
+            Global.EnableStatValue = bool.Parse(ConfigurationManager.AppSettings["EnableStatValue"]);
+            Global.EnableStatClean = bool.Parse(ConfigurationManager.AppSettings["EnableStatClean"]);
+            Global.StatCleanMaxMonths = int.Parse(ConfigurationManager.AppSettings["StatCleanMaxMonths"]);
+            Global.EnableCommandUpdateLoop = bool.Parse(ConfigurationManager.AppSettings["EnableCommandUpdateLoop"]);
+            Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
+            Global.CheckDelayedStatusMs = int.Parse(ConfigurationManager.AppSettings["CheckDelayedStatusMs"]);
 
-            Global.EnableAcsCommandsUpdate = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
-            Global.AcsCommandsUpdateMs = int.Parse(System.Configuration.ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
+            Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
+            Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
 
-            Global.StatCountSampleMins = int.Parse(System.Configuration.ConfigurationManager.AppSettings["StatCountSampleMins"]);
-            Global.EnableStatCount = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableStatCount"]);
+            Global.StatCountSampleMins = int.Parse(ConfigurationManager.AppSettings["StatCountSampleMins"]);
+            Global.EnableStatCount = bool.Parse(ConfigurationManager.AppSettings["EnableStatCount"]);
 
-            Global.CamRecEnable = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["CamRecEnable"]);
-            Global.CamRecCommandTypeID = int.Parse(System.Configuration.ConfigurationManager.AppSettings["CamRecCommandTypeID"]);
+            Global.CamRecEnable = bool.Parse(ConfigurationManager.AppSettings["CamRecEnable"]);
+            Global.CamRecCommandTypeID = int.Parse(ConfigurationManager.AppSettings["CamRecCommandTypeID"]);
 
-            Global.EnableLoginActiveDirectory = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
-            Global.DefaultTenantIdSuperAdminActiveDirectory = int.Parse(System.Configuration.ConfigurationManager.AppSettings["DefaultTenantSuperAdminActiveDirectory"]);
-            Global.EnableIdentityServer = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableIdentityServer"]);
-            Global.IdentityServerURL = System.Configuration.ConfigurationManager.AppSettings["IdentityServerURL"];
-            Global.EnableTokenMobile = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableTokenMobile"]);
-            Global.TokenMobileExpirationInHours = int.Parse(System.Configuration.ConfigurationManager.AppSettings["TokenMobileExpirationInHours"]);
-            Global.EnableImport = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["EnableImport"]);
+            Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
+            Global.DefaultTenantIdSuperAdminActiveDirectory = int.Parse(ConfigurationManager.AppSettings["DefaultTenantSuperAdminActiveDirectory"]);
+            Global.EnableIdentityServer = bool.Parse(ConfigurationManager.AppSettings["EnableIdentityServer"]);
+            Global.IdentityServerURL = ConfigurationManager.AppSettings["IdentityServerURL"];
+            Global.EnableTokenMobile = bool.Parse(ConfigurationManager.AppSettings["EnableTokenMobile"]);
+            Global.TokenMobileExpirationInHours = int.Parse(ConfigurationManager.AppSettings["TokenMobileExpirationInHours"]);
+            Global.EnableImport = bool.Parse(ConfigurationManager.AppSettings["EnableImport"]);
             if (Global.CamRecEnable)
             {
                 CamRecState_BLL camState_bll = new CamRecState_BLL();

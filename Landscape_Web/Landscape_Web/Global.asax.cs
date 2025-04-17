@@ -26,6 +26,7 @@ using System.Net.Security;
 using System.Security.Principal;
 using Microsoft.Owin.Infrastructure;
 using Microsoft.Owin.Host.SystemWeb;
+using Landscape.Web.Properties;
 
 [assembly: OwinStartup(typeof(Landscape.Web.Startup))]
 
@@ -207,6 +208,12 @@ namespace Landscape.Web
 
         protected void Application_Start(object sender, EventArgs e)
         {
+            //Properties.Settings.Default.UpdateFromEnv("ServerUrl");
+
+
+            //var s = Properties.Settings.Default.ServerUrl;
+
+
             Application["AppStartDate"] = DateTime.Now;
             Application["Version"] = Properties.Settings.Default.Version;
             Application["LockEnabled"] = Properties.Settings.Default.LockEnabled;
