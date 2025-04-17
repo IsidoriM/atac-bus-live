@@ -32,7 +32,7 @@ namespace Landscape.LogController
             };
             StringContent param = core.Content<logDati>(parameter);
             string command = core.getUrl();
-            bridge.CallPost(command, param);
+            bridge.PostLog(command, param);
         }
 
         public static void WriteInfo(String text, string Logger, string Thread, string Microservizio)
@@ -58,7 +58,7 @@ namespace Landscape.LogController
             };
             StringContent param = core.Content<logDati>(parameter);
             string command = core.getUrl();
-            bridge.CallPost(command, param);
+            bridge.PostLog(command, param);
         }
     }
 
@@ -80,14 +80,21 @@ namespace Landscape.LogController
 
 public static class bridge
 {
-    public static HttpResponseMessage CallPost(string command, StringContent cache)
+    public static HttpResponseMessage PostLog(string command, StringContent cache)
     {
-        using (HttpClient client = new HttpClient())
+        try
+        { 
+            using (HttpClient client = new HttpClient())
+            {
+                HttpRequestMessage requestMessage = new
+                HttpRequestMessage(HttpMethod.Post, command);
+                requestMessage.Content = cache;
+                return client.SendAsync(requestMessage).Result;
+            }
+        }
+        catch
         {
-            HttpRequestMessage requestMessage = new
-            HttpRequestMessage(HttpMethod.Post, command);
-            requestMessage.Content = cache;
-            return client.SendAsync(requestMessage).Result;
+            return null;
         }
     }
 }

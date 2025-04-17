@@ -8,6 +8,11 @@ namespace WriteLog.Core
 {
     public class Logging
     {
+        public static void Init(string connectionString)
+        {
+            WriteLog4Db.Init(connectionString);
+        }
+
         public static void Insert(LogDati _request)
         {
             WriteLog(_request.App, _request.logCom, _request.Tipo, _request.Err);
@@ -21,11 +26,12 @@ namespace WriteLog.Core
 
         public static LogLandscape GetSingle(long id)
         {
-            return new LogLandscapeLogic().readByID(id);
+            return WriteLog4Db.ReadByID(id);
         }
+
         public static List<LogLandscape> GetAll()
         {
-            return new LogLandscapeLogic().GetAll();
+            return WriteLog4Db.GetAll();
         }
 
     }

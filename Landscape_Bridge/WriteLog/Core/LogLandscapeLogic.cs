@@ -9,7 +9,7 @@ namespace WriteLog.Core
 {
     public class LogLandscapeLogic : IDisposable
     {
-        private appDbContext _db = new appDbContext();
+        appDbContext _db;
 
         public void Dispose()
         {
@@ -18,6 +18,11 @@ namespace WriteLog.Core
                 _db.Dispose();
                 _db = null;
             }
+        }
+
+        public LogLandscapeLogic(string connectionString)
+        {
+            _db = new appDbContext(connectionString);
         }
 
         public LogLandscape Insert(LogLandscape _request)

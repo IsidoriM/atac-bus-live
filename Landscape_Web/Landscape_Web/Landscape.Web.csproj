@@ -1768,6 +1768,10 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Condivisi\CallingClasses\CallingClasses.csproj">
+      <Project>{7ff483e1-9ec2-49a4-bf8a-2a7f9456c297}</Project>
+      <Name>CallingClasses</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Condivisi\Landscape_Client\Landscape.Client.csproj">
       <Project>{f9b94f7d-b75c-46bf-9032-b1d564bc7709}</Project>
       <Name>Landscape.Client</Name>

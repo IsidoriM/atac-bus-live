@@ -12,10 +12,11 @@ namespace WriteLog.Models
     {
         public string strConf { get; set; }
 
-        public appDbContext()
-            : base("name=DBConnectionString")
+        
+        public appDbContext(string connectionString): base(connectionString)
         {
         }
+
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

@@ -8,6 +8,10 @@ namespace Landscape.Server
 {
     public static class Log
     {
+        public static void Init(string connectionString)
+        {
+            Logging.Init(connectionString);
+        }
 
         public static void WriteError(String text, string Logger, string Thread, string Microservizio, Exception ex)
         {
