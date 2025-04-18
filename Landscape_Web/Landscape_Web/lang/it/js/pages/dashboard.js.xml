@@ -37,12 +37,20 @@
 			
 			<Labels>
 				<LangLabel>
+					<Name>WRONG_DATE</Name>
+					<Text>Data non valida</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>WRONG_START_DATE</Name>
 					<Text>Data di inizio non valida</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>WRONG_END_DATE</Name>
 					<Text>Data di fine non valida</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WRONG_END_TIME_MINUS</Name>
+					<Text>Il Timer Fine non puo essere inferiore al Timer Inizio.</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>WRONG_END_DATE_GT_START</Name>
@@ -108,7 +116,7 @@
 				
 				<LangLabel>
 					<Name>GRAPH_LOG</Name>
-					<Text>Access LOG</Text>
+					<Text>Registro Utente</Text>
 				</LangLabel>
 
 				<LangLabel>

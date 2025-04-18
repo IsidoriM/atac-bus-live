@@ -80,10 +80,13 @@ const contatoriData = [
 // Gestisce altezza dinamica dovuta all'hidden
 window.addEventListener("resize", () => {
     const details = document.getElementById("pageCentral");
+
     if (details && details.classList.contains("show")) {
         setTimeout(() => {
             updateMaxHeight(details);  
-        }, 50); // Ritardo breve per sincronizzare il layout
+            setHeightofDetailsTU()
+
+        }, 250); // Ritardo breve per sincronizzare il layout
     }
 });
 
@@ -127,7 +130,7 @@ document.querySelector('#barDeviceChart').addEventListener('mouseleave', () => {
 // Gestione altezza pagina
 function updateMaxHeight(details) {
     if (details.classList.contains("show")) {
-        details.style.maxHeight = details.scrollHeight + 100 + "px";
+        details.style.maxHeight = 'max-content';// details.scrollHeight + 100 + "px";
     }
 }
 
@@ -196,44 +199,112 @@ function generateColorFromIP(ip) {
 }
 
 
+/* TIME BUTTON*/
+// // 
+$(document).on("change", "#filterTime-start, #filterTime-end", function (e) {
+    console.log("CHANGE TRIGGERED");
+    checkTimeInterval(this.id);
 
+});
+
+function checkTimeInterval(id) {
+    const startTimer = document.getElementById('filterTime-start').value;
+    const endTimer = document.getElementById('filterTime-end').value;
+
+    if (endTimer < startTimer) {
+        bootbox.alert("§§MSG/WRONG_END_TIME_MINUS",
+            function (result) {
+                setTimeout(function () { $("#" + id)[0].focus() }, 100);
+            });
+
+    }
+}
 
 /* DATE buttons */
-/*
 
-$(document).on('change', "#txtDtStart", function (e) {
-    if (dateFormat($("#txtDtStart")[0].value, dateFormatString)) { return; }
-    bootbox.alert("§§MSG/WRONG_START_DATE",
-        function (result) {
-            setTimeout(function () { $("#txtDtStart")[0].focus() }, 100);
-        });
+$(document).on('input', "#txtDtStart, #txtDtStartLog, #txtDtSelectedLog, #txtDtEnd, #txtDtEndLog", function () {
+    let currentValue = $(this).val();
+    currentValue = currentValue.replace(/[-_.\\]/g, '/'); // Sostituisce "-", "_", ".", e "\\" con "/"
+    $(this).val(currentValue);
+    if (currentValue.length > 10)
+        $(this).val(currentValue.substring(0,10));
 });
 
-$(document).on('change', "#txtDtEnd", function (e) {
-    if (dateFormat($("#txtDtEnd")[0].value, dateFormatString)) { return; }
-    bootbox.alert("§§MSG/WRONG_END_DATE",
-        function (result) {
-            setTimeout(function () { $("#txtDtEnd")[0].focus() }, 100);
-        });
-});
-
-*/
 
 $(document).on('change', "#txtDtStart, #txtDtStartLog, #txtDtSelectedLog", function (e) {
-    if (dateFormat(this.value, dateFormatString)) { return; }
-    bootbox.alert("§§MSG/WRONG_START_DATE",
+    if (dateFormat(this.value, dateFormatString))
+    {
+        syncronizeDateFromText(this.id);
+        if (checkSelectedDayPicker(this.id, this.value) == false) {
+            debugger;
+            const id_text = 'txtDtSelectedLog';
+            $('#' + id_text)[0].value = '';
+            syncronizeDateFromText(id_text);
+            GetMyLogs();
+            let mess = "§§MSG/WRONG_DATE";
+            bootbox.alert(mess,
+                function (result) {
+                    setTimeout(function () { $(e.target).focus(); }, 100);
+                });
+            return "";
+
+        }
+        return;
+    }
+    let mess = this.id != 'txtDtSelectedLog' ? "§§MSG/WRONG_START_DATE" : "§§MSG/WRONG_DATE";
+    bootbox.alert(mess,
         function (result) {
             setTimeout(function () { $(e.target).focus(); }, 100);
         });
 });
 
-$(document).on('change', "#txtDtEnd, #txtDtEndLog", function (e) {
-    if (dateFormat(this.value, dateFormatString)) { return; }
-    bootbox.alert("§§MSG/WRONG_END_DATE",
-        function (result) {
-            setTimeout(function () { $(e.target).focus(); }, 100);
-        });
-});
+
+function checkSelectedDayPicker(id, value) {
+    if (id == 'txtDtSelectedLog') {
+
+        const startPicker = document.getElementById('txtDtStartLog').value;
+        const endPicker = document.getElementById('txtDtEndLog').value;
+        const startDate = startPicker ? parseDate(startPicker) : null;
+        const endDate = endPicker ? parseDate(endPicker) : null;
+        function isDateValid(value) {
+            const parsedDate = tryParseDate(value);  
+            if (!parsedDate) return false;  
+
+            const testDate = parseDate(parsedDate);  
+            if (startDate && testDate < startDate) return false;  
+            if (endDate && testDate > endDate) return false;  
+
+            return true; // La data è valida
+        }
+
+         
+        if (!isDateValid(value)) {
+//            console.log("La data non è valida.");
+            return "";
+        }
+    
+        return true;
+    }
+    return true;
+}
+
+ 
+
+function syncronizeDateFromText(id_text) {
+
+    let id_button = id_text?.replace('txt', 'btn');
+
+    const dateValue = $("#" + id_text)[0].value; // Valore del testo nel campo di input
+    const datePickerInstance = $("#" + id_button).data('datepicker'); // Recupera l'istanza del datepicker
+
+    if (datePickerInstance) {
+        const parts = dateValue.split(/[-/]/); // Il regex intercetta sia "-" che "/" // Supponendo il formato dd/mm/yyyy
+        const newDate = new Date(parts[2], parts[1] - 1, parts[0]);
+        $("#" + id_button).datepicker('setDate', newDate);
+        $("#" + id_button).val('>>')
+    }
+    return;
+}
 
 
 function initFilterDateInput() {
@@ -242,11 +313,13 @@ function initFilterDateInput() {
         checkHasValues();
     });
 
+
     $("#btnDtStart").datepicker({
         format: dateFormatString,
         language: datePickerLanguage,
         autoclose: true,
         todayHighlight: true,
+        forceParse: false,
         toggleActive: false
     }).on('hide', dtStartChanged);
 
@@ -259,6 +332,7 @@ function initFilterDateInput() {
         language: datePickerLanguage,
         autoclose: true,
         todayHighlight: true,
+        forceParse: false,
         toggleActive: false
     }).on('hide', dtEndChanged);
 
@@ -410,14 +484,31 @@ function parseDate(dateString) {
     const [day, month, year] = dateString.split('/').map(Number); 
     return new Date(year, month - 1, day);  
 }
+function tryParseDate(value) {
+    const parts = value.split('/');
+    const date = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
+    const parsedDate = new Date(date);
+    if (isNaN(parsedDate)) {
+        return false;
+    }
+    return new Date(parsedDate).toLocaleDateString('it-IT');
+}
 
+// COUNT AREA
 // Gestione Dinamica testo tooltip Cont MAX Access
 function updateTooltipDate() {
     //'tooltip-date';
     var testo = "§§TOOLTIP/MSG_ACCESS_TIME";
 
     var start = $("#txtDtStart")[0].value;
-    var end = $("#txtDtEnd")[0].value
+    var end = $("#txtDtEnd")[0].value;
+ 
+    if (tryParseDate(start) == false)
+        start = 'NaN';
+    if (tryParseDate(end) == false)
+        end = 'NaN';
+         
+ 
 
     testo = testo.replace('§§TOOLTIP/REPLACE_ACCESS_MSG_FIRST', start).replace('§§TOOLTIP/REPLACE_ACCESS_MSG_SECOND', end)
 
@@ -440,11 +531,19 @@ function changeView_NoData(data, name) {
 
     // Controlla se ci sono dati
     if (data === -1 || data.length == 0 || (name == 'access') && data[0].AcsAccessID == 0) {
-        GraphCard.style.display = "none";
+        GraphCard.classList.remove('in-flex');
+
+        GraphCard.classList.add('hide');
+
+        GraphCard.style.display = "none !important";
         dataUnavailableDiv.style.display = "block";
         graph_msg.textContent = "§§MSG/NO_DATA";
         return false;
     } else {
+        GraphCard.classList.remove('hide');
+        GraphCard.classList.add('in-flex');
+
+        // in-flex
         GraphCard.style.display = "inline-flex";
         dataUnavailableDiv.style.display = "none";
         graph_msg.textContent = ""
@@ -464,7 +563,6 @@ function initPage() {
     setTimeHistory('txtDtStartLog', 'txtDtEndLog');
     initFilterDateInputLog(); 
     filterLog();
-
 
     // Attivazione tooltip pagina
     activeTooltip();
@@ -516,26 +614,7 @@ function GenerateBlockTerritorialUnit(result) {
 
     
     const group = document.createElement("div");
-    /* disattivatio per mettere link vicino label titolo
-    // ALL => blocco recap
-    const temp = { TenantName: '0' };
-    const block_all = document.createElement("div");
-    block_all.classList.add("block-container");
-    block_all.setAttribute("data-id", `0`);
-
-    // Aggiungi titolo al blocco
-    const title = document.createElement("div");
-    title.classList.add("block-title");
-    title.textContent = "§§PAGE_LABELS/ALL_TENANT_NAME";
-
-    block_all.appendChild(title);
-    attachBlockEventListener(block_all, temp)
-    */
-   // group.appendChild(block_all);
-
-    if (workers_areas != null) {
-        console.log(workers_areas)
-    }
+ 
     for (let i = 0; i < numeroGU; i += guXRiga) {
         group.classList.add("group-container");
 
@@ -698,10 +777,7 @@ function attachBlockEventListener(block, detail_tenant) {
             block.classList.add("active");
             activeBlock = block;
 
-            let raw1 = document.getElementsByClassName('row-detail')[0].offsetHeight
-            let raw2 = document.getElementsByClassName('row-detail')[1].offsetHeight
-
-            details.style.maxHeight = (raw1 + raw2 + 150) + "px";
+            setHeightofDetailsTU();
             details.offsetHeight; // Forza ricalcolo del layout
             // Attenzione c'è anche funzione
             // Importante per una corretta renderizzazione
@@ -745,7 +821,7 @@ function UpdateDetails(details, guID, name) {
     if (guID == 0)
         name = "§§PAGE_LABELS/ALL_TENANT_NAME"
 
-    details.querySelector("#chartNameGU1").textContent = `§§COUNTERS_LABELS/UNIT_TITLE ${name}`;
+    details.querySelector("#chartNameGU1").textContent = `${name}`;
 
 }
 // Chiamate per dettaglio + sistema layout
@@ -758,17 +834,19 @@ const startProcess = async (guID) => {
         getAccessHistoryOfTenants(guID) //Line
     ]);
 
+    setHeightofDetailsTU()
+};
+
+function setHeightofDetailsTU() {
     const details = document.getElementById("detailsTU");
 
     let raw1 = document.getElementsByClassName('row-detail')[0].offsetHeight
     let raw2 = document.getElementsByClassName('row-detail')[1].offsetHeight
 
-    details.style.maxHeight = (raw1 + raw2 + 150) + "px";
+    details.style.maxHeight = 'max-content';// details.scrollHeight + 100 + "px";// (raw1 + raw2 + 150) + "px";
     details.offsetHeight; // Forza ricalcolo del layout
 
-};
-
-
+}
 
 
 /*  CONTATORI  */
@@ -926,7 +1004,7 @@ function searchLogs() {
         return match;
     });
 
-    debugger;
+
     logs_mem = filteredLogs;  // Aggiorna anche la variabile logs_mem con la selezione filtrata
     populateLogs(filteredLogs);
     // Aggiorna ciascun grafico con i log filtrati

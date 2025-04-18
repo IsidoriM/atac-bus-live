@@ -331,11 +331,11 @@
                         <div class="navbar-custom-menu">
                             <img id="imgSiteAlert" class="imgSiteAlert" src="img/siteAlert.png" onclick="_showAlertWindow();" style="float: left; margin-right: 15px; right:1vw; top:1vh; height:3vh; display:none;"/>
                             <ul class="nav navbar-nav">
-
-                                <li class="infoBarCount" id="infoBarDevicesLink" data-bs-toggle="tooltip-main" title="Device"></li>
-                                <li class="infoBarCount" id="infoBarSensorsLink" data-bs-toggle="tooltip-main" title="Sensori"></li>
-                                <li class="infoBarCount" id="infoBarAreasLink" data-bs-toggle="tooltip-main" title="Aree"></li>
-                                <li class="infoBarCount" id="infoBarAlarmsLink" data-bs-toggle="tooltip-main" title="Allarmi"></li>
+                              
+                                <li class="infoBarCount" id="infoBarDevicesLink" data-bs-toggle="tooltip" title="Device"></li>
+                                <li class="infoBarCount" id="infoBarSensorsLink" data-bs-toggle="tooltip" title="Sensori"></li>
+                                <li class="infoBarCount" id="infoBarAreasLink" data-bs-toggle="tooltip" title="Aree"></li>
+                                <li class="infoBarCount" id="infoBarAlarmsLink" data-bs-toggle="tooltip" title="Allarmi"></li>
 
                                 
 

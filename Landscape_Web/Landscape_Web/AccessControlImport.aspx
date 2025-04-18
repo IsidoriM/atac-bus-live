@@ -26,7 +26,7 @@
 
 
         <div id="blockHeaderImport">
-            <h3 class="blockHeaderImport-title">§§LBL/DLG_TITLE</h3>
+            <h3 class="blockHeaderImport-title title-section-font">§§LBL/DLG_TITLE</h3>
             <div id="containerIMPORT">
             </div>
 
@@ -61,6 +61,15 @@
 
                             </div>
 
+                            <!-- cerchio cancella-->
+                             <div class="circle-container">
+                                 <div class="connector-line"></div>
+                                 <div class="circle-import" data-id="action-import-0" data-label="Scarica modello" data-bs-toggle="tooltip" title="Svuota lista log">
+                                    <i class="fa fa-trash" style="color: darkred"  aria-hidden="true"></i>
+
+                                 </div>
+     
+                             </div>
                         </div>
 
                         <!-- Contenuto dinamico centrale -->
@@ -85,7 +94,7 @@
                     <div class="overlay" id="overlay-import" hidden="hidden"></div>
 
                     <!-- Div per la tabella -->
-                    <div class="dataTable" style="width: 60%;">
+                    <div class="dataTable datatable-import-max">
                         <table id="fix-tabel-import">
                             <thead style="display: table; width: 100%;">
                                 <tr>
@@ -108,9 +117,9 @@
                     <div class="box">
                         <div class="details-import-header">
                             <i class="fa fa-info-circle" id="tooltip-message-import" data-bs-toggle="tooltip" title="Clicca sulla riga desiderata per visualizzare i dettagli"></i>
-                            <h4>§§LBL/TAB_DETAILS</h4>
+                            <h4 class="title-section-detail">§§LBL/TAB_DETAILS</h4>
                         </div>
-                        <div class="card-new">
+                        <div id="ax" class="card-new">
                             <ul class="graph-import-list">
                             </ul>
                         </div>

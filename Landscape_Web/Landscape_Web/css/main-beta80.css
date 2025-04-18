@@ -418,8 +418,11 @@ a {
         /*RDD*/
         .navbar-custom-menu .navbar-nav > li > i,
         .navbar-custom-menu .navbar-nav > li > a {
+            /*
+
             padding-top: 15px;
             padding-bottom: 15px;
+           */
             line-height: 20px;
         }
 }
@@ -828,6 +831,11 @@ a {
     -webkit-transition: right 0.3s ease-in-out;
     -o-transition: right 0.3s ease-in-out;
     transition: right 0.3s ease-in-out;
+    /*
+        -webkit-transition: right 0.3s ease-in-out width 0.3s ease-in-out;
+    -o-transition: right 0.3s ease-in-out width 0.3s ease-in-out;
+    transition: right 0.3s ease-in-out width 0.3s ease-in-out;
+    */
 }
 
 .control-sidebar {
@@ -840,6 +848,16 @@ a {
     .control-sidebar {
         padding-top: 100px;
     }
+    /*
+    .control-sidebar-bg, .control-sidebar {
+        width: 150px;
+        transition: width 0.3s ease-in-out;
+    }
+    .content {
+        right: 150px;
+        transition: right 0.3s ease-in-out;
+    }
+ */
 }
 
 .control-sidebar > .tab-content {
