@@ -444,6 +444,7 @@
     <Compile Include="Controllers\AcsAuthBadgeGroupController.cs" />
     <Compile Include="Controllers\AcsAuthCategoryGroupController.cs" />
     <Compile Include="Controllers\AcsBadgeCategoryController.cs" />
+    <Compile Include="Controllers\AcsBadgeCategoryImportController.cs" />
     <Compile Include="Controllers\AcsBadgeClassificationController.cs" />
     <Compile Include="Controllers\AcsBadgeController.cs" />
     <Compile Include="Controllers\AcsBadgeTypeController.cs" />
