@@ -565,7 +565,7 @@ async function getDetailsImport(id) {
 
 function renderImportDetails(importData, listSelector) {
     try {
-        debugger;
+
         const listElement = document.querySelector(listSelector); // Seleziona la lista tramite il selettore
         if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
 

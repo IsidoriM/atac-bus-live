@@ -588,7 +588,7 @@ function changeTenant(tenantID) {
     // mod temporanea
     let rf = document.getElementById('liTenants_' + tenantID);
     rf.style.backgroundColor = 'black';
-    debugger;
+    //debugger;
     _apiSetCurrentTenant(tenantID, changeTenantSuccess);
 }
 

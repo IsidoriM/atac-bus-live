@@ -236,7 +236,7 @@ $(document).on('change', "#txtDtStart, #txtDtStartLog, #txtDtSelectedLog", funct
     {
         syncronizeDateFromText(this.id);
         if (checkSelectedDayPicker(this.id, this.value) == false) {
-            debugger;
+
             const id_text = 'txtDtSelectedLog';
             $('#' + id_text)[0].value = '';
             syncronizeDateFromText(id_text);
