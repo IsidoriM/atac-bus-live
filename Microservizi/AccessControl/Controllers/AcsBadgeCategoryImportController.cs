@@ -407,6 +407,16 @@ namespace Landscape.AccessControl.Controllers
         {
             if (rows.All(r => r.IsValid))
             {
+
+                if (AllRowsAlreadyAssigned(rows))
+                {
+                    string msg = "Tutte le associazioni badge-categoria del file sono già presenti nel database. Importazione annullata.";
+                    item.ErrorMessage = msg;
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.PARSED, LevelLog.WARN, msg);
+                    return;
+                }
+
+
                 bool importOk = ImportRows(ref item, rows);
 
                 if (!importOk)
@@ -429,6 +439,18 @@ namespace Landscape.AccessControl.Controllers
         {
             foreach (var (row, index) in rows.Select((r, i) => (r, i)))
             {
+                bool allAssigned = row.IsValid && row.Categories.All(cat =>
+                                    badgeCategories.Any(bc =>
+                                        bc.AcsBadgeID == row.Badge.AcsBadgeID &&
+                                        bc.AcsCategoryID == cat.AcsCategoryID));
+
+                var originalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
+
+                if (allAssigned)
+                {
+                    originalData += " - Record già presente nel Db";
+                }
+
                 var detail = new LogAcsFileImportDetail
                 {
                     ImportLogId = logId,
@@ -436,7 +458,7 @@ namespace Landscape.AccessControl.Controllers
                     RowErrMessage = row.Error,
                     IsRowImportedOk = row.IsValid,
                     ValidationStatus = row.IsValid ? "VALID" : "INVALID",
-                    OriginalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}"
+                    OriginalData = originalData
                 };
 
                 logBll.LogAcsFileImportDetailAdd(detail);
@@ -524,6 +546,23 @@ namespace Landscape.AccessControl.Controllers
                 RowsToImport = 0,
                 RowsWithErrors = 0
             };
+        }
+
+        private bool AllRowsAlreadyAssigned(List<ImportRow> rows)
+        {
+            foreach (var row in rows.Where(r => r.IsValid))
+            {
+                foreach (var category in row.Categories)
+                {
+                    bool exists = badgeCategories.Any(bc =>
+                        bc.AcsBadgeID == row.Badge.AcsBadgeID &&
+                        bc.AcsCategoryID == category.AcsCategoryID);
+
+                    if (!exists)
+                        return false; // almeno un'associazione è nuova
+                }
+            }
+            return true; // tutte le associazioni sono già presenti
         }
 
 
