@@ -268,7 +268,7 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged) {
             var tenants = self.selectedTenants();
 
             result = ko.utils.arrayFilter(self.sites(), function (x) {
-                return tenants.length == 0 || tenants.indexOf(x.TenantID()) != -1;
+                return tenants.length == 0 || tenants.indexOf(x.SiteTenantID()) != -1;
             });
 
             return arrayObjDistinct(result, function (x) { return x.SiteID(); });

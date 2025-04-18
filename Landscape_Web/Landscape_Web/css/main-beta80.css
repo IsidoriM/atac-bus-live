@@ -828,14 +828,14 @@ a {
     top: 0;
     right: -230px;
     width: 400px;
-    -webkit-transition: right 0.3s ease-in-out;
+   /* -webkit-transition: right 0.3s ease-in-out;
     -o-transition: right 0.3s ease-in-out;
-    transition: right 0.3s ease-in-out;
-    /*
+    transition: right 0.3s ease-in-out;*/
+    
         -webkit-transition: right 0.3s ease-in-out width 0.3s ease-in-out;
     -o-transition: right 0.3s ease-in-out width 0.3s ease-in-out;
     transition: right 0.3s ease-in-out width 0.3s ease-in-out;
-    */
+    
 }
 
 .control-sidebar {
@@ -848,7 +848,7 @@ a {
     .control-sidebar {
         padding-top: 100px;
     }
-    /*
+    
     .control-sidebar-bg, .control-sidebar {
         width: 150px;
         transition: width 0.3s ease-in-out;
@@ -857,7 +857,7 @@ a {
         right: 150px;
         transition: right 0.3s ease-in-out;
     }
- */
+ 
 }
 
 .control-sidebar > .tab-content {

@@ -212,6 +212,7 @@ namespace Landscape.DB.BLL
         {
             Site Item = new Site();
             Item.SiteID = Util.NullNumberToZero(dr["SiteID"]);
+            Item.SiteTenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.SiteName = Util.NullStringToEmpty(dr["SiteName"]);
             Item.SiteDescr = Util.NullStringToEmpty(dr["SiteDescr"]);
             Item.SiteLongitude = Util.NullDoubleToZero(dr["SiteLongitude"]);

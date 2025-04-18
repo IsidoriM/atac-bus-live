@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,37 +10,70 @@ namespace WriteLog.Core
 {
     public class LogLandscapeLogic : IDisposable
     {
-        appDbContext _db;
+        string ConnectionString;
 
         public void Dispose()
         {
-            if (_db != null)
-            {
-                _db.Dispose();
-                _db = null;
-            }
+           
         }
 
         public LogLandscapeLogic(string connectionString)
         {
-            _db = new appDbContext(connectionString);
+            ConnectionString = connectionString;
         }
 
         public LogLandscape Insert(LogLandscape _request)
         {
-            _db.LogLandscape.Add(_request);
-            if (_db.SaveChanges() > 0) return _request;
-            return null;
+            try
+            {
+                using (var context = new appDbContext(ConnectionString))
+                {
+                    context.LogLandscape.Add(_request);
+
+                    if (context.SaveChanges() > 0)
+                        return _request;
+                }
+            }
+            catch (Exception e)
+            {
+                 Debug.WriteLine($"LogLandscapeLogic.Insert ERROR: {e.Message}");
+            }
+
+             return null;
         }
 
         public LogLandscape readByID(long id)
         {
-            return _db.LogLandscape.Where(tab => tab.id == id).FirstOrDefault();
+            try
+            {
+                using (var context = new appDbContext(ConnectionString))
+                { 
+                    return context.LogLandscape.Where(tab => tab.id == id).FirstOrDefault();
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine($"LogLandscapeLogic.readByID ERROR: {e.Message}");
+            }
+
+            return null;
         }
 
         public List<LogLandscape> GetAll()
         {
-            return _db.LogLandscape.Where(tab => true).ToList();
+            try
+            {
+                using (var context = new appDbContext(ConnectionString))
+                { 
+                    return context.LogLandscape.Where(tab => true).ToList();
+                }
+            }
+            catch (Exception e)
+            {
+                 Debug.WriteLine($"LogLandscapeLogic.GetAll ERROR: {e.Message}");
+            }
+
+            return null;
         }
 
     }
