@@ -487,6 +487,7 @@
     <Compile Include="Controllers\DeviceTypeController.cs" />
     <Compile Include="Controllers\EncodingSeleaController.cs" />
     <Compile Include="Controllers\EncodingW24Controller.cs" />
+    <Compile Include="Controllers\LogAcsFileImportController.cs" />
     <Compile Include="Controllers\LogController.cs" />
     <Compile Include="Controllers\LogOperatorController.cs" />
     <Compile Include="Controllers\MultiAttribStateClassController.cs" />
