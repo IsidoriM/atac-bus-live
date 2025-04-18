@@ -427,6 +427,8 @@
     <Content Include="img\Online-image.png" />
     <Content Include="img\sortDesc.png" />
     <Content Include="img\swipe-card.png" />
+    <Content Include="img\trash.gif" />
+    <Content Include="img\trash.png" />
     <Content Include="js\ko_chosen.js" />
     <Content Include="js\pages\accessControlArea.js" />
     <Content Include="js\pages\accessControlAreaLog.js" />

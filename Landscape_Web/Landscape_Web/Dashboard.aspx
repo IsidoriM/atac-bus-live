@@ -95,7 +95,7 @@
         <!-- Sezione generatrice Unità -->
         <div id="openDetail">
             <div class="header-unit-dash">
-                <h2 style="justify-self: center; font-size: 1.5vw;">§§PAGE_LABELS/UNIT </h2>
+                <h2 style="justify-self: center; font-size: 1.5vw;" class="title-section-font">§§PAGE_LABELS/UNIT </h2>
                 <a id="block-all" class="button-link block-container" style="background-color: transparent !important; border: 0px solid transparent !important; box-shadow: none;">(Tutte) </a>
             </div>
 
@@ -360,10 +360,10 @@
 
 
                 <header class="card-header">
-                    <h3>§§PAGE_LABELS/GRAPH_LOG</h3>
+                    <h3 class="title-section-font">§§PAGE_LABELS/GRAPH_LOG</h3>
 
                     <!--INTERVALLO DATE -->
-                    <div class="log-user-filter-header-interval">
+                    <div class="log-user-filter-header-interval border-bottom-log-access">
                         <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/DATE_INTERVAL</h4>
 
                         <div class="date-filter">
@@ -448,11 +448,11 @@
 
                     </div>
 
-                    <div class="container-canv zoom" style="width: 35%;">
+                    <div class="container-canv canv-time-log zoom">
                         <canvas id="logTimeLine" style="z-index: 5;"></canvas>
                     </div>
 
-                    <div class="container-canv zoom" style="width: 28%;">
+                    <div class="container-canv canv-cake-log zoom">
                         <canvas id="logCake"></canvas>
                     </div>
 

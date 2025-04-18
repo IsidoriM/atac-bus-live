@@ -23,7 +23,7 @@
             <div class="login-logo">
             </div>
             <!-- /.login-logo -->
-            <div class="login-box-body">
+            <div class="login-box-body zoom" style="transform-origin: right;">
                 <img src="img/landscapeLogoFull.png" width="150px" style="margin-left: 51px; margin-bottom: 30px;" />
                 <p class="login-box-msg">§§FORM/WELCOME</p>
 
