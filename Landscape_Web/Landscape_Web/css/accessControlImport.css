@@ -73,6 +73,7 @@
     display: table;
     justify-self: center;
     padding: 15px;
+    min-height:200px;
     /* border: 1px solid white;  */
 }
 .image-file-type-import {
@@ -234,27 +235,29 @@
         background-color: white;
         top: 0;
         transform: translateX(-0px); /* Nascosto all'esterno della linea */
-        transition: transform 0.8s ease; /* Transizione fluida */
+        transition: transform 1s ease; /* Transizione fluida */
         opacity: 0; /* Invisibile quando inattivo */
     }
+/*
 
-    .connector-line.flowing-to-2::after {
-        left: 0;
-        transform: translateX(3vw); /* Scorre verso il cerchio 2 */
-        opacity: 1; /* Si rende visibile durante l'animazione */
-    }
+    
+            .connector-line.flowing-to-2::after {
+            left: 0;
+            transform: translateX(3vw); 
+            opacity: 1;  
+            }
 
-    .connector-line.flowing-to-1::after {
-        right: 0;
-        transform: translateX(-3vw); /* Scorre verso il cerchio 1 */
-        opacity: 1; /* Si rende visibile durante l'animazione */
-    }
-    .connector-line.flowing-to-0::after {
-        left: 0;
-        transition: transform 1.7s ease;
-        transform: translateX(12vw); /* Scorre verso il cerchio 3 */
-        opacity: 1; /* Si rende visibile durante l'animazione */
-    }
+            .connector-line.flowing-to-1::after {
+            right: 0;
+            transform: translateX(-3vw);  
+            opacity: 1;  
+
+            .connector-line.flowing-to-0::after {
+            left: 0;
+            transform: translateX(3vw);  
+            opacity: 1;  
+            }
+*/
 
 
     .connector-line.flowing-to-1-2::after {
@@ -271,25 +274,25 @@
 
     .connector-line.flowing-to-2-0::after {
         left: 0;
-        transform: translateX(6vw); /* Flusso dal punto 2 al punto 0 */
+        transform: translateX(3vw); /* Flusso dal punto 2 al punto 0 */
         opacity: 1;
     }
 
     .connector-line.flowing-to-0-2::after {
         right: 0;
-        transform: translateX(-6vw); /* Flusso dal punto 0 al punto 2 */
+        transform: translateX(-3vw); /* Flusso dal punto 0 al punto 2 */
         opacity: 1;
     }
 
     .connector-line.flowing-to-1-0::after {
         left: 0;
-        transform: translateX(9vw); /* Flusso dal punto 1 al punto 0 */
+        transform: translateX(3vw); /* Flusso dal punto 1 al punto 0 */
         opacity: 1;
     }
 
     .connector-line.flowing-to-0-1::after {
         right: 0;
-        transform: translateX(-9vw); /* Flusso dal punto 0 al punto 1 */
+        transform: translateX(-3vw); /* Flusso dal punto 0 al punto 1 */
         opacity: 1;
     }
 
