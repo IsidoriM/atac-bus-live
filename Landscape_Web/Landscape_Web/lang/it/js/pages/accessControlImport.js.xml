@@ -47,6 +47,18 @@
           <Name>SUCCESS</Name>
           <Text>Importazione completata con successo.</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>TEXT_DEL</Name>
+			  <Text>Confermi l'eliminazione dei Log ?</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DELETE_LOG</Name>
+			  <Text>Cancella tutto</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NULL_OPERATION</Name>
+			  <Text>Annulla operazione</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>WRONG_RESPONSE</Name>
           <Text>Risposta non valida dal server.</Text>

@@ -100,18 +100,18 @@ function activeSelector() {
                     line_1.classList.add("flowing-to-0-1");
                      setTimeout(() => {              
                          line.classList.add("flowing-to-2-1");
-                     }, 700);
+                     }, 400);
                 }
             } else if (id === "action-import-2") {
                 if (previousActive === "action-import-1") {
-                    line.classList.remove("flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0");
+                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
+                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
                     line.classList.add("flowing-to-1-2");
                 }
                 else if (previousActive === "action-import-0") {
-                    line.classList.remove("flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0");
+                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
+                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
                     line_1.classList.add("flowing-to-0-2");
                 }
@@ -124,7 +124,7 @@ function activeSelector() {
                     line.classList.add("flowing-to-1-2");
                     setTimeout(() => {
                         line_1.classList.add("flowing-to-1-0");
-                    }, 700);
+                    }, 400);
      
                 }
                 else if (previousActive === "action-import-2") {
@@ -151,8 +151,6 @@ function activeSelector() {
 
             if (id === "action-import-1") {
 
-               
-
                 actionLink.href = "Template_UserBadgeImport.xlsx";
                 dynamicIcon.src = "img/download_import.png";
                 dynamicIcon.alt = "Scarica modello";
@@ -174,8 +172,12 @@ function activeSelector() {
                 dynamicSpan.textContent = "Carica dataset";
             }
             else if (id === "action-import-0") {
-
+               // onclick = "OpenPromptDelete()"
                 //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+                actionLink.removeAttribute('href')
+
+                actionLink.addEventListener("click", OpenPromptDelete)
+
                 dynamicIcon.src = "img/trash.png";
                 dynamicIcon.alt = "Cancella storico log.";
 
@@ -196,7 +198,7 @@ function activeSelector() {
 
                 // Riabilita tutti i cerchi
                 circles.forEach(c => c.classList.remove("disable-pointer"));
-            }, 500); // Tempo della transizione
+            }, 700); // Tempo della transizione
         });
     });
 }
@@ -682,6 +684,36 @@ function renderErrors(errors) {
         row.append($('<td>').text(err.ErrMessage));
         $('#tblFileErrors').append(row);
     });
+}
+
+//
+var searchBoolAcsAreaIsOutside = null;
+
+function OpenPromptDelete() {
+    console.log("§§MSG/TEXT_DEL");
+    debugger;
+    bootbox.confirm({
+        message: "§§MSG/TEXT_DEL",
+        buttons: {
+            confirm: {
+                label: "§§MSG/DELETE_LOG",
+                value: true,
+                className: 'btn-success'
+            },
+            cancel: {
+                label: "§§MSG/NULL_OPERATION",
+                value: false,
+                className: 'btn-danger'
+            }
+        },
+        callback: function (result) {
+            if (result) {
+                console.log(result)
+            }
+        }
+    });
+    
+    
 }
 
 // Quando selezioni il file

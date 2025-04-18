@@ -743,6 +743,7 @@ $(document).ready(function () {
         setupTimers();
 
     initializeZoomable();
+    activeTooltip_main();
 });
 
 
@@ -810,7 +811,12 @@ $(document).ready(function () {
 //    });
 //}
 
-
+function activeTooltip_main() {
+    $('[data-bs-toggle="tooltip"]').tooltip({
+        container: 'body', // Posiziona il tooltip nel body
+        placement: 'bottom' // Fissa la posizione del tooltip
+    });
+}
 
  
 
