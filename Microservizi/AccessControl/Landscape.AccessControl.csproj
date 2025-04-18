@@ -342,6 +342,7 @@
     <Compile Include="Controllers\AcsAuthBadgeGroupController.cs" />
     <Compile Include="Controllers\AcsAuthCategoryGroupController.cs" />
     <Compile Include="Controllers\AcsBadgeCategoryController.cs" />
+    <Compile Include="Controllers\AcsBadgeCategoryImportController.cs" />
     <Compile Include="Controllers\AcsBadgeClassificationController.cs" />
     <Compile Include="Controllers\AcsBadgeController.cs" />
     <Compile Include="Controllers\AcsBadgeTypeController.cs" />
@@ -368,6 +369,7 @@
     <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\EncodingSeleaController.cs" />
     <Compile Include="Controllers\EncodingW24Controller.cs" />
+    <Compile Include="Controllers\LogAcsFileImportController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
