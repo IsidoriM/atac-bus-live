@@ -1,10 +1,10 @@
 ﻿const msgType = { Message: 1, Completed: 2, Error: 3 };
 
 const type_IMPORT = [
-    { status: '0', name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', img_style: 'width: 20%;' },
-    { status: '1', name: 'CHIAVI-PERSONE', call: 'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
-    { status: '0', name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;' },
-    { status: '0',  name: 'SITI', call: '', img: 'img/dashboard/site_white.png', img_style: 'width: 15%;' }
+    { status: '0', name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', param: '', img_style: 'width: 20%;' },
+    { status: '1', name: 'CHIAVI-PERSONE', call: 'LogAcsFileImport', param:'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
+    { status: '0', name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', param: '', img_style: 'width: 15%;' },
+    { status: '0', name: 'SITI', call: '', img: 'img/dashboard/site_white.png', param: '', img_style: 'width: 15%;' }
 ];
 
 var blockSelected = null;
@@ -447,8 +447,8 @@ function getLogImport() {
             
             overlay.removeAttribute("hidden");
 
-          
-             _api("getList", obj.call, "LogAcsFileImportGet", obj.call, function (result) {
+
+            _api("getList", obj.call, "LogAcsFileImportGet", obj.param, function (result) {
                 console.log("Risposta ricevuta:", result);
 
                 
@@ -528,7 +528,7 @@ function getFile(id) {
     console.log(id);
 
 
-    _api("getObj", "AcsUserBadgeImport", "LogAcsFileImportDownloadFile", id, function (result) {
+    _api("getObj", "LogAcsFileImport", "LogAcsFileImportDownloadFile", id, function (result) {
 
         const binaryString = atob(result.FileData); 
         const binaryData = new Uint8Array(binaryString.length);
@@ -551,7 +551,7 @@ async function getDetailsImport(id) {
     overlay.removeAttribute("hidden");
     overlay.classList.toggle('active'); 
 
-    await _api("getList", "AcsUserBadgeImport", "LogAcsFileImportDetailGet", id, function (result) {
+    await _api("getList", "LogAcsFileImport", "LogAcsFileImportDetailGet", id, function (result) {
 
         renderImportDetails(result, '.graph-import-list');
         // Scrool in caso di successo ??
