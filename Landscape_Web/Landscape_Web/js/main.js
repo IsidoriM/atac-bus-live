@@ -759,6 +759,13 @@ function _start() {
     //setTimeout(function () { _updateInfo() }, 1000);
     //setInterval(_runSiteStatusChangedListeners, 4000);
     initHub();
+    activeTooltip_main();
+}
+function activeTooltip_main() {
+    $('[data-bs-toggle="tooltip"]').tooltip({
+        container: 'body', // Posiziona il tooltip nel body
+        placement: 'bottom' // Fissa la posizione del tooltip
+    });
 }
  
 function startTrackVisibility(connection) {

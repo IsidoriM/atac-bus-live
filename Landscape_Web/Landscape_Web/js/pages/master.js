@@ -554,6 +554,7 @@ $(document).on('click', "#link-about", function (e) {
 
 
 
+
 function initMasterPage() {
     if (!sessionStorage.icons)
         _getIcons(iconsGet);
@@ -880,7 +881,14 @@ window.addEventListener('resize', function () {
         if (rect.top < 0) {
             widget.style.top = '0px'; // Posiziona al bordo superiore
         }
-       
+
+        const isMaximized = (window.outerWidth === screen.width && window.outerHeight === screen.height);
+
+        if (isMaximized) {
+            setTimeout(() => {
+                widget.style.inset = 'auto 25px 40px auto';
+            }, 100);          
+        } 
 
     } else {
         console.error('Elemento con classe "zoomWidget" non trovato!');

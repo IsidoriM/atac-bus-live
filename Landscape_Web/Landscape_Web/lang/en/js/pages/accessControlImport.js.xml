@@ -54,7 +54,7 @@
           <Name>WRONG_RESPONSE</Name>
           <Text>The server did not respond correctly.</Text>
         </LangLabel>
-		<LangLabel>
+		  <LangLabel>
 			<Name>WRONG_FILE_TYPE</Name>
 			<Text>This file haven't correct extension. Please change file.</Text>
 		</LangLabel>

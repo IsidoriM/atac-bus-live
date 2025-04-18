@@ -37,12 +37,20 @@
 
 			<Labels>
 				<LangLabel>
+					<Name>WRONG_DATE</Name>
+					<Text>Invalid date</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>WRONG_START_DATE</Name>
 					<Text>Invalid start date</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>WRONG_END_DATE</Name>
 					<Text>Invalid end date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>WRONG_END_TIME_MINUS</Name>
+					<Text>The End Timer cannot be less than the Start Timer.</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>WRONG_END_DATE_GT_START</Name>

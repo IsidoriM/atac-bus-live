@@ -37,6 +37,8 @@ let isAnimating = false; // Flag per impedire animazioni multiple
 
 function activeSelector() {
     const line = document.querySelector(".connector-line");
+    const line_1 = document.querySelectorAll(".connector-line")[1];
+
     const circles = document.querySelectorAll(".circle-import");
 
     circles.forEach(circle => {
@@ -56,8 +58,15 @@ function activeSelector() {
             input_file.id = 'files';
             input_file.accept = '.xlsx';
             input_file.style.display = 'none'
+ 
+            // Crea il bottone
+            const button = document.createElement("button");
+            button.id = "deleteButton";
+            button.type = "button"; // Non vogliamo un submit accidentale in caso di form
+            button.style.border = "none"; // Stile base per il bottone
+            button.style.backgroundColor = "transparent"; // Sfondo trasparente per evidenziare solo l'icona
 
-
+  
             // Disabilita temporaneamente tutti i cerchi
             circles.forEach(c => c.classList.add("disable-pointer"));
 
@@ -75,22 +84,56 @@ function activeSelector() {
             const id = circle.getAttribute("data-id");
             const previousActive = line.dataset.active || "action-import-1"; // Default partendo dall'1
 
-            // Gestione della direzione
-            if (id === "action-import-1" && previousActive === "action-import-2") {
-                line.classList.remove("flowing-to-2");
-                line.classList.add("flowing-to-1");
-            } else if (id === "action-import-2" && previousActive === "action-import-1") {
-                line.classList.remove("flowing-to-1");
-                line.classList.add("flowing-to-2");
+           
+
+            if (id === "action-import-1") {
+
+                if (previousActive === "action-import-2") {
+                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-0-1");
+                    line.classList.add("flowing-to-2-1");
+                }
+                else if (previousActive === "action-import-0") {
+
+                    line_1.classList.remove("flowing-to-0-2", "flowing-to-0-1");
+                    line_1.classList.add("flowing-to-0-1");
+                }
+            } else if (id === "action-import-2") {
+                if (previousActive === "action-import-1") {
+
+                    line.classList.remove("flowing-to-2-1", "flowing-to-1-2", "flowing-to-0-2");
+                    line.classList.add("flowing-to-1-2");
+                }
+                else if (previousActive === "action-import-0") {
+
+                    line_1.classList.remove("flowing-to-0-2", "flowing-to-2-0");
+                    line_1.classList.add("flowing-to-0-2");
+                }
+            } else if (id === "action-import-0") {
+                if (previousActive === "action-import-1") {
+
+                    line_1.classList.remove("flowing-to-0-1", "flowing-to-0-2");
+                    line_1.classList.add("flowing-to-0-1");
+                }
+                else if (previousActive === "action-import-2") {
+                    line_1.classList.remove("flowing-to-0-2", "flowing-to-0-1");
+                    line_1.classList.add("flowing-to-2-0");
+                }
             }
+
+            
 
             line.dataset.active = id; // Aggiorna il punto attivo nella linea
 
             // Aggiorna il contenuto dinamico centrale
          
-            const jk = document.getElementById('files');
-            if (jk)
-                actionLink.removeChild(jk);
+            const import_file = document.getElementById('files');
+            if (import_file)
+                actionLink.removeChild(import_file);
+
+            const del_button = document.getElementById('deleteButton');
+            if (del_button)
+                actionLink.removeChild(del_button);
+
             if (id === "action-import-1") {
 
                
@@ -101,7 +144,8 @@ function activeSelector() {
 
                 dynamicLabel.setAttribute('for', '')
                 dynamicSpan.textContent = "Scarica modello";
-            } else if (id === "action-import-2") {
+            }
+            else if (id === "action-import-2") {
 
                 //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
                
@@ -114,11 +158,25 @@ function activeSelector() {
                 dynamicLabel.setAttribute('for', 'files')
                 dynamicSpan.textContent = "Carica dataset";
             }
+            else if (id === "action-import-0") {
+
+                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+                dynamicIcon.src = "img/trash.png";
+                dynamicIcon.alt = "Cancella storico log.";
+
+                dynamicLabel.setAttribute('for', '')
+                dynamicSpan.textContent = "Cancella storico log";
+
+                actionLink.appendChild(button);
+
+                
+                 
+            }
 
             // Rimuove la classe "flowing" e ripristina interazioni
             setTimeout(() => {
-                line.classList.remove("flowing-to-1");
-                line.classList.remove("flowing-to-2");
+                line.classList.remove("flowing-to-0-1", "flowing-to-0-2", "flowing-to-2-1", "flowing-to-1-2", );
+                line_1.classList.remove("flowing-to-0-1", "flowing-to-0-2", "flowing-to-2-0");
                 isAnimating = false; // Permette nuove animazioni
 
                 // Riabilita tutti i cerchi
@@ -472,15 +530,42 @@ function getFile(id) {
 
 async function getDetailsImport(id) {
    
+    let overlay = document.getElementById('overlay-import');
+    overlay.removeAttribute("hidden");
+    overlay.classList.toggle('active'); 
 
     await _api("getList", "AcsUserBadgeImport", "LogAcsFileImportDetailGet", id, function (result) {
 
         renderImportDetails(result, '.graph-import-list');
+        // Scrool in caso di successo ??
+
+        setTimeout(() => {
+            const targetDiv = document.getElementById('ax'); // Seleziona il div con l'ID 'card-new'
+            /*
+            if (targetDiv) {
+                targetDiv.scrollIntoView({
+                    behavior: 'smooth', // Scrolla in modo fluido
+                    block: 'center',    // Centra l'elemento nella pagina
+                    inline: 'nearest'   // Posiziona orizzontalmente vicino
+                });
+
+                console.log("Focus sulla sezione del div centrato.");
+            } else {
+                console.error("Elemento con ID 'card-new' non trovato!");
+            }
+            */
+            overlay.classList.toggle('active'); 
+
+            overlay.setAttribute('hidden', true)
+
+        },800);
+
     });
 }
 
 function renderImportDetails(importData, listSelector) {
     try {
+        debugger;
         const listElement = document.querySelector(listSelector); // Seleziona la lista tramite il selettore
         if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
 
