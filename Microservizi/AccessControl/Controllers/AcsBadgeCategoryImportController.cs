@@ -190,11 +190,11 @@ namespace Landscape.AccessControl.Controllers
 
             var badgeCategoryBLL = new AcsBadgeCategory_BLL();
             badgeCategories = badgeCategoryBLL.AcsBadgeCategoryGet(
-                TenantID: 0,
+                TenantID: -1,
                 AcsBadgeCategoryID: 0,
                 AcsBadgeID: 0,
                 AcsCategoryID: 0,
-                PageNumber: 0,
+                PageNumber: 1,
                 PageSize: 0
             );
             badgeCategoryBLL.CloseConnection();
@@ -347,6 +347,10 @@ namespace Landscape.AccessControl.Controllers
                                                 bc.AcsBadgeID == row.Badge.AcsBadgeID &&
                                                 bc.AcsCategoryID == category.AcsCategoryID);
 
+                        if (alreadyAssigned)
+                        {
+                            continue;
+                        }
 
                         var badgeCategory = new AcsBadgeCategory
                         {
