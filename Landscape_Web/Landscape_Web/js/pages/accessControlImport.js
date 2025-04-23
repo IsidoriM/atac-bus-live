@@ -58,7 +58,7 @@ function activeSelector() {
             input_file.id = 'files';
             input_file.accept = '.xlsx';
             input_file.style.display = 'none'
- 
+
             // Crea il bottone
             const button = document.createElement("button");
             button.id = "deleteButton";
@@ -66,14 +66,14 @@ function activeSelector() {
             button.style.border = "none"; // Stile base per il bottone
             button.style.backgroundColor = "transparent"; // Sfondo trasparente per evidenziare solo l'icona
 
-  
+
             // Disabilita temporaneamente tutti i cerchi
             circles.forEach(c => c.classList.add("disable-pointer"));
 
             // Rimuovi lo stato "active" da tutti i cerchi
             circles.forEach(opt => {
                 opt.classList.remove("active");
-                opt.style.opacity = "0.5"; 
+                opt.style.opacity = "0.5";
             });
 
             // Aggiungi lo stato "active" e ripristina opacità al cerchio cliccato
@@ -84,38 +84,53 @@ function activeSelector() {
             const id = circle.getAttribute("data-id");
             const previousActive = line.dataset.active || "action-import-1"; // Default partendo dall'1
 
-           
 
             if (id === "action-import-1") {
 
                 if (previousActive === "action-import-2") {
-                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-0-1");
+                    line.classList.remove("flowing-to-1-2");
+                    line_1.classList.remove("flowing-to-0-2");
+
                     line.classList.add("flowing-to-2-1");
                 }
                 else if (previousActive === "action-import-0") {
+                    line.classList.remove("flowing-to-1-2");
+                    line_1.classList.remove("flowing-to-2-0", "flowing-to-1-0");
 
-                    line_1.classList.remove("flowing-to-0-2", "flowing-to-0-1");
                     line_1.classList.add("flowing-to-0-1");
+                     setTimeout(() => {              
+                         line.classList.add("flowing-to-2-1");
+                     }, 400);
                 }
             } else if (id === "action-import-2") {
                 if (previousActive === "action-import-1") {
+                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
+                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
-                    line.classList.remove("flowing-to-2-1", "flowing-to-1-2", "flowing-to-0-2");
                     line.classList.add("flowing-to-1-2");
                 }
                 else if (previousActive === "action-import-0") {
+                    line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
+                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
-                    line_1.classList.remove("flowing-to-0-2", "flowing-to-2-0");
                     line_1.classList.add("flowing-to-0-2");
                 }
             } else if (id === "action-import-0") {
-                if (previousActive === "action-import-1") {
 
-                    line_1.classList.remove("flowing-to-0-1", "flowing-to-0-2");
-                    line_1.classList.add("flowing-to-0-1");
+                if (previousActive === "action-import-1") {
+                    line.classList.remove("flowing-to-2-1", "flowing-to-1-2");
+                    line_1.classList.remove("flowing-to-0-1");
+
+                    line.classList.add("flowing-to-1-2");
+                    setTimeout(() => {
+                        line_1.classList.add("flowing-to-1-0");
+                    }, 400);
+     
                 }
                 else if (previousActive === "action-import-2") {
-                    line_1.classList.remove("flowing-to-0-2", "flowing-to-0-1");
+                    line.classList.remove("flowing-to-1-2");
+                    line_1.classList.remove("flowing-to-0-2");
+
                     line_1.classList.add("flowing-to-2-0");
                 }
             }
@@ -135,8 +150,6 @@ function activeSelector() {
                 actionLink.removeChild(del_button);
 
             if (id === "action-import-1") {
-
-               
 
                 actionLink.href = "Template_UserBadgeImport.xlsx";
                 dynamicIcon.src = "img/download_import.png";
@@ -159,8 +172,12 @@ function activeSelector() {
                 dynamicSpan.textContent = "Carica dataset";
             }
             else if (id === "action-import-0") {
-
+               // onclick = "OpenPromptDelete()"
                 //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+                actionLink.removeAttribute('href')
+
+                actionLink.addEventListener("click", OpenPromptDelete)
+
                 dynamicIcon.src = "img/trash.png";
                 dynamicIcon.alt = "Cancella storico log.";
 
@@ -175,13 +192,13 @@ function activeSelector() {
 
             // Rimuove la classe "flowing" e ripristina interazioni
             setTimeout(() => {
-                line.classList.remove("flowing-to-0-1", "flowing-to-0-2", "flowing-to-2-1", "flowing-to-1-2", );
-                line_1.classList.remove("flowing-to-0-1", "flowing-to-0-2", "flowing-to-2-0");
+                line.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-2-0", "flowing-to-0-2", "flowing-to-0-1", "flowing-to-1-0" );
+                line_1.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-2-0", "flowing-to-0-2", "flowing-to-0-1", "flowing-to-1-0");
                 isAnimating = false; // Permette nuove animazioni
 
                 // Riabilita tutti i cerchi
                 circles.forEach(c => c.classList.remove("disable-pointer"));
-            }, 500); // Tempo della transizione
+            }, 700); // Tempo della transizione
         });
     });
 }
@@ -667,6 +684,36 @@ function renderErrors(errors) {
         row.append($('<td>').text(err.ErrMessage));
         $('#tblFileErrors').append(row);
     });
+}
+
+//
+var searchBoolAcsAreaIsOutside = null;
+
+function OpenPromptDelete() {
+    console.log("§§MSG/TEXT_DEL");
+    debugger;
+    bootbox.confirm({
+        message: "§§MSG/TEXT_DEL",
+        buttons: {
+            confirm: {
+                label: "§§MSG/DELETE_LOG",
+                value: true,
+                className: 'btn-success'
+            },
+            cancel: {
+                label: "§§MSG/NULL_OPERATION",
+                value: false,
+                className: 'btn-danger'
+            }
+        },
+        callback: function (result) {
+            if (result) {
+                console.log(result)
+            }
+        }
+    });
+    
+    
 }
 
 // Quando selezioni il file

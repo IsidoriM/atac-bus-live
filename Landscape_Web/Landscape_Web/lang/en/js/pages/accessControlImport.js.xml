@@ -50,6 +50,19 @@
           <Name>SUCCESS</Name>
           <Text>File imported successfully.</Text>
         </LangLabel>
+		  <LangLabel>
+			<Name>TEXT_DEL</Name>
+			<Text>Confirm choice of deleted ?</Text>
+		  </LangLabel>
+		 <LangLabel>
+          <Name>DELETE_LOG</Name>
+          <Text>Delete All</Text>
+        </LangLabel>
+		  <LangLabel>
+			  <Name>NULL_OPERATION</Name>
+			  <Text>NULL Operation</Text>
+		  </LangLabel>
+		  
         <LangLabel>
           <Name>WRONG_RESPONSE</Name>
           <Text>The server did not respond correctly.</Text>
