@@ -369,7 +369,6 @@
     <Compile Include="Controllers\EncodingSeleaController.cs" />
     <Compile Include="Controllers\EncodingW24Controller.cs" />
     <Compile Include="DataFormat.cs" />
-    <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -377,8 +376,6 @@
     <Compile Include="Global.cs" />
     <Compile Include="Hubs\EventsHub.cs" />
     <Compile Include="ImageProc.cs" />
-    <Compile Include="KeepAlive.cs" />
-    <Compile Include="KeepAliveCommand.cs" />
     <Compile Include="Log.cs" />
     <Compile Include="LoggerOperator.cs" />
     <Compile Include="Models\AccountBindingModels.cs" />

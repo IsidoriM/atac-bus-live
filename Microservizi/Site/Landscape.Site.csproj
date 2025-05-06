@@ -329,7 +329,6 @@
     <Folder Include="Views\NotifyGroup\" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AcsCommands.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -345,7 +344,6 @@
     <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="Controllers\TenantController.cs" />
     <Compile Include="DataFormat.cs" />
-    <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -354,7 +352,6 @@
     <Compile Include="Hubs\EventsHub.cs" />
     <Compile Include="ImageProc.cs" />
     <Compile Include="KeepAlive.cs" />
-    <Compile Include="KeepAliveCommand.cs" />
     <Compile Include="Log.cs" />
     <Compile Include="LoggerOperator.cs" />
     <Compile Include="Models\AccountBindingModels.cs" />
@@ -371,13 +368,8 @@
     </Compile>
     <Compile Include="Providers\ApplicationOAuthProvider.cs" />
     <Compile Include="Results\ChallengeResult.cs" />
-    <Compile Include="Scheduler.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Stats.cs" />
-    <Compile Include="StatsCount.cs" />
-    <Compile Include="StatsValue.cs" />
-    <Compile Include="StatusHistoryBackup.cs" />
-    <Compile Include="StreamClean.cs" />
     <Compile Include="ThreadTimer.cs" />
   </ItemGroup>
   <ItemGroup>

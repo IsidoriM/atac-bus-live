@@ -37,20 +37,15 @@ namespace Landscape.AccessControl
             ONE_Config.ConnectionString = ConfigurationManager.AppSettings["DBConnectionString"];
 
             Global.DebugMode = bool.Parse(ConfigurationManager.AppSettings["DebugMode"]);
-            Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
+            
             Global.EnableScheduler = bool.Parse(ConfigurationManager.AppSettings["EnableScheduler"]);
 
             Global.EnableHistoryClean = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryClean"]);
             Global.HistoryRetentionDays = int.Parse(ConfigurationManager.AppSettings["HistoryRetentionDays"]);
             Global.EnableHistoryBackup = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryBackup"]);
-
             Global.PmlNetworkStatusAttribID = int.Parse(ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
             Global.PmlOnlineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
-            Global.PmlOfflineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOfflineMultiAttribStateID"]);
-            Global.KeepAliveTimeoutMs = int.Parse(ConfigurationManager.AppSettings["KeepAliveTimeoutMs"]);
-            Global.CheckAliveMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveMs"]);
-            Global.CheckAliveStartDelayMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveStartDelayMs"]);
-            Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
+            Global.PmlOfflineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOfflineMultiAttribStateID"]);  
             Global.DateFormat = ConfigurationManager.AppSettings["DateFormat"];
             Global.PlaybackPath = ConfigurationManager.AppSettings["PlaybackPath"];
             Global.EnableReadOnlyRoleCommands = bool.Parse(ConfigurationManager.AppSettings["EnableReadOnlyRoleCommands"]);
@@ -59,18 +54,10 @@ namespace Landscape.AccessControl
             Global.EnableStatClean = bool.Parse(ConfigurationManager.AppSettings["EnableStatClean"]);
             Global.StatCleanMaxMonths = int.Parse(ConfigurationManager.AppSettings["StatCleanMaxMonths"]);
             Global.EnableCommandUpdateLoop = bool.Parse(ConfigurationManager.AppSettings["EnableCommandUpdateLoop"]);
-            Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
-            Global.CheckDelayedStatusMs = int.Parse(ConfigurationManager.AppSettings["CheckDelayedStatusMs"]);
-
             Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
             Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
-
             Global.StatCountSampleMins = int.Parse(ConfigurationManager.AppSettings["StatCountSampleMins"]);
             Global.EnableStatCount = bool.Parse(ConfigurationManager.AppSettings["EnableStatCount"]);
-
-            Global.CamRecEnable = bool.Parse(ConfigurationManager.AppSettings["CamRecEnable"]);
-            Global.CamRecCommandTypeID = int.Parse(ConfigurationManager.AppSettings["CamRecCommandTypeID"]);
-
             Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
             Global.DefaultTenantIdSuperAdminActiveDirectory = int.Parse(ConfigurationManager.AppSettings["DefaultTenantSuperAdminActiveDirectory"]);
             Global.EnableIdentityServer = bool.Parse(ConfigurationManager.AppSettings["EnableIdentityServer"]);
@@ -78,6 +65,20 @@ namespace Landscape.AccessControl
             Global.EnableTokenMobile = bool.Parse(ConfigurationManager.AppSettings["EnableTokenMobile"]);
             Global.TokenMobileExpirationInHours = int.Parse(ConfigurationManager.AppSettings["TokenMobileExpirationInHours"]);
             Global.EnableImport = bool.Parse(ConfigurationManager.AppSettings["EnableImport"]);
+
+            // --- Configurazioni disattivate dei task disattivati ---
+            //Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
+            //Global.KeepAliveTimeoutMs = int.Parse(ConfigurationManager.AppSettings["KeepAliveTimeoutMs"]);
+            //Global.CheckAliveMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveMs"]);
+            //Global.CheckAliveStartDelayMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveStartDelayMs"]);
+            //Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
+            //Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
+            //Global.CheckDelayedStatusMs = int.Parse(ConfigurationManager.AppSettings["CheckDelayedStatusMs"]);
+            //Global.CamRecEnable = bool.Parse(ConfigurationManager.AppSettings["CamRecEnable"]);
+            //Global.CamRecCommandTypeID = int.Parse(ConfigurationManager.AppSettings["CamRecCommandTypeID"]);
+
+            // --- Task disattivati ---
+            /*
             if (Global.CamRecEnable)
             {
                 CamRecState_BLL camState_bll = new CamRecState_BLL();
@@ -92,6 +93,13 @@ namespace Landscape.AccessControl
             if (Global.EnableCheckAlive)
                 PMLStatus.Start();
 
+            if (Global.EnableDelayedStatus)
+                DelayedStatus.Start();
+
+            if (Global.CommandAliveMs > 0)
+                KeepAliveCommand.Start();
+            */
+
             if (Global.EnableScheduler)
                 Scheduler.Start();
 
@@ -101,17 +109,11 @@ namespace Landscape.AccessControl
             if (Global.EnableStatValue)
                 StatsValue.Start();
 
-            if (Global.EnableDelayedStatus)
-                DelayedStatus.Start();
-
             if (Global.EnableAcsCommandsUpdate)
                 AcsCommandsUpdate.Start();
 
             if (Global.EnableStatCount)
                 StatsCount.Start();
-
-            if (Global.CommandAliveMs > 0)
-                KeepAliveCommand.Start();
 
             StreamClean.Start();
 
@@ -128,12 +130,8 @@ namespace Landscape.AccessControl
 
             System.Threading.ThreadPool.SetMinThreads(100, 100);
 
-            //UpdateTimer = new ThreadTimer(60000);
-            //UpdateTimer.Elapsed += UpdateTimer_Elapsed;
-            //UpdateTimer.Start();
-            //UpdateTimer_Elapsed(null, null);
-
             Log.WriteInfo("Landscape AccessControl Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AccessControl");
         }
+
     }
 }
