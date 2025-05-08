@@ -59,8 +59,8 @@ namespace Landscape.TicketManagement.Controllers
                 ProcedureStepLog_bll.CloseConnection();
 
                 new System.Threading.Thread(() =>
-                {
-                    Notifier.NotifyProcedure(UserID, Item.item.ProcedureStepLogID);
+                {//NON GESTITO AL MOMENTO
+                    //Notifier.NotifyProcedure(UserID, Item.item.ProcedureStepLogID);
                 }).Start();
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);

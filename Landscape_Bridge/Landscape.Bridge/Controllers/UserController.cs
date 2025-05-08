@@ -95,7 +95,9 @@ namespace Landscape.Server.Controllers
                     UserManager.RemovePassword(Item.UserAspNetID);
                     string pas = Membership.GeneratePassword(8, 2);
                     IdentityResult r = UserManager.AddPassword(Item.UserAspNetID, pas);
-                    Notifier.NotifyUserPwdChangeRequired(Item.UserID, pas);
+                    
+                    //NOTIFICA DA GESTIRE
+                    //Notifier.NotifyUserPwdChangeRequired(Item.UserID, pas);
                 }
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);

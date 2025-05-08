@@ -568,8 +568,6 @@
     <Compile Include="Models\CSVModels\CsvAcsUser.cs" />
     <Compile Include="Models\CSVModels\CsvResponse.cs" />
     <Compile Include="Models\ModelMDGUserBadge.cs" />
-    <Compile Include="Notifier.cs" />
-    <Compile Include="NotifierLib.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -580,7 +578,6 @@
     <Compile Include="Results\ChallengeResult.cs" />
     <Compile Include="Scheduler.cs" />
     <Compile Include="Startup.cs" />
-    <Compile Include="Stats.cs" />
     <Compile Include="StatsCount.cs" />
     <Compile Include="StatsValue.cs" />
     <Compile Include="StatusHistoryBackup.cs" />

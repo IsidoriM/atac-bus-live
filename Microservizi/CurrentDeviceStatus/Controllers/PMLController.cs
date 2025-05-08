@@ -10,7 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.LogController;
 
-namespace Landscape.ProcessService.Controllers
+namespace Landscape.CurrentDeviceStatus.Controllers
 {
     [RoutePrefix("PML")]
     public class PMLController : ApiController

@@ -55,35 +55,8 @@ namespace Landscape.Server
 
             Global.StatCountSampleMins = int.Parse(ConfigurationManager.AppSettings["StatCountSampleMins"]);
             Global.EnableStatCount = bool.Parse(ConfigurationManager.AppSettings["EnableStatCount"]);
-
-            
-            
-
             Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
             Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
-
-            // ===== PARAMETRI RIMOSSI =====
-            //Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
-            //Global.PmlNetworkStatusAttribID = int.Parse(ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
-            //Global.PmlOnlineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
-            //Global.PmlOfflineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOfflineMultiAttribStateID"]);
-            //Global.KeepAliveTimeoutMs = int.Parse(ConfigurationManager.AppSettings["KeepAliveTimeoutMs"]);
-            //Global.CheckAliveMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveMs"]);
-            //Global.CheckAliveStartDelayMs = int.Parse(ConfigurationManager.AppSettings["CheckAliveStartDelayMs"]);
-            //Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
-
-            //Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
-            //Global.CheckDelayedStatusMs = int.Parse(ConfigurationManager.AppSettings["CheckDelayedStatusMs"]);
-            //Global.CamRecEnable = bool.Parse(ConfigurationManager.AppSettings["CamRecEnable"]);
-            //Global.CamRecCommandTypeID = int.Parse(ConfigurationManager.AppSettings["CamRecCommandTypeID"]);
-
-            //Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
-            //Global.DefaultTenantIdSuperAdminActiveDirectory = int.Parse(ConfigurationManager.AppSettings["DefaultTenantSuperAdminActiveDirectory"]);
-            //Global.EnableIdentityServer = bool.Parse(ConfigurationManager.AppSettings["EnableIdentityServer"]);
-            //Global.IdentityServerURL = ConfigurationManager.AppSettings["IdentityServerURL"];
-            //Global.EnableTokenMobile = bool.Parse(ConfigurationManager.AppSettings["EnableTokenMobile"]);
-            //Global.TokenMobileExpirationInHours = int.Parse(ConfigurationManager.AppSettings["TokenMobileExpirationInHours"]);
-
 
             Log.Init(ONE_Config.ConnectionString);
 
@@ -103,32 +76,6 @@ namespace Landscape.Server
                 StatsCount.Start();
 
             StreamClean.Start();
-
-            // ===== MODULI DISATTIVATI =====
-            /*
-            if (Global.CamRecEnable)
-            {
-                CamRecState_BLL camState_bll = new CamRecState_BLL();
-                Global.CamsRecStates = camState_bll.CamRecStateGet();
-                camState_bll.CloseConnection();
-
-                CamRec_BLL cam_bll = new CamRec_BLL();
-                Global.CamsRec = cam_bll.CamRecGet();
-                cam_bll.CloseConnection();
-            }
-
-            if (Global.EnableCheckAlive)
-                PMLStatus.Start();
-
-            if (Global.EnableDelayedStatus)
-                DelayedStatus.Start();
-
-            if (Global.CommandAliveMs > 0)
-                KeepAliveCommand.Start();
-            */
-
-            NotifierLib.UpdateConfig();
-
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);

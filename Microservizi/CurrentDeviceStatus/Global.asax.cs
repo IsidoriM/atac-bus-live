@@ -40,8 +40,6 @@ namespace Landscape.CurrentDeviceStatus
             Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
             Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
             Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
-            Global.EnableHistoryClean = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryClean"]);
-            Global.HistoryRetentionDays = int.Parse(ConfigurationManager.AppSettings["HistoryRetentionDays"]);
 
             Global.PmlNetworkStatusAttribID = int.Parse(ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
             Global.PmlOnlineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
@@ -64,20 +62,6 @@ namespace Landscape.CurrentDeviceStatus
             Global.TokenMobileExpirationInHours = int.Parse(ConfigurationManager.AppSettings["TokenMobileExpirationInHours"]);
             Global.EnableImport = bool.Parse(ConfigurationManager.AppSettings["EnableImport"]);
 
-            // --- Configurazioni disattivate dei task disattivati ---
-
-            //Global.EnableScheduler = bool.Parse(ConfigurationManager.AppSettings["EnableScheduler"]);
-            //Global.EnableHistoryBackup = bool.Parse(ConfigurationManager.AppSettings["EnableHistoryBackup"]);
-            //Global.EnableStatValue = bool.Parse(ConfigurationManager.AppSettings["EnableStatValue"]);
-            //Global.StatValueSampleMins = int.Parse(ConfigurationManager.AppSettings["StatValueSampleMins"]);
-            //Global.EnableStatClean = bool.Parse(ConfigurationManager.AppSettings["EnableStatClean"]);
-            //Global.StatCleanMaxMonths = int.Parse(ConfigurationManager.AppSettings["StatCleanMaxMonths"]);
-            //Global.EnableStatCount = bool.Parse(ConfigurationManager.AppSettings["EnableStatCount"]);
-            //Global.StatCountSampleMins = int.Parse(ConfigurationManager.AppSettings["StatCountSampleMins"]);
-            //Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
-            //Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
-
-
             // --- Task attivi ---
             if (Global.CamRecEnable)
             {
@@ -98,28 +82,6 @@ namespace Landscape.CurrentDeviceStatus
 
             if (Global.CommandAliveMs > 0)
                 KeepAliveCommand.Start();
-
-            // --- Task disattivati ---
-
-            //if (Global.EnableScheduler)
-            //    Scheduler.Start();
-
-            //if (Global.EnableHistoryClean || Global.EnableHistoryBackup)
-            //    StatusHistoryBackup.Start();
-
-            //if (Global.EnableStatValue)
-            //    StatsValue.Start();
-
-            //if (Global.EnableAcsCommandsUpdate)
-            //    AcsCommandsUpdate.Start();
-
-            //if (Global.EnableStatCount)
-            //    StatsCount.Start();
-
-            StreamClean.Start();
-
-
-            NotifierLib.UpdateConfig();
 
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
