@@ -1,6 +1,7 @@
 ﻿using Landscape.DB.DML;
 using Landscape.DB.Utility;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -219,6 +220,61 @@ namespace Landscape.DB.DAL
             catch (Exception ex)
             {
                 throw ex;
+            }
+        }
+
+        public SqlDataReader AcsUserFilterGet(AcsUserFilter filter, DateTime? parsedBirthDate)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AcsUserFilterGet";
+
+                oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = filter.AcsUserID != null ? (object)filter.AcsUserID : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserName) ? (object)filter.AcsUserName : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserLastName) ? (object)filter.AcsUserLastName : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = parsedBirthDate.HasValue ? (object)parsedBirthDate.Value : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBirthPlace", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserBirthPlace) ? (object)filter.AcsUserBirthPlace : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserFiscalCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserFiscalCode) ? (object)filter.AcsUserFiscalCode : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserDocumentNumber", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserDocumentNumber) ? (object)filter.AcsUserDocumentNumber : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserNote", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserNote) ? (object)filter.AcsUserNote : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserEmail", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserEmail) ? (object)filter.AcsUserEmail : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserPhone", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserPhone) ? (object)filter.AcsUserPhone : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserIdentCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserIdentCode) ? (object)filter.AcsUserIdentCode : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = filter.AcsUserCompanyID != null ? (object)filter.AcsUserCompanyID : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = filter.AcsUserRoleID != null ? (object)filter.AcsUserRoleID : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserTypeID", SqlDbType.Int).Value = filter.AcsUserTypeID != null ? (object)filter.AcsUserTypeID : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserOperUnitCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserOperUnit) ? (object)filter.AcsUserOperUnit : DBNull.Value;
+                oComm.Parameters.Add("@GenderID", SqlDbType.Int).Value = filter.GenderID != null ? (object)filter.GenderID : DBNull.Value;
+                oComm.Parameters.Add("@TenantCodTerr", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.TenantCodTerr) ? (object)filter.TenantCodTerr : DBNull.Value;
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
+
+                DataTable tvp = new DataTable();
+                tvp.Columns.Add("Value", typeof(int));
+                if (filter.AcsUserTenantIDs != null)
+                {
+                    foreach (int id in filter.AcsUserTenantIDs)
+                    {
+                        tvp.Rows.Add(id);
+                    }
+                }
+                SqlParameter tvpParam = oComm.Parameters.Add("@AcsUserTenantIDs", SqlDbType.Structured);
+                tvpParam.TypeName = "dbo.Table_INT";
+                tvpParam.Value = tvp;
+
+                oReader = oComm.ExecuteReader();
+
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ;
             }
         }
     }

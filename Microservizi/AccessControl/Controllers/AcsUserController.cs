@@ -15,6 +15,7 @@ using System.Net.Http;
 using System.Web.Http;
 using CallingClasses;
 using Landscape.LogController;
+using Landscape.DB.DML.PersonFilter;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -560,6 +561,58 @@ namespace Landscape.AccessControl.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
+        }
+
+        [HttpPost, Route("AcsUserFilterGet")]
+        public HttpResponseMessage AcsUserFilterGet(AcsUserFilterRequest request)
+        {
+            try
+            {
+
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
+
+
+                int totalPages;
+                int totalCount;
+
+                List<AcsUserFilterResultDTO> result = AcsUser_bll.AcsUserFilterGet(
+                    request.UserID,
+                    request.Param,
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL AcsUser.AcsUserFilterGet: " + e.Message, "AcsUserFilterGet", "AcsUser", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR AcsUser.AcsUserFilterGet: " + e.Message, "AcsUserFilterGet", "AcsUser", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+
         }
 
     }

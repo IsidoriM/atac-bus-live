@@ -317,6 +317,9 @@
     <Compile Include="DML\NotifyTime_DML.cs" />
     <Compile Include="DML\NotifyLevelUpdParam_DML.cs" />
     <Compile Include="DML\NotifyTime_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilterRequest_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilterResultDTO_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilter_DML.cs" />
     <Compile Include="DML\Region_DML.cs" />
     <Compile Include="DML\SiteSubtype_DML.cs" />
     <Compile Include="DML\StatusClassHistoryParam_DML.cs" />

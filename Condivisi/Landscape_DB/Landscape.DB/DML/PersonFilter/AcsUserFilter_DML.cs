@@ -1,0 +1,67 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Landscape.DB.DML
+{
+    public class AcsUserFilter
+    {
+        public int? AcsUserID { get; set; }
+
+        public string AcsUserName { get; set; }
+
+        public string AcsUserLastName { get; set; }
+
+        public string AcsUserBirthDate { get; set; }
+
+        public string AcsUserBirthPlace { get; set; }
+
+        public string AcsUserFiscalCode { get; set; }
+
+        public string AcsUserDocumentNumber { get; set; }
+
+        public string AcsUserNote { get; set; }
+
+        public string AcsUserEmail { get; set; }
+
+        public string AcsUserPhone { get; set; }
+
+        public int? AcsUserTenantID { get; set; }  // Solo per il ritorno come output, non utilizzato per il filtro
+
+        public List<int> AcsUserTenantIDs { get; set; }  // TenantID multipli
+
+        public string AcsUserIdentCode { get; set; }
+
+        public int? AcsUserCompanyID { get; set; }
+
+        public int? AcsUserRoleID { get; set; }
+
+        public int? AcsUserTypeID { get; set; }
+
+        public string AcsUserOperUnit { get; set; }  // Codice Unità Operativa 
+
+        public int? GenderID { get; set; }
+
+        public string TenantCodTerr { get; set; }  // Campo aggiuntivo per il filtro sul codice territoriale (da tabella Tenant)
+
+        // Ordinamento dinamico
+        public string OrderByField { get; set; } = "AcsUserID";
+
+        // PAGINAZIONE
+        public int PageNumber { get; set; } = 1;
+        public int PageSize { get; set; } = 20;
+
+        // OUTPUT della paginazione
+        public int _TotalPages { get; set; }
+        public int _TotalCount { get; set; }
+
+        // Costruttore
+        public AcsUserFilter()
+        {
+            AcsUserTenantIDs = new List<int>();
+        }
+    }
+
+}
