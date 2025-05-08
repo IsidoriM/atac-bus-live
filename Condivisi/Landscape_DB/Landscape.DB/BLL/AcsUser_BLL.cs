@@ -4,6 +4,7 @@ using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Globalization;
 
 namespace Landscape.DB.BLL
 {
@@ -71,6 +72,79 @@ namespace Landscape.DB.BLL
         public int AcsUserDel(int AcsUserID)
         {
             return ItemDAL.AcsUserDel(AcsUserID);
+        }
+
+        public List<AcsUserFilterResultDTO> AcsUserFilterGet(int userId, AcsUserFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsUserFilterResultDTO> result = new List<AcsUserFilterResultDTO>();
+
+            DateTime? parsedBirthDate = null;
+
+            if (!string.IsNullOrWhiteSpace(filter.AcsUserBirthDate))
+            {
+                DateTime temp;
+                if (DateTime.TryParse(filter.AcsUserBirthDate, out temp))
+                {
+                    parsedBirthDate = temp;
+                }
+                else
+                {
+                    throw new ArgumentException("Formato AcsUserBirthDate non valido.");
+                }
+            }
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsUserFilterGet(filter, parsedBirthDate))
+                {
+                    while (reader.Read())
+                    {
+                        AcsUserFilterResultDTO dto = new AcsUserFilterResultDTO
+                        {
+                            AcsUserID = Util.NullNumberToZero(reader["AcsUserID"]),
+                            AcsUserName = Util.NullStringToEmpty(reader["AcsUserName"]),
+                            AcsUserLastName = Util.NullStringToEmpty(reader["AcsUserLastName"]),
+                            AcsUserBirthDate = Util.NullDateTimeToMin(reader["AcsUserBirthDate"]),
+                            AcsUserBirthPlace = Util.NullStringToEmpty(reader["AcsUserBirthPlace"]),
+                            AcsUserFiscalCode = Util.NullStringToEmpty(reader["AcsUserFiscalCode"]),
+                            AcsUserDocumentNumber = Util.NullStringToEmpty(reader["AcsUserDocumentNumber"]),
+                            AcsUserNote = Util.NullStringToEmpty(reader["AcsUserNote"]),
+                            AcsUserEmail = Util.NullStringToEmpty(reader["AcsUserEmail"]),
+                            AcsUserPhone = Util.NullStringToEmpty(reader["AcsUserPhone"]),
+                            AcsUserTenantID = Util.NullNumberToZero(reader["AcsUserTenantID"]),
+                            AcsUserIdentCode = Util.NullStringToEmpty(reader["AcsUserIdentCode"]),
+                            AcsUserCompanyID = Util.NullNumberToZero(reader["AcsUserCompanyID"]),
+                            AcsUserRoleID = Util.NullNumberToZero(reader["AcsUserRoleID"]),
+                            AcsUserTypeID = Util.NullNumberToZero(reader["AcsUserTypeID"]),
+                            AcsUserOperUnit = Util.NullStringToEmpty(reader["AcsUserOperUnit"]),
+                            GenderID = Util.NullNumberToZero(reader["GenderID"]),
+                            GenderName = Util.NullStringToEmpty(reader["GenderName"]),
+                            AcsUserTypeName = Util.NullStringToEmpty(reader["AcsUserTypeName"]),
+                            TenantCodTerr = Util.NullStringToEmpty(reader["TenantCodTerr"]),
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        // Imposta i totali solo dalla prima riga
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
+            return result;
         }
 
         AcsUser PopulateFromReader(SqlDataReader dr)
