@@ -117,6 +117,7 @@ namespace Landscape.DB.BLL
                             AcsUserTenantID = Util.NullNumberToZero(reader["AcsUserTenantID"]),
                             AcsUserIdentCode = Util.NullStringToEmpty(reader["AcsUserIdentCode"]),
                             AcsUserCompanyID = Util.NullNumberToZero(reader["AcsUserCompanyID"]),
+                            AcsCompanyName = Util.NullStringToEmpty(reader["AcsCompanyName"]),
                             AcsUserRoleID = Util.NullNumberToZero(reader["AcsUserRoleID"]),
                             AcsUserTypeID = Util.NullNumberToZero(reader["AcsUserTypeID"]),
                             AcsUserOperUnit = Util.NullStringToEmpty(reader["AcsUserOperUnit"]),

@@ -49,6 +49,9 @@ namespace Landscape.DB.DML
         // Ordinamento dinamico
         public string OrderByField { get; set; } = "AcsUserID";
 
+        public string OrderByDir { get; set; } = "ASC";
+
+
         // PAGINAZIONE
         public int PageNumber { get; set; } = 1;
         public int PageSize { get; set; } = 20;
