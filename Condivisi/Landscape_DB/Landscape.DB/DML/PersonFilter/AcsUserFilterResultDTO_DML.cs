@@ -21,6 +21,7 @@ namespace Landscape.DB.DML
         public int AcsUserTenantID { get; set; }
         public string AcsUserIdentCode { get; set; }
         public int? AcsUserCompanyID { get; set; }
+        public string AcsCompanyName { get; set; }
         public int? AcsUserRoleID { get; set; }
         public int? AcsUserTypeID { get; set; }
         public string AcsUserOperUnit { get; set; }

@@ -254,6 +254,8 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
 
                 DataTable tvp = new DataTable();
                 tvp.Columns.Add("Value", typeof(int));
