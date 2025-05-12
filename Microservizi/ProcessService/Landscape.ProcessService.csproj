@@ -349,6 +349,7 @@
     <Compile Include="Controllers\FileController.cs" />
     <Compile Include="Controllers\IconController.cs" />
     <Compile Include="Controllers\LogOperatorController.cs" />
+    <Compile Include="Controllers\LookupServiceController.cs" />
     <Compile Include="Controllers\PlaybackController.cs" />
     <Compile Include="Controllers\PMLController.cs" />
     <Compile Include="Controllers\RoleController.cs" />
