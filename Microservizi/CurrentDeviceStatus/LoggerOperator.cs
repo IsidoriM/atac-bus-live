@@ -263,6 +263,9 @@ namespace Landscape.CurrentDeviceStatus
                         //sap.AttribID = optEntityId;
                         var res = statusAttrib_bll.StatusAttribGet(UserID, TenantID, sap).Where(x => x.AttribID == optEntityId).FirstOrDefault();
 
+                        if(res == null)
+                            return;
+
                         newValue = res;
                         if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                         {

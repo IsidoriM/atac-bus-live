@@ -22,6 +22,8 @@ namespace Landscape.DB.DML
         int     _LocationID;
         int     _PlanID;
         int[]   _Tenants;
+        int     _UserID;
+        int     _TenantID;
         #endregion
 
         #region properties
@@ -104,6 +106,16 @@ namespace Landscape.DB.DML
         {
             get { return _Tenants; }
             set { _Tenants = value; }
+        }
+        public int UserID
+        {
+            get { return _UserID; }
+            set { _UserID = value; }
+        }
+        public int TenantID
+        {
+            get { return _TenantID; }
+            set { _TenantID = value; }
         }
         #endregion
     }

@@ -21,6 +21,8 @@ namespace Landscape.DB.DML
         int         _PageID;
         DateTime?   _DateMin;
         DateTime?   _DateMax;
+        int         _UserID;
+        int         _TenantID;
         #endregion
 
         #region properties
@@ -98,6 +100,16 @@ namespace Landscape.DB.DML
         {
             get { return _DateMax; }
             set { _DateMax = value; }
+        }
+        public int UserID
+        {
+            get { return _UserID; }
+            set { _UserID = value; }
+        }
+        public int TenantID
+        {
+            get { return _TenantID; }
+            set { _TenantID = value; }
         }
         #endregion
     }
