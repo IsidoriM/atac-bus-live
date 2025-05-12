@@ -22,6 +22,11 @@ namespace Landscape.DB.DML
         int _AcsUserCompanyID;
         int _AcsUserRoleID;
         int _AcsUserTenantID;
+
+        int _GenderID;
+        int _AcsUserTypeID;
+        string _AcsUserOperUnit;
+
         string _TenantName;
         int _TotalPages;
         int _TotalCount;
@@ -115,6 +120,24 @@ namespace Landscape.DB.DML
             get { return _AcsUserRoleID; }
             set { _AcsUserRoleID = value; }
         }
+        public int GenderID
+        {
+            get { return _GenderID; }
+            set { _GenderID = value; }
+        }
+
+        public int AcsUserTypeID
+        {
+            get { return _AcsUserTypeID; }
+            set { _AcsUserTypeID = value; }
+        }
+
+        public string AcsUserOperUnit
+        {
+            get { return _AcsUserOperUnit; }
+            set { _AcsUserOperUnit = value; }
+        }
+
         public string TenantName
         {
             get { return _TenantName; }

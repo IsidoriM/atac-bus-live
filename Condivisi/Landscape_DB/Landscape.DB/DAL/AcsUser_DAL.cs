@@ -85,54 +85,11 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = Item.AcsUserCompanyID;
             if (Item.AcsUserRoleID > 0)
                 oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = Item.AcsUserRoleID;
-            SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
-            oParamOutput.Direction = ParameterDirection.Output;
-            oComm.Parameters.Add(oParamOutput);
-
-            oComm.Transaction = DAL_Tran;
-
-            try
-            {
-                oComm.ExecuteNonQuery();
-                return int.Parse(oParamOutput.Value.ToString());
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
-        public int AcsUserDataUpd(int TenantID, AcsUser Item)
-        {
-            SqlCommand oComm = null;
-
-            oComm = new SqlCommand();
-            oComm.Connection = DAL_Conn;
-            oComm.CommandType = System.Data.CommandType.StoredProcedure;
-            oComm.CommandText = "AcsUserDataUpd";
-
-            if (Item.AcsUserID > 0)
-                oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = Item.AcsUserID;
-
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
-            oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = Item.AcsUserName;
-            oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = Item.AcsUserLastName;
-            oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserBirthDate);
-            oComm.Parameters.Add("@AcsUserBirthPlace", SqlDbType.VarChar).Value = Item.AcsUserBirthPlace;
-            oComm.Parameters.Add("@AcsUserFiscalCode", SqlDbType.VarChar).Value = Item.AcsUserFiscalCode;
-            oComm.Parameters.Add("@AcsUserDocumentNumber", SqlDbType.VarChar).Value = Item.AcsUserDocumentNumber;
-            oComm.Parameters.Add("@AcsUserNote", SqlDbType.VarChar).Value = Item.AcsUserNote;
-            oComm.Parameters.Add("@AcsUserEmail", SqlDbType.VarChar).Value = Item.AcsUserEmail;
-            oComm.Parameters.Add("@AcsUserPhone", SqlDbType.VarChar).Value = Item.AcsUserPhone;
-            oComm.Parameters.Add("@AcsUserIdentCode", SqlDbType.VarChar).Value = Item.AcsUserIdentCode;
-            oComm.Parameters.Add("@AcsUserStartWorkDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserStartWorkDate);
-            oComm.Parameters.Add("@AcsUserEndWorkDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserEndWorkDate);
-
-            if (Item.AcsUserCompanyID > 0)
-                oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = Item.AcsUserCompanyID;
-
-            if (Item.AcsUserRoleID > 0)
-                oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = Item.AcsUserRoleID;
+            if (Item.GenderID > 0)
+                oComm.Parameters.Add("@GenderID", SqlDbType.Int).Value = Item.GenderID;
+            if (Item.AcsUserTypeID > 0)
+                oComm.Parameters.Add("@AcsUserTypeID", SqlDbType.Int).Value = Item.AcsUserTypeID;
+            oComm.Parameters.Add("@AcsUserOperUnit", SqlDbType.VarChar).Value = Item.AcsUserOperUnit;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
@@ -150,6 +107,55 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        //public int AcsUserDataUpd(int TenantID, AcsUser Item)
+        //{
+        //    SqlCommand oComm = null;
+
+        //    oComm = new SqlCommand();
+        //    oComm.Connection = DAL_Conn;
+        //    oComm.CommandType = System.Data.CommandType.StoredProcedure;
+        //    oComm.CommandText = "AcsUserDataUpd";
+
+        //    if (Item.AcsUserID > 0)
+        //        oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = Item.AcsUserID;
+
+        //    oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+        //    oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = Item.AcsUserName;
+        //    oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = Item.AcsUserLastName;
+        //    oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserBirthDate);
+        //    oComm.Parameters.Add("@AcsUserBirthPlace", SqlDbType.VarChar).Value = Item.AcsUserBirthPlace;
+        //    oComm.Parameters.Add("@AcsUserFiscalCode", SqlDbType.VarChar).Value = Item.AcsUserFiscalCode;
+        //    oComm.Parameters.Add("@AcsUserDocumentNumber", SqlDbType.VarChar).Value = Item.AcsUserDocumentNumber;
+        //    oComm.Parameters.Add("@AcsUserNote", SqlDbType.VarChar).Value = Item.AcsUserNote;
+        //    oComm.Parameters.Add("@AcsUserEmail", SqlDbType.VarChar).Value = Item.AcsUserEmail;
+        //    oComm.Parameters.Add("@AcsUserPhone", SqlDbType.VarChar).Value = Item.AcsUserPhone;
+        //    oComm.Parameters.Add("@AcsUserIdentCode", SqlDbType.VarChar).Value = Item.AcsUserIdentCode;
+        //    oComm.Parameters.Add("@AcsUserStartWorkDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserStartWorkDate);
+        //    oComm.Parameters.Add("@AcsUserEndWorkDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserEndWorkDate);
+
+        //    if (Item.AcsUserCompanyID > 0)
+        //        oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = Item.AcsUserCompanyID;
+
+        //    if (Item.AcsUserRoleID > 0)
+        //        oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = Item.AcsUserRoleID;
+
+        //    SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
+        //    oParamOutput.Direction = ParameterDirection.Output;
+        //    oComm.Parameters.Add(oParamOutput);
+
+        //    oComm.Transaction = DAL_Tran;
+
+        //    try
+        //    {
+        //        oComm.ExecuteNonQuery();
+        //        return int.Parse(oParamOutput.Value.ToString());
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //}
 
         public int AcsUserMDGUpd(int TenantID, AcsUser Item)
         {

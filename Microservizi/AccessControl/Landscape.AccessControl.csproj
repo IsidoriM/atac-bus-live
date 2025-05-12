@@ -349,7 +349,6 @@
     <Compile Include="Controllers\AcsCategoryController.cs" />
     <Compile Include="Controllers\AcsCommandController.cs" />
     <Compile Include="Controllers\AcsCompanyController.cs" />
-    <Compile Include="Controllers\AcsFileImportController.cs" />
     <Compile Include="Controllers\AcsGateGroupController.cs" />
     <Compile Include="Controllers\AcsGateGroupDeviceController.cs" />
     <Compile Include="Controllers\AcsGroupFreeAccessController.cs" />
