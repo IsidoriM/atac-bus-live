@@ -59,10 +59,10 @@ namespace Landscape.DB.BLL
             return ItemDAL.AcsUserUpd(TenantID, Item);
         }
 
-        public int AcsUserDataUpd(int TenantID, AcsUser Item)
-        {
-            return ItemDAL.AcsUserDataUpd(TenantID, Item);
-        }
+        //public int AcsUserDataUpd(int TenantID, AcsUser Item)
+        //{
+        //    return ItemDAL.AcsUserDataUpd(TenantID, Item);
+        //}
 
         public int AcsUserMDGUpd(int TenantID, AcsUser Item)
         {

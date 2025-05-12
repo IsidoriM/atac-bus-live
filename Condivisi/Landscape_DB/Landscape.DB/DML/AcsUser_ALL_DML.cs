@@ -23,6 +23,11 @@ namespace Landscape.DB.DML
         int _AcsUserCompanyID;
         int _AcsUserRoleID;
         int _AcsUserBadgeRevalHours;
+
+        int _GenderID;
+        int _AcsUserTypeID;
+        string _AcsUserOperUnit;
+
         List<AcsUserBadge> _AcsUserBadges;
         Dictionary<int, List<int>> _AcsUserBadge_AcsCategory;
         Dictionary<int, Dictionary<int, List<int>>> _AcsUserBadge_AcsGateGroup_AcsTime;
@@ -116,6 +121,25 @@ namespace Landscape.DB.DML
             get { return _AcsUserRoleID; }
             set { _AcsUserRoleID = value; }
         }
+
+        public int GenderID
+        {
+            get { return _GenderID; }
+            set { _GenderID = value; }
+        }
+
+        public int AcsUserTypeID
+        {
+            get { return _AcsUserTypeID; }
+            set { _AcsUserTypeID = value; }
+        }
+
+        public string AcsUserOperUnit
+        {
+            get { return _AcsUserOperUnit; }
+            set { _AcsUserOperUnit = value; }
+        }
+
         public List<AcsUserBadge> AcsUserBadges
         {
             get { return _AcsUserBadges; }

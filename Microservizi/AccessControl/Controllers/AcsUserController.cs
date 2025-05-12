@@ -119,8 +119,10 @@ namespace Landscape.AccessControl.Controllers
                     AcsUserStartWorkDate = Item.item.AcsUserStartWorkDate,
                     AcsUserEndWorkDate = Item.item.AcsUserEndWorkDate,
                     AcsUserCompanyID = Item.item.AcsUserCompanyID,
-                    AcsUserRoleID = Item.item.AcsUserRoleID
-
+                    AcsUserRoleID = Item.item.AcsUserRoleID,
+                    GenderID = Item.item.GenderID,
+                    AcsUserTypeID = Item.item.AcsUserTypeID,
+                    AcsUserOperUnit = Item.item.AcsUserOperUnit
                 };
                 #region RDD LoggerOperator
                 AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
@@ -566,14 +568,12 @@ namespace Landscape.AccessControl.Controllers
         [HttpPost, Route("AcsUserFilterGet")]
         public HttpResponseMessage AcsUserFilterGet(AcsUserFilterRequest request)
         {
+            AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
             try
             {
 
                 if (request == null || request.Param == null)
                     return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
-
-                AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
-
 
                 int totalPages;
                 int totalCount;
@@ -611,6 +611,11 @@ namespace Landscape.AccessControl.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (AcsUser_bll != null)
+                    AcsUser_bll.CloseConnection(); 
             }
 
         }
