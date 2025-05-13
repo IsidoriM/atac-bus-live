@@ -44,7 +44,6 @@ namespace Landscape.Streaming.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
 
         [HttpPost, Route("ViewCamUpd")]
@@ -77,7 +76,6 @@ namespace Landscape.Streaming.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
 
         [HttpGet, Route("ViewCamDel/{ViewCamID}")]
