@@ -364,8 +364,6 @@
     <Compile Include="Controllers\AcsUserController.cs" />
     <Compile Include="Controllers\AcsUserGateController.cs" />
     <Compile Include="Controllers\BaseFileImportController.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\EncodingSeleaController.cs" />
     <Compile Include="Controllers\EncodingW24Controller.cs" />
     <Compile Include="DataFormat.cs" />

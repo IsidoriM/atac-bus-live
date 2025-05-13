@@ -336,8 +336,6 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Charts.cs" />
     <Compile Include="Const.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\StatusHistoryStatController.cs" />
     <Compile Include="Controllers\StatValueController.cs" />
     <Compile Include="DataFormat.cs" />

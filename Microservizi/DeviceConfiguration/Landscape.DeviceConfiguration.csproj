@@ -336,8 +336,6 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Charts.cs" />
     <Compile Include="Const.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\DeviceBrandController.cs" />
     <Compile Include="Controllers\DeviceController.cs" />
     <Compile Include="Controllers\DeviceModelController.cs" />

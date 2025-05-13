@@ -341,8 +341,6 @@
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\AreaDeviceController.cs" />
     <Compile Include="Controllers\CamRecController.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\ConfigController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\FileController.cs" />

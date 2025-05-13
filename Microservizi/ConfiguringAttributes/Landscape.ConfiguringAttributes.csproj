@@ -338,8 +338,6 @@
     <Compile Include="Const.cs" />
     <Compile Include="Controllers\AttribAssignController.cs" />
     <Compile Include="Controllers\AttribController.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\MultiAttribController.cs" />
     <Compile Include="Controllers\MultiAttribStateClassController.cs" />
     <Compile Include="Controllers\MultiAttribStateController.cs" />

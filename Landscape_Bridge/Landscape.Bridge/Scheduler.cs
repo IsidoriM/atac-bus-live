@@ -47,7 +47,10 @@ namespace Landscape.Server
                     cmd.CommandDeviceID = action.SkedActionDeviceID;
                     cmd.CommandTypeID = action.SkedActionCommandTypeID;
 
-                    cmdRet = CommandController.CommandRun(cmd, -1);
+
+                    // sostituire con chiamata alla API remota
+                    //cmdRet = CommandController.CommandRun(cmd, -1);
+
                     PrevSkedID = action.SkedID;
                 }
 

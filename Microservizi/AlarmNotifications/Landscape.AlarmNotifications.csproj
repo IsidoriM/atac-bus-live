@@ -337,8 +337,6 @@
     <Compile Include="Charts.cs" />
     <Compile Include="Const.cs" />
     <Compile Include="Controllers\AlarmCommadsController.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\NotifierController.cs" />
     <Compile Include="Controllers\NotifyActionController.cs" />
     <Compile Include="Controllers\NotifyGroupController.cs" />
@@ -350,7 +348,6 @@
     <Compile Include="Controllers\NotifyUserGroupController.cs" />
     <Compile Include="Controllers\NotifyUserGroupTimeController.cs" />
     <Compile Include="DataFormat.cs" />
-    <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

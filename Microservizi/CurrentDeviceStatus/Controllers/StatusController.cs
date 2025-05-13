@@ -383,12 +383,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                         CommandController.SetPmlLastUpdate(PmlID);
                 }
 
-                if (Params.MultiAttribStateID > 0) // i cambiamenti di stato vengono segnalati in tempo reale alla pagina web via SignalR
-                {
-                    StatusAttrib attr = status_bll.StatusDisplayGet(Params);
-                    EventsHub.NotifyAttribChange(attr);
-                }
-
                 foreach (int SiteID in Site)
                 {
                     if (SiteID > 0)

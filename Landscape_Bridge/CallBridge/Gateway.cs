@@ -132,7 +132,7 @@ namespace CallBridge
                     port = "5003"
                 ; break;
                 case "Command":
-                    port = "5003"
+                    port = "5009"
                 ; break;
                 case "Page":
                     port = "5003"
