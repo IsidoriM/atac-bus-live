@@ -45,6 +45,9 @@ namespace Landscape.DB.DML
         public int? GenderID { get; set; }
 
         public string TenantCodTerr { get; set; }  // Campo aggiuntivo per il filtro sul codice territoriale (da tabella Tenant)
+        public string TenantName { get; set; }
+        public string AcsUserStartWorkDate { get; set; }
+        public string AcsUserEndWorkDate { get; set; }
 
         // Ordinamento dinamico
         public string OrderByField { get; set; } = "AcsUserID";

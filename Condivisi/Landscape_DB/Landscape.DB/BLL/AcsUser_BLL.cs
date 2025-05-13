@@ -98,7 +98,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                using (SqlDataReader reader = ItemDAL.AcsUserFilterGet(filter, parsedBirthDate))
+                using (SqlDataReader reader = ItemDAL.AcsUserFilterGet(userId, filter, parsedBirthDate))
                 {
                     while (reader.Read())
                     {
@@ -125,6 +125,12 @@ namespace Landscape.DB.BLL
                             GenderName = Util.NullStringToEmpty(reader["GenderName"]),
                             AcsUserTypeName = Util.NullStringToEmpty(reader["AcsUserTypeName"]),
                             TenantCodTerr = Util.NullStringToEmpty(reader["TenantCodTerr"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            AcsUserStartWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserStartWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserStartWorkDate")).ToString("dd-MM-yyyy"), 
+                            AcsUserEndWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserEndWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserEndWorkDate")).ToString("dd-MM-yyyy"),    
+
+
                             RowNum = Util.NullNumberToZero(reader["RowNum"])
                         };
 

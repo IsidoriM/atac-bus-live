@@ -29,6 +29,9 @@ namespace Landscape.DB.DML
         public string GenderName { get; set; }
         public string AcsUserTypeName { get; set; }
         public string TenantCodTerr { get; set; }
+        public string TenantName { get; set; }
+        public string AcsUserStartWorkDate { get; set; } 
+        public string AcsUserEndWorkDate { get; set; }   
         public int RowNum { get; set; }
     }
 }
