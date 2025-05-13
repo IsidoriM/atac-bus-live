@@ -107,7 +107,7 @@ namespace Landscape.DB.BLL
                             AcsUserID = Util.NullNumberToZero(reader["AcsUserID"]),
                             AcsUserName = Util.NullStringToEmpty(reader["AcsUserName"]),
                             AcsUserLastName = Util.NullStringToEmpty(reader["AcsUserLastName"]),
-                            AcsUserBirthDate = Util.NullDateTimeToMin(reader["AcsUserBirthDate"]),
+                            AcsUserBirthDate = reader.IsDBNull(reader.GetOrdinal("AcsUserBirthDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBirthDate")).ToString("dd-MM-yyyy"),
                             AcsUserBirthPlace = Util.NullStringToEmpty(reader["AcsUserBirthPlace"]),
                             AcsUserFiscalCode = Util.NullStringToEmpty(reader["AcsUserFiscalCode"]),
                             AcsUserDocumentNumber = Util.NullStringToEmpty(reader["AcsUserDocumentNumber"]),
@@ -169,6 +169,9 @@ namespace Landscape.DB.BLL
             Item.AcsUserIdentCode = Util.NullStringToEmpty(dr["AcsUserIdentCode"]);
             Item.AcsUserCompanyID = Util.NullNumberToZero(dr["AcsUserCompanyID"]);
             Item.AcsUserRoleID = Util.NullNumberToZero(dr["AcsUserRoleID"]);
+            Item.GenderID = Util.NullNumberToZero(dr["GenderID"]);
+            Item.AcsUserTypeID = Util.NullNumberToZero(dr["AcsUserTypeID"]);
+            Item.AcsUserOperUnit = Util.NullStringToEmpty(dr["AcsUserOperUnit"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;
