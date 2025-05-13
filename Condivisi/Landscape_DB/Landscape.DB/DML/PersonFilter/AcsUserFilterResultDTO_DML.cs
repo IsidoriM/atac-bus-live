@@ -11,7 +11,7 @@ namespace Landscape.DB.DML
         public int AcsUserID { get; set; }
         public string AcsUserName { get; set; }
         public string AcsUserLastName { get; set; }
-        public DateTime? AcsUserBirthDate { get; set; }
+        public string AcsUserBirthDate { get; set; }
         public string AcsUserBirthPlace { get; set; }
         public string AcsUserFiscalCode { get; set; }
         public string AcsUserDocumentNumber { get; set; }
