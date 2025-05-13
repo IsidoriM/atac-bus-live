@@ -229,7 +229,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader AcsUserFilterGet(AcsUserFilter filter, DateTime? parsedBirthDate)
+        public SqlDataReader AcsUserFilterGet(int userId, AcsUserFilter filter, DateTime? parsedBirthDate)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -239,6 +239,8 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AcsUserFilterGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
 
                 oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = filter.AcsUserID != null ? (object)filter.AcsUserID : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserName) ? (object)filter.AcsUserName : DBNull.Value;
@@ -261,6 +263,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
                 oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
 
 
                 DataTable tvp = new DataTable();
