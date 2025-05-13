@@ -45,7 +45,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, GetPmlLastUpdate(PmlDeviceID));
         }
 
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
         public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
         {
