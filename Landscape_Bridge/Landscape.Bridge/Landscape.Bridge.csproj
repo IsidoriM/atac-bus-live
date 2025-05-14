@@ -547,7 +547,6 @@
     <Compile Include="Controllers\TicketUpdateController.cs" />
     <Compile Include="Controllers\TreeNodeController.cs" />
     <Compile Include="Controllers\UserController.cs" />
-    <Compile Include="Controllers\UserSiteController.cs" />
     <Compile Include="Controllers\ValueTypeController.cs" />
     <Compile Include="Controllers\ViewCamController.cs" />
     <Compile Include="Controllers\ViewController.cs" />
