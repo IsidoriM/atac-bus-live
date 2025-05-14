@@ -39,6 +39,10 @@ namespace Landscape.DB.DML
 
         int[]   _TenantsUpd;
         int[]   _AcsBadgeClassificationUpd;
+
+        int     _CurrUserID;
+        int     _CurrRoleID;
+        int     _CurrTenantID;
         #endregion
 
         #region properties
@@ -199,6 +203,22 @@ namespace Landscape.DB.DML
             get { return _UserExpireDate; }
             set { _UserExpireDate = value; }
         }
+        // Dati dell'utente attualmente loggato ////////
+        public int CurrUserID
+        {
+            get { return _CurrUserID; }
+            set { _CurrUserID = value; }
+        }
+        public int CurrRoleID
+        {
+            get { return _CurrRoleID; }
+            set { _CurrRoleID = value; }
+        }
+        public int CurrTenantID
+        {
+            get { return _CurrTenantID; }
+            set { _CurrTenantID = value; }
+        }/////////////////////////////////////////////
         #endregion
     }
 }

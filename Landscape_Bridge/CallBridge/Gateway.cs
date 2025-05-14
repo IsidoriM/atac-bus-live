@@ -138,7 +138,7 @@ namespace CallBridge
                     port = "5003"
                 ; break;
                 case "Command":
-                    port = "5003"
+                    port = "5009"
                 ; break;
                 case "Page":
                     port = "5003"
@@ -339,7 +339,7 @@ namespace CallBridge
                     port = "5012"
                 ; break;
                 case "PML":
-                    port = "5012"
+                    port = "5009"
                 ; break;
                 case "Role":
                     port = "5012"
@@ -348,6 +348,9 @@ namespace CallBridge
                     port = "5012"
                 ; break;
                 case "Theme":
+                    port = "5012"
+                ; break;
+                case "User":
                     port = "5012"
                 ; break;
 

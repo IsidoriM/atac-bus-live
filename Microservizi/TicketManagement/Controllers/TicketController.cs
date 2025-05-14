@@ -90,7 +90,9 @@ namespace Landscape.TicketManagement.Controllers
                     StatusController.SetSiteLastUpdate(Item.item.SiteID); // save the last update date for the device site
                     new System.Threading.Thread(() =>
                     {
-                        if (StatusChanged) Notifier.NotifyTicket(Item.item.TicketID); // send notifications
+                        //NON GESTITO AL MOMENTO
+                      //  if (StatusChanged)
+                      //      Notifier.NotifyTicket(Item.item.TicketID); // send notifications
                     }).Start();
                 }
 

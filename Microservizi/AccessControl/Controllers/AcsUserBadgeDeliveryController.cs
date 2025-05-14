@@ -188,7 +188,10 @@ namespace Landscape.AccessControl.Controllers
                     if (Global.TokenMobileExpirationInHours > 0)
                         Item.item.AcsDeliveryTokenExpiredDate = DateTime.UtcNow.AddHours(Global.TokenMobileExpirationInHours);
 
-                    okSendemail = Notifier.NotifyUserBadgeMobileUrl(Item.item);
+                    //chiamare l'api nel microservizio AlarmNotifications
+                    //okSendemail = Notifier.NotifyUserBadgeMobileUrl(Item.item);
+
+                    okSendemail = false;
                 }
 
                 if (okSendemail)

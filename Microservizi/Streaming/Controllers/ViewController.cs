@@ -78,7 +78,6 @@ namespace Landscape.Streaming.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
 
         [HttpGet, Route("ViewDel/{ViewID}")]

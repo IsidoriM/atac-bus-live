@@ -8,6 +8,8 @@ using Landscape.DB.DAL;
 
 using Landscape.Server.Controllers;
 using Landscape.WebSite.Controllers;
+using CallBridge;
+using corespace;
 
 namespace Landscape.Server
 {
@@ -47,7 +49,7 @@ namespace Landscape.Server
                     cmd.CommandDeviceID = action.SkedActionDeviceID;
                     cmd.CommandTypeID = action.SkedActionCommandTypeID;
 
-                    cmdRet = CommandController.CommandRun(cmd, -1);
+                    bridge.CallPost(core.getUrl($"Command/CommandAdd"), core.Content<Command>(cmd));
                     PrevSkedID = action.SkedID;
                 }
 

@@ -15,6 +15,9 @@ namespace Landscape.DB.DML
         String      _ValueVarchar;
         DateTime?   _ValueDateTime;
         String      _StatusInfo;
+        int         _UserID;
+        int         _RoleID;
+        int         _TenantID;
         #endregion
 
         #region properties
@@ -62,6 +65,21 @@ namespace Landscape.DB.DML
         {
             get { return _StatusInfo; }
             set { _StatusInfo = value; }
+        }
+        public int UserID
+        {
+            get { return _UserID; }
+            set { _UserID = value; }
+        }
+        public int RoleID
+        {
+            get { return _RoleID; }
+            set { _RoleID = value; }
+        }
+        public int TenantID
+        {
+            get { return _TenantID; }
+            set { _TenantID = value; }
         }
         #endregion
     }
