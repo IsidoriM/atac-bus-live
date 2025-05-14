@@ -4,6 +4,7 @@ using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Globalization;
 
 namespace Landscape.DB.BLL
 {
@@ -58,10 +59,10 @@ namespace Landscape.DB.BLL
             return ItemDAL.AcsUserUpd(TenantID, Item);
         }
 
-        public int AcsUserDataUpd(int TenantID, AcsUser Item)
-        {
-            return ItemDAL.AcsUserDataUpd(TenantID, Item);
-        }
+        //public int AcsUserDataUpd(int TenantID, AcsUser Item)
+        //{
+        //    return ItemDAL.AcsUserDataUpd(TenantID, Item);
+        //}
 
         public int AcsUserMDGUpd(int TenantID, AcsUser Item)
         {
@@ -71,6 +72,86 @@ namespace Landscape.DB.BLL
         public int AcsUserDel(int AcsUserID)
         {
             return ItemDAL.AcsUserDel(AcsUserID);
+        }
+
+        public List<AcsUserFilterResultDTO> AcsUserFilterGet(int userId, AcsUserFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsUserFilterResultDTO> result = new List<AcsUserFilterResultDTO>();
+
+            DateTime? parsedBirthDate = null;
+
+            if (!string.IsNullOrWhiteSpace(filter.AcsUserBirthDate))
+            {
+                DateTime temp;
+                if (DateTime.TryParse(filter.AcsUserBirthDate, out temp))
+                {
+                    parsedBirthDate = temp;
+                }
+                else
+                {
+                    throw new ArgumentException("Formato AcsUserBirthDate non valido.");
+                }
+            }
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsUserFilterGet(userId, filter, parsedBirthDate))
+                {
+                    while (reader.Read())
+                    {
+                        AcsUserFilterResultDTO dto = new AcsUserFilterResultDTO
+                        {
+                            AcsUserID = Util.NullNumberToZero(reader["AcsUserID"]),
+                            AcsUserName = Util.NullStringToEmpty(reader["AcsUserName"]),
+                            AcsUserLastName = Util.NullStringToEmpty(reader["AcsUserLastName"]),
+                            AcsUserBirthDate = reader.IsDBNull(reader.GetOrdinal("AcsUserBirthDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBirthDate")).ToString("dd-MM-yyyy"),
+                            AcsUserBirthPlace = Util.NullStringToEmpty(reader["AcsUserBirthPlace"]),
+                            AcsUserFiscalCode = Util.NullStringToEmpty(reader["AcsUserFiscalCode"]),
+                            AcsUserDocumentNumber = Util.NullStringToEmpty(reader["AcsUserDocumentNumber"]),
+                            AcsUserNote = Util.NullStringToEmpty(reader["AcsUserNote"]),
+                            AcsUserEmail = Util.NullStringToEmpty(reader["AcsUserEmail"]),
+                            AcsUserPhone = Util.NullStringToEmpty(reader["AcsUserPhone"]),
+                            AcsUserTenantID = Util.NullNumberToZero(reader["AcsUserTenantID"]),
+                            AcsUserIdentCode = Util.NullStringToEmpty(reader["AcsUserIdentCode"]),
+                            AcsUserCompanyID = Util.NullNumberToZero(reader["AcsUserCompanyID"]),
+                            AcsCompanyName = Util.NullStringToEmpty(reader["AcsCompanyName"]),
+                            AcsUserRoleID = Util.NullNumberToZero(reader["AcsUserRoleID"]),
+                            AcsUserTypeID = Util.NullNumberToZero(reader["AcsUserTypeID"]),
+                            AcsUserOperUnit = Util.NullStringToEmpty(reader["AcsUserOperUnit"]),
+                            GenderID = Util.NullNumberToZero(reader["GenderID"]),
+                            GenderName = Util.NullStringToEmpty(reader["GenderName"]),
+                            AcsUserTypeName = Util.NullStringToEmpty(reader["AcsUserTypeName"]),
+                            TenantCodTerr = Util.NullStringToEmpty(reader["TenantCodTerr"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            AcsUserStartWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserStartWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserStartWorkDate")).ToString("dd-MM-yyyy"), 
+                            AcsUserEndWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserEndWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserEndWorkDate")).ToString("dd-MM-yyyy"),    
+
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        // Imposta i totali solo dalla prima riga
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
+            return result;
         }
 
         AcsUser PopulateFromReader(SqlDataReader dr)
@@ -94,6 +175,9 @@ namespace Landscape.DB.BLL
             Item.AcsUserIdentCode = Util.NullStringToEmpty(dr["AcsUserIdentCode"]);
             Item.AcsUserCompanyID = Util.NullNumberToZero(dr["AcsUserCompanyID"]);
             Item.AcsUserRoleID = Util.NullNumberToZero(dr["AcsUserRoleID"]);
+            Item.GenderID = Util.NullNumberToZero(dr["GenderID"]);
+            Item.AcsUserTypeID = Util.NullNumberToZero(dr["AcsUserTypeID"]);
+            Item.AcsUserOperUnit = Util.NullStringToEmpty(dr["AcsUserOperUnit"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;

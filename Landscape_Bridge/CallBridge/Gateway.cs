@@ -311,6 +311,9 @@ namespace CallBridge
                 case "Dashboard":
                     port = "5012"
                 ; break;
+                case "LookupService":
+                    port = "5012"
+                ; break;
                 case "AlarmState":
                     port = "5012"
                 ; break;

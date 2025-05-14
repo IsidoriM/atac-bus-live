@@ -66,6 +66,7 @@
     <Compile Include="BLL\CamRecState_BLL.cs" />
     <Compile Include="BLL\CamRec_BLL.cs" />
     <Compile Include="BLL\CIty_BLL.cs" />
+    <Compile Include="BLL\LookupService_BLL.cs" />
     <Compile Include="BLL\MultiAttribStateClass_BLL.cs" />
     <Compile Include="BLL\NotifyLevelGroup_BLL.cs" />
     <Compile Include="BLL\NotifyUserGroupTime_BLL.cs" />
@@ -170,6 +171,7 @@
     <Compile Include="DAL\CamRecState_DAL.cs" />
     <Compile Include="DAL\CamRec_DAL.cs" />
     <Compile Include="DAL\City_DAL.cs" />
+    <Compile Include="DAL\LookupService_DAL.cs" />
     <Compile Include="DAL\MultiAttribStateClass_DAL.cs" />
     <Compile Include="DAL\NotifyLevelGroup_DAL.cs" />
     <Compile Include="DAL\NotifyUserGroupTime_DAL.cs" />
@@ -303,6 +305,7 @@
     <Compile Include="DML\CamRec_DML.cs" />
     <Compile Include="DML\City_DML.cs" />
     <Compile Include="DML\LocationTenant_DML.cs" />
+    <Compile Include="DML\LookupServiceDTO.cs" />
     <Compile Include="DML\MultiAttribStateClass_DML.cs" />
     <Compile Include="DML\NotifyEdgeDevice_DML.cs" />
     <Compile Include="DML\NotifyEdgeUser_DML.cs" />
@@ -317,6 +320,9 @@
     <Compile Include="DML\NotifyTime_DML.cs" />
     <Compile Include="DML\NotifyLevelUpdParam_DML.cs" />
     <Compile Include="DML\NotifyTime_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilterRequest_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilterResultDTO_DML.cs" />
+    <Compile Include="DML\PersonFilter\AcsUserFilter_DML.cs" />
     <Compile Include="DML\Region_DML.cs" />
     <Compile Include="DML\SiteSubtype_DML.cs" />
     <Compile Include="DML\StatusClassHistoryParam_DML.cs" />
