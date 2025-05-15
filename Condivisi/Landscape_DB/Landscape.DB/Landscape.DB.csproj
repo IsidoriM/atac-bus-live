@@ -125,6 +125,7 @@
     <Compile Include="BLL\TAG_BLL.cs" />
     <Compile Include="BLL\Tenant_BLL.cs" />
     <Compile Include="BLL\Theme_BLL.cs" />
+    <Compile Include="BLL\UserCfg_BLL.cs" />
     <Compile Include="BLL\UserLog_BLL.cs" />
     <Compile Include="BLL\File_BLL.cs" />
     <Compile Include="BLL\Grant_BLL.cs" />
@@ -233,6 +234,7 @@
     <Compile Include="DAL\Tag_DAL.cs" />
     <Compile Include="DAL\Tenant_DAL.cs" />
     <Compile Include="DAL\Theme_DAL.cs" />
+    <Compile Include="DAL\UserCfg_DAL.cs" />
     <Compile Include="DAL\UserLog_DAL.cs" />
     <Compile Include="DAL\File_DAL.cs" />
     <Compile Include="DAL\Grant_DAL.cs" />
@@ -453,6 +455,9 @@
     <Compile Include="DML\Ticket_DML.cs" />
     <Compile Include="DML\TreeNode_DML.cs" />
     <Compile Include="DML\LogOperatorGetParams.cs" />
+    <Compile Include="DML\UserCfgAllUpdParam_DML.cs" />
+    <Compile Include="DML\UserCfgUpdParam_DML.cs" />
+    <Compile Include="DML\UserCfg_DML.cs" />
     <Compile Include="DML\UserLogGetParams.cs" />
     <Compile Include="DML\UserLog_DML.cs" />
     <Compile Include="DML\User_DML.cs" />

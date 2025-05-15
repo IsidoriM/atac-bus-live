@@ -517,6 +517,7 @@
     <Compile Include="Controllers\TagController.cs" />
     <Compile Include="Controllers\TenantController.cs" />
     <Compile Include="Controllers\ThemeController.cs" />
+    <Compile Include="Controllers\UserCfgController.cs" />
     <Compile Include="Controllers\UserLogController.cs" />
     <Compile Include="Controllers\FileController.cs" />
     <Compile Include="Controllers\GrantController.cs" />

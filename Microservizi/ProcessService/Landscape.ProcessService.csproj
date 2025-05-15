@@ -351,6 +351,7 @@
     <Compile Include="Controllers\RoleController.cs" />
     <Compile Include="Controllers\StatePriorityColorController.cs" />
     <Compile Include="Controllers\ThemeController.cs" />
+    <Compile Include="Controllers\UserCfgController.cs" />
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DualKey.cs" />
