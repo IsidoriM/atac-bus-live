@@ -73,10 +73,8 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             {
                 List<StatusDevice> result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
                 // int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
-                int TenantID = Global.GetCurrentTenantID(this);
-                result = status_bll.StatusDeviceGet(UserID, TenantID, Params);
+                result = status_bll.StatusDeviceGet(Params.UserID, Params.TenantID, Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -109,7 +107,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 List<StatusAlarm> result;
                 Status_BLL status_bll = new Status_BLL();
                 AddSiteLastUpdateIfEmpty(Params.SiteID);
-                result = status_bll.StatusAlarmGet(Global.GetCurrentUserID(this), Global.GetCurrentTenantID(this), Params);
+                result = status_bll.StatusAlarmGet(Params.UserID, Params.TenantID, Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -141,10 +139,8 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             {
                 List<StatusAttrib> result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
                 // int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
-                int TenantID = Global.GetCurrentTenantID(this);
-                result = status_bll.StatusAttribGet(UserID, TenantID, Params);
+                result = status_bll.StatusAttribGet(Params.UserID, Params.TenantID, Params);
                 status_bll.CloseConnection();
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -177,7 +173,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             {
                 List<StatusHistory> result;
                 Status_BLL status_bll = new Status_BLL();
-                result = status_bll.StatusHistoryGet(Global.GetCurrentUserID(this), Params);
+                result = status_bll.StatusHistoryGet(Params.UserID, Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -266,16 +262,14 @@ namespace Landscape.CurrentDeviceStatus.Controllers
 
         }
 
-        [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
-        public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
+        [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{UserRoleID}/{TenantID}")]
+        public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID, int UserID, int UserRoleID, int TenantID)
         {
             try
             {
                 List<StatusMaintenance> result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
-                int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
-
+                TenantID = UserRoleID == (int)Const.UserRoles.Admin ? -1 : TenantID;
                 result = status_bll.StatusManintenanceGet(UserID, TenantID, DeviceID, LocationID);
                 status_bll.CloseConnection();
 
@@ -348,7 +342,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 int[] Site = new int[] { };
                 int[] PmlDevice = new int[] { };
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
                 int StatusHistoryID = 0;
                 CamRec_BLL camrec_bll;
                 List<Device> devices = new List<Device>();
@@ -358,12 +351,12 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 LoggerOperator lo = new LoggerOperator(
                     LoggerOperator.Crud.UPDATE,
                     LoggerOperator.Entity.DEVICE,
-                    Global.GetCurrentUserID(this), Global.GetCurrentRoleID(this), Global.GetCurrentTenantID(this),
+                    Params.UserID, Params.RoleID, Params.TenantID,
                     status_bll);
                 lo.SetOldValue(Params.DeviceID, Params.AttribID);
                 #endregion
 
-                result = status_bll.StatusUpd(UserID, Params, ref Site, ref PmlDevice, ref StatusHistoryID, ref commands);
+                result = status_bll.StatusUpd(Params.UserID, Params, ref Site, ref PmlDevice, ref StatusHistoryID, ref commands);
                 var resulthistoryclass = status_bll.StatusClassUpd(StatusHistoryID);
                 // eseguo eventuali comandi relativi ad una regola associata allo stato modificato
                 foreach (string cmdStr in commands)
@@ -374,8 +367,8 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                     cmd.CommandTypeID = int.Parse(cmdParams[0]);
                     cmd.CommandDeviceID = int.Parse(cmdParams[1]);
                     cmd.CommandParams = cmdParams[2];
-                    cmd.CommandUserID = UserID;
-                    CommandController.CommandRun(cmd, UserID);
+                    cmd.CommandUserID = Params.UserID;
+                    CommandController.CommandRun(cmd, Params.UserID);
                 }
 
                 #region RDD LoggerOperator
@@ -388,12 +381,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 {
                     if (PmlID > 0)
                         CommandController.SetPmlLastUpdate(PmlID);
-                }
-
-                if (Params.MultiAttribStateID > 0) // i cambiamenti di stato vengono segnalati in tempo reale alla pagina web via SignalR
-                {
-                    StatusAttrib attr = status_bll.StatusDisplayGet(Params);
-                    EventsHub.NotifyAttribChange(attr);
                 }
 
                 foreach (int SiteID in Site)
@@ -418,9 +405,9 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                             cmd.Direct = true;
                             cmd.CommandDeviceID = cam.CamRecCamDeviceID;
                             cmd.CommandTypeID = Global.CamRecCommandTypeID;
-                            cmd.CommandUserID = UserID;
+                            cmd.CommandUserID = Params.UserID;
                             cmd.CommandParams = String.Format(paramsFormat, StatusHistoryID, camState.CamRecStatePreTimeSec, camState.CamRecStatePostTimeSec);
-                            CommandController.CommandRun(cmd, UserID);
+                            CommandController.CommandRun(cmd, Params.UserID);
                         }
 
                         camrec_bll = new CamRec_BLL();
@@ -452,13 +439,12 @@ namespace Landscape.CurrentDeviceStatus.Controllers
         }
 
         [HttpGet, Route("StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}")]
-        public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID)
+        public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID, int UserID)
         {
             try
             {
                 Int32 result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
 
                 // update the status
                 result = status_bll.StatusAlarmStateUpd(UserID, StatusID, AlarmStateID);
@@ -530,7 +516,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
         {
             try
             {
-
                 Int32 result;
                 Status_BLL status_bll = new Status_BLL();
                 var date = new DateTime(long.Parse(FeedbackDate));
@@ -560,13 +545,11 @@ namespace Landscape.CurrentDeviceStatus.Controllers
 
         }
 
-        [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
-        public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
+        [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}/{UserID}/{RoleID}/{TenantID}")]
+        public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID, int UserID, int RoleID, int TenantID)
         {
             try
             {
-                int UserID = Global.GetCurrentUserID(this);
-                int RoleID = Global.GetCurrentRoleID(this);
                 Int32 result;
                 Status_BLL status_bll = new Status_BLL();
                 var date = DateTime.UtcNow;
@@ -577,7 +560,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                     LoggerOperator lo = new LoggerOperator(
                        LoggerOperator.Crud.FEEDBACK,
                        LoggerOperator.Entity.STATUS_HISTORY,
-                       Global.GetCurrentUserID(this), Global.GetCurrentRoleID(this), Global.GetCurrentTenantID(this),
+                       UserID, RoleID, TenantID,
                        status_bll);
                     lo.SetNewValue(result, -1);
                     lo.StoreLog();

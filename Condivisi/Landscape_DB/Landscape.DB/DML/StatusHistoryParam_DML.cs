@@ -28,6 +28,7 @@ namespace Landscape.DB.DML
         int _MultiAttribStateClassID;
         int _PageNumber;
         int _PageSize;
+        int _UserID;
         #endregion
 
         #region properties
@@ -140,6 +141,11 @@ namespace Landscape.DB.DML
         {
             get { return _PageSize; }
             set { _PageSize = value; }
+        }
+        public int UserID
+        {
+            get { return _UserID; }
+            set { _UserID = value; }
         }
         #endregion
     }

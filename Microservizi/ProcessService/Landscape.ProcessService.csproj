@@ -330,7 +330,6 @@
     <Folder Include="Views\NotifyGroup\" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AcsCommands.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -342,8 +341,6 @@
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\AreaDeviceController.cs" />
     <Compile Include="Controllers\CamRecController.cs" />
-    <Compile Include="Controllers\Commons\CommandController.cs" />
-    <Compile Include="Controllers\Commons\StatusController.cs" />
     <Compile Include="Controllers\ConfigController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\FileController.cs" />
@@ -351,12 +348,12 @@
     <Compile Include="Controllers\LogOperatorController.cs" />
     <Compile Include="Controllers\LookupServiceController.cs" />
     <Compile Include="Controllers\PlaybackController.cs" />
-    <Compile Include="Controllers\PMLController.cs" />
     <Compile Include="Controllers\RoleController.cs" />
     <Compile Include="Controllers\StatePriorityColorController.cs" />
     <Compile Include="Controllers\ThemeController.cs" />
+    <Compile Include="Controllers\UserCfgController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
     <Compile Include="DataFormat.cs" />
-    <Compile Include="DelayedStatus.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -364,16 +361,12 @@
     <Compile Include="Global.cs" />
     <Compile Include="Hubs\EventsHub.cs" />
     <Compile Include="ImageProc.cs" />
-    <Compile Include="KeepAlive.cs" />
-    <Compile Include="KeepAliveCommand.cs" />
     <Compile Include="Log.cs" />
     <Compile Include="LoggerOperator.cs" />
     <Compile Include="Models\AccountBindingModels.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\AllarmeSG.cs" />
     <Compile Include="Models\ModelMDGUserBadge.cs" />
-    <Compile Include="Notifier.cs" />
-    <Compile Include="NotifierLib.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -382,13 +375,7 @@
     </Compile>
     <Compile Include="Providers\ApplicationOAuthProvider.cs" />
     <Compile Include="Results\ChallengeResult.cs" />
-    <Compile Include="Scheduler.cs" />
     <Compile Include="Startup.cs" />
-    <Compile Include="Stats.cs" />
-    <Compile Include="StatsCount.cs" />
-    <Compile Include="StatsValue.cs" />
-    <Compile Include="StatusHistoryBackup.cs" />
-    <Compile Include="StreamClean.cs" />
     <Compile Include="ThreadTimer.cs" />
   </ItemGroup>
   <ItemGroup>

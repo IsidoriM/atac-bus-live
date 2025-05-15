@@ -139,6 +139,7 @@ function onSearch() {
         title: msgItemFind,
         value: searchText,
         callback: function (result) {
+            debugger
             result != null ? $("#searchText_Reset").css("display", "inline") : $("#searchText_Reset").css("display", "none");
             searchText = result;
             pagingPageNumber = 0;

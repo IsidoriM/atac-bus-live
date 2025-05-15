@@ -787,9 +787,9 @@ namespace Landscape.Server.Controllers
                 #endregion
                 user_bll.CloseConnection();
 
-                if (PwdChangeRequiredEnabled)
-                    //RDD aggiunta gestione password temporanea
-                    Notifier.NotifyUserPwdChangeRequired(UserID, model.Password);
+               // if (PwdChangeRequiredEnabled)
+                    //NOTIFICA DA GESTIRE
+                    //Notifier.NotifyUserPwdChangeRequired(UserID, model.Password);
 
                 Result.UserId = NewUser.Id;
                 Result.ErrorMessage = "";

@@ -732,6 +732,42 @@ function onCommandReceive(cmd) {
     _viewingCamDeviceID.push(camDeviceID);
 }
 
+function usrCfgGet(userCfgPageName, onResult) {
+    _api("GetList", "UserCfg", "UserCfgGet", userCfgPageName, function(resultList) {
+        if (Array.isArray(resultList)) {
+            resultList.forEach(item => {
+                if (item && item.UserCfgValue) {
+                    try {
+                        item.UserCfgValue = JSON.parse(item.UserCfgValue);
+                    } catch (e) { }
+                }
+            });
+        }
+        onResult(resultList);
+    }, onResult);
+}
+
+function usrCfgSetProp(userCfgPageName, userCfgKeyName, propName, value, onResult){
+    _api("GetIntObj", "UserCfg", "UserCfgUpd", {
+        UserCfgPageName: userCfgPageName,
+        UserCfgKeyName: userCfgKeyName,
+        PropName: propName,
+        Value: value
+    }, onResult, onResult);
+}
+
+function usrCfgSetAllProps(userCfgPageName, userCfgKeyName, userCfgValue, onResult) {
+    // se userCfgValue è un oggetto lo converto in stringa
+    if (userCfgValue && typeof userCfgValue === 'object')
+        userCfgValue = JSON.stringify(userCfgValue);
+
+    _api("GetIntObj", "UserCfg", "UserCfgAllUpd", {
+        UserCfgPageName: userCfgPageName,
+        UserCfgKeyName: userCfgKeyName,
+        UserCfgValue: userCfgValue
+    }, onResult, onResult);
+}
+
 function initHub() {
     var connection = $.hubConnection(location.href.substring(0, location.href.lastIndexOf("/") + 1));
     var hub = connection.createHubProxy("eventsHub");

@@ -138,7 +138,7 @@ namespace CallBridge
                     port = "5003"
                 ; break;
                 case "Command":
-                    port = "5003"
+                    port = "5009"
                 ; break;
                 case "Page":
                     port = "5003"
@@ -253,7 +253,6 @@ namespace CallBridge
                 case "NotifyUserGroupTime":
                     port = "5008"
                 ; break;
-                //*** port = "5009"
                 case "AlertAction":
                     port = "5009"
                 ; break;
@@ -266,7 +265,6 @@ namespace CallBridge
                 case "Status":
                     port = "5009"
                 ; break;
-                //*** port = "5010"
                 case "Tenant":
                     port = "5010"
                 ; break;
@@ -342,6 +340,9 @@ namespace CallBridge
                     port = "5012"
                 ; break;
                 case "PML":
+                    port = "5009"
+                ; break;
+                 case "UserCfg":
                     port = "5012"
                 ; break;
                 case "Role":
@@ -351,6 +352,9 @@ namespace CallBridge
                     port = "5012"
                 ; break;
                 case "Theme":
+                    port = "5012"
+                ; break;
+                case "User":
                     port = "5012"
                 ; break;
 

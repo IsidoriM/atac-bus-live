@@ -45,7 +45,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, GetPmlLastUpdate(PmlDeviceID));
         }
 
-        // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
         public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
         {
@@ -75,7 +74,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
 
         public static CommandResult CommandRun(Command Item, int UserID)
@@ -85,21 +83,15 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             CommandResult cmdResult = new CommandResult();
             Command_BLL command_bll = new Command_BLL();
 
-            Item.Direct = true; // temporaneo: decidere se serve la tabella dei comandi
-
+            Item.Direct = true;
             Item.CommandDate = DateTime.Now;
             result = command_bll.CommandAdd(UserID, Item, ref PmlDeviceID);
             command_bll.CloseConnection();
+
             cmdResult.PmlDeviceID = PmlDeviceID;
+            cmdResult.CommandID = new Random().Next(1, 1000000);
 
-            if (Item.Direct)
-                result = new Random().Next(1, 1000000);
-
-            Item.CommandID = result;
-            Item.CommandPmlDeviceID = PmlDeviceID;
-            EventsHub.NotifyCommand(Item);
-
-            cmdResult.CommandID = result;
+            //EventsHub.NotifyCommand(Item); // lo fa il Bridge
 
             return cmdResult;
         }
@@ -109,12 +101,11 @@ namespace Landscape.CurrentDeviceStatus.Controllers
         {
             try
             {
-                if (Global.GetCurrentRoleID(this) == (int)Const.UserRoles.ReadOnly && !Global.EnableReadOnlyRoleCommands)
+                if (Item.RoleID == (int)Const.UserRoles.ReadOnly && !Global.EnableReadOnlyRoleCommands)
                     return Request.CreateResponse(HttpStatusCode.Unauthorized);
 
                 CommandResult cmdResult = new CommandResult();
-                int UserID = Global.GetCurrentUserID(this);
-                cmdResult = CommandRun(Item, UserID);
+                cmdResult = CommandRun(Item, Item.CommandUserID);
 
                 return Request.CreateResponse(HttpStatusCode.OK, cmdResult);
             }
@@ -136,7 +127,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
 
         [HttpPost, Route("CommandAddBySystem")]
@@ -145,9 +135,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             try
             {
                 CommandResult cmdResult = new CommandResult();
-                //int UserID = Global.GetCurrentUserID(this);
                 cmdResult = CommandRun(Item, Item.CommandUserID);
-
                 return Request.CreateResponse(HttpStatusCode.OK, cmdResult);
             }
             catch (SqlException e)
@@ -168,41 +156,6 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 else
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
-
         }
-
-        [HttpPost, Route("CommandClose")]
-        public HttpResponseMessage CommandClose(Command Item)
-        {
-            try
-            {
-                if (Global.GetCurrentRoleID(this) == (int)Const.UserRoles.ReadOnly && !Global.EnableReadOnlyRoleCommands)
-                    return Request.CreateResponse(HttpStatusCode.Unauthorized);
-
-                EventsHub.NotifyCloseCommand(Item);
-                return Request.CreateResponse(HttpStatusCode.OK);
-            }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.CurrentDeviceStatus", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-            catch (Exception e)
-            {
-                Log.WriteError("ERROR Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.CurrentDeviceStatus", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-
-        }
-
-
     }
 }

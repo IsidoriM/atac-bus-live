@@ -13,6 +13,7 @@ namespace Landscape.DB.DML
         int?        _CommandPmlDeviceID;
         string      _CommandParams;
         int         _CommandUserID;
+        int         _RoleID;
         bool        _SkipInsert;
         #endregion
 
@@ -51,6 +52,11 @@ namespace Landscape.DB.DML
         {
             get { return _CommandUserID; }
             set { _CommandUserID = value; }
+        }
+        public int RoleID
+        {
+            get { return _RoleID; }
+            set { _RoleID = value; }
         }
         public bool Direct
         {

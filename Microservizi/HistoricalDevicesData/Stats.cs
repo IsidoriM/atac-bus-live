@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
 using System.Collections.Generic;
-
+using Landscape.HistoricalDevicesData;
 using Landscape.DB.DML;
 
-namespace Landscape.HistoricalDevicesData
+namespace Landscape.Server
 {
     public static class Stats
     {
