@@ -25,6 +25,9 @@ namespace Landscape.DB.DML
 
         int     _SiteSubtypeID;
 
+        string _EnelSaitID;
+        string _EnelSourceID;
+
         int     _TotalPages;
         int     _TotalCount;
         #endregion
@@ -104,6 +107,16 @@ namespace Landscape.DB.DML
         {
             get { return _SiteSubtypeID; }
             set { _SiteSubtypeID = value; }
+        }
+        public string EnelSaitID
+        {
+            get { return _EnelSaitID; }
+            set { _EnelSaitID = value; }
+        }
+        public string EnelSourceID
+        {
+            get { return _EnelSourceID; }
+            set { _EnelSourceID = value; }
         }
         public int TotalPages
         {

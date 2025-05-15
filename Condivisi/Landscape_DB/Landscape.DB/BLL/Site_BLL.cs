@@ -203,9 +203,7 @@ namespace Landscape.DB.BLL
                             SiteID = Util.NullNumberToZero(reader["SiteID"]),
                             SiteName = Util.NullStringToEmpty(reader["SiteName"]),
                             SiteDescr = Util.NullStringToEmpty(reader["SiteDescr"]),
-                            //SiteGeoPos = Util.NullStringToEmpty(reader["SiteGeoPos"]),
-                            //SiteLatitude = reader.IsDBNull(reader.GetOrdinal("SiteLatitude")) ? (decimal?)null : reader.GetDecimal(reader.GetOrdinal("SiteLatitude")),
-                            //SiteLongitude = reader.IsDBNull(reader.GetOrdinal("SiteLongitude")) ? (decimal?)null : reader.GetDecimal(reader.GetOrdinal("SiteLongitude")),
+                            
                             EnelSaitID = Util.NullStringToEmpty(reader["EnelSaitID"]),
                             EnelSourceID = Util.NullStringToEmpty(reader["EnelSourceID"]),
 
