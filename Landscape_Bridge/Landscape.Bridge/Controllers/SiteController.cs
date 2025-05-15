@@ -14,6 +14,8 @@ using corespace;
 using System.Threading.Tasks;
 using CallingClasses;
 using Newtonsoft.Json;
+using Landscape.DB.DML.PersonFilter;
+using Landscape.DB.DML.SiteFilter;
 
 namespace Landscape.Server.Controllers
 {
@@ -117,6 +119,24 @@ namespace Landscape.Server.Controllers
         {
             string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("SiteFilterGet")]
+        public HttpResponseMessage SiteFilterGet(SiteFilter param)
+        {
+            SiteFilterRequest request = new SiteFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<SiteFilterRequest>(request);
+
+            string command = core.getUrl("Site/SiteFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }

@@ -234,7 +234,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (!string.IsNullOrWhiteSpace(row.FiscalCode) && !string.IsNullOrWhiteSpace(row.IdentCode))
             {
-                row.Error = "Valorizzato sia codice fiscale che matricola.";
+                row.Error = "Valorizzare o il Codice Fiscale o la Matricola (Non entrambi).";
                 return;
             }
 

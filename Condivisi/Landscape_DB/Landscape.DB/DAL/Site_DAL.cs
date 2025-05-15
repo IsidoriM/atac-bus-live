@@ -119,6 +119,9 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
             oComm.Parameters.Add("@SiteLongitude", SqlDbType.Float).Value = Item.SiteLongitude;
 
+            oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar).Value = Item.EnelSourceID;
+            oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar).Value = Item.EnelSaitID;
+
             if (Item.SiteImgIconID>0)
                 oComm.Parameters.Add("@SiteImgIconID", SqlDbType.Int).Value = Item.SiteImgIconID;
 
@@ -253,24 +256,19 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "SiteFilterGet";
 
-                // Parametri di input
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
-                //oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = filter.SiteID != null ? (object)filter.SiteID : DBNull.Value;
                 oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
                 oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = filter.SiteSubtypeID != null ? (object)filter.SiteSubtypeID : DBNull.Value;
                 oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
                 oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
                 oComm.Parameters.Add("@CityID", SqlDbType.Int).Value = filter.CityID != null ? (object)filter.CityID : DBNull.Value;
 
-                // Paginazione
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
 
-                // Ordinamento
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "SiteName";
                 oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
-                // Parametro TVP TenantIDs
                 DataTable tvp = new DataTable();
                 tvp.Columns.Add("Value", typeof(int));
                 if (filter.TenantIDs != null)
@@ -284,7 +282,6 @@ namespace Landscape.DB.DAL
                 tvpParam.TypeName = "dbo.Table_INT";
                 tvpParam.Value = tvp;
 
-                // Esecuzione
                 oReader = oComm.ExecuteReader();
 
                 return oReader;
