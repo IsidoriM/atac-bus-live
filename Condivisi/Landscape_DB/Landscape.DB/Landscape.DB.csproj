@@ -324,6 +324,9 @@
     <Compile Include="DML\PersonFilter\AcsUserFilterResultDTO_DML.cs" />
     <Compile Include="DML\PersonFilter\AcsUserFilter_DML.cs" />
     <Compile Include="DML\Region_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilterRequest_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilterResultDTO_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilter_DML.cs" />
     <Compile Include="DML\SiteSubtype_DML.cs" />
     <Compile Include="DML\StatusClassHistoryParam_DML.cs" />
     <Compile Include="DML\StatusClassHistory_DML.cs" />
