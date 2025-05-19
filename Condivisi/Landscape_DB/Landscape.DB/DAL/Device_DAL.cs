@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Collections.Generic;
 
 using Landscape.DB.DML;
+using Landscape.DB.DML.DeviceFilter;
 
 namespace Landscape.DB.DAL
 {
@@ -230,6 +231,56 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        public SqlDataReader DeviceFilterGet(int userId, DeviceFilter filter)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "DeviceFilterGet"; 
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@DeviceName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceName) ? (object)filter.DeviceName : DBNull.Value;
+                oComm.Parameters.Add("@DeviceDescr", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceDescr) ? (object)filter.DeviceDescr : DBNull.Value;
+                oComm.Parameters.Add("@DeviceSerialNumb", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceSerialNumb) ? (object)filter.DeviceSerialNumb : DBNull.Value;
+                oComm.Parameters.Add("@DeviceDeviceModelID", SqlDbType.Int).Value = filter.DeviceDeviceModelID != null ? (object)filter.DeviceDeviceModelID : DBNull.Value;
+                oComm.Parameters.Add("@DeviceLocationID", SqlDbType.Int).Value = filter.DeviceLocationID != null ? (object)filter.DeviceLocationID : DBNull.Value;
+                oComm.Parameters.Add("@DeviceOnMaintenance", SqlDbType.Bit).Value = filter.DeviceOnMaintenance != null ? (object)filter.DeviceOnMaintenance : DBNull.Value;
+
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
+
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "DeviceName";
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
+                DataTable tvp = new DataTable();
+                tvp.Columns.Add("Value", typeof(int));
+                if (filter.DeviceTenantIDs != null)
+                {
+                    foreach (int id in filter.DeviceTenantIDs)
+                    {
+                        tvp.Rows.Add(id);
+                    }
+                }
+                SqlParameter tvpParam = oComm.Parameters.Add("@DeviceTenantIDs", SqlDbType.Structured);
+                tvpParam.TypeName = "dbo.Table_INT";
+                tvpParam.Value = tvp;
+
+                oReader = oComm.ExecuteReader();
+
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
 
         public int PmlParent(int DeviceID)
         {

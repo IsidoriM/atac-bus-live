@@ -294,6 +294,9 @@
     <Compile Include="DML\Dashboard\Request\DashTenantAccessHistoryRequestWithUser.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequest.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequestWithUser.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilterRequest_DML.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilterResultDTO_DML.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilter_DML.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDownloadFile.cs" />

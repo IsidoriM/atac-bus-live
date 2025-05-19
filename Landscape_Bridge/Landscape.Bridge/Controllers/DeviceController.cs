@@ -13,6 +13,8 @@ using CallBridge;
 using corespace;
 using System.Threading.Tasks;
 using CallingClasses;
+using Landscape.DB.DML.PersonFilter;
+using Landscape.DB.DML.DeviceFilter;
 
 namespace Landscape.Server.Controllers
 {
@@ -90,6 +92,24 @@ namespace Landscape.Server.Controllers
             int TenantID = Global.GetCurrentTenantID(this);
             string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("DeviceFilterGet")]
+        public HttpResponseMessage DeviceFilterGet(DeviceFilter param)
+        {
+            DeviceFilterRequest request = new DeviceFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<DeviceFilterRequest>(request);
+
+            string command = core.getUrl("Device/DeviceFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }
