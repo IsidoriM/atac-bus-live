@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
+using Landscape.DB.DML.DeviceFilter;
 
 namespace Landscape.DB.BLL
 {
@@ -99,6 +100,57 @@ namespace Landscape.DB.BLL
         {
             return ItemDAL.DeviceDel(DeviceID);
         }
+
+        public List<DeviceFilterResultDTO> DeviceFilterGet(int userId, DeviceFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<DeviceFilterResultDTO> result = new List<DeviceFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.DeviceFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        DeviceFilterResultDTO dto = new DeviceFilterResultDTO
+                        {
+                            DeviceID = Util.NullNumberToZero(reader["DeviceID"]),
+                            DeviceName = Util.NullStringToEmpty(reader["DeviceName"]),
+                            DeviceDescr = Util.NullStringToEmpty(reader["DeviceDescr"]),
+                            DeviceSerialNumb = Util.NullStringToEmpty(reader["DeviceSerialNumb"]),
+                            DeviceDeviceModelID = Util.NullNumberToZero(reader["DeviceDeviceModelID"]),
+                            DeviceLocationID = Util.NullNumberToZero(reader["DeviceLocationID"]),
+                            DeviceOnMaintenance = Util.NullBooleanToFalse(reader["DeviceOnMaintenance"]),
+
+                            DeviceModelName = Util.NullStringToEmpty(reader["DeviceModelName"]),
+                            DeviceTypeName = Util.NullStringToEmpty(reader["DeviceTypeName"]),
+
+                            DeviceTenantID = Util.NullNumberToZero(reader["DeviceTenantID"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return result;
+        }
+
 
         public int PmlParent(int DeviceID)
         {
