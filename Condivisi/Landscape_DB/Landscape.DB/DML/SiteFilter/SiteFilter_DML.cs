@@ -16,7 +16,9 @@ namespace Landscape.DB.DML.SiteFilter
         public int? RegionID { get; set; }
         public int? ProvinceID { get; set; }
         public int? CityID { get; set; }
-        public int? SiteSubtypeID { get; set; } 
+        public int? SiteSubtypeID { get; set; }
+        public string EnelSaitID { get; set; }
+        public string EnelSourceID { get; set; }
 
         // Ordinamento dinamico
         public string OrderByField { get; set; } = "SiteName";
