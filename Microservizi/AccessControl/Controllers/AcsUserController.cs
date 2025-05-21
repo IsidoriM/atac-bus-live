@@ -588,8 +588,8 @@ namespace Landscape.AccessControl.Controllers
                 var response = new
                 {
                     List = result,
-                    TotalPages = totalPages,
-                    TotalCount = totalCount
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
