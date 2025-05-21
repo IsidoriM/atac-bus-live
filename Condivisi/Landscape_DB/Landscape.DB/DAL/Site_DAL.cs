@@ -262,6 +262,9 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
                 oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
                 oComm.Parameters.Add("@CityID", SqlDbType.Int).Value = filter.CityID != null ? (object)filter.CityID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSaitID) ? (object)filter.EnelSaitID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSourceID) ? (object)filter.EnelSourceID : DBNull.Value;
+
 
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
