@@ -12,8 +12,8 @@ namespace Landscape.DB.DML.SiteFilter
         public string SiteName { get; set; }
         public string SiteDescr { get; set; }
         public string SiteGeoPos { get; set; }
-        public decimal? SiteLatitude { get; set; }
-        public decimal? SiteLongitude { get; set; }
+        public double? SiteLatitude { get; set; }
+        public double? SiteLongitude { get; set; }
         public string EnelSaitID { get; set; }
         public string EnelSourceID { get; set; }
 
