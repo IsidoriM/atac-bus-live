@@ -66,7 +66,8 @@ namespace Landscape.DB.BLL
                         var item = new ProvinceDTO
                         {
                             Id = Util.NullNumberToZero(reader["Id"]),
-                            Name = Util.NullStringToEmpty(reader["Name"])
+                            Name = Util.NullStringToEmpty(reader["Name"]),
+                            ProvinceRegion = Util.NullNumberToZero(reader["ProvinceRegion"]),
                         };
                         result.Provinces.Add(item);
                     }

@@ -30,6 +30,7 @@ namespace Landscape.DB.DML
     {
         public int Id { get; set; }
         public string Name { get; set; }  //Nome Provincia
+        public int ProvinceRegion { get; set; }  //Id Region
     }
 
     public class RegionDTO
