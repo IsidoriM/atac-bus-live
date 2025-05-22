@@ -54,7 +54,7 @@ namespace Landscape.DB.BLL
             City Item = new City();
             Item.CityID = Util.NullNumberToZero(dr["CityID"]);
             Item.CityName = Util.NullStringToEmpty(dr["CityName"]);
-
+            Item.CityProvinceID = Util.NullNumberToZero(dr["CityProvinceID"]);
             Item.CityLatitude = Util.NullDoubleToZero(dr["CityLatitude"]);
             Item.CityLongitude = Util.NullDoubleToZero(dr["CityLongitude"]);
             Item.RegionID = Util.NullNumberToZero(dr["RegionID"]);
