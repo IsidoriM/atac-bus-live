@@ -257,6 +257,7 @@ namespace Landscape.DB.DAL
                 oComm.CommandText = "SiteFilterGet";
 
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = filter.SiteID;
                 oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
                 oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = filter.SiteSubtypeID != null ? (object)filter.SiteSubtypeID : DBNull.Value;
                 oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;

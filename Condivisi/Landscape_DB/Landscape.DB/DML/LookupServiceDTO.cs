@@ -10,6 +10,8 @@ namespace Landscape.DB.DML
     {
         public List<GenderDto> Genders { get; set; }
         public List<AcsUserTypeDto> AcsUserType { get; set; }
+        public List<ProvinceDTO> Provinces { get; set; } 
+        public List<RegionDTO> Regions { get; set; } 
     }
 
     public class GenderDto
@@ -22,5 +24,17 @@ namespace Landscape.DB.DML
     {
         public int Id { get; set; }
         public string Name { get; set; } // "Dipendente", "Esterno"
+    }
+
+    public class ProvinceDTO
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }  //Nome Provincia
+    }
+
+    public class RegionDTO
+    {
+        public int Id { get; set; } //Id Regione
+        public string Name { get; set; } //Nome Regione
     }
 }
