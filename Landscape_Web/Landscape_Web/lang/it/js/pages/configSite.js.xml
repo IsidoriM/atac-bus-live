@@ -30,19 +30,27 @@
           <Name>SELECT_CITY</Name>
           <Text>Selezionare la città del sito</Text>
         </LangLabel>
-		  <LangLabel>
-			  <Name>DELETE</Name>
-			  <Text>L'operazione eliminerà tutte le eventuali ubicazioni associate e relativi dispositivi. Continuare?</Text>
-		  </LangLabel>
+		<LangLabel>
+			<Name>MAX_ENELSAIT</Name>
+			<Text>SAIT ID : Massimo 50 caratteri</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>MAX_ENELSOURCE</Name>
+			<Text>SOURCE ID : Max 50 caratteri</Text>
+		</LangLabel>
+		<LangLabel>
+			<Name>DELETE</Name>
+			<Text>L'operazione eliminerà tutte le eventuali ubicazioni associate e relativi dispositivi. Continuare?</Text>
+		</LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>
       <Name>MODAL</Name>
       <Labels>
         <LangLabel>
-          <Name>MAP_TITLE</Name>
-          <Text>Seleziona un punto sulla mappa per ottenere le coordinate</Text>
-        </LangLabel>
+            <Name>MAP_TITLE</Name>
+		    <Text>Trascina il punto sulla mappa per ottenere le coordinate</Text>
+		</LangLabel>
         <LangLabel>
           <Name>MAP_LAT</Name>
           <Text>Latitudine</Text>

@@ -151,7 +151,72 @@
           <Name>CAT_VAL_ALWAYS</Name>
           <Text>Always</Text>
         </LangLabel>
-      </Labels>
+		  <LangLabel>
+			  <Name>ID</Name>
+			  <Text>ID</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Type</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>LASTNAME</Name>
+			  <Text>Last name</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>NAME</Name>
+			  <Text>Name</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Birthplace</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Gender</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>FISCAL_CODE</Name>
+			  <Text>Fiscal code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>COMPANY</Name>
+			  <Text>Company</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Identification code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Territorial code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Operational unit</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>EMAIL</Name>
+			  <Text>Email</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>PHONE</Name>
+			  <Text>Phone</Text>
+		  </LangLabel>
+
+	  </Labels>
     </LangGroup>
   </Groups>
 </LangFile>

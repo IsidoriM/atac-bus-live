@@ -125,7 +125,7 @@ function addMenuItemNew(text, invoke, name) {
 function addMenuItemRedirect(text, invoke, name) {
     var selectItemHtml = "";
     var classCss = "";
-
+    
     if (currentPage != "" && invoke.indexOf(currentPage) > -1) {
         selectItemHtml = "<i class='fa fa-caret-right fa-lg'></i>";
         classCss = "menu-item-selected";
@@ -134,8 +134,9 @@ function addMenuItemRedirect(text, invoke, name) {
     var script = "(function() { document.location.href=\"" + invoke + "\"; })(); return false;"
 
     menuItemList[menuItemI] = "<li class='menu-item " + classCss + "' name='menuImg" + name + "' id='menuImg" + menuItemI + "'>"
-        + "<a href='#' onclick='" + script + "' ><span> " + selectItemHtml + " " + text + "</span></a></li>";
+        + "<a href='" + invoke +"' onclick='" + script + "' ><span> " + selectItemHtml + " " + text + "</span></a></li>";
     menuItemI++;
+    
 }
 
 

@@ -61,6 +61,10 @@
           <Name>msgItemFind</Name>
           <Text><![CDATA[Enter the name of the item to find.<br/>Cancel to view them all.]]></Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>msgItemFindColumn</Name>
+			  <Text>Apply filters to: </Text>
+		  </LangLabel>
         <LangLabel>
           <Name>msgItemNotFound</Name>
           <Text>No items found</Text>

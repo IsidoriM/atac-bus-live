@@ -545,3 +545,12 @@ function safeParam(inputString) {
     else
         return inputString;
 }
+
+function controlCloseOfBootbox(result) {
+    let clickedButton = $(".bootbox.modal button[data-bb-handler='cancel']:focus");
+    if (result === null && clickedButton.length == 0) {
+        //console.log("Il pulsante 'X' è stato cliccato!");
+        return true;
+    }
+    return false;
+}

@@ -13,6 +13,7 @@ var msgDataUpdated = "§§TEXT/msgDataUpdated";
 var msgDataUpdateError = "§§TEXT/msgDataUpdateError";
 var msgItemDeleteConfirm = "§§TEXT/msgItemDeleteConfirm";
 var msgItemFind = "§§TEXT/msgItemFind";
+var msgItemFindColumn = "§§TEXT/msgItemFindColumn";
 var msgItemNotFound = "§§TEXT/msgItemNotFound";
 var msgSendCommandError = "§§TEXT/msgSendCommandError";
 var msgCommandFails = "§§TEXT/msgCommandFails";
