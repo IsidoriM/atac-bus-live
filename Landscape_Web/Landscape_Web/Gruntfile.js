@@ -70,6 +70,7 @@
                     'dist/page.min.js': ['js/page.js'],
                     'dist/date.min.js': ['js/date.js'],
                     'dist/const.min.js': ['js/const.js'],
+                    'dist/stickyTable.min.js': ['js/stickyTable.js'],
                     'dist/utils.min.js': ['js/utils.js'],
                     'dist/alert.min.js': ['js/alert.js'],
                     'dist/olNS.min.js': ['js/olNS.js'],
@@ -178,8 +179,8 @@
                         'css/leaflet/Leaflet.Coordinates-0.1.5.css',
                         'css/layout_paging.css',
                         'css/dashboard.css',
-                        'css/accessControlImport.css'
-
+                        'css/accessControlImport.css',
+                        'css/filtrableTable.css'
                         //'css/fullcalendar.print.css'
 
 

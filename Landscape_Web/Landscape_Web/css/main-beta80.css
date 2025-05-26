@@ -179,6 +179,7 @@ a {
         outline: none;
         text-decoration: none;
         color: #72afd2;
+        
     }
 /* Page Header */
 .page-header {
@@ -827,7 +828,7 @@ a {
 .control-sidebar {
     top: 0;
     right: -230px;
-    width: 400px;
+    width: 20%;
    /* -webkit-transition: right 0.3s ease-in-out;
     -o-transition: right 0.3s ease-in-out;
     transition: right 0.3s ease-in-out;*/
@@ -1775,7 +1776,10 @@ label {
     }
 
 .modal-footer {
+    display: flex;
     border-top-color: #f4f4f4;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 div.bootbox-body {
@@ -2928,6 +2932,7 @@ div.bootbox-body {
 
 .menuTitle, .header-background {
     background-color: #282828;
+    background-color: #2c2c2c;
 }
 
 #ulTree a {
@@ -3027,6 +3032,15 @@ div.bootbox-body {
 .tab_acsPerson {
     width: 50vw;
     background-color: #3b424a; /*rgba(0,0,0,0.06)*/
+}
+
+.tab_acsPerson_keys {
+    width: 100%;
+    height: 100%;
+    border-spacing: 0px;
+    border-collapse: collapse;
+    clip-path: border-box;
+    border: none;
 }
 
 .form_acsPerson {

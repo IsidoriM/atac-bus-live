@@ -119,11 +119,81 @@ function buildPagingViewModel(items, buildVmEval) {
     return self;
 }
 
+
+
+// Salva colonne nascoste
+let h_Columns = {};
+function saveHiddenColumns(uniqueIdTable) {
+
+    const hiddenColumns = [];
+    document.querySelectorAll("th").forEach((th, index) => {
+        if (th.style.display === "none") {
+            hiddenColumns.push(index);
+        }
+    });
+    console.log('SAVE : ')
+    console.log(hiddenColumns)
+    h_Columns["hiddenColumns" + uniqueIdTable] = hiddenColumns;
+    //localStorage.setItem("hiddenColumns" + uniqueIdTable, JSON.stringify(hiddenColumns));
+}
+ 
+function restoreHiddenColumns(uniqueIdTable) {
+ //   h_Columns["hiddenColumns" + uniqueIdTable] = hiddenColumns;
+
+    let hiddenColumns = h_Columns["hiddenColumns" + uniqueIdTable]; //[JSON.parse(localStorage.getItem("hiddenColumns" + uniqueIdTable) || "[]")];
+    if (hiddenColumns != []) {
+        console.log('Da restored')
+        saveHiddenColumns(uniqueIdTable);
+        hiddenColumns = h_Columns["hiddenColumns" + uniqueIdTable]; //JSON.parse(localStorage.getItem("hiddenColumns" + uniqueIdTable) || "[]");
+    }
+  
+    var tg = document.querySelector(".table-test");
+    if (!tg) return;
+
+    // Nascondi temporaneamente la tabella per evitare flicker
+    // Usare "display: none" funziona bene, ma se vuoi mantenere lo spazio occupato
+    // potresti usare "visibility: hidden".
+    tg.style.display = "none";
+
+    var stickyTable = new StickyTable(tg.id, uniqueIdTable);
+    stickyTable.fixLeft(null)
+    console.log(hiddenColumns);
+    // Aggiorna le celle della tabella applicando le regole per colonne nascoste
+    
+    tg.querySelectorAll("tr").forEach(row => {
+        row.querySelectorAll("td").forEach((td, index) => {
+            if (hiddenColumns.includes(index + 1)) {
+                td.style.display = "none";
+                td.style.position = "relative";
+            } else {
+                td.style.display = "";
+                td.style.position = "";
+            }
+        });
+    });
+   
+
+    // Una volta applicate le modifiche, salva lo stato (qui lo resetti, ma potresti
+    // decidere di salvarlo a seconda del tuo flusso)
+
+    // Forza il reflow e poi mostra di nuovo la tabella
+    // Usando requestAnimationFrame assicuriamo che il browser applichi gli aggiornamenti in un ciclo di rendering successivo
+    requestAnimationFrame(() => {
+        tg.style.display = "";
+    });
+}
+
+function retriveHiddenColumns(uniqueIdTable){
+    return h_Columns["hiddenColumns" + uniqueIdTable]; // JSON.parse(localStorage.getItem("hiddenColumns") || "[]")
+}
+
 function updatePaging(totalCount, totalPages, data, selectionChanged, buildVmEval)
 {
     pagingTotalCount = totalCount;
     pagingTotalPages = totalPages;
     pagingOnselectionChanged = selectionChanged;
+
+   // saveHiddenColumns();
 
     if (!pagingInitDone) {
         pagingData = data;
@@ -131,7 +201,8 @@ function updatePaging(totalCount, totalPages, data, selectionChanged, buildVmEva
         //ko.applyBindings(pagingViewModel);
 
         ko.applyBindings({
-            paging: pagingViewModel
+            paging: pagingViewModel,
+           // onPagingAfterRender: restoreHiddenColumns
         }, $("#tblPaging")[0]);
 
         pagingInitDone = true;
@@ -145,9 +216,59 @@ function updatePaging(totalCount, totalPages, data, selectionChanged, buildVmEva
 
         pagingViewModel.pageIndex(pagingPageNumber - 1);
         pagingViewModel.update.valueHasMutated();
+        /*
+        ko.tasks.schedule(function () {
+            console.log("Aggiornamento del paging completato");
+            restoreHiddenColumns()
+
+
+        });
+        */
     }
+
 }
 
+function updatePagingFilterTable(totalCount, totalPages, data, selectionChanged, buildVmEval,uniqueIdTable) {
+    pagingTotalCount = totalCount;
+    pagingTotalPages = totalPages;
+    pagingOnselectionChanged = selectionChanged;
+    
+
+    saveHiddenColumns(uniqueIdTable);
+
+    if (!pagingInitDone) {
+        pagingData = data;
+        pagingViewModel = buildPagingViewModel(data, buildVmEval);
+        //ko.applyBindings(pagingViewModel);
+
+         
+        ko.applyBindings({
+            paging: pagingViewModel,
+            onPagingAfterRender: restoreHiddenColumns(uniqueIdTable)
+        }, $("#tblPaging")[0]);
+
+        pagingInitDone = true;
+    }
+    else {
+        pagingData = data;
+        pagingViewModel.page(pagingData);
+
+        if (pagingPageNumber == 1)
+            pagingPageOffset = 0;
+
+        pagingViewModel.pageIndex(pagingPageNumber - 1);
+        pagingViewModel.update.valueHasMutated();
+        ko.tasks.schedule(function () {
+            console.log("Aggiornamento del paging completato");
+            restoreHiddenColumns(uniqueIdTable)
+
+
+        });
+    }
+    //  restoreHiddenColumns()
+}
+
+ 
 function OrderByBinding(defaultColumn) {
     return  "self.OrderBy = ko.observable('" + defaultColumn + "');" +
             "self.ChangeOrder = function (columnName) {" +

@@ -9,7 +9,21 @@ var searchTextAcsUserName = null;
 var searchTextBadge = null;
 var searchTextAcsUserFiscalCode = null;
 var searchTextAcsUserRole = null;
-var searchTextAcsUserComapany = null;
+
+
+var stickyTable = null;
+var loadPresetScheduled = false;
+var presetFilter = null;
+
+const nameFilterDB = 'TableColumns_AcsUsers';
+const nameUniqueTable = 'AccessControlPerson1';
+
+var searchTextAcsUserType, searchTextAcsTenant, searchAcsUserBirthPlace, searchAcsUserBirthDate,
+    searchTxtAcsUserStartWorkDate, searchTxtAcsUserEndWorkDate,
+    searchAcsUserGender, searchAcsUserNote, searchAcsUserEmail, searchTextAcsUserDocNum,
+    searchAcsUserPhone, searchAcsUserIdentCode, searchTextAcsUserCompany,
+    searchAcsUserOperUnit, searchAcsUserTerrCode = null; 
+
 var searchTextAcsUserStartWorkDate = null;
 var searchTextAcsUserEndWorkDate = null;
 var allAcsTime = [];
@@ -27,6 +41,7 @@ var strTime = "time";
 var strCategL = "categories";
 var strGroupL = "groups";
 var strTimeL = "times";
+var tenants = [];
 var curBadgeID = 0;
 var curBadgeIDs = [];
 var curCategoryIDs = [];
@@ -59,6 +74,10 @@ var curCheckCf = false;
 //FR
 var allAcsCompany = [];
 var allAcsRole = [];
+var allAcsTenants = [];
+var allAcsUserType = [];
+var allAcsGender = [];
+
 var enableTimeMessage = true;
 
 //RDD search
@@ -68,11 +87,23 @@ var searchFilterDeafult = {
     "searchTextAcsUserName": null,
     "searchTextBadge": null,
     "searchTextAcsUserFiscalCode":  null,
-    "searchTextAcsUserRole":  null,
-    "searchTextAcsUserComapany": null,
+    "searchTextAcsUserRole": null,
+    "searchTextAcsTenant":null,
+    "searchTextAcsUserCompany": null,
     "searchTextAcsUserStartWorkDate":  null,
     "searchTextAcsUserEndWorkDate": null
 
+};
+
+var buttonBootbox = {
+    confirm: {
+        label: "Applica",
+        className: "btn-success"
+    },
+    cancel: {
+        label: "Rimuovi",
+        className: "btn-danger"
+    }
 };
 
 function getParamsKeys() {
@@ -83,8 +114,9 @@ function getParamsKeys() {
     param["TBL/FISCAL_CODE"] = searchTextAcsUserFiscalCode;
     param["TBL/START_WORK_DATE"] = searchTextAcsUserStartWorkDate == null ? null : "_DATE_" + searchTextAcsUserStartWorkDate;
     param["TBL/END_WORK_DATE"] = searchTextAcsUserEndWorkDate == null ? null : "_DATE_" + searchTextAcsUserEndWorkDate;
-    param["TBL/COMPANY"] = searchTextAcsUserComapany;
+    param["TBL/COMPANY"] = searchTextAcsUserCompany;
     param["TBL/ROLE"] = searchTextAcsUserRole;
+    param["TBL/TENANT"] = searchTextAcsTenant;
 
     return param;
 }
@@ -124,13 +156,7 @@ function xlsExport() {
     window.open('AccessControlPerson.aspx?par=' + JSON.stringify(param) + '&format=xls', '_blank');
 }
 
-function searchFilterDeafultReset(elem, param) {
-    eval(param + "=" + searchFilterDeafult[param]);
-    $(elem).css("display", "none");
-    pagingPageNumber = 0;
-    getNextPage();
-}
-
+ 
 document.getElementById("paging-control").innerHTML = pagingControlStr;
 
 function validateForm() {
@@ -186,7 +212,7 @@ function clearTab(deleteTabAna) {
     $("#chkAcsUserBadgeActive")[0].checked = false;
     $("#chkAcsUserBadgeOffline")[0].checked = false;
     $("#td_ddlAcsBadgeCategory").html('');
-    $("#td_ddlAcsBadgeGroup").html('');
+   // $("#td_ddlAcsBadgeGroup").html('');
 
     //tab 3
     $("#tblAcsAccess_body").html('');
@@ -196,6 +222,8 @@ function setNewItemMode() {
     pagingViewModel.select(-1, null);
     pagingViewModel.selectedAcsCompanyID(undefined);
     pagingViewModel.selectedAcsRoleID(undefined);
+    pagingViewModel.selectedAcsTenantID(undefined);
+
     clearTab(true);
 
     //rebuild
@@ -294,6 +322,10 @@ function updateItem_ALL() {
         AcsUserEndWorkDate: $("#txtAcsUserEndWorkDate")[0].value,
         AcsUserCompanyID: $("#ddlAcsCompany")[0].value,
         AcsUserRoleID: $("#ddlAcsRole")[0].value,
+        AcsUserOperUnit: $("#txtAcsUserOperationUnit")[0].value,
+        AcsUserTypeID: $("#ddlAcsUserType")[0].value,
+        GenderID: $("#ddlAcsGender")[0].value,
+        AcsUserTenantID:$('#ddlAcsTenant')[0].value,
         AcsUserBadges: _AcsUserBadges,
         AcsUserBadge_AcsCategory: _AcsUserBadge_AcsCategory,
         AcsUserBadge_AcsGateGroup_AcsTime: _AcsUserBadge_AcsGateGroup_AcsTime
@@ -359,6 +391,7 @@ function xlsExportUser() {
 }
 
 function itemUpd_ALL(result) {
+    console.log(result)
     ret = result;
     $("#btnConfirm")[0].className = "formButton";
 
@@ -377,6 +410,9 @@ function itemUpd_ALL(result) {
         $.alert(msgDataUpdateError);
 }
 
+/* 
+
+
 function updateItem() {
     _api("GetIntObj", "AcsUser", "AcsUserUpd", {
         AcsUserID: selectedID(),
@@ -394,6 +430,8 @@ function updateItem() {
         AcsUserEndWorkDate: $("#txtAcsUserEndWorkDate")[0].value,
     }, itemUpd);
 }
+
+*/
 
 function itemUpd(result) {
     ret = result;
@@ -465,6 +503,7 @@ function updateItemAcsUserBadge(userID) {
         }, itemUpdAcsUserBadge(value));
     });
 }
+
 var itemUpdAcsUserBadge = function (badgeID) {
     return function (result) {
         var ret = result;
@@ -497,6 +536,7 @@ function itemUpdAcsBadgeCategory(result) {
         acsCategoryUpdated++;
     }
 }
+
 
 var itemUpdAcsTimeBadgeGroup = function (group) {
     return function (result) {
@@ -536,7 +576,12 @@ function itemDel(result) {
 }
 
 function lockAnag() {
-    var lock = pagingViewModel.selected() && pagingViewModel.selected().AcsUserTenantID != _vars.TenantID;
+
+    var lock = pagingViewModel.selected() && _vars.Tenants.includes(x => x.TenantID == pagingViewModel.selected().AcsUserTenantID);
+
+    // var lock = pagingViewModel.selected() && pagingViewModel.selected().AcsUserTenantID != _vars.TenantID;
+    // $("#imgTenantLock").show();
+
     if (lock) {
         $("#imgTenantLock").show();
         $(".form_acsPerson.formInput").removeClass('formInput').addClass('formInputDisabled');
@@ -551,9 +596,9 @@ function lockAnag() {
 
 function lockBadge(badgeTenantID, managedBadgeClass) {
 
-    var managedTenant = badgeTenantID == _vars.TenantID;
-
-    $("#imgBadgeTenantLock,#imgBadgeClassLock").hide();
+    var managedTenant = _vars.Tenants.some(x => x.TenantID == badgeTenantID);
+  //  var managedTenant = _vars.Tenants.includes(x=>  x.TenantID == badgeTenantID) ;
+     $("#imgBadgeTenantLock,#imgBadgeClassLock").hide();
 
     if (!managedTenant)
         $("#imgBadgeTenantLock").show();
@@ -568,7 +613,7 @@ function lockBadge(badgeTenantID, managedBadgeClass) {
 
         // se la classe non è gestita devo bloccare anche le due combo
         if (!managedBadgeClass) {
-            $("#td_ddlAcsBadgeGroup").removeClass('formInputDisabled').addClass('formInputDisabled');
+           // $("#td_ddlAcsBadgeGroup").removeClass('formInputDisabled').addClass('formInputDisabled');
             $("#td_ddlAcsBadgeCategory").removeClass('formInputDisabled').addClass('formInputDisabled');
         }
     }
@@ -576,7 +621,7 @@ function lockBadge(badgeTenantID, managedBadgeClass) {
         $(".form_acsBadge.formInputDisabled").removeClass('formInputDisabled').addClass('formInput');
         $(".form_acsBadge.formLabelDisabled").removeClass('formLabelDisabled').addClass('formLabel');
         $(".form_acsBadge.formCheckboxDisabled").removeClass('formCheckboxDisabled').addClass('formCheckbox');
-        $("#td_ddlAcsBadgeGroup").removeClass('formInputDisabled');
+       // $("#td_ddlAcsBadgeGroup").removeClass('formInputDisabled');
         $("#td_ddlAcsBadgeCategory").removeClass('formInputDisabled');
     }
 }
@@ -584,6 +629,7 @@ function lockBadge(badgeTenantID, managedBadgeClass) {
 function onSelectionChanged() {
     clearTab(false);
     $("#divKeyOverlay").show();
+    $('#divKeyOverlay #overlay_badge_acsPerson').remove();
 
     if (selectedID() != null) {
         $("#btnNew")[0].style.visibility = "visible";
@@ -597,30 +643,77 @@ function onSelectionChanged() {
         dataGetAcsTime();
         dataGetAcsUserBadgeAssigned();
         dataGetAcsUserBadgeAssignedToSelectdID(selectedID());
-        if (pagingViewModel.selected().AcsUserCompanyID==0)
+
+         if (pagingViewModel.selected().AcsUserCompanyID == 0)
             pagingViewModel.selectedAcsCompanyID(undefined);
         else
             pagingViewModel.selectedAcsCompanyID(pagingViewModel.selected().AcsUserCompanyID);
+
         if (pagingViewModel.selected().AcsUserRoleID == 0)
             pagingViewModel.selectedAcsRoleID(undefined);
         else
             pagingViewModel.selectedAcsRoleID(pagingViewModel.selected().AcsUserRoleID);
+
+        if (pagingViewModel.selected().AcsUserTenantID == 0)
+            pagingViewModel.selectedAcsTenantID(undefined);
+        else
+            pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().AcsUserTenantID);
+
+ 
+        if (pagingViewModel.selected().AcsUserTypeID == 0)
+            pagingViewModel.selectedAcsUserTypeID(undefined);
+        else
+            pagingViewModel.selectedAcsUserTypeID(pagingViewModel.selected().AcsUserTypeID);
+
+
+        if (pagingViewModel.selected().GenderID == 0)
+            pagingViewModel.selectedAcsGenderID(undefined);
+        else
+            pagingViewModel.selectedAcsGenderID(pagingViewModel.selected().GenderID);
+
+        $("#tblAcsAccess_body").html("");
+
+        let newRow = $('<tr>', { id: 'overlay_access_acsPerson' }).append(
+            $('<td>').append(
+                $('<div>', { class: 'overlay', id: 'overlayAccess' }),
+                $('<div>', { class: 'loading-spinner', id: 'loadingSpinnerAccess' })
+            )
+        );
+        let newRow2 = $('<div>', { id: 'overlay_badge_acsPerson' }).append(
+            
+                $('<div>', { class: 'overlay', id: 'overlayAccess' }),
+                $('<div>', { class: 'loading-spinner', id: 'loadingSpinnerAccess' })
+            
+        );
+
+        // Aggiunta del nuovo `<tr>` dentro `#bodyAccess`
+        $('#tblAcsAccess_body').append(newRow);
+
+        if ($('#divKeyOverlay').find('#overlay_access_acsPerson').length === 0) {
+
+            $('#divKeyOverlay').append(newRow2);
+        }
+
+
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
             dataGetAcsBadge();
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
-                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);
-
+              
+                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
             });
         });
     }
 }
 function refreshAcsAccess() {
     $("#tblAcsAccess_body").html("");
-    _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);
+
+    if (selectedID() != null)
+        _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
 }
 function getAcsAccess(result) {
+    $("#tblAcsAccess_body").html("");
     $("#tblAcsAccess_body").html('<tr style="line-height: 2vw"><td colspan="5">§§MSG/EMPTY</td></tr>');
     if (result.length > 0) {
         var tr = "";
@@ -635,6 +728,7 @@ function getAcsAccess(result) {
         });
         $("#tblAcsAccess_body").html(tr);
     }
+ 
 }
 
 function getAcsBadgeCategory(result) {
@@ -648,7 +742,7 @@ function getAcsBadgeCategory(result) {
     }
 }
 
-function getAcsAuthBadgeGroup(result) {
+function getAcsAuthBadgeGroup(result) {  // collegata a zone ...
     if (result.length > 0) {
         $.each(result, function (index, value) {
             var b_id = value.AcsBadgeID;
@@ -677,6 +771,7 @@ var getAcsTimeBadgeGroup = function (b_id, g_id) {
 };
 
 function checkTabKeyAndStore() {
+
     var msg = "", item;
     var dtS_D = $("#txtAcsUserBadgeDateStart")[0].value;
     var dtE_D = $("#txtAcsUserBadgeDateEnd")[0].value;
@@ -841,69 +936,1122 @@ function btnOnDelete() {
     });
 }
 
-function onSearchAcsUserID() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsUserID == 0 ? "" : searchTextAcsUserID,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsUserID_Reset").css("display", "inline") : $("#searchTextAcsUserID_Reset").css("display", "none");
-            searchTextAcsUserID = result;
-            pagingPageNumber = 0;
-            getNextPage();
+
+
+function getTenant(result) {
+    tenants = _vars.Tenants;
+    allAcsTenants = _vars.Tenants;
+    allAcsTenants2 = _vars.Tenants;
+}
+
+ 
+function getParentThId(imgElement) {
+    let parentTh = imgElement.closest('th'); // Trova il primo <th> ancestrale
+    if (parentTh) {
+        stickyTable.hideTooltipById(parentTh.id)
+        return parentTh.id;
+    } else {
+        console.log("Nessun <th> trovato!");
+        return null;
+    }
+}
+///////////////////////////////////////////  Section FILTER
+///////////////////////////////////////////////////////////
+
+// ENTER CONFIRM 
+document.addEventListener("keydown", function (event) {
+   
+});
+
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    // Imposta il focus sull'elemento
+    element.focus();
+
+    // Aggiunge un listener per il keydown
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
+
+
+// filter ID  => number
+function onSearchAcsUserID(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextAcsUserID_Input" 
+                    value="${searchTextAcsUserID && searchTextAcsUserID !== 0 ? searchTextAcsUserID : ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextAcsUserID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserID_Input");
+        //$("#searchTextAcsUserID_Input").focus();
+    });
+}
+
+// filter User Type  => select
+function onSearchAcsUserType(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+        <div class="div-body-dialog-bootbox">
+            <select id="searchTextAcsUserType_Select" class="form-control">
+                <option value="" ${!searchTextAcsUserType ? "selected" : ""}></option>
+                ${reduceSelectGeneral(allAcsUserType2).map(x => `
+                    <option value="${x.value}" ${searchTextAcsUserType && parseInt(searchTextAcsUserType) === x.value ? "selected" : ""}>
+                        ${x.text}
+                    </option>
+                `).join('')}
+            </select>
+        </div>
+    `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allAcsUserType2));
+                    searchTextAcsUserType = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserType_Select").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allAcsUserType2));
+                    searchTextAcsUserType = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserType_Select");
+        //$("#searchTextAcsUserType_Select").focus();
+    });
+
+
+    
+}
+
+// filter Unità terr / Tenant  => checkBox
+function onSearchAcsUserTenant(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelect(tenants).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextAcsTenant && searchTextAcsTenant.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextAcsTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();    
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number( input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextAcsTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
         }
     });
 }
 
-function onSearchAcsUserLastName() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsUserLastName,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsUserLastName_Reset").css("display", "inline") : $("#searchTextAcsUserLastName_Reset").css("display", "none");
-            searchTextAcsUserLastName = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter Lastname  => string 
+function onSearchAcsUserLastName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsUserLastName_Input" 
+                    value="${searchTextAcsUserLastName || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserLastName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserLastName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserLastName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
-    });
-}
-function onSearchAcsUserName() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsUserName,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsUserName_Reset").css("display", "inline") : $("#searchTextAcsUserName_Reset").css("display", "none");
-            searchTextAcsUserName = result;
-            pagingPageNumber = 0;
-            getNextPage();
-        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserLastName_Input");
+        //$("#searchTextAcsUserLastName_Input").focus();
     });
 }
 
-function onSearchAcsBadge() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextBadge,
-        callback: function (result) {
-            result != null ? $("#searchTextBadge_Reset").css("display", "inline") : $("#searchTextBadge_Reset").css("display", "none");
-            searchTextBadge = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter Name   => string
+function onSearchAcsUserName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsUserName_Input" value="${searchTextAcsUserName || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
-    });
-}
-function onSearchUserFiscalCode() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsUserFiscalCode,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsUserFiscalCode_Reset").css("display", "inline") : $("#searchTextAcsUserFiscalCode_Reset").css("display", "none");
-            searchTextAcsUserFiscalCode = result;
-            pagingPageNumber = 0;
-            getNextPage();
-        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserName_Input");
+        //$("#searchTextAcsUserName_Input").focus();
     });
 }
 
+// filter BirthPlace   => string 
+function onSearchAcsUserBirthPlace(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchAcsUserBirthPlace_Input" 
+                    value="${searchAcsUserBirthPlace || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserBirthPlace = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserBirthPlace_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserBirthPlace = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserBirthPlace_Input");
+        //document.getElementById("searchAcsUserBirthPlace_Input").focus();
+         
+        
+    });
+}
+
+// filter BirthDate   => date  
+function onSearchAcsUserBirthDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+            <input type="text" id="searchAcsUserBirthDate_Input"
+                value="${searchAcsUserBirthDate || ''}"  
+                 placeholder="gg/MM/yyyy"
+                class="form-control"/>
+             </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchAcsUserBirthDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserBirthDate_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchAcsUserBirthDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchAcsUserBirthDate_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchAcsUserBirthDate_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchAcsUserBirthDate_Input");
+
+        // $("#searchAcsUserBirthDate_Input").focus();
+    });
+}
+
+// filter START Rapp   => date  
+function onSearchAcsUserStartDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTxtAcsUserStartWorkDate_Input"
+                    value="${searchTxtAcsUserStartWorkDate || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserStartWorkDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTxtAcsUserStartWorkDate_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserStartWorkDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTxtAcsUserStartWorkDate_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTxtAcsUserStartWorkDate_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchTxtAcsUserStartWorkDate_Input");
+        //$("#searchTxtAcsUserStartWorkDate_Input").focus();
+    });
+}
+
+// filter END Rapp   => date  
+function onSearchAcsUserEndDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTxtAcsUserEndWorkDate_Input"
+                    value="${searchTxtAcsUserEndWorkDate || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserEndWorkDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTxtAcsUserEndWorkDate_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserEndWorkDate = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTxtAcsUserEndWorkDate_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTxtAcsUserEndWorkDate_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchTxtAcsUserEndWorkDate_Input");
+
+        // $("#searchTxtAcsUserEndWorkDate_Input").focus();
+    });
+}
+
+// filter Gender  => select
+function onSearchAcsUserGender(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <select id="searchAcsUserGender_Select" class="form-control">
+                    <option value="" ${!searchAcsUserGender ? "selected" : ""}></option>
+                    ${reduceSelectGeneral(allAcsGender2).map(x => `
+                        <option value="${x.value}" ${searchAcsUserGender && parseInt(searchAcsUserGender) === x.value ? "selected" : ""}>
+                            ${x.text}
+                        </option>
+                    `).join('')}
+                </select>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allAcsGender2));
+                    searchAcsUserGender = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserGender_Select").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allAcsGender2));
+                    searchAcsUserGender = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserGender_Select");
+
+       // $("#searchAcsUserGender_Select").focus();
+    });
+}
+
+// filter Fiscal Code  => string 
+function onSearchAcsUserFiscalCode(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsUserFiscalCode_Input" 
+                    value="${searchTextAcsUserFiscalCode || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserFiscalCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserFiscalCode_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserFiscalCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserFiscalCode_Input");
+        //$("#searchTextAcsUserFiscalCode_Input").focus();
+    });
+}
+
+// filter Comapany   => select 
+function onSearchAcsUserCompany(th, name_column) {
+    let list_select = reduceSelectCompany(allAcsCompany2);
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <select id="searchTextAcsUserCompany_Select" class="form-control">
+                    <option value="" ${!searchTextAcsUserCompany ? "selected" : ""}></option>
+                    ${list_select.map(x => `
+                        <option value="${x.value}" ${searchTextAcsUserCompany && x.value === parseInt(searchTextAcsUserCompany) ? "selected" : ""}>
+                            ${x.text}
+                        </option>
+                    `).join('')}
+                </select>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", list_select);
+                    searchTextAcsUserCompany = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserCompany_Select").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", list_select);
+                    searchTextAcsUserCompany = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserCompany_Select");
+        $("#searchTextAcsUserCompany_Select").focus();
+    });
+}
+
+// filter Matricola/Ident-Code => string
+function onSearchAcsUserIdentCode(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchAcsUserIdentCode_Input" 
+                    value="${searchAcsUserIdentCode || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserIdentCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserIdentCode_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserIdentCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserIdentCode_Input");
+       // $("#searchAcsUserIdentCode_Input").focus();
+    });
+}
+
+// filter TerrCode => string
+function onSearchAcsUserTerritorialCode(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchAcsUserTerritorialCode_Input" 
+                    value="${searchAcsUserTerrCode || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserTerrCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserTerritorialCode_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserTerrCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserTerritorialCode_Input");
+
+        //$("#searchAcsUserTerritorialCode_Input").focus();
+    });
+}
+
+// filter Opeation-Unit => string
+function onSearchAcsUserOperationUnit(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchAcsUserOperationUnit_Input" 
+                    value="${searchAcsUserOperUnit || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserOperUnit = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserOperationUnit_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserOperUnit = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserOperationUnit_Input");
+
+        //$("#searchAcsUserOperationUnit_Input").focus();
+    });
+}
+
+// filter Note => string
+function onSearchAcsUserNote(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <textarea id="searchAcsUserNote_Input" class="form-control">${searchAcsUserNote || ''}</textarea>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserNote = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserNote_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserNote = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserNote_Input");
+
+        // $("#searchAcsUserNote_Input").focus();
+    });
+}
+
+// filter Doc-Num => string
+function onSearchAcsUserDocNum(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsUserDocNum_Input" 
+                    value="${searchTextAcsUserDocNum || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserDocNum = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserDocNum_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsUserDocNum = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserDocNum_Input");
+
+        // $("#searchTextAcsUserDocNum_Input").focus();
+    });
+}
+
+// filter Email => string
+function onSearchAcsUserEmail(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="email" id="searchAcsUserEmail_Input" 
+                    value="${searchAcsUserEmail || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserEmail = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserEmail_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserEmail = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserEmail_Input");
+
+       // $("#searchAcsUserEmail_Input").focus();
+    });
+}
+
+// filter Phone => string
+function onSearchAcsUserPhone(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="tel" id="searchAcsUserPhone_Input" 
+                    value="${searchAcsUserPhone || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserPhone = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchAcsUserPhone_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchAcsUserPhone = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsUserPhone_Input");
+
+        // $("#searchAcsUserPhone_Input").focus();
+    });
+}
+
+// filter Role => select
+function onSearchUserUserRole(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+      
+            <div class="div-body-dialog-bootbox">
+                <select id="searchTextAcsUserRole_Select" class="form-control">
+                    <option value="" ${!searchTextAcsUserRole ? "selected" : ""}></option>
+                    ${reduceSelectRole(allAcsRole2).map(x => `
+                        <option value="${x.value}" ${searchTextAcsUserRole && x.value === parseInt(searchTextAcsUserRole) ? "selected" : ""}>
+                            ${x.text}
+                        </option>
+                    `).join('')}
+                </select>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: "RIMUOVI",
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectRole(allAcsRole2));
+                    searchTextAcsUserRole = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: "Svuota tutto",
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: "Applica",
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsUserRole_Select").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectRole(allAcsRole2));
+                    searchTextAcsUserRole = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsUserRole_Select");
+
+        //$("#searchTextAcsUserRole_Select").focus();
+    });
+}
+
+ 
+
+// Clear All filter
+function clearAllFilter() {
+
+     stickyTable.resetAllFilter(filterConfig,'user')
+   /*
+    // ripulire filtri variabili + togliere tooltip e selezione filtri
+    filterConfig.forEach(config => {
+
+        config.filter_value = null;
+        let thId = `user-${config.field}`;
+        let thElement = document.getElementById(thId);
+
+        if (thElement) {
+            stickyTable.managerValueFilter(null, thElement, config.type) 
+        }
+    });
+   */
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
+
+// OFF
 function onSearchUserStartWorkDate() {
     if (searchTextAcsUserStartWorkDate != null) {
         $("#searchTextAcsUserStartWorkDate_Reset").css("display", "inline");
@@ -916,7 +2064,7 @@ function onSearchUserStartWorkDate() {
     pagingPageNumber = 0;
     getNextPage();
 }
-
+// OFF
 function onSearchUserEndWorkDate() {
    
     if (searchTextAcsUserEndWorkDate != null) {
@@ -932,20 +2080,8 @@ function onSearchUserEndWorkDate() {
         
 }
 
-function onSearchUserComapany() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsUserComapany,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsUserComapany_Reset").css("display", "inline") : $("#searchTextAcsUserComapany_Reset").css("display", "none");
-            searchTextAcsUserComapany = result;
-            pagingPageNumber = 0;
-            getNextPage();
-        }
-    });
-}
-
-function onSearchUserUserRole() {
+// OLD
+function onSearchUserUserRole2() {
     bootbox.prompt({
         title: msgItemFind,
         value: searchTextAcsUserRole,
@@ -958,6 +2094,9 @@ function onSearchUserUserRole() {
     });
 }
 
+
+
+// Setta riga
 function getItem(result) {
 
     if (result.length == 0) {
@@ -970,18 +2109,36 @@ function getItem(result) {
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
 
-        $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
+
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+
+        $("#numRecTotale").text("/" + result._TotalCount);
     }
 
-    items = result;
+    items = result.List;
 
     $.each(items, function (index, value) {
         //value.AcsUserCompanyName = "";
         //value.AcsUserRoleName = "";
         if (value.AcsUserCompanyID == 0) {
             value.AcsUserCompanyName = "";
-        }
-        else {
+        }else {
             var acsUserCompany = allAcsCompany2.find(element => element.AcsCompanyID == value.AcsUserCompanyID);
 
             value.AcsUserCompanyName = acsUserCompany.AcsCompanyName;
@@ -989,22 +2146,45 @@ function getItem(result) {
         }
         if (value.AcsUserRoleID == 0) {
             value.AcsUserRoleName = "";
-        }
-        else {
+        }else {
             var acsUserRole = allAcsRole2.find(element => element.AcsRoleID == value.AcsUserRoleID);
 
             value.AcsUserRoleName = acsUserRole.AcsRoleName;
 
         }
+
+        if (value.AcsUserTenantID == 0) {
+            value.AcsUserTenantName = "";
+        }else {
+            var acsUserTenant = tenants.find(element => element.TenantID == value.AcsUserTenantID);
+            value.TenantName = acsUserTenant.TenantName;
+        }
+
+
+        if (value.GenderID == 0) {
+            value.Gender = "";
+        }else {          
+            var acsUserGender = allAcsGender2.find(element => element.Id == value.GenderID);
+            value.Gender = acsUserGender.Gender;
+        }
+
+
+        if (value.AcsUserTypeID == 0) {
+            value.AcsUserTypeName = "";
+        }else {
+            var acsUserType = allAcsUserType2.find(element => element.Id == value.AcsUserTypeID);
+            value.AcsUserTypeName = acsUserType.Name;
+        }
     });
 
-    if (typeof result[0] == "undefined")
-        updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
+
+    if (typeof result == "undefined")
+        updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
     else {
-        if (pagingPageNumber > result[0].TotalPages)
+        if (pagingPageNumber > result._TotalPages)
             pagingPageNumber--;
 
-        updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
+        updatePagingFilterTable(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
         $("[name='layout_paging']").addClass("orizontal");
     }
 
@@ -1017,40 +2197,114 @@ function setFirstItem() {
     pagingViewModel.select(0, pagingViewModel.items[0]);
     if (searchTextAcsUserID != 0) $("#searchTextAcsUserID_Reset").css("display", "inline");
 }
+
 function getNextPage() {
-    var searchusercompany = searchTextAcsUserComapany ? allAcsCompany2.find(element => element.AcsCompanyName.toLowerCase().includes(searchTextAcsUserComapany.toLowerCase())) : null;
-    var searchusercompanyId = 0;
-    if (searchusercompany) {
-        searchusercompanyId = searchusercompany.AcsCompanyID;
-    }
-    var searchuserRole = searchTextAcsUserRole ? allAcsRole2.find(element => element.AcsRoleName.toLowerCase().includes(searchTextAcsUserRole.toLowerCase())) : null;
-    var searchuserRoleId = 0;
-    if (searchuserRole) {
-        searchuserRoleId = searchuserRole.AcsRoleID;
-    }
+    // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
+    if (searchTextAcsUserID==null)
+        searchTextAcsUserID = 0
 
     pagingPageNumber++;
-    _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + safeParam(searchTextBadge) +
-        "/NULL/" + searchTextAcsUserStartWorkDate + "/" + searchTextAcsUserEndWorkDate + "/" + searchusercompanyId + "/" + searchuserRoleId + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingAcsPersonForSearch()
+
+    _api("GetObjObj", "AcsUser", "AcsUserFilterGet", obj, getItem);
+
+  //  _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + safeParam(searchTextBadge) +
+  //      "/NULL/" + searchTextAcsUserStartWorkDate + "/" + searchTextAcsUserEndWorkDate + "/" + searchusercompanyId + "/" + searchuserRoleId + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
-function getPrevPage() {
-    var searchusercompany = searchTextAcsUserComapany ? allAcsCompany2.find(element => element.AcsCompanyName.toLowerCase().includes(searchTextAcsUserComapany.toLowerCase())) : null;
-    var searchusercompanyId = 0;
+// MAPPATURA PER filtro query
+function mappingAcsPersonForSearch() {
+
+    // Mapping liste ID
+    var searchusercompany = searchTextAcsUserCompany ? allAcsCompany2.find(element => String(element.AcsCompanyID) == searchTextAcsUserCompany) : null;
+    var searchuserCompanyId = 0;
     if (searchusercompany) {
-        searchusercompanyId = searchusercompany.AcsCompanyID;
+        searchuserCompanyId = searchusercompany.AcsCompanyID;
     }
-    var searchuserRole = searchTextAcsUserRole ? allAcsRole2.find(element => element.AcsRoleName.toLowerCase().includes(searchTextAcsUserRole.toLowerCase())) : null;
+    var searchuserRole = searchTextAcsUserRole ? allAcsRole2.find(element => String(element.AcsRoleID) == searchTextAcsUserRole ) : null;
     var searchuserRoleId = 0;
     if (searchuserRole) {
         searchuserRoleId = searchuserRole.AcsRoleID;
     }
 
-    pagingPageNumber--;
-    _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + searchTextBadge +
-        "/NULL/" + searchTextAcsUserStartWorkDate + "/" + searchTextAcsUserEndWorkDate + "/" + searchusercompanyId + "/" + searchuserRoleId + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    // Array - Checkbox
+    var searchTenant = searchTextAcsTenant ? tenants
+        .filter(element => searchTextAcsTenant.includes(element.TenantID))  
+        .map(element => element.TenantID): null;
+    var searchTenantIds = [];
+    if (searchTenant) {
+        searchTenantIds = searchTenant;
+    }
+
+    // Select
+    var searchGender = searchAcsUserGender ? allAcsGender2.find(element => String(element.Id) == searchAcsUserGender) : null;
+    var searchGenderId = 0;
+    if (searchGender) {
+        searchGenderId = searchGender.Id;
+    }
+
+    // Select
+    var searchType = searchTextAcsUserType ? allAcsUserType2.find(element => String(element.Id) == searchTextAcsUserType) : null;
+    var searchTypeId = 0;
+    if (searchType) {
+        searchTypeId = searchType.Id;
+    }
+
+    // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
+    if (searchTextAcsUserID == 0)
+        searchTextAcsUserID = null;
+
+    // ORDER
+    // console.log(stickyTable.orderTableX)
+    let prop_order = order_prop = null;
+
+    if (stickyTable.orderTableX != null) {
+        prop_order = stickyTable.orderTableX.split('-');
+        order_prop = filterConfig.filter(x => x.field == prop_order[1]);
+    }
+
+    var item = {
+        AcsUserID: mapIdObj(searchTextAcsUserID),     //ok
+        AcsUserName: searchTextAcsUserName,          //ok
+        AcsUserLastName: searchTextAcsUserLastName,  //ok
+        AcsUserBirthDate: searchAcsUserBirthDate,   //  prop rimossa  //NO
+        AcsUserStartWorkDate: searchTxtAcsUserStartWorkDate,
+        AcsUserEndWorkDate: searchTxtAcsUserEndWorkDate,
+        AcsUserBirthPlace: searchAcsUserBirthPlace,     // NO
+        AcsUserFiscalCode: searchTextAcsUserFiscalCode, //ok 
+        AcsUserNote: searchAcsUserNote, // NO
+        AcsUserEmail: searchAcsUserEmail, // NO
+        AcsUserPhone: searchAcsUserPhone,  // NO
+        AcsUserTenantID: null,  //ok
+        AcsUserTenantIDs: searchTenantIds, //ok
+        AcsUserIdentCode: searchAcsUserIdentCode,  // NO
+        AcsUserDocumentNumber: searchTextAcsUserDocNum,
+        AcsUserCompanyID: mapIdObj(searchuserCompanyId),  // ok
+        AcsUserRoleID: mapIdObj(searchuserRoleId), //ok
+        AcsUserTypeID: mapIdObj(searchTypeId),//ok
+        AcsUserOperUnit: searchAcsUserOperUnit, // NO
+        GenderID: mapIdObj(searchGenderId), //ok
+        TenantCodTerr: searchAcsUserTerrCode, //ok
+        OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
+        OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
+        PageNumber: pagingPageNumber, //ok
+        PageSize: pagingPageSize  //ok
+
+    }
+    return item;
 }
 
+function mapIdObj(obj) {
+    return obj != 0 ? obj : null;
+}
+  
+function getPrevPage() {
+
+    pagingPageNumber--;
+    var obj = mappingAcsPersonForSearch()
+    _api("GetObjObj", "AcsUser", "AcsUserFilterGet", obj, getItem);
+}
+ 
 function checkCodiceFiscale(cod_Fiscale) {
     dataGetCodiceFiscale(cod_Fiscale);
     return curCheckCf;
@@ -1134,6 +2388,9 @@ function revalSum() {
 
 //RDD fix performance
 function getDataGetAcsBadge(result) {
+
+    // Remove overlay
+    $('#divKeyOverlay #overlay_badge_acsPerson').remove();
     allAcsBadge = result;
     $("#td_ddlAcsUserBadge").html('');
     $("#td_ddlAcsUserBadge").append('<select class="chosen form_acsPerson" multiple="true" style="display:none" id="ddlAcsUserBadge" data-placeholder="§§MSG/SELECT_BADGE"></select>');
@@ -1141,6 +2398,7 @@ function getDataGetAcsBadge(result) {
         $("#ddlAcsUserBadge").append('<option value="">§§MSG/NOT_BADGE</option>');
     else {
         var badgeByType = _.groupBy(result, "AcsBadgeTypeName");
+
         $.each(badgeByType, function (index, value) {
             var optGr = "";
             var optGrCurUserBadgeIDs = "";
@@ -1157,7 +2415,6 @@ function getDataGetAcsBadge(result) {
                         var b = acsBadge[abid];
                         b[strUserBadge] = curUserBadgeToSelectdID[abid];
                         curBadgeIDs.push(abid);
-
                         _api("getList", "AcsBadgeCategory", "AcsBadgeCategoryGet", "0/" + abid + "/0/0/0", getAcsBadgeCategory);
                         
                         _api("getList", "AcsAuthBadgeGroup", "AcsAuthBadgeGroupGet", "0/" + abid + "/0/0/0", getAcsAuthBadgeGroup);
@@ -1321,6 +2578,7 @@ function getDataGetAcsBadge(result) {
                     }
 
                     //Zone
+              /*
                     $("#td_ddlAcsBadgeGroup").html('');
                     $("#td_ddlAcsBadgeGroup").append('<select class="chosen form_acsPerson" multiple="true" style="display:none" id="ddlAcsBadgeGroup" data-placeholder="§§MSG/SELECT_ZONE"></select>');
                     if (allAcsGateGroup.length == 0)
@@ -1374,6 +2632,7 @@ function getDataGetAcsBadge(result) {
                             }
                         });
                     }
+              */
 
                     lockBadge(b_b.AcsBadgeTenantID, b.managedBadgeClass);
                 });
@@ -1481,7 +2740,7 @@ function BtnSendToken() {
     CreateTokenMobile();
 
 }
-function dataGetAcsBadge() {
+function dataGetAcsBadge() { // chri
     _api("getList", "AcsBadge", "AcsBadgeGet", "0/0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadge);
 }
 
@@ -1495,7 +2754,7 @@ function dataGetAcsTime() {
     curBadgeIDs = [];
     curCategoryIDs = [];
     curGroupIDs = [];
-    _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);
+    _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);  // probailw solo zone dA togliere ...
 }
 
 function getAcsUserBadgeAssigned(result) {
@@ -1557,12 +2816,12 @@ function getDataGetAcsGateGroup(result) {
 }
 
 function dataGetAcsGateGroup() {
-    _api("getList", "AcsGateGroup", "AcsGateGroupGet", "0/NULL/0/NULL/0/0", getDataGetAcsGateGroup);
+    _api("getList", "AcsGateGroup", "AcsGateGroupGet", "0/NULL/0/NULL/0/0", getDataGetAcsGateGroup);   // chri
 }
 
 function getDataGetAcsCategory(result) {
     allAcsCategory = result;
-    _api("getList", "AcsTimeCategoryGroup", "AcsTimeCategoryGroupGet", "0/0/0/0/0/0/0", getDataGetAllAcsTimeCategoryGroup);
+    _api("getList", "AcsTimeCategoryGroup", "AcsTimeCategoryGroupGet", "0/0/0/0/0/0/0", getDataGetAllAcsTimeCategoryGroup);   // chri
 }
 
 function getDataGetAllAcsTimeCategoryGroup(result) {
@@ -1594,7 +2853,7 @@ function getDataGetAllAcsTimeCategoryGroup(result) {
 }
 
 function dataGetAcsCategory() {
-    _api("GetList", "AcsCategory", "AcsCategoryGet", "0/NULL/NULL/NULL/NULL/0/0", getDataGetAcsCategory);
+    _api("GetList", "AcsCategory", "AcsCategoryGet", "0/NULL/NULL/NULL/NULL/0/0", getDataGetAcsCategory);  // chri
 }
 
 function RefreshBadgePendingUpdates() {
@@ -1643,6 +2902,7 @@ $(document).ready(function () {
     DataGetAcsCompany();
     DataGetAcsRole();
    // EnableTokenMobile = <%=this.EnableTokenMobile %>;
+    LoadPresetViewTable();
 
     $("#txtAcsUserBirthDate").datepicker({
         format: dateFormatNumericString,
@@ -1755,14 +3015,20 @@ $(document).ready(function () {
     $('#searchAcsUserEndWorkDate').click(function () {
         $('#searchAcsUserEndWorkDate').datepicker('show');
     });
+ 
+    // Inizializzazione // tab
+    stickyTable = new StickyTable('tblData', nameUniqueTable)
+    dataGetAcsUserTenant();
+    dataGetAcsUserLookup();
 
     dataGetAcsTime();
     dataGetAcsUserBadgeAssigned();
     //RDD gestione visibilità badge tenant corrente
     dataGetAcsBadgeTenant();
-    
 
+   
 
+    // Settaggio observable-List
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
 
@@ -1770,16 +3036,29 @@ $(document).ready(function () {
         setInterval(function () { RefreshBadgePendingUpdates(); }, 5000);
         // buildVmEval = "self.AcsGateGroupLocation = ko.observableArray(" + JSON.stringify(AcsGateGroupLocation) + ");";
         buildVmEval = "self.allAcsCompany = ko.observableArray(" + JSON.stringify(allAcsCompany) + "); " +
-            "self.selectedAcsCompanyID = ko.observable();" + "self.allAcsRole = ko.observableArray(" + JSON.stringify(allAcsRole) + "); " +
-            "self.selectedAcsRoleID = ko.observable();";
+            "self.selectedAcsCompanyID = ko.observable(); " +
+            "self.allAcsRole = ko.observableArray(" + JSON.stringify(allAcsRole) + "); " +
+            "self.selectedAcsRoleID = ko.observable(); " +
+            "self.allAcsTenants = ko.observableArray(" + JSON.stringify(allAcsTenants) + "); " +
+            "self.selectedAcsTenantID = ko.observable(); " +
+            "self.allAcsUserType = ko.observableArray(" + JSON.stringify(allAcsUserType) + "); " +
+            "self.selectedAcsUserTypeID = ko.observable(); " +
+            "self.allAcsGender = ko.observableArray(" + JSON.stringify(allAcsGender) + "); " +
+            "self.selectedAcsGenderID = ko.observable();";
 
         pagingPageSize = pageSize;
         getNextPage();
         setDefaultFocus();
+
+        // Attiva zona-filtro
+        initFilterPanel(filterConfig,'filterPanel');
+
     });
 
 
 });
+
+
 function uploadDealcsv() { };
 var csvdata;
 /*------ Method for read uploded csv file ------*/
@@ -1892,5 +3171,578 @@ $(document).on('click', '#btnSendCsv', function () {
 
         $('#modalCsv').modal('hide');
     }
-
 });
+
+
+// TABLE
+
+// Api lookup Tenant active - Gender-type
+function dataGetAcsUserTenant() {
+    _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
+}
+function dataGetAcsUserLookup() {
+    _api("getObj", "LookupService", "LookupServiceGet","", getLookup);
+}
+
+// Caricamento lookup Gender-type
+function getLookup(res) {
+    allAcsGender = allAcsGender2 = res.Genders;
+    allAcsUserType = allAcsUserType2 = res.AcsUserType;
+}
+
+/*  Funzioni che mappano le liste per select e checbox */
+function reduceSelect(type) {
+    console.log(type);
+
+    return tenants.map(tenant => ({
+        text: tenant.TenantName,
+        value: tenant.TenantID
+    }));
+}
+function reduceSelectRole(list) {
+    return list.map(item => ({
+        text: item.AcsRoleName,
+        value: item.AcsRoleID,
+    }));
+}
+function reduceSelectGeneral(list) {
+
+    return list.map(item => ({
+        text: item.Name,
+        value: item.Id,
+    }));
+}
+function reduceSelectCompany(list) {
+
+    return list.map(item => ({
+        text: item.AcsCompanyName,
+        value: item.AcsCompanyID,
+    }));
+}
+
+/*  Apertura filtro  */
+function openFilterTable() {
+
+    // initFilterPanel(filterConfig,'filterPanel');
+    // filterTableTrDiv.show-filter
+    const df = document.getElementById('filterTable_user');
+    df.classList.toggle('show-filter');
+  
+}
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "ID",
+        order: "AcsUserID",
+        get filter_value() { return searchTextAcsUserID; },
+        set filter_value(value) { return searchTextAcsUserID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "type",
+        label: "Tipologia Utente",
+        order: "AcsUserTypeID",
+        get filter_value() { return searchTextAcsUserType; },
+        set filter_value(value) { return searchTextAcsUserType = value; },
+        type: "select",
+        include: true,
+        get filterOptions() { return reduceSelectGeneral(allAcsUserType2); },
+        funzioneCallback: (value) => console.log(`Filtro Tipologia utente: ${value}`)
+    },
+    {
+        field: "tenant",
+        label: "Area",
+        order: "TenantName",
+        get filter_value() { return searchTextAcsTenant; },
+        set filter_value(value) { return searchTextAcsTenant = value; },
+ 
+        type: "checkbox",
+
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro Tipologia utente: ${value}`)
+    },
+    {
+        field: "lastname",
+        label: "Cognome",
+        order: "AcsUserLastName",
+        get filter_value() { return searchTextAcsUserLastName; },
+        set filter_value(value) { return searchTextAcsUserLastName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Cognome: ${value}`)
+    },
+    {
+        field: "name",
+        label: "Nome",
+        order: "AcsUserName",
+        get filter_value() { return searchTextAcsUserName; },
+        set filter_value(value) { return searchTextAcsUserName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Nome: ${value}`)
+    },
+    {
+        field: "birthPlace",
+        label: "Luogo di nascita",
+        order: "AcsUserBirthPlace",
+        get filter_value() { return searchAcsUserBirthPlace; },
+        set filter_value(value) { return searchAcsUserBirthPlace = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro luogo di nascita: ${value}`)
+    },
+    {
+        field: "birthDate",
+        label: "Data di nascita",
+        order: "AcsUserBirthDate",
+        get filter_value() { return searchAcsUserBirthDate; },
+        set filter_value(value) { return searchAcsUserBirthDate = value; },
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro luogo di nascita: ${value}`)
+    },
+    {
+        field: "startDate",
+        label: "Data inizio rapporto",
+        order: "AcsUserStartWorkDate",
+        get filter_value() { return searchTxtAcsUserStartWorkDate; },
+        set filter_value(value) { return searchTxtAcsUserStartWorkDate = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro luogo di nascita: ${value}`)
+    },
+    {
+        field: "endDate",
+        label: "Data fine rapporto",
+        order: "AcsUserEndWorkDate",
+        get filter_value() { return searchTxtAcsUserEndWorkDate; },
+        set filter_value(value) { return searchTxtAcsUserEndWorkDate = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro luogo di nascita: ${value}`)
+    },
+    {
+        field: "gender",
+        label: "Genere",
+        order: "GenderID",
+        get filter_value() { return searchAcsUserGender; },
+        set filter_value(value) { return searchAcsUserGender = value; },
+        type: "select",
+        include: true,
+        get filterOptions() { return reduceSelectGeneral(allAcsGender2); },
+        funzioneCallback: (value) => console.log(`Filtro Genere: ${value}`)
+    },
+    {
+        field: "codFIsc",
+        label: "Codice fiscale",
+        order: "AcsUserFiscalCode",
+        get filter_value() { return searchTextAcsUserFiscalCode; },
+        set filter_value(value) { return searchTextAcsUserFiscalCode = value; },
+
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro codice fiscale: ${value}`)
+    },
+   
+    {
+        field: "company",
+        label: "Azienda",
+        order: "AcsUserCompanyID",
+        get filter_value() { return searchTextAcsUserCompany; },
+        set filter_value(value) { return searchTextAcsUserCompany = value; },
+        type: "text",
+        include: true,
+        get filterOptions() { return reduceSelectCompany(allAcsCompany2); },
+
+        funzioneCallback: (value) => console.log(`Filtro Azienda: ${value}`)
+    },
+    {
+        field: "identCode",
+        label: "Matricola",
+        order: "AcsUserIdentCode",
+        get filter_value() { return searchAcsUserIdentCode; },
+        set filter_value(value) { return searchAcsUserIdentCode = value; },
+
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Azienda: ${value}`)
+    },
+    {
+        field: "terrCode",
+        label: "Codice Territoriale",
+        order: "TenantCodTerr",
+        get filter_value() { return searchAcsUserTerrCode; },
+        set filter_value(value) { return searchAcsUserTerrCode = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Badge: ${value}`)
+    },
+   
+    {
+        field: "operUnit",
+        label: "Unità operativa",
+        order: "AcsUserOperUnit",
+        get filter_value() { return searchAcsUserOperUnit; },
+        set filter_value(value) { return searchAcsUserOperUnit = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Codice territoriale: ${value}`)
+    },
+    {
+        field: "note",
+        label: "Note",
+        order: "AcsUserNote",
+        filter_value: null,
+
+        get filter_value() { return searchAcsUserNote; },
+        set filter_value(value) { return searchAcsUserNote = value; },
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Indirizzo email: ${value}`)
+    },
+    {
+        field: "docNum",
+        label: "Doc num",
+        order: "AcsUserDocumentNumber",
+        get filter_value() { return searchTextAcsUserDocNum; },
+        set filter_value(value) { return searchTextAcsUserDocNum = value; },
+
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Indirizzo email: ${value}`)
+    },
+    {
+        field: "email",
+        label: "Indirizzo email",
+        order: "AcsUserEmail",
+        get filter_value() { return searchAcsUserEmail; },
+        set filter_value(value) { return searchAcsUserEmail = value; },
+
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Indirizzo email: ${value}`)
+    },
+    {
+        field: "phone",
+        label: "Telefono",
+        order: "AcsUserPhone",
+        get filter_value() { return searchAcsUserPhone; },
+        set filter_value(value) { return searchAcsUserPhone = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Telefono: ${value}`)
+    },
+
+    {
+        field: "role",
+        label: "Ruolo",
+        order: "AcsUserRoleID",
+        get filter_value() { return searchTextAcsUserRole; },
+        set filter_value(value) { return searchTextAcsUserRole = value; },
+
+        type: "select",
+        include: true,
+        get filterOptions() { return reduceSelectRole(allAcsRole2); },
+        funzioneCallback: (value) => console.log(`Filtro Ruolo ${value}`)
+    }
+
+    
+];
+
+
+/*  Funzione di inizializzazione del filtro  */ // tab
+function initFilterPanel(config, idFilterPanel) {
+    stickyTable.initFilterPanel(config, idFilterPanel);
+}
+
+
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+    stickyTable.toggleDescAsc(event);
+    var obj = mappingAcsPersonForSearch()
+    _api("GetObjObj", "AcsUser", "AcsUserFilterGet", obj, getItem);
+}
+
+/*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */  // tab contatore
+function newGet(e) {
+
+    if (parseInt(e.target.value) > 100) {
+        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'info', closeTime: 3000 });
+       
+    }
+    LoadPresetViewTable();
+    pagingPageNumber = 0;
+    pagingPageSize = e.target.value;
+    getNextPage();
+}
+
+/*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
+function toogleColumn(e) {
+    stickyTable.toogleColumn("user-", 'filterPanel', e);   
+    //SavePresetViewTable();
+}
+
+// Load view column
+function LoadPresetViewTable() { 
+   //  console.log(9999)
+    usrCfgGet('AccessControlPerson.aspx', function (result) {
+        this.presetFilter = result;     
+    });
+}
+
+// Rendering view column  funzione aspx
+function SetPresetViewTable(elements, data) {
+    // console.log(1111111)
+
+    if (!loadPresetScheduled) {
+        loadPresetScheduled = true;
+        // Usa ko.tasks.schedule per eseguire la funzione dopo che tutti i binding sono completati.
+        ko.tasks.schedule(function () {
+            usrCfgGet('AccessControlPerson.aspx', function (result) {
+                this.presetFilter = result;
+                //console.log(222222222)
+                if (presetFilter != null) {
+                    // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
+                    var container = document.querySelector(".table-test");
+
+                    if (container) {
+                        // Nascondi il container per evitare il flickering durante l'update
+                        container.style.visibility = "hidden";
+                    }
+                    let val = presetFilter.filter(x => x.UserCfgKeyName == nameFilterDB);
+                    let hide = false;
+                    if (val != null && val.length > 0) {
+                        var userConfig = val[0].UserCfgValue;
+                        Object.keys(userConfig).forEach(key => {
+                            // Se il valore è false, aggiornare il checkbox e generare l'evento change
+                            if (!userConfig[key]) {
+                                hide = true;
+                                let checkbox = document.getElementById(key);
+                                if (checkbox) {
+                                    $("#" + key).prop("checked", false);
+                                    checkbox.dispatchEvent(new Event('change'));
+                                }
+                            }
+                        });
+                    }
+                    if (hide) {
+                        document.querySelector(".fa-eye").classList.add("hide-icon-eye");
+                    } else {
+                        document.querySelector(".fa-eye").classList.remove("hide-icon-eye");
+                    }
+
+                    // Una volta terminato l'update, ripristina la visibilità (questo genera un unico reflow)
+                    if (container) {
+                        container.style.visibility = "visible";
+                    }
+                }
+                // Resetta il flag in modo da permettere chiamate future se l'array cambia.
+                loadPresetScheduled = false;
+            });
+            loadPresetScheduled = false;
+        });
+    }      
+}
+
+// Save view column
+function SavePresetViewTable() {
+
+    const checkboxes = document.querySelectorAll('.filter-row-section-1 input[type="checkbox"]');
+    const checkboxData = {};
+
+    checkboxes.forEach(checkbox => {
+        checkboxData[checkbox.id] = checkbox.checked;
+    });
+
+    const jsonString = JSON.stringify(checkboxData);
+
+    usrCfgSetAllProps('AccessControlPerson.aspx', nameFilterDB, jsonString, function (result) {
+        console.log(result); // Stampalo per verificare il risultato
+        if (result < 0) {
+            console.error('Error on save selection.')
+        }
+    });
+}
+
+
+
+//  CIMITERO 
+    /*  
+    CIMITERO 
+    
+
+/* FUNZIONI Salvataggio e caricamento SHOW_FILTER * /
+function LoadPresetViewTable2() {
+    // per quelli disattivati li cerca e li setta false, azionando l'evento onchange di riferimento
+
+    usrCfgGet('AccessControlPerson.aspx', function (result) {
+        let val = result.filter(x => x.UserCfgKeyName == nameFilterDB);
+        let hide = false
+        if (val != null && val.length > 0) {
+            var userConfig = val[0].UserCfgValue;
+            Object.keys(userConfig).forEach(key => {
+                // Se il valore è false
+                if (!userConfig[key]) {
+                    hide = true;
+                    let checkbox = document.getElementById(key);
+                    if (checkbox) {
+                        $("#" + key).prop("checked", false);
+                        // checkbox.click()
+                        checkbox.dispatchEvent(new Event('change'));
+                    }
+                }
+            });
+        }
+        if (hide) {
+            document.querySelector(".fa-eye").classList.add("hide-icon-eye");
+        } else {
+            document.querySelector(".fa-eye").classList.remove("hide-icon-eye");
+        }
+    });
+}
+
+/*  Crea SELECT per filtro  * /
+function createSelectFilter(item) {
+    const inputElement = document.createElement('select');
+    //inputElement.style.width = '100%';
+    inputElement.required = true;
+
+    const options = typeof item.filterOptions === 'function' ? item.filterOptions() : [];
+
+    const placeholderOption = document.createElement('option');
+    placeholderOption.value = "";
+    placeholderOption.textContent = "Seleziona un'opzione ...";
+    placeholderOption.style.color = 'grey';
+    placeholderOption.selected = true;
+    inputElement.appendChild(placeholderOption);
+
+    options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.text;
+        inputElement.appendChild(option);
+    });
+    inputElement.classList.add('formInput');
+
+    return inputElement;
+}
+
+/*  Crea MULTI-SELECT/CHECKBOX per filtro  * /
+function createMultiSelectFilter(item) {
+    const inputElement = document.createElement('div');
+    const options = typeof item.filterOptions === 'function' ? item.filterOptions() : item.filterOptions;
+
+    options.forEach(opt => {
+        const checkboxOption = document.createElement('input');
+        checkboxOption.type = "checkbox";
+        checkboxOption.value = opt.value;
+        checkboxOption.classList.add('multiCheckbox');
+
+        const optionLabel = document.createElement('label');
+        optionLabel.appendChild(checkboxOption);
+        optionLabel.appendChild(document.createTextNode(opt.text));
+
+        checkboxOption.onchange = () => {
+            const selectedValues = Array.from(inputElement.querySelectorAll('input:checked'))
+                .map(cb => cb.value);
+            item.funzioneCallback(selectedValues);
+        };
+
+        inputElement.appendChild(optionLabel);
+    });
+
+    inputElement.classList.add('tenant-check');
+    inputElement.classList.add('formInput');
+
+    return inputElement;
+}
+
+/*  Crea DATE FILTER per filtro  * /
+function createDateFilter(item) {
+    const wrapper = document.createElement('div');
+    wrapper.style.display = "flex";
+    wrapper.style.gap = '5px';
+
+    const inputElement = document.createElement('input');
+    inputElement.type = "date";
+    inputElement.style.width = '80%';
+    inputElement.classList.add('formInput');
+
+    const vs_options = typeof item.filterOptions === 'function' ? item.filterOptions() :
+        typeof item.filterOptions === 'object' ? item.filterOptions : [];
+
+    const vsElement = document.createElement('select');
+    vsElement.style.width = '20%';
+    vsElement.classList.add('formInput');
+
+    vs_options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.value;
+        vsElement.appendChild(option);
+    });
+
+    vsElement.style.minWidth = '25px'
+    wrapper.appendChild(vsElement);
+    wrapper.appendChild(inputElement);
+    vsElement.classList.add('formInput');
+    inputElement.classList.add('formInput');
+
+    return wrapper;
+}
+
+/*  Crea NUMBER per filtro  * /
+function createNumberFilter(item) {
+    const wrapper = document.createElement('div');
+    wrapper.style.display = "flex";
+    wrapper.style.gap = '5px';
+
+    const inputElement = document.createElement('input');
+    inputElement.type = "number";
+    inputElement.style.width = '80%';
+    inputElement.classList.add('formInput');
+
+    const vs_options = typeof item.filterOptions === 'function' ? item.filterOptions() :
+        typeof item.filterOptions === 'object' ? item.filterOptions : [];
+
+    const vsElement = document.createElement('select');
+    vsElement.style.width = '20%';
+    vsElement.classList.add('formInput');
+
+    vs_options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.value;
+        vsElement.appendChild(option);
+    });
+    vsElement.style.minWidth = '25px'
+
+    wrapper.appendChild(vsElement);
+    wrapper.appendChild(inputElement);
+    vsElement.classList.add('formInput');
+    inputElement.classList.add('formInput');
+    return wrapper;
+}
+    */

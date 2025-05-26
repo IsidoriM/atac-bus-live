@@ -63,6 +63,7 @@
         <link href="css/knockout.contextmenu.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
         <script type="text/javascript" src="js/knockout.contextmenu.min.js?v=<%=Application["Version"].ToString()%>"></script>
         <script type="text/javascript" src="js/const.js?v=<%=Application["Version"].ToString()%>"></script>
+         <script type="text/javascript" src="js/stickyTable.js?v=<%=Application["Version"].ToString()%>"></script>
         <script type="text/javascript" src="js/koPaging.js?v=<%=Application["Version"].ToString()%>"></script>
         <script type="text/javascript" src="js/jquery.signalr-2.2.2.min.js?v=<%=Application["Version"].ToString()%>"></script>
         <script type="text/javascript" src="js/utils.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -114,7 +115,7 @@
          $.cookie("Version", "<%=Application["Version"].ToString()%>");
 
     </script>
-
+   
     <form id="form1" runat="server" style="height:100%">
 
         <asp:ScriptManager ID="ScriptManagerMain" runat="server" EnablePageMethods="true"/>
