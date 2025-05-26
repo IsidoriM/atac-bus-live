@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
 using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
@@ -71,6 +72,56 @@ namespace Landscape.DB.BLL
         {
             return ItemDAL.AcsBadgePendingUpdatesUpd(AcsBadgeID, PendingUpdates);
         }
+
+        public List<AcsBadgeFilterResultDTO> AcsBadgeFilterGet(int userId, AcsBadgeFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsBadgeFilterResultDTO> result = new List<AcsBadgeFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsBadgeFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        AcsBadgeFilterResultDTO dto = new AcsBadgeFilterResultDTO
+                        {
+                            AcsBadgeID = Util.NullNumberToZero(reader["AcsBadgeID"]),
+                            AcsBadgeCode = Util.NullStringToEmpty(reader["AcsBadgeCode"]),
+                            AcsBadgeSN = Util.NullStringToEmpty(reader["AcsBadgeSN"]),
+                            AcsBadgeTenantID = Util.NullNumberToZero(reader["AcsBadgeTenantID"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            AcsBadgeAssigned = Util.NullBooleanToFalse(reader["AcsBadgeAssigned"]),
+                            AcsUserBadgeActive = Util.NullBooleanToFalse(reader["AcsUserBadgeActive"]),
+
+                            AcsUserBadgeRevalHours = Util.NullNumberToZero(reader["AcsUserBadgeRevalHours"]),
+                            AcsUserBadgeDateStart = reader.IsDBNull(reader.GetOrdinal("AcsUserBadgeDateStart")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBadgeDateStart")).ToString("dd/MM/yyyy"),
+                            AcsUserBadgeDateEnd = reader.IsDBNull(reader.GetOrdinal("AcsUserBadgeDateEnd")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBadgeDateEnd")).ToString("dd/MM/yyyy"),
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return result;
+        }
+
 
         AcsBadge PopulateFromReader(SqlDataReader dr)
         {

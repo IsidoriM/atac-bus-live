@@ -277,6 +277,9 @@
     <Compile Include="DML\AcsAreaAccess_DML.cs" />
     <Compile Include="DML\AcsArea_DML.cs" />
     <Compile Include="DML\AcsBadgeClassification_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilter_DML.cs" />
     <Compile Include="DML\AcsCompany_DML.cs" />
     <Compile Include="DML\AcsCsvFile_DML.cs" />
     <Compile Include="DML\AcsRole_DML.cs" />

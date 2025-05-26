@@ -6,6 +6,8 @@ using CsvHelper.Configuration;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.DML.PersonFilter;
 using Landscape.Server.Models.CSVModels;
 using System;
 using System.Collections.Generic;
@@ -100,6 +102,24 @@ namespace Landscape.Server.Controllers
             StringContent parameter = core.Content<badgeCSVUpl>(acs);
             string command = core.getUrl("AcsBadge/AcsBadgeCSVUpload");
             return bridge.CallPost(command, parameter);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsBadgeFilterGet")]
+        public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilter param)
+        {
+            AcsBadgeFilterRequest request = new AcsBadgeFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsBadgeFilterRequest>(request);
+
+            string command = core.getUrl("AcsBadge/AcsBadgeFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
 
     }
