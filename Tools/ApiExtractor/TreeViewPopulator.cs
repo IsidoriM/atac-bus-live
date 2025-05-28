@@ -1,0 +1,85 @@
+﻿
+using ApiExtractor;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace ApiExtractor
+{ 
+    public static class TreeViewPopulator
+    {
+        public static void Fill(this TreeView treeView, List<DbAuthEntity> entita, ImageList imageList)
+        {
+            treeView.BeginUpdate();
+            treeView.Nodes.Clear();
+            treeView.CheckBoxes = true;
+            treeView.ImageList = imageList;
+
+            int idProgressivo = 0;
+
+            foreach (var entity in entita)
+            {
+                // Nodo principale (DbAuthEntity)
+                
+                TreeNode entityNode = new TreeNode(entity.AuthEntityName)
+                {
+                    Name = $"node_{idProgressivo++}",
+                    Tag = entity,
+                    Checked = false,
+                    ImageIndex = GetEntityIconIndex(entity.AuthEntityType),
+                    SelectedImageIndex = GetEntityIconIndex(entity.AuthEntityType)
+                };
+
+                foreach (var function in entity.Functions)
+                {
+                    TreeNode functionNode = new TreeNode(function.AuthFunctionName)
+                    {
+                        Name = $"node_{idProgressivo++}",
+                        Tag = function,
+                        Checked = false,
+                        ImageIndex = GetFunctionIconIndex(function.AuthFunctionType),
+                        SelectedImageIndex = GetFunctionIconIndex(function.AuthFunctionType)
+                    };
+
+                    entityNode.Nodes.Add(functionNode);
+                }
+
+                treeView.Nodes.Add(entityNode);
+            }
+
+            treeView.ExpandAll();
+            treeView.SelectedNode = treeView.Nodes[0];
+            treeView.SelectedNode.EnsureVisible(); // porta in alto
+
+            treeView.EndUpdate();
+        }
+
+        
+        private static int GetEntityIconIndex(EntityType type)
+        {
+            switch (type)
+            {
+                case EntityType.CONTROLLER:
+                    return 0;
+                case EntityType.WEB_PAGE:
+                    return 1;
+                default:
+                    return 0;
+            }
+        }
+
+        
+        private static int GetFunctionIconIndex(FunctionType type)
+        {
+            switch (type)
+            {
+                case FunctionType.WEB_API:
+                    return 2;
+                case FunctionType.WEB_OBJECT:
+                    return 3;
+                default:
+                    return 2;
+            }
+        }
+    }
+}
