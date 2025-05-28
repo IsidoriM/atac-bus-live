@@ -25,6 +25,7 @@ namespace ApiExtractor
         List<DbAuthEntity> controllerEntities = new List<DbAuthEntity>();
         List<DbAuthEntity> webPagesEntities = new List<DbAuthEntity>();
         List<AuthGrantTag> authGrantTags = new List<AuthGrantTag>();
+        List<DbAuthEntityFunction> entityFunctions = new List<DbAuthEntityFunction>();
         bool checksUpdating = false;
 
         public MainForm()
@@ -33,25 +34,61 @@ namespace ApiExtractor
             treeAPI.DrawMode = TreeViewDrawMode.OwnerDrawText;
             treeAPI.DrawNode += TreeAPI_DrawNode;
             treeAPI.AfterCheck += TreeAPI_AfterCheck;
+            treeAPI.MouseDown += TreeAPI_MouseDown;
 
             treeWebPages.DrawMode = TreeViewDrawMode.OwnerDrawText;
             treeWebPages.DrawNode += TreeWebPages_DrawNode;
             treeWebPages.AfterCheck += TreeWebPages_AfterCheck;
-            treeWebPages.MouseUp += TreeWebPages_MouseUp;
+            treeWebPages.MouseDown += TreeWebPages_MouseDown;
         }
 
-        private void TreeWebPages_MouseUp(object sender, MouseEventArgs e)
+        private void TreeAPI_MouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Right)
-            {
-                TreeNode node = treeWebPages.GetNodeAt(e.X, e.Y);
+            TreeNode node;
 
-                if (node != null && node.Tag is DbAuthEntity)
-                {
-                    treeWebPages.SelectedNode = node;
-                    menuWeb.Show(treeWebPages, e.Location);
-                }
-            }
+            if (e.Button != MouseButtons.Right)
+                return;
+            
+            node = treeAPI.GetNodeAt(e.X, e.Y);
+
+            if (node is null)
+                return;
+
+            if (node.Tag is DbAuthEntity)
+            {
+                treeAPI.SelectedNode = node;
+                treeAPI.Focus();
+                menuEntity.Show(treeAPI, e.Location);
+            }
+             else if (node.Tag is DbAuthFunction)
+            {
+                treeAPI.SelectedNode = node;
+                menuFunction.Show(treeAPI, e.Location);
+            }
+        }
+
+        private void TreeWebPages_MouseDown(object sender, MouseEventArgs e)
+        {
+            TreeNode node;
+
+            if (e.Button != MouseButtons.Right)
+                return;
+
+            node = treeWebPages.GetNodeAt(e.X, e.Y);
+
+            if (node is null)
+                return;
+
+            if (node.Tag is DbAuthEntity)
+            {
+                treeWebPages.SelectedNode = node;
+                menuEntity.Show(treeWebPages, e.Location);
+            }
+            else if (node.Tag is DbAuthFunction)
+            {
+                treeWebPages.SelectedNode = node;
+                menuFunction.Show(treeWebPages, e.Location);
+            }
         }
 
         private void TreeWebPages_AfterCheck(object sender, TreeViewEventArgs e)
@@ -68,7 +105,8 @@ namespace ApiExtractor
             if(checksUpdating)
                 return;
 
-            var idem = e.Node;
+            if(e.Node.Tag is DbAuthFunction)
+                UpdateFunction((DbAuthEntity)e.Node.Parent.Tag, (DbAuthFunction)e.Node.Tag, e.Node.Checked);
         }
 
         bool FunctionEnabled(int authTagID, int authFunctionID)
@@ -81,7 +119,6 @@ namespace ApiExtractor
             TreeNode node;
             var queue = new Queue<TreeNode>();
             checksUpdating = true;
-
 
             foreach (TreeNode n in treeView.Nodes)
             {
@@ -108,16 +145,20 @@ namespace ApiExtractor
 
         private void DrawNode(object sender, DrawTreeNodeEventArgs e)
         {
+            var item = e.Node.Tag;
             var tree = sender as TreeView;
-            var item = e.Node.Tag;
+            
+            Color textColor = Color.Fuchsia;
+            Color colorExists = Color.FromArgb(50,50,50);
+            Color nullColor = Color.LightGray;
+            Color colorAuthorized = Color.DarkCyan;
 
-            // Determina il colore del testo
-            Color textColor = Color.Black;
-
-            if (item is DbAuthFunction func)
-                textColor = func.AuthFunctionID > 0 ? Color.Black : Color.LightGray;
+            if(e.Node.Checked)
+                textColor = colorAuthorized;
+            else if (item is DbAuthFunction func)
+                textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
             else if (item is DbAuthEntity ent)
-                textColor = ent.AuthEntityID > 0 ? Color.Black : Color.LightGray;
+                textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
 
             // Sfondo selezionato
             if ((e.State & TreeNodeStates.Selected) != 0)
@@ -126,9 +167,10 @@ namespace ApiExtractor
                 textColor = SystemColors.HighlightText;
             }
             else
+            { 
                 e.Graphics.FillRectangle(SystemBrushes.Window, e.Bounds);
+            }
 
-            // Usa TextRenderer per disegnare correttamente il testo
             TextRenderer.DrawText(
                 e.Graphics,
                 e.Node.Text,
@@ -153,16 +195,17 @@ namespace ApiExtractor
 
         void GetDbData()
         {
-             if(db == null)
+            if(db == null)
                 db = new DB(txtDBConn.Text);
 
-             tags = db.Get<DbAuthTag>("SELECT * FROM AuthTag ORDER BY AuthTagName");
+            tags = db.Get<DbAuthTag>("SELECT * FROM AuthTag ORDER BY AuthTagName");
 
-             functions = db.Get<DbAuthFunction>(@"SELECT * FROM	AuthFunction");
+            functions = db.Get<DbAuthFunction>(@"SELECT * FROM	AuthFunction");
 
-            functions = db.Get<AuthFunctionData>(@"SELECT A.AuthFunctionID, A.AuthFunctionName, E.AuthEntityID, E.AuthEntityName
-                                                    FROM	AuthFunction A, AuthEntity E
-                                                    WHERE	E.AuthEntityID = A.AuthEntityID");
+            entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID ,
+                                                                    E.AuthEntityID, E.AuthEntityName, E.AuthEntityTypeID
+                                                            FROM	AuthFunction A, AuthEntity E
+                                                            WHERE	E.AuthEntityID = A.AuthEntityID");
 
             entities = db.Get<DbAuthEntity>("SELECT * FROM AuthEntity ORDER BY AuthEntityName");
 
@@ -213,21 +256,41 @@ namespace ApiExtractor
                 function.AuthFunctionID = functID;
             }
 
+            treeAPI.Invalidate();
+            treeWebPages.Invalidate();
             SetGrant(function, enabled);
             GetDbData();
         }
 
         void AnalizeControllers()
         {
+            string name;
             DbAuthEntity e;
             List<string> files ;
+            List<string> functStr;
+            List<string> apiStr;
+            Controller controller;
             controllers = new List<Controller>();
-
             files = txtBridgeRoot.Text.GetControllerFiles();
+
+            // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
+            foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.CONTROLLER).Select(_ => _.AuthEntityName).Distinct())
+            {
+                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName).Select(_ => _.AuthFunctionName).ToList();
+                controller = new Controller(entityName, functStr, true);
+                controllers.Add(controller);
+            }
 
             foreach (string f in files)
             {
-                controllers.Add(new Controller(Path.GetFileName(f), f.ApiList(), true));
+                name = Path.GetFileName(f);
+                apiStr = f.ApiList();
+                controller = controllers.FirstOrDefault(_ => _.Name == name);
+
+                if(controller is null)
+                    controllers.Add(new Controller(name, apiStr, true));
+                else
+                    controller.Functions.AddRange(apiStr.Where(_ => !controller.Functions.Contains(_)));
             }
 
             foreach(Controller c in controllers)
@@ -240,17 +303,31 @@ namespace ApiExtractor
 
         void AnalizeWebPages()
         {
+            string name;
             DbAuthEntity e;
-            List<string> files ;
+            WebPage page;
+            List<string> files;
+            List<string> functStr;
             webPages = new List<WebPage>();
-
+            webPagesEntities = new List<DbAuthEntity>();
             files = txtWebRoot.Text.GetAspxFiles();
-
             List<string> objList = lstWebFunctions.Items.Cast<string>().ToList();
+
+            // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
+            foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.WEB_PAGE).Select(_ => _.AuthEntityName).Distinct())
+            {
+                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName).Select(_ => _.AuthFunctionName).ToList();
+                functStr.AddRange(objList.Where(_ => !functStr.Contains(_)));
+                page = new WebPage(entityName, functStr);
+                webPages.Add(page);
+            }
 
             foreach (string f in files)
             {
-                webPages.Add(new WebPage(Path.GetFileName(f), objList));
+                name = Path.GetFileName(f);
+
+                if(webPages.Count(_ => _.Name == name) == 0)
+                    webPages.Add(new WebPage(name, objList));
             }
 
             foreach(WebPage p in webPages)
@@ -297,18 +374,35 @@ namespace ApiExtractor
 
         private void ADD_Click(object sender, EventArgs e)
         {
+            DbAuthEntity parent;
+            DbAuthFunction function;
             string functionName = Interaction.InputBox("Inserisci il nome dell'azione", "", "");
 
             if (!string.IsNullOrWhiteSpace(functionName))
             {
-                DbAuthEntity parent = (DbAuthEntity)treeWebPages.SelectedNode.Tag;
-                DbAuthFunction function = new DbAuthFunction();
+                parent = sender == treeWebPages ? (DbAuthEntity)treeWebPages.SelectedNode.Tag : (DbAuthEntity)treeAPI.SelectedNode.Tag ;
+                function = new DbAuthFunction();
                 
                 function.AuthFunctionName = functionName;
-                function.AuthFunctionTypeID = (int)FunctionType.WEB_OBJECT;
+                function.AuthFunctionTypeID = sender == treeWebPages ? (int)FunctionType.WEB_OBJECT : (int)FunctionType.WEB_API;
 
                 UpdateFunction(parent, function, false);
+
+                if(sender == treeWebPages)
+                    AnalizeWebPages();
+                else
+                    AnalizeControllers();
             }
+        }
+
+        private void toolStripRename_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripDelFunction_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
