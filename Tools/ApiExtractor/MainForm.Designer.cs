@@ -43,8 +43,6 @@
             this.lstWebFunctions = new System.Windows.Forms.ListBox();
             this.label4 = new System.Windows.Forms.Label();
             this.treeWebPages = new System.Windows.Forms.TreeView();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.menuEntity = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ADD = new System.Windows.Forms.ToolStripMenuItem();
             this.menuFunction = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -54,13 +52,15 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.menuEntity.SuspendLayout();
             this.menuFunction.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // txtBridgeRoot
@@ -75,7 +75,7 @@
             // txtReadFiles
             // 
             this.txtReadFiles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.txtReadFiles.Location = new System.Drawing.Point(264, 184);
+            this.txtReadFiles.Location = new System.Drawing.Point(264, 136);
             this.txtReadFiles.Name = "txtReadFiles";
             this.txtReadFiles.Size = new System.Drawing.Size(184, 24);
             this.txtReadFiles.TabIndex = 2;
@@ -108,7 +108,7 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.lstTag);
             this.groupBox1.Controls.Add(this.txtDBConn);
-            this.groupBox1.Location = new System.Drawing.Point(224, 0);
+            this.groupBox1.Location = new System.Drawing.Point(224, 1);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(264, 128);
             this.groupBox1.TabIndex = 11;
@@ -133,7 +133,7 @@
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.treeAPI);
             this.groupBox2.Controls.Add(this.txtBridgeRoot);
-            this.groupBox2.Location = new System.Drawing.Point(8, 216);
+            this.groupBox2.Location = new System.Drawing.Point(8, 168);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(328, 576);
             this.groupBox2.TabIndex = 12;
@@ -169,7 +169,7 @@
             this.groupBox3.Controls.Add(this.lstWebFunctions);
             this.groupBox3.Controls.Add(this.treeWebPages);
             this.groupBox3.Controls.Add(this.label4);
-            this.groupBox3.Location = new System.Drawing.Point(376, 216);
+            this.groupBox3.Location = new System.Drawing.Point(376, 168);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(328, 576);
             this.groupBox3.TabIndex = 14;
@@ -211,26 +211,6 @@
             this.treeWebPages.SelectedImageIndex = 0;
             this.treeWebPages.Size = new System.Drawing.Size(312, 424);
             this.treeWebPages.TabIndex = 4;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::ApiExtractor.Properties.Resources.turn_right_;
-            this.pictureBox2.Location = new System.Drawing.Point(408, 64);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(192, 152);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 16;
-            this.pictureBox2.TabStop = false;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ApiExtractor.Properties.Resources.turn_left_5;
-            this.pictureBox1.Location = new System.Drawing.Point(112, 64);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(192, 152);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 15;
-            this.pictureBox1.TabStop = false;
             // 
             // menuEntity
             // 
@@ -312,11 +292,31 @@
             this.label5.Text = "+";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ApiExtractor.Properties.Resources.LEFT;
+            this.pictureBox1.Location = new System.Drawing.Point(144, 72);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(104, 96);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 15;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::ApiExtractor.Properties.Resources.RIGHT;
+            this.pictureBox2.Location = new System.Drawing.Point(464, 72);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(104, 96);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 16;
+            this.pictureBox2.TabStop = false;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(711, 806);
+            this.ClientSize = new System.Drawing.Size(711, 751);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
@@ -332,10 +332,10 @@
             this.groupBox2.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.menuEntity.ResumeLayout(false);
             this.menuFunction.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }

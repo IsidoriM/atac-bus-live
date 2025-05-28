@@ -89,5 +89,11 @@
   <ItemGroup>
     <None Include="Resources\turn-right_.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LEFT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RIGHT.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
