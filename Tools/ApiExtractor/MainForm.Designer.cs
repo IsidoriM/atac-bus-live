@@ -54,6 +54,8 @@
             this.toolStripRename = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.eliminaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.rinominaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -126,6 +128,7 @@
             this.label5.TabIndex = 19;
             this.label5.Text = "+";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // lstTag
             // 
@@ -211,6 +214,7 @@
             this.label3.TabIndex = 19;
             this.label3.Text = "+";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // label2
             // 
@@ -222,6 +226,7 @@
             this.label2.TabIndex = 19;
             this.label2.Text = "+";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // lstWebFunctions
             // 
@@ -263,15 +268,17 @@
             // menuEntity
             // 
             this.menuEntity.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ADD});
+            this.ADD,
+            this.rinominaToolStripMenuItem,
+            this.eliminaToolStripMenuItem});
             this.menuEntity.Name = "menuWeb";
-            this.menuEntity.Size = new System.Drawing.Size(197, 26);
+            this.menuEntity.Size = new System.Drawing.Size(126, 70);
             // 
             // ADD
             // 
             this.ADD.Name = "ADD";
-            this.ADD.Size = new System.Drawing.Size(196, 22);
-            this.ADD.Text = "Aggiungi nuova azione";
+            this.ADD.Size = new System.Drawing.Size(180, 22);
+            this.ADD.Text = "Aggiungi";
             this.ADD.Click += new System.EventHandler(this.ADD_Click);
             // 
             // menuFunction
@@ -315,6 +322,20 @@
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 16;
             this.pictureBox2.TabStop = false;
+            // 
+            // eliminaToolStripMenuItem
+            // 
+            this.eliminaToolStripMenuItem.Name = "eliminaToolStripMenuItem";
+            this.eliminaToolStripMenuItem.Size = new System.Drawing.Size(196, 22);
+            this.eliminaToolStripMenuItem.Text = "Elimina";
+            this.eliminaToolStripMenuItem.Click += new System.EventHandler(this.eliminaToolStripMenuItem_Click);
+            // 
+            // rinominaToolStripMenuItem
+            // 
+            this.rinominaToolStripMenuItem.Name = "rinominaToolStripMenuItem";
+            this.rinominaToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.rinominaToolStripMenuItem.Text = "Rinomina";
+            this.rinominaToolStripMenuItem.Click += new System.EventHandler(this.rinominaToolStripMenuItem_Click);
             // 
             // MainForm
             // 
@@ -369,5 +390,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.ToolStripMenuItem eliminaToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem rinominaToolStripMenuItem;
     }
 }

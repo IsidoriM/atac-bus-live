@@ -43,6 +43,7 @@ namespace ApiExtractor
         List<AuthGrantTag> authGrantTags = new List<AuthGrantTag>();
         List<DbAuthEntityFunction> entityFunctions = new List<DbAuthEntityFunction>();
         bool checksUpdating = false;
+        bool mouseOnTreeAPI = false;
 
         public MainForm()
         {
@@ -231,12 +232,7 @@ namespace ApiExtractor
 
             tags = db.Get<DbAuthTag>("SELECT * FROM AuthTag ORDER BY AuthTagName");
 
-            functions = db.Get<DbAuthFunction>(@"SELECT * FROM	AuthFunction");
-
-            /*entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID ,
-                                                                    E.AuthEntityID, E.AuthEntityName, E.AuthEntityTypeID
-                                                            FROM	AuthFunction A, AuthEntity E
-                                                            WHERE	E.AuthEntityID = A.AuthEntityID");*/
+            functions = db.Get<DbAuthFunction>(@"SELECT * FROM AuthFunction");
 
             entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT E.AuthEntityID, E.AuthEntityName, E.AuthEntityTypeID,
                                                                     A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID 
@@ -250,23 +246,54 @@ namespace ApiExtractor
         int AddEntity(DbAuthEntity entity)
         {
            return db.ExecAdd($@"INSERT INTO AuthEntity (AuthEntityName, AuthEntityTypeID)
-                                   VALUES  ('{entity.AuthEntityName}', {entity.AuthEntityTypeID})");
+                            VALUES  ('{entity.AuthEntityName}', {entity.AuthEntityTypeID})");
+        }
+
+        int AddTag(DbAuthTag tag)
+        {
+           return db.ExecAdd($@"INSERT INTO AuthTag (AuthTagName) VALUES ('{tag.AuthTagName}')");
+        }
+
+        void UpdTag(DbAuthTag Tag)
+        {
+           db.Exec($@"UPDATE AuthTag SET AuthTagName = '{Tag.AuthTagName}' WHERE AuthTagID={Tag.AuthTagID}");
         }
 
         void UpdEntity(DbAuthEntity entity)
         {
-           db.Exec($@"UPDATE AuthEntity SET AuthEntityName = '{entity.AuthEntityName}' WHERE AuthEntityTypeID={entity.AuthEntityID}");
+           db.Exec($@"UPDATE AuthEntity SET AuthEntityName = '{entity.AuthEntityName}' WHERE AuthEntityID={entity.AuthEntityID}");
+        }
+
+        void RenFunction(DbAuthFunction Function)
+        {
+           db.Exec($@"UPDATE AuthFunction SET AuthFunctionName = '{Function.AuthFunctionName}' WHERE AuthFunctionID={Function.AuthFunctionID}");
         }
 
         int AddFunction(DbAuthFunction function)
         {
            return db.ExecAdd($@"INSERT INTO AuthFunction (AuthFunctionName, AuthEntityID, AuthFunctionTypeID)
-                                   VALUES  ('{function.AuthFunctionName}', {function.AuthEntityID}, {function.AuthFunctionTypeID})");
+                            VALUES  ('{function.AuthFunctionName}', {function.AuthEntityID}, {function.AuthFunctionTypeID})");
         }
 
         int DelFunction(DbAuthFunction function)
         {
            return db.ExecDel($@"DELETE FROM AuthFunction WHERE AuthFunctionID = {function.AuthFunctionID}", "AuthFunctionID");
+        }
+
+        int DelGrantEntity(DbAuthEntity entity)
+        {
+           return db.ExecDel($@"DELETE FROM AuthGrantTag WHERE AuthFunctionID IN
+                                (SELECT AuthFunctionID FROM AuthFunction WHERE AuthEntityID = {entity.AuthEntityID})", "AuthFunctionID");
+        }
+
+        int DelFunctionsEntity(DbAuthEntity entity)
+        {
+           return db.ExecDel($@"DELETE FROM AuthFunction WHERE AuthEntityID = {entity.AuthEntityID}", "AuthFunctionID");
+        }
+
+        int DelEntity(DbAuthEntity entity)
+        {
+           return db.ExecDel($@"DELETE FROM AuthEntity WHERE AuthEntityID = {entity.AuthEntityID}", "AuthEntityID");
         }
 
         int DelFunctionGrants(DbAuthFunction function)
@@ -313,6 +340,14 @@ namespace ApiExtractor
             treeWebPages.Invalidate();
         }
 
+        void RenameFunction(DbAuthFunction function)
+        {
+            RenFunction(function);
+            GetDbData();
+            treeAPI.Invalidate();
+            treeWebPages.Invalidate();
+        }
+
         void UpdateEntity(DbAuthEntity entity)
         {
             int entityID;
@@ -344,6 +379,19 @@ namespace ApiExtractor
             return ret;
         }
 
+        bool DeleteEntity(DbAuthEntity entity)
+        {
+            bool ret = false;
+            DelGrantEntity(entity);
+            DelFunctionsEntity(entity);
+            ret = DelEntity(entity) > 0;
+
+            GetDbData();
+            treeAPI.Invalidate();
+            treeWebPages.Invalidate();
+            return ret;
+        }
+
         void AnalizeControllers()
         {
             string name;
@@ -360,7 +408,7 @@ namespace ApiExtractor
             // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
             foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.CONTROLLER).Select(_ => _.AuthEntityName).Distinct())
             {
-                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName).Select(_ => _.AuthFunctionName).ToList();
+                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName && _.AuthFunctionName != null).Select(_ => _.AuthFunctionName).ToList();
                 dbController = new Controller(entityName, functStr, false);
                 dbControllers.Add(dbController);
             }
@@ -379,11 +427,15 @@ namespace ApiExtractor
                 controllers.Add(controller);
             }
 
+            var mancanti = dbControllers.Where(c1 => !controllers.Any(c2 => c2.Name == c1.Name)).ToList();
+            controllers.AddRange(mancanti);
+
             foreach(Controller c in controllers)
             {
                 controllerEntities.Add(new DbAuthEntity(c, entities, functions));
             }
 
+            controllerEntities = controllerEntities.OrderBy(_ => _.AuthEntityName).ToList();
             UpdApiTree();
         }
 
@@ -402,7 +454,7 @@ namespace ApiExtractor
             // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
             foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.WEB_PAGE).Select(_ => _.AuthEntityName).Distinct())
             {
-                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName).Select(_ => _.AuthFunctionName).ToList();
+                functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName && _.AuthFunctionName != null).Select(_ => _.AuthFunctionName).ToList();
                 functStr.AddRange(objList.Where(_ => !functStr.Contains(_)));
                 page = new WebPage(entityName, functStr);
                 webPages.Add(page);
@@ -421,6 +473,7 @@ namespace ApiExtractor
                 webPagesEntities.Add(new DbAuthEntity(p, entities, functions));
             }
 
+            webPagesEntities = webPagesEntities.OrderBy(_ => _.AuthEntityName).ToList();
             UpdWebTree();
         }
 
@@ -498,10 +551,7 @@ namespace ApiExtractor
             tree.Visible = true;
         }
 
-        private void toolStripRename_Click(object sender, EventArgs e)
-        {
-
-        }
+       
        // eliminare e poi checkkare da errore. lo elimina veramente????
         private void toolStripDelFunction_Click(object sender, EventArgs e)
         {
@@ -547,18 +597,22 @@ namespace ApiExtractor
             mouseOnTreeAPI = false;
         }
 
-        bool mouseOnTreeAPI = false;
-
         void AddEntity()
         {
             DbAuthEntity entity;
-            string functionName = Interaction.InputBox("Inserisci il nome dell'entità da aggiungere", "", "");
+            string entityName = Interaction.InputBox("Inserisci il nome dell'entità da aggiungere", "", "");
 
-            if (!string.IsNullOrWhiteSpace(functionName))
+            if (!string.IsNullOrWhiteSpace(entityName))
             {
+                if(entities.FirstOrDefault(_ => _.AuthEntityName == entityName) != null)
+                {
+                    MessageBox.Show("Esiste già un'altra entità (controller o pagina web) con lo stesso nome.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
                 entity = new DbAuthEntity();
                 
-                entity.AuthEntityName = functionName;
+                entity.AuthEntityName = entityName;
                 entity.AuthEntityTypeID = mouseOnTreeAPI ? (int)EntityType.CONTROLLER : (int)EntityType.WEB_PAGE;
 
                 UpdateEntity(entity);
@@ -570,9 +624,140 @@ namespace ApiExtractor
             }
         }
 
+        void UpdEntity()
+        {
+            DbAuthEntity entity;
+
+            if(mouseOnTreeAPI)
+                entity = (DbAuthEntity)treeAPI.SelectedNode.Tag;
+            else
+                entity = (DbAuthEntity)treeWebPages.SelectedNode.Tag;
+
+            string entityName = Interaction.InputBox("Inserisci il nuovo nome", "", entity.AuthEntityName);
+
+            if (!string.IsNullOrWhiteSpace(entityName))
+            {
+                if(entities.FirstOrDefault(_ => _.AuthEntityName == entityName) != null)
+                {
+                    MessageBox.Show("Esiste già un'altra entità (controller o pagina web) con lo stesso nome.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                entity.AuthEntityName = entityName;
+                entity.AuthEntityTypeID = mouseOnTreeAPI ? (int)EntityType.CONTROLLER : (int)EntityType.WEB_PAGE;
+
+                UpdateEntity(entity);
+
+                if(mouseOnTreeAPI)
+                    RedrawTreeAfterUpdate(treeAPI);
+                else
+                    RedrawTreeAfterUpdate(treeWebPages);
+            }
+        }
+
+        void UpdFunction()
+        {
+            DbAuthFunction entity;
+
+            if(mouseOnTreeAPI)
+                entity = (DbAuthFunction)treeAPI.SelectedNode.Tag;
+            else
+                entity = (DbAuthFunction)treeWebPages.SelectedNode.Tag;
+
+            string functionName = Interaction.InputBox("Inserisci il nuovo nome", "", entity.AuthFunctionName);
+
+            if (!string.IsNullOrWhiteSpace(functionName))
+            {
+                entity.AuthFunctionName = functionName;
+                entity.AuthFunctionTypeID = mouseOnTreeAPI ? (int)FunctionType.API : (int)FunctionType.PAGE_OBJECT;
+
+                RenameFunction(entity);
+
+                if(mouseOnTreeAPI)
+                    RedrawTreeAfterUpdate(treeAPI);
+                else
+                    RedrawTreeAfterUpdate(treeWebPages);
+            }
+        }
+
+        void DelEntity()
+        {
+            DbAuthEntity entity;
+            entity = mouseOnTreeAPI ? (DbAuthEntity)treeAPI.SelectedNode.Tag : (DbAuthEntity)treeWebPages.SelectedNode.Tag;
+
+            if(entity.AuthEntityID < 1)
+            {
+                MessageBox.Show("L'elemento non sembra essere presente nel database.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show("Con l'eliminazione dell'elemento dal database verranno rimossi anche tutti i figli e " +
+                                                  "gli eventuali autorizzativi ad esso assegnati. Continuare?", "Conferma", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            if(!DeleteEntity(entity))
+                MessageBox.Show("ERRORE: Impossibile eliminare l'elemento", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            entity.AuthEntityID = -1;
+
+            if(mouseOnTreeAPI)
+                RedrawTreeAfterUpdate(treeAPI);
+            else
+                RedrawTreeAfterUpdate(treeWebPages);
+        }
+
         private void label1_Click(object sender, EventArgs e)
         {
            AddEntity();
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+            AddEntity();
+        }
+
+        private void eliminaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DelEntity();
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+           
+        }
+
+        private void rinominaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UpdEntity();
+        }
+
+        private void toolStripRename_Click(object sender, EventArgs e)
+        {
+            UpdFunction();
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            DbAuthTag tag;
+            string tagName = Interaction.InputBox("Inserisci il nome del tag da aggiungere", "", "");
+
+            if (!string.IsNullOrWhiteSpace(tagName))
+            {
+                if(tags.FirstOrDefault(_ => _.AuthTagName == tagName) != null)
+                {
+                    MessageBox.Show("Esiste già un altro tag con lo stesso nome.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                tag = new DbAuthTag();
+                tag.AuthTagName = tagName;
+
+                AddTag(tag);
+                GetDbData();
+                lstTag.DataSource = tags;
+            }
         }
     }
 }
