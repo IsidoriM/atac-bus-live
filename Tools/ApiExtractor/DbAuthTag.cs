@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace ApiExtractor
 {
@@ -66,6 +67,23 @@ namespace ApiExtractor
         {
             Name = name;
             Functions = functions;
+        }
+    }
+
+    public class PageAction
+    {
+        public int PageActionID { get; set; }
+        public string PageActionName { get; set; }
+
+        public PageAction(int pageActionID, string pageActionName)
+        {
+            PageActionID = pageActionID;
+            PageActionName = pageActionName;
+        }
+
+        public override string ToString()
+        {
+            return PageActionName;
         }
     }
 

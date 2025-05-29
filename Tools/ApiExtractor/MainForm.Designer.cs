@@ -59,6 +59,8 @@
             this.menuTag = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripTagDel = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuWebFunctions = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -67,6 +69,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.menuTag.SuspendLayout();
+            this.menuWebFunctions.SuspendLayout();
             this.SuspendLayout();
             // 
             // txtBridgeRoot
@@ -236,18 +239,14 @@
             // lstWebFunctions
             // 
             this.lstWebFunctions.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lstWebFunctions.DisplayMember = "AuthTagName";
+            this.lstWebFunctions.DisplayMember = "pageActionName";
             this.lstWebFunctions.FormattingEnabled = true;
-            this.lstWebFunctions.Items.AddRange(new object[] {
-            "btnConfirm",
-            "btnDelete",
-            "btnNew",
-            "VIEW_LINK"});
             this.lstWebFunctions.Location = new System.Drawing.Point(8, 488);
             this.lstWebFunctions.Name = "lstWebFunctions";
             this.lstWebFunctions.Size = new System.Drawing.Size(312, 78);
             this.lstWebFunctions.TabIndex = 13;
-            this.lstWebFunctions.ValueMember = "AuthTagID";
+            this.lstWebFunctions.ValueMember = "pageActionID";
+            this.lstWebFunctions.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lstWebFunctions_MouseDown);
             // 
             // treeWebPages
             // 
@@ -353,16 +352,30 @@
             // toolStripTagDel
             // 
             this.toolStripTagDel.Name = "toolStripTagDel";
-            this.toolStripTagDel.Size = new System.Drawing.Size(180, 22);
+            this.toolStripTagDel.Size = new System.Drawing.Size(125, 22);
             this.toolStripTagDel.Text = "Elimina";
             this.toolStripTagDel.Click += new System.EventHandler(this.toolStripTagDel_Click);
             // 
             // toolStripRenTag
             // 
             this.toolStripRenTag.Name = "toolStripRenTag";
-            this.toolStripRenTag.Size = new System.Drawing.Size(180, 22);
+            this.toolStripRenTag.Size = new System.Drawing.Size(125, 22);
             this.toolStripRenTag.Text = "Rinomina";
             this.toolStripRenTag.Click += new System.EventHandler(this.toolStripRenTag_Click);
+            // 
+            // menuWebFunctions
+            // 
+            this.menuWebFunctions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripWebFunctDelete});
+            this.menuWebFunctions.Name = "menuWeb";
+            this.menuWebFunctions.Size = new System.Drawing.Size(114, 26);
+            // 
+            // toolStripWebFunctDelete
+            // 
+            this.toolStripWebFunctDelete.Name = "toolStripWebFunctDelete";
+            this.toolStripWebFunctDelete.Size = new System.Drawing.Size(180, 22);
+            this.toolStripWebFunctDelete.Text = "Elimina";
+            this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
             // 
             // MainForm
             // 
@@ -389,6 +402,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.menuTag.ResumeLayout(false);
+            this.menuWebFunctions.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -423,5 +437,7 @@
         private System.Windows.Forms.ContextMenuStrip menuTag;
         private System.Windows.Forms.ToolStripMenuItem toolStripTagDel;
         private System.Windows.Forms.ToolStripMenuItem toolStripRenTag;
+        private System.Windows.Forms.ContextMenuStrip menuWebFunctions;
+        private System.Windows.Forms.ToolStripMenuItem toolStripWebFunctDelete;
     }
 }

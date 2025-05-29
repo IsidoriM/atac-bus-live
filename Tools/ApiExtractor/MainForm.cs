@@ -14,6 +14,7 @@ using Microsoft.VisualBasic;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
 namespace ApiExtractor
 {
@@ -42,6 +43,7 @@ namespace ApiExtractor
         List<DbAuthEntity> webPagesEntities = new List<DbAuthEntity>();
         List<AuthGrantTag> authGrantTags = new List<AuthGrantTag>();
         List<DbAuthEntityFunction> entityFunctions = new List<DbAuthEntityFunction>();
+        List<PageAction> pageActions = new List<PageAction>();
         bool checksUpdating = false;
         bool mouseOnTreeAPI = false;
 
@@ -60,6 +62,13 @@ namespace ApiExtractor
 
             btnReadFiles.FlatAppearance.BorderSize = 0;
             btnReadFiles.UseVisualStyleBackColor = false;
+
+            pageActions.Add(new PageAction(1, "btnNew"));
+            pageActions.Add(new PageAction(2, "btnConfirm"));
+            pageActions.Add(new PageAction(3, "btnDelete"));
+            pageActions.Add(new PageAction(4, "VIEW_LINK"));
+
+            lstWebFunctions.DataSource = pageActions;
         }
 
 
@@ -459,7 +468,7 @@ namespace ApiExtractor
             webPages = new List<WebPage>();
             webPagesEntities = new List<DbAuthEntity>();
             files = txtWebRoot.Text.GetAspxFiles();
-            List<string> objList = lstWebFunctions.Items.Cast<string>().ToList();
+            List<string> objList = lstWebFunctions.Items.Cast<PageAction>().Select(_ => _.PageActionName).ToList();
 
             // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
             foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.WEB_PAGE).Select(_ => _.AuthEntityName).Distinct())
@@ -733,11 +742,6 @@ namespace ApiExtractor
             DelEntity();
         }
 
-        private void label3_Click(object sender, EventArgs e)
-        {
-           
-        }
-
         private void rinominaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             UpdEntity();
@@ -829,6 +833,48 @@ namespace ApiExtractor
                 lstTag.Focus();
                 menuTag.Show(lstTag, e.Location);
             }
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            PageAction item;
+            string name = Interaction.InputBox("Inserisci il nome dell'azione da aggiungere", "", "");
+
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                if(pageActions.FirstOrDefault(_ => _.PageActionName == name) != null)
+                {
+                    MessageBox.Show("Esiste già un altro elemento con lo stesso nome.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                item = new PageAction(pageActions.Max(_ => _.PageActionID) + 1, name);
+                pageActions.Add(item);
+
+                lstWebFunctions.DataSource = null;
+                lstWebFunctions.DisplayMember = "PageActionName";
+                lstWebFunctions.DataSource = pageActions;
+            }
+        }
+
+        private void toolStripWebFunctDelete_Click(object sender, EventArgs e)
+        {
+            PageAction item;
+            item = (PageAction)lstWebFunctions.SelectedItem;
+
+            pageActions.Remove(item);
+
+            lstWebFunctions.DataSource = null;
+            lstWebFunctions.DisplayMember = "PageActionName";
+            lstWebFunctions.DataSource = pageActions;
+        }
+
+        private void lstWebFunctions_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right)
+                return;
+
+            menuWebFunctions.Show(lstWebFunctions, e.Location);
         }
     }
 }
