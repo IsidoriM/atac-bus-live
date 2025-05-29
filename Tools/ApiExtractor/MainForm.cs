@@ -11,11 +11,27 @@ using System.IO;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using TreeView = System.Windows.Forms.TreeView;
 using Microsoft.VisualBasic;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
+using System.Runtime.InteropServices;
 
 namespace ApiExtractor
 {
     public partial class MainForm: Form
     {
+        [DllImport("user32.dll")]
+        static extern int GetScrollPos(IntPtr hWnd, int nBar);
+
+        [DllImport("user32.dll")]
+        static extern int SetScrollPos(IntPtr hWnd, int nBar, int nPos, bool bRedraw);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
+
+        const int SB_VERT = 1;
+        const int WM_VSCROLL = 0x0115;
+        const int SB_THUMBPOSITION = 4;
+
         DB db = null;
         List<DbAuthTag> tags;
         List<WebPage> webPages;
@@ -40,6 +56,21 @@ namespace ApiExtractor
             treeWebPages.DrawNode += TreeWebPages_DrawNode;
             treeWebPages.AfterCheck += TreeWebPages_AfterCheck;
             treeWebPages.MouseDown += TreeWebPages_MouseDown;
+
+            btnReadFiles.FlatAppearance.BorderSize = 0;
+            btnReadFiles.UseVisualStyleBackColor = false;
+        }
+
+
+        int GetTreeScrollPosition(TreeView tree)
+        {
+            return GetScrollPos(tree.Handle, SB_VERT);
+        }
+
+        void SetTreeScrollPosition(TreeView tree, int position)
+        {
+            SetScrollPos(tree.Handle, SB_VERT, position, true);
+            SendMessage(tree.Handle, WM_VSCROLL, (IntPtr)(SB_THUMBPOSITION + 0x10000 * position), IntPtr.Zero);
         }
 
         private void TreeAPI_MouseDown(object sender, MouseEventArgs e)
@@ -60,7 +91,7 @@ namespace ApiExtractor
                 treeAPI.Focus();
                 menuEntity.Show(treeAPI, e.Location);
             }
-             else if (node.Tag is DbAuthFunction)
+            else if (node.Tag is DbAuthFunction)
             {
                 treeAPI.SelectedNode = node;
                 menuFunction.Show(treeAPI, e.Location);
@@ -202,10 +233,14 @@ namespace ApiExtractor
 
             functions = db.Get<DbAuthFunction>(@"SELECT * FROM	AuthFunction");
 
-            entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID ,
+            /*entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID ,
                                                                     E.AuthEntityID, E.AuthEntityName, E.AuthEntityTypeID
                                                             FROM	AuthFunction A, AuthEntity E
-                                                            WHERE	E.AuthEntityID = A.AuthEntityID");
+                                                            WHERE	E.AuthEntityID = A.AuthEntityID");*/
+
+            entityFunctions = db.Get<DbAuthEntityFunction>(@"SELECT E.AuthEntityID, E.AuthEntityName, E.AuthEntityTypeID,
+                                                                    A.AuthFunctionID, A.AuthFunctionName, A.AuthFunctionTypeID 
+                                                            FROM	AuthEntity E LEFT JOIN AuthFunction A ON A.AuthEntityID = E.AuthEntityID");
 
             entities = db.Get<DbAuthEntity>("SELECT * FROM AuthEntity ORDER BY AuthEntityName");
 
@@ -218,10 +253,25 @@ namespace ApiExtractor
                                    VALUES  ('{entity.AuthEntityName}', {entity.AuthEntityTypeID})");
         }
 
+        void UpdEntity(DbAuthEntity entity)
+        {
+           db.Exec($@"UPDATE AuthEntity SET AuthEntityName = '{entity.AuthEntityName}' WHERE AuthEntityTypeID={entity.AuthEntityID}");
+        }
+
         int AddFunction(DbAuthFunction function)
         {
            return db.ExecAdd($@"INSERT INTO AuthFunction (AuthFunctionName, AuthEntityID, AuthFunctionTypeID)
                                    VALUES  ('{function.AuthFunctionName}', {function.AuthEntityID}, {function.AuthFunctionTypeID})");
+        }
+
+        int DelFunction(DbAuthFunction function)
+        {
+           return db.ExecDel($@"DELETE FROM AuthFunction WHERE AuthFunctionID = {function.AuthFunctionID}", "AuthFunctionID");
+        }
+
+        int DelFunctionGrants(DbAuthFunction function)
+        {
+           return db.ExecDel($@"DELETE FROM AuthGrantTag WHERE AuthFunctionID = {function.AuthFunctionID}", "AuthTagGrantID");
         }
 
         int SetGrant(DbAuthFunction function, bool enabled)
@@ -256,10 +306,42 @@ namespace ApiExtractor
                 function.AuthFunctionID = functID;
             }
 
+            SetGrant(function, enabled);
+
+            GetDbData();
             treeAPI.Invalidate();
             treeWebPages.Invalidate();
-            SetGrant(function, enabled);
+        }
+
+        void UpdateEntity(DbAuthEntity entity)
+        {
+            int entityID;
+
+            if(entity.AuthEntityID < 1)
+            {
+                entityID = AddEntity(entity);
+            }
+            else
+            {
+                entity.AuthEntityName = entity.AuthEntityName;
+                UpdEntity(entity);
+            }
+
             GetDbData();
+            treeAPI.Invalidate();
+            treeWebPages.Invalidate();
+        }
+
+        bool DeleteFunction(DbAuthFunction function)
+        {
+            bool ret = false;
+            DelFunctionGrants(function);
+            ret = DelFunction(function) > 0;
+
+            GetDbData();
+            treeAPI.Invalidate();
+            treeWebPages.Invalidate();
+            return ret;
         }
 
         void AnalizeControllers()
@@ -269,28 +351,32 @@ namespace ApiExtractor
             List<string> files ;
             List<string> functStr;
             List<string> apiStr;
-            Controller controller;
+            Controller controller, dbController;
+            List<Controller> dbControllers = new List<Controller>();
             controllers = new List<Controller>();
+            controllerEntities = new List<DbAuthEntity>();
             files = txtBridgeRoot.Text.GetControllerFiles();
 
             // aggiungo entità e funzioni presenti nel db (perché non è detto che siano presenti nel filesystem)
             foreach (var entityName in entityFunctions.Where(_ => _.AuthEntityType == EntityType.CONTROLLER).Select(_ => _.AuthEntityName).Distinct())
             {
                 functStr = entityFunctions.Where(_ => _.AuthEntityName == entityName).Select(_ => _.AuthFunctionName).ToList();
-                controller = new Controller(entityName, functStr, true);
-                controllers.Add(controller);
+                dbController = new Controller(entityName, functStr, false);
+                dbControllers.Add(dbController);
             }
 
             foreach (string f in files)
             {
                 name = Path.GetFileName(f);
                 apiStr = f.ApiList();
-                controller = controllers.FirstOrDefault(_ => _.Name == name);
+                dbController = dbControllers.FirstOrDefault(_ => _.Name == name);
 
-                if(controller is null)
-                    controllers.Add(new Controller(name, apiStr, true));
-                else
-                    controller.Functions.AddRange(apiStr.Where(_ => !controller.Functions.Contains(_)));
+                controller = new Controller(name, apiStr, true);
+
+                if(dbController != null)
+                    controller.Functions.AddRange(dbController.Functions.Where(_ => !controller.Functions.Contains(_)));
+
+                controllers.Add(controller);
             }
 
             foreach(Controller c in controllers)
@@ -340,10 +426,12 @@ namespace ApiExtractor
 
         private void txtReadFiles_Click(object sender, EventArgs e)
         {
+            Cursor.Current = Cursors.WaitCursor;
             GetDbData();
             AnalizeControllers();
             AnalizeWebPages();
             lstTag.DataSource = tags;
+            Cursor.Current = Cursors.Default;
         }
 
         void UpdApiTree()
@@ -380,29 +468,111 @@ namespace ApiExtractor
 
             if (!string.IsNullOrWhiteSpace(functionName))
             {
-                parent = sender == treeWebPages ? (DbAuthEntity)treeWebPages.SelectedNode.Tag : (DbAuthEntity)treeAPI.SelectedNode.Tag ;
+                parent = mouseOnTreeAPI ? (DbAuthEntity)treeAPI.SelectedNode.Tag : (DbAuthEntity)treeWebPages.SelectedNode.Tag ;
                 function = new DbAuthFunction();
                 
                 function.AuthFunctionName = functionName;
-                function.AuthFunctionTypeID = sender == treeWebPages ? (int)FunctionType.WEB_OBJECT : (int)FunctionType.WEB_API;
+                function.AuthFunctionTypeID = mouseOnTreeAPI ? (int)FunctionType.API : (int)FunctionType.PAGE_OBJECT;
 
                 UpdateFunction(parent, function, false);
 
-                if(sender == treeWebPages)
-                    AnalizeWebPages();
+                if(mouseOnTreeAPI)
+                    RedrawTreeAfterUpdate(treeAPI);
                 else
-                    AnalizeControllers();
+                    RedrawTreeAfterUpdate(treeWebPages);
             }
+        }
+
+        void RedrawTreeAfterUpdate(TreeView tree)
+        {
+            int scrollPos = GetTreeScrollPosition(tree);
+            tree.Visible = false;
+
+            if(tree.Name == "treeAPI")
+                AnalizeControllers();
+            else
+                AnalizeWebPages();
+
+            SetTreeScrollPosition(tree, scrollPos);
+            tree.SelectedNode = null;
+            tree.Visible = true;
         }
 
         private void toolStripRename_Click(object sender, EventArgs e)
         {
 
         }
-
+       // eliminare e poi checkkare da errore. lo elimina veramente????
         private void toolStripDelFunction_Click(object sender, EventArgs e)
         {
+            DbAuthFunction function;
+            ToolStripItem item = (ToolStripItem)sender;
+            function = mouseOnTreeAPI ? (DbAuthFunction)treeAPI.SelectedNode.Tag : (DbAuthFunction)treeWebPages.SelectedNode.Tag;
 
+            if(function.AuthEntityID < 1)
+            {
+                MessageBox.Show("ERRORE: AuthEntityID non valido", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+           else if(function.AuthFunctionID < 1)
+            {
+                MessageBox.Show("L'elemento non sembra essere presente nel database.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show("Con l'eliminazione dell'elemento dal database verranno rimossi anche tutti" +
+                                                    "gli eventuali autorizzativi ad esso assegnati. Continuare?", "Conferma", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            if(!DeleteFunction(function))
+                MessageBox.Show("ERRORE: Impossibile eliminare l'elemento", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            function.AuthFunctionID = -1;
+
+            if(mouseOnTreeAPI)
+                RedrawTreeAfterUpdate(treeAPI);
+            else
+                RedrawTreeAfterUpdate(treeWebPages);
+        }
+
+        private void treeAPI_MouseEnter(object sender, EventArgs e)
+        {
+            mouseOnTreeAPI = true;
+        }
+
+        private void treeWebPages_MouseEnter(object sender, EventArgs e)
+        {
+            mouseOnTreeAPI = false;
+        }
+
+        bool mouseOnTreeAPI = false;
+
+        void AddEntity()
+        {
+            DbAuthEntity entity;
+            string functionName = Interaction.InputBox("Inserisci il nome dell'entità da aggiungere", "", "");
+
+            if (!string.IsNullOrWhiteSpace(functionName))
+            {
+                entity = new DbAuthEntity();
+                
+                entity.AuthEntityName = functionName;
+                entity.AuthEntityTypeID = mouseOnTreeAPI ? (int)EntityType.CONTROLLER : (int)EntityType.WEB_PAGE;
+
+                UpdateEntity(entity);
+
+                if(mouseOnTreeAPI)
+                    RedrawTreeAfterUpdate(treeAPI);
+                else
+                    RedrawTreeAfterUpdate(treeWebPages);
+            }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+           AddEntity();
         }
     }
 }

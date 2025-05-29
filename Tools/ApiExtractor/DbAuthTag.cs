@@ -15,8 +15,8 @@ namespace ApiExtractor
 
     public enum FunctionType
     {
-        WEB_API = 1,
-        WEB_OBJECT  = 2
+        API = 1,
+        PAGE_OBJECT  = 2
     }
 
     public class Controller
@@ -28,6 +28,7 @@ namespace ApiExtractor
         {
             Name = name;
             Functions = functions;
+            string functAdd, functUpd; 
 
             if(addAndUpd)
             {
@@ -37,9 +38,17 @@ namespace ApiExtractor
                         f.ToUpper().ContainsAtEnd("UPDASYNC") ||
                         f.ToUpper().ContainsAtEnd("UPDASYN"))
                     {
-                        //Functions.Remove(f);
-                        Functions.Add($"{f}$ADD");
-                        Functions.Add($"{f}$UPD");
+                        if(f.Contains("$"))
+                            continue;
+
+                        functAdd = $"{f}$ADD";
+                        functUpd = $"{f}$UPD";
+
+                        if(!Functions.Contains(functAdd))
+                            Functions.Add(functAdd);
+
+                        if(!Functions.Contains(functUpd))
+                            Functions.Add(functUpd);
                     }
                 }
 
@@ -112,7 +121,7 @@ namespace ApiExtractor
                         AuthFunctionID = -1,
                         AuthFunctionName = x,
                         AuthEntityID = this.AuthEntityID,
-                        AuthFunctionTypeID = (int)FunctionType.WEB_API
+                        AuthFunctionTypeID = (int)FunctionType.API
                     });
                 }
                 else
@@ -148,7 +157,7 @@ namespace ApiExtractor
                         AuthFunctionID = -1,
                         AuthFunctionName = x,
                         AuthEntityID = this.AuthEntityID,
-                        AuthFunctionTypeID = (int)FunctionType.WEB_OBJECT
+                        AuthFunctionTypeID = (int)FunctionType.PAGE_OBJECT
                     });
                 }
                 else

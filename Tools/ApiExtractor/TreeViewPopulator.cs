@@ -3,6 +3,7 @@ using ApiExtractor;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace ApiExtractor
 { 
@@ -20,7 +21,7 @@ namespace ApiExtractor
             foreach (var entity in entita)
             {
                 // Nodo principale (DbAuthEntity)
-                
+
                 TreeNode entityNode = new TreeNode(entity.AuthEntityName)
                 {
                     Name = $"node_{idProgressivo++}",
@@ -73,9 +74,9 @@ namespace ApiExtractor
         {
             switch (type)
             {
-                case FunctionType.WEB_API:
+                case FunctionType.API:
                     return 2;
-                case FunctionType.WEB_OBJECT:
+                case FunctionType.PAGE_OBJECT:
                     return 3;
                 default:
                     return 2;
