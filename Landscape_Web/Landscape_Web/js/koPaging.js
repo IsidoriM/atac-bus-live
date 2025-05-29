@@ -131,8 +131,8 @@ function saveHiddenColumns(uniqueIdTable) {
             hiddenColumns.push(index);
         }
     });
-    console.log('SAVE : ')
-    console.log(hiddenColumns)
+  // console.log('SAVE : ')
+  //  console.log(hiddenColumns)
     h_Columns["hiddenColumns" + uniqueIdTable] = hiddenColumns;
     //localStorage.setItem("hiddenColumns" + uniqueIdTable, JSON.stringify(hiddenColumns));
 }
@@ -141,8 +141,7 @@ function restoreHiddenColumns(uniqueIdTable) {
  //   h_Columns["hiddenColumns" + uniqueIdTable] = hiddenColumns;
 
     let hiddenColumns = h_Columns["hiddenColumns" + uniqueIdTable]; //[JSON.parse(localStorage.getItem("hiddenColumns" + uniqueIdTable) || "[]")];
-    if (hiddenColumns != []) {
-        console.log('Da restored')
+    if (hiddenColumns != []) {     
         saveHiddenColumns(uniqueIdTable);
         hiddenColumns = h_Columns["hiddenColumns" + uniqueIdTable]; //JSON.parse(localStorage.getItem("hiddenColumns" + uniqueIdTable) || "[]");
     }
@@ -157,7 +156,7 @@ function restoreHiddenColumns(uniqueIdTable) {
 
     var stickyTable = new StickyTable(tg.id, uniqueIdTable);
     stickyTable.fixLeft(null)
-    console.log(hiddenColumns);
+  //  console.log(hiddenColumns);
     // Aggiorna le celle della tabella applicando le regole per colonne nascoste
     
     tg.querySelectorAll("tr").forEach(row => {
@@ -259,7 +258,7 @@ function updatePagingFilterTable(totalCount, totalPages, data, selectionChanged,
         pagingViewModel.pageIndex(pagingPageNumber - 1);
         pagingViewModel.update.valueHasMutated();
         ko.tasks.schedule(function () {
-            console.log("Aggiornamento del paging completato");
+           // console.log("Aggiornamento del paging completato");
             restoreHiddenColumns(uniqueIdTable)
 
 
