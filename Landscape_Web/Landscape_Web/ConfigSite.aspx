@@ -262,7 +262,8 @@
                          <tr>
                              <td class="formLabel">§§TBL/CITY</td>
                              <td>
-                                 <input type="text" id="ddlSiteCity" style="width: 100%" class="formInput" data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
+                                 <input type="text" id="ddlSiteCity" style="width: 100%" class="formInput" disabled="disabled" 
+                                     data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
                              </td>
                          </tr>
                          <tr>

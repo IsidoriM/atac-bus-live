@@ -35,6 +35,37 @@ select:invalid {
     align-items: baseline;
 }
 
+.bootbox-boolean-sticky {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+    .bootbox-boolean-sticky .btn.active:focus {
+        /*
+            outline-offset: -4px;
+        transition: outline-offset 0s ease-in-out;
+      */
+    }
+
+    .bootbox-boolean-sticky .btn.active {
+        outline: thin dotted !important;
+        outline: 5px auto -webkit-focus-ring-color !important;
+        outline-offset: -4px !important;
+        border: 3px solid white !important;
+    }
+    .bootbox-boolean-sticky .btn-danger.active {
+        outline: thin dotted !important;
+        outline: 5px auto -webkit-focus-ring-color !important;
+        outline-offset: -4px !important;
+        border: 7px solid #f84141 !important;
+    }
+    .bootbox-boolean-sticky .btn-success.active {
+        outline: thin dotted !important;
+        outline: 5px auto -webkit-focus-ring-color !important;
+        outline-offset: -4px !important;
+        border: 7px solid #49ad51 !important;
+    }
+
 
 .hide-icon-eye {
     content: "\f06e";
@@ -199,7 +230,7 @@ table.table-test tr.dataTableSelectedRow {
     top: 0;
     background: #2c2c2c;
     z-index: 10;
-    position: static;
+    /*  position: static; */
 }
 
 .table-test thead th {
@@ -250,14 +281,15 @@ table.table-test tr.dataTableSelectedRow {
     justify-content: space-between;
     text-transform: uppercase;
     align-items: center;
+    
     /* box-shadow: 1px 1px 6px 1px black;*/
 }
 .filter-row-section-1 {
     display: flex;
     gap: 10px;
-    /*    width: 40%; */
     white-space: nowrap;
     align-items: baseline;
+ 
 }
 .title-tenant-check {
     font-family: One;
@@ -319,6 +351,13 @@ table.table-test tr.dataTableSelectedRow {
 }
 #filterTable_site.filterTableTrDiv.show-filter {
     max-height: 100px !important; /* td-filter => : height & min-height; */
+    opacity: 1 !important;
+    height: auto;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+#filterTable_badge.filterTableTrDiv.show-filter {
+    max-height: 110px !important; /* td-filter => : height & min-height; */
     opacity: 1 !important;
     height: auto;
     margin-bottom: 20px;

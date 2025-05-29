@@ -160,7 +160,7 @@ function StickyTable(tableId, uniqueIdTable) {
 
     this.toogleColumn = function (table_target, filterPanelId, e) {
         // Avvia il timer totale per l'intera funzione
-        console.time('toogleColumn-total');
+       // console.time('toogleColumn-total');
 
         // Esegui eventuali controlli di proprietà
         this.haveHideProperty(filterPanelId);
@@ -172,17 +172,17 @@ function StickyTable(tableId, uniqueIdTable) {
         const columnCells = this.table.querySelectorAll(`.${table_target}${columnToken}`);
 
         // Avvia il timer per la parte hide/show
-        console.time('toggleColumn-hide-show');
+      //  console.time('toggleColumn-hide-show');
 
         // Nascondi o mostra la colonna in base allo stato della checkbox
         columnCells.forEach(cell => {
             cell.style.display = e.target.checked ? "" : "none";
             cell.style.position = e.target.checked ? "" : "relative";
         });
-        console.timeEnd('toggleColumn-hide-show');
+      //  console.timeEnd('toggleColumn-hide-show');
 
         // Avvia il timer per la parte che regola le celle sticky
-        console.time('toggleColumn-fixLeft');
+     //   console.time('toggleColumn-fixLeft');
 
         // Ricalcola dinamicamente le posizioni left delle celle "sticky"
        // const stickyCells = this.table.querySelectorAll(
@@ -192,13 +192,13 @@ function StickyTable(tableId, uniqueIdTable) {
         restoreHiddenColumns(this.uniqueIdTable);
 
         this.fixLeft(this.table);
-        console.timeEnd('toggleColumn-fixLeft');
+       // console.timeEnd('toggleColumn-fixLeft');
 
         // Rimuove il focus dalla checkbox
         $(e.target).blur();
 
         // Termina il timer totale
-        console.timeEnd('toogleColumn-total');
+       // console.timeEnd('toogleColumn-total');
     };
 
 
@@ -296,7 +296,7 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.fixLeft = function (table) {
-        console.time("fixLeft-optimized");
+       // console.time("fixLeft-optimized");
        // console.log(localStorage.getItem("hiddenColumns"))
         let hiddenColumns = retriveHiddenColumns(this.uniqueIdTable);
 
@@ -304,7 +304,7 @@ function StickyTable(tableId, uniqueIdTable) {
         var tbl = table || this.table;
         if (!tbl) {
             console.warn("Nessuna tabella disponibile");
-            console.timeEnd("fixLeft-optimized");
+           // console.timeEnd("fixLeft-optimized");
             return;
         }
 
@@ -340,7 +340,7 @@ function StickyTable(tableId, uniqueIdTable) {
             });
         });
 
-        console.timeEnd("fixLeft-optimized");
+        //console.timeEnd("fixLeft-optimized");
     };
 
 
@@ -440,8 +440,8 @@ function StickyTable(tableId, uniqueIdTable) {
             const label = document.createElement('label');
             label.setAttribute('for', `chk_${item.field}`);
             label.textContent = item.label;
-            label.style.minWidth = '100px';
-            label.style.maxWidth = '100px';
+            label.style.minWidth = '150px';
+            label.style.maxWidth = '150px';
 
             const column_1 = document.createElement('div');
             column_1.className = "filter-row-section-1";
@@ -575,7 +575,7 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.managerValueFilter = function (result, th, type = "string", list = []) {
-        if (result != null &&  result !='') {
+        if (result != null &&  result !== '') {
 
             result = this.setResultOfTooltip(result, type, list)
 
@@ -589,7 +589,7 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.setResultOfTooltip = function (result, type = 'string', list = []) {
-        if (result == null || result == '') {
+        if (result == null || result === '') {
             return '';
         }
         switch (type) {
@@ -607,6 +607,9 @@ function StickyTable(tableId, uniqueIdTable) {
                 const [day, month, year] = result.split("/");
                 const date_format = new Date(`${year}-${month}-${day}`);
                 result = new Date(date_format).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+                break;
+            case 'day_hour_min':
+                result = this.splitTimeFromMinutes(result);
                 break;
             default:
                 break;
@@ -628,6 +631,24 @@ function StickyTable(tableId, uniqueIdTable) {
         });
         return filterConfig;
     };
+
+    this.splitTimeFromMinutes = function (totMins) {
+        var mins = totMins % 60;
+        var hours = Math.floor(totMins / 60) % 24;
+        var days = Math.floor(totMins / (60 * 24));
+
+        mins = isNaN(mins) ? 0 : mins;
+        hours = isNaN(hours) ? 0 : hours;
+        days = isNaN(days) ? 0 : days;
+
+        var formattedDays = days.toString().padStart(2, "0");
+        var formattedHours = hours.toString().padStart(2, "0");
+        var formattedMins = mins.toString().padStart(2, "0");
+        return `${formattedDays}/${formattedHours}:${formattedMins}`;
+
+        //return { formattedDays, formattedHours, formattedMins };
+    }
+ 
 };
 
  
