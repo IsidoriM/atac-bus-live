@@ -280,6 +280,9 @@
     <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterRequest_DML.cs" />
     <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterResultDTO_DML.cs" />
     <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilter_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilter_DML.cs" />
     <Compile Include="DML\AcsCompany_DML.cs" />
     <Compile Include="DML\AcsCsvFile_DML.cs" />
     <Compile Include="DML\AcsRole_DML.cs" />

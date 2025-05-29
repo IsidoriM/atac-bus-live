@@ -94,6 +94,11 @@ namespace Landscape.DB.BLL
                             AcsBadgeTenantID = Util.NullNumberToZero(reader["AcsBadgeTenantID"]),
                             TenantName = Util.NullStringToEmpty(reader["TenantName"]),
 
+                            AcsBadgeTypeID = Util.NullNumberToZero(reader["AcsBadgeTypeID"]),
+                            AcsBadgeClassificationID = Util.NullNumberToZero(reader["AcsBadgeClassificationID"]),
+                            AcsBadgeTypeName = Util.NullStringToEmpty(reader["AcsBadgeTypeName"]),
+                            AcsBadgeClassificationName = Util.NullStringToEmpty(reader["AcsBadgeClassificationName"]),
+
                             AcsBadgeAssigned = Util.NullBooleanToFalse(reader["AcsBadgeAssigned"]),
                             AcsUserBadgeActive = Util.NullBooleanToFalse(reader["AcsUserBadgeActive"]),
 
