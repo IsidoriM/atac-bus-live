@@ -56,6 +56,9 @@
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.eliminaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.rinominaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuTag = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripTagDel = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -63,6 +66,7 @@
             this.menuFunction.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.menuTag.SuspendLayout();
             this.SuspendLayout();
             // 
             // txtBridgeRoot
@@ -141,6 +145,7 @@
             this.lstTag.TabIndex = 12;
             this.lstTag.ValueMember = "AuthTagID";
             this.lstTag.SelectedIndexChanged += new System.EventHandler(this.lstTag_SelectedIndexChanged);
+            this.lstTag.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lstTag_MouseDown);
             // 
             // groupBox2
             // 
@@ -277,7 +282,7 @@
             // ADD
             // 
             this.ADD.Name = "ADD";
-            this.ADD.Size = new System.Drawing.Size(180, 22);
+            this.ADD.Size = new System.Drawing.Size(125, 22);
             this.ADD.Text = "Aggiungi";
             this.ADD.Click += new System.EventHandler(this.ADD_Click);
             // 
@@ -326,16 +331,38 @@
             // eliminaToolStripMenuItem
             // 
             this.eliminaToolStripMenuItem.Name = "eliminaToolStripMenuItem";
-            this.eliminaToolStripMenuItem.Size = new System.Drawing.Size(196, 22);
+            this.eliminaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
             this.eliminaToolStripMenuItem.Text = "Elimina";
             this.eliminaToolStripMenuItem.Click += new System.EventHandler(this.eliminaToolStripMenuItem_Click);
             // 
             // rinominaToolStripMenuItem
             // 
             this.rinominaToolStripMenuItem.Name = "rinominaToolStripMenuItem";
-            this.rinominaToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.rinominaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
             this.rinominaToolStripMenuItem.Text = "Rinomina";
             this.rinominaToolStripMenuItem.Click += new System.EventHandler(this.rinominaToolStripMenuItem_Click);
+            // 
+            // menuTag
+            // 
+            this.menuTag.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripTagDel,
+            this.toolStripRenTag});
+            this.menuTag.Name = "menuWeb";
+            this.menuTag.Size = new System.Drawing.Size(126, 48);
+            // 
+            // toolStripTagDel
+            // 
+            this.toolStripTagDel.Name = "toolStripTagDel";
+            this.toolStripTagDel.Size = new System.Drawing.Size(180, 22);
+            this.toolStripTagDel.Text = "Elimina";
+            this.toolStripTagDel.Click += new System.EventHandler(this.toolStripTagDel_Click);
+            // 
+            // toolStripRenTag
+            // 
+            this.toolStripRenTag.Name = "toolStripRenTag";
+            this.toolStripRenTag.Size = new System.Drawing.Size(180, 22);
+            this.toolStripRenTag.Text = "Rinomina";
+            this.toolStripRenTag.Click += new System.EventHandler(this.toolStripRenTag_Click);
             // 
             // MainForm
             // 
@@ -361,6 +388,7 @@
             this.menuFunction.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            this.menuTag.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -392,5 +420,8 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ToolStripMenuItem eliminaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem rinominaToolStripMenuItem;
+        private System.Windows.Forms.ContextMenuStrip menuTag;
+        private System.Windows.Forms.ToolStripMenuItem toolStripTagDel;
+        private System.Windows.Forms.ToolStripMenuItem toolStripRenTag;
     }
 }

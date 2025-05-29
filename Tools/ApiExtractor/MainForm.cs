@@ -259,6 +259,11 @@ namespace ApiExtractor
            db.Exec($@"UPDATE AuthTag SET AuthTagName = '{Tag.AuthTagName}' WHERE AuthTagID={Tag.AuthTagID}");
         }
 
+        int DelTag(DbAuthTag Tag)
+        {
+           return db.ExecDel($@"DELETE FROM AuthTag WHERE AuthTagID = {Tag.AuthTagID}", "AuthTagID");
+        }
+
         void UpdEntity(DbAuthEntity entity)
         {
            db.Exec($@"UPDATE AuthEntity SET AuthEntityName = '{entity.AuthEntityName}' WHERE AuthEntityID={entity.AuthEntityID}");
@@ -278,6 +283,11 @@ namespace ApiExtractor
         int DelFunction(DbAuthFunction function)
         {
            return db.ExecDel($@"DELETE FROM AuthFunction WHERE AuthFunctionID = {function.AuthFunctionID}", "AuthFunctionID");
+        }
+
+        int DelTagGrant(DbAuthTag tag)
+        {
+           return db.ExecDel($@"DELETE FROM AuthGrantTag WHERE AuthTagID = {tag.AuthTagID}", "AuthTagGrantID");
         }
 
         int DelGrantEntity(DbAuthEntity entity)
@@ -757,6 +767,67 @@ namespace ApiExtractor
                 AddTag(tag);
                 GetDbData();
                 lstTag.DataSource = tags;
+            }
+        }
+
+        private void toolStripTagDel_Click(object sender, EventArgs e)
+        {
+            DbAuthTag Tag = (DbAuthTag)lstTag.SelectedItem;
+
+            if(Tag.AuthTagID < 1)
+            {
+                MessageBox.Show("L'elemento non sembra essere presente nel database.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show("Con l'eliminazione dell'elemento dal database verranno rimossi anche tutti gli eventuali " + 
+                                                "autorizzativi ad esso assegnati. Continuare?", "Conferma", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            DelTagGrant(Tag);
+
+            if(DelTag(Tag) < 1)
+                MessageBox.Show("ERRORE: Impossibile eliminare l'elemento", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            GetDbData();
+            lstTag.DataSource = tags;
+        }
+
+        private void toolStripRenTag_Click(object sender, EventArgs e)
+        {
+            string tagName;
+            DbAuthTag tag = new DbAuthTag();
+
+            tag = (DbAuthTag)lstTag.SelectedItem;
+            tagName = Interaction.InputBox("Inserisci il nuovo nome", "", tag.AuthTagName);
+
+            if (!string.IsNullOrWhiteSpace(tagName))
+            {
+                if(tags.FirstOrDefault(_ => _.AuthTagName == tagName) != null)
+                {
+                    MessageBox.Show("Esiste già un tag con lo stesso nome.", "Conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                tag.AuthTagName = tagName;
+
+                UpdTag(tag);
+                GetDbData();
+                lstTag.DataSource = tags;
+            }
+        }
+
+        private void lstTag_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right)
+                return;
+
+            if(lstTag.SelectedIndex >= 0)
+            { 
+                lstTag.Focus();
+                menuTag.Show(lstTag, e.Location);
             }
         }
     }
