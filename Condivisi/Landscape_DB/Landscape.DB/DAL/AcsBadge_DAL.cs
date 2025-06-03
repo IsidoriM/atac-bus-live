@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DML;
 using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.Utility;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -210,6 +211,12 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsBadgeSN", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AcsBadgeSN) ? (object)filter.AcsBadgeSN : DBNull.Value;
                 oComm.Parameters.Add("@AcsBadgeAssigned", SqlDbType.Bit).Value = filter.AcsBadgeAssigned != null ? (object)filter.AcsBadgeAssigned : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserBadgeActive", SqlDbType.Bit).Value = filter.AcsUserBadgeActive != null ? (object)filter.AcsUserBadgeActive : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBadgeDateStart", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBadgeDateStart)
+                       ? (object)(Util.StringToDate(filter.AcsUserBadgeDateStart) ?? (object)DBNull.Value) : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBadgeDateEnd", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBadgeDateEnd)
+                        ? (object)(Util.StringToDate(filter.AcsUserBadgeDateEnd) ?? (object)DBNull.Value) : DBNull.Value;
 
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
