@@ -95,13 +95,13 @@ var searchFilterDeafult = {
 
 };
 
-var buttonBootbox = {
+var buttonBootbox_RIMUOVI = {
     confirm: {
         label: "Applica",
         className: "btn-success"
     },
     cancel: {
-        label: "Rimuovi",
+        label: bootBox_Remove_One,
         className: "btn-danger"
     }
 };
@@ -995,7 +995,7 @@ function onSearchAcsUserID(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1006,14 +1006,14 @@ function onSearchAcsUserID(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = Number(document.getElementById("searchTextAcsUserID_Input").value);
@@ -1048,7 +1048,7 @@ function onSearchAcsUserType(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1059,14 +1059,14 @@ function onSearchAcsUserType(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserType_Select").value || null;
@@ -1105,7 +1105,7 @@ function onSearchAcsUserTenant(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValues = null;
@@ -1117,14 +1117,14 @@ function onSearchAcsUserTenant(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();    
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
@@ -1153,7 +1153,7 @@ function onSearchAcsUserLastName(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1164,14 +1164,14 @@ function onSearchAcsUserLastName(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserLastName_Input").value;
@@ -1199,7 +1199,7 @@ function onSearchAcsUserName(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1210,14 +1210,14 @@ function onSearchAcsUserName(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserName_Input").value;
@@ -1247,7 +1247,7 @@ function onSearchAcsUserBirthPlace(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1258,14 +1258,14 @@ function onSearchAcsUserBirthPlace(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserBirthPlace_Input").value;
@@ -1298,7 +1298,7 @@ function onSearchAcsUserBirthDate(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1309,14 +1309,14 @@ function onSearchAcsUserBirthDate(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserBirthDate_Input").value || null;
@@ -1362,7 +1362,7 @@ function onSearchAcsUserStartDate(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1373,14 +1373,14 @@ function onSearchAcsUserStartDate(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTxtAcsUserStartWorkDate_Input").value || null;
@@ -1425,7 +1425,7 @@ function onSearchAcsUserEndDate(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1436,14 +1436,14 @@ function onSearchAcsUserEndDate(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTxtAcsUserEndWorkDate_Input").value || null;
@@ -1493,7 +1493,7 @@ function onSearchAcsUserGender(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1504,14 +1504,14 @@ function onSearchAcsUserGender(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserGender_Select").value || null;
@@ -1542,7 +1542,7 @@ function onSearchAcsUserFiscalCode(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1553,14 +1553,14 @@ function onSearchAcsUserFiscalCode(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserFiscalCode_Input").value;
@@ -1597,7 +1597,7 @@ function onSearchAcsUserCompany(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1608,14 +1608,14 @@ function onSearchAcsUserCompany(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserCompany_Select").value || null;
@@ -1645,7 +1645,7 @@ function onSearchAcsUserIdentCode(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1656,14 +1656,14 @@ function onSearchAcsUserIdentCode(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserIdentCode_Input").value;
@@ -1693,7 +1693,7 @@ function onSearchAcsUserTerritorialCode(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1704,14 +1704,14 @@ function onSearchAcsUserTerritorialCode(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserTerritorialCode_Input").value;
@@ -1742,7 +1742,7 @@ function onSearchAcsUserOperationUnit(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1753,14 +1753,14 @@ function onSearchAcsUserOperationUnit(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserOperationUnit_Input").value;
@@ -1789,7 +1789,7 @@ function onSearchAcsUserNote(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1800,14 +1800,14 @@ function onSearchAcsUserNote(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserNote_Input").value;
@@ -1838,7 +1838,7 @@ function onSearchAcsUserDocNum(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1849,14 +1849,14 @@ function onSearchAcsUserDocNum(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserDocNum_Input").value;
@@ -1887,7 +1887,7 @@ function onSearchAcsUserEmail(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1898,14 +1898,14 @@ function onSearchAcsUserEmail(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserEmail_Input").value;
@@ -1936,7 +1936,7 @@ function onSearchAcsUserPhone(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1947,14 +1947,14 @@ function onSearchAcsUserPhone(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchAcsUserPhone_Input").value;
@@ -1991,7 +1991,7 @@ function onSearchUserUserRole(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -2002,14 +2002,14 @@ function onSearchUserUserRole(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextAcsUserRole_Select").value || null;

@@ -229,7 +229,7 @@ function onSearchSiteID(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -240,14 +240,14 @@ function onSearchSiteID(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = Number(document.getElementById("searchTextSiteID_Input").value);
@@ -275,7 +275,7 @@ function onSearchSiteName(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -286,14 +286,14 @@ function onSearchSiteName(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteName_Input").value;
@@ -321,7 +321,7 @@ function onSearchSiteEnelSAIT(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -332,14 +332,14 @@ function onSearchSiteEnelSAIT(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteEnelSaitID_Select").value;
@@ -368,7 +368,7 @@ function onSearchSiteEnelSOURCE(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -379,14 +379,14 @@ function onSearchSiteEnelSOURCE(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteEnelSourceID_Select").value;
@@ -422,7 +422,7 @@ function onSearchSiteTenant(th, name_column) {
         `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValues = null;
@@ -434,14 +434,14 @@ function onSearchSiteTenant(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerS input:checked'))
@@ -508,7 +508,7 @@ function onSearchSiteType(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -519,14 +519,14 @@ function onSearchSiteType(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteType_Select").value || null;
@@ -560,7 +560,7 @@ function onSearchSiteSubType(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -571,14 +571,14 @@ function onSearchSiteSubType(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteSubType_Select").value || null;
@@ -613,7 +613,7 @@ function onSearchSiteRegionOLD(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -624,14 +624,14 @@ function onSearchSiteRegionOLD(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteRegion_Select").value || null;
@@ -665,7 +665,7 @@ function onSearchSiteProvinceOLD(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -676,14 +676,14 @@ function onSearchSiteProvinceOLD(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteProvince_Select").value || null;
@@ -718,7 +718,7 @@ function onSearchSiteCityOLD(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -729,14 +729,14 @@ function onSearchSiteCityOLD(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteCity_Select").value || null;
@@ -775,7 +775,7 @@ function onSearchSiteRegion(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -786,14 +786,14 @@ function onSearchSiteRegion(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteRegion_Select").value || null;
@@ -902,7 +902,7 @@ function onSearchSiteProvince(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -913,14 +913,14 @@ function onSearchSiteProvince(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteProvince_Select").value || null;
@@ -1013,7 +1013,7 @@ function onSearchSiteCity(th, name_column) {
     `,
         buttons: {
             cancel: {
-                label: "RIMUOVI",
+                label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
@@ -1024,14 +1024,14 @@ function onSearchSiteCity(th, name_column) {
                 }
             },
             clear: {
-                label: "Svuota tutto",
+                label: bootBox_Remove_All,
                 className: "btn-danger",
                 callback: function () {
                     clearAllFilter();
                 }
             },
             confirm: {
-                label: "Applica",
+                label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
 
@@ -1179,7 +1179,7 @@ function attachFocusAndEnter(elementId) {
 
     // Aggiunge un listener per il keydown
     element.onkeydown = function (e) {
-        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+        if (e.key === 'Enter') { // Simula il click sul pulsante Applica 
             let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
             if (confirmButton) {
                 confirmButton.click();

@@ -14,6 +14,12 @@ var msgDataUpdateError = "§§TEXT/msgDataUpdateError";
 var msgItemDeleteConfirm = "§§TEXT/msgItemDeleteConfirm";
 var msgItemFind = "§§TEXT/msgItemFind";
 var msgItemFindColumn = "§§TEXT/msgItemFindColumn";
+
+var bootBox_Remove_One = "§§TEXT/bootboxRemoveOne";
+var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";
+var bootBox_Apply_One = "§§TEXT/bootboxApplyOne";
+
+
 var msgItemNotFound = "§§TEXT/msgItemNotFound";
 var msgSendCommandError = "§§TEXT/msgSendCommandError";
 var msgCommandFails = "§§TEXT/msgCommandFails";
