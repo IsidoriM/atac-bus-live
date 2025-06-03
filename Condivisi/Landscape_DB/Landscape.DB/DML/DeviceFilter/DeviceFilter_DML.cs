@@ -13,6 +13,7 @@ namespace Landscape.DB.DML.DeviceFilter
         public string DeviceSerialNumb { get; set; }
         public int? DeviceDeviceModelID { get; set; }
         public int? DeviceLocationID { get; set; }
+        public string DeviceLocationName { get; set; }
         public bool? DeviceOnMaintenance { get; set; }
 
         public List<int> DeviceTenantIDs { get; set; }  

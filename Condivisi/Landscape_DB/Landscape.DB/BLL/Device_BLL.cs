@@ -122,6 +122,8 @@ namespace Landscape.DB.BLL
                             DeviceSerialNumb = Util.NullStringToEmpty(reader["DeviceSerialNumb"]),
                             DeviceDeviceModelID = Util.NullNumberToZero(reader["DeviceDeviceModelID"]),
                             DeviceLocationID = Util.NullNumberToZero(reader["DeviceLocationID"]),
+                            DeviceLocationName = Util.NullStringToEmpty(reader["DeviceLocationName"]),
+
                             DeviceOnMaintenance = Util.NullBooleanToFalse(reader["DeviceOnMaintenance"]),
 
                             DeviceModelName = Util.NullStringToEmpty(reader["DeviceModelName"]),

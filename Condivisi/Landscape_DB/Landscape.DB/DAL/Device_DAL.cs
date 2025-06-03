@@ -250,6 +250,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@DeviceSerialNumb", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceSerialNumb) ? (object)filter.DeviceSerialNumb : DBNull.Value;
                 oComm.Parameters.Add("@DeviceDeviceModelID", SqlDbType.Int).Value = filter.DeviceDeviceModelID != null ? (object)filter.DeviceDeviceModelID : DBNull.Value;
                 oComm.Parameters.Add("@DeviceLocationID", SqlDbType.Int).Value = filter.DeviceLocationID != null ? (object)filter.DeviceLocationID : DBNull.Value;
+                oComm.Parameters.Add("@DeviceLocationName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceLocationName) ? (object)filter.DeviceLocationName : DBNull.Value;
                 oComm.Parameters.Add("@DeviceOnMaintenance", SqlDbType.Bit).Value = filter.DeviceOnMaintenance != null ? (object)filter.DeviceOnMaintenance : DBNull.Value;
 
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
