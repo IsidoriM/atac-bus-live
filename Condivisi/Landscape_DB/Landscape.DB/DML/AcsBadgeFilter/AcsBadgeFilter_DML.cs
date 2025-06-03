@@ -12,7 +12,10 @@ namespace Landscape.DB.DML.AcsBadgeFilter
         public string AcsBadgeCode { get; set; }
         public string AcsBadgeSN { get; set; }
         public bool? AcsUserBadgeActive { get; set; }
-        public bool? AcsBadgeAssigned { get; set; }  
+        public bool? AcsBadgeAssigned { get; set; }
+
+        public string AcsUserBadgeDateStart { get; set; }
+        public string AcsUserBadgeDateEnd { get; set; }
 
         public List<int> TenantIDs { get; set; }
 
