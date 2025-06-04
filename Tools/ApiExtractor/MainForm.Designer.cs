@@ -49,13 +49,13 @@
             this.label4 = new System.Windows.Forms.Label();
             this.menuEntity = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ADD = new System.Windows.Forms.ToolStripMenuItem();
+            this.rinominaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.eliminaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuFunction = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripDelFunction = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRename = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.eliminaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.rinominaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuTag = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripTagDel = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
@@ -285,6 +285,20 @@
             this.ADD.Text = "Aggiungi";
             this.ADD.Click += new System.EventHandler(this.ADD_Click);
             // 
+            // rinominaToolStripMenuItem
+            // 
+            this.rinominaToolStripMenuItem.Name = "rinominaToolStripMenuItem";
+            this.rinominaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
+            this.rinominaToolStripMenuItem.Text = "Rinomina";
+            this.rinominaToolStripMenuItem.Click += new System.EventHandler(this.rinominaToolStripMenuItem_Click);
+            // 
+            // eliminaToolStripMenuItem
+            // 
+            this.eliminaToolStripMenuItem.Name = "eliminaToolStripMenuItem";
+            this.eliminaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
+            this.eliminaToolStripMenuItem.Text = "Elimina";
+            this.eliminaToolStripMenuItem.Click += new System.EventHandler(this.eliminaToolStripMenuItem_Click);
+            // 
             // menuFunction
             // 
             this.menuFunction.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -327,20 +341,6 @@
             this.pictureBox2.TabIndex = 16;
             this.pictureBox2.TabStop = false;
             // 
-            // eliminaToolStripMenuItem
-            // 
-            this.eliminaToolStripMenuItem.Name = "eliminaToolStripMenuItem";
-            this.eliminaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
-            this.eliminaToolStripMenuItem.Text = "Elimina";
-            this.eliminaToolStripMenuItem.Click += new System.EventHandler(this.eliminaToolStripMenuItem_Click);
-            // 
-            // rinominaToolStripMenuItem
-            // 
-            this.rinominaToolStripMenuItem.Name = "rinominaToolStripMenuItem";
-            this.rinominaToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
-            this.rinominaToolStripMenuItem.Text = "Rinomina";
-            this.rinominaToolStripMenuItem.Click += new System.EventHandler(this.rinominaToolStripMenuItem_Click);
-            // 
             // menuTag
             // 
             this.menuTag.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -373,7 +373,7 @@
             // toolStripWebFunctDelete
             // 
             this.toolStripWebFunctDelete.Name = "toolStripWebFunctDelete";
-            this.toolStripWebFunctDelete.Size = new System.Drawing.Size(180, 22);
+            this.toolStripWebFunctDelete.Size = new System.Drawing.Size(113, 22);
             this.toolStripWebFunctDelete.Text = "Elimina";
             this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
             // 
@@ -388,6 +388,8 @@
             this.Controls.Add(this.btnReadFiles);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pictureBox2);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             this.Name = "MainForm";
             this.Text = "ApiExtractor";
             this.Load += new System.EventHandler(this.MainForm_Load);

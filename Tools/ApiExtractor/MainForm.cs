@@ -237,7 +237,16 @@ namespace ApiExtractor
         void GetDbData()
         {
             if(db == null)
+            { 
                 db = new DB(txtDBConn.Text);
+
+                if(!db.Online)
+                {
+                    db = null;
+                    MessageBox.Show($"Impossibile collegarsi al database.", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+            }
 
             tags = db.Get<DbAuthTag>("SELECT * FROM AuthTag ORDER BY AuthTagName");
 
@@ -500,6 +509,13 @@ namespace ApiExtractor
         {
             Cursor.Current = Cursors.WaitCursor;
             GetDbData();
+
+            if(db == null || !db.Online)
+            {
+                Cursor.Current = Cursors.Default;
+                return;
+            }
+
             AnalizeControllers();
             AnalizeWebPages();
             lstTag.DataSource = tags;
