@@ -134,7 +134,9 @@ namespace Landscape.DB.BLL
 
                             DeviceBrandName = Util.NullStringToEmpty(reader["DeviceBrandName"]),
                             DeviceModelImgIconID = Util.NullNumberToZero(reader["DeviceModelImgIconID"]),
+                            DeviceTypeImgIconID = Util.NullNumberToZero(reader["DeviceTypeImgIconID"]),
                             DeviceModelDeviceTypeID = Util.NullNumberToZero(reader["DeviceModelDeviceTypeID"]),
+
                             IconImgId = Util.NullNumberToZero(reader["IconImgId"]),
 
                             DeviceParentID = Util.NullNumberToZero(reader["DeviceParentID"]),
