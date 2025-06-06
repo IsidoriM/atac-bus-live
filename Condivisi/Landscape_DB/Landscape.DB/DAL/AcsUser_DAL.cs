@@ -245,7 +245,16 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = filter.AcsUserID != null ? (object)filter.AcsUserID : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserName) ? (object)filter.AcsUserName : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserLastName) ? (object)filter.AcsUserLastName : DBNull.Value;
+
                 oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = parsedBirthDate.HasValue ? (object)parsedBirthDate.Value : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBirthStartDate", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBirthStartDate)
+                       ? (object)(Util.StringToDate(filter.AcsUserBirthStartDate) ?? (object)DBNull.Value) : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBirthEndDate", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBirthEndDate)
+                        ? (object)(Util.StringToDate(filter.AcsUserBirthEndDate) ?? (object)DBNull.Value) : DBNull.Value;
+
+
                 oComm.Parameters.Add("@AcsUserBirthPlace", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserBirthPlace) ? (object)filter.AcsUserBirthPlace : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserFiscalCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserFiscalCode) ? (object)filter.AcsUserFiscalCode : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserDocumentNumber", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserDocumentNumber) ? (object)filter.AcsUserDocumentNumber : DBNull.Value;

@@ -17,6 +17,10 @@ namespace Landscape.DB.DML.AcsBadgeFilter
         public string AcsUserBadgeDateStart { get; set; }
         public string AcsUserBadgeDateEnd { get; set; }
 
+        public int? AcsUserBadgeRevalHours { get; set; }
+        public int? AcsUserBadgeRevalStartHours { get; set; }
+        public int? AcsUserBadgeRevalEndHours { get; set; }
+
         public List<int> TenantIDs { get; set; }
 
         public string OrderByField { get; set; } = "AcsBadgeCode";

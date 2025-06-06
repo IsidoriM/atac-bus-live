@@ -15,6 +15,10 @@ namespace Landscape.DB.DML
         public string AcsUserLastName { get; set; }
 
         public string AcsUserBirthDate { get; set; }
+        
+        public string AcsUserBirthStartDate { get; set; }        
+        
+        public string AcsUserBirthEndDate { get; set; }          
 
         public string AcsUserBirthPlace { get; set; }
 

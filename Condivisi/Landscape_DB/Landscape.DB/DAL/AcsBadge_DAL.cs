@@ -218,6 +218,11 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsUserBadgeDateEnd", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBadgeDateEnd)
                         ? (object)(Util.StringToDate(filter.AcsUserBadgeDateEnd) ?? (object)DBNull.Value) : DBNull.Value;
 
+                oComm.Parameters.Add("@AcsUserBadgeRevalHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalHours.HasValue ? (object)filter.AcsUserBadgeRevalHours.Value : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBadgeRevalStartHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalStartHours.HasValue ? (object)filter.AcsUserBadgeRevalStartHours.Value : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBadgeRevalEndHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalEndHours.HasValue ? (object)filter.AcsUserBadgeRevalEndHours.Value : DBNull.Value;
+
+
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
 
