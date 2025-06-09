@@ -15,6 +15,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
+using System.Windows.Forms.VisualStyles;
+
 
 namespace ApiExtractor
 {
@@ -85,15 +87,16 @@ namespace ApiExtractor
 
         private void TreeAPI_MouseDown(object sender, MouseEventArgs e)
         {
-            TreeNode node;
-
-            if (e.Button != MouseButtons.Right)
-                return;
-            
-            node = treeAPI.GetNodeAt(e.X, e.Y);
+            TreeNode node = treeAPI.GetNodeAt(e.X, e.Y);
 
             if (node is null)
                 return;
+
+            if (e.Button != MouseButtons.Right)
+            { 
+                treeAPI.SelectedNode = node;
+                return;
+            }
 
             if (node.Tag is DbAuthEntity)
             {
@@ -110,15 +113,16 @@ namespace ApiExtractor
 
         private void TreeWebPages_MouseDown(object sender, MouseEventArgs e)
         {
-            TreeNode node;
-
-            if (e.Button != MouseButtons.Right)
-                return;
-
-            node = treeWebPages.GetNodeAt(e.X, e.Y);
+            TreeNode node = treeWebPages.GetNodeAt(e.X, e.Y);
 
             if (node is null)
                 return;
+
+            if (e.Button != MouseButtons.Right)
+            { 
+                treeWebPages.SelectedNode = node;
+                return;
+            }
 
             if (node.Tag is DbAuthEntity)
             {
@@ -184,45 +188,350 @@ namespace ApiExtractor
             checksUpdating = false;
         }
 
+
+        
+
         private void DrawNode(object sender, DrawTreeNodeEventArgs e)
         {
+            var tree = sender as TreeView;
+            tree.FullRowSelect = true;
+    
             var item = e.Node.Tag;
-            var tree = sender as TreeView;
-            
+            bool isSelected = (e.State & TreeNodeStates.Selected) != 0;
+            bool isFocused = tree.Focused;
+
+            // Area completa della riga
+            Rectangle fullRowRect = new Rectangle(
+                0, 
+                e.Bounds.Y, 
+                tree.ClientSize.Width, 
+                e.Bounds.Height
+            );
+
+            // Disegna lo sfondo
+            if (isSelected)
+            {
+                Color bgColor = isFocused ? SystemColors.Highlight : SystemColors.Control;
+                using (Brush bgBrush = new SolidBrush(bgColor))
+                {
+                    e.Graphics.FillRectangle(bgBrush, fullRowRect);
+                }
+            }
+            else
+            {
+                using (Brush bgBrush = new SolidBrush(tree.BackColor))
+                {
+                    e.Graphics.FillRectangle(bgBrush, fullRowRect);
+                }
+            }
+
+            // Determina il colore del testo
             Color textColor = Color.Fuchsia;
-            Color colorExists = Color.FromArgb(50,50,50);
+            Color colorExists = Color.FromArgb(50, 50, 50);
             Color nullColor = Color.LightGray;
             Color colorAuthorized = Color.DarkCyan;
 
-            if(e.Node.Checked)
+            if (e.Node.Checked)
                 textColor = colorAuthorized;
-            else if (item is DbAuthFunction func)
-                textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
-            else if (item is DbAuthEntity ent)
-                textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
+            else if (item is DbAuthFunction func)
+                textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
+            else if (item is DbAuthEntity ent)
+                textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
 
-            // Sfondo selezionato
-            if ((e.State & TreeNodeStates.Selected) != 0)
-            { 
-                e.Graphics.FillRectangle(SystemBrushes.Highlight, e.Bounds);
-                textColor = SystemColors.HighlightText;
-            }
-            else
-            { 
-                e.Graphics.FillRectangle(SystemBrushes.Window, e.Bounds);
+            if (isSelected)
+            {
+                textColor = isFocused ? SystemColors.HighlightText : SystemColors.ControlText;
             }
 
-            TextRenderer.DrawText(
-                e.Graphics,
-                e.Node.Text,
-                tree.Font,
-                e.Bounds,
-                textColor,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left
-            );
+            int xOffset = e.Bounds.X;
 
-            e.DrawDefault = false;
+            // 1. DISEGNA IL SEGNO DI ESPANSIONE NATIVO
+            int expanderOffset = 0;
+            if (e.Node.Nodes.Count > 0)
+            {
+                // Calcola la posizione corretta per il segno di espansione
+                int expanderSize = 9;
+                int expanderY = e.Bounds.Y + (e.Bounds.Height - expanderSize) / 2;
+                Rectangle expanderRect = new Rectangle(xOffset, expanderY, expanderSize, expanderSize);
+        
+                // Usa il renderer nativo di Windows
+                if (Application.RenderWithVisualStyles)
+                {
+                    VisualStyleRenderer renderer = new VisualStyleRenderer(
+                        e.Node.IsExpanded ? 
+                            VisualStyleElement.TreeView.Glyph.Opened : 
+                            VisualStyleElement.TreeView.Glyph.Closed);
+            
+                    renderer.DrawBackground(e.Graphics, expanderRect);
+                }
+                else
+                {
+                    // Fallback per quando gli stili visivi non sono abilitati
+                   // ControlPaint.DrawPlusMinus(e.Graphics, expanderRect, !e.Node.IsExpanded, ButtonState.Normal);
+                }
+        
+                expanderOffset = expanderSize + 4; // Spaziatura dopo il segno
+            }
+            xOffset += expanderOffset;
+
+            // 2. DISEGNA L'IMMAGINE DEL NODO
+            int imageOffset = 0;
+            if (tree.ImageList != null)
+            {
+                int imageIndex = e.Node.ImageIndex;
+                string imageKey = e.Node.ImageKey;
+        
+                Image nodeImage = null;
+        
+                if (!string.IsNullOrEmpty(imageKey))
+                    nodeImage = tree.ImageList.Images[imageKey];
+                else if (imageIndex >= 0 && imageIndex < tree.ImageList.Images.Count)
+                    nodeImage = tree.ImageList.Images[imageIndex];
+        
+                if (nodeImage != null)
+                {
+                    int imageY = e.Bounds.Y + (e.Bounds.Height - nodeImage.Height) / 2;
+                    e.Graphics.DrawImage(nodeImage, xOffset, imageY);
+                    imageOffset = nodeImage.Width + 4; // Spaziatura dopo l'immagine
+                }
+            }
+            xOffset += imageOffset;
+
+            // 3. DISEGNA LA CHECKBOX (solo per nodi figli)
+            if (e.Node.Level > 0)
+            {
+                int checkboxWidth = 16;
+                int checkboxHeight = 16;
+                Point checkboxLocation = new Point(
+                    xOffset, 
+                    e.Bounds.Y + (e.Bounds.Height - checkboxHeight) / 2
+                );
+        
+                CheckBoxState state = e.Node.Checked 
+                    ? CheckBoxState.CheckedNormal 
+                    : CheckBoxState.UncheckedNormal;
+            
+                CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
+                xOffset += checkboxWidth + 4; // Spaziatura dopo la checkbox
+            }
+
+            // 4. DISEGNA IL TESTO
+            Rectangle textRect = new Rectangle(
+                xOffset,
+                e.Bounds.Y,
+                tree.ClientSize.Width - xOffset,
+                e.Bounds.Height
+            );
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                e.Node.Text,
+                tree.Font,
+                textRect,
+                textColor,
+                TextFormatFlags.Left | 
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.NoPrefix
+            );
+
+            e.DrawDefault = false;
         }
+
+        // Gestore per l'evento MouseDown
+        private void treeView1_MouseDown(object sender, MouseEventArgs e)
+        {
+            TreeView tree = (TreeView)sender;
+    
+            // Ottieni il nodo cliccato
+            TreeNode clickedNode = tree.GetNodeAt(e.Location);
+    
+            if (clickedNode != null && clickedNode.Nodes.Count > 0)
+            {
+                // Calcola l'area del segno di espansione
+                int expanderSize = 9;
+                int expanderX = clickedNode.Bounds.Left - tree.Indent;
+                int expanderY = clickedNode.Bounds.Top + (clickedNode.Bounds.Height - expanderSize) / 2;
+                Rectangle expanderRect = new Rectangle(expanderX, expanderY, expanderSize, expanderSize);
+        
+                // Controlla se il click è avvenuto sul segno di espansione
+                if (expanderRect.Contains(e.Location))
+                {
+                    clickedNode.Toggle();
+                    tree.Invalidate();
+                }
+            }
+        }
+
+        //versione senza il +
+        //private void DrawNode(object sender, DrawTreeNodeEventArgs e)
+        //{
+        //    var tree = sender as TreeView;
+        //    tree.FullRowSelect = true;
+    
+        //    var item = e.Node.Tag;
+        //    bool isSelected = (e.State & TreeNodeStates.Selected) != 0;
+
+        //    // Area completa della riga
+        //    Rectangle fullRowRect = new Rectangle(
+        //        0, 
+        //        e.Bounds.Y, 
+        //        tree.ClientSize.Width, 
+        //        e.Bounds.Height
+        //    );
+
+        //    // Disegna lo sfondo
+        //    if (isSelected)
+        //    {
+        //        Color bgColor = tree.Focused ? SystemColors.Highlight : SystemColors.Control;
+        //        using (Brush bgBrush = new SolidBrush(bgColor))
+        //        {
+        //            e.Graphics.FillRectangle(bgBrush, fullRowRect);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        using (Brush bgBrush = new SolidBrush(tree.BackColor))
+        //        {
+        //            e.Graphics.FillRectangle(bgBrush, fullRowRect);
+        //        }
+        //    }
+
+        //    // Determina il colore del testo
+        //    Color textColor = Color.Fuchsia;
+        //    Color colorExists = Color.FromArgb(50, 50, 50);
+        //    Color nullColor = Color.LightGray;
+        //    Color colorAuthorized = Color.DarkCyan;
+
+        //    if (e.Node.Checked)
+        //        textColor = colorAuthorized;
+        //    else if (item is DbAuthFunction func)
+        //        textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
+        //    else if (item is DbAuthEntity ent)
+        //        textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
+
+        //    if (isSelected)
+        //    {
+        //        textColor = tree.Focused ? SystemColors.HighlightText : SystemColors.ControlText;
+        //    }
+
+        //    int xOffset = e.Bounds.X;
+
+        //    // 1. DISEGNA L'IMMAGINE DEL NODO
+        //    int imageOffset = 0;
+        //    if (tree.ImageList != null)
+        //    {
+        //        int imageIndex = e.Node.ImageIndex;
+        //        string imageKey = e.Node.ImageKey;
+        
+        //        Image nodeImage = null;
+        
+        //        if (!string.IsNullOrEmpty(imageKey))
+        //            nodeImage = tree.ImageList.Images[imageKey];
+        //        else if (imageIndex >= 0 && imageIndex < tree.ImageList.Images.Count)
+        //            nodeImage = tree.ImageList.Images[imageIndex];
+        
+        //        if (nodeImage != null)
+        //        {
+        //            int imageY = e.Bounds.Y + (e.Bounds.Height - nodeImage.Height) / 2;
+        //            e.Graphics.DrawImage(nodeImage, xOffset, imageY);
+        //            imageOffset = nodeImage.Width + 4; // Spaziatura dopo l'immagine
+        //        }
+        //    }
+        //    xOffset += imageOffset;
+
+        //    // 2. DISEGNA LA CHECKBOX (solo per nodi figli)
+        //    if (e.Node.Level > 0)
+        //    {
+        //        int checkboxWidth = 16;
+        //        int checkboxHeight = 16;
+        //        Point checkboxLocation = new Point(
+        //            xOffset, 
+        //            e.Bounds.Y + (e.Bounds.Height - checkboxHeight) / 2
+        //        );
+        
+        //        CheckBoxState state = e.Node.Checked 
+        //            ? CheckBoxState.CheckedNormal 
+        //            : CheckBoxState.UncheckedNormal;
+            
+        //        CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
+        //        xOffset += checkboxWidth + 4; // Spaziatura dopo la checkbox
+        //    }
+
+        //    // 3. DISEGNA IL TESTO
+        //    Rectangle textRect = new Rectangle(
+        //        xOffset,
+        //        e.Bounds.Y,
+        //        tree.ClientSize.Width - xOffset,
+        //        e.Bounds.Height
+        //    );
+
+        //    TextRenderer.DrawText(
+        //        e.Graphics,
+        //        e.Node.Text,
+        //        tree.Font,
+        //        textRect,
+        //        textColor,
+        //        TextFormatFlags.Left | 
+        //        TextFormatFlags.VerticalCenter |
+        //        TextFormatFlags.NoPrefix
+        //    );
+
+        //    e.DrawDefault = false;
+        //}
+
+        //private void DrawNode(object sender, DrawTreeNodeEventArgs e)
+        //{
+        //    var tree = sender as TreeView;
+        //    var item = e.Node.Tag;
+
+        //    Color textColor = Color.Fuchsia;
+        //    Color colorExists = Color.FromArgb(50, 50, 50);
+        //    Color nullColor = Color.LightGray;
+        //    Color colorAuthorized = Color.DarkCyan;
+
+        //    if (e.Node.Checked)
+        //        textColor = colorAuthorized;
+        //    else if (item is DbAuthFunction func)
+        //        textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
+        //    else if (item is DbAuthEntity ent)
+        //        textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
+
+        //    int checkboxWidth = 16;
+        //    int spacing = 4;
+        //    int xOffset = e.Bounds.X;
+
+        //    if (e.Node.Level > 0)
+        //    {
+        //        Point checkboxLocation = new Point(xOffset, e.Bounds.Y + (e.Bounds.Height - checkboxWidth) / 2);
+        //        CheckBoxState state = e.Node.Checked ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
+        //        CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
+        //        xOffset += checkboxWidth + spacing;
+        //    }
+
+        //    SizeF textSize = e.Graphics.MeasureString(e.Node.Text, tree.Font);
+        //    Rectangle textBounds = new Rectangle(
+        //     xOffset,
+        //     e.Bounds.Y + (e.Bounds.Height - (int)textSize.Height) / 2,
+        //     (int)textSize.Width,
+        //     (int)textSize.Height
+        //    );
+
+        //    if ((e.State & TreeNodeStates.Selected) != 0)
+        //    {
+        //        textColor = SystemColors.HighlightText;
+        //    }
+
+        //    TextRenderer.DrawText(
+        //        e.Graphics,
+        //        e.Node.Text,
+        //        tree.Font,
+        //        textBounds,
+        //        textColor,
+        //        TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+        //    );
+
+        //    e.DrawDefault = false;
+        //}
 
         private void TreeWebPages_DrawNode(object sender, DrawTreeNodeEventArgs e)
         {

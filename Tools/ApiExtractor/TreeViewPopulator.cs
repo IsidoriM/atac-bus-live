@@ -13,7 +13,7 @@ namespace ApiExtractor
         {
             treeView.BeginUpdate();
             treeView.Nodes.Clear();
-            treeView.CheckBoxes = true;
+           // treeView.CheckBoxes = false;
             treeView.ImageList = imageList;
 
             int idProgressivo = 0;

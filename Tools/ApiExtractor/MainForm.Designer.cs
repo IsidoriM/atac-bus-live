@@ -108,7 +108,7 @@
             this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
             this.imageList1.Images.SetKeyName(0, "cloud.png");
-            this.imageList1.Images.SetKeyName(1, "web-programming.png");
+            this.imageList1.Images.SetKeyName(1, "web.png");
             this.imageList1.Images.SetKeyName(2, "function.png");
             this.imageList1.Images.SetKeyName(3, "container.png");
             // 
