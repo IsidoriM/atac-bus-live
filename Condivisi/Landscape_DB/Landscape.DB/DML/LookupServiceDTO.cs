@@ -37,5 +37,6 @@ namespace Landscape.DB.DML
     {
         public int Id { get; set; } //Id Regione
         public string Name { get; set; } //Nome Regione
+        public int TenantID { get; set; } //Id Tenant
     }
 }

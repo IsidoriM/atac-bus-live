@@ -80,7 +80,8 @@ namespace Landscape.DB.BLL
                         var item = new RegionDTO
                         {
                             Id = Util.NullNumberToZero(reader["Id"]),
-                            Name = Util.NullStringToEmpty(reader["Name"])
+                            Name = Util.NullStringToEmpty(reader["Name"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"])
                         };
                         result.Regions.Add(item);
                     }
