@@ -48,6 +48,7 @@ namespace ApiExtractor
         List<PageAction> pageActions = new List<PageAction>();
         bool checksUpdating = false;
         bool mouseOnTreeAPI = false;
+        string filterController = "", filterPage = "";
 
         public MainForm()
         {
@@ -115,7 +116,6 @@ namespace ApiExtractor
 
         void DrawChecked(TreeView tree, TreeNode node, MouseEventArgs e)
         {
-            
             if (node.Level > 0)
             {
                 int xOffset = node.Bounds.Left;
@@ -846,7 +846,6 @@ namespace ApiExtractor
                 name = Path.GetFileName(f);
                 apiStr = f.ApiList();
                 dbController = dbControllers.FirstOrDefault(_ => _.Name == name);
-
                 controller = new Controller(name, apiStr, true);
 
                 if(dbController != null)
@@ -860,6 +859,9 @@ namespace ApiExtractor
 
             foreach(Controller c in controllers)
             {
+                if(filterController.Length > 0 && !c.Name.ToUpper().Contains(filterController))
+                    continue;
+
                 controllerEntities.Add(new DbAuthEntity(c, entities, functions));
             }
 
@@ -898,9 +900,8 @@ namespace ApiExtractor
 
             foreach(WebPage p in webPages)
             {
-
-                if(p.Name == "AccessControl.aspx")
-                    ;
+                if(filterPage.Length > 0 && !p.Name.ToUpper().Contains(filterPage))
+                    continue;
 
                 webPagesEntities.Add(new DbAuthEntity(p, entities, functions));
             }
@@ -1296,6 +1297,30 @@ namespace ApiExtractor
                 return;
 
             menuWebFunctions.Show(lstWebFunctions, e.Location);
+        }
+
+        private void picFindController_Click(object sender, EventArgs e)
+        {
+            filterController = Interaction.InputBox("Inserire il testo per filtrare i nomi dei controller", "", "").ToUpper();
+
+            if(filterController.Length == 0)
+                picFindController.Image = Properties.Resources.magnifier;
+            else
+                picFindController.Image = Properties.Resources.magnifier_RED;
+
+            RedrawTreeAfterUpdate(treeAPI);
+        }
+
+        private void picFindPage_Click(object sender, EventArgs e)
+        {
+            filterPage = Interaction.InputBox("Inserire il testo per filtrare i nomi delle pagine web", "", "").ToUpper();
+
+            if(filterPage.Length == 0)
+                picFindPage.Image = Properties.Resources.magnifier;
+            else
+                picFindPage.Image = Properties.Resources.magnifier_RED;
+
+            RedrawTreeAfterUpdate(treeWebPages);
         }
     }
 }

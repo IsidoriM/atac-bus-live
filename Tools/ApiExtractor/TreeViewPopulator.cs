@@ -20,8 +20,6 @@ namespace ApiExtractor
 
             foreach (var entity in entita)
             {
-                // Nodo principale (DbAuthEntity)
-
                 TreeNode entityNode = new TreeNode(entity.AuthEntityName)
                 {
                     Name = $"node_{idProgressivo++}",
@@ -48,9 +46,12 @@ namespace ApiExtractor
                 treeView.Nodes.Add(entityNode);
             }
 
-            treeView.ExpandAll();
-            treeView.SelectedNode = treeView.Nodes[0];
-            treeView.SelectedNode.EnsureVisible(); // porta in alto
+            if(treeView.Nodes.Count > 0)
+            { 
+                treeView.ExpandAll();
+                treeView.SelectedNode = treeView.Nodes[0];
+                treeView.SelectedNode.EnsureVisible(); // porta in alto
+            }
 
             treeView.EndUpdate();
         }

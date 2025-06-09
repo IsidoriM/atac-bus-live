@@ -54,8 +54,6 @@
             this.menuFunction = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripDelFunction = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRename = new System.Windows.Forms.ToolStripMenuItem();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.menuTag = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripTagDel = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
@@ -63,15 +61,21 @@
             this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlAPI = new System.Windows.Forms.Panel();
             this.pnlWebPages = new System.Windows.Forms.Panel();
+            this.picFindPage = new System.Windows.Forms.PictureBox();
+            this.picFindController = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.menuEntity.SuspendLayout();
             this.menuFunction.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.menuTag.SuspendLayout();
             this.menuWebFunctions.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // txtBridgeRoot
@@ -159,6 +163,7 @@
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.treeAPI);
             this.groupBox2.Controls.Add(this.txtBridgeRoot);
+            this.groupBox2.Controls.Add(this.picFindController);
             this.groupBox2.Location = new System.Drawing.Point(8, 168);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(328, 576);
@@ -202,6 +207,7 @@
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox3.Controls.Add(this.picFindPage);
             this.groupBox3.Controls.Add(this.pnlWebPages);
             this.groupBox3.Controls.Add(this.label3);
             this.groupBox3.Controls.Add(this.label2);
@@ -326,26 +332,6 @@
             this.toolStripRename.Text = "Rinomina";
             this.toolStripRename.Click += new System.EventHandler(this.toolStripRename_Click);
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::ApiExtractor.Properties.Resources.LEFT;
-            this.pictureBox1.Location = new System.Drawing.Point(144, 72);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(104, 96);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 15;
-            this.pictureBox1.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::ApiExtractor.Properties.Resources.RIGHT;
-            this.pictureBox2.Location = new System.Drawing.Point(464, 72);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(104, 96);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 16;
-            this.pictureBox2.TabStop = false;
-            // 
             // menuTag
             // 
             this.menuTag.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -398,6 +384,48 @@
             this.pnlWebPages.Size = new System.Drawing.Size(8, 392);
             this.pnlWebPages.TabIndex = 17;
             // 
+            // picFindPage
+            // 
+            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindPage.Location = new System.Drawing.Point(304, 0);
+            this.picFindPage.Name = "picFindPage";
+            this.picFindPage.Size = new System.Drawing.Size(24, 16);
+            this.picFindPage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindPage.TabIndex = 18;
+            this.picFindPage.TabStop = false;
+            this.picFindPage.Click += new System.EventHandler(this.picFindPage_Click);
+            // 
+            // picFindController
+            // 
+            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindController.Location = new System.Drawing.Point(304, 0);
+            this.picFindController.Name = "picFindController";
+            this.picFindController.Size = new System.Drawing.Size(24, 16);
+            this.picFindController.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindController.TabIndex = 17;
+            this.picFindController.TabStop = false;
+            this.picFindController.Click += new System.EventHandler(this.picFindController_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ApiExtractor.Properties.Resources.LEFT;
+            this.pictureBox1.Location = new System.Drawing.Point(144, 72);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(104, 96);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 15;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::ApiExtractor.Properties.Resources.RIGHT;
+            this.pictureBox2.Location = new System.Drawing.Point(464, 72);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(104, 96);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 16;
+            this.pictureBox2.TabStop = false;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -422,10 +450,12 @@
             this.groupBox3.PerformLayout();
             this.menuEntity.ResumeLayout(false);
             this.menuFunction.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.menuTag.ResumeLayout(false);
             this.menuWebFunctions.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -464,5 +494,7 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripWebFunctDelete;
         private System.Windows.Forms.Panel pnlAPI;
         private System.Windows.Forms.Panel pnlWebPages;
+        private System.Windows.Forms.PictureBox picFindController;
+        private System.Windows.Forms.PictureBox picFindPage;
     }
 }
