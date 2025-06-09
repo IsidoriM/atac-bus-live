@@ -96,6 +96,7 @@ namespace ApiExtractor
             { 
                 treeAPI.SelectedNode = node;
                 DrawChecked(treeAPI, node, e);
+                UpdateScrollMap(treeAPI);
                 return;
             }
 
@@ -165,6 +166,7 @@ namespace ApiExtractor
             { 
                 treeWebPages.SelectedNode = node;
                 DrawChecked(treeWebPages, node, e);
+                UpdateScrollMap(treeWebPages);
                 return;
             }
 
@@ -229,11 +231,53 @@ namespace ApiExtractor
                 }
             }
 
+            UpdateScrollMap(treeView);
+
             checksUpdating = false;
         }
 
+        private void UpdateScrollMap(TreeView treeView)
+        {
+            Panel pnl = treeView.Name == "treeAPI" ? pnlAPI : pnlWebPages;
+            Bitmap bmp = new Bitmap(pnl.Width, pnl.Height);
 
-        
+            bool hasChecked = false;
+
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.Clear(Color.Gray);
+
+                var allNodes = GetAllNodes(treeView.Nodes).ToList();
+                int totalNodes = allNodes.Count;
+
+                for (int i = 0; i < totalNodes; i++)
+                {
+                    TreeNode node = allNodes[i];
+                    if (node.Checked)
+                    {
+                        hasChecked = true;
+
+                        float yRatio = (float)i / totalNodes;
+                        int y = (int)(yRatio * pnl.Height);
+
+                        g.DrawLine(Pens.Cyan, 2, y, pnl.Width - 3, y);
+                    }
+                }
+            }
+
+            pnl.BackgroundImage = bmp;
+            pnl.Visible = hasChecked; // Nasconde il pannello se non ci sono nodi checked
+        }
+
+        private IEnumerable<TreeNode> GetAllNodes(TreeNodeCollection nodes)
+        {
+            foreach (TreeNode node in nodes)
+            {
+                yield return node;
+                foreach (TreeNode child in GetAllNodes(node.Nodes))
+                    yield return child;
+            }
+        }
 
         private void DrawNode(object sender, DrawTreeNodeEventArgs e)
         {
@@ -946,6 +990,7 @@ namespace ApiExtractor
             tree.Visible = true;
 
             UpdateTreeChecks(tree);
+            UpdateScrollMap(tree);
         }
 
         private void toolStripDelFunction_Click(object sender, EventArgs e)

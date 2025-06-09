@@ -61,6 +61,8 @@
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
             this.menuWebFunctions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.pnlAPI = new System.Windows.Forms.Panel();
+            this.pnlWebPages = new System.Windows.Forms.Panel();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -153,6 +155,7 @@
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox2.Controls.Add(this.pnlAPI);
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.treeAPI);
             this.groupBox2.Controls.Add(this.txtBridgeRoot);
@@ -199,6 +202,7 @@
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox3.Controls.Add(this.pnlWebPages);
             this.groupBox3.Controls.Add(this.label3);
             this.groupBox3.Controls.Add(this.label2);
             this.groupBox3.Controls.Add(this.txtWebRoot);
@@ -378,6 +382,22 @@
             this.toolStripWebFunctDelete.Text = "Elimina";
             this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
             // 
+            // pnlAPI
+            // 
+            this.pnlAPI.BackColor = System.Drawing.Color.DarkGray;
+            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
+            this.pnlAPI.Name = "pnlAPI";
+            this.pnlAPI.Size = new System.Drawing.Size(8, 504);
+            this.pnlAPI.TabIndex = 17;
+            // 
+            // pnlWebPages
+            // 
+            this.pnlWebPages.BackColor = System.Drawing.Color.DarkGray;
+            this.pnlWebPages.Location = new System.Drawing.Point(320, 48);
+            this.pnlWebPages.Name = "pnlWebPages";
+            this.pnlWebPages.Size = new System.Drawing.Size(8, 392);
+            this.pnlWebPages.TabIndex = 17;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -442,5 +462,7 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripRenTag;
         private System.Windows.Forms.ContextMenuStrip menuWebFunctions;
         private System.Windows.Forms.ToolStripMenuItem toolStripWebFunctDelete;
+        private System.Windows.Forms.Panel pnlAPI;
+        private System.Windows.Forms.Panel pnlWebPages;
     }
 }
