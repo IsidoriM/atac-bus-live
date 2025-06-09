@@ -251,6 +251,7 @@
             // treeWebPages
             // 
             this.treeWebPages.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.treeWebPages.CheckBoxes = true;
             this.treeWebPages.ImageIndex = 0;
             this.treeWebPages.ImageList = this.imageList1;
             this.treeWebPages.Location = new System.Drawing.Point(8, 32);

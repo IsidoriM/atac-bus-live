@@ -95,6 +95,7 @@ namespace ApiExtractor
             if (e.Button != MouseButtons.Right)
             { 
                 treeAPI.SelectedNode = node;
+                DrawChecked(treeAPI, node, e);
                 return;
             }
 
@@ -111,6 +112,48 @@ namespace ApiExtractor
             }
         }
 
+        void DrawChecked(TreeView tree, TreeNode node, MouseEventArgs e)
+        {
+            
+            if (node.Level > 0)
+            {
+                int xOffset = node.Bounds.Left;
+
+                if (node.Nodes.Count > 0)
+                    xOffset += 13;
+
+                if (tree.ImageList != null)
+                    xOffset += tree.ImageList.ImageSize.Width + 4;
+
+                Rectangle checkboxRect = new Rectangle(
+                    xOffset,
+                    node.Bounds.Top + (node.Bounds.Height - 16) / 2,
+                    16,
+                    16
+                );
+
+                if (checkboxRect.Contains(e.Location))
+                {
+                    node.Checked = !node.Checked;
+                    return; // evita che il nodo venga espanso/collassato
+                }
+            }
+
+            if (node.Nodes.Count > 0)
+            {
+                int expanderSize = 9;
+                int expanderX = node.Bounds.Left - tree.Indent;
+                int expanderY = node.Bounds.Top + (node.Bounds.Height - expanderSize) / 2;
+                Rectangle expanderRect = new Rectangle(expanderX, expanderY, expanderSize, expanderSize);
+
+                if (expanderRect.Contains(e.Location))
+                {
+                    node.Toggle();
+                    tree.Invalidate();
+                }
+            }
+        }
+
         private void TreeWebPages_MouseDown(object sender, MouseEventArgs e)
         {
             TreeNode node = treeWebPages.GetNodeAt(e.X, e.Y);
@@ -121,6 +164,7 @@ namespace ApiExtractor
             if (e.Button != MouseButtons.Right)
             { 
                 treeWebPages.SelectedNode = node;
+                DrawChecked(treeWebPages, node, e);
                 return;
             }
 
