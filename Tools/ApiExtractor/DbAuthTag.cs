@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ApiExtractor
 {
@@ -147,6 +148,8 @@ namespace ApiExtractor
                     Functions.Add(existingFunction);
                 }
             }
+
+            Functions = Functions.OrderBy(_ => _.AuthFunctionName ).ToList();
         }
 
         public DbAuthEntity(WebPage page, List<DbAuthEntity> entities, List<DbAuthFunction> functions)
@@ -183,6 +186,8 @@ namespace ApiExtractor
                     Functions.Add(existingFunction);
                 }
             }
+
+            Functions = Functions.OrderBy(_ => _.AuthFunctionName).ToList();
         }
 
         public EntityType AuthEntityType

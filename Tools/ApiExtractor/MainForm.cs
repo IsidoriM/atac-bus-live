@@ -275,6 +275,9 @@ namespace ApiExtractor
             Color nullColor = Color.LightGray;
             Color colorAuthorized = Color.DarkCyan;
 
+            if(e.Node.FullPath.Contains("AccessControlArea.aspx\\btnNew") && !e.Node.Checked)
+                ;
+
             if (e.Node.Checked)
                 textColor = colorAuthorized;
             else if (item is DbAuthFunction func)
@@ -851,6 +854,10 @@ namespace ApiExtractor
 
             foreach(WebPage p in webPages)
             {
+
+                if(p.Name == "AccessControl.aspx")
+                    ;
+
                 webPagesEntities.Add(new DbAuthEntity(p, entities, functions));
             }
 
@@ -937,10 +944,10 @@ namespace ApiExtractor
             SetTreeScrollPosition(tree, scrollPos);
             tree.SelectedNode = null;
             tree.Visible = true;
+
+            UpdateTreeChecks(tree);
         }
 
-       
-       // eliminare e poi checkkare da errore. lo elimina veramente????
         private void toolStripDelFunction_Click(object sender, EventArgs e)
         {
             DbAuthFunction function;
