@@ -16,6 +16,11 @@ namespace Landscape.DB.DML.DeviceFilter
         public string DeviceLocationName { get; set; }
         public bool? DeviceOnMaintenance { get; set; }
 
+        public int? DeviceID { get; set; }
+        public string SiteName { get; set; } 
+        public int? RegionID { get; set; }   
+        public int? ProvinceID { get; set; } 
+
         public List<int> DeviceTenantIDs { get; set; }  
 
         public string OrderByField { get; set; } = "DeviceName";
