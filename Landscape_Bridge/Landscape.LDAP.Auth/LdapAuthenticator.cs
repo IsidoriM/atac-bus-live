@@ -18,14 +18,48 @@ namespace Landscape.LDAP.Auth
 
     public class LdapAuthenticator
     {
-        private string _server = ConfigurationManager.AppSettings["LdapServer"];
-        private int _port = int.Parse(ConfigurationManager.AppSettings["LdapPort"]);
-        private readonly bool _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
-        private readonly string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
-        private readonly string _domain = ConfigurationManager.AppSettings["LdapDomain"];
+        private string _server = string.Empty;
+        private int _port = 0;
+        private bool? _useSsl = false;
+        private string _baseDn = string.Empty;
+        private string _domain = string.Empty;
+
+        public LdapAuthenticator()
+        {
+
+        }
+
+        public LdapAuthenticator(string server
+            , int port
+            , bool useSsl
+            , string baseDn
+            , string domain)
+        {
+            _server = server;
+            _port = port;
+            _useSsl = useSsl;
+            _baseDn = baseDn;
+            _domain = domain;
+        }
 
         public LdapUserInfo AuthenticateByUsername(string username, string password)
         {
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                throw new ArgumentException("Username and password cannot be null or empty.");
+            }
+
+            if (string.IsNullOrEmpty(_server))
+                _server = ConfigurationManager.AppSettings["LdapServer"];
+            if (_port == 0)
+                _port = int.Parse(ConfigurationManager.AppSettings["LdapPort"]);
+            if (!_useSsl.HasValue)
+                _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
+            if (string.IsNullOrEmpty(_baseDn))
+                _baseDn = ConfigurationManager.AppSettings["BaseDn"];
+            if (string.IsNullOrEmpty(_domain))
+                _domain = ConfigurationManager.AppSettings["LdapDomain"];
+
             var userInfo = new LdapUserInfo
             {
                 Authenticated = false,
@@ -35,10 +69,13 @@ namespace Landscape.LDAP.Auth
 
             string userDn = $"{_domain}\\{username}";
 
-            if (_useSsl)
+            if (_useSsl.HasValue)
             {
-                _port = int.Parse(ConfigurationManager.AppSettings["SLdapPort"]);
-                _server = ConfigurationManager.AppSettings["SLdapServer"];
+                if (_useSsl.Value == true)
+                {
+                    _port = int.Parse(ConfigurationManager.AppSettings["SLdapPort"]);
+                    _server = ConfigurationManager.AppSettings["SLdapServer"];
+                }
             }
 
             var identifier = new LdapDirectoryIdentifier(_server, _port, false, false);
@@ -49,10 +86,10 @@ namespace Landscape.LDAP.Auth
                     connection.SessionOptions.ProtocolVersion = 3;
                     connection.AuthType = AuthType.Negotiate;
 
-                    if (_useSsl)
-                    {
-                        connection.SessionOptions.SecureSocketLayer = true;
-                    }
+                    if (_useSsl.HasValue)
+                        if (_useSsl.Value == true)
+                            connection.SessionOptions.SecureSocketLayer = true;
+
 
                     connection.Bind(new NetworkCredential(userDn, password));
 
@@ -82,11 +119,13 @@ namespace Landscape.LDAP.Auth
                 }
                 catch (LdapException ex)
                 {
-                    userInfo.Authenticated = false;
+                    throw;
+                    //userInfo.Authenticated = false;
                 }
                 catch (Exception ex)
                 {
-                    userInfo.Authenticated = false;
+                    throw;
+                    //userInfo.Authenticated = false;
                 }
 
                 return userInfo;
