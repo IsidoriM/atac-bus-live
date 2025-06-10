@@ -118,6 +118,8 @@ namespace Landscape.DB.BLL
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
             Item.TenantDescr = Util.NullStringToEmpty(dr["TenantDescr"]);
+            Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+            Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;
         }
         Tenant PopulateFromReaderImg(SqlDataReader dr)
