@@ -2,7 +2,6 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Collections.Generic;
-
 using Landscape.DB.DML;
 
 namespace Landscape.DB.DAL
@@ -24,6 +23,26 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "RoleGet";
                 oComm.Parameters.Add("@RoleID", SqlDbType.Int).Value = RoleID;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader RoleGetByUserId(int UserId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "RoleGetByUserId";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserId;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }
@@ -89,5 +108,4 @@ namespace Landscape.DB.DAL
             }
         }
     }
-
 }

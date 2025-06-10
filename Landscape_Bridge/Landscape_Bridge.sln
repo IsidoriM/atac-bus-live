@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallingClasses", "..\Condiv
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WriteLog", "WriteLog\WriteLog.csproj", "{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.LDAP.Auth", "Landscape.LDAP.Auth\Landscape.LDAP.Auth.csproj", "{F681E39C-3263-4095-BF80-BDB8142B9DCF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{716056A8-DA35-43D9-942B-8AA1BCCC8F9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F681E39C-3263-4095-BF80-BDB8142B9DCF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F681E39C-3263-4095-BF80-BDB8142B9DCF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F681E39C-3263-4095-BF80-BDB8142B9DCF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F681E39C-3263-4095-BF80-BDB8142B9DCF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

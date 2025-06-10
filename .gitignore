@@ -360,3 +360,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Microservizi/.idea/.idea.Microservizi/.idea
+/Landscape_Bridge.zip
+/Landscape_Web/.idea/.idea.Landscape_Web/.idea
+/Landscape_Bridge/.idea/.idea.Landscape_Bridge/.idea

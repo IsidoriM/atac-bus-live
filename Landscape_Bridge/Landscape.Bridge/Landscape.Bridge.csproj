@@ -281,6 +281,7 @@
     <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
     </Reference>
+    <Reference Include="System.DirectoryServices.Protocols" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Drawing.Common, Version=4.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Drawing.Common.5.0.3\lib\net461\System.Drawing.Common.dll</HintPath>
@@ -560,6 +561,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Global.cs" />
+    <Compile Include="Helpers\CustomAuthorizeAttribute.cs" />
     <Compile Include="Hubs\EventsHub.cs" />
     <Compile Include="ImageProc.cs" />
     <Compile Include="Log.cs" />
@@ -656,6 +658,10 @@
     <ProjectReference Include="..\CallBridge\CallBridge.csproj">
       <Project>{ac4a4c42-4386-45e7-b7f8-e8d3ab0f9be2}</Project>
       <Name>CallBridge</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Landscape.LDAP.Auth\Landscape.LDAP.Auth.csproj">
+      <Project>{f681e39c-3263-4095-bf80-bdb8142b9dcf}</Project>
+      <Name>Landscape.LDAP.Auth</Name>
     </ProjectReference>
     <ProjectReference Include="..\WriteLog\WriteLog.csproj">
       <Project>{716056a8-da35-43d9-942b-8aa1bccc8f9f}</Project>
