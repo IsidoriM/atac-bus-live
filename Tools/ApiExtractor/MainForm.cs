@@ -49,6 +49,8 @@ namespace ApiExtractor
         bool checksUpdating = false;
         bool mouseOnTreeAPI = false;
         string filterController = "", filterPage = "";
+        DbAuthTag srcItem, dstItem;
+        bool copyTagAuthMode = false;
 
         public MainForm()
         {
@@ -741,6 +743,29 @@ namespace ApiExtractor
            return AuthTagGrantID;
         }
 
+        void CopyGrantsTag(int SrcTagID, int DstTagID, int FunctionType1, int FunctionType2)
+        {
+            db.Exec($@" INSERT INTO AuthGrantTag(AuthFunctionID, AuthTagID)
+                        SELECT	F.AuthFunctionID, {DstTagID}
+                        FROM	AuthGrantTag T, AuthFunction F 
+                        WHERE	T.AuthTagID = {SrcTagID}
+                                AND F.AuthFunctionID = T.AuthFunctionID
+		                        AND (({FunctionType1} = 0 OR F.AuthFunctionTypeID = {FunctionType1}) OR ({FunctionType2} = 0 OR F.AuthFunctionTypeID = {FunctionType2}))");
+        }
+
+        void RemoveGrantsTag(int TagID, int FunctionType1, int FunctionType2)
+        {
+            db.Exec($@" DELETE T
+                        FROM AuthGrantTag T
+                        JOIN AuthFunction F ON F.AuthFunctionID = T.AuthFunctionID
+                        WHERE T.AuthTagID = {TagID}
+                          AND (
+                                ({FunctionType1} = 0 OR F.AuthFunctionTypeID = {FunctionType1})
+                             OR ({FunctionType2} = 0 OR F.AuthFunctionTypeID = {FunctionType2})
+                          );
+                        ");
+        }
+
         void UpdateFunction(DbAuthEntity parentEntity, DbAuthFunction function, bool enabled)
         {
             int entityID, functID;
@@ -949,6 +974,43 @@ namespace ApiExtractor
 
         private void lstTag_SelectedIndexChanged(object sender, EventArgs e)
         {
+            int funcType1, funcType2;
+
+            if(copyTagAuthMode)
+            {
+                copyTagAuthMode = false;
+                dstItem = (DbAuthTag)lstTag.SelectedItem;
+                var res = FunctionTypeSelector.Show("Seleziona le tipologie autorizzative da copiare");
+
+                if (res.HasValue)
+                { 
+                    funcType1 = res.Value.controllers ? 1 : 0;
+                    funcType2 = res.Value.webPages ? 2 : 0;
+
+                    Console.WriteLine($"Controllers: {res.Value.controllers}, WebPages: {res.Value.webPages}");
+                    CopyGrantsTag(srcItem.AuthTagID, dstItem.AuthTagID, funcType1, funcType2);
+
+                    GetDbData();
+
+                    if(res.Value.controllers)
+                        RedrawTreeAfterUpdate(treeAPI);
+
+                    if(res.Value.webPages)
+                        RedrawTreeAfterUpdate(treeWebPages);
+
+                    return;
+                }
+                else
+                {
+                    MessageBox.Show("Copia annullata.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            }
+            else
+            {
+                srcItem = (DbAuthTag)lstTag.SelectedItem;
+            }
+
             UpdateTreeChecks(treeAPI);
             UpdateTreeChecks(treeWebPages);
         }
@@ -1309,6 +1371,41 @@ namespace ApiExtractor
                 picFindController.Image = Properties.Resources.magnifier_RED;
 
             RedrawTreeAfterUpdate(treeAPI);
+        }
+
+        private void eliminaAutorizzazioniToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var res = FunctionTypeSelector.Show("Selezionare le tipologie di autorizzazioni da rimuovere");
+
+            if (res.HasValue)
+            { 
+                DbAuthTag item = (DbAuthTag)lstTag.SelectedItem;
+                int funcType1 = res.Value.controllers ? 1 : 0;
+                int funcType2 = res.Value.webPages ? 2 : 0;
+
+                RemoveGrantsTag(item.AuthTagID, funcType1, funcType2);
+
+                GetDbData();
+
+                if(res.Value.controllers)
+                    RedrawTreeAfterUpdate(treeAPI);
+
+                if(res.Value.webPages)
+                    RedrawTreeAfterUpdate(treeWebPages);
+
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Eliminazione annullata.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+        }
+
+        private void copiaAutorizzazioniToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Selezionare il tag di destinazione", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            copyTagAuthMode = true;
         }
 
         private void picFindPage_Click(object sender, EventArgs e)

@@ -38,10 +38,14 @@
             this.label5 = new System.Windows.Forms.Label();
             this.lstTag = new System.Windows.Forms.ListBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.pnlAPI = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.treeAPI = new System.Windows.Forms.TreeView();
+            this.picFindController = new System.Windows.Forms.PictureBox();
             this.txtWebRoot = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.picFindPage = new System.Windows.Forms.PictureBox();
+            this.pnlWebPages = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lstWebFunctions = new System.Windows.Forms.ListBox();
@@ -59,21 +63,19 @@
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
             this.menuWebFunctions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
-            this.pnlAPI = new System.Windows.Forms.Panel();
-            this.pnlWebPages = new System.Windows.Forms.Panel();
-            this.picFindPage = new System.Windows.Forms.PictureBox();
-            this.picFindController = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.copiaAutorizzazioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.eliminaAutorizzazioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).BeginInit();
             this.groupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).BeginInit();
             this.menuEntity.SuspendLayout();
             this.menuFunction.SuspendLayout();
             this.menuTag.SuspendLayout();
             this.menuWebFunctions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -171,6 +173,14 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Controllers";
             // 
+            // pnlAPI
+            // 
+            this.pnlAPI.BackColor = System.Drawing.Color.DarkGray;
+            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
+            this.pnlAPI.Name = "pnlAPI";
+            this.pnlAPI.Size = new System.Drawing.Size(8, 504);
+            this.pnlAPI.TabIndex = 17;
+            // 
             // label1
             // 
             this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -194,6 +204,17 @@
             this.treeAPI.Size = new System.Drawing.Size(312, 536);
             this.treeAPI.TabIndex = 4;
             this.treeAPI.MouseEnter += new System.EventHandler(this.treeAPI_MouseEnter);
+            // 
+            // picFindController
+            // 
+            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindController.Location = new System.Drawing.Point(304, 0);
+            this.picFindController.Name = "picFindController";
+            this.picFindController.Size = new System.Drawing.Size(24, 16);
+            this.picFindController.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindController.TabIndex = 17;
+            this.picFindController.TabStop = false;
+            this.picFindController.Click += new System.EventHandler(this.picFindController_Click);
             // 
             // txtWebRoot
             // 
@@ -221,6 +242,25 @@
             this.groupBox3.TabIndex = 14;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Pagine WEB";
+            // 
+            // picFindPage
+            // 
+            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindPage.Location = new System.Drawing.Point(304, 0);
+            this.picFindPage.Name = "picFindPage";
+            this.picFindPage.Size = new System.Drawing.Size(24, 16);
+            this.picFindPage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindPage.TabIndex = 18;
+            this.picFindPage.TabStop = false;
+            this.picFindPage.Click += new System.EventHandler(this.picFindPage_Click);
+            // 
+            // pnlWebPages
+            // 
+            this.pnlWebPages.BackColor = System.Drawing.Color.DarkGray;
+            this.pnlWebPages.Location = new System.Drawing.Point(320, 48);
+            this.pnlWebPages.Name = "pnlWebPages";
+            this.pnlWebPages.Size = new System.Drawing.Size(8, 392);
+            this.pnlWebPages.TabIndex = 17;
             // 
             // label3
             // 
@@ -336,21 +376,23 @@
             // 
             this.menuTag.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripTagDel,
-            this.toolStripRenTag});
+            this.toolStripRenTag,
+            this.copiaAutorizzazioniToolStripMenuItem,
+            this.eliminaAutorizzazioniToolStripMenuItem});
             this.menuTag.Name = "menuWeb";
-            this.menuTag.Size = new System.Drawing.Size(126, 48);
+            this.menuTag.Size = new System.Drawing.Size(189, 114);
             // 
             // toolStripTagDel
             // 
             this.toolStripTagDel.Name = "toolStripTagDel";
-            this.toolStripTagDel.Size = new System.Drawing.Size(125, 22);
+            this.toolStripTagDel.Size = new System.Drawing.Size(180, 22);
             this.toolStripTagDel.Text = "Elimina";
             this.toolStripTagDel.Click += new System.EventHandler(this.toolStripTagDel_Click);
             // 
             // toolStripRenTag
             // 
             this.toolStripRenTag.Name = "toolStripRenTag";
-            this.toolStripRenTag.Size = new System.Drawing.Size(125, 22);
+            this.toolStripRenTag.Size = new System.Drawing.Size(180, 22);
             this.toolStripRenTag.Text = "Rinomina";
             this.toolStripRenTag.Click += new System.EventHandler(this.toolStripRenTag_Click);
             // 
@@ -367,44 +409,6 @@
             this.toolStripWebFunctDelete.Size = new System.Drawing.Size(113, 22);
             this.toolStripWebFunctDelete.Text = "Elimina";
             this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
-            // 
-            // pnlAPI
-            // 
-            this.pnlAPI.BackColor = System.Drawing.Color.DarkGray;
-            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
-            this.pnlAPI.Name = "pnlAPI";
-            this.pnlAPI.Size = new System.Drawing.Size(8, 504);
-            this.pnlAPI.TabIndex = 17;
-            // 
-            // pnlWebPages
-            // 
-            this.pnlWebPages.BackColor = System.Drawing.Color.DarkGray;
-            this.pnlWebPages.Location = new System.Drawing.Point(320, 48);
-            this.pnlWebPages.Name = "pnlWebPages";
-            this.pnlWebPages.Size = new System.Drawing.Size(8, 392);
-            this.pnlWebPages.TabIndex = 17;
-            // 
-            // picFindPage
-            // 
-            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier;
-            this.picFindPage.Location = new System.Drawing.Point(304, 0);
-            this.picFindPage.Name = "picFindPage";
-            this.picFindPage.Size = new System.Drawing.Size(24, 16);
-            this.picFindPage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picFindPage.TabIndex = 18;
-            this.picFindPage.TabStop = false;
-            this.picFindPage.Click += new System.EventHandler(this.picFindPage_Click);
-            // 
-            // picFindController
-            // 
-            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier;
-            this.picFindController.Location = new System.Drawing.Point(304, 0);
-            this.picFindController.Name = "picFindController";
-            this.picFindController.Size = new System.Drawing.Size(24, 16);
-            this.picFindController.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picFindController.TabIndex = 17;
-            this.picFindController.TabStop = false;
-            this.picFindController.Click += new System.EventHandler(this.picFindController_Click);
             // 
             // pictureBox1
             // 
@@ -426,6 +430,20 @@
             this.pictureBox2.TabIndex = 16;
             this.pictureBox2.TabStop = false;
             // 
+            // copiaAutorizzazioniToolStripMenuItem
+            // 
+            this.copiaAutorizzazioniToolStripMenuItem.Name = "copiaAutorizzazioniToolStripMenuItem";
+            this.copiaAutorizzazioniToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.copiaAutorizzazioniToolStripMenuItem.Text = "Copia autorizzazioni";
+            this.copiaAutorizzazioniToolStripMenuItem.Click += new System.EventHandler(this.copiaAutorizzazioniToolStripMenuItem_Click);
+            // 
+            // eliminaAutorizzazioniToolStripMenuItem
+            // 
+            this.eliminaAutorizzazioniToolStripMenuItem.Name = "eliminaAutorizzazioniToolStripMenuItem";
+            this.eliminaAutorizzazioniToolStripMenuItem.Size = new System.Drawing.Size(188, 22);
+            this.eliminaAutorizzazioniToolStripMenuItem.Text = "Elimina autorizzazioni";
+            this.eliminaAutorizzazioniToolStripMenuItem.Click += new System.EventHandler(this.eliminaAutorizzazioniToolStripMenuItem_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -446,14 +464,14 @@
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).EndInit();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).EndInit();
             this.menuEntity.ResumeLayout(false);
             this.menuFunction.ResumeLayout(false);
             this.menuTag.ResumeLayout(false);
             this.menuWebFunctions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
@@ -496,5 +514,7 @@
         private System.Windows.Forms.Panel pnlWebPages;
         private System.Windows.Forms.PictureBox picFindController;
         private System.Windows.Forms.PictureBox picFindPage;
+        private System.Windows.Forms.ToolStripMenuItem copiaAutorizzazioniToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem eliminaAutorizzazioniToolStripMenuItem;
     }
 }
