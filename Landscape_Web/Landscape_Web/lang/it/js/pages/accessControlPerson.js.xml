@@ -151,6 +151,70 @@
           <Name>CAT_VAL_ALWAYS</Name>
           <Text>Sempre</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ID</Name>
+			  <Text>ID</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Tipo</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>LASTNAME</Name>
+			  <Text>Cognome</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>NAME</Name>
+			  <Text>Nome</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Luogo di nascita</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Genere</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>FISCAL_CODE</Name>
+			  <Text>Codice fiscale</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>COMPANY</Name>
+			  <Text>Azienda</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Matricola</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Codice territoriale</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Unità operativa</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>EMAIL</Name>
+			  <Text>Email</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>PHONE</Name>
+			  <Text>Telefono</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
   </Groups>

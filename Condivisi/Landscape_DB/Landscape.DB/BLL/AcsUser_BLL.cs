@@ -107,7 +107,7 @@ namespace Landscape.DB.BLL
                             AcsUserID = Util.NullNumberToZero(reader["AcsUserID"]),
                             AcsUserName = Util.NullStringToEmpty(reader["AcsUserName"]),
                             AcsUserLastName = Util.NullStringToEmpty(reader["AcsUserLastName"]),
-                            AcsUserBirthDate = reader.IsDBNull(reader.GetOrdinal("AcsUserBirthDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBirthDate")).ToString("dd-MM-yyyy"),
+                            AcsUserBirthDate = reader.IsDBNull(reader.GetOrdinal("AcsUserBirthDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserBirthDate")).ToString("dd/MM/yyyy"),
                             AcsUserBirthPlace = Util.NullStringToEmpty(reader["AcsUserBirthPlace"]),
                             AcsUserFiscalCode = Util.NullStringToEmpty(reader["AcsUserFiscalCode"]),
                             AcsUserDocumentNumber = Util.NullStringToEmpty(reader["AcsUserDocumentNumber"]),
@@ -127,8 +127,8 @@ namespace Landscape.DB.BLL
                             TenantCodTerr = Util.NullStringToEmpty(reader["TenantCodTerr"]),
                             TenantName = Util.NullStringToEmpty(reader["TenantName"]),
 
-                            AcsUserStartWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserStartWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserStartWorkDate")).ToString("dd-MM-yyyy"), 
-                            AcsUserEndWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserEndWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserEndWorkDate")).ToString("dd-MM-yyyy"),    
+                            AcsUserStartWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserStartWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserStartWorkDate")).ToString("dd/MM/yyyy"), 
+                            AcsUserEndWorkDate = reader.IsDBNull(reader.GetOrdinal("AcsUserEndWorkDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsUserEndWorkDate")).ToString("dd/MM/yyyy"),    
 
 
                             RowNum = Util.NullNumberToZero(reader["RowNum"])

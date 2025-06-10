@@ -24,7 +24,9 @@ namespace Landscape.DB.BLL
             LookupServiceDTO result = new LookupServiceDTO
             {
                 Genders = new List<GenderDto>(),
-                AcsUserType = new List<AcsUserTypeDto>()
+                AcsUserType = new List<AcsUserTypeDto>(),
+                Regions = new List<RegionDTO>(),
+                Provinces = new List<ProvinceDTO>()
             };
 
             SqlDataReader reader = null;
@@ -54,6 +56,34 @@ namespace Landscape.DB.BLL
                             Name = Util.NullStringToEmpty(reader["Name"])
                         };
                         result.AcsUserType.Add(item);
+                    }
+                }
+
+                if (reader.NextResult())
+                {
+                    while (reader.Read())
+                    {
+                        var item = new ProvinceDTO
+                        {
+                            Id = Util.NullNumberToZero(reader["Id"]),
+                            Name = Util.NullStringToEmpty(reader["Name"]),
+                            ProvinceRegion = Util.NullNumberToZero(reader["ProvinceRegion"]),
+                        };
+                        result.Provinces.Add(item);
+                    }
+                }
+
+                 if (reader.NextResult())
+                {
+                    while (reader.Read())
+                    {
+                        var item = new RegionDTO
+                        {
+                            Id = Util.NullNumberToZero(reader["Id"]),
+                            Name = Util.NullStringToEmpty(reader["Name"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"])
+                        };
+                        result.Regions.Add(item);
                     }
                 }
 

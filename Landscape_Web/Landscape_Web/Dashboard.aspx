@@ -366,7 +366,7 @@
                     <div class="log-user-filter-header-interval border-bottom-log-access">
                         <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/DATE_INTERVAL</h4>
 
-                        <div class="date-filter">
+                        <div class="date-filter zoom" style="transform-origin: left;">
                             <div class="formLabel" style="padding: 5px;">
                                 §§PAGE_LABELS/ACCESS_START<br />
                                 <input type="text" id="txtDtStartLog" class="formInput" style="width: 6.5vw" />
@@ -388,7 +388,7 @@
                         <div class="log-user-filter-header-interval"style="width:30%">
                             <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/TIME_INTERVAL</h4>
 
-                            <div class="date-filter">
+                            <div class="date-filter zoom" style="transform-origin: left;">
                                 <div class="formLabel" style="padding: 5px;">
                                     §§PAGE_LABELS/ACCESS_START<br />
                                     <div class="filter-input-wrapper">
@@ -410,7 +410,7 @@
                         <div class="log-user-filter-header-interval" style="width:60%">
                             <h4 style="margin-bottom: 7px;">§§PAGE_LABELS/DAY_SELECTED</h4>
 
-                            <div class="date-filter">
+                            <div class="date-filter zoom" style="transform-origin: left;">
                                 <div class="formLabel" style="padding: 5px;">
                                     <br />
                                     <input type="text" id="txtDtSelectedLog" class="formInput" style="width: 6.5vw" />

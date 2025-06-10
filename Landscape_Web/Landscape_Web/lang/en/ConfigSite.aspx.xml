@@ -33,7 +33,7 @@
 		  
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>CITY</Name>
@@ -59,6 +59,14 @@
           <Name>IMG</Name>
           <Text>Image</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ENELSAIT</Name>
+			  <Text>Sait Id</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ENELSOURCE</Name>
+			  <Text>Source Id</Text>
+		  </LangLabel>	  
       </Labels>
     </LangGroup>
     <LangGroup>

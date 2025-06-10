@@ -16,6 +16,7 @@ using System.Web;
 using System.Web.Http;
 using CallingClasses;
 using Landscape.LogController;
+using Landscape.DB.DML.AcsBadgeFilter;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -395,6 +396,63 @@ namespace Landscape.AccessControl.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
         }
+
+        [HttpPost, Route("AcsBadgeFilterGet")]
+        public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilterRequest request)
+        {
+            AcsBadge_BLL badge_bll = new AcsBadge_BLL();
+
+            try
+            {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                int totalPages;
+                int totalCount;
+
+                List<AcsBadgeFilterResultDTO> result = badge_bll.AcsBadgeFilterGet(
+                    request.UserID,
+                    request.Param,
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL AcsBadge.AcsBadgeFilterGet: " + e.Message, "AcsBadgeFilterGet", "AcsBadge", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR AcsBadge.AcsBadgeFilterGet: " + e.Message, "AcsBadgeFilterGet", "AcsBadge", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (badge_bll != null)
+                    badge_bll.CloseConnection();
+            }
+        }
+
+
+
 
     }
 }

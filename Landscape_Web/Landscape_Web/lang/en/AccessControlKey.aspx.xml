@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -40,6 +40,26 @@
 		  <LangLabel>
 			  <Name>OBLIG</Name>
 			  <Text>*obligoratory</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ASSIGNED</Name>
+			  <Text>Assigned</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ACTIVE</Name>
+			  <Text>Active</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>REVAL_HOURS</Name>
+			  <Text>Reval. hours (gg/hh:mm)</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_DATE</Name>
+			  <Text>Start of validity</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_DATE</Name>
+			  <Text>End of validity</Text>
 		  </LangLabel>
       </Labels>
     </LangGroup>

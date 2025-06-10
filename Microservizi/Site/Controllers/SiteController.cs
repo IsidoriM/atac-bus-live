@@ -11,6 +11,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.LogController;
 using CallingClasses;
+using Landscape.DB.DML.SiteFilter;
 
 namespace Landscape.WebSite.Controllers
 {
@@ -337,5 +338,62 @@ namespace Landscape.WebSite.Controllers
 			}
 
 		}
-	}
+
+        [HttpPost, Route("SiteFilterGet")]
+        public HttpResponseMessage SiteFilterGet(SiteFilterRequest request)
+        {
+            Site_BLL site_bll = new Site_BLL();
+
+            try
+            {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                
+
+                int totalPages;
+                int totalCount;
+
+                List<SiteFilterResultDTO> result = site_bll.SiteFilterGet(
+                    request.UserID,
+                    request.Param,
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Site.SiteFilterGet: " + e.Message, "SiteFilterGet", "Site", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Site.SiteFilterGet: " + e.Message, "SiteFilterGet", "Site", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (site_bll != null)
+                    site_bll.CloseConnection();
+            }
+        }
+
+    }
 }

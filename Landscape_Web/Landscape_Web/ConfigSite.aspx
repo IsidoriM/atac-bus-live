@@ -27,152 +27,297 @@
             overflow-x: hidden;
         }
     </style>
-    
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 100%; height: 100%; display: none;" data-bind="visible: true">
+
+    <table id="tblPaging" border="0" style="top: 0px; position: relative; width: 90%; height: 100%; overflow: hidden;"
+        data-bind="visible: true">
 
         <tr style="text-align: center">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
+     <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
+            </td>
+
         </tr>
 
+        <tr id="filterTable_site" class="filterTableTrDiv">
+
+            <td class="td-filter" style="height: 90px;min-height: 100px;">
+
+                <div id="filterPanel" style="column-count: 5;">
+                    SEZIONE FILTRI
+                </div>
+
+            </td>
+        </tr>
         <tr style="text-align: center">
-            <td style="vertical-align: top; height: 32vw;">
+
+            <td style="vertical-align: top;">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-                <table id="tblData" class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
+
+                <!-- TABELLA -->
+
+                <table id="tblData" class="table-test" style="margin: 0 auto; vertical-align: top;">
+                    <thead class="tabel-test-thead">
                         <tr>
-                            <th>§§TBL/ID</th>
-
-                            <th>
-                                <span data-bind="click: function() { ChangeOrder('SiteName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/NAME&nbsp;</span>
-                                <img src="img/search.png" onclick="onSearch()" style="height: 13px" />&nbsp;
-                                <img id="searchText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchText');" src="img/closeRed.png" />
-                                <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('SiteName') }" />
+                            <th id="site-id" onclick="onSearchSiteID(this,'§§TBL/ID')" class="fixed-col-left site-id">
+                                <span class="rounded"></span>
+                                §§TBL/ID&nbsp;
+                                 &nbsp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
 
-                            <th>
-                                <span data-bind="click: function() { ChangeOrder('RegionName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/REGION&nbsp;</span>
-                                <img src="img/search.png" onclick="onRegionSearch()" style="height: 13px" />&nbsp;
-                                <img id="searchRegionText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchRegionText');" src="img/closeRed.png" />
-                                <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('RegionName') }" />
+                         <th id="site-siteName" onclick="onSearchSiteName(this,'§§TBL/NAME')" class="fixed-col-left fixed-col-left-2 site-siteName">
+                                <span class="rounded"></span>
+                                §§TBL/NAME&nbsp;
+                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                </div>
                             </th>
 
-                             <th>
-                                 <span data-bind="click: function() { ChangeOrder('ProvinceName') }, event: { mouseover: thLine, mouseout: thLine }">§§TBL/PROVINCE&nbsp;</span>
-                                 <img src="img/search.png" onclick="onProvinceSearch()" style="height: 13px" />&nbsp;
-                                 <img id="searchProvinceText_Reset" style="display: none; height: 13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchProvinceText');" src="img/closeRed.png" />
-                                 <img style="height: 8px;" data-bind="attr: { src: $root.paging.OrderBySrc('ProvinceName') }" />
-                             </th>
+                         <th id="site-siteType" onclick="onSearchSiteType(this,'§§TBL/SITE_TYPE')" class="fixed-col-left fixed-col-left-3 site-siteType">
+                                <span class="rounded"></span>
+                                §§TBL/SITE_TYPE&nbsp;
+                          
+                            </th>
 
-                            <th>§§TBL/CITY</th>
-                            <th>§§TBL/TENANT</th>
+                            <th id="site-siteSubType" onclick="onSearchSiteSubType(this,'§§TBL/SITE_SUBTYPE')" class="scrollable-col site-siteSubType">
+                                <span class="rounded"></span>
+                             §§TBL/SITE_SUBTYPE&nbsp;
+                            <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                            </div>
+                            </th>
+                            
+                            <th id="site-enelSiteID" onclick="onSearchSiteEnelSAIT(this,'§§TBL/ENELSAIT')" class="scrollable-col site-enelSiteID">
+                                <span class="rounded"></span>
+                                §§TBL/ENELSAIT&nbsp;
+                            <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                            </div>
+                            </th>
+                            <th id="site-enelSourceID" onclick="onSearchSiteEnelSOURCE(this,'§§TBL/ENELSOURCE')" class="scrollable-col site-enelSourceID">
+
+                                <span class="rounded"></span>
+                                §§TBL/ENELSOURCE&nbsp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
+
+                            </th>
+                        <th id="site-tenant" onclick="onSearchSiteTenant(this,'§§TBL/TENANT')" class="scrollable-col site-tenant">
+                             <span class="rounded"></span>
+                             §§TBL/TENANT&nbsp;
+                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                              </div>
+
+                         </th>
+                    <th id="site-region" onclick="onSearchSiteRegion(this,'§§TBL/REGION')" class="scrollable-col site-region">
+
+                                <span class="rounded"></span>
+                                §§TBL/REGION&nbsp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
+
+                            </th>
+
+                    <th id="site-province" onclick="onSearchSiteProvince(this,'§§TBL/PROVINCE')" class="scrollable-col site-province">
+                                <span class="rounded"></span>
+                                §§TBL/PROVINCE&nbsp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
+
+                            </th>
+
+                    <th id="site-city" onclick="onSearchSiteCity(this,'§§TBL/CITY')" class="scrollable-col site-city">
+                                <span class="rounded"></span>
+                                §§TBL/CITY&nbsp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
+                            </th>
+               
                         </tr>
                     </thead>
-                    <tbody data-bind="foreach: page">
+                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td style="width: 4vw" data-bind="text: SiteID"></td>
-                            <td style="width: 13vw" data-bind="text: SiteName"></td>
-                            <td data-bind="text: RegionName"></td>
-                            <td data-bind="text: ProvinceName"></td>
-                            <td data-bind="text: CityName"></td>
-                            <td data-bind="text: SiteTenantName"></td>
+                            <td data-bind="text: SiteID" class="fixed-col-left site-id" style="width: 4vw" ></td>
+                            <td data-bind="text: SiteName" class="fixed-col-left fixed-col-left-2 site-siteName"  style="width: 13vw" ></td>
+                            <td data-bind="text: SiteTypeName" class="fixed-col-left fixed-col-left-3 site-siteType"  style="width: 13vw" ></td>
+                            <td data-bind="text: SiteSubtypeName" class="scrollable-col site-siteSubType"></td>
+                            <td data-bind="text: EnelSaitID" class="scrollable-col site-enelSiteID"></td>
+                            <td data-bind="text: EnelSourceID" class="scrollable-col site-enelSourceID"></td>
+                            <td data-bind="text: TenantName" class="scrollable-col  site-tenant"></td>
+                            <td data-bind="text: RegionName" class="scrollable-col site-region"></td>
+                            <td data-bind="text: ProvinceName" class="scrollable-col  site-province"></td>
+                            <td data-bind="text: CityName" class="scrollable-col  site-city"></td>
                         </tr>
                     </tbody>
                 </table>
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
+                <!-- CONTATORE -->
+                <table class="dataTable" style="margin: 1px 39px 15px 0px; vertical-align: top;">
                     <thead>
-                        <tr>
-                            <th>
-                                <div id="divTotale" style="visibility: collapse">&nbsp;§§MSG/TOTAL_GRID&nbsp;:&nbsp; <div id="numRecTotale" style="display:inline; margin-bottom: 5px"></div> </div>
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
+         <tr>
+             <th>
+                 <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                     <div style="position: relative">
+                         <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                             §§MSG/TOTAL_GRID&nbsp;:&nbsp;
+                             <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
+                         </div>
+
+                         <div id="tdPaging" style="float: right; visibility: visible; display: inline-flex; align-items: baseline; gap: 5px;">
+                             <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                             <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                             <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                             <!--/ko-->
+                         </div>
+
+                     </div>
+                 </div>
+             </th>
+         </tr>
+     </thead>
+ </table>
+                <!-- CONTATORE -->
+             <!-- 
+                    <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
+       <thead>
+           <tr>
+               <th>
+                   <div id="divTotale" style="visibility: collapse">
+                       &nbsp;§§MSG/TOTAL_GRID&nbsp;:&nbsp;
+                       <div id="numRecTotale" style="display: inline; margin-bottom: 5px"></div>
+                   </div>
+               </th>
+           </tr>
+       </thead>
+   </table>
+                 -->
 
             </td>
-            <td style="vertical-align: top; display: inline-block;">
-                <table border="0" class="formTable">
-                    <tr>
-                        <td class="formLabel">§§TBL/NAME</td>
-                        <td>
-                            <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/DESCR</td>
-                        <td>
-                            <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-                        </td>
-                    </tr>
 
-                     <tr>
-                         <td class="formLabel">§§TBL/SITE_SUBTYPE</td>
-                          <td>
-                              <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: Subtype, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption"></select>
-                          </td>
-                     </tr>
 
-                    <tr>
-                        <td class="formLabel">§§TBL/SITE_TYPE</td>
-                        <td>
-                            <div style="width:300px; display: inline-flex; white-space:nowrap;" >
-                                <div class="formLabel" style="float: left" id="lblSiteType" data-bind="text: Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()) ? Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()).SiteTypeName : ''"></div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/CITY</td>
-                        <td>
-                             <input type="text" id="ddlSiteCity" style="width:100%" class="formInput" data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
-                        </td>
-                    </tr>
-                    <tr>
-                    <td class="formLabel">§§TBL/REGION</td>
-                        <td>
-                            <div style="width:300px; display: inline-flex; white-space:nowrap;" >
-                                <div class="formLabel" style="float: left;" id="lblRegionName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).RegionName : ''"></div>
-                            </div>
-                        </td>
-                    </tr>
-                     <tr>
-                         <td class="formLabel">§§TBL/TENANT</td>
-                         <td>
-                             <div style="width:300px; display: inline-flex; white-space:nowrap;" >
-                                 <div class="formLabel" style="float: left;font-weight: bold" id="lblTenantName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).TenantName : ''"></div>
-                             </div>
-                         </td>
-                     </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/LATI</td>
-                        <td>
-                            <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/LONGI</td>
-                        <td>
-                            <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-                        </td>
-                    </tr>
-                    <tr data-bind="visible: _vars.RoleID == adminRoleID">
-                        <td colspan="2" style="text-align: center;">
-                            <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
-                            &nbsp;
-                            <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-                            &nbsp;
-                            <input type="button" class="formButtonDisabled" id="btnSetPosition" value="§§BTN/POS" onclick="openMapSelectLatLong();" />
-                        </td>
-                    </tr>
-                </table>
-                <br />
-                <br />
-                <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
-            </td>
+            </tr>
+
+         <tr>
+             <td style="vertical-align: top; display: inline-block;">
+                 <table border="0" class="formTable">
+                     <tbody style="column-count: 3; display: table-cell;">
+                         <tr>
+                             <td class="formLabel">§§TBL/NAME</td>
+                             <td>
+                                 <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/DESCR</td>
+                             <td>
+                                 <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+
+
+                         <tr>
+                             <td class="formLabel">§§TBL/SITE_TYPE</td>
+                             <td>
+                                 <div style="width: 300px; display: inline-flex; white-space: nowrap;">
+                                     <div class="formLabel" style="float: left" id="lblSiteType" data-bind="text: Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()) ? Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()).SiteTypeName : ''"></div>
+                                 </div>
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/SITE_SUBTYPE</td>
+                             <td>
+                                 <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: Subtype, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption"></select>
+                             </td>
+                         </tr>
+
+                         <tr>
+                             <td class="formLabel">§§TBL/ENELSAIT</td>
+                             <td>
+                                 <input id="txtSiteEnelSaitID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSaitID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+
+                         <tr>
+                             <td class="formLabel">§§TBL/ENELSOURCE</td>
+                             <td>
+                                 <input id="txtSiteEnelSourceID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSourceID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/CITY</td>
+                             <td>
+                                 <input type="text" id="ddlSiteCity" style="width: 100%" class="formInput" disabled="disabled" 
+                                     data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/REGION</td>
+                             <td>
+                                 <div style="width: 300px; display: inline-flex; white-space: nowrap;">
+                                     <div class="formLabel" style="float: left;" id="lblRegionName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).RegionName : ''"></div>
+                                 </div>
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/TENANT</td>
+                             <td>
+                                 <div style="width: 300px; display: inline-flex; white-space: nowrap;">
+                                     <div class="formLabel" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).TenantName : ''"></div>
+                                 </div>
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/LATI</td>
+                             <td>
+                                 <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+                         <tr>
+                             <td class="formLabel">§§TBL/LONGI</td>
+                             <td>
+                                 <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                             </td>
+                         </tr>
+                         <tr data-bind="visible: _vars.RoleID == adminRoleID">
+                             <td colspan="2" style="text-align: center;">
+                                 <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
+                                 &nbsp;
+                      <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
+                                 &nbsp;
+                       <input type="button" class="formButtonDisabled" id="btnSetPosition" value="§§BTN/POS" onclick="openMapSelectLatLong();" />
+                                   &nbsp;
+                        <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="margin: 10px;width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+
+                             </td>
+
+                         </tr>
+
+                     </tbody>
+
+                 </table>
+
+                 <br />
+                 <br />
+             </td>
         </tr>
         <tr style="vertical-align: bottom; text-align: center">
-            <td id="tdPaging">
-                <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                <!--/ko-->
-            </td>
+ 
         </tr>
     </table>
 

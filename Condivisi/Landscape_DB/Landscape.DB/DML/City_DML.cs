@@ -8,7 +8,7 @@ namespace Landscape.DB.DML
         #region attributes
         int     _CityID;
         String  _CityName;
-
+        int     _CityProvinceID;
         Double  _CityLatitude;
         Double  _CityLongitude;
         int     _RegionID;
@@ -29,6 +29,11 @@ namespace Landscape.DB.DML
         {
             get { return _CityName; }
             set { _CityName = value; }
+        }
+        public int CityProvinceID
+        {
+            get { return _CityProvinceID; }
+            set { _CityProvinceID = value; }
         }
         public Double CityLatitude
         {

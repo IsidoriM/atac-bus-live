@@ -11,6 +11,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
 using Landscape.LogController;
+using Landscape.DB.DML.DeviceFilter;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -264,6 +265,62 @@ namespace Landscape.DeviceConfiguration.Controllers
             }
 
         }
+
+
+        [HttpPost, Route("DeviceFilterGet")]
+        public HttpResponseMessage DeviceFilterGet(DeviceFilterRequest request)
+        {
+            Device_BLL device_bll = new Device_BLL();
+
+            try
+            {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                int totalPages;
+                int totalCount;
+
+                List<DeviceFilterResultDTO> result = device_bll.DeviceFilterGet(
+                    request.UserID,
+                    request.Param,
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Device.DeviceFilterGet: " + e.Message, "DeviceFilterGet", "Device", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Device.DeviceFilterGet: " + e.Message, "DeviceFilterGet", "Device", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (device_bll != null)
+                    device_bll.CloseConnection();
+            }
+        }
+
 
 
     }

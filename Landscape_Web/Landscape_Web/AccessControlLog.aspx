@@ -65,9 +65,9 @@
                     </tr>
                 </tbody>
             </table>
-            
-            <div style="position: relative; left: 50%;">
-                <table style="transform:translate(-50%,0)">
+
+            <div style="display: flex; justify-content: center;">
+                <table>
                     <tr style="vertical-align:bottom; text-align:center;">
                         <td id="tdPaging" data-bind="visible: page().length">
                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }--><!--/ko-->

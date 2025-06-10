@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Collections.Generic;
 
 using Landscape.DB.DML;
+using Landscape.DB.DML.SiteFilter;
 
 namespace Landscape.DB.DAL
 {
@@ -117,6 +118,9 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@SiteDescr", SqlDbType.VarChar).Value = Item.SiteDescr;
             oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
             oComm.Parameters.Add("@SiteLongitude", SqlDbType.Float).Value = Item.SiteLongitude;
+
+            oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar).Value = Item.EnelSourceID;
+            oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar).Value = Item.EnelSaitID;
 
             if (Item.SiteImgIconID>0)
                 oComm.Parameters.Add("@SiteImgIconID", SqlDbType.Int).Value = Item.SiteImgIconID;
@@ -240,6 +244,58 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        public SqlDataReader SiteFilterGet(int userId, SiteFilter filter)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteFilterGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = filter.SiteID;
+                oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
+                oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = filter.SiteSubtypeID != null ? (object)filter.SiteSubtypeID : DBNull.Value;
+                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
+                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
+                oComm.Parameters.Add("@CityID", SqlDbType.Int).Value = filter.CityID != null ? (object)filter.CityID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSaitID) ? (object)filter.EnelSaitID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSourceID) ? (object)filter.EnelSourceID : DBNull.Value;
+
+
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
+
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "SiteName";
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
+                DataTable tvp = new DataTable();
+                tvp.Columns.Add("Value", typeof(int));
+                if (filter.TenantIDs != null)
+                {
+                    foreach (int id in filter.TenantIDs)
+                    {
+                        tvp.Rows.Add(id);
+                    }
+                }
+                SqlParameter tvpParam = oComm.Parameters.Add("@TenantIDs", SqlDbType.Structured);
+                tvpParam.TypeName = "dbo.Table_INT";
+                tvpParam.Value = tvp;
+
+                oReader = oComm.ExecuteReader();
+
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
     }
 
 }

@@ -252,6 +252,7 @@
     <Content Include="ConfigNoticeLevel.aspx" />
     <Content Include="css\accessControlImport.css" />
     <Content Include="css\dashboard.css" />
+    <Content Include="css\filtrableTable.css" />
     <Content Include="Dashboard.aspx" />
     <Content Include="ConfigNoticeState.aspx" />
     <Content Include="ConfigNoticeTempl.aspx" />
@@ -442,6 +443,7 @@
     <Content Include="js\pages\configNoticeTime.js" />
     <Content Include="js\pages\configNoticeGroup.js" />
     <Content Include="js\pages\dashboard.js" />
+    <Content Include="js\stickyTable.js" />
     <Content Include="lang\en\AccessControlArea.aspx.xml" />
     <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\en\AccessControlAssignment.aspx.xml" />
@@ -1084,6 +1086,7 @@
     <Content Include="Video.ashx" />
     <Content Include="Template_ACS_Import.xlsx" />
     <Content Include="Template_UserBadgeImport.xlsx" />
+    <Content Include="Template_BadgeCategoryImport.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

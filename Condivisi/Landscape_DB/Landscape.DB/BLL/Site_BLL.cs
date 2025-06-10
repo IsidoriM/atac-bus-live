@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
+using Landscape.DB.DML.SiteFilter;
 
 namespace Landscape.DB.BLL
 {
@@ -183,6 +184,69 @@ namespace Landscape.DB.BLL
         {
             return ItemDAL.SiteDel(SiteID);
         }
+
+        public List<SiteFilterResultDTO> SiteFilterGet(int userId, SiteFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<SiteFilterResultDTO> result = new List<SiteFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.SiteFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        SiteFilterResultDTO dto = new SiteFilterResultDTO
+                        {
+                            SiteID = Util.NullNumberToZero(reader["SiteID"]),
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+                            SiteDescr = Util.NullStringToEmpty(reader["SiteDescr"]),
+                            
+                            EnelSaitID = Util.NullStringToEmpty(reader["EnelSaitID"]),
+                            EnelSourceID = Util.NullStringToEmpty(reader["EnelSourceID"]),
+
+                            SiteLongitude = Util.NullDoubleToZero(reader["SiteLongitude"]),
+                            SiteLatitude = Util.NullDoubleToZero(reader["SiteLatitude"]),
+
+                            SiteSubtypeID = Util.NullNumberToZero(reader["SiteSubtypeID"]),
+                            SiteSubtypeName = Util.NullStringToEmpty(reader["SiteSubtypeName"]),
+                            SiteTypeName = Util.NullStringToEmpty(reader["SiteTypeName"]),
+
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]),
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            CityID = Util.NullNumberToZero(reader["CityID"]),
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        // Imposta i totali solo dalla prima riga
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return result;
+        }
+
+
 
         Site PopulateFromReader(SqlDataReader dr)
         {

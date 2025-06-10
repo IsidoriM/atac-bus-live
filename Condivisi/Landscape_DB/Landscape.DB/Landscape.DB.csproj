@@ -277,6 +277,12 @@
     <Compile Include="DML\AcsAreaAccess_DML.cs" />
     <Compile Include="DML\AcsArea_DML.cs" />
     <Compile Include="DML\AcsBadgeClassification_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsBadgeFilter_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilter_DML.cs" />
     <Compile Include="DML\AcsCompany_DML.cs" />
     <Compile Include="DML\AcsCsvFile_DML.cs" />
     <Compile Include="DML\AcsRole_DML.cs" />
@@ -296,6 +302,9 @@
     <Compile Include="DML\Dashboard\Request\DashTenantAccessHistoryRequestWithUser.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequest.cs" />
     <Compile Include="DML\Dashboard\Request\DashUserLoginHistoryRequestWithUser.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilterRequest_DML.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilterResultDTO_DML.cs" />
+    <Compile Include="DML\DeviceFilter\DeviceFilter_DML.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDownloadFile.cs" />
@@ -326,6 +335,9 @@
     <Compile Include="DML\PersonFilter\AcsUserFilterResultDTO_DML.cs" />
     <Compile Include="DML\PersonFilter\AcsUserFilter_DML.cs" />
     <Compile Include="DML\Region_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilterRequest_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilterResultDTO_DML.cs" />
+    <Compile Include="DML\SiteFilter\SiteFilter_DML.cs" />
     <Compile Include="DML\SiteSubtype_DML.cs" />
     <Compile Include="DML\StatusClassHistoryParam_DML.cs" />
     <Compile Include="DML\StatusClassHistory_DML.cs" />

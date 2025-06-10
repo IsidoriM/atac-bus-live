@@ -309,7 +309,7 @@ function syncronizeDateFromText(id_text) {
 
 function initFilterDateInput() {
     // Gestione filtri date
-    $('#txtDtStart, #txtDtEnd',).change(function () {
+    $('#txtDtStart, #txtDtEnd').change(function () {
         checkHasValues();
     });
 
@@ -388,7 +388,7 @@ function checkHasValues(){
 // LOG AREA
 function initFilterDateInputLog() {
     // Gestione filtri date
-    $('#txtDtStartLog, #txtDtEndLog',).change(function () {
+    $('#txtDtStartLog, #txtDtEndLog').change(function () {
         checkHasValuesLog();
         GetMyLogs();
     });
@@ -595,7 +595,7 @@ function GetUsersTenants_Active() {
     _api("getList", "Dashboard", "DashAcsUserCountByTenantGet", "", GenerateBlockTerritorialUnit);
 }
 function GenerateBlockTerritorialUnit(result) {
-
+    
     const numeroGU = result.length; // Numero totale di blocchi
     const guXRiga = 13; // Numero di blocchi per riga  modificare anche nel css  .block-container-disabled flex:
     const container = document.getElementById("containerTU"); // Contenitore principale
@@ -652,7 +652,7 @@ function GenerateBlockTerritorialUnit(result) {
                 img.style = contatore.style;
 
                 // Crea il numero
-                const c = contatore.id == "imgDevice" ? countUnit.DeviceCount : contatore.id == "imgCabina" ? countUnit.SiteCount : contatore.id == "imgPersons" ? countUnit.AcsUserCount :0;
+                   const c = countUnit? contatore.id == "imgDevice" ? countUnit.DeviceCount : contatore.id == "imgCabina" ? countUnit.SiteCount : contatore.id == "imgPersons" ? countUnit.AcsUserCount :0 :0;
                 const numeroSpan = document.createElement("span");
                 numeroSpan.textContent = c; //  ` ${contatore.numero}`; // Spazio e numero
                 numeroSpan.style.marginLeft = "10px"; // Spazio tra immagine e numero
@@ -672,6 +672,8 @@ function GenerateBlockTerritorialUnit(result) {
             if (!result[count].IsCurrentUser) {
                 block.classList.remove("block-container");
                 block.classList.add("block-container-disabled");
+                block.classList.add("block-area");
+
             } else {
                 block.classList.add("block-area");
                 attachBlockEventListener(block, result[count]);

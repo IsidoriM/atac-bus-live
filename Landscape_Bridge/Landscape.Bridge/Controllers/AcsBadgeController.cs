@@ -6,6 +6,8 @@ using CsvHelper.Configuration;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.DML.PersonFilter;
 using Landscape.Server.Models.CSVModels;
 using System;
 using System.Collections.Generic;
@@ -29,7 +31,8 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsBadgeGet/{TenantID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeGetAsync(int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
-            int UserID = TenantID > 0 ? Global.GetCurrentUserID(this) : 0;
+            // int UserID = TenantID > 0 ? Global.GetCurrentUserID(this) : 0;
+            int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"AcsBadge/AcsBadgeGet/{TenantID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}");
             return bridge.CallGet(command);
         }
@@ -99,6 +102,24 @@ namespace Landscape.Server.Controllers
             StringContent parameter = core.Content<badgeCSVUpl>(acs);
             string command = core.getUrl("AcsBadge/AcsBadgeCSVUpload");
             return bridge.CallPost(command, parameter);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsBadgeFilterGet")]
+        public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilter param)
+        {
+            AcsBadgeFilterRequest request = new AcsBadgeFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsBadgeFilterRequest>(request);
+
+            string command = core.getUrl("AcsBadge/AcsBadgeFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
 
     }

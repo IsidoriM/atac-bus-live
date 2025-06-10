@@ -43,11 +43,11 @@
 				</LangLabel>
 			<LangLabel>
 					<Name>TENANT_USER</Name>
-					<Text>U.T. Persone</Text>
+					<Text>Area Persone</Text>
 				</LangLabel>	
 			<LangLabel>
 					<Name>TENANT_BADGE</Name>
-					<Text>U.T. Chiavi</Text>
+					<Text>Area Chiavi</Text>
 				</LangLabel>
 			</Labels>
 		</LangGroup>

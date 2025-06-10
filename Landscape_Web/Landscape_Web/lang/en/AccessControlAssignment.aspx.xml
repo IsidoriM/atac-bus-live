@@ -27,19 +27,19 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_CODE</Name>
-					<Text>Marcatura</Text>
+					<Text>Branding</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>BADGE_SN</Name>
-					<Text>Etichetta</Text>
+					<Text>Marker</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>TENANT_USER</Name>
-					<Text>Ten. User</Text>
+					<Text>User Area</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>TENANT_BADGE</Name>
-					<Text>Ten. Badge</Text>
+					<Text>Badge Area</Text>
 				</LangLabel>
 			</Labels>
 		</LangGroup>
