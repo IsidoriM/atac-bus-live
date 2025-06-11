@@ -285,6 +285,9 @@
     <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilter_DML.cs" />
     <Compile Include="DML\AcsCompany_DML.cs" />
     <Compile Include="DML\AcsCsvFile_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilter_DML.cs" />
     <Compile Include="DML\AcsRole_DML.cs" />
     <Compile Include="DML\AcsUserBadgeAssigment_DML.cs" />
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
@@ -305,6 +308,9 @@
     <Compile Include="DML\DeviceFilter\DeviceFilterRequest_DML.cs" />
     <Compile Include="DML\DeviceFilter\DeviceFilterResultDTO_DML.cs" />
     <Compile Include="DML\DeviceFilter\DeviceFilter_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilterRequest_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilterResultDTO_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilter_DML.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDownloadFile.cs" />

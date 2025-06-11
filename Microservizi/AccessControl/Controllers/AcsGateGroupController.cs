@@ -2,6 +2,7 @@
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsGateGroupFilter;
 using Landscape.LogController;
 using System;
 using System.Collections.Generic;
@@ -90,6 +91,65 @@ namespace Landscape.AccessControl.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
 
+        }
+
+        [HttpPost]
+        [Route("AcsGateGroupFilterGet")]
+        public HttpResponseMessage AcsGateGroupFilterGet(AcsGateGroupFilterRequest request)
+        {
+            AcsGateGroup_BLL acsGateGroup_bll = new AcsGateGroup_BLL();  
+
+            try
+            {
+                if (request == null || request.Param == null)
+                {
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida. Il corpo della richiesta o i parametri sono mancanti.");
+                }
+
+           
+                int totalPages;
+                int totalCount;
+
+                List<AcsGateGroupFilterResultDTO> result = acsGateGroup_bll.AcsGateGroupFilterGet(
+                    request.UserID,
+                    request.Param, 
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL AcsGateGroup.AcsGateGroupFilterGet: " + e.Message, "AcsGateGroupFilterGet", "AcsGateGroup", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR AcsGateGroup.AcsGateGroupFilterGet: " + e.Message, "AcsGateGroupFilterGet", "AcsGateGroup", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (acsGateGroup_bll != null)
+                    acsGateGroup_bll.CloseConnection(); 
+                
+            }
         }
 
         [HttpGet, Route("AcsGateGroupDel/{AcsGateGroupID}/{UserID}/{RoleID}/{TenantID}")]

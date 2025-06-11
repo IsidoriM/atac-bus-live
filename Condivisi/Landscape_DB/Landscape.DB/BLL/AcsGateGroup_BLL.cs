@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsGateGroupFilter;
 using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
@@ -50,6 +51,59 @@ namespace Landscape.DB.BLL
         public int AcsGateGroupUpd(int UserID, int TenantID, AcsGateGroup Item)
         {
             return ItemDAL.AcsGateGroupUpd(UserID, TenantID, Item);
+        }
+
+        public List<AcsGateGroupFilterResultDTO> AcsGateGroupFilterGet(int userId, AcsGateGroupFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsGateGroupFilterResultDTO> result = new List<AcsGateGroupFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsGateGroupFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        AcsGateGroupFilterResultDTO dto = new AcsGateGroupFilterResultDTO
+                        {
+                            AcsGateGroupID = Util.NullNumberToZero(reader["AcsGateGroupID"]),
+                            AcsGateGroupName = Util.NullStringToEmpty(reader["AcsGateGroupName"]),
+                            AcsGateGroupLocationID = Util.NullNumberToZero(reader["AcsGateGroupLocationID"]),
+
+                            LocationName = Util.NullStringToEmpty(reader["LocationName"]),
+                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]), 
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+                            CityID = Util.NullNumberToZero(reader["CityID"]),             
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]),     
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),         
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]), 
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0) 
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero dei dati di AcsGateGroup.", ex);
+            }
+
+            return result;
         }
 
         public int AcsGateGroupDel(int TenantID, int AcsGateGroupID)
