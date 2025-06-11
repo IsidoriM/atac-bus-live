@@ -38,10 +38,12 @@
             this.label5 = new System.Windows.Forms.Label();
             this.lstTag = new System.Windows.Forms.ListBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.pnlAPI = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.treeAPI = new System.Windows.Forms.TreeView();
             this.txtWebRoot = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.pnlWebPages = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lstWebFunctions = new System.Windows.Forms.ListBox();
@@ -57,10 +59,10 @@
             this.menuTag = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripTagDel = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripRenTag = new System.Windows.Forms.ToolStripMenuItem();
+            this.copiaAutorizzazioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.eliminaAutorizzazioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuWebFunctions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
-            this.pnlAPI = new System.Windows.Forms.Panel();
-            this.pnlWebPages = new System.Windows.Forms.Panel();
             this.picFindPage = new System.Windows.Forms.PictureBox();
             this.picFindController = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -80,7 +82,9 @@
             // 
             // txtBridgeRoot
             // 
+            this.txtBridgeRoot.BackColor = System.Drawing.Color.DimGray;
             this.txtBridgeRoot.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtBridgeRoot.ForeColor = System.Drawing.Color.White;
             this.txtBridgeRoot.Location = new System.Drawing.Point(8, 16);
             this.txtBridgeRoot.Name = "txtBridgeRoot";
             this.txtBridgeRoot.Size = new System.Drawing.Size(312, 13);
@@ -89,8 +93,9 @@
             // 
             // btnReadFiles
             // 
-            this.btnReadFiles.BackColor = System.Drawing.Color.LightGray;
+            this.btnReadFiles.BackColor = System.Drawing.Color.DimGray;
             this.btnReadFiles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReadFiles.ForeColor = System.Drawing.Color.White;
             this.btnReadFiles.Location = new System.Drawing.Point(264, 136);
             this.btnReadFiles.Name = "btnReadFiles";
             this.btnReadFiles.Size = new System.Drawing.Size(184, 24);
@@ -101,7 +106,9 @@
             // 
             // txtDBConn
             // 
+            this.txtDBConn.BackColor = System.Drawing.Color.DimGray;
             this.txtDBConn.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtDBConn.ForeColor = System.Drawing.Color.White;
             this.txtDBConn.Location = new System.Drawing.Point(8, 16);
             this.txtDBConn.Name = "txtDBConn";
             this.txtDBConn.Size = new System.Drawing.Size(248, 13);
@@ -112,7 +119,7 @@
             // imageList1
             // 
             this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.TransparentColor = System.Drawing.Color.DimGray;
             this.imageList1.Images.SetKeyName(0, "cloud.png");
             this.imageList1.Images.SetKeyName(1, "web.png");
             this.imageList1.Images.SetKeyName(2, "function.png");
@@ -120,10 +127,11 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.lstTag);
             this.groupBox1.Controls.Add(this.txtDBConn);
+            this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(224, 1);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(264, 128);
@@ -145,8 +153,10 @@
             // 
             // lstTag
             // 
+            this.lstTag.BackColor = System.Drawing.Color.DimGray;
             this.lstTag.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.lstTag.DisplayMember = "AuthTagName";
+            this.lstTag.ForeColor = System.Drawing.Color.White;
             this.lstTag.FormattingEnabled = true;
             this.lstTag.Location = new System.Drawing.Point(8, 40);
             this.lstTag.Name = "lstTag";
@@ -158,18 +168,27 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.groupBox2.Controls.Add(this.pnlAPI);
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.treeAPI);
             this.groupBox2.Controls.Add(this.txtBridgeRoot);
             this.groupBox2.Controls.Add(this.picFindController);
+            this.groupBox2.ForeColor = System.Drawing.Color.White;
             this.groupBox2.Location = new System.Drawing.Point(8, 168);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(328, 576);
             this.groupBox2.TabIndex = 12;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Controllers";
+            // 
+            // pnlAPI
+            // 
+            this.pnlAPI.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
+            this.pnlAPI.Name = "pnlAPI";
+            this.pnlAPI.Size = new System.Drawing.Size(7, 504);
+            this.pnlAPI.TabIndex = 17;
             // 
             // label1
             // 
@@ -185,7 +204,9 @@
             // 
             // treeAPI
             // 
+            this.treeAPI.BackColor = System.Drawing.Color.DimGray;
             this.treeAPI.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.treeAPI.ForeColor = System.Drawing.Color.White;
             this.treeAPI.ImageIndex = 0;
             this.treeAPI.ImageList = this.imageList1;
             this.treeAPI.Location = new System.Drawing.Point(8, 32);
@@ -197,7 +218,9 @@
             // 
             // txtWebRoot
             // 
+            this.txtWebRoot.BackColor = System.Drawing.Color.DimGray;
             this.txtWebRoot.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtWebRoot.ForeColor = System.Drawing.Color.White;
             this.txtWebRoot.Location = new System.Drawing.Point(8, 16);
             this.txtWebRoot.Name = "txtWebRoot";
             this.txtWebRoot.Size = new System.Drawing.Size(312, 13);
@@ -206,7 +229,7 @@
             // 
             // groupBox3
             // 
-            this.groupBox3.BackColor = System.Drawing.Color.LightGray;
+            this.groupBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.groupBox3.Controls.Add(this.picFindPage);
             this.groupBox3.Controls.Add(this.pnlWebPages);
             this.groupBox3.Controls.Add(this.label3);
@@ -215,12 +238,21 @@
             this.groupBox3.Controls.Add(this.lstWebFunctions);
             this.groupBox3.Controls.Add(this.treeWebPages);
             this.groupBox3.Controls.Add(this.label4);
+            this.groupBox3.ForeColor = System.Drawing.Color.White;
             this.groupBox3.Location = new System.Drawing.Point(376, 168);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(328, 576);
             this.groupBox3.TabIndex = 14;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Pagine WEB";
+            // 
+            // pnlWebPages
+            // 
+            this.pnlWebPages.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.pnlWebPages.Location = new System.Drawing.Point(320, 48);
+            this.pnlWebPages.Name = "pnlWebPages";
+            this.pnlWebPages.Size = new System.Drawing.Size(7, 392);
+            this.pnlWebPages.TabIndex = 17;
             // 
             // label3
             // 
@@ -248,8 +280,10 @@
             // 
             // lstWebFunctions
             // 
+            this.lstWebFunctions.BackColor = System.Drawing.Color.DimGray;
             this.lstWebFunctions.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.lstWebFunctions.DisplayMember = "pageActionName";
+            this.lstWebFunctions.ForeColor = System.Drawing.Color.White;
             this.lstWebFunctions.FormattingEnabled = true;
             this.lstWebFunctions.Location = new System.Drawing.Point(8, 488);
             this.lstWebFunctions.Name = "lstWebFunctions";
@@ -260,8 +294,10 @@
             // 
             // treeWebPages
             // 
+            this.treeWebPages.BackColor = System.Drawing.Color.DimGray;
             this.treeWebPages.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.treeWebPages.CheckBoxes = true;
+            this.treeWebPages.ForeColor = System.Drawing.Color.White;
             this.treeWebPages.ImageIndex = 0;
             this.treeWebPages.ImageList = this.imageList1;
             this.treeWebPages.Location = new System.Drawing.Point(8, 32);
@@ -336,23 +372,39 @@
             // 
             this.menuTag.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripTagDel,
-            this.toolStripRenTag});
+            this.toolStripRenTag,
+            this.copiaAutorizzazioniToolStripMenuItem,
+            this.eliminaAutorizzazioniToolStripMenuItem});
             this.menuTag.Name = "menuWeb";
-            this.menuTag.Size = new System.Drawing.Size(126, 48);
+            this.menuTag.Size = new System.Drawing.Size(189, 92);
             // 
             // toolStripTagDel
             // 
             this.toolStripTagDel.Name = "toolStripTagDel";
-            this.toolStripTagDel.Size = new System.Drawing.Size(125, 22);
+            this.toolStripTagDel.Size = new System.Drawing.Size(188, 22);
             this.toolStripTagDel.Text = "Elimina";
             this.toolStripTagDel.Click += new System.EventHandler(this.toolStripTagDel_Click);
             // 
             // toolStripRenTag
             // 
             this.toolStripRenTag.Name = "toolStripRenTag";
-            this.toolStripRenTag.Size = new System.Drawing.Size(125, 22);
+            this.toolStripRenTag.Size = new System.Drawing.Size(188, 22);
             this.toolStripRenTag.Text = "Rinomina";
             this.toolStripRenTag.Click += new System.EventHandler(this.toolStripRenTag_Click);
+            // 
+            // copiaAutorizzazioniToolStripMenuItem
+            // 
+            this.copiaAutorizzazioniToolStripMenuItem.Name = "copiaAutorizzazioniToolStripMenuItem";
+            this.copiaAutorizzazioniToolStripMenuItem.Size = new System.Drawing.Size(188, 22);
+            this.copiaAutorizzazioniToolStripMenuItem.Text = "Copia autorizzazioni";
+            this.copiaAutorizzazioniToolStripMenuItem.Click += new System.EventHandler(this.copiaAutorizzazioniToolStripMenuItem_Click);
+            // 
+            // eliminaAutorizzazioniToolStripMenuItem
+            // 
+            this.eliminaAutorizzazioniToolStripMenuItem.Name = "eliminaAutorizzazioniToolStripMenuItem";
+            this.eliminaAutorizzazioniToolStripMenuItem.Size = new System.Drawing.Size(188, 22);
+            this.eliminaAutorizzazioniToolStripMenuItem.Text = "Elimina autorizzazioni";
+            this.eliminaAutorizzazioniToolStripMenuItem.Click += new System.EventHandler(this.eliminaAutorizzazioniToolStripMenuItem_Click);
             // 
             // menuWebFunctions
             // 
@@ -368,25 +420,9 @@
             this.toolStripWebFunctDelete.Text = "Elimina";
             this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
             // 
-            // pnlAPI
-            // 
-            this.pnlAPI.BackColor = System.Drawing.Color.DarkGray;
-            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
-            this.pnlAPI.Name = "pnlAPI";
-            this.pnlAPI.Size = new System.Drawing.Size(8, 504);
-            this.pnlAPI.TabIndex = 17;
-            // 
-            // pnlWebPages
-            // 
-            this.pnlWebPages.BackColor = System.Drawing.Color.DarkGray;
-            this.pnlWebPages.Location = new System.Drawing.Point(320, 48);
-            this.pnlWebPages.Name = "pnlWebPages";
-            this.pnlWebPages.Size = new System.Drawing.Size(8, 392);
-            this.pnlWebPages.TabIndex = 17;
-            // 
             // picFindPage
             // 
-            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
             this.picFindPage.Location = new System.Drawing.Point(304, 0);
             this.picFindPage.Name = "picFindPage";
             this.picFindPage.Size = new System.Drawing.Size(24, 16);
@@ -397,7 +433,7 @@
             // 
             // picFindController
             // 
-            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier;
+            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
             this.picFindController.Location = new System.Drawing.Point(304, 0);
             this.picFindController.Name = "picFindController";
             this.picFindController.Size = new System.Drawing.Size(24, 16);
@@ -430,6 +466,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.ClientSize = new System.Drawing.Size(711, 751);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -496,5 +533,7 @@
         private System.Windows.Forms.Panel pnlWebPages;
         private System.Windows.Forms.PictureBox picFindController;
         private System.Windows.Forms.PictureBox picFindPage;
+        private System.Windows.Forms.ToolStripMenuItem copiaAutorizzazioniToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem eliminaAutorizzazioniToolStripMenuItem;
     }
 }
