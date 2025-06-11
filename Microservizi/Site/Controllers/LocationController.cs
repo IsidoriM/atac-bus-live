@@ -13,6 +13,7 @@ using System.Linq;
 using CallingClasses;
 using Landscape.WebSite;
 using Landscape.LogController;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.Placement.Controllers
 {
@@ -289,6 +290,63 @@ namespace Landscape.Placement.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
 
+        }
+
+        [HttpPost, Route("LocationFilterGet")]
+        public HttpResponseMessage LocationFilterGet(LocationFilterRequest request)
+        {
+            Location_BLL location_bll = new Location_BLL(); ; 
+
+            try
+            {
+                if (request == null || request.Param == null)
+                {
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida. Il corpo della richiesta o i parametri sono mancanti.");
+                }
+
+                int totalPages;
+                int totalCount;
+
+                List<LocationFilterResultDTO> result = location_bll.LocationFilterGet(
+                    request.UserID,
+                    request.Param, 
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Location.LocationFilterGet: " + e.Message, "LocationFilterGet", "Location", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Location.LocationFilterGet: " + e.Message, "LocationFilterGet", "Location", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (location_bll != null)
+                    location_bll.CloseConnection(); 
+                
+            }
         }
 
         [HttpGet, Route("LocationDel/{LocationID}/{UserID}/{RoleID}/{TenantID}")]
