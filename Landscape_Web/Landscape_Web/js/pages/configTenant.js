@@ -8,6 +8,50 @@ var maxImageWidth = 8000;
 var maxImageSize = 3;
 var self = this;
 
+
+
+var stickyTable = null;
+const nameUniqueTable = 'ConfigTenant1';
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "ID",
+        order: "TenantID",
+        get filter_value() { return ""; },
+        set filter_value(value) { return ""; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "name",
+        label: "Nome",
+        order: "TenantName",
+        get filter_value() { return searchText; },
+        set filter_value(value) { return searchText = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Nome: ${value}`)
+    },
+    {
+        field: "desc",
+        label: "Descrizione",
+        order: "TenantDesc",
+        get filter_value() { return ""; },
+        set filter_value(value) { return ""; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Description: ${value}`)
+    }
+];
+
+
 //RDD search
 var searchFilterDeafult = {
     "searchText": null
@@ -134,7 +178,7 @@ function btnOnDelete() {
     });
 }
 
-function onSearch() {
+function onSearch_OLD() {
     bootbox.prompt({
         title: msgItemFind,
         value: searchText,
@@ -146,6 +190,80 @@ function onSearch() {
         }
     });
 }
+
+// filter Name   => string
+function onSearchName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchText_Input" value="${searchText || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchText = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchText_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchText = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchText_Input");
+    });
+}
+
+
+/*  Funzioni per attachFocus */
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    // Imposta il focus sull'elemento
+    element.focus();
+
+    // Aggiunge un listener per il keydown
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
+
+// Clear All filter
+function clearAllFilter() {
+
+    stickyTable.resetAllFilter(filterConfig, 'tenant')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
 
 function getItem(result) {
 
@@ -199,6 +317,9 @@ $(document).ready(function () {
     $(document).ready(function () {
 
         dataGet();
+        // Inizializzazione // tab
+        stickyTable = new StickyTable('tblData', nameUniqueTable)
+
 
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");

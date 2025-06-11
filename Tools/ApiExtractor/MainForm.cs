@@ -49,6 +49,17 @@ namespace ApiExtractor
         bool checksUpdating = false;
         bool mouseOnTreeAPI = false;
         string filterController = "", filterPage = "";
+        DbAuthTag srcItem, dstItem;
+        bool copyTagAuthMode = false;
+        Dictionary<string, Image> imageCache = new Dictionary<string, Image>();
+
+        void InitImages()
+        {
+            imageCache["cloud"] = Image.FromFile("img\\cloud.png").Resize(18,18);
+            imageCache["web"] = Image.FromFile("img\\web.png").Resize(18,18);;
+            imageCache["function"] = Image.FromFile("img\\function.png").Resize(18,18);;
+            imageCache["container"] = Image.FromFile("img\\container.png").Resize(18,18);;
+        }
 
         public MainForm()
         {
@@ -72,8 +83,8 @@ namespace ApiExtractor
             pageActions.Add(new PageAction(4, "VIEW_LINK"));
 
             lstWebFunctions.DataSource = pageActions;
+            InitImages();
         }
-
 
         int GetTreeScrollPosition(TreeView tree)
         {
@@ -245,7 +256,7 @@ namespace ApiExtractor
 
             using (Graphics g = Graphics.FromImage(bmp))
             {
-                g.Clear(Color.Gray);
+                g.Clear(Color.FromArgb(64,64,64));
 
                 var allNodes = GetAllNodes(treeView.Nodes).ToList();
                 int totalNodes = allNodes.Count;
@@ -265,8 +276,15 @@ namespace ApiExtractor
                 }
             }
 
+            if(!hasChecked)
+            {
+                using (Graphics g = Graphics.FromImage(bmp))
+                {
+                    g.Clear(Color.FromArgb(32,32,32));
+                }
+            }
+
             pnl.BackgroundImage = bmp;
-            pnl.Visible = hasChecked; // Nasconde il pannello se non ci sono nodi checked
         }
 
         private IEnumerable<TreeNode> GetAllNodes(TreeNodeCollection nodes)
@@ -315,12 +333,9 @@ namespace ApiExtractor
 
             // Determina il colore del testo
             Color textColor = Color.Fuchsia;
-            Color colorExists = Color.FromArgb(50, 50, 50);
-            Color nullColor = Color.LightGray;
-            Color colorAuthorized = Color.DarkCyan;
-
-            if(e.Node.FullPath.Contains("AccessControlArea.aspx\\btnNew") && !e.Node.Checked)
-                ;
+            Color colorExists = Color.White;
+            Color nullColor = Color.FromArgb(50, 50, 50);
+            Color colorAuthorized = Color.Cyan;
 
             if (e.Node.Checked)
                 textColor = colorAuthorized;
@@ -330,9 +345,7 @@ namespace ApiExtractor
                 textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
 
             if (isSelected)
-            {
                 textColor = isFocused ? SystemColors.HighlightText : SystemColors.ControlText;
-            }
 
             int xOffset = e.Bounds.X;
 
@@ -358,7 +371,6 @@ namespace ApiExtractor
                 else
                 {
                     // Fallback per quando gli stili visivi non sono abilitati
-                   // ControlPaint.DrawPlusMinus(e.Graphics, expanderRect, !e.Node.IsExpanded, ButtonState.Normal);
                 }
         
                 expanderOffset = expanderSize + 4; // Spaziatura dopo il segno
@@ -366,26 +378,31 @@ namespace ApiExtractor
             xOffset += expanderOffset;
 
             // 2. DISEGNA L'IMMAGINE DEL NODO
+            string imageKey;
             int imageOffset = 0;
-            if (tree.ImageList != null)
+
+            if(tree.Name == "treeAPI")
             {
-                int imageIndex = e.Node.ImageIndex;
-                string imageKey = e.Node.ImageKey;
-        
-                Image nodeImage = null;
-        
-                if (!string.IsNullOrEmpty(imageKey))
-                    nodeImage = tree.ImageList.Images[imageKey];
-                else if (imageIndex >= 0 && imageIndex < tree.ImageList.Images.Count)
-                    nodeImage = tree.ImageList.Images[imageIndex];
-        
-                if (nodeImage != null)
-                {
-                    int imageY = e.Bounds.Y + (e.Bounds.Height - nodeImage.Height) / 2;
-                    e.Graphics.DrawImage(nodeImage, xOffset, imageY);
-                    imageOffset = nodeImage.Width + 4; // Spaziatura dopo l'immagine
-                }
+                if(e.Node.Level == 0)
+                    imageKey = "cloud";
+                else
+                    imageKey = "function";
             }
+            else
+            {
+                if(e.Node.Level == 0)
+                    imageKey = "web";
+                else
+                    imageKey = "container";
+            }
+
+            if (!string.IsNullOrEmpty(imageKey) && imageCache.TryGetValue(imageKey, out Image nodeImage))
+            {
+                int imageY = e.Bounds.Y + (e.Bounds.Height - nodeImage.Height) / 2;
+                e.Graphics.DrawImage(nodeImage, xOffset, imageY);
+                imageOffset = nodeImage.Width + 4; // Spaziatura dopo l'immagine
+            }
+
             xOffset += imageOffset;
 
             // 3. DISEGNA LA CHECKBOX (solo per nodi figli)
@@ -398,9 +415,7 @@ namespace ApiExtractor
                     e.Bounds.Y + (e.Bounds.Height - checkboxHeight) / 2
                 );
         
-                CheckBoxState state = e.Node.Checked 
-                    ? CheckBoxState.CheckedNormal 
-                    : CheckBoxState.UncheckedNormal;
+                CheckBoxState state = e.Node.Checked  ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
             
                 CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
                 xOffset += checkboxWidth + 4; // Spaziatura dopo la checkbox
@@ -452,177 +467,6 @@ namespace ApiExtractor
                 }
             }
         }
-
-        //versione senza il +
-        //private void DrawNode(object sender, DrawTreeNodeEventArgs e)
-        //{
-        //    var tree = sender as TreeView;
-        //    tree.FullRowSelect = true;
-    
-        //    var item = e.Node.Tag;
-        //    bool isSelected = (e.State & TreeNodeStates.Selected) != 0;
-
-        //    // Area completa della riga
-        //    Rectangle fullRowRect = new Rectangle(
-        //        0, 
-        //        e.Bounds.Y, 
-        //        tree.ClientSize.Width, 
-        //        e.Bounds.Height
-        //    );
-
-        //    // Disegna lo sfondo
-        //    if (isSelected)
-        //    {
-        //        Color bgColor = tree.Focused ? SystemColors.Highlight : SystemColors.Control;
-        //        using (Brush bgBrush = new SolidBrush(bgColor))
-        //        {
-        //            e.Graphics.FillRectangle(bgBrush, fullRowRect);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        using (Brush bgBrush = new SolidBrush(tree.BackColor))
-        //        {
-        //            e.Graphics.FillRectangle(bgBrush, fullRowRect);
-        //        }
-        //    }
-
-        //    // Determina il colore del testo
-        //    Color textColor = Color.Fuchsia;
-        //    Color colorExists = Color.FromArgb(50, 50, 50);
-        //    Color nullColor = Color.LightGray;
-        //    Color colorAuthorized = Color.DarkCyan;
-
-        //    if (e.Node.Checked)
-        //        textColor = colorAuthorized;
-        //    else if (item is DbAuthFunction func)
-        //        textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
-        //    else if (item is DbAuthEntity ent)
-        //        textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
-
-        //    if (isSelected)
-        //    {
-        //        textColor = tree.Focused ? SystemColors.HighlightText : SystemColors.ControlText;
-        //    }
-
-        //    int xOffset = e.Bounds.X;
-
-        //    // 1. DISEGNA L'IMMAGINE DEL NODO
-        //    int imageOffset = 0;
-        //    if (tree.ImageList != null)
-        //    {
-        //        int imageIndex = e.Node.ImageIndex;
-        //        string imageKey = e.Node.ImageKey;
-        
-        //        Image nodeImage = null;
-        
-        //        if (!string.IsNullOrEmpty(imageKey))
-        //            nodeImage = tree.ImageList.Images[imageKey];
-        //        else if (imageIndex >= 0 && imageIndex < tree.ImageList.Images.Count)
-        //            nodeImage = tree.ImageList.Images[imageIndex];
-        
-        //        if (nodeImage != null)
-        //        {
-        //            int imageY = e.Bounds.Y + (e.Bounds.Height - nodeImage.Height) / 2;
-        //            e.Graphics.DrawImage(nodeImage, xOffset, imageY);
-        //            imageOffset = nodeImage.Width + 4; // Spaziatura dopo l'immagine
-        //        }
-        //    }
-        //    xOffset += imageOffset;
-
-        //    // 2. DISEGNA LA CHECKBOX (solo per nodi figli)
-        //    if (e.Node.Level > 0)
-        //    {
-        //        int checkboxWidth = 16;
-        //        int checkboxHeight = 16;
-        //        Point checkboxLocation = new Point(
-        //            xOffset, 
-        //            e.Bounds.Y + (e.Bounds.Height - checkboxHeight) / 2
-        //        );
-        
-        //        CheckBoxState state = e.Node.Checked 
-        //            ? CheckBoxState.CheckedNormal 
-        //            : CheckBoxState.UncheckedNormal;
-            
-        //        CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
-        //        xOffset += checkboxWidth + 4; // Spaziatura dopo la checkbox
-        //    }
-
-        //    // 3. DISEGNA IL TESTO
-        //    Rectangle textRect = new Rectangle(
-        //        xOffset,
-        //        e.Bounds.Y,
-        //        tree.ClientSize.Width - xOffset,
-        //        e.Bounds.Height
-        //    );
-
-        //    TextRenderer.DrawText(
-        //        e.Graphics,
-        //        e.Node.Text,
-        //        tree.Font,
-        //        textRect,
-        //        textColor,
-        //        TextFormatFlags.Left | 
-        //        TextFormatFlags.VerticalCenter |
-        //        TextFormatFlags.NoPrefix
-        //    );
-
-        //    e.DrawDefault = false;
-        //}
-
-        //private void DrawNode(object sender, DrawTreeNodeEventArgs e)
-        //{
-        //    var tree = sender as TreeView;
-        //    var item = e.Node.Tag;
-
-        //    Color textColor = Color.Fuchsia;
-        //    Color colorExists = Color.FromArgb(50, 50, 50);
-        //    Color nullColor = Color.LightGray;
-        //    Color colorAuthorized = Color.DarkCyan;
-
-        //    if (e.Node.Checked)
-        //        textColor = colorAuthorized;
-        //    else if (item is DbAuthFunction func)
-        //        textColor = func.AuthFunctionID > 0 ? colorExists : nullColor;
-        //    else if (item is DbAuthEntity ent)
-        //        textColor = ent.AuthEntityID > 0 ? colorExists : nullColor;
-
-        //    int checkboxWidth = 16;
-        //    int spacing = 4;
-        //    int xOffset = e.Bounds.X;
-
-        //    if (e.Node.Level > 0)
-        //    {
-        //        Point checkboxLocation = new Point(xOffset, e.Bounds.Y + (e.Bounds.Height - checkboxWidth) / 2);
-        //        CheckBoxState state = e.Node.Checked ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
-        //        CheckBoxRenderer.DrawCheckBox(e.Graphics, checkboxLocation, state);
-        //        xOffset += checkboxWidth + spacing;
-        //    }
-
-        //    SizeF textSize = e.Graphics.MeasureString(e.Node.Text, tree.Font);
-        //    Rectangle textBounds = new Rectangle(
-        //     xOffset,
-        //     e.Bounds.Y + (e.Bounds.Height - (int)textSize.Height) / 2,
-        //     (int)textSize.Width,
-        //     (int)textSize.Height
-        //    );
-
-        //    if ((e.State & TreeNodeStates.Selected) != 0)
-        //    {
-        //        textColor = SystemColors.HighlightText;
-        //    }
-
-        //    TextRenderer.DrawText(
-        //        e.Graphics,
-        //        e.Node.Text,
-        //        tree.Font,
-        //        textBounds,
-        //        textColor,
-        //        TextFormatFlags.Left | TextFormatFlags.VerticalCenter
-        //    );
-
-        //    e.DrawDefault = false;
-        //}
 
         private void TreeWebPages_DrawNode(object sender, DrawTreeNodeEventArgs e)
         {
@@ -739,6 +583,29 @@ namespace ApiExtractor
                AuthTagGrantID = db.ExecAdd($@"INSERT INTO AuthGrantTag (AuthFunctionID, AuthTagID) VALUES ({function.AuthFunctionID}, {lstTag.SelectedValue})");
 
            return AuthTagGrantID;
+        }
+
+        void CopyGrantsTag(int SrcTagID, int DstTagID, int FunctionType1, int FunctionType2)
+        {
+            db.Exec($@" INSERT INTO AuthGrantTag(AuthFunctionID, AuthTagID)
+                        SELECT	F.AuthFunctionID, {DstTagID}
+                        FROM	AuthGrantTag T, AuthFunction F 
+                        WHERE	T.AuthTagID = {SrcTagID}
+                                AND F.AuthFunctionID = T.AuthFunctionID
+		                        AND (({FunctionType1} = 0 OR F.AuthFunctionTypeID = {FunctionType1}) OR ({FunctionType2} = 0 OR F.AuthFunctionTypeID = {FunctionType2}))");
+        }
+
+        void RemoveGrantsTag(int TagID, int FunctionType1, int FunctionType2)
+        {
+            db.Exec($@" DELETE T
+                        FROM AuthGrantTag T
+                        JOIN AuthFunction F ON F.AuthFunctionID = T.AuthFunctionID
+                        WHERE T.AuthTagID = {TagID}
+                          AND (
+                                ({FunctionType1} = 0 OR F.AuthFunctionTypeID = {FunctionType1})
+                             OR ({FunctionType2} = 0 OR F.AuthFunctionTypeID = {FunctionType2})
+                          );
+                        ");
         }
 
         void UpdateFunction(DbAuthEntity parentEntity, DbAuthFunction function, bool enabled)
@@ -949,6 +816,43 @@ namespace ApiExtractor
 
         private void lstTag_SelectedIndexChanged(object sender, EventArgs e)
         {
+            int funcType1, funcType2;
+
+            if(copyTagAuthMode)
+            {
+                copyTagAuthMode = false;
+                dstItem = (DbAuthTag)lstTag.SelectedItem;
+                var res = FunctionTypeSelector.Show("Seleziona le tipologie autorizzative da copiare");
+
+                if (res.HasValue)
+                { 
+                    funcType1 = res.Value.controllers ? 1 : 0;
+                    funcType2 = res.Value.webPages ? 2 : 0;
+
+                    Console.WriteLine($"Controllers: {res.Value.controllers}, WebPages: {res.Value.webPages}");
+                    CopyGrantsTag(srcItem.AuthTagID, dstItem.AuthTagID, funcType1, funcType2);
+
+                    GetDbData();
+
+                    if(res.Value.controllers)
+                        RedrawTreeAfterUpdate(treeAPI);
+
+                    if(res.Value.webPages)
+                        RedrawTreeAfterUpdate(treeWebPages);
+
+                    return;
+                }
+                else
+                {
+                    MessageBox.Show("Copia annullata.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            }
+            else
+            {
+                srcItem = (DbAuthTag)lstTag.SelectedItem;
+            }
+
             UpdateTreeChecks(treeAPI);
             UpdateTreeChecks(treeWebPages);
         }
@@ -1304,11 +1208,46 @@ namespace ApiExtractor
             filterController = Interaction.InputBox("Inserire il testo per filtrare i nomi dei controller", "", "").ToUpper();
 
             if(filterController.Length == 0)
-                picFindController.Image = Properties.Resources.magnifier;
+                picFindController.Image = Properties.Resources.magnifier_gray;
             else
                 picFindController.Image = Properties.Resources.magnifier_RED;
 
             RedrawTreeAfterUpdate(treeAPI);
+        }
+
+        private void eliminaAutorizzazioniToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var res = FunctionTypeSelector.Show("Selezionare le tipologie di autorizzazioni da rimuovere");
+
+            if (res.HasValue)
+            { 
+                DbAuthTag item = (DbAuthTag)lstTag.SelectedItem;
+                int funcType1 = res.Value.controllers ? 1 : 0;
+                int funcType2 = res.Value.webPages ? 2 : 0;
+
+                RemoveGrantsTag(item.AuthTagID, funcType1, funcType2);
+
+                GetDbData();
+
+                if(res.Value.controllers)
+                    RedrawTreeAfterUpdate(treeAPI);
+
+                if(res.Value.webPages)
+                    RedrawTreeAfterUpdate(treeWebPages);
+
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Eliminazione annullata.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+        }
+
+        private void copiaAutorizzazioniToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Selezionare il tag di destinazione", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            copyTagAuthMode = true;
         }
 
         private void picFindPage_Click(object sender, EventArgs e)
@@ -1316,7 +1255,7 @@ namespace ApiExtractor
             filterPage = Interaction.InputBox("Inserire il testo per filtrare i nomi delle pagine web", "", "").ToUpper();
 
             if(filterPage.Length == 0)
-                picFindPage.Image = Properties.Resources.magnifier;
+                picFindPage.Image = Properties.Resources.magnifier_gray;
             else
                 picFindPage.Image = Properties.Resources.magnifier_RED;
 

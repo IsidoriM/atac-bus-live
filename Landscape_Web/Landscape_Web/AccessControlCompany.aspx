@@ -30,25 +30,25 @@
         <tr style="text-align: center">
             <td style="vertical-align: top; height: 32vw;">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-                <table id="tblData" class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
+                <table id="tblData"  class="table-test" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top; max-width: none;display : inline-table;">
+                    <thead class="tabel-test-thead">
                         <tr>
-                            <th onclick="onSearchAcsCompanyID()">§§TBL/ID&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsComapanyID_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsCompanyID');" src="img/closeRed.png"/>
+                            <th  id="company-id"  onclick="onSearchAcsCompanyID(this,'§§TBL/ID')">
+                                <span class="rounded"></span>
+                                §§TBL/ID&nbsp;                             
                             </th>
-                            <th onclick="onSearchAcsCompanyName()">§§TBL/NAME&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsCompanyName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsCompanyName');" src="img/closeRed.png"/>
+                            <th  id="company-name"  onclick="onSearchAcsCompanyName(this,'§§TBL/NAME')">
+                                <span class="rounded"></span>
+                                §§TBL/NAME&nbsp;
                             </th>
-                            <th onclick="onSearchAcsCompanyDescription()">§§TBL/DESC&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsCompanyDescription_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsCompanyDescription');" src="img/closeRed.png"/>
+                            <th  id="company-desc"  onclick="onSearchAcsCompanyDescription(this,'§§TBL/DESC')">
+                                <span class="rounded"></span>
+                                §§TBL/DESC&nbsp;
                             </th>
                             
                         </tr>
                     </thead>
-                    <tbody data-bind="foreach: page">
+                    <tbody data-bind="foreach: page"  style="top: 2px; position: relative;"> 
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td style="width: 6vw" data-bind="text: AcsCompanyID"></td>
                             <td style="width: 15vw" data-bind="text: AcsCompanyName"></td>
@@ -58,7 +58,7 @@
                     </tbody>
                 </table>
                 
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
+                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;margin-top: 3px;">
              <%--   <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
                     <thead>
                         <tr>
@@ -102,8 +102,7 @@
                 </tr>
             <tr style="text-align:center">
             <td style="vertical-align: top; display: inline-block;">
-                <table  border="0" class="formTable table_orizontal" style:"width:100%; height:100%; border-spacing:0px; border-collapse:collapse;">
-
+                <table  border="0" class="formTable table_orizontal"  style="border-radius: 5px; padding: 5px;border:2px solid white;">
                     <tr >
 
                         <td class="formLabel cell_label" data-bind="  ">§§TBL/NAME</td>

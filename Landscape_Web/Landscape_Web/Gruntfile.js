@@ -63,6 +63,8 @@
                     'dist/pages/accessControlRole.min.js': ['js/pages/accessControlRole.js'],
                     'dist/pages/accessControlGates.min.js': ['js/pages/accessControlGates.js'],
                     'dist/pages/accessControlArea.min.js': ['js/pages/accessControlArea.js'],
+                    'dist/pages/configUser.min.js': ['js/pages/configUser.js'],
+
                     'dist/pages/statsCount.min.js': ['js/pages/statsCount.js'],
                     'dist/pages/cameraViewLiteExt.min.js': ['js/pages/cameraViewLiteExt.js'],
                     'dist/pages/dashboard.min.js': ['js/pages/dashboard.js'],
