@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.CategoryFilter;
 using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
@@ -50,6 +51,49 @@ namespace Landscape.DB.BLL
         public int AcsCategoryUpd(int UserID, int TenantID, AcsCategory Item)
         {
             return ItemDAL.AcsCategoryUpd(UserID, TenantID, Item);
+        }
+
+        public List<AcsCategoryFilterResultDTO> AcsCategoryFilterGet(int userId, AcsCategoryFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsCategoryFilterResultDTO> result = new List<AcsCategoryFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsCategoryFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        AcsCategoryFilterResultDTO dto = new AcsCategoryFilterResultDTO
+                        {
+                            AcsCategoryID = Util.NullNumberToZero(reader["AcsCategoryID"]),
+                            AcsCategoryName = Util.NullStringToEmpty(reader["AcsCategoryName"]),
+                            AcsCategoryDateStart = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateStart")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateStart")).ToString("dd/MM/yyyy"),
+                            AcsCategoryDateEnd = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateEnd")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateEnd")).ToString("dd/MM/yyyy"),
+                            AcsCategoryFreeAccess = Util.NullBooleanToFalse(reader["AcsCategoryFreeAccess"]), 
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]),
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero delle AcsCategory.", ex);
+            }
+
+            return result;
         }
 
         public int AcsCategoryDel(int AcsCategoryID)
