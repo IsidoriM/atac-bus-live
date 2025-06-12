@@ -138,7 +138,7 @@ namespace Landscape.DB.DAL
                 tvpParam.TypeName = "dbo.Table_INT"; 
                 tvpParam.Value = tvp;
 
-                oReader = oComm.ExecuteReader(CommandBehavior.CloseConnection);
+                oReader = oComm.ExecuteReader();
 
                 return oReader;
             }

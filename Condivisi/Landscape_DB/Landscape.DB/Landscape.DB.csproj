@@ -292,6 +292,9 @@
     <Compile Include="DML\AcsUserBadgeAssigment_DML.cs" />
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilterRequest_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilterResultDTO_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilter_DML.cs" />
     <Compile Include="DML\DashboardStatsBase_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsAcsUser_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsCountInfo_DML.cs" />
