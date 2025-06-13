@@ -119,6 +119,9 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
                 oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
 
+                oComm.Parameters.Add("@AcsGateGroupLocationID", SqlDbType.Int).Value = filter.AcsGateGroupLocationID != null ? (object)filter.AcsGateGroupLocationID : DBNull.Value;
+                oComm.Parameters.Add("@LocationName", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.LocationName) ? (object)filter.LocationName : DBNull.Value;
+
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
 
