@@ -16,6 +16,9 @@ namespace Landscape.DB.DML.AcsGateGroupFilter
         public int? ProvinceID { get; set; }
         public int? RegionID { get; set; }
 
+        public int? AcsGateGroupLocationID { get; set; }
+        public string LocationName { get; set; }
+
         public string OrderByField { get; set; } = "AcsGateGroupName";
         public string OrderByDir { get; set; } = "ASC";
 
