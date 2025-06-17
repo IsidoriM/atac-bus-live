@@ -1092,6 +1092,7 @@
     <Content Include="Template_ACS_Import.xlsx" />
     <Content Include="Template_UserBadgeImport.xlsx" />
     <Content Include="Template_BadgeCategoryImport.xlsx" />
+    <Content Include="Template_AcsUserImport.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
