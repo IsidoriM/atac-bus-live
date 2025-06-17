@@ -60,7 +60,7 @@ const filterConfig = [
     },
     {
         field: "type",
-        label: "Tipo Modello",
+        label: "Tipo Dispositivo",
         order: "DeviceDeviceModelID",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },

@@ -189,7 +189,7 @@
             </td>
         </tr>
         <tr>
-            <td>
+            <td style="height:30%;">
                 <table border="0" class="formTable table_orizontal tableForm-control-key">
 
                     <tbody style="height:120px;">
@@ -267,7 +267,7 @@
             </td>
         </tr>
          <tr>
-                       <td class="orizontal_tdButton">
+                       <td class="orizontal_tdButton" style="margin:-30px;">
                             <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                             <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                             <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>

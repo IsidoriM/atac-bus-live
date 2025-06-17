@@ -300,8 +300,8 @@ table.table-test tr.dataTableSelectedRow {
     height: 2vw;
     text-transform: uppercase;
     text-align: left;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 5px;
+    padding-right: 20px;
     padding-bottom: 1px;
     height:45px;
      min-width: 190px;

@@ -1742,7 +1742,7 @@ function mappingAcsSiteForSearch() {
         TenantIDs: searchTenant,
         AcsUserBadgeDateStart: searchTxtAcsUserBadgeDateStart,
         AcsUserBadgeDateEnd: searchTxtAcsUserBadgeDateEnd,
-        HtmlAcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
+        AcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
 
         OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok

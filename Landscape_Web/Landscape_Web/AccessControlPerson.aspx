@@ -187,7 +187,28 @@
                                 </div>
                             </th>
 
-                            <th id="user-type" onclick="onSearchAcsUserType(this,'§§TBL/TYPE')" class="fixed-col-left fixed-col-left-2 user-type">
+                            <th id="user-tenant" onclick="onSearchAcsUserTenant(this,'§§TBL/TENANT')" class="fixed-col-left fixed-col-left-2 user-tenant">
+                                  <span class="rounded"></span>
+                                  §§TBL/TENANT&ensp;	
+                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                   </div>
+                              </th>
+                            <th id="user-terrCode" onclick="onSearchAcsUserTerritorialCode(this,'§§TBL/TERRITORIALCODE')" class="fixed-col-left fixed-col-left-3 user-terrCode">
+                                <span class="rounded"></span>
+                                §§TBL/TERRITORIALCODE&ensp;	
+                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                              </div>
+                            </th>
+                            <th id="user-operUnit" onclick="onSearchAcsUserOperationUnit(this,'§§TBL/OPERUNIT')" class="scrollable-col user-operUnit">
+                                <span class="rounded"></span>
+                                §§TBL/OPERUNIT&ensp;	
+                      
+                            </th>
+                            <th id="user-type" onclick="onSearchAcsUserType(this,'§§TBL/TYPE')" class="scrollable-col user-type">
                                 <span class="rounded"></span>
                                 §§TBL/TYPE&ensp;	
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
@@ -196,14 +217,7 @@
                                  </div>
                             </th>
 
-                              <th id="user-tenant" onclick="onSearchAcsUserTenant(this,'§§TBL/TENANT')" class="fixed-col-left fixed-col-left-3 user-tenant">
-                                  <span class="rounded"></span>
-                                  §§TBL/TENANT&ensp;	
-                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                   </div>
-                              </th>
+
 
                             <th id="user-lastname" onclick="onSearchAcsUserLastName(this,'§§TBL/LASTNAME')" class="scrollable-col user-lastname">
                                 <span class="rounded"></span>
@@ -222,7 +236,11 @@
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                 </div>
                             </th>
-
+                            <th id="user-gender" onclick="onSearchAcsUserGender(this,'§§TBL/GENDER')" class="scrollable-col user-gender">
+                                <span class="rounded"></span>
+                                §§TBL/GENDER&ensp;	
+                                
+                            </th>
 
                             <th id="user-birthPlace" onclick="onSearchAcsUserBirthPlace(this,'§§TBL/BIRTH_PLACE')" class="scrollable-col user-birthPlace">
                                 <span class="rounded"></span>
@@ -251,11 +269,7 @@
                                
                             </th>
 
-                            <th id="user-gender" onclick="onSearchAcsUserGender(this,'§§TBL/GENDER')" class="scrollable-col user-gender">
-                                <span class="rounded"></span>
-                                §§TBL/GENDER&ensp;	
-                                
-                            </th>
+
 
                             <th id="user-codFIsc" onclick="onSearchAcsUserFiscalCode(this,'§§TBL/FISCAL_CODE')" class="scrollable-col user-codFIsc">
                                 <span class="rounded"></span>
@@ -281,20 +295,9 @@
                             </div>
                             </th>
 
-                            <th id="user-terrCode" onclick="onSearchAcsUserTerritorialCode(this,'§§TBL/TERRITORIALCODE')" class="scrollable-col user-terrCode">
-                                <span class="rounded"></span>
-                                §§TBL/TERRITORIALCODE&ensp;	
-                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                              </div>
-                            </th>
 
-                            <th id="user-operUnit" onclick="onSearchAcsUserOperationUnit(this,'§§TBL/OPERUNIT')" class="scrollable-col user-operUnit">
-                                <span class="rounded"></span>
-                                §§TBL/OPERUNIT&ensp;	
-                      
-                            </th>
+
+
 
                             <th id="user-note" onclick="onSearchAcsUserNote(this,'§§TBL/NOTE')" class="scrollable-col user-note">
                                 <span class="rounded"></span>
@@ -339,22 +342,22 @@
                             -->
                         <tr style="height:2vw;" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: AcsUserID" class="fixed-col-left user-id"></td>
-                            <td data-bind="text: AcsUserTypeName" class="fixed-col-left fixed-col-left-2 user-type"></td>  
-                            <td data-bind="text: TenantName" class="fixed-col-left fixed-col-left-3 user-tenant"></td>    
+                            <td data-bind="text: TenantName" class="fixed-col-left fixed-col-left-2 user-tenant"></td>    
+                            <td data-bind="text: TenantCodTerr" class="fixed-col-left fixed-col-left-2 user-terrCode"></td>
+                            <td data-bind="text: AcsUserOperUnit" class="scrollable-col user-operUnit"></td>
+                            <td data-bind="text: AcsUserTypeName" class="scrollable-col user-type"></td>  
                             <td data-bind="text: AcsUserLastName" class="scrollable-col user-lastname"></td>
                             <td data-bind="text: AcsUserName" class="scrollable-col user-name"></td>
+                            <td data-bind="text: GenderName" class="scrollable-col user-gender"></td>    
                             <td data-bind="text: AcsUserBirthPlace" class="scrollable-col user-birthPlace"></td>
                             <td data-bind="text: AcsUserBirthDate" class="scrollable-col user-birthDate"></td>
 
                             <td data-bind="text: AcsUserStartWorkDate"   class="scrollable-col user-startDate"></td>
                             <td data-bind="text: AcsUserEndWorkDate"   class="scrollable-col user-endDate"></td>
 
-                            <td data-bind="text: GenderName" class="scrollable-col user-gender"></td>    
                             <td data-bind="text: AcsUserFiscalCode" class="scrollable-col user-codFIsc"></td>
                             <td data-bind="text: AcsUserCompanyName" class="scrollable-col user-company"></td>
                             <td data-bind="text: AcsUserIdentCode" class="scrollable-col user-identCode"></td>
-                            <td data-bind="text: TenantCodTerr" class="scrollable-col user-terrCode"></td>
-                            <td data-bind="text: AcsUserOperUnit" class="scrollable-col user-operUnit"></td>
                             <td data-bind="text: AcsUserNote" class="scrollable-col user-note"></td>
                             <td data-bind="text: AcsUserDocumentNumber" class="scrollable-col user-docNum"></td>
 
