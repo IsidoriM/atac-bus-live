@@ -118,6 +118,7 @@ namespace Landscape.DB.BLL
             Item.TenantID = Util.NullNumberToZero(dr["TenantID"]);
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
             Item.TenantDescr = Util.NullStringToEmpty(dr["TenantDescr"]);
+            Item.TenantCodTerr = Util.NullStringToEmpty(dr["TenantCodTerr"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;
