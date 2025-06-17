@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>PARENT</Name>
@@ -55,8 +55,20 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Units</Text>
+          <Text>Areas</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>REGION</Name>
+			  <Text>Region</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>PROVINCE</Name>
+			  <Text>Province</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>CITY</Name>
+			  <Text>City</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>
@@ -89,15 +101,15 @@
       <Labels>
         <LangLabel>
           <Name>SELECT_LOC</Name>
-          <Text>Enter the location name</Text>
+          <Text>Enter location name</Text>
         </LangLabel>
         <LangLabel>
           <Name>SELECT_SITE</Name>
-          <Text>Select the site</Text>
+          <Text>Select site</Text>
         </LangLabel>
         <LangLabel>
           <Name>SELECT_TENANT</Name>
-          <Text>Select the territorial unit</Text>
+          <Text>Select area</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_LATITUDE</Name>
