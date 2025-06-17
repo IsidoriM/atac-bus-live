@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 12;
+var pageSize = 10;
 var imgOk = false;
 
 var searchTextAcsBadgeID = 0;

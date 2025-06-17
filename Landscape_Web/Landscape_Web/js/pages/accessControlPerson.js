@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 10;
+var pageSize = 8;
 var imgOk = false;
 var searchTextAcsUserID = 0;
 var searchTextAcsUserLastName = null;

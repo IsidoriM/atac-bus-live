@@ -1,5 +1,5 @@
 ﻿var items, tenants, siteSubtype;
-var pageSize = 13;
+var pageSize = 12;
 var imgOk = false;
 var searchText = null;
 var searchRegionText = null;

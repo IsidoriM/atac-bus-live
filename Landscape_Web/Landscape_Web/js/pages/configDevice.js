@@ -1,6 +1,6 @@
 ﻿var paramDeviceID = 0;
 var items;
-var pageSize = 14;
+var pageSize = 8;
 var imgOk = false;
 var searchText = null;
 var searchTypeText = null;

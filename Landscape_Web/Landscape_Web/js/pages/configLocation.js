@@ -1,5 +1,5 @@
 ﻿var items;
-var pageSize = 14;
+var pageSize = 6;
 var imgOk = false;
 var views = null;
 var searchText = null;
