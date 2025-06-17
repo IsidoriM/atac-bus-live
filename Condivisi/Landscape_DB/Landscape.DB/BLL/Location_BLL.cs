@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.DB.BLL
 {
@@ -172,6 +173,63 @@ namespace Landscape.DB.BLL
         public int LocationUpd(Location Item)
         {
             return ItemDAL.LocationUpd(Item);
+        }
+
+        public List<LocationFilterResultDTO> LocationFilterGet(int userId, LocationFilter filter, out int totalPages, out int totalCount)
+        {
+            totalPages = 0;
+            totalCount = 0;
+
+            List<LocationFilterResultDTO> result = new List<LocationFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.LocationFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        LocationFilterResultDTO dto = new LocationFilterResultDTO
+                        {
+                            LocationID = Util.NullNumberToZero(reader["LocationID"]),
+                            LocationName = Util.NullStringToEmpty(reader["LocationName"]),
+                            LocationDescr = Util.NullStringToEmpty(reader["LocationDescr"]),
+                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]), 
+
+                            SiteID = Util.NullNumberToZero(reader["SiteID"]), 
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+                            SiteDescr = Util.NullStringToEmpty(reader["SiteDescr"]),
+                            SiteCityID = Util.NullNumberToZero(reader["SiteCityID"]), 
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+                            EnelSaitID = Util.NullStringToEmpty(reader["EnelSaitID"]),
+                            EnelSourceID = Util.NullStringToEmpty(reader["EnelSourceID"]),
+
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]), 
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),     
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0) 
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero delle Location.", ex);
+            }
+
+            return result;
         }
 
         public int LocationDel(int LocationID)

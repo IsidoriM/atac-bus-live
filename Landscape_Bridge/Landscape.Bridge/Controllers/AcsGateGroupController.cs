@@ -4,6 +4,8 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.DML.AcsGateGroupFilter;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -53,6 +55,24 @@ namespace Landscape.Server.Controllers
             int TenantID = Global.GetCurrentTenantID(this);
             string command = core.getUrl($"AcsGateGroup/AcsGateGroupDel/{AcsGateGroupID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsGateGroupFilterGet")]
+        public HttpResponseMessage AcsGateGroupFilterGet(AcsGateGroupFilter param)
+        {
+            AcsGateGroupFilterRequest request = new AcsGateGroupFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsGateGroupFilterRequest>(request);
+
+            string command = core.getUrl("AcsGateGroup/AcsGateGroupFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
 
 

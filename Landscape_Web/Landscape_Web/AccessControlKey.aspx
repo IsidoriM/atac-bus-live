@@ -186,85 +186,85 @@
     </table>
              
             </td>
-            </tr>
-            <tr>
-                <td>
-                    <table border="0" class="formTable table_orizontal" style="width: 98%; min-width: 98%; margin: 0px auto; visibility: visible; margin-top: 20px;">
+        </tr>
+        <tr>
+            <td>
+                <table border="0" class="formTable table_orizontal" style="width: 98%; min-width: 98%; margin: 0px auto; visibility: visible; margin-top: 20px;">
 
-                        <tbody style="height:120px;">
-                            <tr>
-                                <td class="formLabel cell_label">§§TBL/TENANT</td>
-                                <td class="formLabel">
-                                    <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> -->
-                                   <select id="lblTenantName" class="formInput form_acsPerson" 
-                                       data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption,
-                                       disable: selected() ? selectedAcsTenantID() != 35:false"></select>
-                                </td>
+                    <tbody style="height:120px;">
+                        <tr>
+                            <td class="formLabel cell_label">§§TBL/TENANT</td>
+                            <td class="formLabel">
+                                <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> -->
+                                <select id="lblTenantName" class="formInput form_acsPerson" 
+                                    data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption,
+                                    disable: selected() ? selectedAcsTenantID() != 35:false"></select>
+                            </td>
 
-                                   <td class="formLabel cell_label">§§TBL/TYPE</td>
-                                   <td class="cell">
-                                       <select id="ddlAcsBadgeType" class="formInput form_acsPerson" 
-                                           data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption" disabled="disabled"></select>
-                                   </td>
-
-
-                                <td class="formLabel cell_label" name="trAcsBadgeClassification">§§TBL/CLASS</td>
+                                <td class="formLabel cell_label">§§TBL/TYPE</td>
                                 <td class="cell">
-                                    <select id="ddlAcsBadgeClassification" name="trAcsBadgeClassification" style="width: 100%" class="formInput form_acsPerson" disabled="disabled"
-                                        data-bind="options: allAcsBadgeClassification, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', value: selectedAcsBadgeClassificationID, optionsCaption: selCaption"></select>
+                                    <select id="ddlAcsBadgeType" class="formInput form_acsPerson" 
+                                        data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption" disabled="disabled"></select>
                                 </td>
+
+
+                            <td class="formLabel cell_label" name="trAcsBadgeClassification">§§TBL/CLASS</td>
+                            <td class="cell">
+                                <select id="ddlAcsBadgeClassification" name="trAcsBadgeClassification" style="width: 100%" class="formInput form_acsPerson" disabled="disabled"
+                                    data-bind="options: allAcsBadgeClassification, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', value: selectedAcsBadgeClassificationID, optionsCaption: selCaption"></select>
+                            </td>
 
 
                               
 
 
 
-                            </tr>
+                        </tr>
 
-                            <tr>
+                        <tr>
 
                              
                                 
-                                <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE</td>
-                                <td class="formLabel cell" style="white-space: nowrap">
-                                    <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" 
-                                        data-bind="value: selected() ? selected().AcsBadgeCode : '',
-                                        css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
-                                        disable: selected() ? selectedAcsTenantID() != 35:false" />
-                                </td>
+                            <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE</td>
+                            <td class="formLabel cell" style="white-space: nowrap">
+                                <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" 
+                                    data-bind="value: selected() ? selected().AcsBadgeCode : '',
+                                    css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
+                                    disable: selected() ? selectedAcsTenantID() != 35:false" />
+                            </td>
 
 
 
-                                <td class="formLabel cell_label">§§TBL/SN</td>
+                            <td class="formLabel cell_label">§§TBL/SN</td>
+                            <td class="cell">
+                                <input id="txtAcsBadgeSN" class="formInput form_acsPerson"
+                                    data-bind="value: selected() ? selected().AcsBadgeSN : '',
+                                                    css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
+                                    disable: selected() ? selectedAcsTenantID() != 35:false" />
+                            </td>
+
+
+                                <%--<td  style="display:flex; padding-top: 14px; width: fit-content;">--%>
+                                <td class="formLabel cell_label" name="trBadgeCode2">§§TBL/CODE_LF</td>
                                 <td class="cell">
-                                    <input id="txtAcsBadgeSN" class="formInput form_acsPerson"
-                                        data-bind="value: selected() ? selected().AcsBadgeSN : '',
-                                                       css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
-                                        disable: selected() ? selectedAcsTenantID() != 35:false" />
+                                    <input id="txtAcsBadgeCode2" name="trBadgeCode2" class="formInput form_acsPerson" style="width: 100%;" type="text" data-bind="value: selected() ? selected().AcsBadgeCode2 : ''" />
                                 </td>
-
-
-                                  <%--<td  style="display:flex; padding-top: 14px; width: fit-content;">--%>
-                                  <td class="formLabel cell_label" name="trBadgeCode2">§§TBL/CODE_LF</td>
-                                  <td class="cell">
-                                      <input id="txtAcsBadgeCode2" name="trBadgeCode2" class="formInput form_acsPerson" style="width: 100%;" type="text" data-bind="value: selected() ? selected().AcsBadgeCode2 : ''" />
-                                  </td>
-                                  <%--</td>--%>
-
-                                <%--<td id="trAcsBadgeClassification" style="display:flex; padding-top: 14px; width: fit-content; " >--%>
-
                                 <%--</td>--%>
-                            </tr>
 
-                            <tr></tr>
-                        </tbody>
+                            <%--<td id="trAcsBadgeClassification" style="display:flex; padding-top: 14px; width: fit-content; " >--%>
+
+                            <%--</td>--%>
+                        </tr>
+
+                        <tr></tr>
+                    </tbody>
                   
 
-                </table>
-               <p style="color:white">§§TBL/OBLIG</p>
-                <%--<input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
-                    </td>
-            </tr>
+            </table>
+                <p style="color:white">§§TBL/OBLIG</p>
+                    <%--<input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
+            </td>
+        </tr>
          <tr>
                        <td class="orizontal_tdButton">
                             <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />

@@ -356,7 +356,6 @@ function onSearchSiteEnelSAIT(th, name_column) {
 }
 
 
-
 // filter SOURCE   => string
 function onSearchSiteEnelSOURCE(th, name_column) {
     bootbox.dialog({
@@ -594,169 +593,8 @@ function onSearchSiteSubType(th, name_column) {
     });
 }
 
-// filter Regione =>  select
-
-function onSearchSiteRegionOLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteRegion_Select" class="form-control">
-                <option value="" ${!searchTextSiteRegion ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allSiteRegions).map(x => `
-                    <option value="${x.value}" ${searchTextSiteRegion && parseInt(searchTextSiteRegion) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteRegions));
-                    searchTextSiteRegion = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteRegion_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteRegions));
-                    searchTextSiteRegion = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteRegion_Select");
-    });
-}
-
-// filter Provincia => select
-function onSearchSiteProvinceOLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteProvince_Select" class="form-control">
-                <option value="" ${!searchTextSiteProvince ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allSiteProvinces).map(x => `
-                    <option value="${x.value}" ${searchTextSiteProvince && parseInt(searchTextSiteProvince) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteProvinces));
-                    searchTextSiteProvince = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteProvince_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteProvinces));
-                    searchTextSiteProvince = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteProvince_Select");
-    });
-}
-
-
-// filter città => select
-function onSearchSiteCityOLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteCity_Select" class="form-control">
-                <option value="" ${!searchTextSiteCity ? "selected" : ""}></option>
-                ${reduceSelectCity(city).map(x => `
-                    <option value="${x.value}" ${searchTextSiteCity && parseInt(searchTextSiteCity) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectCity(city));
-                    searchTextSiteCity = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteCity_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectCity(city));
-                    searchTextSiteCity = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteCity_Select");
-    });
-}
-
-
-
 
 // filter Regione =>  select
-
 function onSearchSiteRegion(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
@@ -809,33 +647,6 @@ function onSearchSiteRegion(th, name_column) {
         filterRegionsOnOpen();
     });
 }
-// **Filtro Province e Città in base alla Regione selezionata**
-function filterRegionsOnOpenOLD() {
-    let selectedProvince = searchTextSiteProvince;
-    let selectedCity = searchTextSiteCity;
-    let optionsArray = [];
-
-    if (selectedProvince || selectedCity) {
-        $("#searchTextSiteRegion_Select option").each(function () {
-            let regionID = $(this).attr("value");
-
-            // Controlliamo se la Regione è compatibile con la Provincia o la Città selezionata
-            let isRegionValid = (!selectedProvince || allSiteProvinces.some(p => p.Id == parseInt(selectedProvince) && p.ProvinceRegion == regionID))
-                && (!selectedCity || city.some(c => c.CityName == selectedCity && c.RegionID == regionID));
-
-            $(this).prop("disabled", !isRegionValid)
-                .css("color", isRegionValid ? "" : "#aaa")
-                .css("opacity", isRegionValid ? "" : "0.6");
-
-            optionsArray.push({ element: this, isValid: isRegionValid });
-        });
-        optionsArray.sort((a, b) => b.isValid - a.isValid);
-
-        // Aggiorniamo l'ordine nel DOM
-        optionsArray.forEach(opt => $("#searchTextSiteRegion_Select").append(opt.element));
-    }
-}
-
 
 // Filtro delle Regioni (update) – integra anche il controllo sul Tenant
 function filterRegionsOnOpen() {
@@ -937,32 +748,6 @@ function onSearchSiteProvince(th, name_column) {
     });
 }
 
-// **Filtro Città e Regioni in base alla Provincia selezionata**
-function filterProvincesOnOpenOLD() {
-    let selectedRegion = searchTextSiteRegion;
-    let selectedCity = searchTextSiteCity;
-
-    let optionsArray = [];
-
-    $("#searchTextSiteProvince_Select option").each(function () {
-        let provinceRegionID = $(this).attr("data-region-id");
-
-        let isProvinceValid = (!selectedRegion || allSiteRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == provinceRegionID))
-            && (!selectedCity || city.some(c => c.CityName == selectedCity && c.CityProvinceID == $(this).attr("value")));
-
-        $(this).prop("disabled", !isProvinceValid)
-            .css("color", isProvinceValid ? "" : "#aaa")
-            .css("opacity", isProvinceValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isProvinceValid });
-    });
-
-    // Ordiniamo mettendo in cima le province valide
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-
-    // Aggiorniamo l'ordine nel DOM
-    optionsArray.forEach(opt => $("#searchTextSiteProvince_Select").append(opt.element));
-}
 
 // Filtro delle Province (update) – integra anche il controllo sul Tenant
 function filterProvincesOnOpen() {
@@ -1049,46 +834,6 @@ function onSearchSiteCity(th, name_column) {
     });
 }
 
-// Inizializza l'autocomplete su #searchCityInput
-function initializeAutocompleteOLD() {
-    $("#searchCityInput").autocomplete({
-        source: function (request, response) {
-            let selectedRegion = searchTextSiteRegion;
-            let selectedProvince = searchTextSiteProvince;
-
-            // Eseguiamo il filtraggio in modo asincrono per non bloccare la UI
-            setTimeout(function () {
-                let filteredCities = city.filter(c =>
-                    (!selectedRegion || c.RegionID == selectedRegion) &&
-                    (!selectedProvince || c.CityProvinceID == selectedProvince) &&
-                    c.CityName.toLowerCase().includes(request.term.toLowerCase())
-                );
-
-                // Ordiniamo le città attive prima di inviarle al suggerimento
-                filteredCities.sort((a, b) => {
-                    let isAValid = (!selectedRegion || a.RegionID == selectedRegion) && (!selectedProvince || a.CityProvinceID == selectedProvince);
-                    let isBValid = (!selectedRegion || b.RegionID == selectedRegion) && (!selectedProvince || b.CityProvinceID == selectedProvince);
-                    return isBValid - isAValid;
-                });
-
-                // Limitiamo a max 50 risultati per migliorare le prestazioni
-                response(filteredCities.slice(0, 50).map(c => c.CityName));
-            }, 0); // Non blocca il thread principale
-        },
-        minLength: 1, // Attiva il suggerimento dopo 1 carattere
-        delay: 300,  // **Debounce per ridurre il numero di chiamate**
-        select: function (event, ui) {
-            let selectedCity = city.find(c => c.CityName === ui.item.value);
-            searchTextSiteCity = selectedCity.CityName;
-        }
-    });
-
-    // Aggiungiamo lo stile per garantire visibilità
-    var style = document.createElement('style');
-    style.innerHTML = '.ui-autocomplete { z-index: 999999 !important; position: absolute !important; }';
-    document.head.appendChild(style);
-}
-
 // Inizializza l’autocomplete sul campo #searchCityInput per le città
 function initializeAutocomplete() {
     $("#searchCityInput").autocomplete({
@@ -1135,6 +880,7 @@ function initializeAutocomplete() {
     style.innerHTML = '.ui-autocomplete { z-index: 999999 !important; position: absolute !important; }';
     document.head.appendChild(style);
 }
+
 /*  Funzione che mappa i tenant disponivbili */
 function reduceSelect(type) {
     console.log(type);
@@ -1196,7 +942,8 @@ function clearAllFilter() {
 }
 
 function getItem(result) {
-    
+    debugger
+
     if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -1252,7 +999,8 @@ function getNextPage() {
         orderBy = pagingViewModel.OrderBy();
 
     var obj = mappingSiteForSearch()
-    
+    debugger
+
     _api("GetObjObj", "Site", "SiteFilterGet", obj, getItem);
 
    // _api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/" + orderBy + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
@@ -1271,13 +1019,10 @@ function getTenant(result) {
 }
 
 function getCity(result) {
-    
     city = result;
 }
 
 function getSiteSubtype(result) {
-    
-
     siteSubtype = result;
 }
 
@@ -1292,7 +1037,8 @@ function dataGet() {
  
 // Caricamento lookup Gender-type
 function getLookup(res) {
-    console.log(res)
+
+
     allSiteRegions = res.Regions;
     allSiteRegions2 = res.Regions
 
@@ -1393,15 +1139,19 @@ function updateFields(selectedCity) {
     }
 }
 
-$(document).ready(function () {
+ 
     $(document).ready(function () {
+        debugger
 
         dataGet();
         LoadPresetViewTable();
 
+        debugger
         stickyTable = new StickyTable('tblData', nameUniqueTable)
 
         $(document).ajaxStop(function () {
+            debugger
+
             $(this).unbind("ajaxStop");
             buildVmEval =   "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
                             "self.City = ko.observableArray(" + JSON.stringify(city) + ");" +
@@ -1418,12 +1168,14 @@ $(document).ready(function () {
                             "});";
 
             pagingPageSize = pageSize;
+            debugger
+
             getNextPage();
             setDefaultFocus();
             initFilterPanel(filterConfig, 'filterPanel');
         });
     });
-});
+ 
 
 // MAPPATURA PER filtro query
 function mappingSiteForSearch() {

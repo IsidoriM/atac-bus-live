@@ -958,10 +958,7 @@ function getParentThId(imgElement) {
 ///////////////////////////////////////////  Section FILTER
 ///////////////////////////////////////////////////////////
 
-// ENTER CONFIRM 
-document.addEventListener("keydown", function (event) {
-   
-});
+ 
 
 function attachFocusAndEnter(elementId) {
     const element = document.getElementById(elementId);

@@ -151,7 +151,7 @@
                
                         </tr>
                     </thead>
-                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }">
+                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }"  style="top: 2px; position: relative;">  
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: SiteID" class="fixed-col-left site-id" style="width: 4vw" ></td>
                             <td data-bind="text: SiteName" class="fixed-col-left fixed-col-left-2 site-siteName"  style="width: 13vw" ></td>
@@ -246,6 +246,7 @@
                              </td>
                          </tr>
 
+
                          <tr>
                              <td class="formLabel">§§TBL/ENELSAIT</td>
                              <td>
@@ -263,7 +264,8 @@
                              <td class="formLabel">§§TBL/CITY</td>
                              <td>
                                  <input type="text" id="ddlSiteCity" style="width: 100%" class="formInput" disabled="disabled" 
-                                     data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID', css: { formInputDisabled: selected() }" />
+                                     data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID',
+                                     css: { formInputDisabled: selected() }, disable: selected() ? true:false" />
                              </td>
                          </tr>
                          <tr>
@@ -278,7 +280,8 @@
                              <td class="formLabel">§§TBL/TENANT</td>
                              <td>
                                  <div style="width: 300px; display: inline-flex; white-space: nowrap;">
-                                     <div class="formLabel" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).TenantName : ''"></div>
+                                     <div class="formLabel" style="float: left; font-weight: bold" id="lblTenantName"
+                                         data-bind="text: City().find(city => city.CityID === selectedSiteCityID()) ? City().find(city => city.CityID === selectedSiteCityID()).TenantName : ''"></div>
                                  </div>
                              </td>
                          </tr>

@@ -7,6 +7,49 @@ var searchTextAcsCompanyID = 0;
 var searchTextAcsCompanyName = null
 var searchTextAcsCompanyDescription = null;
 
+var stickyTable = null;
+const nameUniqueTable = 'AccessControlCompany1';
+
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "ID",
+        order: "AcsCompanyID",
+        get filter_value() { return searchTextAcsCompanyID; },
+        set filter_value(value) { return searchTextAcsCompanyID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "name",
+        label: "Nome",
+        order: "AcsCompanyName",
+        get filter_value() { return searchTextAcsCompanyName; },
+        set filter_value(value) { return searchTextAcsCompanyName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Nome: ${value}`)
+    },
+    {
+        field: "desc",
+        label: "Descrizione",
+        order: "AcsCompanyDesc",
+        get filter_value() { return searchTextAcsCompanyDescription; },
+        set filter_value(value) { return searchTextAcsCompanyDescription = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Description: ${value}`)
+    }
+];
+
+
 
 //RDD search
 var searchFilterDeafult = {
@@ -139,48 +182,174 @@ function btnOnDelete() {
     });
 }
 
-function onSearchAcsCompanyID() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsCompanyID == 0 ? "" : searchTextAcsCompanyID,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsCompanyID_Reset").css("display", "inline") : $("#searchTextAcsCompanyID_Reset").css("display", "none");
-            searchTextAcsCompanyID = result;
-            pagingPageNumber = 0;
-            getNextPage();
+
+// filter ID  => number
+function onSearchAcsCompanyID(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextAcsCompanyID_Input"
+                    value="${searchTextAcsCompanyID && searchTextAcsCompanyID !== 0 ? searchTextAcsCompanyID : ''}" 
+                    class="form-control" min='1'/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextAcsCompanyID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsCompanyID_Input");
     });
+ 
 }
 
-function onSearchAcsCompanyName() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsCompanyName,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsCompanyName_Reset").css("display", "inline") : $("#searchTextAcsCompanyName_Reset").css("display", "none");
-            searchTextAcsCompanyName = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter NAME  => string
+function onSearchAcsCompanyName(th, name_column) {
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsCompanyName_Input" value="${searchTextAcsCompanyName || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsCompanyName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsCompanyName_Input");
     });
+ 
 }
 
-function onSearchAcsCompanyDescription() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsCompanyDescription,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsCompanyDescription_Reset").css("display", "inline") : $("#searchTextAcsCompanyDescription_Reset").css("display", "none");
-            searchTextAcsCompanyDescription = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter Desc  => string
+function onSearchAcsCompanyDescription(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsCompanyDescription_Input" value="${searchTextAcsCompanyDescription || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyDescription = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsCompanyDescription_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCompanyDescription = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsCompanyDescription_Input");
     });
+ 
 }
 
 
 
+// Clear All filter
+function clearAllFilter() {
 
+    stickyTable.resetAllFilter(filterConfig, 'company')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+
+    element.focus();
+
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') {
+            let confirmButton = document.querySelector(".bootbox .btn-primary");
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
 
 function getItem(result) {
 
@@ -236,6 +405,9 @@ $(document).ready(function () {
     $(document).ready(function () {
 
         buildVmEval = "";
+
+        // Inizializzazione // tab
+        stickyTable = new StickyTable('tblData', nameUniqueTable)
 
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");

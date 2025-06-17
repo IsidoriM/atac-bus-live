@@ -60,6 +60,7 @@
     <Compile Include="BLL\AcsUserBadgeDelivery_BLL.cs" />
     <Compile Include="BLL\AlarmCommands_BLL.cs" />
     <Compile Include="BLL\Dashboard_BLL.cs" />
+    <Compile Include="BLL\Gender_BLL.cs" />
     <Compile Include="BLL\LogAcsFileImport_BLL.cs" />
     <Compile Include="BLL\LogOperator_BLL.cs" />
     <Compile Include="BLL\AcsUserGate_BLL.cs" />
@@ -165,6 +166,7 @@
     <Compile Include="DAL\AcsRole_DAL.cs" />
     <Compile Include="DAL\AcsUserBadgeDelivery_DAL.cs" />
     <Compile Include="DAL\AlarmCommands_DAL.cs" />
+    <Compile Include="DAL\Gender_DAL.cs" />
     <Compile Include="DAL\Dashboard_DAL.cs" />
     <Compile Include="DAL\LogAcsFileImport_DAL.cs" />
     <Compile Include="DAL\LogOperator_DAL.cs" />
@@ -285,10 +287,16 @@
     <Compile Include="DML\AcsBadgeFilter\AcsUserBadgeFilter_DML.cs" />
     <Compile Include="DML\AcsCompany_DML.cs" />
     <Compile Include="DML\AcsCsvFile_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilterRequest_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AcsGateGroupFilter\AcsGateGroupFilter_DML.cs" />
     <Compile Include="DML\AcsRole_DML.cs" />
     <Compile Include="DML\AcsUserBadgeAssigment_DML.cs" />
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilterRequest_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilterResultDTO_DML.cs" />
+    <Compile Include="DML\CategoryFilter\AcsCategoryFilter_DML.cs" />
     <Compile Include="DML\DashboardStatsBase_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsAcsUser_DML.cs" />
     <Compile Include="DML\Dashboard\DashboardStatsCountInfo_DML.cs" />
@@ -305,6 +313,10 @@
     <Compile Include="DML\DeviceFilter\DeviceFilterRequest_DML.cs" />
     <Compile Include="DML\DeviceFilter\DeviceFilterResultDTO_DML.cs" />
     <Compile Include="DML\DeviceFilter\DeviceFilter_DML.cs" />
+    <Compile Include="DML\Gender_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilterRequest_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilterResultDTO_DML.cs" />
+    <Compile Include="DML\LocationFilter\LocationFilter_DML.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImport.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDetail.cs" />
     <Compile Include="DML\LogAcsFileImport\LogAcsFileImportDownloadFile.cs" />

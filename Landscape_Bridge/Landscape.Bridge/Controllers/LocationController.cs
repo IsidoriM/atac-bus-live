@@ -14,6 +14,8 @@ using CallBridge;
 using corespace;
 using System.Threading.Tasks;
 using CallingClasses;
+using Landscape.DB.DML.AcsGateGroupFilter;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.Server.Controllers
 {
@@ -112,6 +114,25 @@ namespace Landscape.Server.Controllers
             int TenantID = Global.GetCurrentTenantID(this);
             string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("LocationFilterGet")]
+        public HttpResponseMessage LocationFilterGet(LocationFilter param)
+        {
+            LocationFilterRequest request = new LocationFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<LocationFilterRequest>(request);
+
+            string command = core.getUrl("Location/LocationFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }

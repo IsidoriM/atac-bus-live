@@ -443,7 +443,8 @@
                                                 <td class="formLabel cell_label">§§TBL/TENANT</td>
                                                 <td class="formLabel cell">
                                                     <div style="display: inline-flex; white-space: nowrap;width: 100%;">             
-                                                    <select id="ddlAcsTenant" class="formInput form_acsPerson" data-bind="options: allAcsTenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption" disabled="disabled"></select>
+                                                    <select id="ddlAcsTenant" class="formInput form_acsPerson" data-bind="options: allAcsTenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption ,
+                                                        disable: selected() ? true:false"></select>
                     
                                                         &nbsp;&nbsp;&nbsp;&nbsp;
          <div style="float: left; display: none" id="imgTenantLock" title="§§TBL/TENANT_LOCK_PERSON"><i class="fa fa-lock" style="color: white; font-size: 1vw"></i></div>
