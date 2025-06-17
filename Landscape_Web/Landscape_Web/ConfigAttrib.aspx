@@ -96,7 +96,7 @@
             </td>
         </tr>
         <tr style="vertical-align:bottom; text-align:center">
-            <td id="tdPaging">
+            <td id="tdPaging" class="counter-table">
                 <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }--><!--/ko-->
             </td>
         </tr>

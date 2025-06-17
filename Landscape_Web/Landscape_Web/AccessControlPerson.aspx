@@ -147,7 +147,7 @@
     </style>
 
 
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none;" data-bind="visible: true">
+        <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
@@ -169,23 +169,18 @@
         </tr>
 
         <tr style="text-align: center">
-            <td style="vertical-align: top; height: 55%">
+            <td class="tdParent-tblData-table-test">
 
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-
-
+ 
                 <!-- Tabella -->
-
-                <!-- Tabella filtrabile -->
-         
-
-                <table id="tblData" class="table-test" style="width: 98%; min-width: 98%; margin: 0 auto;">
+ 
+                <table id="tblData" class="table-test table-tblData-table-test">
                     <thead class="tabel-test-thead">
                         <tr>
                             <th id="user-id" onclick="onSearchAcsUserID(this,'§§TBL/ID')" class="fixed-col-left user-id">
                                 <span class="rounded"></span>
-                                §§TBL/ID&nbsp;
-                                &nbsp;
+                                §§TBL/ID&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -194,8 +189,7 @@
 
                             <th id="user-type" onclick="onSearchAcsUserType(this,'§§TBL/TYPE')" class="fixed-col-left fixed-col-left-2 user-type">
                                 <span class="rounded"></span>
-                                §§TBL/TYPE&nbsp;
-                                 &nbsp;
+                                §§TBL/TYPE&ensp;	
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -204,8 +198,7 @@
 
                               <th id="user-tenant" onclick="onSearchAcsUserTenant(this,'§§TBL/TENANT')" class="fixed-col-left fixed-col-left-3 user-tenant">
                                   <span class="rounded"></span>
-                                  §§TBL/TENANT&nbsp;
-                                   &nbsp;
+                                  §§TBL/TENANT&ensp;	
                                    <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                        <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -214,8 +207,7 @@
 
                             <th id="user-lastname" onclick="onSearchAcsUserLastName(this,'§§TBL/LASTNAME')" class="scrollable-col user-lastname">
                                 <span class="rounded"></span>
-                                §§TBL/LASTNAME&nbsp;
-                                &nbsp;
+                                §§TBL/LASTNAME&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -224,8 +216,7 @@
 
                             <th id="user-name" onclick="onSearchAcsUserName(this,'§§TBL/NAME')" class="scrollable-col user-name">
                                 <span class="rounded"></span>
-                                §§TBL/NAME&nbsp;
-                                &nbsp;
+                                §§TBL/NAME&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -235,8 +226,7 @@
 
                             <th id="user-birthPlace" onclick="onSearchAcsUserBirthPlace(this,'§§TBL/BIRTH_PLACE')" class="scrollable-col user-birthPlace">
                                 <span class="rounded"></span>
-                                §§TBL/BIRTH_PLACE&nbsp;
-                                &nbsp;
+                                §§TBL/BIRTH_PLACE&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -244,8 +234,7 @@
                             </th>
                             <th id="user-birthDate" onclick="onSearchAcsUserBirthDate(this,'§§TBL/BIRTH_DATE')" class="scrollable-col user-birthDate">
                                 <span class="rounded"></span>
-                                §§TBL/BIRTH_DATE&nbsp;
-                                &nbsp;
+                                §§TBL/BIRTH_DATE&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -253,35 +242,30 @@
                             </th>
                             <th id="user-startDate" onclick="onSearchAcsUserStartDate(this,'§§TBL/START_WORK_DATE')" class="scrollable-col user-startDate">
                                 <span class="rounded"></span>
-                                §§TBL/START_WORK_DATE&nbsp;
-                                    &nbsp;
+                                §§TBL/START_WORK_DATE&ensp;	
                              
                             </th>
                             <th id="user-endDate" onclick="onSearchAcsUserEndDate(this,'§§TBL/END_WORK_DATE')" class="scrollable-col user-endDate">
                                 <span class="rounded"></span>
-                                §§TBL/END_WORK_DATE&nbsp;
-                                    &nbsp;
+                                §§TBL/END_WORK_DATE&ensp;	
                                
                             </th>
 
                             <th id="user-gender" onclick="onSearchAcsUserGender(this,'§§TBL/GENDER')" class="scrollable-col user-gender">
                                 <span class="rounded"></span>
-                                §§TBL/GENDER&nbsp;
-                                &nbsp;
+                                §§TBL/GENDER&ensp;	
                                 
                             </th>
 
                             <th id="user-codFIsc" onclick="onSearchAcsUserFiscalCode(this,'§§TBL/FISCAL_CODE')" class="scrollable-col user-codFIsc">
                                 <span class="rounded"></span>
-                                §§TBL/FISCAL_CODE&nbsp;
-                                &nbsp;
+                                §§TBL/FISCAL_CODE&ensp;	
                                
                             </th>
 
                             <th id="user-company" onclick="onSearchAcsUserCompany(this,'§§TBL/COMPANY')" class="scrollable-col user-company">
                                 <span class="rounded"></span>
-                                §§TBL/COMPANY&nbsp;
-                                &nbsp;
+                                §§TBL/COMPANY&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -290,8 +274,7 @@
 
                             <th id="user-identCode" onclick="onSearchAcsUserIdentCode(this,'§§TBL/IDENTCODE')" class="scrollable-col user-identCode">
                                 <span class="rounded"></span>
-                                §§TBL/IDENTCODE&nbsp;
-                                &nbsp;
+                                §§TBL/IDENTCODE&ensp;	
                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -300,8 +283,7 @@
 
                             <th id="user-terrCode" onclick="onSearchAcsUserTerritorialCode(this,'§§TBL/TERRITORIALCODE')" class="scrollable-col user-terrCode">
                                 <span class="rounded"></span>
-                                §§TBL/TERRITORIALCODE&nbsp;
-                              &nbsp;
+                                §§TBL/TERRITORIALCODE&ensp;	
                               <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                   <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                   <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -310,41 +292,36 @@
 
                             <th id="user-operUnit" onclick="onSearchAcsUserOperationUnit(this,'§§TBL/OPERUNIT')" class="scrollable-col user-operUnit">
                                 <span class="rounded"></span>
-                                §§TBL/OPERUNIT&nbsp;
-                              &nbsp;
+                                §§TBL/OPERUNIT&ensp;	
                       
                             </th>
 
                             <th id="user-note" onclick="onSearchAcsUserNote(this,'§§TBL/NOTE')" class="scrollable-col user-note">
                                 <span class="rounded"></span>
-                                §§TBL/NOTE&nbsp;
-                             &nbsp;
+                                §§TBL/NOTE&ensp;	
                          
                             </th>
                                   <th id="user-docNum" onclick="onSearchAcsUserDocNum(this,'§§TBL/DOCUMENT_NUMBER')" class="scrollable-col user-docNum">
                                   <span class="rounded"></span>
-                                  §§TBL/DOCUMENT_NUMBER&nbsp;
-                               &nbsp;
+                                  §§TBL/DOCUMENT_NUMBER&ensp;	
                                
                               </th>
 
                             <th id="user-email" onclick="onSearchAcsUserEmail(this,'§§TBL/EMAIL')" class="scrollable-col user-email">
                                 <span class="rounded"></span>
-                                §§TBL/EMAIL&nbsp;
-                                &nbsp;
+                                §§TBL/EMAIL&ensp;	
                                 
                             </th>
 
                             <th id="user-phone" onclick="onSearchAcsUserPhone(this,'§§TBL/PHONE')" class="scrollable-col user-phone">
                                 <span class="rounded"></span>
-                                §§TBL/PHONE&nbsp;
-                                &nbsp;
+                                §§TBL/PHONE&ensp;	
                                
                             </th>
 
                             <th id="user-role" onclick="onSearchUserUserRole(this,'§§TBL/ROLE')" class="scrollable-col user-role">
                                 <span class="rounded"></span>
-                                §§TBL/ROLE&nbsp;                       
+                                §§TBL/ROLE&ensp;                       
                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -353,14 +330,14 @@
                             
                         </tr>
                     </thead>
-                <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 2px; position: relative;"> 
+                <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;"> 
                   
 
                     <!--
  <tr style="line-height: 2vw" class="dataTableSelectedRow" data-bind="click: $root.paging.select.bind($data, $index()) ">
  <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">  
                             -->
-                        <tr style="height:2.1vw;" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
+                        <tr style="height:2vw;" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: AcsUserID" class="fixed-col-left user-id"></td>
                             <td data-bind="text: AcsUserTypeName" class="fixed-col-left fixed-col-left-2 user-type"></td>  
                             <td data-bind="text: TenantName" class="fixed-col-left fixed-col-left-3 user-tenant"></td>    
@@ -392,31 +369,31 @@
 
 
                 <!-- CONTATORE -->
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
-                        <tr>
-                            <th>
-                                <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
-                                    <div style="position: relative">
-                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                                            §§MSG/TOTAL_GRID&nbsp;:&nbsp;
-                                            <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
-                                        </div>
-                                         
-                                        <div id="tdPaging" style="float: right">
-                                            <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                                            <!--/ko-->
-                                        </div>
+                    <table class="dataTable counter-table-block">
+              <thead>
+                  <tr>
+                      <th>
+                          <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                              <div style="position: relative">
+                                  <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                      §§MSG/TOTAL_GRID&ensp;	
+                          <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
+                                  </div>
 
-                                    </div>
-                                </div>
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
+                                  <div id="tdPaging" class="counter-table">
+                                      <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                      <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                      <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                      <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                      <!--/ko-->
+                                  </div>
+
+                              </div>
+                          </div>
+                      </th>
+                  </tr>
+              </thead>
+          </table>
             </td>
         </tr>
         <tr style="text-align: center">

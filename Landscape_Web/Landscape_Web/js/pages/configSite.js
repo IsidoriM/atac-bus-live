@@ -454,32 +454,31 @@ function onSearchSiteTenant(th, name_column) {
             },
         }
     }).on('shown.bs.modal', function () {
-        // Applica il focus (se necessario) e filtra i Tenant in base alla regione attualmente selezionata
         attachFocusAndEnter("checkboxContainerS");
-        // Recuperiamo i filtri attivi per regione, provincia e città.
-        let selectedRegion = searchTextSiteRegion;
-        let selectedProvince = searchTextSiteProvince;
-        let selectedCity = searchTextSiteCity;
+
+        let selectedRegion = searchTextLocationRegion;
+        let selectedProvince = searchTextLocationProvince;
+        let selectedSite = searchTextLocationSite;
+        let selectedCity = searchTextLocationCityID;
+
 
         // Percorriamo tutti i checkbox dei tenant.
-        if (selectedRegion != null || selectedProvince != null || selectedCity != null)
+        if (selectedRegion != null || selectedProvince != null || selectedSite != null || selectedCity != null)
             $("#checkboxContainerS input[type='checkbox']").each(function () {
                 let tenantId = parseInt($(this).val());
 
-                // La condizione prevede:
-                // • Se è definita una Regione, la città deve appartenere a quella Regione.
-                // • Se è definita una Provincia, la città deve avere lo stesso CityProvinceID.
-                // • Se è definita una Città, la città considerata deve corrispondere (ad esempio per nome o ID).
-                //
+                // Verifica la validità in base ai filtri "region" e "province"
+                let validForRegion = isTenantValid(tenantId, selectedRegion, 'region');
+                let validForProvince = isTenantValid(tenantId, selectedProvince, 'province');
+                let validForSite = true;  //  isTenantValid(tenantId, selectedSite, 'site');        //  DISATTIVATA AL MOMENTO
+                let validForCity = isTenantValid(tenantId, selectedCity, 'city');
+
+
+                if (validForRegion == true) {
+                    console.log(8)
+                }
                 // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
-                let isValid = city.some(c => {
-                    let condRegion = !selectedRegion || (c.RegionID == selectedRegion);
-                    let condProvince = !selectedProvince || (c.CityProvinceID == selectedProvince);
-                    // Per la città uso sia l'ID che il nome, a seconda di come la variabile viene gestita:
-                    let condCity = !selectedCity || (c.CityName === selectedCity || c.CityID == selectedCity);
-                    let condTenant = (c.TenantID == tenantId);
-                    return condTenant && condRegion && condProvince && condCity;
-                });
+                let isValid = validForRegion && validForProvince && validForSite && validForCity;
 
                 $(this).prop("disabled", !isValid);
                 if (!isValid) {
@@ -488,6 +487,35 @@ function onSearchSiteTenant(th, name_column) {
             });
     });
 }
+function isTenantValid(tenantId, selectedParam, filterType) {
+
+    if (!selectedParam) return true;
+
+    if (filterType === 'region') {
+        const region = allLocationRegions.filter(c => c.Id.toString() == selectedParam);
+        return tenantId === region[0].TenantID;
+    }
+
+    if (filterType === 'province') {
+        const province = allLocationProvinces.filter(c => c.Id.toString() == selectedParam);
+        const region = allLocationRegions.filter(r => r.Id == province[0].ProvinceRegion)
+        return tenantId === region[0].TenantID;
+    }
+
+    if (filterType === 'city') {
+        const city_tmp = city.filter(c => c.CityID.toString() == selectedParam);
+        return city_tmp.find(city => tenantId === city.TenantID)
+        //  return tenantId === city_tmp[0].TenantID;
+    }
+
+    if (filterType === 'site') {
+        const site = sites.some(c => c.SiteName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId);
+        return site;
+    }
+
+    return false; // Se filterType non corrisponde a quelli previsti.
+}
+
 
 // filter Tipo => select
 function onSearchSiteType(th, name_column) {
@@ -647,7 +675,6 @@ function onSearchSiteRegion(th, name_column) {
         filterRegionsOnOpen();
     });
 }
-
 // Filtro delle Regioni (update) – integra anche il controllo sul Tenant
 function filterRegionsOnOpen() {
     let selectedProvince = searchTextSiteProvince;  // valore (singolo) o null
@@ -693,6 +720,7 @@ function filterRegionsOnOpen() {
         optionsArray.forEach(opt => $("#searchTextSiteRegion_Select").append(opt.element));
     }
 }
+
 
 // filter Provincia => select
 function onSearchSiteProvince(th, name_column) {
@@ -747,8 +775,6 @@ function onSearchSiteProvince(th, name_column) {
         filterProvincesOnOpen();
     });
 }
-
-
 // Filtro delle Province (update) – integra anche il controllo sul Tenant
 function filterProvincesOnOpen() {
     let selectedRegion = searchTextSiteRegion;
@@ -786,6 +812,7 @@ function filterProvincesOnOpen() {
     optionsArray.sort((a, b) => b.isValid - a.isValid);
     optionsArray.forEach(opt => $("#searchTextSiteProvince_Select").append(opt.element));
 }
+
 
 // filter città => select
 function onSearchSiteCity(th, name_column) {
@@ -833,7 +860,6 @@ function onSearchSiteCity(th, name_column) {
         initializeAutocomplete();
     });
 }
-
 // Inizializza l’autocomplete sul campo #searchCityInput per le città
 function initializeAutocomplete() {
     $("#searchCityInput").autocomplete({
@@ -942,8 +968,7 @@ function clearAllFilter() {
 }
 
 function getItem(result) {
-    debugger
-
+ 
     if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -1141,16 +1166,13 @@ function updateFields(selectedCity) {
 
  
     $(document).ready(function () {
-        debugger
 
         dataGet();
         LoadPresetViewTable();
 
-        debugger
         stickyTable = new StickyTable('tblData', nameUniqueTable)
 
         $(document).ajaxStop(function () {
-            debugger
 
             $(this).unbind("ajaxStop");
             buildVmEval =   "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
@@ -1251,7 +1273,7 @@ function mappingSiteForSearch() {
 
     
     var item = {
-        SiteID: mapIdObj(searchTextSiteID),
+        SiteID: (searchTextSiteID),
         SiteName: searchTextSiteName,
         TenantIDs: searchTenantIds,
         RegionID: mapIdObj(searchTextSiteRegion),
@@ -1436,17 +1458,28 @@ function toggleDescAsc(event) {
 
 /*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */  // tab contatore
 function newGet(e) {
+    let value = parseInt(e.target.value);
 
-    if (parseInt(e.target.value) > 100) {
-        
-        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'warning', closeTime: 3000 });
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
 
     }
-    LoadPresetViewTable();
+    e.target.blur();
+    e.target.focus();
     pagingPageNumber = 0;
-    pagingPageSize = e.target.value;
+    pagingPageSize = value;
+    LoadPresetViewTable();
     getNextPage();
+
+    $(document).ajaxStop(function () {
+        $(this).unbind("ajaxStop");
+        e.target.focus();
+    });
 }
+
 
 /*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
 function toogleColumn(e) {

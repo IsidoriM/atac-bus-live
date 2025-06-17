@@ -28,8 +28,7 @@
         }
     </style>
 
-    <table id="tblPaging" border="0" style="top: 0px; position: relative; width: 90%; height: 100%; overflow: hidden;"
-        data-bind="visible: true">
+        <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
@@ -50,18 +49,17 @@
         </tr>
         <tr style="text-align: center">
 
-            <td style="vertical-align: top;">
+            <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
 
                 <!-- TABELLA -->
 
-                <table id="tblData" class="table-test" style="margin: 0 auto; vertical-align: top;">
+                <table id="tblData" class="table-test table-tblData-table-test">
                     <thead class="tabel-test-thead">
                         <tr>
                             <th id="site-id" onclick="onSearchSiteID(this,'§§TBL/ID')" class="fixed-col-left site-id">
                                 <span class="rounded"></span>
-                                §§TBL/ID&nbsp;
-                                 &nbsp;
+                                §§TBL/ID&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -70,7 +68,7 @@
 
                          <th id="site-siteName" onclick="onSearchSiteName(this,'§§TBL/NAME')" class="fixed-col-left fixed-col-left-2 site-siteName">
                                 <span class="rounded"></span>
-                                §§TBL/NAME&nbsp;
+                                §§TBL/NAME&ensp;
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -79,13 +77,12 @@
 
                          <th id="site-siteType" onclick="onSearchSiteType(this,'§§TBL/SITE_TYPE')" class="fixed-col-left fixed-col-left-3 site-siteType">
                                 <span class="rounded"></span>
-                                §§TBL/SITE_TYPE&nbsp;
-                          
+                                §§TBL/SITE_TYPE&ensp;
                             </th>
 
                             <th id="site-siteSubType" onclick="onSearchSiteSubType(this,'§§TBL/SITE_SUBTYPE')" class="scrollable-col site-siteSubType">
                                 <span class="rounded"></span>
-                             §§TBL/SITE_SUBTYPE&nbsp;
+                             §§TBL/SITE_SUBTYPE&ensp;
                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -94,7 +91,7 @@
                             
                             <th id="site-enelSiteID" onclick="onSearchSiteEnelSAIT(this,'§§TBL/ENELSAIT')" class="scrollable-col site-enelSiteID">
                                 <span class="rounded"></span>
-                                §§TBL/ENELSAIT&nbsp;
+                                §§TBL/ENELSAIT&ensp;
                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -103,7 +100,7 @@
                             <th id="site-enelSourceID" onclick="onSearchSiteEnelSOURCE(this,'§§TBL/ENELSOURCE')" class="scrollable-col site-enelSourceID">
 
                                 <span class="rounded"></span>
-                                §§TBL/ENELSOURCE&nbsp;
+                                §§TBL/ENELSOURCE&ensp;
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -112,7 +109,7 @@
                             </th>
                         <th id="site-tenant" onclick="onSearchSiteTenant(this,'§§TBL/TENANT')" class="scrollable-col site-tenant">
                              <span class="rounded"></span>
-                             §§TBL/TENANT&nbsp;
+                             §§TBL/TENANT&ensp;
                               <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                   <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                   <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -122,7 +119,7 @@
                     <th id="site-region" onclick="onSearchSiteRegion(this,'§§TBL/REGION')" class="scrollable-col site-region">
 
                                 <span class="rounded"></span>
-                                §§TBL/REGION&nbsp;
+                                §§TBL/REGION&ensp;
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -132,7 +129,7 @@
 
                     <th id="site-province" onclick="onSearchSiteProvince(this,'§§TBL/PROVINCE')" class="scrollable-col site-province">
                                 <span class="rounded"></span>
-                                §§TBL/PROVINCE&nbsp;
+                                §§TBL/PROVINCE&ensp;
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -142,7 +139,7 @@
 
                     <th id="site-city" onclick="onSearchSiteCity(this,'§§TBL/CITY')" class="scrollable-col site-city">
                                 <span class="rounded"></span>
-                                §§TBL/CITY&nbsp;
+                                §§TBL/CITY&ensp;
                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -151,7 +148,7 @@
                
                         </tr>
                     </thead>
-                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }"  style="top: 2px; position: relative;">  
+                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }"  style="top: 3px; position: relative;">  
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: SiteID" class="fixed-col-left site-id" style="width: 4vw" ></td>
                             <td data-bind="text: SiteName" class="fixed-col-left fixed-col-left-2 site-siteName"  style="width: 13vw" ></td>
@@ -167,18 +164,18 @@
                     </tbody>
                 </table>
                 <!-- CONTATORE -->
-                <table class="dataTable" style="margin: 1px 39px 15px 0px; vertical-align: top;">
+                <table class="dataTable counter-table-block">
                     <thead>
          <tr>
              <th>
                  <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
                      <div style="position: relative">
                          <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                             §§MSG/TOTAL_GRID&nbsp;:&nbsp;
+                             §§MSG/TOTAL_GRID&ensp;
                              <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
                          </div>
 
-                         <div id="tdPaging" style="float: right; visibility: visible; display: inline-flex; align-items: baseline; gap: 5px;">
+                            <div id="tdPaging" class="counter-table">
                              <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
                              <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
                              <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
@@ -214,8 +211,8 @@
             </tr>
 
          <tr>
-             <td style="vertical-align: top; display: inline-block;">
-                 <table border="0" class="formTable">
+             <td style="vertical-align: top; display: inline-block; padding-top: 25px; margin: 10px;">
+                 <table border="0" class="formTable" style="border: 3px solid white; border-radius: 6px;">
                      <tbody style="column-count: 3; display: table-cell;">
                          <tr>
                              <td class="formLabel">§§TBL/NAME</td>
