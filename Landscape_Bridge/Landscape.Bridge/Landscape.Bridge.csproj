@@ -466,6 +466,7 @@
     <Compile Include="Controllers\AcsUserBadgeImportController.cs" />
     <Compile Include="Controllers\AcsUserController.cs" />
     <Compile Include="Controllers\AcsUserGateController.cs" />
+    <Compile Include="Controllers\AcsUserImportController.cs" />
     <Compile Include="Controllers\AlarmCommadsController.cs" />
     <Compile Include="Controllers\AlarmStateController.cs" />
     <Compile Include="Controllers\AlertActionController.cs" />
