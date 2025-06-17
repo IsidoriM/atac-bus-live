@@ -80,7 +80,7 @@ namespace Landscape.DB.BLL
             totalCount = 0;
 
             List<AcsUserFilterResultDTO> result = new List<AcsUserFilterResultDTO>();
-
+                
             DateTime? parsedBirthDate = null;
 
             if (!string.IsNullOrWhiteSpace(filter.AcsUserBirthDate))
