@@ -41,8 +41,10 @@
             this.pnlAPI = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.treeAPI = new System.Windows.Forms.TreeView();
+            this.picFindController = new System.Windows.Forms.PictureBox();
             this.txtWebRoot = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.picFindPage = new System.Windows.Forms.PictureBox();
             this.pnlWebPages = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -63,19 +65,17 @@
             this.eliminaAutorizzazioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuWebFunctions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripWebFunctDelete = new System.Windows.Forms.ToolStripMenuItem();
-            this.picFindPage = new System.Windows.Forms.PictureBox();
-            this.picFindController = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).BeginInit();
             this.groupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).BeginInit();
             this.menuEntity.SuspendLayout();
             this.menuFunction.SuspendLayout();
             this.menuTag.SuspendLayout();
             this.menuWebFunctions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -87,7 +87,7 @@
             this.txtBridgeRoot.ForeColor = System.Drawing.Color.White;
             this.txtBridgeRoot.Location = new System.Drawing.Point(8, 16);
             this.txtBridgeRoot.Name = "txtBridgeRoot";
-            this.txtBridgeRoot.Size = new System.Drawing.Size(312, 13);
+            this.txtBridgeRoot.Size = new System.Drawing.Size(320, 13);
             this.txtBridgeRoot.TabIndex = 1;
             this.txtBridgeRoot.Text = "..\\..\\..\\..\\Landscape_Bridge\\Landscape.Bridge\\Controllers";
             // 
@@ -177,7 +177,7 @@
             this.groupBox2.ForeColor = System.Drawing.Color.White;
             this.groupBox2.Location = new System.Drawing.Point(8, 168);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(328, 576);
+            this.groupBox2.Size = new System.Drawing.Size(352, 576);
             this.groupBox2.TabIndex = 12;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Controllers";
@@ -185,7 +185,7 @@
             // pnlAPI
             // 
             this.pnlAPI.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.pnlAPI.Location = new System.Drawing.Point(320, 48);
+            this.pnlAPI.Location = new System.Drawing.Point(344, 48);
             this.pnlAPI.Name = "pnlAPI";
             this.pnlAPI.Size = new System.Drawing.Size(7, 504);
             this.pnlAPI.TabIndex = 17;
@@ -193,7 +193,7 @@
             // label1
             // 
             this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label1.Location = new System.Drawing.Point(290, 552);
+            this.label1.Location = new System.Drawing.Point(312, 552);
             this.label1.Margin = new System.Windows.Forms.Padding(0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(13, 16);
@@ -212,9 +212,20 @@
             this.treeAPI.Location = new System.Drawing.Point(8, 32);
             this.treeAPI.Name = "treeAPI";
             this.treeAPI.SelectedImageIndex = 0;
-            this.treeAPI.Size = new System.Drawing.Size(312, 536);
+            this.treeAPI.Size = new System.Drawing.Size(336, 536);
             this.treeAPI.TabIndex = 4;
             this.treeAPI.MouseEnter += new System.EventHandler(this.treeAPI_MouseEnter);
+            // 
+            // picFindController
+            // 
+            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
+            this.picFindController.Location = new System.Drawing.Point(328, 16);
+            this.picFindController.Name = "picFindController";
+            this.picFindController.Size = new System.Drawing.Size(16, 16);
+            this.picFindController.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindController.TabIndex = 17;
+            this.picFindController.TabStop = false;
+            this.picFindController.Click += new System.EventHandler(this.picFindController_Click);
             // 
             // txtWebRoot
             // 
@@ -223,7 +234,7 @@
             this.txtWebRoot.ForeColor = System.Drawing.Color.White;
             this.txtWebRoot.Location = new System.Drawing.Point(8, 16);
             this.txtWebRoot.Name = "txtWebRoot";
-            this.txtWebRoot.Size = new System.Drawing.Size(312, 13);
+            this.txtWebRoot.Size = new System.Drawing.Size(296, 13);
             this.txtWebRoot.TabIndex = 14;
             this.txtWebRoot.Text = "..\\..\\..\\..\\Landscape_Web";
             // 
@@ -245,6 +256,17 @@
             this.groupBox3.TabIndex = 14;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Pagine WEB";
+            // 
+            // picFindPage
+            // 
+            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
+            this.picFindPage.Location = new System.Drawing.Point(304, 16);
+            this.picFindPage.Name = "picFindPage";
+            this.picFindPage.Size = new System.Drawing.Size(16, 16);
+            this.picFindPage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFindPage.TabIndex = 18;
+            this.picFindPage.TabStop = false;
+            this.picFindPage.Click += new System.EventHandler(this.picFindPage_Click);
             // 
             // pnlWebPages
             // 
@@ -420,28 +442,6 @@
             this.toolStripWebFunctDelete.Text = "Elimina";
             this.toolStripWebFunctDelete.Click += new System.EventHandler(this.toolStripWebFunctDelete_Click);
             // 
-            // picFindPage
-            // 
-            this.picFindPage.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
-            this.picFindPage.Location = new System.Drawing.Point(304, 0);
-            this.picFindPage.Name = "picFindPage";
-            this.picFindPage.Size = new System.Drawing.Size(24, 16);
-            this.picFindPage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picFindPage.TabIndex = 18;
-            this.picFindPage.TabStop = false;
-            this.picFindPage.Click += new System.EventHandler(this.picFindPage_Click);
-            // 
-            // picFindController
-            // 
-            this.picFindController.Image = global::ApiExtractor.Properties.Resources.magnifier_gray;
-            this.picFindController.Location = new System.Drawing.Point(304, 0);
-            this.picFindController.Name = "picFindController";
-            this.picFindController.Size = new System.Drawing.Size(24, 16);
-            this.picFindController.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picFindController.TabIndex = 17;
-            this.picFindController.TabStop = false;
-            this.picFindController.Click += new System.EventHandler(this.picFindController_Click);
-            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::ApiExtractor.Properties.Resources.LEFT;
@@ -483,14 +483,14 @@
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).EndInit();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).EndInit();
             this.menuEntity.ResumeLayout(false);
             this.menuFunction.ResumeLayout(false);
             this.menuTag.ResumeLayout(false);
             this.menuWebFunctions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picFindPage)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picFindController)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);

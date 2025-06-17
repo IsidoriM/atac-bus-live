@@ -233,7 +233,10 @@ namespace ApiExtractor
 
                 if (node.Tag is DbAuthFunction)
                 {
-                    node.Checked = FunctionEnabled((int)lstTag.SelectedValue, ((DbAuthFunction)node.Tag).AuthFunctionID);
+                    if(lstTag.SelectedValue == null)
+                        node.Checked = false;
+                    else
+                        node.Checked = FunctionEnabled((int)lstTag.SelectedValue, ((DbAuthFunction)node.Tag).AuthFunctionID);
                 }
 
                 foreach (TreeNode child in node.Nodes)
