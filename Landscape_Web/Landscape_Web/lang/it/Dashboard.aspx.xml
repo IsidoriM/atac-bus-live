@@ -38,11 +38,11 @@
 				<!-- Unità  -->
 				<LangLabel>
 					<Name>UNIT_TITLE</Name>
-					<Text>Unità Territoriali</Text>
+					<Text>Aree</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>UNIT_DES</Name>
-					<Text>Unità Territoriali gestite</Text>
+					<Text>Aree gestite</Text>
 				</LangLabel>
 
 				<!-- SITI  USATE PAGINA  -->
@@ -121,7 +121,7 @@
 				</LangLabel>
 				<LangLabel>
 					<Name>UNIT</Name>
-					<Text>Unità Territoriali</Text>
+					<Text>Aree</Text>
 				</LangLabel>
 				<LangLabel>
 					<Name>GRAPH_DES</Name>

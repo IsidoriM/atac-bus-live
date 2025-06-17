@@ -106,7 +106,7 @@
 
 				<LangLabel>
 					<Name>UNIT</Name>
-					<Text>Territorial Unit</Text>
+					<Text>Area</Text>
 				</LangLabel>
 
 				<LangLabel>
@@ -219,7 +219,7 @@
 				<!-- Unità -->
 				<LangLabel>
 					<Name>UNIT_TITLE</Name>
-					<Text>Territorial Units</Text>
+					<Text>Areas</Text>
 				</LangLabel>
 
 
