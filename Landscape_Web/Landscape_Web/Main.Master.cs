@@ -23,6 +23,54 @@ namespace Landscape.Web
         protected bool isPageOnlyLeft = false;
 
 
+        void CheckSessionTimeout()
+        {
+           // if(HttpContext.Current.IsDebuggingEnabled)
+            //    return;
+
+            // tempo massimo di inattività controllato ad ogni richiesta di una pagina (viene controllato anche via javascript)
+            if((long)Application["SessionInactivityTimeoutSec"] > 0)
+            { 
+                if (Session["LastRequestStartTime"] == null)
+                {
+                    Session["LastRequestStartTime"] = DateTime.Now;
+                }
+                else
+                {
+                    DateTime startTime = (DateTime)Session["LastRequestStartTime"];
+
+                    if (DateTime.Now.Subtract(startTime).TotalSeconds > (long)Application["SessionInactivityTimeoutSec"])
+                    {
+                        Session.Abandon();
+                        Response.Redirect("Login.aspx?logout=1");
+                    }
+                    else
+                    {
+                        Session["LastRequestStartTime"] = DateTime.Now;
+                    }
+                }
+            }
+
+            // tempo massimo di sessione a partire dal logon (a prescindere dall'attività)
+            if((long)Application["SessionTimeoutSec"] > 0)
+            { 
+                if (Session["LogonStartTime"] == null)
+                {
+                    return; //non ho ancora fatto il login
+                }
+                else
+                {
+                    DateTime startTime = (DateTime)Session["LogonStartTime"];
+
+                    if (DateTime.Now.Subtract(startTime).TotalSeconds > (long)Application["SessionTimeoutSec"])
+                    {
+                        Session.Abandon();
+                        Response.Redirect("Login.aspx?logout=1");
+                    }
+                }
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["VARS"] == null)
@@ -30,6 +78,8 @@ namespace Landscape.Web
                 isLogged = false;
                 return;
             }
+
+            CheckSessionTimeout();
 
             //disable browser cache
             //HttpContext.Current.Response.Cache.SetAllowResponseInBrowserHistory(false);

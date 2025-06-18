@@ -5,9 +5,6 @@
     <Setting Name="ClientAliveCheckMs" Type="System.Int64" Scope="Application">
       <Value Profile="(Default)">2000</Value>
     </Setting>
-    <Setting Name="LockEnabled" Type="System.Boolean" Scope="Application">
-      <Value Profile="(Default)">False</Value>
-    </Setting>
     <Setting Name="StreamingCommandTypeID" Type="System.Int64" Scope="Application">
       <Value Profile="(Default)">4</Value>
     </Setting>
@@ -16,9 +13,6 @@
     </Setting>
     <Setting Name="LockModalHideTimeoutMs" Type="System.Int64" Scope="Application">
       <Value Profile="(Default)">30000</Value>
-    </Setting>
-    <Setting Name="LockModalLockTimeoutMs" Type="System.Int64" Scope="Application">
-      <Value Profile="(Default)">100000</Value>
     </Setting>
     <Setting Name="LicenseCheck" Type="System.String" Scope="Application">
       <Value Profile="(Default)">True</Value>
@@ -31,9 +25,6 @@
     </Setting>
     <Setting Name="StreamingDeviceTypeID" Type="System.String" Scope="Application">
       <Value Profile="(Default)">3</Value>
-    </Setting>
-    <Setting Name="Version" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">1.0</Value>
     </Setting>
     <Setting Name="MasterPageFile" Type="System.String" Scope="Application">
       <Value Profile="(Default)">Main.Master</Value>
@@ -120,11 +111,6 @@
     <Setting Name="RecordingsPath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\TFS2\TRUNK\src\SwissPower\Landscape_Web\Landscape_Web\clips</Value>
     </Setting>
-    <Setting Name="ServerUrl" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">
-					http://localhost:5759/
-				</Value>
-    </Setting>
     <Setting Name="IdentityServerUrl" Type="System.String" Scope="Application">
       <Value Profile="(Default)" />
     </Setting>
@@ -142,6 +128,26 @@
     </Setting>
     <Setting Name="ImportEnable" Type="System.String" Scope="Application">
       <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="LockEnabled" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="LockModalLockTimeoutMs" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">60000</Value>
+    </Setting>
+    <Setting Name="Version" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">1.0.1</Value>
+    </Setting>
+    <Setting Name="ServerUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">
+		http://localhost:5759/
+	</Value>
+    </Setting>
+    <Setting Name="SessionTimeoutSec" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+    <Setting Name="SessionInactivityTimeoutSec" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">60</Value>
     </Setting>
   </Settings>
 </SettingsFile>

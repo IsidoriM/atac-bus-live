@@ -70,8 +70,8 @@
             //if (!_vars)
             //    $.cookie("locked", "0");
             $.cookie("lockEnabled", "<%=Application["LockEnabled"].ToString().ToLower()%>");
-            $.cookie("lockModalHideTimeoutMs", "<%=Application["LockModalHideTimeoutMs"].ToString()%>");
-            $.cookie("lockModalLockTimeoutMs", "<%=Application["LockModalLockTimeoutMs"].ToString()%>");
+            $.cookie("sessionTimeoutSec", "<%=Application["SessionTimeoutSec"].ToString()%>");
+            $.cookie("sessionInactivityTimeoutSec", "<%=Application["SessionInactivityTimeoutSec"].ToString()%>");
             $.cookie("streamingDeviceTypeID", "<%=Application["StreamingDeviceTypeID"].ToString()%>");
             $.cookie("browserDeviceID", "<%=Application["BrowserDeviceID"].ToString()%>");
             $.cookie("streamingCommandTypeID", "<%=Application["StreamingCommandTypeID"].ToString()%>");

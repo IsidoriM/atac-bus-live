@@ -136,17 +136,12 @@ http://www.jqueryscript.net/other/Create-Simple-Alert-Messages-with-jQuery-Boots
                 let current_height = parseInt($(this).css("height"));
                 //prev_height = current_height;
                 if (currentTop > maxTop) {
-                    debugger
                     maxTop = currentTop;
                     alertDiv.css({
                         'top': maxTop + prev_height,
                     });
                 }
             });
-
-            
-          
-
 
             if (parseInt(alertDiv.css('top')) < this.options.minTop) {
                 alertDiv.css('top', this.options.minTop);

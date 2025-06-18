@@ -14,6 +14,7 @@ using Landscape.Client;
 using Landscape.DB.DML;
 
 using System.IO;
+using System.Data.SqlTypes;
 
 namespace Landscape.Web
 {
@@ -181,6 +182,7 @@ namespace Landscape.Web
                                                 UserInfo.VrReception);
 
                     Session["VARS"] = Vars;
+                    Session["LogonStartTime"] = DateTime.Now;
                     //Session["ICONS"] = GetIcons(ClientID);
 
                     if (RefUrl != null)

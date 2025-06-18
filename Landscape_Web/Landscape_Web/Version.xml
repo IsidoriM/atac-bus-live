@@ -28,6 +28,14 @@
 			</release-info>
 		</release>
 
+		<release>
+			<release-date>2025-06-24</release-date>
+			<release-number>1.2.0</release-number>
+			<release-info>
+				Aggiunta filtri nelle tabelle (inclusa Area), selezione colonne, ordinamento. Rimossa l'area corrente, nuovo layout pagine, importazione massiva (chiavi-categorie, siti, persone), adeguamento ai requisiti operativi.
+			</release-info>
+		</release>
+
 	</changelog>
 
 </about>

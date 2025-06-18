@@ -247,6 +247,8 @@ namespace Landscape.Web
             Application["AreaEnable"] = Properties.Settings.Default.AreaEnable;
             Application["FeedbackCommandTypeID"] = Properties.Settings.Default.FeedbackCommandTypeID;
             Application["EnableExernalFeedback"] = Properties.Settings.Default.EnableExernalFeedback;
+            Application["SessionTimeoutSec"] = Properties.Settings.Default.SessionTimeoutSec;
+            Application["SessionInactivityTimeoutSec"] = Properties.Settings.Default.SessionInactivityTimeoutSec;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("it-IT");
             TimerClients = new ThreadTimer(Properties.Settings.Default.ClientAliveCheckMs);
             TimerClients.Elapsed += TimerClients_Elapsed;
