@@ -1,6 +1,6 @@
 ﻿var paramDeviceID = 0;
 var items;
-var pageSize = 14;
+var pageSize = 8;
 var imgOk = false;
 var searchText = null;
 var searchTypeText = null;
@@ -18,7 +18,7 @@ const nameUniqueTable = 'ConfigDevice1';
 
 var searchTextBadgeID, searchTextBadgeName, searchTextAcsBadgeSN, searchTextBadgeType,
     searchTextBadgeTenant, searchTextBadgeRegion, searchTextBadgeProvince,
-    searchTextBadgeSite, searchTextBadgeLocation = null;
+    searchTextBadgeSiteID, searchTextBadgeSite, searchTextBadgeLocationID , searchTextBadgeLocation = null;
 
 var allBadgeRegions, allBadgeRegions2, allBadgeProvinces, allBadgeProvinces2 = null;
 
@@ -60,7 +60,7 @@ const filterConfig = [
     },
     {
         field: "type",
-        label: "Tipo Modello",
+        label: "Tipo Dispositivo",
         order: "DeviceDeviceModelID",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },
@@ -112,11 +112,11 @@ const filterConfig = [
         order: "SiteName",
         get filter_value() { return searchTextBadgeSite; },
         set filter_value(value) { return searchTextBadgeSite = value; },
-        type: "select",
+        type: "autocompleteselect",
         include: true,
         get filterOptions() { return reduceSelectSite(filteredSites()); },
 
-        funzioneCallback: (value) => console.log(`Filtro città: ${value}`)
+        funzioneCallback: () => ["searchTextBadgeSite", "searchTextBadgeSiteID"]
     },
     {
         field: "location",
@@ -124,11 +124,11 @@ const filterConfig = [
         order: "DeviceLocationName",
         get filter_value() { return searchTextBadgeLocation; },
         set filter_value(value) { return searchTextBadgeLocation = value; },
-        type: "select",
+        type: "autocompleteselect",
         include: true,
         get filterOptions() { return reduceSelectLocation(locations); },
 
-        funzioneCallback: (value) => console.log(`Filtro Ubicazione: ${value}`)
+        funzioneCallback: () => ["searchTextBadgeLocation", "searchTextBadgeLocationID"]
     },
 ];
 
@@ -959,13 +959,13 @@ function isTenantValid(tenantId, selectedParam, filterType) {
     }
 
     if (filterType === 'location') {
-        const location = locations.filter(c => c.LocationID.toString() == selectedParam);        
-        return tenantId === location[0].SiteTenantID;
+        const location = locations.some(c => c.LocationName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId );        
+        return location;
     }
 
     if (filterType === 'site') {
-        const site = sites.filter(c => c.SiteID.toString() == selectedParam);
-        return tenantId === site[0].SiteTenantID;
+        const site = sites.some(c => c.SiteName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId);  
+        return site;
     }
 
     return false; // Se filterType non corrisponde a quelli previsti.
@@ -1046,10 +1046,10 @@ function filterRegionsOnOpen() {
                 allBadgeProvinces.some(p => p.Id == parseInt(selectedProvince) && p.ProvinceRegion == regionID);
 
             let validFromSite = !selectedSite ||
-                sites.some(p => p.SiteID == parseInt(selectedSite) && p.RegionID == regionID);
+                sites.some(p => p.SiteName.toLowerCase().includes(selectedSite.toLowerCase()) && p.RegionID == regionID);
 
             let validFromLocation = !selectedLocation || locations.some(c =>
-                c.LocationID == selectedLocation &&
+                c.LocationName.toLowerCase().includes(selectedLocation.toLowerCase()) &&
                 allBadgeRegions.some(r => r.TenantID == c.SiteTenantID && r.Id == regionID)
             );
 
@@ -1138,10 +1138,10 @@ function filterProvincesOnOpen() {
             allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == provinceRegionID);
 
         let validFromSite = !selectedSite ||
-            sites.some(p => p.SiteID == parseInt(selectedSite) && p.CityProvinceID == provinceValue);
+            sites.some(p => p.SiteName.toLowerCase().includes(selectedSite.toLowerCase()) && p.CityProvinceID == provinceValue);
 
         let validFromLocation = !selectedLocation || locations.some(c =>
-            c.LocationID == selectedLocation &&
+            c.LocationName.toLowerCase().includes(selectedLocation.toLowerCase()) &&
             sites.some(r => r.SiteID == c.LocationSiteID && r.CityProvinceID == provinceValue)
         );
 
@@ -1163,7 +1163,7 @@ function filterProvincesOnOpen() {
 
 
 // filter Site  => select
-function onSearchBadgeSite(th, name_column) {
+function onSearchBadgeSite_OLD(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase()+' -SISTEMARE SITENAME - SITEID',
         message: `
@@ -1215,7 +1215,7 @@ function onSearchBadgeSite(th, name_column) {
         filterSitesOnOpen();
     });
 }
-function filterSitesOnOpen() {
+function filterSitesOnOpen_OLD() {
     let selectedRegion = searchTextBadgeRegion;
     let selectedProvince = searchTextBadgeProvince;
     let selectedLocation = searchTextBadgeLocation;
@@ -1259,8 +1259,142 @@ function filterSitesOnOpen() {
 }
 
 
+function onSearchBadgeSite(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+        <div class="div-body-dialog-bootbox">
+            <input type="text" id="searchSiteInput" value="${searchTextBadgeSite || ''}" class="form-control" placeholder="Cerca sito...">
+            <input type="hidden" id="searchSiteIDInput" value="${searchTextBadgeSiteID || ''}">
+        </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    stickyTable.managerValueFilter(null, th, "autocompleteselect", reduceSelectSite(sites));
+                    searchTextBadgeSite = null;
+                    searchTextBadgeSiteID = null;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+
+                    let selectedName = document.getElementById("searchSiteInput").value || null;
+                    let selectedID = document.getElementById("searchSiteIDInput").value || null;
+
+                    if (selectedID == null && (selectedName != null && selectedName!= '')) {
+                        selectedID = sites.find(s => s.SiteName.toLowerCase() === selectedName.toLowerCase())?.SiteID;
+                    }
+
+                    if (selectedID != null) {
+                        stickyTable.managerValueFilter(selectedName, th, "autocompleteselect", reduceSelectSite(sites));
+                        searchTextBadgeSite = selectedName;
+                        searchTextBadgeSiteID = selectedID;
+
+                        pagingPageNumber = 0;
+                        getNextPage();
+                    }
+                   
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchSiteInput");
+        initializeSiteAutocomplete();
+    });
+}
+function initializeSiteAutocomplete() {
+    $("#searchSiteInput").autocomplete({
+        source: function (request, response) {
+            let selectedRegion = searchTextBadgeRegion;
+            let selectedProvince = searchTextBadgeProvince;
+            let selectedLocation = searchTextBadgeLocation;
+            let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
+
+            setTimeout(function () {
+                let validSiteIDsFromLocation = [];
+
+                if (selectedLocation) {
+                    validSiteIDsFromLocation = locations
+                        .filter(loc => loc.LocationName.toLowerCase().includes(selectedLocation.toLowerCase()))
+                        .map(loc => loc.LocationSiteID);
+                }
+
+                let filteredSites = sites.filter(s =>
+                    (!selectedRegion || s.RegionID == selectedRegion) &&
+                    (!selectedProvince || s.CityProvinceID == selectedProvince) &&
+                    (!selectedTenant || selectedTenant.includes(s.SiteTenantID)) &&
+                    (!selectedLocation || validSiteIDsFromLocation.includes(s.SiteID)) &&
+                    s.SiteName.toLowerCase().includes(request.term.toLowerCase())
+                );
+
+                filteredSites.sort((a, b) => {
+                    let aValid = (!selectedRegion || a.RegionID == selectedRegion) &&
+                        (!selectedProvince || a.CityProvinceID == selectedProvince) &&
+                        (!selectedTenant || selectedTenant.includes(a.SiteTenantID));
+                    let bValid = (!selectedRegion || b.RegionID == selectedRegion) &&
+                        (!selectedProvince || b.CityProvinceID == selectedProvince) &&
+                        (!selectedTenant || selectedTenant.includes(b.SiteTenantID));
+                    return bValid - aValid;
+                });
+
+                response(filteredSites.slice(0, 50).map(s => ({
+                    label: s.SiteName,
+                    value: s.SiteName,
+                    siteID: s.SiteID
+                })));
+            }, 0);
+        },
+        minLength: 1,
+        delay: 300,
+        select: function (event, ui) {
+
+            $("#searchSiteInput").val(ui.item.value);
+            $("#searchSiteIDInput").val(ui.item.siteID);
+            searchTextBadgeSite = ui.item.value;
+            searchTextBadgeSiteID = ui.item.siteID;
+
+        }
+    });
+
+    $("#searchSiteInput").on("keypress", function (event) {
+        if (event.key === "Enter") {
+            let name = $(this).val().trim();
+
+            let matchedSite = sites.find(s => s.SiteName.toLowerCase() === name.toLowerCase());
+            if (matchedSite) {
+                $("#searchSiteInput").val(matchedSite.SiteName);
+                $("#searchSiteIDInput").val(matchedSite.SiteID);
+                searchTextBadgeSite = matchedSite.SiteName;
+                searchTextBadgeSiteID = matchedSite.SiteID;
+            }
+            $(".bootbox .btn-primary").click();
+        }
+    });
+
+    // Stile z-index per rendere visibile il menu
+    let style = document.createElement('style');
+    style.innerHTML = '.ui-autocomplete { z-index: 999999 !important; position: absolute !important; }';
+    document.head.appendChild(style);
+}
+
+
+
 // filter Ubicazione - Location => select
-function onSearchBadgeLocation(th, name_column) {
+function onSearchBadgeLocation_OLD(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
@@ -1312,7 +1446,7 @@ function onSearchBadgeLocation(th, name_column) {
         filterLocationsOnOpen();
     });
 }
-function filterLocationsOnOpen() {
+function filterLocationsOnOpen_OLD() {
     let selectedRegion = searchTextBadgeRegion;
     let selectedProvince = searchTextBadgeProvince;
     let selectedSite = searchTextBadgeSite; 
@@ -1356,7 +1490,122 @@ function filterLocationsOnOpen() {
     optionsArray.sort((a, b) => b.isValid - a.isValid);
     optionsArray.forEach(opt => $("#searchTextBadgeLocation_Select").append(opt.element));
 }
- 
+
+function onSearchBadgeLocation(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+        <div class="div-body-dialog-bootbox">
+            <input type="text" id="searchLocationInput" value="${searchTextBadgeLocation || ''}" class="form-control" placeholder="Cerca ubicazione...">
+            <input type="hidden" id="searchLocationIDInput" value="${searchTextBadgeLocationID || ''}">
+        </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    stickyTable.managerValueFilter(null, th, "autocompleteselect", reduceSelectLocation(locations));
+                    searchTextBadgeLocation = null;
+                    searchTextBadgeLocationID = null;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    const selectedName = document.getElementById("searchLocationInput").value || null;
+                    let selectedID = document.getElementById("searchLocationIDInput").value || null;
+
+                    if (selectedID == null && (selectedName != null && selectedName != '')) {
+                        selectedID = locations.find(l => l.LocationName.toLowerCase() === selectedName.toLowerCase())?.LocationID;
+                    }
+
+                    if (selectedID != null) {
+                        stickyTable.managerValueFilter(selectedName, th, "autocompleteselect", reduceSelectLocation(locations));
+                        searchTextBadgeLocation = selectedName;
+                        searchTextBadgeLocationID = selectedID;
+                        pagingPageNumber = 0;
+                        getNextPage();
+                    }      
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchLocationInput");
+        initializeLocationAutocomplete();
+    });
+}
+function initializeLocationAutocomplete() {
+    $("#searchLocationInput").autocomplete({
+        source: function (request, response) {
+            const selectedRegion = searchTextBadgeRegion;
+            const selectedProvince = searchTextBadgeProvince;
+            const selectedSite = searchTextBadgeSite;
+            const selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
+
+            const filteredLocations = locations.filter(loc => {
+                const site = sites.find(s => s.SiteID === loc.LocationSiteID);
+                if (!site) return false;
+
+                const validFromRegion = !selectedRegion || site.RegionID == selectedRegion;
+                const validFromProvince = !selectedProvince || site.CityProvinceID == selectedProvince;
+                const validFromSite = !selectedSite || loc.SiteName.toLowerCase().includes(selectedSite.toLowerCase());
+                const validFromTenant = !selectedTenant || selectedTenant.includes(loc.SiteTenantID);
+
+                return validFromRegion && validFromProvince && validFromSite && validFromTenant &&
+                    loc.LocationName.toLowerCase().includes(request.term.toLowerCase());
+            });
+
+            filteredLocations.sort((a, b) => a.LocationName.localeCompare(b.LocationName));
+
+            response(filteredLocations.slice(0, 50).map(loc => ({
+                label: loc.LocationName,
+                value: loc.LocationName,
+                locationID: loc.LocationID
+            })));
+        },
+
+        minLength: 1,
+        delay: 300,
+        select: function (event, ui) {
+            $("#searchLocationInput").val(ui.item.value);
+            $("#searchLocationIDInput").val(ui.item.locationID);
+            searchTextBadgeLocation = ui.item.value;
+            searchTextBadgeLocationID = ui.item.locationID;
+
+        }
+    });
+
+    $("#searchLocationInput").on("keypress", function (event) {
+        if (event.key === "Enter") {
+            const name = $(this).val().trim();
+            const matchedLoc = locations.find(l => l.LocationName.toLowerCase() === name.toLowerCase());
+
+            if (matchedLoc) {
+                $("#searchLocationInput").val(matchedLoc.LocationName);
+                $("#searchLocationIDInput").val(matchedLoc.LocationID);
+                searchTextBadgeLocation = matchedLoc.LocationName;
+                searchTextBadgeLocationID = matchedLoc.LocationID;
+            }
+            $(".bootbox .btn-primary").click();
+        }
+    });
+
+    const style = document.createElement('style');
+    style.innerHTML = '.ui-autocomplete { z-index: 999999 !important; position: absolute !important; }';
+    document.head.appendChild(style);
+}
+
 
 
 /*  Funzioni che mappano le liste per select e checbox */
@@ -1810,15 +2059,22 @@ function toogleColumn(e) {
 
 /*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */  // tab contatore
 function newGet(e) {
+    let value = parseInt(e.target.value);
 
-    if (parseInt(e.target.value) > 100) {
-        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'info', closeTime: 3000 });
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
 
     }
-    // LoadPresetViewTable(); non necessario
+    e.target.blur();
+    e.target.focus();
     pagingPageNumber = 0;
-    pagingPageSize = e.target.value;
+    pagingPageSize = value;
+    //LoadPresetViewTable();
     getNextPage();
+ 
 }
 
 /*  TOOGLE ASC-DESC  */ // tab
@@ -1966,21 +2222,20 @@ function mappingDeviceForSearch() {
     }
 
     // Select Location
-    var searchLocation = searchTextBadgeLocation ? allBadgeLocations.find(element => String(element.Id) == searchTextBadgeLocation) : null;
+    var searchLocation = searchTextBadgeLocationID ? locations.find(element => String(element.LocationID) == searchTextBadgeLocationID) : null;
     var searchLocationId = 0;
     if (searchLocation) {
-        searchLocationId = searchLocation.Id;
+        searchLocationId = searchLocation.LocationID;
     }
 
     // Select Site  => da sistemare con type
-    var searchSite = searchTextBadgeSite ? sites.find(element => String(element.SiteID) == searchTextBadgeSite) : null;
+    var searchSite = searchTextBadgeSiteID ? sites.find(element => String(element.SiteID) == searchTextBadgeSiteID) : null;
     var siteName = '';
     var searchSiteId = 0;
     if (searchSite) {
         siteName = searchSite.SiteName;
         searchSiteId = searchSite.SiteID;
     }
-
 
     var item = {
         DeviceID: mapIdObj(searchTextBadgeID),     //ok

@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 12;
+var pageSize = 10;
 var imgOk = false;
 
 var searchTextAcsBadgeID = 0;
@@ -264,13 +264,22 @@ function getParamsKeys() {
     return param;
 }
 
+function getParamsKeysNew() {
+    var param = {};
+    param["TBL/ID"] = "_INT_" + searchTextAcsBadgeID;
+    param["TBL/CODE"] = searchTextAcsBadgeCode;
+    param["TBL/SN"] = searchTextAcsBadgeSN;
+    param["TBL/ACTIVE"] = searchBooleanAcsUserBadgeActive;
+    return param;
+}
+
 function pdfExport() {
 
     if ($.cookie("defaultLocationID")) {
         bootbox.alert("La funzionalità è attivabile solo da pc desktop");
         return;
     }
-    var param = getParamsKeys();
+    var param = getParamsKeysNew();
   
     window.open('AccessControlKey.aspx?par=' + JSON.stringify(param) + '&format=pdf', '_blank');
 }
@@ -678,7 +687,7 @@ function onSearchAcsBadgeAssigned(th, name_column) {
                 callback: function () {
                     debugger;
                     searchBooleanAcsBadgeAssigned = null;
-                    stickyTable.managerValueFilter(null, th);
+                    stickyTable.managerValueFilter(null, th,'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -696,7 +705,7 @@ function onSearchAcsBadgeAssigned(th, name_column) {
                 callback: function () {
                     debugger;
 
-                    stickyTable.managerValueFilter(searchBooleanAcsBadgeAssigned, th);
+                    stickyTable.managerValueFilter(searchBooleanAcsBadgeAssigned, th, 'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -1652,14 +1661,20 @@ function toggleDescAsc(event) {
 }
 
 function newGet(e) {
+    let value = parseInt(e.target.value);
 
-    if (parseInt(e.target.value) > 100) {
-        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'info', closeTime: 3000 });
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
 
     }
-  //  LoadPresetViewTable();
+    e.target.blur();
+    e.target.focus();
     pagingPageNumber = 0;
-    pagingPageSize = e.target.value;
+    pagingPageSize = value;
+    //LoadPresetViewTable();
     getNextPage();
 }
 
@@ -1727,7 +1742,7 @@ function mappingAcsSiteForSearch() {
         TenantIDs: searchTenant,
         AcsUserBadgeDateStart: searchTxtAcsUserBadgeDateStart,
         AcsUserBadgeDateEnd: searchTxtAcsUserBadgeDateEnd,
-        HtmlAcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
+        AcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
 
         OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
@@ -1741,4 +1756,3 @@ function mappingAcsSiteForSearch() {
 function mapIdObj(obj) {
     return obj != 0 ? obj : null;
 }
-

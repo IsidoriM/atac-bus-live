@@ -92,7 +92,7 @@
 
             </td>
             <td style="vertical-align: top; display: inline-block;">
-                <table border="0" class="formTable responsive" style="border-radius: 6px; padding-top: 10px; margin-top: 10px; border: 2px solid white;">
+                <table border="0" class="formTable responsive" style="border-radius: 6px; padding-top: 10px; margin-top: 10px; border: 3px solid white;">
                     <tr>
                         <td class="formLabel">§§TBL/NAME</td>
                         <td>

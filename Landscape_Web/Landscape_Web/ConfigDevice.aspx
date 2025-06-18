@@ -45,7 +45,11 @@
                  height: 1.3vw;
          }
     </style>
-    <table id="tblPaging" border="0" style="top:0; position:relative; width:95%; height:100%; display:none;" data-bind="visible: true">
+    <!-- 
+            <table id="tblPaging" border="0" style="top:0; position:relative; width:95%; height:100%; display:none;" data-bind="visible: true">
+
+        -->
+        <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
@@ -62,65 +66,22 @@
 
             </td>
         </tr>
+    
         <tr style="text-align:center;">
-            <td style="vertical-align:top; height: 500px;padding: 5px;">
+            <td class="tdParent-tblData-table-test">
                  <div id="divEmpty" class="formLabel" style="visibility:collapse; position:absolute;">&nbsp;§§MSG/EMPTY</div>
-                <!-- 
-                                    <table id="tblData" class="dataTable" style="width:98%; min-width:30vw; margin: 0 auto;vertical-align:top;">
-                    <thead>
-                        <tr>
-                            <th onclick="onIDSearch()">
-                                §§TBL/ID&nbsp; 
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="paramDeviceID_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'paramDeviceID');" src="img/closeRed.png"/>
-                            </th>
-                            <th onclick="onSearch()">§§TBL/NAME&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchText_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchText');" src="img/closeRed.png"/>
-                            </th>
-                            <th onclick="onTypeSearch()">§§TBL/TYPE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTypeText_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTypeText');" src="img/closeRed.png"/>
-                            </th>
-<%--                            <th onclick="onTypeSearch()">§§TBL/SITE
-                            </th>--%>
-<%--                            <th onclick="onTypeSearch()">§§TBL/TENANT--%>
-<%--                            </th>--%>
-                            <th onclick="onTypeSearch()">§§TBL/LOCATION
-                            </th>
+             
 
-                        </tr>
-                    </thead>
-                    <tbody data-bind="foreach: page">          
-                        <tr style="line-height:2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td style="width:6vw" data-bind="text: DeviceID"></td>
-                            <td style="width:15vw" data-bind="text: DeviceName"></td>
-                            
-                            <td style="width:8vw" data-bind="text: DeviceTypeName"></td>
-<%--                            <td style="width:8vw" data-bind="text: SiteName"></td>
-                            <td style="width:6vw" data-bind="text: TenantName"></td>--%>
-                            <td style="width:8vw" data-bind="text: LocationName"></td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
-                        <tr>
-                            <th>
-                                <div id="divTotale" style="visibility: collapse">&nbsp;§§MSG/TOTAL_GRID&nbsp;:&nbsp; <div id="numRecTotale" style="display:inline; margin-bottom: 5px"></div> </div>
-                            </th>
-                        </tr>
-                    </thead>
-                </table> 
+                <!-- TABELLA 
+                                    <table id="tblData" class="table-test" style="margin: 0px auto; vertical-align: top; visibility: visible;">
+
                     -->
-
-                <!-- TABELLA -->
-                <table id="tblData" class="table-test" style="margin: 0 auto; vertical-align: top;">
+                <table id="tblData" class="table-test table-tblData-table-test">
                     <thead class="tabel-test-thead">
                         <tr>
                             <th id="device-id" onclick="onSearchBadgeID(this,'§§TBL/ID')" class="fixed-col-left device-id" style="width:150px !important;">
                                         <span class="rounded"></span>
-                                        §§TBL/ID  &nbsp;
+                                        §§TBL/ID &ensp;
                                      <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                          <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                          <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -128,7 +89,7 @@
                                     </th>
                             <th id="device-name" onclick="onSearchBadgeName(this,'§§TBL/NAME')" class="fixed-col-left fixed-col-left-2 device-name" style="width:400px !important;">
                                         <span class="rounded"></span>
-                                        §§TBL/NAME&nbsp;
+                                        §§TBL/NAME&ensp;
                                        <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                           <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                           <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -136,7 +97,7 @@
                                     </th>
                             <th id="device-sn" onclick="onSearchBadgeSN(this,'§§TBL/SN')" class="fixed-col-left fixed-col-left-3 device-sn" style="width:500px !important;">
                                          <span class="rounded"></span>
-                                         §§TBL/SN&nbsp;
+                                         §§TBL/SN&ensp;
                                         <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                            <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                            <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -144,7 +105,7 @@
                                      </th>
                             <th id="device-type" onclick="onSearchBadgeType(this,'§§TBL/TYPE')" class="scrollable-col  device-type" style="width:400px !important;">
                                         <span class="rounded"></span>
-                                        §§TBL/TYPE&nbsp;
+                                        §§TBL/TYPE&ensp;
                                         <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                             <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                             <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -153,7 +114,7 @@
                             <th id="device-tenant" onclick="onSearchBadgeTenant(this,'§§TBL/TENANT')" class="scrollable-col device-tenant" style="width:400px !important;">
                                     <span class="rounded"></span>
 
-                                      §§TBL/TENANT
+                                      §§TBL/TENANT&ensp;
                                        <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                             <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                             <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -162,7 +123,7 @@
                             <th id="device-region" onclick="onSearchBadgeRegion(this,'§§TBL/REGION')" class="scrollable-col device-region">
 
                                       <span class="rounded"></span>
-                                      §§TBL/REGION&nbsp;
+                                      §§TBL/REGION&ensp;
                                        <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                            <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                            <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -171,7 +132,7 @@
                                   </th>
                             <th id="device-province" onclick="onSearchBadgeProvince(this,'§§TBL/PROVINCE')" class="scrollable-col device-province">
                                           <span class="rounded"></span>
-                                          §§TBL/PROVINCE&nbsp;
+                                          §§TBL/PROVINCE&ensp;
                                            <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                                <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                                <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -180,15 +141,15 @@
                                       </th>
                             <th id="device-site" onclick="onSearchBadgeSite(this,'§§TBL/SITE')" class="scrollable-col device-site" style="width:400px !important;">
                                            <span class="rounded"></span>
-                                           §§TBL/SITE
+                                           §§TBL/SITE&ensp;
                                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                          <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                          <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                      </div>
-                                       </th>
+                            </th>
                             <th id="device-location" onclick="onSearchBadgeLocation(this,'§§TBL/LOCATION')" class="scrollable-col device-location" style="width:400px !important;">
                                 <span class="rounded"></span>
-                                §§TBL/LOCATION
+                                §§TBL/LOCATION&ensp;
                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                               <img class="thead-arrow-desc" src="img/sortDesc.png" />
                               <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -211,18 +172,18 @@
                     </tbody>
                 </table>
                        <!-- CONTATORE -->
-                <table class="dataTable" style="min-width: 20vw; margin: 0 auto; vertical-align: top;">
+                <table class="dataTable counter-table-block">
                     <thead>
                         <tr>
                             <th>
                                 <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
                                     <div style="position: relative">
                                         <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                                            §§MSG/TOTAL_GRID&nbsp;:&nbsp;
+                                            §§MSG/TOTAL_GRID&ensp;
                             <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
                                         </div>
 
-                                        <div id="tdPaging" style="float: right">
+                                        <div id="tdPaging" class="counter-table">
                                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
                                             <!--/ko-->
                                         </div>
@@ -246,9 +207,9 @@
                  <input name="tabbed" id="tabConfig" type="radio" checked="checked" />
                  <section id="secConfig">
                      <h1>
-                         <label for="tabConfig">§§TBL/TAB_PARAMS</label>
+                         <label for="tabConfig" style="border-radius: 6px 6px 0px 0px;">§§TBL/TAB_PARAMS</label>
                      </h1>
-                     <div style="min-height: 260px; border: 3px solid white;">
+                     <div style="min-height: 260px; border: 3px solid white;border-radius: 6px;">
                          <table id="tabConfig_form_table" border="0" class="formTable" style="border:0;box-shadow:0px 0px 0px #999; border-collapse:separate; border-spacing: 0 0.7vh;">
                              <tbody style="column-count: 3; display: block;">
                                  
@@ -336,9 +297,9 @@
                  <input name="tabbed" id="tabAttribs" type="radio"/>
                  <section id="secAttribs">
                      <h1>
-                         <label for="tabAttribs">§§TBL/TAB_ATTRIBS</label>
+                         <label for="tabAttribs" style="border-radius: 6px 6px 0px 0px;">§§TBL/TAB_ATTRIBS</label>
                      </h1>
-                     <div style=" border: 3px solid white; min-height: 162px;">
+                     <div style=" border: 3px solid white; min-height: 162px;border-radius: 6px">
                          <div style="overflow-y: auto; overflow-x: hidden;">
                              <table id="tblAttrib" border="0" class="formTableAttribs" style="width:100%;">
                                  <tbody style="display: block; column-count: 3;">

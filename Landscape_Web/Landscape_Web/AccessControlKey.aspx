@@ -26,8 +26,18 @@
             padding-right: 3.1vw !important;
             font-family: "Roboto Mono", "Courier New", monospace !important;
         }
+
+        .tableForm-control-key {
+            width: 98%;
+            min-width: 98%;
+            margin: 0px auto;
+            visibility: visible;
+            margin-top: 20px;
+            border: 3px solid white;
+            border-radius: 6px;
+        }
     </style>
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none; margin: 10px;" data-bind="visible: true">
+        <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
@@ -47,18 +57,17 @@
         </tr>
 
         <tr style="text-align: center">
-            <td style="vertical-align: top; height:55%">
+            <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
                   
                          <!-- Tabella -->
 
-                <table id="tblData" class="table-test" style="width: 98%; min-width: 98%; margin: 0px auto; visibility: visible;">
+                <table id="tblData" class="table-test table-tblData-table-test">
                     <thead class="tabel-test-thead">
                         <tr>
                             <th id="badge-id" onclick="onSearchAcsBadgeID(this,'§§TBL/ID')" class="fixed-col-left badge-id">
                                 <span class="rounded"></span>
-                                §§TBL/ID&nbsp;
-                              &nbsp;
+                                §§TBL/ID&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -66,8 +75,7 @@
                             </th>
                             <th  id="badge-code" onclick="onSearchAcsBadgeCode(this,'§§TBL/CODE')" class="fixed-col-left fixed-col-left-2 badge-code">
                                 <span class="rounded"></span>
-                                §§TBL/CODE&nbsp;
-                             &nbsp;
+                                §§TBL/CODE&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -76,8 +84,7 @@
 
                             <th  id="badge-sn"  onclick="onSearchAcsBadgeSN(this,'§§TBL/SN')" class="fixed-col-left fixed-col-left-3 badge-sn">
                                 <span class="rounded"></span>
-                                §§TBL/SN&nbsp;
-                              &nbsp;
+                                §§TBL/SN&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -85,8 +92,7 @@
                             </th>
                                  <th id="badge-tenant" onclick="onSearchAcsBadgeTenant(this,'§§TBL/TENANT')" class="scrollable-col badge-tenant">
                                  <span class="rounded"></span>
-                                 §§TBL/TENANT&nbsp;
-                                  &nbsp;
+                                 §§TBL/TENANT&ensp;
                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -94,8 +100,7 @@
                              </th>
                              <th  id="badge-assigned" onclick="onSearchAcsBadgeAssigned(this,'§§TBL/ASSIGNED')" class="scrollable-col badge-assigned" style="text-align: center">
                                 <span class="rounded"></span>
-                                §§TBL/ASSIGNED&nbsp;
-                              &nbsp;
+                                §§TBL/ASSIGNED&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -103,8 +108,7 @@
                             </th>
                             <th  id="badge-active" onclick="onSearchAcsUserBadgeActive(this,'§§TBL/ACTIVE')" class="scrollable-col badge-active" style="text-align: center">
                                 <span class="rounded"></span>
-                                §§TBL/ACTIVE&nbsp;
-                              &nbsp;
+                                §§TBL/ACTIVE&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -112,8 +116,7 @@
                             </th>
                             <th  id="badge-revalHours" onclick="onSearchTimeAdjustment(this,'§§TBL/REVAL_HOURS')" class="scrollable-col badge-revalHours">
                                 <span class="rounded"></span>
-                                §§TBL/REVAL_HOURS&nbsp;
-                             &nbsp;
+                                §§TBL/REVAL_HOURS&ensp;
                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -121,8 +124,7 @@
                             </th>
                              <th  id="badge-startDate" onclick="onSearchAcsBadgeStartDate(this,'§§TBL/START_DATE')" class="scrollable-col badge-startDate">
                                  <span class="rounded"></span>
-                                 §§TBL/START_DATE&nbsp;
-                               &nbsp;
+                                 §§TBL/START_DATE&ensp;
                               <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                   <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                   <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -130,8 +132,7 @@
                              </th>
                              <th  id="badge-endDate" onclick="onSearchAcsBadgeEndDate(this,'§§TBL/END_DATE')"  class="scrollable-col badge-endDate">
                                  <span class="rounded"></span>
-                                 §§TBL/END_DATE&nbsp;
-                               &nbsp;
+                                 §§TBL/END_DATE&ensp;
                               <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                   <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                   <img class="thead-arrow-asc" src="img/sortDesc.png" />
@@ -139,12 +140,12 @@
                              </th>
                         </tr>
                     </thead>
-                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 2px; position: relative;">
+                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td style="width: 6vw" data-bind="text: AcsBadgeID"  class="fixed-col-left badge-id"></td>
                             <td style="width: 12vw" data-bind="text: AcsBadgeCode"  class="fixed-col-left fixed-col-left-2 badge-code"></td>
                             <td style="width: 6vw" data-bind="text: AcsBadgeSN"  class="fixed-col-left fixed-col-left-3 badge-sn"></td>
-                                <td data-bind="text: TenantName" class="scrollable-col badge-tenant"></td>    
+                            <td data-bind="text: TenantName" class="scrollable-col badge-tenant"></td>    
 
                             <td    style="width: 5vw; text-align: center;filter: none !important;"  class="scrollable-col  badge-assigned">
                                  <img data-bind="attr: { src: AcsBadgeAssignedImg }" style="width: 20px;"/>
@@ -159,37 +160,37 @@
                     </tbody>
                 </table>
            <!-- CONTATORE -->
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-        <thead>
-            <tr>
-                <th>
-                    <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
-                        <div style="position: relative">
-                            <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                                §§MSG/TOTAL_GRID&nbsp;:&nbsp;
+                <table class="dataTable counter-table-block">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                                    <div style="position: relative">
+                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                            §§MSG/TOTAL_GRID&ensp;
                                 <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
-                            </div>
-                             
-                            <div id="tdPaging" style="float: right">
-                                <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                                <!--/ko-->
-                            </div>
+                                        </div>
 
-                        </div>
-                    </div>
-                </th>
-            </tr>
-        </thead>
-    </table>
+                                        <div id="tdPaging" class="counter-table">
+                                            <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                            <!--/ko-->
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                </table>
              
             </td>
         </tr>
         <tr>
-            <td>
-                <table border="0" class="formTable table_orizontal" style="width: 98%; min-width: 98%; margin: 0px auto; visibility: visible; margin-top: 20px;">
+            <td style="height:30%;">
+                <table border="0" class="formTable table_orizontal tableForm-control-key">
 
                     <tbody style="height:120px;">
                         <tr>
@@ -266,7 +267,7 @@
             </td>
         </tr>
          <tr>
-                       <td class="orizontal_tdButton">
+                       <td class="orizontal_tdButton" style="margin:-30px;">
                             <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                             <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                             <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>

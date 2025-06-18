@@ -467,6 +467,7 @@
     <Content Include="lang\en\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\en\js\pages\AccessControlRole.js.xml" />
     <Content Include="lang\en\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\en\js\pages\configLocation.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
@@ -489,6 +490,7 @@
     <Content Include="lang\it\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlRole.js.xml" />
     <Content Include="lang\it\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\it\js\pages\configLocation.js.xml" />
     <Content Include="lang\it\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\it\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\it\ConfigNotifyMenu.xml" />
@@ -1090,6 +1092,7 @@
     <Content Include="Template_ACS_Import.xlsx" />
     <Content Include="Template_UserBadgeImport.xlsx" />
     <Content Include="Template_BadgeCategoryImport.xlsx" />
+    <Content Include="Template_AcsUserImport.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -1804,6 +1807,9 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="js\pages\configLocation.js" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 10;
+var pageSize = 8;
 var imgOk = false;
 var searchTextAcsUserID = 0;
 var searchTextAcsUserLastName = null;
@@ -715,6 +715,7 @@ function refreshAcsAccess() {
 function getAcsAccess(result) {
     $("#tblAcsAccess_body").html("");
     $("#tblAcsAccess_body").html('<tr style="line-height: 2vw"><td colspan="5">§§MSG/EMPTY</td></tr>');
+
     if (result.length > 0) {
         var tr = "";
         $.each(result, function (index, value) {
@@ -3484,14 +3485,20 @@ function toggleDescAsc(event) {
 
 /*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */  // tab contatore
 function newGet(e) {
+    let value = parseInt(e.target.value);
 
-    if (parseInt(e.target.value) > 100) {
-        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'info', closeTime: 3000 });
-       
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
     }
-    LoadPresetViewTable();
+    e.target.blur();
+    e.target.focus();
     pagingPageNumber = 0;
-    pagingPageSize = e.target.value;
+    pagingPageSize = value;
+    LoadPresetViewTable();
     getNextPage();
 }
 

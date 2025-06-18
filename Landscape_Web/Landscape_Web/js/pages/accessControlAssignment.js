@@ -309,7 +309,7 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro Etichetta: ${value}`)
     },
     {
-        field: "badge-code",
+        field: "badgCode",
         label: "Marcatura",
         type: "text",
         include: true,
@@ -317,7 +317,7 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro codice fiscale: ${value}`)
     },
     {
-        field: "ut-keys",
+        field: "utKeys",
         label: "Area Chiave",
         type: "multiselect",
         include: true,
@@ -328,11 +328,7 @@ const filterConfig = [
 ];
 
  
-/*  Funzione di inizializzazione del filtro  */
-function initFilterPanel(config,idFilterPanel) {
-    stickyTable.initFilterPanel(config, idFilterPanel);   
-
-}
+ 
 
 /*  Funzione che mappa i tenant disponivbili */
 function reduceSelect(type) {
@@ -381,7 +377,8 @@ function getItem(result) {
             inputElement.id = 'inputNumRecTotale'
             inputElement.type = "number";
             inputElement.className = "formInput";
-            inputElement.style.width = '50px';
+            inputElement.style.width = '70px';
+            inputElement.style['text-align'] = 'end';
             inputElement.value = userBadges.length; // Usa la variabile di ambiente
             inputElement.onchange = newGet;
 
@@ -400,11 +397,11 @@ function getItem(result) {
     });
 
     if (typeof userBadges[0] == "undefined")
-        updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+        updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
     else {
         if (pagingPageNumber > userBadges[0].TotalPages)
             pagingPageNumber--;
-        updatePagingFilterTable(result[0].TotalCount, userBadges[0].TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+        updatePaging(result[0].TotalCount, userBadges[0].TotalPages, items, onSelectionChanged, buildVmEval);
         $("[name='layout_paging']").addClass("orizontal");
 
     }
@@ -414,15 +411,21 @@ function getItem(result) {
 
 /*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */
 function newGet(e) {
+    let value = parseInt(e.target.value);
 
-    if (parseInt(e.target.value) > 100) {
-        $.alert('ATTENZIONE' + ": Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe", { type: 'info', closeTime: 3000 });
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
 
     }
-    //  LoadPresetViewTable();
+    e.target.blur();
+    e.target.focus();
     pagingPageNumber = 0;
-    pagingPageSize = e.target.value;;
-    getDataInfo();
+    pagingPageSize = value;
+    //LoadPresetViewTable();
+    getNextPage();
 }
 
 /*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */
@@ -545,7 +548,6 @@ function getDataInfo() {
 }
 function getTenant(result) {
     tenants = result;
-    console.log(tenants)
     getNextPage();
 }
 $(document).ready(function () {
@@ -560,8 +562,8 @@ $(document).ready(function () {
             pagingPageSize = pageSize;
             getDataInfo();
 
-            // Attiva zona-filtro
-            initFilterPanel(filterConfig, 'filterPanel');
+           
+             
         });
     });
 });

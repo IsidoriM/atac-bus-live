@@ -23,7 +23,7 @@ select:invalid {
     height: 10px;
     border-radius: 50%;
     background-color: transparent;
-    transition: width 0.4s ease;
+    transition: width 0.4s ease,height 0.4s ease, background-color 0.4s ease;
 }
 .div-body-dialog-bootbox {
     max-height: 500px;
@@ -74,7 +74,63 @@ select:invalid {
     padding: 2px 5px 5px 5px; /* Giallo fosforescente */
 }
 
- 
+
+
+
+/*
+    <table id="tblPaging" border="0" class="tblPaging-table-test"> 
+
+*/
+
+.tblPaging-table-test {
+    top: 0px;
+    position: relative;
+    width: 95% !important;
+    height: 100%;
+    margin: 10px;
+}
+
+/*           
+    <td class="tdParent-tblData-table-test">
+  */
+.tdParent-tblData-table-test {
+    vertical-align: top;
+    height: 55%;
+}
+
+/*
+   <table id="tblData" class="table-test table-tblData-table-test">
+*/
+.table-tblData-table-test {
+    width: 98% !important;
+    min-width: 98% !important;
+    margin: 0px auto;
+    visibility: visible !important;
+}
+
+/*
+     <table class="dataTable counter-table-block">
+*/
+.counter-table-block {
+    vertical-align: top;
+    height: 80px;
+    margin: 0px auto;
+    width: 98%;
+}
+
+/*
+    <div id="tdPaging" class="counter-table">
+*/
+.counter-table {
+    float: right;
+    visibility: visible;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+
+
 
 
 .filter-activated {
@@ -244,8 +300,8 @@ table.table-test tr.dataTableSelectedRow {
     height: 2vw;
     text-transform: uppercase;
     text-align: left;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 5px;
+    padding-right: 20px;
     padding-bottom: 1px;
     height:45px;
      min-width: 190px;
