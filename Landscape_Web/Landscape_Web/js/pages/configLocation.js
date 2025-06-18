@@ -1,7 +1,6 @@
 ﻿var items;
 var pageSize = 6;
 var imgOk = false;
-var views = null;
 var searchText = null;
 var searchSiteText = null;
 var parentLocations = null;
@@ -190,7 +189,6 @@ function setNewItemMode() {
     $("#ddlLocationSiteID")[0].selectedIndex = 0;
     //$("#ddlLocationPlanID")[0].selectedIndex = 0;
     $("#ddlParentLocationID")[0].selectedIndex = 0;
-    $("#ddlLocationViewID")[0].selectedIndex = 0;
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled";
@@ -211,7 +209,6 @@ function onSelectionChanged() {
         pagingViewModel.selectedTenantID(pagingViewModel.selected().TenantID);
         pagingViewModel.selectedSiteID(pagingViewModel.selected().LocationSiteID);
         pagingViewModel.selectedParentLocationID(pagingViewModel.selected().ParentLocationID);  // chri
-        pagingViewModel.selectedViewID(pagingViewModel.selected().LocationViewID);    // chri
 
         $("#imgPlanImage")[0].src = emptyImageSrc;
 
@@ -243,8 +240,7 @@ function updateItem() {
         LocationPlanID: savedImageId, //$("#ddlLocationPlanID")[0].value,
         ParentLocationID: $("#ddlParentLocationID")[0].value,
         LocationLongitude: 0,
-        LocationLatitude: 0,
-        LocationViewID: $("#ddlLocationViewID")[0].value
+        LocationLatitude: 0
     }, itemUpd);
 }
 
@@ -1300,14 +1296,9 @@ function getParentLocation(result) {
     parentLocations = result;
 }
 
-function getView(result) {
-    views = result;
-}
-
 function getTenant(result) {
     tenants = result;
 }
-
 
 // Caricamento lookup Gender-type
 function getLookup(res) {
@@ -1327,7 +1318,6 @@ function dataGet() {
     _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
     _api("getList", "Plan", "PlanGet", "0/0/0/0/NULL/NULL", getPlan);
     _api("GetList", "Location", "LocationGet", "0/0/0/0/0/0/NULL", getParentLocation);
-    _api("GetList", "View", "ViewGet", "0/0/0/NULL/0", getView);
     _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
 }
 
@@ -1388,11 +1378,9 @@ $(document).ready(function () {
 
         buildVmEval = "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
             "self.Plan = ko.observableArray(" + JSON.stringify(plans) + ");" +
-            "self.View = ko.observableArray(" + JSON.stringify(views) + ");" +
             "self.selectedPlanFileName = ko.observable();" +
             "self.ParentLocation = ko.observableArray(" + JSON.stringify(parentLocations) + ");" +
             "self.selectedSiteID = ko.observable();" +
-            "self.selectedViewID = ko.observable();" +
             "self.selectedParentLocationID = ko.observable();" +
             "self.selectedTenantID = ko.observable();" +
             "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +

@@ -229,9 +229,10 @@
 
 
                     <tr style="visibility: collapse">
-                        <td class="formLabel">§§TBL/VIEW</td>
+                        <%--<td class="formLabel">§§TBL/VIEW</td>
                         <td>
-                            <select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                            <select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                        </td>--%>
                     </tr>
                     <tr data-bind="visible: _vars.RoleID == adminRoleID">
                         <td colspan="2" style="text-align: center;"></td>
