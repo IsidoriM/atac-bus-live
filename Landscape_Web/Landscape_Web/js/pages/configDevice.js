@@ -1685,7 +1685,7 @@ function clearAllFilter() {
 
 function getItem(result) {
 
-    if (result.length == 0) {
+    if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
     }
@@ -1719,7 +1719,7 @@ function getItem(result) {
 
     items = result.List;
 
-    if (typeof result == "undefined")
+    if (typeof result.List == "undefined")
         updatePagingCustom(0, 0, items, onSelectionChanged, buildVmEval);
     else {
         if (pagingPageNumber > result._TotalPages)

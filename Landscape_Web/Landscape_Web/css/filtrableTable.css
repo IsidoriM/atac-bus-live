@@ -399,7 +399,7 @@ table.table-test tr.dataTableSelectedRow {
     overflow: hidden;
 }
 #filterTable_assigment.filterTableTrDiv.show-filter {
-    max-height: 70px !important; /* td-filter => : height & min-height; */
+    max-height: 110px !important; /* td-filter => : height & min-height; */
     opacity: 1 !important;
     height: auto;
     margin-bottom: 20px;

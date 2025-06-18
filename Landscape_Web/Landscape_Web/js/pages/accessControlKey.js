@@ -771,7 +771,7 @@ function onSearchAcsUserBadgeActive(th, name_column) {
                 callback: function () {
                     debugger;
                     searchBooleanAcsUserBadgeActive = null;
-                    stickyTable.managerValueFilter(null, th);
+                    stickyTable.managerValueFilter(null, th,'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -787,7 +787,7 @@ function onSearchAcsUserBadgeActive(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    stickyTable.managerValueFilter(searchBooleanAcsUserBadgeActive, th);
+                    stickyTable.managerValueFilter(searchBooleanAcsUserBadgeActive, th, 'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }

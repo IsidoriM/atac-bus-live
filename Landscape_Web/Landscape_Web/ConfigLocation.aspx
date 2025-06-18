@@ -30,7 +30,7 @@
     <style>
         .formTableLocation {
             border-radius: 6px;
-            column-count: 2;
+            column-count: 3;
             display: block;
             padding: 20px;
             border: 3px solid white;
@@ -171,80 +171,94 @@
         </tr>
         <tr style="vertical-align: bottom; text-align: center">
             <td style="vertical-align: top; display: inline-block;">
-                <table border="0" class="formTable formTableLocation">
-                    <tr>
-                        <td class="formLabel">§§TBL/NAME</td>
-                        <td>
-                            <input id="txtLocationName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/DESCR</td>
-                        <td>
-                            <input id="txtLocationDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/TENANT_ID</td>
-                        <td>
-                            <select id="ddlLocationTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/SITE</td>
-                        <td>
-                            <select id="ddlLocationSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
-                    </tr>
-                    <tr data-bind="visible: filteredLocations().length>0">
-                        <td class="formLabel">§§TBL/PARENT</td>
-                        <td>
-                            <select id="ddlParentLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
-                        </td>
-                    </tr>
+
+           
 
 
-                    <tr>
-                        <td class="formLabel">§§TBL/REGION</td>
-                        <td>
-                            <input id="txtLocationRegion" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().RegionName : setRegionForm()" disabled="disabled" /></td>
-                    </tr>
+ 
+           <table border="0" class="formTable formTableLocation">
+           <tr>
+               <td class="formLabel">§§TBL/NAME</td>
+               <td>
+                   <input id="txtLocationName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+           </tr>
+           <tr>
+               <td class="formLabel">§§TBL/DESCR</td>
+               <td>
+                   <input id="txtLocationDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+           </tr>
+           <tr>
+               <td class="formLabel">§§TBL/TENANT_ID</td>
+               <td>
+                   <select id="ddlLocationTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+               </td>
+           </tr>
+           <tr>
+               <td class="formLabel">§§TBL/SITE</td>
+               <td>
+                   <select id="ddlLocationSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+           </tr>
+           <tr data-bind="visible: filteredLocations().length>0">
+               <td class="formLabel">§§TBL/PARENT</td>
+               <td>
+                   <select id="ddlParentLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+               </td>
+           </tr>
+    <tr>
+        <td>
+            <div data-bind="visible: filteredLocations().length<=0">
+                <br/><br/> 
+            </div>
+            
+        </td>
+          
+    </tr>
+            
+           <tr>
+               <td class="formLabel">§§TBL/REGION</td>
+               <td>
+                   <input id="txtLocationRegion" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().RegionName : setRegionForm()" disabled="disabled" /></td>
+           </tr>
 
-                    <tr>
-                        <td class="formLabel">§§TBL/PROVINCE</td>
-                        <td>
-                            <input id="txtLocationProvince" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().ProvinceName : setProvinceForm()" disabled="disabled" /></td>
-                    </tr>
+           <tr>
+               <td class="formLabel">§§TBL/PROVINCE</td>
+               <td>
+                   <input id="txtLocationProvince" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().ProvinceName : setProvinceForm()" disabled="disabled" /></td>
+           </tr>
 
-                    <tr>
-                        <td class="formLabel">§§TBL/CITY</td>
-                        <td>
-                            <input id="txtLocationCity" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().CityName : setCityForm()" disabled="disabled" /></td>
-                    </tr>
-                    <tr>
-                        <td class="formLabel">§§TBL/PLAN</td>
-                        <%--                         <td><select id="ddlLocationPlanID" class="formInput" data-bind="options: filteredPlans, optionsText: 'PlanName', optionsValue: 'PlanID', value: selected() ? selected().LocationPlanID : 0, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>--%>
-                        <td>
-                            <input class="formInput inputFileLocation" type="file" id="files" name="files[]" />
-                            <img id="imgPlanImage" class="imgPlanLocation" />
-                        </td>
-                    </tr>
+           <tr>
+               <td class="formLabel">§§TBL/CITY</td>
+               <td>
+                   <input id="txtLocationCity" class="formInput formInputDisabled" style="width: 100%" type="text" data-bind="value: selected() ? selected().CityName : setCityForm()" disabled="disabled" /></td>
+           </tr>
+           <tr>
+               <td class="formLabel">§§TBL/PLAN</td>
+               <%--                         <td><select id="ddlLocationPlanID" class="formInput" data-bind="options: filteredPlans, optionsText: 'PlanName', optionsValue: 'PlanID', value: selected() ? selected().LocationPlanID : 0, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>--%>
+               <td>
+                   <input class="formInput inputFileLocation" type="file" id="files" name="files[]" />
+                   <img id="imgPlanImage" class="imgPlanLocation" />
+               </td>
+           </tr>
 
 
-                    <tr style="visibility: collapse">
-                        <%--<td class="formLabel">§§TBL/VIEW</td>
-                        <td>
-                            <select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
-                        </td>--%>
-                    </tr>
-                    <tr data-bind="visible: _vars.RoleID == adminRoleID">
-                        <td colspan="2" style="text-align: center;"></td>
-                    </tr>
-                </table>
+           <tr style="visibility: collapse">
+               <%--<td class="formLabel">§§TBL/VIEW</td>
+               <td>
+                   <select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+               </td>--%>
+           </tr>
+           <tr data-bind="visible: _vars.RoleID == adminRoleID">
+               <td colspan="2" style="text-align: center;"></td>
+           </tr>
+       </table>
+  
+         
                 <br />
 
                 <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                 &nbsp;
                 <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-                <br />
-                <br />
+                &nbsp;
                 <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
             </td>
         </tr>

@@ -52,16 +52,25 @@
     <div class="overlay" id="overlay" hidden="hidden"></div>
 
 
-    <table id="tblPaging" border="0" class="tblPaging-table-test">
+    <table id="tblPaging" border="0" class="tblPaging-table-test" style="height: auto;">
 
 
         <tr style="text-align: center;">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
-               
+                <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
             </td>
 
         </tr>
+        <tr id="filterTable_assigment" class="filterTableTrDiv">
 
+            <td class="td-filter" style="height: 90px; min-height: 110px;">
+
+                <div id="filterPanel" style="column-count: 5;">
+                    SEZIONE FILTRI
+                </div>
+
+            </td>
+        </tr>
       
 
         <tr style="text-align: center">
@@ -72,10 +81,12 @@
 
              
                     <!-- Tabella -->
-                <table id="tblData" class="table-test table-tblData-table-test" style="display:flow;">
+                <table id="tblData" class="table-test table-tblData-table-test" style="max-height: 750px;">
                         <thead class="tabel-test-thead">
                             <tr>
-                                <th id="ass-lastname" onclick="toggleDescAsc(this)" class="scrollable-col ass-lastname" style="width:15%;">§§TBL/LASTNAME&nbsp;
+                                <th id="ass-lastname"  onclick="onSearchAssignmentLastName(this,'§§TBL/LASTNAME')"  class="fixed-col-left ass-lastname">
+                                    <span class="rounded"></span>
+                                    §§TBL/LASTNAME&nbsp;
                                         &nbsp;
                                         <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                              <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -83,7 +94,9 @@
                                          </div>
                                 </th>
 
-                                <th id="ass-name" onclick="toggleDescAsc(this)" class="scrollable-col ass-name" style="width:15%;">§§TBL/NAME&nbsp;
+                                <th id="ass-name"  onclick="onSearchAssignmentName(this,'§§TBL/NAME')"  class="fixed-col-left fixed-col-left-2 ass-name">
+                                    <span class="rounded"></span>
+                                    §§TBL/NAME&nbsp;
                                         &nbsp;
                                     <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                         <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -91,7 +104,9 @@
                                     </div>
                                 </th>
 
-                                <th id="ass-codFIsc" onclick="toggleDescAsc(this)" class="scrollable-col ass-codFIsc" style="width:15%;">§§TBL/FISCAL_CODE&nbsp;
+                                <th id="ass-codFIsc"  onclick="onSearchAssignmentFiscalCode(this,'§§TBL/FISCAL_CODE')"  class="fixed-col-left fixed-col-left-3 ass-codFIsc">
+                                    <span class="rounded"></span>
+                                    §§TBL/FISCAL_CODE&nbsp;
                                         &nbsp;
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -99,7 +114,9 @@
                                 </div>
                                 </th>
 
-                                <th id="ass-ut" onclick="toggleDescAsc(this)" class="scrollable-col ass-ut" style="width:15%;">§§TBL/TENANT_USER&nbsp;
+                                <th id="ass-tenant" onclick="onSearchAssignmentTenant(this,'§§TBL/TENANT')"  class="scrollable-col ass-tenant">
+                                    <span class="rounded"></span>
+                                    §§TBL/TENANT&nbsp;
                                         &nbsp;
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -108,7 +125,9 @@
 
                                 </th>
 
-                                <th id="ass-badge" onclick="toggleDescAsc(this)" class="scrollable-col ass-badge" style="width:15%;">§§TBL/BADGE_SN&nbsp;
+                                <th id="ass-badge"  onclick="onSearchAssignmentSN(this,'§§TBL/BADGE_SN')"  class="scrollable-col ass-badge">
+                                    <span class="rounded"></span>
+                                    §§TBL/BADGE_SN&nbsp;
                                        &nbsp;
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -116,7 +135,9 @@
                                 </div>
                                 </th>
 
-                                <th id="ass-badgeCode" onclick="toggleDescAsc(this)" class="scrollable-col ass-badgeCode" style="width:15%;">§§TBL/BADGE_CODE&nbsp;
+                                <th id="ass-badgeCode" onclick="onSearchAssignmentBadgeCode(this,'§§TBL/BADGE_CODE')"  class="scrollable-col ass-badgeCode">
+                                    <span class="rounded"></span>
+                                    §§TBL/BADGE_CODE&nbsp;
                                       &nbsp;
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
@@ -124,27 +145,48 @@
                                 </div>
 
                                 </th>
-
-                                <th id="ass-utKeys" onclick="toggleDescAsc(this)" class="scrollable-col ass-utKeys" style="width:15%;">§§TBL/TENANT_BADGE&nbsp;
-                                      &nbsp;
-                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                </div>
-
+                                <th  id="ass-active" onclick="onSearchAssignmentActive(this,'§§TBL/ACTIVE')" class="scrollable-col ass-active">
+                                    <span class="rounded"></span>
+                                    §§TBL/ACTIVE&ensp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
                                 </th>
+                                  <th  id="ass-startDate" onclick="onSearchAssignmentStartDate(this,'§§TBL/START_DATE')" class="scrollable-col ass-startDate">
+                                      <span class="rounded"></span>
+                                      §§TBL/START_DATE&ensp;
+                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                   </div>
+                                  </th>
+                                  <th  id="ass-endDate" onclick="onSearchAssignmentEndDate(this,'§§TBL/END_DATE')"  class="scrollable-col ass-endDate">
+                                      <span class="rounded"></span>
+                                      §§TBL/END_DATE&ensp;
+                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                   </div>
+                                  </th>
+
                             </tr>
                         </thead>
 
-                        <tbody data-bind="foreach: page" style="top: 3px; position: relative;">
+                        <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
                             <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                                <td class="scrollable-col ass-lastname" ondblclick="ondblclickUser()" style="width: 9vw;" data-bind="text: AcsUserLastName"></td>
-                                <td ondblclick="ondblclickUser()" class="scrollable-col ass-name" style="width: 9vw;" data-bind="text: AcsUserName"></td>
-                                <td ondblclick="ondblclickUser()" class="scrollable-col ass-codFIsc" style="width: 10vw;" data-bind="text: AcsUserFiscalCode"></td>
-                                <td ondblclick="ondblclickUser()" class="scrollable-col ass-ut" style="width: 8vw;" data-bind="text: AcsUserTenantName"></td>
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left ass-lastname" style="width: 9vw;" data-bind="text: AcsUserLastName"></td>
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left fixed-col-left-2 ass-name" style="width: 9vw;" data-bind="text: AcsUserName"></td>
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left fixed-col-left-3 ass-codFIsc" style="width: 10vw;" data-bind="text: AcsUserFiscalCode"></td>
+                                <td ondblclick="ondblclickUser()" class="scrollable-col ass-tenant" style="width: 8vw;" data-bind="text: TenantName"></td>
                                 <td ondblclick="ondblclickKey()" class="scrollable-col ass-badge" style="width: 8vw;" data-bind="text: AcsBadgeSN"></td>
-                                <td ondblclick="ondblclickKey()" class="scrollable-col  ass-badgeCode" style="width: 9vw;" data-bind="text: AcsBadgeCode"></td>
-                                <td class="scrollable-col ass-utKeys" ondblclick="ondblclickKey()" style="width: 7vw" data-bind="text: AcsBadgeTenantName"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-badgeCode" style="width: 9vw;" data-bind="text: AcsBadgeCode"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col  ass-active" style="width: 5vw; text-align: center; filter: none !important;">
+                                    <img data-bind="attr: { src: AcsUserBadgeActiveImg }" style="width: 20px;" />
+                                </td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-startDate" style="width: 7vw" data-bind="text: AcsUserBadgeDateStart"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-endDate" style="width: 7vw" data-bind="text: AcsUserBadgeDateEnd"></td>
+
                             </tr>
                         </tbody>
 
@@ -184,8 +226,7 @@
 
         </tr>
     </table>
-    <br />
-    <br />
+ 
     <script id="paging-control" type="text/html"></script>
 
     <% #if DEBUG %>
