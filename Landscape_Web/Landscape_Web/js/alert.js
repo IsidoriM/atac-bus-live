@@ -57,7 +57,7 @@ http://www.jqueryscript.net/other/Create-Simple-Alert-Messages-with-jQuery-Boots
             }
             if (this.options.autoClose) {
                 setTimeout(function () {
-                    alertDiv.fadeOut(ops.speed, function () {
+                    this.alertDiv?.fadeOut(ops.speed, function () {
                         $(this).remove();
                         ops.onClose($(this));
                     });
