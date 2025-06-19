@@ -26,6 +26,10 @@
 					<Name>DELETE_CONNECT</Name>
 					<Text>Impossibile Delete: Exist at least a person Connect</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>INSERT_ROLENAME</Name>
+					<Text>Insert Role Name</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 	</Groups>
