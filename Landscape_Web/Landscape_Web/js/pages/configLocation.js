@@ -321,10 +321,15 @@ function btnOnConfirm() {
         msg = "§§MSG/SELECT_LOC";
         item = $("#txtLocationName")[0];
     }
+    else if ($("#ddlLocationTenantID")[0].value == "") {
+        msg = "§§MSG/SELECT_TENANT";
+        item = $("#ddlLocationTenantID")[0];
+    }
     else if ($("#ddlLocationSiteID")[0].value == "") {
         msg = "§§MSG/SELECT_SITE";
         item = $("#ddlLocationSiteID")[0];
     }
+    
     //else if ($("#imgPlanImage")[0].src.length < 128) {
     //    msg = "§§MSG/SELECT_IMG";
     //    item = $("#files")[0];

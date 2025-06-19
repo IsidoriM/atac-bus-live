@@ -21,7 +21,10 @@
           <Name>DESCR</Name>
           <Text>Descrizione</Text>
         </LangLabel>
-
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
 		<LangLabel>
 			<Name>SITE_TYPE</Name>
 			<Text>Tipo</Text>

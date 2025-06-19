@@ -37,7 +37,7 @@
         }
 
         .inputFileLocation {
-            margin: 10px 10px 20px 5px;
+            margin: 5px 20px 10px 5px;
         }
 
         .imgPlanLocation {
@@ -178,7 +178,7 @@
  
            <table border="0" class="formTable formTableLocation">
            <tr>
-               <td class="formLabel">§§TBL/NAME</td>
+               <td class="formLabel">§§TBL/NAME *</td>
                <td>
                    <input id="txtLocationName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
            </tr>
@@ -188,15 +188,17 @@
                    <input id="txtLocationDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
            </tr>
            <tr>
-               <td class="formLabel">§§TBL/TENANT_ID</td>
+               <td class="formLabel">§§TBL/TENANT_ID *</td>
                <td>
-                   <select id="ddlLocationTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                   <select id="ddlLocationTenantID" class="formInput" style="width: 100%; display: inline-grid;" 
+                       data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
                </td>
            </tr>
            <tr>
-               <td class="formLabel">§§TBL/SITE</td>
+               <td class="formLabel">§§TBL/SITE *</td>
                <td>
-                   <select id="ddlLocationSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                   <select id="ddlLocationSiteID" class="formInput" style="width: 100%; display: inline-grid;"
+                       data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
            </tr>
            <tr data-bind="visible: filteredLocations().length>0">
                <td class="formLabel">§§TBL/PARENT</td>
@@ -251,7 +253,8 @@
                <td colspan="2" style="text-align: center;"></td>
            </tr>
        </table>
-  
+                   <p style="position: absolute;color: white">§§TBL/OBLIG</p>
+
          
                 <br />
 

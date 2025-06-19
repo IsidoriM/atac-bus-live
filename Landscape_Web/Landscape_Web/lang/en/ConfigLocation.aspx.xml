@@ -69,6 +69,10 @@
 			  <Name>CITY</Name>
 			  <Text>City</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

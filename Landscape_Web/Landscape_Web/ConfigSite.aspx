@@ -215,7 +215,7 @@
                  <table border="0" class="formTable" style="border: 3px solid white; border-radius: 6px;">
                      <tbody style="column-count: 3; display: table-cell;">
                          <tr>
-                             <td class="formLabel">§§TBL/NAME</td>
+                             <td class="formLabel">§§TBL/NAME *</td>
                              <td>
                                  <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
                              </td>
@@ -237,7 +237,7 @@
                              </td>
                          </tr>
                          <tr>
-                             <td class="formLabel">§§TBL/SITE_SUBTYPE</td>
+                             <td class="formLabel">§§TBL/SITE_SUBTYPE *</td>
                              <td>
                                  <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: Subtype, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption"></select>
                              </td>
@@ -245,20 +245,20 @@
 
 
                          <tr>
-                             <td class="formLabel">§§TBL/ENELSAIT</td>
+                             <td class="formLabel">§§TBL/ENELSAIT *</td>
                              <td>
                                  <input id="txtSiteEnelSaitID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSaitID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
                              </td>
                          </tr>
 
                          <tr>
-                             <td class="formLabel">§§TBL/ENELSOURCE</td>
+                             <td class="formLabel">§§TBL/ENELSOURCE *</td>
                              <td>
                                  <input id="txtSiteEnelSourceID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSourceID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
                              </td>
                          </tr>
                          <tr>
-                             <td class="formLabel">§§TBL/CITY</td>
+                             <td class="formLabel">§§TBL/CITY *</td>
                              <td>
                                  <input type="text" id="ddlSiteCity" style="width: 100%" class="formInput" disabled="disabled" 
                                      data-bind="jqAuto: { autoFocus: false }, jqAutoSource: City, jqAutoValue: selectedSiteCityID, jqAutoSourceLabel: 'displayName', jqAutoSourceInputValue: 'CityName', jqAutoSourceValue: 'CityID',
@@ -311,6 +311,8 @@
                      </tbody>
 
                  </table>
+                
+                 <p style="color: white">§§TBL/OBLIG</p>
 
                  <br />
                  <br />

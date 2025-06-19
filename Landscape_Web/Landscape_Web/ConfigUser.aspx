@@ -145,7 +145,7 @@
          <div id="tabs_User_Registry" class="tab-pane fade in active formDataUser" style="max-width: 100%">
              <table border="0" class="formTable" style=" line-height: normal; width: 100%; height: 70vh;border:none;">
                  <tr>
-                     <td class="formLabel">§§TBL/USERNAME</td>
+                     <td class="formLabel">§§TBL/USERNAME *</td>
                      <td>
                          <input id="txtUserName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().UserName : ''" /></td>
                  </tr>
@@ -196,7 +196,7 @@
                              rows="2" data-bind="value: selected() ? selected().UserNotes : ''"> </textarea></td>
                  </tr>
                  <tr>
-                     <td class="formLabel">§§TBL/ROLE</td>
+                     <td class="formLabel">§§TBL/ROLE *</td>
                      <td>
                          <select onchange="onRoleManualChange()" id="ddlUserRoleID" class="formInput" data-bind="options: Role, optionsText: 'RoleName', optionsValue: 'RoleID', value: selectedRoleID, optionsCaption: selCaption"></select></td>
                  </tr>
@@ -219,19 +219,19 @@
                      </td>
                  </tr>
                  <tr>
-                     <td class="formLabel">§§TBL/TENANT_ID</td>
+                     <td class="formLabel">§§TBL/TENANT_ID *</td>
                      <td>
                          <select multiple="multiple" id="ddlUserTenantID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID'/*, css: selected() && selected().UserRoleID == adminRoleID ? 'formInputDisabled' : 'formInput'*/, selectedOptions: $root.userTenant.userTenants"></select>
                      </td>
                  </tr>
                  <tr>
-                     <td class="formLabel">§§TBL/BADGE_CLASS_ID</td>
+                     <td class="formLabel" style="white-space: nowrap;">§§TBL/BADGE_CLASS_ID *</td>
                      <td>
                          <select multiple="multiple" id="ddlAcsBadgeClassificationID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: BadgeClasses, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', selectedOptions: $root.userBadgeClass.userBadgeClasses"></select>
                      </td>
                  </tr>
                  <tr>
-                     <td class="formLabel">§§TBL/DEFAULT_TENANT_ID</td>
+                     <td class="formLabel">§§TBL/DEFAULT_TENANT_ID *</td>
                      <td>
                          <select id="ddlUserDefaultTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selected() ? selected().UserTenantID : null, optionsCaption: selCaptionOptional"></select>
                      </td>
@@ -253,6 +253,7 @@
              </td>
          </tr>--%>
              </table>
+                    
          </div>
 
          <div id="tabs_User_Notify" class="tab-pane fade formDataUser" style="max-width: 100%">
@@ -292,14 +293,26 @@
          </div>
 
      </div>
-     <div style="width: 100%; display: flex; justify-content: space-around;padding: 5px 12px 0px 12px;">
+     <div>
          <%--     <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();"/>
                  &nbsp;
                  <input type="button" class="formButtonDisabled" id="btnChangePwd" value="§§BTN/PWD" onclick="btnOnChangePwd();"/>--%>
-                 
-         <input type="button" style="width: 100%;margin: 4px;" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-         &nbsp;
-         <input  style="width: 100% ;margin: 4px;visibility: hidden" data-bind="visible: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID" type="button" class="formButton" id="btnNew" value="§§BTN/NEW"  onclick="btnOnNew();" />
+          <div>
+              <p style="position: relative; margin: 0px 20px; color: white">
+                  §§TBL/OBLIG
+              </p>
+          </div>
+
+         <div style="width: 100%; display: flex; justify-content: space-around;padding: 5px 12px 0px 12px;">
+               <input type="button" style="width: 100%;margin: 4px;" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
+              &nbsp;
+              <input  style="width: 100% ;margin: 4px;visibility: hidden" data-bind="visible: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID" type="button" class="formButton" id="btnNew" value="§§BTN/NEW"  onclick="btnOnNew();" />
+         </div>
+
+
+        
+         
+       
       </div>
 
       <div style="width: 100%; display: flex; justify-content: space-around; margin-top:5px;padding: 0px 12px 5px 12px;">
