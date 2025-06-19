@@ -18,13 +18,12 @@ var _ajaxTimeout = 40000;
 var _ajaxDateTimeTimeout = 30000;
 var _goLoginInProgress = false;
 var _idleTimer;
-var _idleCheck = $.cookie("lockEnabled") == "true";
 var _unlockUserChanged = false;
 var _lockModal = null;
 var _lockModalTimer = null;
 var _lockModalTimerRemove = null;
-var _lockModalHideTimeout = parseInt($.cookie("lockModalHideTimeoutMs"));
-var _lockModalLockTimeout = parseInt($.cookie("lockModalLockTimeoutMs"));
+var _sessionTimeoutSec = parseInt($.cookie("sessionTimeoutSec"));
+var _sessionInactivityTimeoutSec = parseInt($.cookie("sessionInactivityTimeoutSec"));
 var _tabLocked = false;
 var _lastUpdateReceived = new Date;
 var _lastSiteUpdateReceived = new Date;
@@ -475,74 +474,7 @@ function _getSiteInfoStart(result) {
 }
 
 function _lockApp() {
-    if (_tabLocked)
-        return;
-
-    _tabLocked = true;
-    var defaultLocationID = $.cookie("defaultLocationID");
-
-    if (defaultLocationID > 0 && $.cookie("locked") != "1") {
-        $.cookie("locked", "1");
-        window.location.href = "ViewLocation.aspx?id=" + defaultLocationID;
-        return;
-    }
-
-    $.cookie("locked", "1");
-    $('#divUserName')[0].innerHTML = msgUnlockButton;
-    $('#divUserMenu')[0].style.visibility = "visible";
-    $("#userImg").attr("src", "img/unlock.png");
-    $('#liUser').attr('class', '');
-    $('#ulLogout').css("display", "none");
-    $('#userImg').width(15);
-
-    $('#divUserName').on("click", function () {
-
-        _idleCheck = false;
-        _unlockUserChanged = false;
-        clearTimeout(_idleTimer);
-        clearTimeout(_lockModalTimer);
-        clearTimeout(_lockModalTimerRemove);
-        document.onkeydown = function (e) { return true; }
-
-        if (_lockModal)
-            $(_lockModal).modal('hide');
-
-        _lockModal = bootbox.confirm({
-            title: msgUnlockLogin,
-            message: msgUnlockUsername + ":<br/><input type='text' class='formInput' id='txtUnlockUserName' value='" + _vars.Username + "'></input><br/>" + msgUnlockPassword + ":<br/><input type='password' class='formInput' id='txtUnlockPwd'></input>",
-            callback: function (p) {
-                document.onkeydown = function (e) { return false; }
-                if (!p) return;
-                var u = $('#txtUnlockUserName').val();
-                var p = $('#txtUnlockPwd').val();
-                _unlockUserChanged = u != _vars.Username;
-                _apiUnlock(u, p, _unlockCheck, null);
-                _checkIdle();
-            }
-        });
-
-        _lockModal.find("div.modal-content").css("min-width", "0");
-
-        setTimeout(function () { $('#txtUnlockPwd').focus() }, 500);
-
-        _lockModalTimer = setTimeout(function () {
-            if ($(_lockModal).length > 0) {
-                $(_lockModal).modal('hide');
-                _lockModalTimerRemove = setTimeout(function () {
-                    if ($(_lockModal).length > 0)
-                        $(_lockModal).remove();
-                }, 1000);
-            }
-        }, _lockModalHideTimeout);
-
-    });
-
-    $('body').css('user-select', 'none');
-    $('.wrapper').css('pointer-events', 'none');
-    $('.infoBarCount').css('pointer-events', 'none');
-    document.getElementById("divUserMenu").style.pointerEvents = "auto";
-    document.onkeydown = function (e) { return false; }
-    document.oncontextmenu = function (e) { return false; }
+   _goLogin();
 }
 
 function _unlockCheck(result) {
@@ -558,50 +490,41 @@ function _unlockCheck(result) {
         $.alert(msgUnlockFailed);
     }
 }
-function _unlockApp() {
-
-    if (!_tabLocked)
-        return;
-
-    _tabLocked = false;
-
-    $('#divUserName')[0].innerHTML = _vars.Username;
-    $('#divUserMenu')[0].style.visibility = "visible";
-    $("#userImg").attr("src", "img/user.png");
-
-    $('#liUser').attr('class', 'has-sub');
-    $('#ulLogout').css("display", "");
-    $('#userImg').width(20);
-
-    $("#divUserName").off("click");
-
-    $('body').css('user-select', '');
-    $('.wrapper').css('pointer-events', 'auto');
-    $('.infoBarCount').css('pointer-events', 'auto');
-
-    document.onkeydown = function (e) { return true; }
-    document.oncontextmenu = function (e) { return true; }
-    $.cookie("locked", "0");
-}
 
 function _checkIdle() {
+
+    if(!_sessionInactivityTimeoutSec)
+        return;
 
     window.onload = _resetIdleTimer;
     document.onmousemove = _resetIdleTimer;
     document.onkeypress = _resetIdleTimer;
 
+    $.cookie("lastUserActivity", Date.now());
+    $.cookie("idleLogout", "0");
+
     function _idleExpired() {
-        var dateLast = parseInt($.cookie("lastUserActivity"));
         var dateNow = Date.now();
-        if (((dateNow - dateLast) > _lockModalLockTimeout || $.cookie("locked" == "1")) &&
-            window.location.href.indexOf("Login.aspx") == -1) {
+        var idleElapsed = (Date.now() - parseInt($.cookie("lastUserActivity"))) / 1000;
+        var loginElapsed = (Date.now() - parseInt($.cookie("loginDate"))) / 1000;
+
+       // console.log("elapsed: " + idleElapsed);
+       // console.log("loginElapsed: " + loginElapsed);
+
+        if(window.location.href.includes("Login.aspx"))
+            return;
+
+        if (idleElapsed > _sessionInactivityTimeoutSec || $.cookie("idleLogout") == "1") {
+            _lockApp();
+        }
+        else if (loginElapsed > _sessionTimeoutSec) {
             _lockApp();
         }
     }
 
     function _resetIdleTimer() {
 
-        if (!_idleCheck || $.cookie("locked") == "1" || !$.cookie("defaultLocationID"))
+        if($.cookie("idleLogout") == "1")
             return;
 
         if (!$.cookie("lastUserActivity") || ($.cookie("lastUserActivity") < Date.now())) {
@@ -609,24 +532,15 @@ function _checkIdle() {
         }
 
         clearTimeout(_idleTimer);
-        _idleTimer = setTimeout(_idleExpired, _lockModalLockTimeout)
+        _idleTimer = setTimeout(_idleExpired, _sessionInactivityTimeoutSec)
     }
 
-    if ($.cookie("locked") == "1") {
-        _idleExpired();
-    }
-
+    _idleExpired();
     _resetIdleTimer();
 
     setInterval(function () {
-        if ($.cookie("locked") == "1") {
-            if (!_tabLocked) _idleExpired();
-        }
-        else if (_tabLocked) {
-            _resetIdleTimer();
-            _unlockApp();
-        }
-    }, 1000);
+        _idleExpired();
+    }, 3000);
 };
 
 function menuAuth(menuLinkID) {

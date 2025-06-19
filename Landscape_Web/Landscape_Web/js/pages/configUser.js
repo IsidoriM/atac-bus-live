@@ -344,12 +344,17 @@ function changePwd(sendPwd) {
                 done = false
                 return;
             }
+            else if (!isValidPassword(newPwd) ){
+                done = false;
+                bootbox.alert("La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale.");
+                return;
+            }
 
             bootbox.prompt({
                 title: "§§MSG/PWD_CONFIRM",
                 inputType: "password",
                 callback: function (newPwdConf) {
-
+                    
                     if (!newPwdConf) {
                         $.alert("§§MSG/CANCEL");
                         done = false
@@ -360,7 +365,7 @@ function changePwd(sendPwd) {
                         done = false;
                         return;
                     }
-
+                    
                     pwdText = newPwd;
 
                     if (sendPwd)

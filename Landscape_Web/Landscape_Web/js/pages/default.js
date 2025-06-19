@@ -20,11 +20,18 @@ function changePwd() {
         title: "§§MSG/CHANGE_PWD",
         inputType: "password",
         callback: function (newPwd) {
-
             if (!newPwd) {
                 $.alert("§§MSG/CANCEL");
                 setTimeout(function () { changePwd() }, 4000);
                 done = false
+                return;
+            }
+            else if (!isValidPassword(newPwd) ){
+                $.alert("La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale.",
+                        { type: 'error', closeTime: 8000 });
+
+                setTimeout(function () { changePwd() }, 8500);
+                done = false;
                 return;
             }
 

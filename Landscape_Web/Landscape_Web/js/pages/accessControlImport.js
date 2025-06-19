@@ -4,25 +4,27 @@ let _selection = { pointer: null, import: null };
 
 const type_IMPORT = [
     {
-        id: 1, status: '1', name: 'CHIAVI-CATEGORIE', call: 'LogAcsFileImport', param: 'AcsBadgeCategoryImport',
+        id: 1, status: '0', name: 'SITI', call: '', param: '',
+        file: '', del: '',
+        img: 'img/dashboard/site_white.png', img_style: 'width: 15%;'
+    },
+    {
+        id: 2, status: '1', name: 'PERSONE', call: 'LogAcsFileImport', param: 'AcsUserImport',
+        file: 'Template_AcsUserImport.xlsx', del: '',
+        img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;'
+    },
+    {
+        id: 3, status: '1', name: 'CHIAVI-CATEGORIE', call: 'LogAcsFileImport', param: 'AcsBadgeCategoryImport',
         file: 'Template_BadgeCategoryImport.xlsx', del: '', 
         img: 'img/chiave_categoria.png', img_style: 'width: 20%;'
     },
     {
-        id: 2, status: '1', name: 'CHIAVI-PERSONE', call: 'LogAcsFileImport', param: 'AcsUserBadgeImport',
+        id: 4, status: '1', name: 'CHIAVI-PERSONE', call: 'LogAcsFileImport', param: 'AcsUserBadgeImport',
         file: 'Template_UserBadgeImport.xlsx', del: '', 
         img: 'img/chiave_persone.png', img_style: 'width: 15%;'
     },
-    {
-        id: 3, status: '0', name: 'PERSONE', call: '', param: '',
-        file: '', del: '',  
-        img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;'
-    },
-    {
-        id: 4, status: '0', name: 'SITI', call: '', param: '',
-        file: '', del: '',  
-        img: 'img/dashboard/site_white.png', img_style: 'width: 15%;'
-    }
+
+
 ];
 
 let isAnimating = false; // Flag per impedire animazioni multiple
@@ -168,52 +170,7 @@ function activeSelector() {
             // Aggiorna il contenuto dinamico centrale
 
             setStartSelection();
-            /*
-            const import_file = document.getElementById('files');
-            if (import_file)
-                actionLink.removeChild(import_file);
-
-            const del_button = document.getElementById('deleteButton');
-            if (del_button)
-                actionLink.removeChild(del_button);
-
-            if (id === "action-import-1") {
-
-                actionLink.href = _selection.import.file;
-                dynamicIcon.src = "img/download_import.png";
-                dynamicIcon.alt = "Scarica modello";
-
-                dynamicLabel.setAttribute('for', '')
-                dynamicSpan.textContent = "Scarica modello";
-            }
-            else if (id === "action-import-2") {
-                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
-               
-                actionLink.appendChild(input_file);               
-                actionLink.removeAttribute('href')
-                dynamicIcon.src = "img/import_file.png";
-                dynamicIcon.alt = "Carica dataset";
-
-                dynamicLabel.setAttribute('for', 'files')
-                dynamicSpan.textContent = "Carica dataset";
-            }
-            else if (id === "action-import-0") {
-               // onclick = "OpenPromptDelete()"
-                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
-                actionLink.removeAttribute('href')
-                actionLink.addEventListener("click", OpenPromptDelete)
-
-                dynamicIcon.src = "img/trash.png";
-                dynamicIcon.alt = "Cancella storico log.";
-
-                dynamicLabel.setAttribute('for', '')
-                dynamicSpan.textContent = "Cancella storico log";
-
-                actionLink.appendChild(button);
- 
-            }
-
-            */
+          
             
             // Rimuove la classe "flowing" e ripristina interazioni
             setTimeout(() => {
@@ -640,7 +597,7 @@ async function getDetailsImport(id) {
 
         setTimeout(() => {
             const targetDiv = document.getElementById('detail-card-log'); // Seleziona il div con l'ID 'card-new'
-            /*
+             
             if (targetDiv) {
                 targetDiv.scrollIntoView({
                     behavior: 'smooth', // Scrolla in modo fluido
@@ -652,7 +609,7 @@ async function getDetailsImport(id) {
             } else {
                 console.error("Elemento con ID 'card-new' non trovato!");
             }
-            */
+            
             overlay.classList.toggle('active');
 
             overlay.setAttribute('hidden', true)

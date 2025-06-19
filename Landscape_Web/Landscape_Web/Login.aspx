@@ -65,6 +65,12 @@
 
     <script type="text/javascript">
 
+        
+        $(document).on('click', 'input[type="submit"]', function(e) {
+           $.cookie("loginDate", Date.now());
+        });
+
+
         $(document).ready(function () {
 
             hideContentInfo();

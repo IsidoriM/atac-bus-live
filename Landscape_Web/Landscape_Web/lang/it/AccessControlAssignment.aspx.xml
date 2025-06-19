@@ -49,6 +49,22 @@
 					<Name>TENANT_BADGE</Name>
 					<Text>Area Chiavi</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTIVE</Name>
+					<Text>Attiva</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>START_DATE</Name>
+					<Text>Data inizio</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>END_DATE</Name>
+					<Text>Data fine</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 		<LangGroup>

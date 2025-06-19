@@ -41,6 +41,22 @@
 					<Name>TENANT_BADGE</Name>
 					<Text>Badge Area</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTIVE</Name>
+					<Text>Active</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>START_DATE</Name>
+					<Text>Start Date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>END_DATE</Name>
+					<Text>End Date</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 		<LangGroup>

@@ -60,65 +60,69 @@
         }
     </style>
 
-    <table id="tblUser" border="0" style="top: 0px; position: relative; width: 93%; height: 100%; overflow: hidden;">
+    <table id="tblUser" border="0"  class="tblPaging-table-test">
 
-        <tr style="text-align: center; height: 5vw">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+        <tr style="text-align: center;">
+             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE  </td>
         </tr>
 
         <tr style="text-align: center">
-            <td style="vertical-align: top; padding-bottom: 30px;">
+            <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
                 <%--                <a href="js/">js/</a>--%>
-                <table id="tblData" class="table-test" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top; max-width: none; display : inline-table;">
+
+                <table id="tblData" class="table-test table-tblData-table-test" style="display:flow;">
                     <thead class="tabel-test-thead">
                         <tr>
-                            <th  id="usr-id" >§§TBL/ID</th>
-                            <th>
+                            <th id="usr-id" class="scrollable-col usr-id" style="width:15%;">
+                            <span class="rounded"></span>
+                                §§TBL/ID&ensp;
+                            </th>
+                            <th  style="width:25%;">
                                  <span class="rounded"></span>
-                                §§TBL/USERNAME&nbsp;
+                                §§TBL/USERNAME&ensp;
                             </th>
                            
-                            <th  id="usr-role">
+                            <th  id="usr-role" class="scrollable-col usr-role" style="width:25%;">
                                 <span class="rounded"></span>
-                                §§TBL/TROLE</th>
-                            <th  id="usr-tenant">
+                                §§TBL/TROLE&ensp;</th>
+                            <th  id="usr-tenants" class="scrollable-col usr-tenants"  style="width:25%;">
                                 <span class="rounded"></span>
-                                §§TBL/TENANTS</th>
-                            <th  id="usr-auth">
+                                §§TBL/TENANTS&ensp;</th>
+                            <th  id="usr-auth" class="scrollable-col usr-auth"  style="width:25%;">
                                 <span class="rounded"></span>
-                                §§TBL/AUTHTYPE</th>
+                                §§TBL/AUTHTYPE&ensp;</th>
                         </tr>
                     </thead>
-                    <tbody data-bind="foreach: page" style="top: 2px; position: relative;">
+                    <tbody data-bind="foreach: page" style="top: 3px; position: relative;">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td style="width: 3vw" data-bind="text: UserID"></td>
-                            <td style="width: 6vw" data-bind="text: UserName"></td>
-                            <td style="width: 5vw" data-bind="text: getRoleNamebyID(UserRoleID)"></td>
-                            <td style="width: 14vw" data-bind="text: Tenants"></td>
-                            <td style="width: 2vw" data-bind="text: AuthType"></td>
+                            <td class="scrollable-col usr-id" style="width: 3vw" data-bind="text: UserID"></td>
+                            <td class="scrollable-col usr-name" style="width: 6vw" data-bind="text: UserName"></td>
+                            <td class="scrollable-col usr-role" style="width: 5vw" data-bind="text: getRoleNamebyID(UserRoleID)"></td>
+                            <td class="scrollable-col usr-tenants"style="width: 14vw" data-bind="text: Tenants"></td>
+                            <td class="scrollable-col usr-auth"style="width: 2vw" data-bind="text: AuthType"></td>
                         </tr>
                     </tbody>
                 </table>
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top; margin: 1px 30px 15px 15px;">
+
+                <table class="dataTable counter-table-block">
                     <thead>
                         <tr>
                             <th>
                                 <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
-                                    <div style="position: relative; padding: 5px;">
-                          <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                              §§MSG/TOTAL_GRID&nbsp;:&nbsp;
-                              <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
-                          </div>
+                                    <div style="position: relative">
+                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                            §§MSG/TOTAL_GRID&ensp;
+                            <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
+                                        </div>
 
-                          <div id="tdPaging" style="float: right; visibility: visible; display: inline-flex; align-items: baseline; gap: 5px;">
+                                        <div id="tdPaging" class="counter-table">
+                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                            <!--/ko-->
+                                        </div>
 
-                              <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                              <!--/ko-->
-                          </div>
-
-                      </div>
-                  </div>
+                                    </div>
+                                </div>
                             </th>
                         </tr>
                     </thead>
@@ -130,11 +134,13 @@
            
         </tr>
         <tr>
-             <td style="vertical-align: top; display: inline-block; margin-top: -3vw;">
-     <ul class="nav nav-tabs nav-justified" style="width: 98%; margin: 0 auto; vertical-align: top;">
-         <li class="active"><a data-toggle="tab" href="#tabs_User_Registry" style="text-transform: uppercase;">§§TBL/REGISTRY</a></li>
-         <li><a data-toggle="tab" href="#tabs_User_Notify" style="text-transform: uppercase;">§§TBL/NOTIFY</a></li>
-     </ul>
+             <td style="vertical-align: top; display: inline-block;">
+
+                 <ul class="nav nav-tabs nav-justified" style="width: 98%; margin: 0 auto; vertical-align: top;">
+                     <li class="active"><a data-toggle="tab" href="#tabs_User_Registry" style="text-transform: uppercase;">§§TBL/REGISTRY</a></li>
+                     <li><a data-toggle="tab" href="#tabs_User_Notify" style="text-transform: uppercase;">§§TBL/NOTIFY</a></li>
+                 </ul>
+
      <div class="tab-content " style="width: 98%; margin: 0 auto; vertical-align: top;">
          <div id="tabs_User_Registry" class="tab-pane fade in active formDataUser" style="max-width: 100%">
              <table border="0" class="formTable" style=" line-height: normal; width: 100%; height: 70vh;border:none;">

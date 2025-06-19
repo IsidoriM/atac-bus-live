@@ -13,7 +13,7 @@
         
         <LangLabel>
           <Name>CHANGE_PWD</Name>
-          <Text>E' necessario inserire una nuova password (almeno 6 caratteri)</Text>
+          <Text>E' necessario inserire una nuova password</Text>
         </LangLabel>
         <LangLabel>
           <Name>CANCEL</Name>

@@ -486,12 +486,27 @@ function StickyTable(tableId, uniqueIdTable) {
     }
 
     this.activeTooltipById = function (elementId, tooltipText) {
-        $('#' + elementId)
-            .attr('data-original-title', tooltipText)
-            .tooltip({
-                container: 'body',
-                placement: 'top'
-            });
+        let element = $('#' + elementId);
+
+ 
+        // Crea un nuovo tooltip con HTML abilitato
+        element.attr('data-original-title', tooltipText).tooltip({
+            container: 'body',
+            placement: 'top',
+            html: true,          
+            trigger: 'hover focus'
+        });
+
+        element.on('mouseenter', function () {
+            $(this).tooltip('show');
+        }).on('mouseleave', function () {
+            setTimeout(() => {
+                if (!$(':hover').filter(this).length) {
+                    $(this).tooltip('hide');
+                }
+            }, 50);  
+        });
+
     };
 
     this.activeTooltipByElement = function (element, tooltipText) {
@@ -499,7 +514,9 @@ function StickyTable(tableId, uniqueIdTable) {
             .attr('data-original-title', tooltipText)
             .tooltip({
                 container: 'body',
-                placement: 'top'
+                placement: 'top',
+                html: true,
+                trigger: 'hover focus'
             });
     };
 
@@ -524,8 +541,20 @@ function StickyTable(tableId, uniqueIdTable) {
         let spanElement = thElement.querySelector("span.rounded");
         if (!spanElement) return;
 
-        spanElement.style.backgroundColor = isActive ? "#ff3030" : "transparent !important";
-        spanElement.style.width = isActive ? "10px" : "0px";
+        if (isActive) {
+ 
+            spanElement.style.width =   "10px"  ;
+            spanElement.style.height =  "10px" ;
+            spanElement.style.setProperty("background-color", "#ff3030");
+
+        } else {
+            spanElement.style.setProperty("background-color", "trasparent", "important");
+            spanElement.style.height = "0px";
+            spanElement.style.width = "0px";
+     
+        }
+        spanElement.offsetHeight; 
+
         this.toggleSpanFilter(thId, isActive, result)
 
     };
@@ -575,16 +604,20 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.managerValueFilter = function (result, th, type = "string", list = []) {
-        if (result != null &&  result !== '') {
+        if (th != undefined && th.id != '') {
+            if (result != null && result !== '' && (type !== "checkbox" || (Array.isArray(result) && result.length > 0))) {
 
-            result = this.setResultOfTooltip(result, type, list)
+                result = this.setResultOfTooltip(result, type, list)
 
-            this.activeTooltipById(th.id, 'value: ' + result)
-            this.toggleSpanThColor(th.id, true, result)
-        } else {
-            this.hideTooltipById(th.id);
-            this.toggleSpanThColor(th.id, false, result);
+                this.activeTooltipById(th.id, 'value: ' + result)
+                this.toggleSpanThColor(th.id, true, result)
+            } else {
+                this.hideTooltipById(th.id);
+                this.toggleSpanThColor(th.id, false, result);
+            }
         }
+        else
+            console.error('th not found')
         return result;
     };
 
@@ -592,15 +625,20 @@ function StickyTable(tableId, uniqueIdTable) {
         if (result == null || result === '') {
             return '';
         }
+
         switch (type) {
             case 'select':
                 result = list.filter((x) => x.value == result)[0].text;
                 break;
             case 'autocompleteselect':
-                result = list.filter((x) => x.text == result)[0].text;
+                result = list.filter((x) => x.text.toLowerCase() == result.toLowerCase())[0]?.text;
                 break;
             case 'checkbox':
                 result = list.filter((x) => result.map(String).includes(String(x.value))).map(item => item.text).join(", ")
+                break;
+            case 'boolean':
+                var img = this.formatBooleanImgSrc(result);
+                result = `<img src="${img}" alt="Tooltip Image" style="max-width: 20px">`;
                 break;
             case 'date':
                 
@@ -621,6 +659,19 @@ function StickyTable(tableId, uniqueIdTable) {
 
         filterConfig.forEach(config => {
             config.filter_value = null;
+
+            if (config.type === "autocompleteselect" && typeof config.funzioneCallback === "function") {
+                let variableNames = config.funzioneCallback(); 
+
+                if (Array.isArray(variableNames)) {
+                    variableNames.forEach(variableName => {
+                        if (window.hasOwnProperty(variableName)) {
+                            debugger;
+                            window[variableName] = null;  
+                        }
+                    });
+                }
+            }
 
             let thId = `${th_identify}-${config.field}`;
             let thElement = document.getElementById(thId);
@@ -648,7 +699,10 @@ function StickyTable(tableId, uniqueIdTable) {
 
         //return { formattedDays, formattedHours, formattedMins };
     }
- 
+
+    this.formatBooleanImgSrc = function (value) {
+        return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+    }
 };
 
  

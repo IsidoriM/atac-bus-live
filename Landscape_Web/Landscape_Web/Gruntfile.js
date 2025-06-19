@@ -51,6 +51,8 @@
                     'dist/pages/configView.min.js': ['js/pages/configView.js'],
                     'dist/pages/configTenant.min.js': ['js/pages/configTenant.js'],
                     'dist/pages/configSite.min.js': ['js/pages/configSite.js'],
+                    'dist/pages/configUser.min.js': ['js/pages/configUser.js'],
+                    'dist/pages/configLocation.min.js': ['js/pages/configLocation.js'],
                     'dist/pages/accessControlAssignment.min.js': ['js/pages/accessControlAssignment.js'],
                     'dist/pages/accessControlAssignmentFileImport.min.js': ['js/pages/accessControlAssignmentFileImport.js'],
                     'dist/pages/accessControlTimeSlot.min.js': ['js/pages/accessControlTimeSlot.js'],
@@ -63,8 +65,6 @@
                     'dist/pages/accessControlRole.min.js': ['js/pages/accessControlRole.js'],
                     'dist/pages/accessControlGates.min.js': ['js/pages/accessControlGates.js'],
                     'dist/pages/accessControlArea.min.js': ['js/pages/accessControlArea.js'],
-                    'dist/pages/configUser.min.js': ['js/pages/configUser.js'],
-
                     'dist/pages/statsCount.min.js': ['js/pages/statsCount.js'],
                     'dist/pages/cameraViewLiteExt.min.js': ['js/pages/cameraViewLiteExt.js'],
                     'dist/pages/dashboard.min.js': ['js/pages/dashboard.js'],
