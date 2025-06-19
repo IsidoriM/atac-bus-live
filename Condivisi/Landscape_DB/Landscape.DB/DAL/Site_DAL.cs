@@ -116,6 +116,7 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = Item.SiteID;
             oComm.Parameters.Add("@SiteName", SqlDbType.VarChar).Value = Item.SiteName;
             oComm.Parameters.Add("@SiteDescr", SqlDbType.VarChar).Value = Item.SiteDescr;
+            oComm.Parameters.Add("@SiteAddress", SqlDbType.VarChar).Value = Item.SiteAddress;
             oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
             oComm.Parameters.Add("@SiteLongitude", SqlDbType.Float).Value = Item.SiteLongitude;
 
