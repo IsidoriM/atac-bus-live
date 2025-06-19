@@ -134,7 +134,7 @@
                 <table border="0" class="formTable table_orizontal" style="padding: 10px; border: 3px solid white; border-radius: 6px;">
                     <tr >
 
-                        <td class="formLabel cell_label" data-bind="  ">§§TBL/NAME</td>
+                        <td class="formLabel cell_label" data-bind="  ">§§TBL/NAME *</td>
                         <td class="cell">
                             <input id="txtAcsCompanyName" class="formInput" style="width: 100%; " type="text" data-bind="value: selected() ? selected().AcsCompanyName : ''" /></td>
                  
@@ -156,6 +156,8 @@
                 <br />
                 <input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
                      </table>
+                    <p style="margin: 3px 5px;position: absolute;color: white">§§TBL/OBLIG</p>
+
             </td>
         </tr>
       

@@ -21,7 +21,10 @@
 					<Name>DESC</Name>
 					<Text>Desciption</Text>
 				</LangLabel>
-
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*obligoratory</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 		<LangGroup>
