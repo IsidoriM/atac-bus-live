@@ -8,6 +8,7 @@ namespace Landscape.DB.DML
         #region attributes
         int?    _SiteID;
         String  _SiteName;
+        string _SiteAddress;
         String  _SiteDescr;
         Double  _SiteLatitude;
         Double  _SiteLongitude;
@@ -37,6 +38,11 @@ namespace Landscape.DB.DML
         {
             get { return _SiteID; }
             set { _SiteID = value; }
+        }
+        public string SiteAddress
+        {
+            get { return _SiteAddress; }
+            set { _SiteAddress = value; }
         }
         public String SiteName
         {

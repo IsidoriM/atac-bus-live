@@ -370,6 +370,7 @@
     <Compile Include="Controllers\EncodingW24Controller.cs" />
     <Compile Include="Controllers\GenderController.cs" />
     <Compile Include="Controllers\LogAcsFileImportController.cs" />
+    <Compile Include="Controllers\SiteImportController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">
