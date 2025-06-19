@@ -361,7 +361,11 @@ function btnOnConfirm() {
     var dtE_D = $("#txtAcsCategoryDateEnd_Date")[0].value;
     var dtE_T = $("#txtAcsCategoryDateEnd_Time")[0].value;
 
-    if (dtS_N == "") {
+    if ($("#lblTenantName")[0].value == "") {
+        msg = "§§MSG/SELECT_TENANT";
+        item = $("#lblTenantName")[0];
+    } 
+    else if (dtS_N == "") {
         msg = "§§MSG/ENTER_NAME";
         item = $("#txtAcsCategoryName")[0];
     }

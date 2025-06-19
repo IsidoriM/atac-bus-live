@@ -62,6 +62,10 @@
           <Name>NOT_ZONE</Name>
           <Text>Nessuna zona presente</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Seleziona l'Area della categoria</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
   </Groups>

@@ -63,6 +63,10 @@
           <Text>Empty zone</Text>
         </LangLabel>
       </Labels>
+		<LangLabel>
+			<Name>SELECT_TENANT</Name>
+			<Text>Select Area of category</Text>
+		</LangLabel>
     </LangGroup>
   </Groups>
 </LangFile>

@@ -88,7 +88,7 @@
         </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_TENANT</Name>
-			  <Text>Select the Area</Text>
+			  <Text>Select Employee Area</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_USERTYPE</Name>
@@ -96,19 +96,19 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_LASTNAME</Name>
-			  <Text>Enter a Surname</Text>
+			  <Text>Enter Employee Surname</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_NAME</Name>
-			  <Text>Enter a First Name</Text>
+			  <Text>Enter Employee First Name</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_IDENTCODE</Name>
-			  <Text>Enter a Registration Number</Text>
+			  <Text>Enter Employee Registration Number</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_GENDER</Name>
-			  <Text>Select the Gender</Text>
+			  <Text>Select Gender</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>SELECT_FISCALCODE</Name>
