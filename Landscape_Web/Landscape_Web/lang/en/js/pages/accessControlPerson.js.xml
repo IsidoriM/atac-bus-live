@@ -86,7 +86,36 @@
           <Name>NOT_BADGE</Name>
           <Text>Empty badge</Text>
         </LangLabel>
-        <LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Select the Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_USERTYPE</Name>
+			  <Text>Select the Employee Type</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_LASTNAME</Name>
+			  <Text>Enter a Surname</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_NAME</Name>
+			  <Text>Enter a First Name</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_IDENTCODE</Name>
+			  <Text>Enter a Registration Number</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_GENDER</Name>
+			  <Text>Select the Gender</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_FISCALCODE</Name>
+			  <Text>Enter a Fiscal Code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
           <Name>SELECT_CATEGORY</Name>
           <Text>Select at least one Category</Text>
         </LangLabel>

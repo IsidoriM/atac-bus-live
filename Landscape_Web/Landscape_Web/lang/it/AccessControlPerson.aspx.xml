@@ -221,7 +221,10 @@
 			  <Name>OPERUNIT</Name>
 			  <Text>Unità operativa</Text>
 		  </LangLabel>
-		   
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

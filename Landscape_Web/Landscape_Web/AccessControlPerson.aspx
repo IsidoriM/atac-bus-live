@@ -420,14 +420,15 @@
 
                                             <tr>
 
-                                                <td class="formLabel cell_label">§§TBL/TENANT</td>
+                                                <td class="formLabel cell_label">§§TBL/TENANT *</td>
                                                 <td class="formLabel cell">
                                                     <div style="display: inline-flex; white-space: nowrap;width: 100%;">             
                                                     <select id="ddlAcsTenant" class="formInput form_acsPerson" data-bind="options: allAcsTenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption ,
                                                         disable: selected() ? true:false"></select>
-                    
+                    <!--                      
                                                         &nbsp;&nbsp;&nbsp;&nbsp;
          <div style="float: left; display: none" id="imgTenantLock" title="§§TBL/TENANT_LOCK_PERSON"><i class="fa fa-lock" style="color: white; font-size: 1vw"></i></div>
+                        -->
                                                     </div>
                                                 </td>
 
@@ -445,13 +446,13 @@
 
                                             <tr>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/TYPE</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/TYPE *</td>
                                                 <td class="cell">
                                                     <select id="ddlAcsUserType" class="formInput form_acsPerson" data-bind="options: allAcsUserType, optionsText: 'Name', optionsValue: 'Id',value: selectedAcsUserTypeID, optionsCaption: selCaption"></select>
 
                                                 </td>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/GENDER</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/GENDER *</td>
                                                 <td class="cell">
 
                                                     <select id="ddlAcsGender" class="formInput form_acsPerson" data-bind="options: allAcsGender, optionsText: 'Name', optionsValue: 'Id',value: selectedAcsGenderID, optionsCaption: selCaption"></select>
@@ -466,7 +467,7 @@
                                             </tr>
 
                                             <tr>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/LASTNAME</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/LASTNAME *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserLastName" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserLastName : ''" />
                                                 </td>
@@ -484,12 +485,12 @@
 
                                             <tr>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/NAME</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/NAME *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserName" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserName : ''" />
                                                 </td>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/FISCAL_CODE</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/FISCAL_CODE *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserFiscalCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserFiscalCode : ''" />
                                                 </td>
@@ -502,7 +503,7 @@
                                             </tr>
 
                                             <tr>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserIdentCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserIdentCode : ''" />
                                                 </td>
@@ -547,6 +548,8 @@
                                             </tr>
 
                                         </table>
+                             <p style="position: absolute;color: white">§§TBL/OBLIG</p>
+
                                     </div>
 
                                     <div id="tabs_AcsUser-Key" class="tab-pane fade" style="height: 26vh; overflow: auto; border: 1px solid white;">
