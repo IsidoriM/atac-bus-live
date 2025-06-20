@@ -26,6 +26,10 @@
 					<Name>DELETE_CONNECT</Name>
 					<Text>Impossibile l'eliminazione: esiste almeno una persona collegata</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>INSERT_COMPANYNAME</Name>
+					<Text>Inserisci Nome Azienda</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 		

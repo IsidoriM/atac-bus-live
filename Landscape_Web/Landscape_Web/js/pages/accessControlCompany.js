@@ -381,7 +381,17 @@ function getItem(result) {
 
 
 function btnOnConfirm() {
-   
+
+    var msg = "", item;
+
+    if ($("#txtAcsCompanyName")[0].value == "") {
+        msg = "§§MSG/INSERT_COMPANYNAME";
+        item = $("#txtAcsCompanyName")[0];
+    }
+  
+    if (msg != "")
+        bootbox.alert(msg, function (result) { setTimeout(function () { item.focus(); }, 100); });
+    else
         updateItem();
 }
 

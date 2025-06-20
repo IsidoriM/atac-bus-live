@@ -252,6 +252,7 @@ function btnOnNew() {
 
 
 function updateItem_ALL() {
+
     var _AcsUserBadges = [];
     var _AcsUserBadge_AcsCategory = {};
     var _AcsUserBadge_AcsGateGroup_AcsTime = {};
@@ -784,6 +785,37 @@ function checkTabKeyAndStore() {
     var revalHours = parseInt($("#txtAcsUserBadgeRevalHours")[0].value);
     var revalMins = parseInt($("#txtAcsUserBadgeRevalMinutes")[0].value);
 
+    if ($("#ddlAcsTenant")[0].value == "") {
+        msg = "§§MSG/SELECT_TENANT";
+        item = $("#ddlAcsTenant")[0];
+    }
+    else if ($("#ddlAcsUserType")[0].value == "") {
+        msg = "§§MSG/SELECT_USERTYPE";
+        item = $("#ddlAcsUserType")[0];
+    }
+    else if ($("#txtAcsUserLastName")[0].value == "") {
+        msg = "§§MSG/SELECT_LASTNAME";
+        item = $("#txtAcsUserLastName")[0];
+    }
+    else if ($("#txtAcsUserName")[0].value == "") {
+        msg = "§§MSG/SELECT_NAME";
+        item = $("#txtAcsUserName")[0];
+    }
+    else if ($("#txtAcsUserIdentCode")[0].value == "") {
+        msg = "§§MSG/SELECT_IDENTCODE";
+        item = $("#txtAcsUserIdentCode")[0];
+    }
+    else if ($("#ddlAcsGender")[0].value == "") {
+        msg = "§§MSG/SELECT_GENDER";
+        item = $("#ddlAcsGender")[0];
+    }
+    else if ($("#txtAcsUserFiscalCode")[0].value == "") {
+        msg = "§§MSG/SELECT_FISCALCODE";
+        item = $("#txtAcsUserFiscalCode")[0];
+    }
+
+
+
     if (dtS_D != "" || dtE_D != "" || dtS_T != "" || dtE_T != "") {
         var S_D_Ok = false;
         var E_D_Ok = false;
@@ -923,7 +955,7 @@ function btnOnConfirm() {
     if (!check)
         return;
 
-    //updateItem();
+    debugger;
     //RDD versione transazionale con unica chiamata al server
     updateItem_ALL();
     if (selectedID() == null) setNewItemMode();

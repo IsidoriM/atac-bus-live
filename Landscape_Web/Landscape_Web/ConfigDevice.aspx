@@ -220,7 +220,7 @@
                                             <tbody style="column-count: 3; display: block;">
 
                                                 <tr style="height: 2vw">
-                                                    <td style="width: 7.5vw; text-align: left" class="formLabel">§§TBL/NAME</td>
+                                                    <td style="width: 7.5vw; text-align: left" class="formLabel">§§TBL/NAME *</td>
                                                     <td style="text-align: left">
                                                         <input id="txtDeviceName" class="formInput" style="width: 9vw" type="text" data-bind="value: selected() ? selected().DeviceName : ''" /></td>
                                                     <td rowspan="3" class="img_form_td">
@@ -236,7 +236,7 @@
                                                         <input id="txtDeviceDescr" class="formInput" style="width: 9vw" type="text" data-bind="value: selected() ? selected().DeviceDescr : ''" /></td>
                                                 </tr>
                                                 <tr style="height: 2vw">
-                                                    <td class="formLabel" style="text-align: left">§§TBL/TENANT</td>
+                                                    <td class="formLabel" style="text-align: left">§§TBL/TENANT *</td>
                                                     <td colspan="2" style="text-align: left">
                                                         <select id="ddlTenantID" class="formInput" style="width: 9vw" data-bind="options: Tenant, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption"></select></td>
                                                 </tr>
@@ -247,12 +247,12 @@
                                                 </tr>
 
                                                 <tr style="height: 2vw">
-                                                    <td class="formLabel" style="text-align: left">§§TBL/SITE</td>
+                                                    <td class="formLabel" style="text-align: left">§§TBL/SITE *</td>
                                                     <td colspan="2" style="text-align: left">
                                                         <select id="ddlSiteID" class="formInput" data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select></td>
                                                 </tr>
                                                 <tr style="height: 2vw">
-                                                    <td class="formLabel" style="text-align: left">§§TBL/LOC</td>
+                                                    <td class="formLabel" style="text-align: left">§§TBL/LOC *</td>
                                                     <td colspan="2" style="text-align: left">
                                                         <select id="ddlDeviceLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedLocationID, optionsCaption: selCaption"></select></td>
                                                 </tr>
@@ -262,13 +262,13 @@
                                                         <select id="ddlDeviceSubLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedSubLocationID, optionsCaption: selCaptionOptional"></select></td>
                                                 </tr>
                                                 <tr style="height: 2vw">
-                                                    <td class="formLabel" style="text-align: left">§§TBL/TYPE</td>
+                                                    <td class="formLabel" style="text-align: left">§§TBL/TYPE *</td>
                                                     <td colspan="2" style="text-align: left">
                                                         <select id="ddlDeviceModelDeviceTypeID" class="formInput" data-bind="options: DeviceType, optionsText: 'DeviceTypeName', optionsValue: 'DeviceTypeID', value: selectedDeviceTypeID, optionsCaption: selCaption"></select></td>
                                                 </tr>
                                                 <tr style="height: 2vw">
                                                     <td class="formLabel" style="text-align: left">
-                                                        <div data-bind="visible: DeviceModelByDeviceTypeID">§§TBL/MODEL</div>
+                                                        <div data-bind="visible: DeviceModelByDeviceTypeID">§§TBL/MODEL *</div>
                                                     </td>
                                                     <td colspan="2" style="text-align: left">
                                                         <select id="ddlDeviceDeviceModelID" class="formInput" data-bind="visible: DeviceModelByDeviceTypeID, options: DeviceModelByDeviceTypeID, optionsText: 'DeviceModelName', optionsValue: 'DeviceModelID', value: selectedDeviceModelID, optionsCaption: selCaption"></select></td>
@@ -324,6 +324,10 @@
                                             </tbody>
 
                                         </table>
+                                        <p style="position: absolute; margin: 10px 0; color: white">
+                                            §§TBL/OBLIG
+                                        </p>
+
                                     </div>
                                 </section>
 

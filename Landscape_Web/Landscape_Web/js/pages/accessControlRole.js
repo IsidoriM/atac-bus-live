@@ -384,8 +384,17 @@ function getItem(result) {
 
 
 function btnOnConfirm() {
+    var msg = "", item;
 
-    updateItem();
+    if ($("#txtAcsRoleName")[0].value == "") {
+        msg = "§§MSG/INSERT_ROLENAME";
+        item = $("#txtAcsRoleName")[0];
+    }
+
+    if (msg != "")
+        bootbox.alert(msg, function (result) { setTimeout(function () { item.focus(); }, 100); });
+    else
+        updateItem();
 }
 
 function getNextPage() {

@@ -140,10 +140,10 @@
             <td style="padding: 10px;">
                 <table border="0" class="formTable table_orizontal" style="border: 3px solid white; border-radius: 6px;">
                     <tr>
-                        <td class="formLabel cell_label" style="font-weight: bold">§§TBL/TENANT</td>
+                        <td class="formLabel cell_label">§§TBL/TENANT *</td>
                         <td class="formLabel cell">
-                            <div style="display: inline-flex; white-space: nowrap;">
-                                <select id="lblTenantName" class="formInput form_acsPerson" style="width: 260px;"
+                            <div style="white-space: nowrap;">
+                                <select id="lblTenantName" class="formInput form_acsPerson" 
                                     data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption , disable: selected() ? true:false">
                                 </select>
                                 <!-- 
@@ -152,10 +152,10 @@
                             </div>
                         </td>
 
-                        <td class="formLabel cell_label">§§TBL/NAME*</td>
+                        <td class="formLabel cell_label">§§TBL/NAME *</td>
                         <td class="cell">
                             <input id="txtAcsCategoryName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().AcsCategoryName : ''" /></td>
-                        <td class="formLabel cell_label">§§TBL/ZONE*</td>
+                        <td class="formLabel cell_label">§§TBL/ZONE *</td>
                         <td colspan="3" id="td_ddlAcsAuthCategoryGroup" class="cell"></td>
 
                     </tr>
@@ -168,7 +168,7 @@
                         <td class="cell">
                             <input id="txtAcsCategoryDateStart_Time" class="formInput" style="width: 100%" type="text" />
                         </td>
-                        <td class="formLabel cell_label">§§TBL/COLOR*</td>
+                        <td class="formLabel cell_label">§§TBL/COLOR *</td>
                         <td class="cell">
                             <input id="txtAcsCategoryColor" class="colorInput" style="width: 40%" type="text" data-bind="value: selected() ? selected().AcsCategoryColor : ''" /></td>
                     </tr>

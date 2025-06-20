@@ -69,6 +69,10 @@
 			  <Name>CITY</Name>
 			  <Text>Comune</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

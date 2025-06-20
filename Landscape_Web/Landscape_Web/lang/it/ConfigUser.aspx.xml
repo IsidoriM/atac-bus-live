@@ -142,6 +142,10 @@
 			  <Name>TROLE</Name>
 			  <Text>Ruolo</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

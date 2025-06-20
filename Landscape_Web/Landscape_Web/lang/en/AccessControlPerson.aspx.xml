@@ -221,10 +221,14 @@
 			  <Name>OPERUNIT</Name>
 			  <Text>Operational unit</Text>
 		  </LangLabel>
-
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
 	  </Labels>
     </LangGroup>
-    <LangGroup>
+    
+	  <LangGroup>
       <Name>BTN</Name>
       <Labels>
         <LangLabel>
