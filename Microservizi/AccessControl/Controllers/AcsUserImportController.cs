@@ -485,10 +485,22 @@ namespace Landscape.AccessControl.Controllers
                 }
             }
 
-
+            // Cerca l'utente già presente (per CF o Matricola)
             row.ExistingUser = existingUsers.FirstOrDefault(u =>
                 (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
                 (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
+
+            if (row.ExistingUser != null)
+            {
+                row.Error = $"Utente già presente nel sistema (CF: {row.FiscalCode}, Matricola: {row.IdentCode})";
+                return;
+            }
+
+
+
+            //row.ExistingUser = existingUsers.FirstOrDefault(u =>
+            //    (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
+            //    (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
         }
 
         private bool IsValidFiscalCode(string cf)
