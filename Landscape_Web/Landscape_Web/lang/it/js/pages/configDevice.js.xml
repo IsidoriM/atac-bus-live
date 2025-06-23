@@ -73,6 +73,112 @@
         </LangLabel>
       </Labels>
     </LangGroup>
-    
+
+	  <LangGroup>
+		  <Name>TBL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>TITLE</Name>
+				  <Text>Dispositivi</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TENANT</Name>
+				  <Text>Area</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TAB_PARAMS</Name>
+				  <Text>Parametri</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TAB_ATTRIBS</Name>
+				  <Text>Attributi</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>NAME</Name>
+				  <Text>Nome</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>DESCR</Name>
+				  <Text>Descrizione</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SN</Name>
+				  <Text>Serial number</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SITE</Name>
+				  <Text>Sito</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>LOC</Name>
+				  <Text>Ubicazione L1</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>LOC_SUB</Name>
+				  <Text>Ubicazione L2</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TYPE</Name>
+				  <Text>Tipo</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>MODEL</Name>
+				  <Text>Modello</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>PARENT</Name>
+				  <Text>Disp. padre L1</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>PARENT_II</Name>
+				  <Text>Disp. padre L2</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SKIP_ATTR</Name>
+				  <Text>Non ereditare attributi</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>PML</Name>
+				  <Text>PML</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SHOW_MARKER</Name>
+				  <Text>Mostra marker</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SHOW_MARKER_PLAN</Name>
+				  <Text>Nella planimetria</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SHOW_MARKER_TREE</Name>
+				  <Text>Nell'albero</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TAG</Name>
+				  <Text>Tag funzione</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ID</Name>
+				  <Text>ID</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>LOCATION</Name>
+				  <Text>Ubicazione</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>REGION</Name>
+				  <Text>Regione</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>PROVINCE</Name>
+				  <Text>Provincia</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>OBLIG</Name>
+				  <Text>*campo obbilgatorio</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+
   </Groups>
 </LangFile>
