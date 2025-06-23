@@ -4,8 +4,8 @@ let _selection = { pointer: null, import: null };
 
 const type_IMPORT = [
     {
-        id: 1, status: '0', name: 'SITI', call: '', param: '',
-        file: '', del: '',
+        id: 1, status: '1', name: 'SITI', call: 'LogAcsFileImport', param: 'SiteImport',
+        file: 'Template_SiteImport.xlsx', del: '',
         img: 'img/dashboard/site_white.png', img_style: 'width: 15%;'
     },
     {

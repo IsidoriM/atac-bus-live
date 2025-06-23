@@ -593,9 +593,13 @@ function changeTenant(tenantID) {
 }
 
 function changeTenantSuccess(result) {
+    return;
+   /*
     if (result == -1)
         return;
     tenantChangedRedirect();
+
+   */
 }
 
 function tenantChangedRedirect() {

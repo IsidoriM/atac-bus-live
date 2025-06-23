@@ -1068,7 +1068,8 @@ function getNextPage() {
 
 function getPrevPage() {
     pagingPageNumber--;
-    _api("GetList", "AcsCategory", "AcsCategoryGet", searchTextAcsCategoryID + "/" + searchTextAcsCategoryName + "/" + searchTextAcsCategoryDateStart + "/" + searchTextAcsCategoryDateEnd + "/" + searchBoolAcsCategoryFreeAccess + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingCategoryForSearch()
+    _api("GetObjObj", "AcsCategory", "AcsCategoryFilterGet", obj, getItem);
 }
 
 function getDataGetAcsAuthCategoryGroup(result) {
