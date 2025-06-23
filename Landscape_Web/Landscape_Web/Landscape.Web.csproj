@@ -351,6 +351,7 @@
     <Content Include="dist\pages\configRule.min.js" />
     <Content Include="dist\pages\configSite.min.js" />
     <Content Include="dist\pages\configTenant.min.js" />
+    <Content Include="dist\pages\configUser.min.js" />
     <Content Include="dist\pages\configView.min.js" />
     <Content Include="dist\pages\dashboard.min.js" />
     <Content Include="dist\pages\default.min.js" />
