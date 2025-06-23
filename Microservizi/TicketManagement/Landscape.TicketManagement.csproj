@@ -341,7 +341,6 @@
     <Compile Include="Controllers\ProcedureController.cs" />
     <Compile Include="Controllers\ProcedureStepController.cs" />
     <Compile Include="Controllers\ProcedureStepLogController.cs" />
-    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="Controllers\TicketController.cs" />
     <Compile Include="Controllers\TicketPriorityController.cs" />
     <Compile Include="Controllers\TicketStatusController.cs" />

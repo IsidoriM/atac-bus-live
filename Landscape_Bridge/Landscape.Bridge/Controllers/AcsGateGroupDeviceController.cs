@@ -33,8 +33,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<acsGateGroupDevice>(acs);
             string command = core.getUrl("AcsGateGroupDevice/AcsGateGroupDeviceUpd");
@@ -45,8 +44,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}")]
         public HttpResponseMessage AcsGateGroupDeviceDelAsync(int AcsGateGroupDeviceID)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceDel/{AcsGateGroupDeviceID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 

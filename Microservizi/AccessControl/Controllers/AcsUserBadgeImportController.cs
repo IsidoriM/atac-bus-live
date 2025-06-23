@@ -315,7 +315,7 @@ namespace Landscape.AccessControl.Controllers
                         AcsUserBadgeActive = true
                     };
 
-                    int ret = userBadge_BLL.AcsUserBadgeUpd(row.User.AcsUserTenantID, userBadge);
+                    int ret = userBadge_BLL.AcsUserBadgeUpd(-1, userBadge);
 
                     if (ret < 1)
                     {

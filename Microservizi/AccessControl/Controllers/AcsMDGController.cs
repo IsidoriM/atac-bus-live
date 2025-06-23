@@ -160,7 +160,7 @@ namespace Landscape.AccessControl.Controllers
                 aub.AcsUserBadgeDateStart = Param.AcsUserBadgeDateStart;
                 aub.AcsUserBadgeDateEnd = Param.AcsUserBadgeDateEnd;
 
-                var aubId = AcsUserBadge_bll.AcsUserBadgeUpd((int)tenant.TenantID, aub);
+                var aubId = AcsUserBadge_bll.AcsUserBadgeUpd((int)userId, aub);
                 if (aubId < 0) return ReturnRollBack(AcsUser_bll, " Errore Creazione Collegameto User Badge in ACSUserBadge");
 
                 AcsUserBadge_bll.CommitTran();

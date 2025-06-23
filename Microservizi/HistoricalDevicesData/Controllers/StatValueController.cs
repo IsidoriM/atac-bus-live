@@ -51,7 +51,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
                 }
 
 
-                list = statvalue_bll.StatValueGet(UserID, TenantID, Params.item);
+                list = statvalue_bll.StatValueGet(UserID, Params.item);
                 statvalue_bll.CloseConnection();
 
                 if (Params.item.ChartMode == 1)

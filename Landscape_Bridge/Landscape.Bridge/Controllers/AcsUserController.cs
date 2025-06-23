@@ -47,8 +47,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<acsUser>(acs);
             string command = core.getUrl("AcsUser/AcsUserUpd");
@@ -63,8 +62,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<acsUser_ALL>(acs);
             string command = core.getUrl("AcsUser/AcsUserUpd_ALL");
@@ -77,8 +75,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsUser/AcsUserDel/{AcsUserID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsUser/AcsUserDel/{AcsUserID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -90,8 +87,7 @@ namespace Landscape.Server.Controllers
             {
                 file = fileCsv,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<badgeCSVUpl>(acs);
             string command = core.getUrl("AcsUser/AcsUserCSVUpload");

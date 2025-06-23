@@ -47,9 +47,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsAuthCategoryGroupUpd(int TenantID, AcsAuthCategoryGroup Item)
+        public int AcsAuthCategoryGroupUpd(int UserID, AcsAuthCategoryGroup Item)
         {
-            return ItemDAL.AcsAuthCategoryGroupUpd(TenantID, Item);
+            return ItemDAL.AcsAuthCategoryGroupUpd(UserID, Item);
         }
 
         public int AcsAuthCategoryGroupDel(int AcsAuthCategoryGroupID)

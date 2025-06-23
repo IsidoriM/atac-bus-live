@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new Rule_DAL();
         }
 
-        public List<DML.Rule> RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName, int tenantId)
+        public List<DML.Rule> RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName, int UserID)
         {
             DML.Rule _Item = default(DML.Rule);
             List<DML.Rule> Lista = new List<DML.Rule>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.RuleGet(RuleID, RuleSiteID, PageNumber, PageSize, RuleName, tenantId);
+                oReader = ItemDAL.RuleGet(RuleID, RuleSiteID, PageNumber, PageSize, RuleName, UserID);
                 while (oReader.Read())
                 {
                     _Item = new DML.Rule();
@@ -49,9 +49,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int RuleUpd(DML.Rule Item,int TenantID)
+        public int RuleUpd(DML.Rule Item,int UserID)
         {
-            return ItemDAL.RuleUpd(Item, TenantID);
+            return ItemDAL.RuleUpd(Item, UserID);
         }
 
         public int RuleIsOrUpd(int RuleID, bool RuleIsOR)

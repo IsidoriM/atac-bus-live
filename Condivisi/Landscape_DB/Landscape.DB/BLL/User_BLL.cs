@@ -26,7 +26,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new User_DAL();
         }
 
-        public List<User> UserGet(int CurrentUserID, int UserID, int UserRoleID, int TenantID, String AspNetUserID, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, string TelegramID = null)
+        public List<User> UserGet(int CurrentUserID, int UserID, int UserRoleID, String AspNetUserID, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, string TelegramID = null)
         {
             User _Item = default(User);
             List<User> Lista = new List<User>();
@@ -34,7 +34,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.UserGet(CurrentUserID, UserID, UserRoleID, TenantID, AspNetUserID, PageNumber, PageSize, Username, UserGivenName, UserSurname, TelegramID);
+                oReader = ItemDAL.UserGet(CurrentUserID, UserID, UserRoleID, AspNetUserID, PageNumber, PageSize, Username, UserGivenName, UserSurname, TelegramID);
                 while (oReader.Read())
                 {
                     _Item = new User();

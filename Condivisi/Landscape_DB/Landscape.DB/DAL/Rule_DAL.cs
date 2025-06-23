@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName,int tenantId)
+        public SqlDataReader RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName,int UserID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -28,7 +28,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oComm.Parameters.Add("@RuleName", SqlDbType.VarChar).Value = RuleName;
-                oComm.Parameters.Add("@TenantId", SqlDbType.Int).Value = tenantId;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }
@@ -38,7 +38,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int RuleUpd(DML.Rule Item, int TenantID)
+        public int RuleUpd(DML.Rule Item, int UserID)
         {
             SqlCommand oComm = null;
 
@@ -53,7 +53,7 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@RuleDescr", SqlDbType.VarChar).Value = Item.RuleDescr;
             oComm.Parameters.Add("@RuleEnabled", SqlDbType.Bit).Value = Item.RuleEnabled;
             oComm.Parameters.Add("@RuleIsOR", SqlDbType.Bit).Value = Item.RuleIsOR;
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
             oComm.Parameters.Add(oParamOutput);

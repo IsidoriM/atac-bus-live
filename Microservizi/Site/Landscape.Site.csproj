@@ -341,7 +341,6 @@
     <Compile Include="Controllers\LocationController.cs" />
     <Compile Include="Controllers\PlanController.cs" />
     <Compile Include="Controllers\SiteController.cs" />
-    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="Controllers\TenantController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DualKey.cs" />

@@ -75,9 +75,9 @@ namespace Landscape.DB.BLL
             }
             return Lista;
         }
-        public int AcsUserBadgeUpd(int TenantID, AcsUserBadge Item)
+        public int AcsUserBadgeUpd(int UserID, AcsUserBadge Item)
         {
-            return ItemDAL.AcsUserBadgeUpd(TenantID, Item);
+            return ItemDAL.AcsUserBadgeUpd(UserID, Item);
         }
 
         public int AcsUserBadgeDel(int AcsUserBadgeID)

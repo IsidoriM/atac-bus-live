@@ -176,8 +176,7 @@ namespace Landscape.AccessControl.Controllers
 
             var categoryBLL = new AcsCategory_BLL();
             categories = categoryBLL.AcsCategoryGet(
-                UserID: 0,
-                TenantID: 0,
+                UserID: -1,
                 AcsCategoryID: 0,
                 AcsCategoryName: null,
                 AcsCategoryDateStart: null,
@@ -190,7 +189,7 @@ namespace Landscape.AccessControl.Controllers
 
             var badgeCategoryBLL = new AcsBadgeCategory_BLL();
             badgeCategories = badgeCategoryBLL.AcsBadgeCategoryGet(
-                TenantID: -1,
+                UserID: -1,
                 AcsBadgeCategoryID: 0,
                 AcsBadgeID: 0,
                 AcsCategoryID: 0,

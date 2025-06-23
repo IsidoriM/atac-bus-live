@@ -54,8 +54,8 @@ namespace Landscape.AccessControl.Controllers
         }
 
         [Route]
-        [HttpGet, Route("AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}/{TenantID}")]
-        public HttpResponseMessage AcsUserBadgeDeliveryGetBadge(string AcsUserDeviceMobileInfo, string AcsDeliveryToken, int TenantID)
+        [HttpGet, Route("AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}")]
+        public HttpResponseMessage AcsUserBadgeDeliveryGetBadge(string AcsUserDeviceMobileInfo, string AcsDeliveryToken)
         {
             try
             {
@@ -73,7 +73,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     result.AcsUserDeviceMobileInfo = AcsUserDeviceMobileInfo;
                     result.AcsDeliveryTokenUsedDate = DateTime.UtcNow;
-                    AcsUserBadgeDelivery_BLL.AcsUserBadgeDeliveryUpd(TenantID, result);
+                    AcsUserBadgeDelivery_BLL.AcsUserBadgeDeliveryUpd(-1, result);
                     AcsUserBadgeDelivery_BLL.CloseConnection();
                     return Request.CreateResponse(HttpStatusCode.OK, result);
                 }
@@ -234,8 +234,8 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsUserBadgeDeliveryDel(int AcsUserBadgeDeliveryID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsUserBadgeDeliveryDel(int AcsUserBadgeDeliveryID, int UserID, int RoleID)
         {
             try
             {
@@ -248,10 +248,10 @@ namespace Landscape.AccessControl.Controllers
                 //RDD LoggerOperator Start
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_BADGE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsUserBadgeDelivery_bll); lo.SetOldValue(AcsUserBadgeDeliveryID);
                 //RDD LoggerOperator Finish
-                result = AcsUserBadgeDelivery_bll.AcsUserBadgeDeliveryDel(TenantID, AcsUserBadgeDeliveryID);
+                result = AcsUserBadgeDelivery_bll.AcsUserBadgeDeliveryDel(-1, AcsUserBadgeDeliveryID);
                 //RDD LoggerOperator Start
                 lo.StoreLog();
                 //RDD LoggerOperator Finish

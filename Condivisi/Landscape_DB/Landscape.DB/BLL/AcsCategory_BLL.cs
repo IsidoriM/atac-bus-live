@@ -24,7 +24,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new AcsCategory_DAL();
         }
 
-        public List<AcsCategory> AcsCategoryGet(int UserID, int TenantID,int AcsCategoryID, string AcsCategoryName, DateTime? AcsCategoryDateStart, DateTime? AcsCategoryDateEnd,bool? AcsCategoryFreeAccess, int PageNumber, int PageSize)
+        public List<AcsCategory> AcsCategoryGet(int UserID, int AcsCategoryID, string AcsCategoryName, DateTime? AcsCategoryDateStart, DateTime? AcsCategoryDateEnd,bool? AcsCategoryFreeAccess, int PageNumber, int PageSize)
         {
             AcsCategory _Item = default(AcsCategory);
             List<AcsCategory> Lista = new List<AcsCategory>();
@@ -32,7 +32,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsCategoryGet(UserID, TenantID, AcsCategoryID, AcsCategoryName, AcsCategoryDateStart, AcsCategoryDateEnd, AcsCategoryFreeAccess, PageNumber, PageSize);
+                oReader = ItemDAL.AcsCategoryGet(UserID, AcsCategoryID, AcsCategoryName, AcsCategoryDateStart, AcsCategoryDateEnd, AcsCategoryFreeAccess, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsCategory();
@@ -48,9 +48,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsCategoryUpd(int UserID, int TenantID, AcsCategory Item)
+        public int AcsCategoryUpd(int UserID, AcsCategory Item)
         {
-            return ItemDAL.AcsCategoryUpd(UserID, TenantID, Item);
+            return ItemDAL.AcsCategoryUpd(UserID, Item);
         }
 
         public List<AcsCategoryFilterResultDTO> AcsCategoryFilterGet(int userId, AcsCategoryFilter filter, out int totalPages, out int totalCount)
@@ -96,9 +96,9 @@ namespace Landscape.DB.BLL
             return result;
         }
 
-        public int AcsCategoryDel(int AcsCategoryID)
+        public int AcsCategoryDel(int UserID, int AcsCategoryID)
         {
-            return ItemDAL.AcsCategoryDel(AcsCategoryID);
+            return ItemDAL.AcsCategoryDel(UserID, AcsCategoryID);
         }
 
         AcsCategory PopulateFromReader(SqlDataReader dr)

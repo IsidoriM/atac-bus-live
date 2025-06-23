@@ -67,6 +67,10 @@
           <Name>ENTER_CODE</Name>
           <Text>Enter the key code</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ENTER_TENANT</Name>
+			  <Text>Select the area</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>ENTER_SN</Name>
           <Text>Enter the serial number</Text>

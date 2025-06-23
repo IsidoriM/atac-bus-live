@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader NotifyLevelGroupGet(int TenantID, int NotifyLevelID)
+        public SqlDataReader NotifyLevelGroupGet(int UserID, int NotifyLevelID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -23,7 +23,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "NotifyLevelGroupGet";
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@NotifyLevelID", SqlDbType.Int).Value = NotifyLevelID;
                 oReader = oComm.ExecuteReader();
                 return oReader;

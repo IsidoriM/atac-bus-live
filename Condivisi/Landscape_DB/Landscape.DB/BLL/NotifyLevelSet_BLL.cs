@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new NotifyLevelSet_DAL();
         }
 
-        public List<NotifyLevelSet> NotifyLevelSetGet(int TenantID, int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
+        public List<NotifyLevelSet> NotifyLevelSetGet(int UserID, int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
         {
             NotifyLevelSet _Item = default(NotifyLevelSet);
             List<NotifyLevelSet> Lista = new List<NotifyLevelSet>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.NotifyLevelSetGet(TenantID, NotifyLevelSetID, DeviceID, SiteID, LocationID, PageNumber, PageSize, DeviceName, MultiAttribName);
+                oReader = ItemDAL.NotifyLevelSetGet(UserID, NotifyLevelSetID, DeviceID, SiteID, LocationID, PageNumber, PageSize, DeviceName, MultiAttribName);
                 while (oReader.Read())
                 {
                     _Item = new NotifyLevelSet();

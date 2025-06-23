@@ -14,7 +14,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader StatusAlarmGet(int UserID, int TenantID, StatusAlarmParam Params)
+        public SqlDataReader StatusAlarmGet(StatusAlarmParam Params)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -26,8 +26,7 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "StatusAlarmGet";
 
-                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = Params.UserID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Params.DeviceID;
                 oComm.Parameters.Add("@GetChildren", SqlDbType.Bit).Value = Params.GetChildren;
                 oComm.Parameters.Add("@FromPMLOnly", SqlDbType.Bit).Value = Params.FromPMLOnly;
@@ -61,7 +60,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader StatusDeviceGet(int UserID, int TenantID, StatusDeviceParam Params)
+        public SqlDataReader StatusDeviceGet(StatusDeviceParam Params)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -72,8 +71,7 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "StatusDeviceGet";
 
-                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = Params.UserID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Params.DeviceID;
                 oComm.Parameters.Add("@GetChildren", SqlDbType.Bit).Value = Params.GetChildren;
                 oComm.Parameters.Add("@DeviceClassID", SqlDbType.Int).Value = Params.DeviceClassID;
@@ -94,7 +92,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader StatusAttribGet(int UserID, int TenantID, StatusAttribParam Params)
+        public SqlDataReader StatusAttribGet(StatusAttribParam Params)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -105,8 +103,7 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "StatusAttribGet";
 
-                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = Params.UserID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Params.DeviceID;
                 oComm.Parameters.Add("@GetChildren", SqlDbType.Bit).Value = Params.GetChildren;
                 oComm.Parameters.Add("@FromPmlOnly", SqlDbType.Bit).Value = Params.FromPmlOnly;
@@ -326,7 +323,7 @@ namespace Landscape.DB.DAL
         }
 
 
-        public SqlDataReader StatusManintenanceGet(int UserID, int TenantID, int DeviceID, int LocationID)
+        public SqlDataReader StatusManintenanceGet(int UserID, int DeviceID, int LocationID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -338,7 +335,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandText = "StatusManintenanceGet";
 
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
 

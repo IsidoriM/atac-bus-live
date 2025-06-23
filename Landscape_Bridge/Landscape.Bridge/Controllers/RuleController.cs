@@ -22,8 +22,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("RuleGet/{RuleID}/{RuleSiteID}/{PageNumber}/{PageSize}/{RuleName}")]
         public HttpResponseMessage RuleGetAsync(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Rule/RuleGet/{RuleID.ToString()}/{RuleSiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{RuleName}/{TenantID.ToString()}");
+            string command = core.getUrl($"Rule/RuleGet/{RuleID.ToString()}/{RuleSiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{RuleName}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 
@@ -35,8 +34,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<rule>(acs);
             string command = core.getUrl("Rule/RuleUpd");

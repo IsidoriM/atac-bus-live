@@ -15,7 +15,6 @@ namespace Landscape.DB.DAL
         }
 
         public SqlDataReader DeviceGet(         int UserID,
-                                                int TenantID,
                                                 int DeviceID,
                                                 int DeviceClassID,
                                                 int SiteID,
@@ -38,7 +37,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "DeviceGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
                 oComm.Parameters.Add("@DeviceClassID", SqlDbType.Int).Value = DeviceClassID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
@@ -60,7 +58,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int DeviceUpd(int TenantID, Device Item)
+        public int DeviceUpd(int UserID, Device Item)
         {
             SqlCommand oComm = null;
 
@@ -69,7 +67,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "DeviceUpd";
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Item.DeviceID;
             oComm.Parameters.Add("@DeviceName", SqlDbType.VarChar).Value = Item.DeviceName;
             oComm.Parameters.Add("@DeviceDescr", SqlDbType.VarChar).Value = Item.DeviceDescr;
@@ -206,13 +204,15 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int DeviceDel(int DeviceID)
+        public int DeviceDel(int UserID, int DeviceID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "DeviceDel";
+
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

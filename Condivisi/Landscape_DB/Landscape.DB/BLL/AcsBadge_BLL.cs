@@ -53,14 +53,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsBadgeUpd(int TenantID, AcsBadge Item)
+        public int AcsBadgeUpd(int UserID, AcsBadge Item)
         {
-            return ItemDAL.AcsBadgeUpd(TenantID, Item);
+            return ItemDAL.AcsBadgeUpd(UserID, Item);
         }
 
-        public int AcsBadgeDel(int TenantID, int AcsBadgeID)
+        public int AcsBadgeDel(int UserID, int AcsBadgeID)
         {
-            return ItemDAL.AcsBadgeDel(TenantID, AcsBadgeID);
+            return ItemDAL.AcsBadgeDel(UserID, AcsBadgeID);
         }
 
         public int AcsBadgePendingUpdatesGet(int AcsBadgeID)

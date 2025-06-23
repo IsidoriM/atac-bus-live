@@ -74,10 +74,7 @@ namespace Landscape.WebSite.Controllers
             {
                 List<StatusDevice> result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
-                // int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
-                int TenantID = Global.GetCurrentTenantID(this);
-                result = status_bll.StatusDeviceGet(UserID, TenantID, Params);
+                result = status_bll.StatusDeviceGet(Params.UserID, Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -110,7 +107,7 @@ namespace Landscape.WebSite.Controllers
                 List<StatusAlarm> result;
                 Status_BLL status_bll = new Status_BLL();
                 AddSiteLastUpdateIfEmpty(Params.SiteID);
-                result = status_bll.StatusAlarmGet(Global.GetCurrentUserID(this), Global.GetCurrentTenantID(this), Params);
+                result = status_bll.StatusAlarmGet(Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -142,10 +139,7 @@ namespace Landscape.WebSite.Controllers
             {
                 List<StatusAttrib> result;
                 Status_BLL status_bll = new Status_BLL();
-                int UserID = Global.GetCurrentUserID(this);
-                // int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
-                int TenantID = Global.GetCurrentTenantID(this);
-                result = status_bll.StatusAttribGet(UserID, TenantID, Params);
+                result = status_bll.StatusAttribGet(Params);
                 status_bll.CloseConnection();
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);

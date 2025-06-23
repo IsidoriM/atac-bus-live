@@ -80,7 +80,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = device_bll.DeviceGet(UserID, TenantID, entityId, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
+                    var res = device_bll.DeviceGet(UserID, entityId, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -94,7 +94,7 @@ namespace Landscape.DeviceConfiguration
                     var sap = new StatusAttribParam();
                     sap.DeviceID = entityId;
                     //sap.AttribID = optEntityId;
-                    var res = statusAttrib_bll.StatusAttribGet(UserID, TenantID, sap).Where(x => x.AttribID == optEntityId).FirstOrDefault();
+                    var res = statusAttrib_bll.StatusAttribGet(sap).Where(x => x.AttribID == optEntityId).FirstOrDefault();
                     if (res == null)
                         return;
                     oldValue = res;
@@ -107,7 +107,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null, null, null, null, 0, 0)[0];
+                    var res = site_bll.SiteGet(UserID, entityId, null, null, null, null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -127,7 +127,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = location_bll.LocationGet(UserID, TenantID, entityId, 0, 0, 0, 0, 0, null)[0];
+                    var res = location_bll.LocationGet(UserID, -1, entityId, 0, 0, 0, 0, 0, null)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -136,7 +136,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is User_BLL user_bll)
                 {
-                    var res = user_bll.UserGet(-1, entityId, 0, 0, null, 0, 0, null, null, null)[0];
+                    var res = user_bll.UserGet(-1, entityId, 0, null, 0, 0, null, null, null)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -163,7 +163,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is AcsGateGroup_BLL acsGateGroup_bll)
                 {
-                    var res = acsGateGroup_bll.AcsGateGroupGet(this.userID, this.tenantID, entityId, null, 0, null, 0, 0)[0];
+                    var res = acsGateGroup_bll.AcsGateGroupGet(this.userID, entityId, null, 0, null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -172,7 +172,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is AcsCategory_BLL acsCategory_bll)
                 {
-                    var res = acsCategory_bll.AcsCategoryGet(this.userID, this.tenantID, entityId, null, null, null, null, 0, 0)[0];
+                    var res = acsCategory_bll.AcsCategoryGet(this.userID, entityId, null, null, null, null, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -238,7 +238,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = device_bll.DeviceGet(UserID, TenantID, entityId, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
+                    var res = device_bll.DeviceGet(UserID, entityId, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -261,7 +261,7 @@ namespace Landscape.DeviceConfiguration
                         var sap = new StatusAttribParam();
                         sap.DeviceID = entityId;
                         //sap.AttribID = optEntityId;
-                        var res = statusAttrib_bll.StatusAttribGet(UserID, TenantID, sap).Where(x => x.AttribID == optEntityId).FirstOrDefault();
+                        var res = statusAttrib_bll.StatusAttribGet(sap).Where(x => x.AttribID == optEntityId).FirstOrDefault();
 
                         newValue = res;
                         if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
@@ -274,7 +274,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = site_bll.SiteGet(UserID, TenantID, entityId, null, null, null, null, 0, 0)[0];
+                    var res = site_bll.SiteGet(entityId, -1, null, null, null, null, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -294,7 +294,7 @@ namespace Landscape.DeviceConfiguration
                 {
                     int UserID = this.userID;
                     int TenantID = this.roleID == (int)Const.UserRoles.Admin ? -1 : this.tenantID;
-                    var res = location_bll.LocationGet(UserID, TenantID, entityId, 0, 0, 0, 0, 0, null)[0];
+                    var res = location_bll.LocationGet(UserID, -1, entityId, 0, 0, 0, 0, 0, null)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -303,7 +303,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is User_BLL user_bll)
                 {
-                    var res = user_bll.UserGet(-1, entityId, 0, 0, null, 0, 0, null, null, null)[0];
+                    var res = user_bll.UserGet(-1, entityId, 0, null, 0, 0, null, null, null)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -330,7 +330,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is AcsGateGroup_BLL acsGateGroup_bll)
                 {
-                    var res = acsGateGroup_bll.AcsGateGroupGet(this.userID, this.tenantID, entityId, null, 0, null, 0, 0)[0];
+                    var res = acsGateGroup_bll.AcsGateGroupGet(this.userID, entityId, null, 0, null, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {
@@ -339,7 +339,7 @@ namespace Landscape.DeviceConfiguration
                 }
                 else if (this.bll is AcsCategory_BLL acsCategory_bll)
                 {
-                    var res = acsCategory_bll.AcsCategoryGet(this.userID, this.tenantID, entityId, null, null, null, null, 0, 0)[0];
+                    var res = acsCategory_bll.AcsCategoryGet(this.userID, entityId, null, null, null, null, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {

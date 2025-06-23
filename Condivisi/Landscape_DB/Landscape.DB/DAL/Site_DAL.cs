@@ -14,7 +14,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader SiteGet(int UserID, int TenantID, int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
+        public SqlDataReader SiteGet(int UserID, int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -25,7 +25,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "SiteGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
@@ -105,7 +104,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int SiteUpd(Site Item)
+        public int SiteUpd(int UserID, Site Item)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
@@ -114,6 +113,7 @@ namespace Landscape.DB.DAL
             oComm.CommandText = "SiteUpd";
 
             oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = Item.SiteID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@SiteName", SqlDbType.VarChar).Value = Item.SiteName;
             oComm.Parameters.Add("@SiteDescr", SqlDbType.VarChar).Value = Item.SiteDescr;
             oComm.Parameters.Add("@SiteLatitude", SqlDbType.Float).Value = Item.SiteLatitude;
@@ -219,13 +219,14 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int SiteDel(int SiteID)
+        public int SiteDel(int UserID, int SiteID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "SiteDel";
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader StatusAlertGet(int TenantID)
+        public SqlDataReader StatusAlertGet(int UserID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -23,7 +23,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "StatusAlertGet";
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

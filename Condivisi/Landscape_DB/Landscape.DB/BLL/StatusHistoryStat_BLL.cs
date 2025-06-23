@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new StatusHistoryStat_DAL();
         }
 
-        public List<StatusHistoryStat> StatusHistoryStatGet(int UserID, int TenantID, StatusHistoryStatParam Params)
+        public List<StatusHistoryStat> StatusHistoryStatGet(int UserID, StatusHistoryStatParam Params)
         {
             StatusHistoryStat _Item = default(StatusHistoryStat);
             List<StatusHistoryStat> Lista = new List<StatusHistoryStat>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusHistoryStatGet(UserID, TenantID, Params);
+                oReader = ItemDAL.StatusHistoryStatGet(UserID, Params);
                 while (oReader.Read())
                 {
                     _Item = new StatusHistoryStat();

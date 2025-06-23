@@ -52,7 +52,6 @@ namespace Landscape.Server.Controllers
             acsBadge acs = new acsBadge(){
                 item = Item,
                 RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
                 UserID = Global.GetCurrentUserID(this),
             };
             StringContent parameter = core.Content<acsBadge>(acs);
@@ -82,27 +81,26 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
 
-            string command = core.getUrl($"AcsBadge/AcsBadgeDel/{AcsBadgeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsBadge/AcsBadgeDel/{AcsBadgeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpPost, Route("AcsBadgeCSVUpload")]
-        public HttpResponseMessage AcsBadgeCSVUploadAsync(byte[] fileCsv)
-        {
-            badgeCSVUpl acs = new badgeCSVUpl()
-            {
-                file = fileCsv,
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
-                UserID = Global.GetCurrentUserID(this),
-            };
-            StringContent parameter = core.Content<badgeCSVUpl>(acs);
-            string command = core.getUrl("AcsBadge/AcsBadgeCSVUpload");
-            return bridge.CallPost(command, parameter);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpPost, Route("AcsBadgeCSVUpload")]
+        //public HttpResponseMessage AcsBadgeCSVUploadAsync(byte[] fileCsv)
+        //{
+        //    badgeCSVUpl acs = new badgeCSVUpl()
+        //    {
+        //        file = fileCsv,
+        //        RoleID = Global.GetCurrentRoleID(this),
+        //        TenantID = Global.GetCurrentTenantID(this),
+        //        UserID = Global.GetCurrentUserID(this),
+        //    };
+        //    StringContent parameter = core.Content<badgeCSVUpl>(acs);
+        //    string command = core.getUrl("AcsBadge/AcsBadgeCSVUpload");
+        //    return bridge.CallPost(command, parameter);
+        //}
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsBadgeFilterGet")]

@@ -201,7 +201,8 @@ function updateItem() {
     _api("GetIntObj", "AcsGateGroup", "AcsGateGroupUpd", {
         AcsGateGroupID: selectedID(),
         AcsGateGroupName: $("#txtAcsGateGroupName")[0].value,
-        AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val()
+        AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val(),
+        TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
 function updateItemDevice(gateGroupID) {
@@ -254,7 +255,7 @@ function itemUpd(result) {
         acsTimeToUpdate = 0;
         acsTimeUpdated = 0;
         updateItemDevice(ret);
-        updateItemAcsTime(ret);
+        //updateItemAcsTime(ret);
     }
     else
         $.alert(msgDataUpdateError);

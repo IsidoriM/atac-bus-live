@@ -67,6 +67,10 @@
           <Name>ENTER_CODE</Name>
           <Text>Inserire la marcatura</Text>
         </LangLabel>
+		<LangLabel>
+		   <Name>ENTER_TENANT</Name>
+		   <Text>Selezionare l'area</Text>
+		</LangLabel>
         <LangLabel>
           <Name>ENTER_SN</Name>
           <Text>Inserire l'etichetta</Text>

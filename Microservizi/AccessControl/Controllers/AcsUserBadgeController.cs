@@ -98,7 +98,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
-                result = AcsUserBadge_bll.AcsUserBadgeUpd(Item.TenantID, Item.item);
+                result = AcsUserBadge_bll.AcsUserBadgeUpd(Item.UserID, Item.item);
                 AcsUserBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

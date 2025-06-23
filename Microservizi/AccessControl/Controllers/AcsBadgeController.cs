@@ -107,7 +107,7 @@ namespace Landscape.AccessControl.Controllers
                    AcsBadge_bll);
                 if (Item.item.AcsBadgeID > 0) lo.SetOldValue(Item.item.AcsBadgeID);
                 #endregion
-                result = AcsBadge_bll.AcsBadgeUpd(Item.TenantID, Item.item);
+                result = AcsBadge_bll.AcsBadgeUpd(Item.UserID, Item.item);
                 #region RDD LoggerOperator
                 lo.SetNewValue(result);
                 lo.StoreLog();
@@ -200,8 +200,8 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsBadgeDel(int AcsBadgeID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsBadgeDel(int AcsBadgeID, int UserID, int RoleID)
         {
             try
             {
@@ -210,10 +210,10 @@ namespace Landscape.AccessControl.Controllers
                 //RDD LoggerOperator Start
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_BADGE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsBadge_bll); lo.SetOldValue(AcsBadgeID);
                 //RDD LoggerOperator Finish
-                result = AcsBadge_bll.AcsBadgeDel(TenantID, AcsBadgeID);
+                result = AcsBadge_bll.AcsBadgeDel(UserID, AcsBadgeID);
                 //RDD LoggerOperator Start
                 lo.StoreLog();
                 //RDD LoggerOperator Finish

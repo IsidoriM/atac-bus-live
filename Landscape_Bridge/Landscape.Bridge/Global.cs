@@ -87,13 +87,13 @@ namespace Landscape.Server
             UpdateClaim(Controller, "OneCurrentTenantID", TenantID.ToString());
         }
 
-        public static int GetCurrentTenantID(ApiController Controller)
-        {
-            if (Global.GetCurrentRoleID(Controller) == (int)Const.UserRoles.SystemRole)
-                return -1; // il ruolo system (PML) può vedere tutti i dispositivi
+        //public static int GetCurrentTenantID(ApiController Controller)
+        //{
+        //    if (Global.GetCurrentRoleID(Controller) == (int)Const.UserRoles.SystemRole)
+        //        return -1; // il ruolo system (PML) può vedere tutti i dispositivi
 
-            return int.Parse(GetClaim(Controller, "OneCurrentTenantID"));
-        }
+        //    return int.Parse(GetClaim(Controller, "OneCurrentTenantID"));
+        //}
     }
 
 }

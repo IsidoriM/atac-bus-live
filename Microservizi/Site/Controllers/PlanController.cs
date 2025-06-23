@@ -136,7 +136,7 @@ namespace Landscape.Placement.Controllers
                 LoggerOperator lo = new LoggerOperator(
                     Item.item.PlanID.HasValue ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
                     LoggerOperator.Entity.PLAN,
-                    Item.UserID, Item.RoleID, Item.TenantID,
+                    Item.UserID, Item.RoleID, -1,
                     plan_bll);
                 if (Item.item.PlanID.HasValue && Item.item.PlanID.Value == 0)
                     Item.item.PlanID = null;
@@ -172,8 +172,8 @@ namespace Landscape.Placement.Controllers
 
         }
 
-        [HttpGet, Route("PlanDel/{PlanID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage PlanDel(int PlanID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("PlanDel/{PlanID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage PlanDel(int PlanID, int UserID, int RoleID)
         {
             try
             {
@@ -182,7 +182,7 @@ namespace Landscape.Placement.Controllers
 
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.PLAN,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     plan_bll); lo.SetOldValue(PlanID);
 
                 result = plan_bll.PlanDel(PlanID);

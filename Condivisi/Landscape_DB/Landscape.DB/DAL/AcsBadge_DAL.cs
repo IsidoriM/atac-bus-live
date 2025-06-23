@@ -131,7 +131,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeUpd(int TenantID, AcsBadge Item)
+        public int AcsBadgeUpd(int UserID, AcsBadge Item)
         {
             SqlCommand oComm = null;
 
@@ -143,7 +143,8 @@ namespace Landscape.DB.DAL
             if (Item.AcsBadgeID > 0)
                 oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = Item.AcsBadgeID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+            oComm.Parameters.Add("@AcsBadgeTenantID", SqlDbType.Int).Value = Item.AcsBadgeTenantID;
             oComm.Parameters.Add("@AcsBadgeCode", SqlDbType.VarChar).Value = Item.AcsBadgeCode;
             oComm.Parameters.Add("@AcsBadgeCode2", SqlDbType.VarChar).Value = Item.AcsBadgeCode2;
             oComm.Parameters.Add("@AcsBadgeSN", SqlDbType.VarChar).Value = Item.AcsBadgeSN;
@@ -167,7 +168,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeDel(int TenantID, int AcsBadgeID)
+        public int AcsBadgeDel(int UserID, int AcsBadgeID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
@@ -175,7 +176,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsBadgeDel";
             oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = AcsBadgeID;
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;

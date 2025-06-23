@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new StatValue_DAL();
         }
 
-        public List<StatValue> StatValueGet(int UserID, int TenantID, StatValueParam Params)
+        public List<StatValue> StatValueGet(int UserID, StatValueParam Params)
         {
             StatValue _Item = default(StatValue);
             List<StatValue> Lista = new List<StatValue>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatValueGet(UserID, TenantID, Params);
+                oReader = ItemDAL.StatValueGet(UserID, Params);
                 while (oReader.Read())
                 {
                     _Item = new StatValue();

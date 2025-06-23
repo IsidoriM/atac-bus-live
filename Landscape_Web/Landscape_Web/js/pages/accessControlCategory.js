@@ -210,13 +210,15 @@ function btnOnNew() {
 }
 
 function updateItem() {
+    debugger
     _api("GetIntObj", "AcsCategory", "AcsCategoryUpd", {
         AcsCategoryID: selectedID(),
         AcsCategoryName: $("#txtAcsCategoryName")[0].value,
         AcsCategoryDateStart: $("#txtAcsCategoryDateStart_Date")[0].value + " " + $("#txtAcsCategoryDateStart_Time")[0].value,
         AcsCategoryDateEnd: $("#txtAcsCategoryDateEnd_Date")[0].value + " " + $("#txtAcsCategoryDateEnd_Time")[0].value,
         AcsCategoryColor: $("#txtAcsCategoryColor")[0].value,
-        AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0
+        AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0,
+        TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
 function updateItemAcsGroup(categoryID) {
