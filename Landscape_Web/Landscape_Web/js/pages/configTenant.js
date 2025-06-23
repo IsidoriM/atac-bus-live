@@ -17,7 +17,7 @@ const nameUniqueTable = 'ConfigTenant1';
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "TenantID",
         get filter_value() { return ""; },
         set filter_value(value) { return ""; },
@@ -29,7 +29,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "TenantName",
         get filter_value() { return searchText; },
         set filter_value(value) { return searchText = value; },
@@ -40,7 +40,7 @@ const filterConfig = [
     },
     {
         field: "desc",
-        label: "Descrizione",
+        label: "§§TBL/DESC",
         order: "TenantDesc",
         get filter_value() { return ""; },
         set filter_value(value) { return ""; },
