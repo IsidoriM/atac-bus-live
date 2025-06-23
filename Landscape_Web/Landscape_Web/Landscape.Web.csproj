@@ -461,6 +461,7 @@
     <Content Include="lang\en\Dashboard.aspx.xml" />
     <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\en\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\en\js\pages\accessControlGates.js.xml" />
@@ -484,6 +485,7 @@
     <Content Include="lang\it\controls\cameraViewMini.html.xml" />
     <Content Include="lang\it\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\it\js\pages\accessControlGates.js.xml" />
