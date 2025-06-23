@@ -1090,7 +1090,7 @@ function getNextPage() {
     }
     pagingPageNumber++;
 
-    var obj = mappingAcsSiteForSearch()
+    var obj = mappingAcsKeyForSearch()
 
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 
@@ -1104,7 +1104,10 @@ function getPrevPage() {
         classid = badgeclass.AcsBadgeClassificationID;
     }
     pagingPageNumber--;
-    _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingAcsKeyForSearch()
+
+    _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
+    //_api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {
@@ -1656,7 +1659,7 @@ function toogleColumn(e) {
 /*  TOOGLE ASC-DESC  */ // tab
 function toggleDescAsc(event) {
     stickyTable.toggleDescAsc(event);
-    var obj = mappingAcsSiteForSearch()
+    var obj = mappingAcsKeyForSearch()
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 }
 
@@ -1679,7 +1682,7 @@ function newGet(e) {
 }
 
 // MAPPATURA PER filtro query
-function mappingAcsSiteForSearch() {
+function mappingAcsKeyForSearch() {
 
 /*
     // Mapping liste ID

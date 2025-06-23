@@ -891,8 +891,8 @@ function clearAllFilter() {
 /*  TOOGLE ASC-DESC  */
 function toggleDescAsc(event) {
     stickyTable.toggleDescAsc(event);
-    // Mapping  add
-   // chiamata add
+    var obj = mappingAssignmentForSearch()
+    _api("GetObjObj", "AcsUserBadge", "AcsUserBadgeFilterGet", obj, getItem);
 }
 
 
