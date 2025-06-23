@@ -15,7 +15,7 @@ const nameUniqueTable = 'AccessControlCompany1';
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsCompanyID",
         get filter_value() { return searchTextAcsCompanyID; },
         set filter_value(value) { return searchTextAcsCompanyID = value; },
@@ -27,7 +27,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "AcsCompanyName",
         get filter_value() { return searchTextAcsCompanyName; },
         set filter_value(value) { return searchTextAcsCompanyName = value; },
@@ -38,7 +38,7 @@ const filterConfig = [
     },
     {
         field: "desc",
-        label: "Descrizione",
+        label: "§§TBL/DESC",
         order: "AcsCompanyDesc",
         get filter_value() { return searchTextAcsCompanyDescription; },
         set filter_value(value) { return searchTextAcsCompanyDescription = value; },
