@@ -190,6 +190,8 @@ function setNewItemMode() {
     $("#txtDeviceDescr")[0].value = "";
     $("#txtDeviceSerialNumb")[0].value = "";
     pagingViewModel.selectedDeviceTypeID(undefined);
+    pagingViewModel.selectedTenantID(undefined);
+    pagingViewModel.selectedSiteID(undefined);
     pagingViewModel.selectedDeviceModelID(undefined);
     pagingViewModel.selectedDeviceShowPlan(true);
     pagingViewModel.selectedDeviceShowTree(true);
@@ -1869,13 +1871,12 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buil
             if (!self.tenants)
                 return [];
 
-            var result = sites.filter(s =>
-                siteTenants.some(st =>
-                    self.tenants.some(t => t.TenantID == st.TenantID) && st.SiteID === s.SiteID
-                )
-            );
+            if (!self.selectedTenantID())
+                return self.Site();
 
-            return result;
+            return ko.utils.arrayFilter(self.Site(), function (x) {
+                return (x.SiteTenantID === self.selectedTenantID());
+            });
         }, this);
 
         pagingViewModel.filteredLocations = ko.computed(function () {
@@ -2028,7 +2029,7 @@ $(document).ready(function () {
                         "self.Tag = ko.observableArray(" + JSON.stringify(tag) + ");" +
                         "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
                         "self.Tenant = ko.observableArray(" + JSON.stringify(tenants) + ");" +
-                        "self.PmlDevice = ko.observableArray(" + JSON.stringify(pmlDevice) + ");";
+            "self.PmlDevice = ko.observableArray(" + JSON.stringify(pmlDevice) + ");";
 
         pagingPageSize = pageSize;
         getNextPage();
