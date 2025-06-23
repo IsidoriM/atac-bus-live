@@ -32,7 +32,7 @@ const nameUniqueTable = 'AccessControlGateGroup1';
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsGateGroupID",
         get filter_value() { return searchTextAcsGateGroupID; },
         set filter_value(value) { return searchTextAcsGateGroupID = value; },
@@ -44,7 +44,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "AcsGateGroupName",
         get filter_value() { return searchTextAcsGateGroupName; },
         set filter_value(value) { return searchTextAcsGateGroupName = value; },
@@ -56,7 +56,7 @@ const filterConfig = [
 
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextAcsGateGroupTenant; },
         set filter_value(value) { return searchTextAcsGateGroupTenant = value; },
@@ -69,7 +69,7 @@ const filterConfig = [
     }, 
     {
         field: "region",
-        label: "Regione",
+        label: "§§TBL/REGION",
         order: "RegionID",
         get filter_value() { return searchTextAcsGateGroupRegionID; },
         set filter_value(value) { return searchTextAcsGateGroupRegionID = value; },
@@ -81,7 +81,7 @@ const filterConfig = [
     },
     {
         field: "province",
-        label: "Provincia",
+        label: "§§TBL/PROVINCE",
         order: "ProvinceID",
         get filter_value() { return searchTextAcsGateGroupProvinceID; },
         set filter_value(value) { return searchTextAcsGateGroupProvinceID = value; },
@@ -93,7 +93,7 @@ const filterConfig = [
     },
     {
         field: "location",
-        label: "Ubicazione",
+        label: "§§TBL/LOCATION",
         order: "AcsGateGroupLocationID", // LocationName
         get filter_value() { return searchTextAcsGateGroupLocationID; },
         set filter_value(value) { return searchTextAcsGateGroupLocationID = value; },
