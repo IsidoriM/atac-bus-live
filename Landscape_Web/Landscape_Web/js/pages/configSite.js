@@ -1319,7 +1319,7 @@ var searchTextSiteID, searchTextAcsTenant, searchTextSiteName, searchTextSiteTyp
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "SiteID",
         get filter_value() { return searchTextSiteID; },
         set filter_value(value) { return searchTextSiteID = value; },
@@ -1331,7 +1331,7 @@ const filterConfig = [
     },
     {
         field: "siteName",
-        label: "Nome sito",
+        label: "§§TBL/NAME",
         order: "SiteName",
         get filter_value() { return searchTextSiteName; },
         set filter_value(value) { return searchTextSiteName = value; },
@@ -1343,7 +1343,7 @@ const filterConfig = [
 
     {
         field: "siteType",
-        label: "Tipo sito",
+        label: "§§TBL/SITE_TYPE",
         order: "SiteTypeID",
         get filter_value() { return searchTextSiteType; },
         set filter_value(value) { return searchTextSiteType = value; },
@@ -1355,7 +1355,7 @@ const filterConfig = [
     },
     {
         field: "siteSubType",
-        label: "Sotto-Tipo sito",
+        label: "§§TBL/SITE_SUBTYPE",
         order: "SiteSubtypeName",
         get filter_value() { return searchTextSiteSubType; },
         set filter_value(value) { return searchTextSiteSubType = value; },
@@ -1367,7 +1367,7 @@ const filterConfig = [
     },
     {
         field: "enelSiteID",
-        label: "SAIT ID",
+        label: "§§TBL/ENELSAIT",
         order: "EnelSaitID",
         get filter_value() { return searchTextSiteEnelSaitID; },
         set filter_value(value) { return searchTextSiteEnelSaitID = value; },
@@ -1378,7 +1378,7 @@ const filterConfig = [
     },
     {
         field: "enelSourceID",
-        label: "SOURCE ID",
+        label: "§§TBL/ENELSOURCE",
         order: "EnelSourceID",
         get filter_value() { return searchTextSiteEnelSourceID; },
         set filter_value(value) { return searchTextSiteEnelSourceID = value; },
@@ -1389,7 +1389,7 @@ const filterConfig = [
     },
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextSiteTenant; },
         set filter_value(value) { return searchTextSiteTenant = value; },
@@ -1402,7 +1402,7 @@ const filterConfig = [
     },
     {
         field: "region",
-        label: "Regione",
+        label: "§§TBL/REGION",
         order: "RegionName",
         get filter_value() { return searchTextSiteRegion; },
         set filter_value(value) { return searchTextSiteRegion = value; },
@@ -1414,7 +1414,7 @@ const filterConfig = [
     },
     {
         field: "province",
-        label: "Provincia",
+        label: "§§TBL/PROVINCE",
         order: "ProvinceName",
         get filter_value() { return searchTextSiteProvince; },
         set filter_value(value) { return searchTextSiteProvince = value; },
@@ -1426,7 +1426,7 @@ const filterConfig = [
     },
     {
         field: "city",
-        label: "Comune",
+        label: "§§TBL/CITY",
         order: "CityName",
         get filter_value() { return searchTextSiteCity; },
         set filter_value(value) { return searchTextSiteCity = value; },
