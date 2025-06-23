@@ -41,6 +41,8 @@
         }
 
         .imgPlanLocation {
+            max-height: 10vw;
+            max-width: 15vw;
             height: 10vw;
             position: relative;
             display: flex;
@@ -238,7 +240,7 @@
                <%--                         <td><select id="ddlLocationPlanID" class="formInput" data-bind="options: filteredPlans, optionsText: 'PlanName', optionsValue: 'PlanID', value: selected() ? selected().LocationPlanID : 0, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>--%>
                <td>
                    <input class="formInput inputFileLocation" type="file" id="files" name="files[]" />
-                   <img id="imgPlanImage" class="imgPlanLocation" />
+                   <img id="imgPlanImage" class="imgPlanLocation zoom" />
                </td>
            </tr>
 

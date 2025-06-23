@@ -148,7 +148,7 @@ function getAlarms() {
         params.AcsCategoryID = 0;
         params.AcsEventID = 0;
         params.ShowAttribs = 0;
-        params.Tenants = [_vars.TenantID];
+        params.Tenants = [];
     }
     
     params.PageNumber = pagingPageNumber;
