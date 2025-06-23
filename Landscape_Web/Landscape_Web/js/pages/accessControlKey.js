@@ -1463,7 +1463,7 @@ function reduceSelect(type) {
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsBadgeID",
         get filter_value() { return searchTextAcsBadgeID; },
         set filter_value(value) { return searchTextAcsBadgeID = value; },
@@ -1475,7 +1475,7 @@ const filterConfig = [
     },
     {
         field: "code",
-        label: "Marcatura",
+        label: "§§TBL/CODE",
         order: "AcsBadgeCode",
         get filter_value() { return searchTextAcsBadgeCode; },
         set filter_value(value) { return searchTextAcsBadgeCode = value; },
@@ -1486,7 +1486,7 @@ const filterConfig = [
     },
     {
         field: "sn",
-        label: "Etichetta",
+        label: "§§TBL/SN",
         order: "AcsBadgeSN",
         get filter_value() { return searchTextAcsBadgeSN; },
         set filter_value(value) { return searchTextAcsBadgeSN = value; },
@@ -1498,7 +1498,7 @@ const filterConfig = [
     
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextAcsTenant; },
         set filter_value(value) { return searchTextAcsTenant = value; },
@@ -1511,7 +1511,7 @@ const filterConfig = [
     },
     {
         field: "assigned",
-        label: "Assegnata",
+        label: "§§TBL/ASSIGNED",
         order: "AcsBadgeAssigned",
         get filter_value() { return searchBooleanAcsBadgeAssigned; },
         set filter_value(value) { return searchBooleanAcsBadgeAssigned = value; },
@@ -1522,7 +1522,7 @@ const filterConfig = [
     },
     {
         field: "active",
-        label: "Attiva",
+        label: "§§TBL/ACTIVE",
         order: "AcsUserBadgeActive",
         get filter_value() { return searchBooleanAcsUserBadgeActive; },
         set filter_value(value) { return searchBooleanAcsUserBadgeActive = value; },
@@ -1533,7 +1533,7 @@ const filterConfig = [
     },
     {
         field: "revalHours",
-        label: "Reval Hours",
+        label: "§§TBL/REVAL_HOURS",
         order: "AcsUserBadgeRevalHours",
         get filter_value() { return searchTextAcsUserBadgeRevalHours; },
         set filter_value(value) { return searchTextAcsUserBadgeRevalHours = value; },
@@ -1545,7 +1545,7 @@ const filterConfig = [
     },
     {
         field: "startDate",
-        label: "Data inizio",
+        label: "§§TBL/START_DATE",
         order: "AcsUserBadgeDateStart",
         get filter_value() { return searchTxtAcsUserBadgeDateStart; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateStart = value; },
@@ -1557,7 +1557,7 @@ const filterConfig = [
     },
     {
         field: "endDate",
-        label: "Data Fine",
+        label: "§§TBL/END_DATE",
         order: "AcsUserBadgeDateEnd",
         get filter_value() { return searchTxtAcsUserBadgeDateEnd; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateEnd = value; },

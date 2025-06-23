@@ -30,8 +30,65 @@
 				  <Name>LF</Name>
 				  <Text></Text>
 			  </LangLabel>
+			  <LangLabel>
+				  <Name>TENANT</Name>
+				  <Text>Area</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ID</Name>
+				  <Text>ID</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TITLE</Name>
+				  <Text>Chiavi</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE</Name>
+				  <Text>Marcatura</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SN</Name>
+				  <Text>Etichetta</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TYPE</Name>
+				  <Text>Tipo</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE_LF</Name>
+				  <Text>PIN</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CLASS</Name>
+				  <Text>Classificazione</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>OBLIG</Name>
+				  <Text>*campo obbilgatorio</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ASSIGNED</Name>
+				  <Text>Assegnata</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ACTIVE</Name>
+				  <Text>Attiva</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>REVAL_HOURS</Name>
+				  <Text>Rival. oraria (gg/hh:mm)</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>START_DATE</Name>
+				  <Text>Inizio validità</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>END_DATE</Name>
+				  <Text>Fine validità</Text>
+			  </LangLabel>
 		  </Labels>
 	  </LangGroup>
+	  
     <LangGroup>
       <Name>MSG</Name>
       <Labels>
