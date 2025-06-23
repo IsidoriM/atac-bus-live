@@ -244,6 +244,34 @@
 			  <Name>PHONE</Name>
 			  <Text>Phone</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>TENANT</Name>
+			  <Text>Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_DATE</Name>
+			  <Text>Birth date</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_PLACE</Name>
+			  <Text>Birth place</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_WORK_DATE</Name>
+			  <Text>Start date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_WORK_DATE</Name>
+			  <Text>End date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE</Name>
+			  <Text>Role</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DOCUMENT_NUMBER</Name>
+			  <Text>Document N.</Text>
+		  </LangLabel>
 
 	  </Labels>
     </LangGroup>
