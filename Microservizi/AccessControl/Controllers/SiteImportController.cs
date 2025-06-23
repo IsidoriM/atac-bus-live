@@ -171,7 +171,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (string.IsNullOrWhiteSpace(row.SiteName))
             {
-                row.Error = "Campo obbligatorio mancante: Site Name";
+                row.Error = "Campo obbligatorio mancante: Nome sito";
                 return;
             }
 
@@ -183,7 +183,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (string.IsNullOrWhiteSpace(row.City))
             {
-                row.Error = "Campo obbligatorio mancante: City";
+                row.Error = "Campo obbligatorio mancante: Comune";
                 return;
             }
 
@@ -204,7 +204,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (city == null)
             {
-                row.Error = $"City '{row.City}' non trovata.";
+                row.Error = $"Comune '{row.City}' non trovata.";
                 return;
             }
             row.CityID = city.CityID;
