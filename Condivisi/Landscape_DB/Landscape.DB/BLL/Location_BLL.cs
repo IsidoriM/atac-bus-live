@@ -193,7 +193,10 @@ namespace Landscape.DB.BLL
                             LocationID = Util.NullNumberToZero(reader["LocationID"]),
                             LocationName = Util.NullStringToEmpty(reader["LocationName"]),
                             LocationDescr = Util.NullStringToEmpty(reader["LocationDescr"]),
-                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]), 
+                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]),
+
+                            LocationPlanID = Util.NullNumberToZero(reader["LocationPlanID"]),
+                            ParentLocationID = Util.NullNumberToZero(reader["ParentLocationID"]),
 
                             SiteID = Util.NullNumberToZero(reader["SiteID"]), 
                             SiteName = Util.NullStringToEmpty(reader["SiteName"]),

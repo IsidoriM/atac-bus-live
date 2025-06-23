@@ -13,6 +13,9 @@ namespace Landscape.DB.DML.LocationFilter
         public string LocationDescr { get; set; }
         public int? LocationSiteID { get; set; } 
 
+        public int? LocationPlanID { get; set; }
+        public int? ParentLocationID { get; set; }
+
         public int? SiteID { get; set; }         
         public string SiteName { get; set; }
         public string SiteDescr { get; set; }
