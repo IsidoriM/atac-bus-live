@@ -45,6 +45,10 @@
 			<Name>PROVINCE</Name>
 			<Text>Provincia</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Sito</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

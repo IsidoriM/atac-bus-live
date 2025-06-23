@@ -42,6 +42,10 @@
 			  <Text>Province</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Site</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>OBLIG</Name>
 			  <Text>*obligoratory</Text>
 		  </LangLabel>
