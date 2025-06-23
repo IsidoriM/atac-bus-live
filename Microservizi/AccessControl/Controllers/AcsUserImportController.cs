@@ -394,23 +394,41 @@ namespace Landscape.AccessControl.Controllers
 
         private void ValidateRow(ImportRow row)
         {
-            //campi obbligatori
-            var requiredFields = new Dictionary<string, string>
+            
+            if (string.IsNullOrWhiteSpace(row.FirstName))
             {
-                { row.FirstName, "NOME" },
-                { row.LastName, "COGNOME" },
-                { row.FiscalCode, "CODICE FISCALE" },
-                { row.IdentCode, "MATRICOLA" },
-                { row.OperUnitCode, "CODICE UNITA' OPERATIVA" }
-            };
+                row.Error = "Campo obbligatorio mancante: Nome";
+                return;
+            }
 
-            foreach (var field in requiredFields)
+            if (string.IsNullOrWhiteSpace(row.LastName))
             {
-                if (string.IsNullOrWhiteSpace(field.Key))
-                {
-                    row.Error = $"Campo obbligatorio mancante: {field.Value}";
-                    return;
-                }
+                row.Error = "Campo obbligatorio mancante: Cognome";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(row.FiscalCode))
+            {
+                row.Error = "Campo obbligatorio mancante: Codice Fiscale";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(row.IdentCode))
+            {
+                row.Error = "Campo obbligatorio mancante: Matricola";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(row.OperUnitCode))
+            {
+                row.Error = "Campo obbligatorio mancante: Codice unita operativa";
+                return;
+            }
+
+            if (row.OperUnitCode.Length != 10 || !row.OperUnitCode.All(char.IsDigit))
+            {
+                row.Error = "Codice unita operativa deve contenere 10 cifre numeriche";
+                return;
             }
 
             if (!IsValidFiscalCode(row.FiscalCode))
@@ -480,7 +498,7 @@ namespace Landscape.AccessControl.Controllers
                     row.TenantID = tenant.TenantID;
                 else
                 {
-                    row.Error = $"Tenant con codice territoriale '{tenantCode}' non trovato";
+                    row.Error = $"Area con codice territoriale '{tenantCode}' non trovato";
                     return;
                 }
             }
@@ -496,11 +514,6 @@ namespace Landscape.AccessControl.Controllers
                 return;
             }
 
-
-
-            //row.ExistingUser = existingUsers.FirstOrDefault(u =>
-            //    (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
-            //    (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
         }
 
         private bool IsValidFiscalCode(string cf)
