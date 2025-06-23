@@ -42,7 +42,7 @@ var searchFilterDeafult = {
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsCategoryID",
         get filter_value() { return searchTextAcsCategoryID; },
         set filter_value(value) { return searchTextAcsCategoryID = value; },
@@ -54,7 +54,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "AcsCategoryName",
         get filter_value() { return searchTextAcsCategoryName; },
         set filter_value(value) { return searchTextAcsCategoryName = value; },
@@ -66,7 +66,7 @@ const filterConfig = [
 
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextCategoryTenant; },
         set filter_value(value) { return searchTextCategoryTenant = value; },
@@ -80,7 +80,7 @@ const filterConfig = [
 
     {
         field: "access",
-        label: "Free access",
+        label: "§§TBL/FREE_ACCESS",
         order: "AcsCategoryFreeAccess",
         get filter_value() { return searchBoolAcsCategoryFreeAccess; },
         set filter_value(value) { return searchBoolAcsCategoryFreeAccess = value; },
@@ -91,7 +91,7 @@ const filterConfig = [
     },
     {
         field: "startDate",
-        label: "Validità inizio",
+        label: "§§TBL/DATE_START",
         order: "AcsCategoryDateStart",
         get filter_value() { return searchTextAcsCategoryDateStart; },
         set filter_value(value) { return searchTextAcsCategoryDateStart = value; },
@@ -103,7 +103,7 @@ const filterConfig = [
     },
     {
         field: "endDate",
-        label: "Validità fine",
+        label: "§§TBL/DATE_END",
         order: "AcsCategoryDateEnd",
         get filter_value() { return searchTextAcsCategoryDateEnd; },
         set filter_value(value) { return searchTextAcsCategoryDateEnd = value; },
