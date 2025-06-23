@@ -1093,8 +1093,6 @@ function getNextPage() {
     var obj = mappingAcsKeyForSearch()
 
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
-
-  //  _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + safeParam(searchTextAcsBadgeCode) + "/" + safeParam(searchTextAcsBadgeCode2) + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid+"/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getPrevPage() {
@@ -1107,7 +1105,6 @@ function getPrevPage() {
     var obj = mappingAcsKeyForSearch()
 
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
-    //_api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {

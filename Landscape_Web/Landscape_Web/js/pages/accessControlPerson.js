@@ -2775,7 +2775,7 @@ function BtnSendToken() {
 
 }
 function dataGetAcsBadge() { // chri
-    _api("getList", "AcsBadge", "AcsBadgeGet", "0/0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadge);
+    _api("getList", "AcsBadge", "AcsBadgeGet", "0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadge);
 }
 
 function getDataGetAcsTime(result) {
@@ -2808,7 +2808,7 @@ function dataGetAcsUserBadgeAssigned() {
 
 //RDD gestione visibilità badge tenant corrente
 function dataGetAcsBadgeTenant() {
-    _api("getList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadgeTenant);
+    _api("getList", "AcsBadge", "AcsBadgeGet", "0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadgeTenant);
 }
 function getDataGetAcsBadgeTenant(result) {
     allAcsBadgeTenant = result;
