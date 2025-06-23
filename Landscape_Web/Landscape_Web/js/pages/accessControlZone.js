@@ -14,7 +14,8 @@ var acsTimeUpdated = 0;
 var tenants = null;
 var searchTextAcsGateGroupName, searchTextAcsGateGroupTenant,
     searchTextAcsGateGroupLocationID,searchTextAcsGateGroupLocationName,
-    searchTextAcsGateGroupRegionID, searchTextAcsGateGroupProvinceID = null;
+    searchTextAcsGateGroupRegionID, searchTextAcsGateGroupProvinceID,
+    searchTextAcsGateGroupLocation, searchTextAcsGateGroupTenant, searchTextAcsGateGroupSite = null;
 
 var sites, allBadgeRegions, allBadgeRegions2, allBadgeProvinces, allBadgeProvinces2 = null;
 
@@ -181,12 +182,13 @@ function setDefaultFocus() {
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
     pagingViewModel.selectedAcsTenantID(undefined);
+    pagingViewModel.selectedSiteID(undefined);
 
 
     $("#txtAcsGateGroupName")[0].value = "";
     $("#ddlAcsGateGroupLocation")[0].selectedIndex = 0;
     $("#td_ddlDevice").html("");
-    dataGetAcsTime();
+    //dataGetAcsTime();
 
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
@@ -301,8 +303,16 @@ function onSelectionChanged() {
         else
             pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().TenantID);
 
+ 
+
+        if (pagingViewModel.selected().LocationSiteID == 0)
+            pagingViewModel.selectedSiteID(undefined);
+        else
+            pagingViewModel.selectedSiteID(pagingViewModel.selected().LocationSiteID);
+
+
         dataGetDevice($('#ddlAcsGateGroupLocation'));
-        dataGetAcsTime();
+        // dataGetAcsTime();
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
             _api("getList", "AcsGateGroupDevice", "AcsGateGroupDeviceGet", "0/0/" + selectedID() + "/0/0", getDataGetAcsGateGroupDevice);
@@ -777,7 +787,7 @@ function filterProvincesOnOpen() {
 
  
 // filter Ubicazione - Location => select
-function onSearchAcsGateGroupLocation(th, name_column) {
+function onSearchAcsGateGroupLocation_OLD(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
@@ -829,7 +839,7 @@ function onSearchAcsGateGroupLocation(th, name_column) {
         filterLocationsOnOpen();
     });
 }
-function filterLocationsOnOpen() {
+function filterLocationsOnOpen_OLD() {
 
     let selectedRegion = searchTextAcsGateGroupRegionID;
     let selectedProvince = searchTextAcsGateGroupProvinceID;
@@ -872,7 +882,149 @@ function filterLocationsOnOpen() {
     optionsArray.forEach(opt => $("#searchTextAcsGateGroupLocationID_Select").append(opt.element));
 }
 
+function onSearchAcsGateGroupLocation(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+        <div class="div-body-dialog-bootbox">
+            <input type="text" id="searchAcsGateGroupLocationInput" value="${searchTextAcsGateGroupLocation || ''}" class="form-control" placeholder="Cerca ubicazione...">
+            <input type="hidden" id="searchAcsGateGroupLocationIDInput" value="${searchTextAcsGateGroupLocationID || ''}">
+            <input type="hidden" id="searchAcsGateGroupTenantInput" value="${searchTextAcsGateGroupTenant || ''}">
+            <input type="hidden" id="searchAcsGateGroupSiteInput" value="${searchTextAcsGateGroupSite || ''}">
+        </div>
+        `, 
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    stickyTable.managerValueFilter(null, th, "autocompleteselect", reduceSelectLocation(AcsGateGroupLocation()));
+                    searchTextAcsGateGroupLocation = null;
+                    searchTextAcsGateGroupLocationID = null;
+                    searchTextAcsGateGroupTenant = null;
+                    searchTextAcsGateGroupSite = null;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedName = document.getElementById("searchAcsGateGroupLocationInput").value || null;
+                    let selectedID = document.getElementById("searchAcsGateGroupLocationIDInput").value || null;
+                    let selectedTenant = document.getElementById("searchAcsGateGroupTenantInput").value || null;
+                    let selectedSite = document.getElementById("searchAcsGateGroupSiteInput").value || null;
 
+                    if (!selectedID && (selectedName && selectedName !== '')) {
+                        let matchedLocation = AcsGateGroupLocation().find(x => x.LocationName.toLowerCase() === selectedName.toLowerCase());
+                        if (matchedLocation) {
+                            selectedID = matchedLocation.LocationID;
+                            selectedTenant = matchedLocation.TenantID;
+                            selectedSite = matchedLocation.LocationSiteID;
+                        }
+                    }
+
+                    if (selectedID != null) {
+                        stickyTable.managerValueFilter(selectedName, th, "autocompleteselect", reduceSelectLocation(AcsGateGroupLocation()));
+                        searchTextAcsGateGroupLocation = selectedName;
+                        searchTextAcsGateGroupLocationID = selectedID;
+                        searchTextAcsGateGroupTenant = selectedTenant;
+                        searchTextAcsGateGroupSite = selectedSite;
+                        pagingPageNumber = 0;
+                        getNextPage();
+                    } else {
+                        bootbox.alert("Location not found");
+                        return false;
+                    }
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchAcsGateGroupLocationInput");
+        filterLocationsOnOpen();
+    });
+}
+
+function filterLocationsOnOpen() {
+    $("#searchAcsGateGroupLocationInput").autocomplete({
+        source: function (request, response) {
+            let term = $.ui.autocomplete.escapeRegex(request.term);
+            let matcher = new RegExp(term, "i");
+            let selectedRegion = searchTextAcsGateGroupRegionID;
+            let selectedProvince = searchTextAcsGateGroupProvinceID;
+            let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
+
+            let filteredLocations = AcsGateGroupLocation().filter(function (item) {
+                if (!matcher.test(item.LocationName)) return false;
+                // Recupera i dati del sito corrispondente per ottenere regione e provincia
+                let matchingSites = sites.filter(s => s.SiteTenantID == item.SiteTenantID && s.SiteID == item.LocationSiteID);
+                let regionID = matchingSites.length > 0 ? matchingSites[0].RegionID : null;
+                let provinceID = matchingSites.length > 0 ? matchingSites[0].CityProvinceID : null;
+                let validFromRegion = !selectedRegion || (regionID && parseInt(selectedRegion) === regionID);
+                let validFromProvince = !selectedProvince || provinceID == selectedProvince;
+                let validFromTenant = !selectedTenant || (selectedTenant && selectedTenant.includes(item.TenantID));
+                return validFromRegion && validFromProvince && validFromTenant;
+            });
+
+            response(filteredLocations.slice(0, 50).map(function (item) {
+                return {
+                    label: item.LocationName,
+                    value: item.LocationName,
+                    LocationID: item.LocationID,
+                    TenantID: item.TenantID,
+                    LocationSiteID: item.LocationSiteID
+                };
+            }));
+        },
+        minLength: 1,
+        delay: 300,
+        select: function (event, ui) {
+            $("#searchAcsGateGroupLocationInput").val(ui.item.value);
+            $("#searchAcsGateGroupLocationIDInput").val(ui.item.LocationID);
+            $("#searchAcsGateGroupTenantInput").val(ui.item.TenantID);
+            $("#searchAcsGateGroupSiteInput").val(ui.item.LocationSiteID);
+
+            searchTextAcsGateGroupLocation = ui.item.value;
+            searchTextAcsGateGroupLocationID = ui.item.LocationID;
+            searchTextAcsGateGroupTenant = ui.item.TenantID;
+            searchTextAcsGateGroupSite = ui.item.LocationSiteID;
+
+            return false;
+        }
+    });
+
+    $("#searchAcsGateGroupLocationInput").on("keypress", function (event) {
+        if (event.key === "Enter") {
+            let name = $(this).val().trim();
+            let matchedLocation = AcsGateGroupLocation().find(item => item.LocationName.toLowerCase() === name.toLowerCase());
+            if (matchedLocation) {
+                $("#searchAcsGateGroupLocationInput").val(matchedLocation.LocationName);
+                $("#searchAcsGateGroupLocationIDInput").val(matchedLocation.LocationID);
+                $("#searchAcsGateGroupTenantInput").val(matchedLocation.TenantID);
+                $("#searchAcsGateGroupSiteInput").val(matchedLocation.LocationSiteID);
+
+                searchTextAcsGateGroupLocation = matchedLocation.LocationName;
+                searchTextAcsGateGroupLocationID = matchedLocation.LocationID;
+                searchTextAcsGateGroupTenant = matchedLocation.TenantID;
+                searchTextAcsGateGroupSite = matchedLocation.LocationSiteID;
+            }
+            $(".bootbox .btn-primary").click();
+        }
+    });
+
+    // Aggiungi lo stile per visualizzare correttamente il menu autocomplete sopra il dialog
+    let style = document.createElement('style');
+    style.innerHTML = '.ui-autocomplete { z-index: 999999 !important; position: absolute !important; }';
+    document.head.appendChild(style);
+}
 
 /*  Funzioni per attachFocus */
 function attachFocusAndEnter(elementId) {
@@ -935,7 +1087,6 @@ function clearAllFilter() {
 
 function getItem(result) {
 
-    debugger;
     if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -971,7 +1122,9 @@ function getNextPage() {
 
 function getPrevPage() {
     pagingPageNumber--;
-    _api("GetList", "AcsGateGroup", "AcsGateGroupGet", searchTextAcsGateGroupID + "/" + searchTextAcsGateGroupName + "/0/" + searchTextAcsGateGroupLocationName + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingZoneForSearch()
+    _api("GetObjObj", "AcsGateGroup", "AcsGateGroupFilterGet", obj, getItem);
+   // _api("GetList", "AcsGateGroup", "AcsGateGroupGet", searchTextAcsGateGroupID + "/" + searchTextAcsGateGroupName + "/0/" + searchTextAcsGateGroupLocationName + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getDataGetAcsGateGroupDevice(result) {
@@ -1002,6 +1155,7 @@ function getDataGetAcsGroupFreeAccess(result) {
 
 function dataGetDevice(sel) {
     $("#td_ddlDevice").html("");
+
     var selectLocationID = $(sel).val();
     if (selectLocationID != "") {
         _api("GetList", "Device", "DeviceGet", "0/0/0/" + selectLocationID + "/0/1018/0/NULL/NULL/NULL/0/0", getDataGetDevice);
@@ -1083,7 +1237,7 @@ function dataGetAcsGateGroupTenant() {
 }
 
 function dataGetAcsTime() {
-    _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);
+   // _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);
 }
 function dataGetService() {
     _api("getList", "Site", "SiteGet", "0/NULL/NULL/NULL/NULL/0/0", getSite);
@@ -1094,7 +1248,7 @@ function dataGetService() {
  
 $(document).ready(function () {
     dataGetLocation();
-    dataGetAcsTime();
+    //dataGetAcsTime();
     dataGetService();
 
     stickyTable = new StickyTable('tblData', nameUniqueTable)
@@ -1102,8 +1256,31 @@ $(document).ready(function () {
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
 
-        buildVmEval = "self.AcsGateGroupLocation = ko.observableArray(" + JSON.stringify(AcsGateGroupLocation) + "); " +
-            "self.selectedAcsTenantID = ko.observable(); ";
+        buildVmEval = "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
+            "self.AcsGateGroupLocation = ko.observableArray(" + JSON.stringify(AcsGateGroupLocation) + "); " +
+            "self.selectedSiteID = ko.observable();" +
+            "self.selectedAcsTenantID = ko.observable();" +
+
+            "self.filteredSites = ko.computed(function () {" +
+            "if (!self.selectedAcsTenantID())" +
+            "return self.Site();" +
+            "return ko.utils.arrayFilter(self.Site(), function (x) {" +
+            "return (x.SiteTenantID === self.selectedAcsTenantID());" +
+            "});}, this); " +
+
+            "self.filteredLocations = ko.computed(function () {" +
+            "    if ((!self.selectedSiteID() && !self.selectedAcsTenantID())) {" +
+            "         return self.AcsGateGroupLocation();" +
+            "    }" +
+            "   return ko.utils.arrayFilter(self.AcsGateGroupLocation(), function (x) {" +
+            "   return (self.selectedSiteID() ? (x.LocationSiteID === self.selectedSiteID()) : true) && " +
+            "   (self.selectedAcsTenantID() ? (x.SiteTenantID === self.selectedAcsTenantID()) : true) && " +
+            "   (self.selected() ? (x.LocationID !== self.selected().LocationID) : true)" +
+            "   });}, this); ";
+
+
+        stickyTable.activeTooltipById('tooltip-message-gate','Selezionare un Ubicazione valida')
+
 
         pagingPageSize = pageSize;
         getNextPage();
@@ -1182,8 +1359,8 @@ function newGet(e) {
 function toggleDescAsc(event) {
 
     stickyTable.toggleDescAsc(event);
-
     var obj = mappingZoneForSearch()
     _api("GetObjObj", "AcsGateGroup", "AcsGateGroupFilterGet", obj, getItem);
 
 }
+ 

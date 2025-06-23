@@ -171,7 +171,7 @@
             <td>
                 <table border="0" class="formTable table_orizontal" style="border: 3px solid white; border-radius: 6px;">
                     <tr>
-                        <td class="formLabel cell_label" style="width: 6vw;">§§TBL/TENANT</td>
+                        <td class="formLabel cell_label" style="width: 6vw;">§§TBL/TENANT *</td>
                         <td class="cell">
                             <div style="display: inline-flex; white-space: nowrap;">
                                  <select id="lblTenantName" class="formInput form_acsPerson"  style="width: 260px;"
@@ -186,18 +186,25 @@
                             <input id="txtAcsGateGroupName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().AcsGateGroupName : ''" /></td>
 
 
+                         <td class="formLabel cell_label">§§TBL/SITE *</td>
+                         <td class="cell">
+                             <select id="ddlAcsGateGroupSite" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredSites,  optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select>
+                             <%-- <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>  --%>
+    
+                         </td>
 
-
-                        <td class="formLabel cell_label">§§TBL/LOCATION*</td>
+                        <td class="formLabel cell_label" style="white-space: nowrap;">§§TBL/LOCATION *</td>
                         <td class="cell">
-                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: AcsGateGroupLocation, optionsText: 'LocationName', optionsValue: 'LocationID', value: selected() ? selected().AcsGateGroupLocationID : 0, optionsCaption: selCaption"></select>
-                            <%--<input type="button" class="formButton" style="width:10%" value=">>" />--%>
-                            <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>
+                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selected() ? selected().AcsGateGroupLocationID : 0, optionsCaption: selCaption"></select>
+                            <%-- <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>  --%>
+                           
                         </td>
                     </tr>
                     <tr>
-                        <td class="formLabel cell_label">§§TBL/GATE*</td>
-                        <td id="td_ddlDevice" colspan="3" class="cell">
+                        <td class="formLabel cell_label">§§TBL/GATE *
+                              <i class="fa fa-info-circle" id="tooltip-message-gate"></i>
+                        </td>
+                        <td id="td_ddlDevice" colspan="5" class="cell" style="padding-right: 2.2vw;">
                             <%--<input id="ddlDevice" class="formInput" style="width:80%" />--%>
                             <%--                            <select multiple="multiple" id="ddlDevice" class="formInput" style="width:80%"><option value="">§§MSG/SELECT_LOCATION</option></select>--%>
                             <%--<input type="button" class="formButton" id="btnAddDevice" value="+" onclick="btnAddDevice(this);" />--%>
@@ -209,8 +216,7 @@
 
 
 
-                        <td class="formLabel cell_label">§§TBL/FREE_ACCESS</td>
-                        <td id="td_ddlAcsTime" class="cell"></td>
+                      
                     </tr>
                     <%--  <tr>
                         <td colspan="2" style="text-align: center;">

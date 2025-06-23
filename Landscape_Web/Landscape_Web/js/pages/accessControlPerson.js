@@ -701,8 +701,9 @@ function onSelectionChanged() {
             dataGetAcsBadge();
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
-              
-                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
+
+                let tenant_ids = _vars.Tenants.map(x => x.TenantID)
+                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [tenant_ids] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
             });
         });
     }
@@ -710,8 +711,11 @@ function onSelectionChanged() {
 function refreshAcsAccess() {
     $("#tblAcsAccess_body").html("");
 
-    if (selectedID() != null)
-        _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [_vars.TenantID] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
+    if (selectedID() != null) {
+        let tenant_ids = _vars.Tenants.map(x => x.TenantID)
+        _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [tenant_ids] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
+
+    }
 }
 function getAcsAccess(result) {
     $("#tblAcsAccess_body").html("");

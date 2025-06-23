@@ -62,4 +62,75 @@
       </LangLabel>
     </Labels>
   </LangGroup>
+	<LangGroup>
+		<Name>TBL</Name>
+		<Labels>
+			<LangLabel>
+				<Name>TITLE</Name>
+				<Text>Sites</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>ID</Name>
+				<Text>ID</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>NAME</Name>
+				<Text>Name</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>DESCR</Name>
+				<Text>Description</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>OBLIG</Name>
+				<Text>*obligoratory</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>SITE_TYPE</Name>
+				<Text>Type</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>SITE_SUBTYPE</Name>
+				<Text>Sub-type</Text>
+			</LangLabel>
+
+			<LangLabel>
+				<Name>TENANT</Name>
+				<Text>Area</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>CITY</Name>
+				<Text>City</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>REGION</Name>
+				<Text>Region</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>PROVINCE</Name>
+				<Text>Province</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>LATI</Name>
+				<Text>Latitude</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>LONGI</Name>
+				<Text>Longitude</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>IMG</Name>
+				<Text>Image</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>ENELSAIT</Name>
+				<Text>Sait Id</Text>
+			</LangLabel>
+			<LangLabel>
+				<Name>ENELSOURCE</Name>
+				<Text>Source Id</Text>
+			</LangLabel>
+		</Labels>
+	</LangGroup>
+
 </LangFile>

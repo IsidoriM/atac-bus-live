@@ -1188,7 +1188,7 @@ function reduceSelectLocation(list) {
         LocationSiteID: item.LocationSiteID
     }));
 }
-debugger;
+
 function reduceSelectCity(list) {
 
     return list.map(item => ({
@@ -1222,6 +1222,13 @@ function clearAllFilter() {
     stickyTable.resetAllFilter(filterConfig, 'location')
     pagingPageNumber = 0;
     getNextPage();
+}
+
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+    stickyTable.toggleDescAsc(event);
+    var obj = mappingAcsLocationForSearch()
+    _api("GetObjObj", "Location", "LocationFilterGet", obj, getItem);
 }
 
 
@@ -1274,8 +1281,6 @@ function getNextPage() {
     //  LocationFilterGet
 
     var obj = mappingAcsLocationForSearch()
-
-    debugger;
     _api("GetObjObj", "Location", "LocationFilterGet", obj, getItem);
 
     // _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
