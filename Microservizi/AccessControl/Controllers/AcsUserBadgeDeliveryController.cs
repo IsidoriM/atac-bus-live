@@ -127,7 +127,7 @@ namespace Landscape.AccessControl.Controllers
 
                 AcsBadge badge;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                badge = AcsBadge_bll.AcsBadgeGet(0, Item.TenantID, Item.item.AcsBadgeID, null, null, null, 6, null, 0, 0, 0).FirstOrDefault();
+                badge = AcsBadge_bll.AcsBadgeGet(0, Item.item.AcsBadgeID, null, null, null, 6, null, 0, 0, 0).FirstOrDefault();
                 if (badge == null)
                 {
                     return Request.CreateResponse(HttpStatusCode.BadRequest);

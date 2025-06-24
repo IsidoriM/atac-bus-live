@@ -38,6 +38,10 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
             string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{-1}");
             return bridge.CallGet(command);
         }

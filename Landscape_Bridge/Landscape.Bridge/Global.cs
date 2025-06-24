@@ -69,6 +69,12 @@ namespace Landscape.Server
                                                                 new Microsoft.Owin.Security.AuthenticationProperties() { IsPersistent = true });
         }
 
+        public static bool AllTenantsEnabled(ApiController Controller)
+        {
+            int roleID = int.Parse(GetClaim(Controller, "OneRoleID"));
+            return roleID == (int)Const.UserRoles.Admin || roleID == (int)Const.UserRoles.SystemRole ? true : false;
+        }
+
         public static int GetCurrentUserID(ApiController Controller)
         {
             return int.Parse(GetClaim(Controller, "OneUserID"));

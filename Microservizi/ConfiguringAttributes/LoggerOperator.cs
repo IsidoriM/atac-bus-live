@@ -181,7 +181,7 @@ namespace Landscape.ConfiguringAttributes
                 }
                 else if (this.bll is AcsBadge_BLL acsBadge_bll)
                 {
-                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId, null, null, null, 0, null, 0, 0, 0)[0];
+                    var res = acsBadge_bll.AcsBadgeGet(0, entityId, null, null, null, 0, null, 0, 0, 0)[0];
                     oldValue = res;
                     if (this.crud == Crud.DELETE)
                     {
@@ -348,7 +348,7 @@ namespace Landscape.ConfiguringAttributes
                 }
                 else if (this.bll is AcsBadge_BLL acsBadge_bll)
                 {
-                    var res = acsBadge_bll.AcsBadgeGet(0, this.tenantID, entityId, null, null, null, 0, null, 0, 0, 0)[0];
+                    var res = acsBadge_bll.AcsBadgeGet(0, entityId, null, null, null, 0, null, 0, 0, 0)[0];
                     newValue = res;
                     if (this.crud == Crud.CREATE || this.crud == Crud.UPDATE)
                     {

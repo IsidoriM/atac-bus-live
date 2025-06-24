@@ -37,6 +37,10 @@ namespace Landscape.Server.Controllers
                                                 int PageSize)
 		{
             int UserID = Global.GetCurrentUserID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
             string command = core.getUrl($"Device/DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}");
             return bridge.CallGet(command);
         }
@@ -51,6 +55,10 @@ namespace Landscape.Server.Controllers
                 UserID = Global.GetCurrentUserID(this),
                 RoleID = Global.GetCurrentRoleID(this)
             };
+
+             if(Global.AllTenantsEnabled(this))
+                acs.UserID = -1;
+
             StringContent parameter = core.Content<device>(acs);
             string command = core.getUrl("Device/DeviceUpd");
             return bridge.CallPost(command, parameter);

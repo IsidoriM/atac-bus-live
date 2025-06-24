@@ -1109,7 +1109,7 @@ function getPrevPage() {
         classid = badgeclass.AcsBadgeClassificationID;
     }
     pagingPageNumber--;
-    _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    _api("GetList", "AcsBadge", "AcsBadgeGet", searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {

@@ -74,7 +74,7 @@ function getData() {
     _api("GetList", "AcsArea", "AcsAreaGet", "0/NULL/0/NULL/0/0", getArea);
     _api("GetList", "Device", "DeviceGet", "0/0/0/0/0/1018/0/NULL/NULL/NULL/0/0", getDevice);
     _api("GetList", "AcsUser", "AcsUserGet", "0/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/NULL/0/0/0/0", getUser);
-    _api("GetList", "AcsBadge", "AcsBadgeGet", "0/0/NULL/NULL/NULL/0/NULL/0/0/0", getBadge);
+    _api("GetList", "AcsBadge", "AcsBadgeGet", "0/NULL/NULL/NULL/0/NULL/0/0/0", getBadge);
     _api("GetList", "AcsGateGroup", "AcsGateGroupGet", "0/NULL/0/NULL/0/0", getGroup);
     _api("GetList", "AcsCategory", "AcsCategoryGet", "0/NULL/NULL/NULL/NULL/0/0", getCategory);
     _api("GetList", "AcsAccess", "AcsEventGet", "", getEvent);

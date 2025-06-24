@@ -23,19 +23,15 @@ namespace Landscape.AccessControl.Controllers
     [RoutePrefix("AcsBadge")]
     public class AcsBadgeController : ApiController
     {
-        [HttpGet, Route("AcsBadgeGet/{TenantID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}")]
-        public HttpResponseMessage AcsBadgeGet(int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize, int UserID)
+        [HttpGet, Route("AcsBadgeGet/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}")]
+        public HttpResponseMessage AcsBadgeGet(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize, int UserID)
         {
             try
             {
                 List<AcsBadge> result;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
 
-                // se mi è stato chiesto di filtrare per uno specifico tenant
-                // allora imposto la UserID così da escludere i badge con classi
-                // che l'utente non può gestire
-
-                result = AcsBadge_bll.AcsBadgeGet(UserID, TenantID, AcsBadgeID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeCode2), DF.Str(AcsBadgeSN), AcsBadgeTypeID, DF.Str(AcsBadgeTypeName), AcsBadgeClassificationID, PageNumber, PageSize);
+                result = AcsBadge_bll.AcsBadgeGet(UserID, AcsBadgeID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeCode2), DF.Str(AcsBadgeSN), AcsBadgeTypeID, DF.Str(AcsBadgeTypeName), AcsBadgeClassificationID, PageNumber, PageSize);
                 AcsBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -298,7 +294,7 @@ namespace Landscape.AccessControl.Controllers
 
                         }
 
-                        var OldBadge = AcsBadge_bll.AcsBadgeGet(0, 0, 0, null, null, badge.AcsBadgeSN, 0, null, 0, 0, 0).FirstOrDefault();
+                        var OldBadge = AcsBadge_bll.AcsBadgeGet(0, 0, null, null, badge.AcsBadgeSN, 0, null, 0, 0, 0).FirstOrDefault();
                         #region FG LoggerOperator
                         LoggerOperator loB = new LoggerOperator(
                            OldBadge != null ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,

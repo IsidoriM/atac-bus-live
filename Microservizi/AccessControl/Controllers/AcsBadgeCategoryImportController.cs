@@ -167,7 +167,7 @@ namespace Landscape.AccessControl.Controllers
         {
 
             var badgeBLL = new AcsBadge_BLL();
-            badges = badgeBLL.AcsBadgeGet(0, 0, 0, null, null, null, 0, null, 0, 0, 0);
+            badges = badgeBLL.AcsBadgeGet(0, 0, null, null, null, 0, null, 0, 0, 0);
             badgeBLL.CloseConnection();
 
             var userBadgeBLL = new AcsUserBadge_BLL();

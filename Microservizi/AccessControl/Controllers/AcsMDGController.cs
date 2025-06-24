@@ -109,7 +109,7 @@ namespace Landscape.AccessControl.Controllers
 
                 //controllo se esiste il badge e se non esiste lo creo altrimenti lo aggiorno
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                var acsBadge = AcsBadge_bll.AcsBadgeGet(0, (int)tenant.TenantID, 0, null, null, Param.AcsBadgeSN, 0, null, 0, 0, 0).Where(x => x.AcsBadgeSN.Equals(Param.AcsBadgeSN, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                var acsBadge = AcsBadge_bll.AcsBadgeGet(0, 0, null, null, Param.AcsBadgeSN, 0, null, 0, 0, 0).Where(x => x.AcsBadgeSN.Equals(Param.AcsBadgeSN, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
                 AcsBadge_bll.SetTran(Tran);
 
 

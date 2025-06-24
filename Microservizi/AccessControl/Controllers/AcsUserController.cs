@@ -139,7 +139,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (!aubOld.Exists(x => x.AcsBadgeID == item.AcsBadgeID))
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = item,
@@ -152,7 +152,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (!Item.item.AcsUserBadges.Exists(x => x.AcsBadgeID == ubOld.AcsBadgeID))
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = ubOld,
@@ -162,7 +162,7 @@ namespace Landscape.AccessControl.Controllers
                     }
                     else
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = Item.item.AcsUserBadges.Find(x => x.AcsBadgeID == ubOld.AcsBadgeID),

@@ -66,6 +66,10 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusAttribGet(StatusAttribParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                Params.UserID = -1;
+
             return bridge.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
         }
 
@@ -95,7 +99,12 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
         public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
         {
-           return bridge.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{Global.GetCurrentUserID(this)}/{Global.GetCurrentRoleID(this)}"));
+            int UserID = Global.GetCurrentUserID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
+           return bridge.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
         }
 
         [Authorize(Roles = "System")]
