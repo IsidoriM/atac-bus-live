@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new Status_DAL();
         }
 
-        public List<StatusDevice> StatusDeviceGet(int UserID, int TenantID, StatusDeviceParam Params)
+        public List<StatusDevice> StatusDeviceGet(StatusDeviceParam Params)
         {
             StatusDevice _Item = default(StatusDevice);
             List<StatusDevice> Lista = new List<StatusDevice>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusDeviceGet(UserID, TenantID, Params);
+                oReader = ItemDAL.StatusDeviceGet(Params);
                 while (oReader.Read())
                 {
                     _Item = new StatusDevice();
@@ -49,7 +49,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<StatusAlarm> StatusAlarmGet(int UserID, int TenantID, StatusAlarmParam Params)
+        public List<StatusAlarm> StatusAlarmGet(StatusAlarmParam Params)
         {
             StatusAlarm _Item = default(StatusAlarm);
             List<StatusAlarm> Lista = new List<StatusAlarm>();
@@ -57,7 +57,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusAlarmGet(UserID, TenantID, Params);
+                oReader = ItemDAL.StatusAlarmGet(Params);
                 while (oReader.Read())
                 {
                     _Item = new StatusAlarm();
@@ -73,7 +73,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<StatusAttrib> StatusAttribGet(int UserID, int TenantID, StatusAttribParam Params)
+        public List<StatusAttrib> StatusAttribGet(StatusAttribParam Params)
         {
             StatusAttrib _Item = default(StatusAttrib);
             List<StatusAttrib> Lista = new List<StatusAttrib>();
@@ -81,7 +81,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusAttribGet(UserID, TenantID, Params);
+                oReader = ItemDAL.StatusAttribGet(Params);
                 while (oReader.Read())
                 {
                     _Item = new StatusAttrib();
@@ -171,7 +171,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<StatusMaintenance> StatusManintenanceGet(int UserID, int TenantID, int DeviceID, int LocationID)
+        public List<StatusMaintenance> StatusManintenanceGet(int UserID, int DeviceID, int LocationID)
         {
             StatusMaintenance _Item = default(StatusMaintenance);
             List<StatusMaintenance> Lista = new List<StatusMaintenance>();
@@ -179,7 +179,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusManintenanceGet(UserID, TenantID, DeviceID, LocationID);
+                oReader = ItemDAL.StatusManintenanceGet(UserID, DeviceID, LocationID);
 
                 while (oReader.Read())
                 {

@@ -125,7 +125,7 @@ function addMenuItemNew(text, invoke, name) {
 function addMenuItemRedirect(text, invoke, name) {
     var selectItemHtml = "";
     var classCss = "";
-
+    
     if (currentPage != "" && invoke.indexOf(currentPage) > -1) {
         selectItemHtml = "<i class='fa fa-caret-right fa-lg'></i>";
         classCss = "menu-item-selected";
@@ -134,8 +134,9 @@ function addMenuItemRedirect(text, invoke, name) {
     var script = "(function() { document.location.href=\"" + invoke + "\"; })(); return false;"
 
     menuItemList[menuItemI] = "<li class='menu-item " + classCss + "' name='menuImg" + name + "' id='menuImg" + menuItemI + "'>"
-        + "<a href='#' onclick='" + script + "' ><span> " + selectItemHtml + " " + text + "</span></a></li>";
+        + "<a href='" + invoke +"' onclick='" + script + "' ><span> " + selectItemHtml + " " + text + "</span></a></li>";
     menuItemI++;
+    
 }
 
 
@@ -297,7 +298,7 @@ function initAnagConfigMenu() {
     if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/LOC", "ConfigLocation.aspx");
     //if (_vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/AREA", "document.location=\"ConfigArea.aspx\"");
     //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/DEV_AREA", "document.location=\"ConfigAreaDevice.aspx\"");
-    if (_vars.RoleID == adminRoleID /*&& psimMode*/) addMenuItemRedirect("§§REG_MENU/RULES", "ConfigRule.aspx");
+    //if (_vars.RoleID == adminRoleID /*&& psimMode*/) addMenuItemRedirect("§§REG_MENU/RULES", "ConfigRule.aspx");
     //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/PROC", "document.location=\"ConfigProcedure.aspx\"");
     //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/ALERT", "document.location=\"ConfigAlert.aspx\"");
 
@@ -334,8 +335,8 @@ function initAccessControlMenu() {
         addMenuItemRedirect("§§AC_MENU/ASSIGNMENT", "AccessControlAssignment.aspx");
         addMenuItemRedirect("§§AC_MENU/ZONE", "AccessControlZone.aspx");
         addMenuItemRedirect("§§AC_MENU/CATEGORY", "AccessControlCategory.aspx");
-        addMenuItemRedirect("§§AC_MENU/TIMESLOT", "AccessControlTimeSlot.aspx");
-        addMenuItemRedirect("§§AC_MENU/HOLIDAY", "AccessControlHoliday.aspx");
+        //addMenuItemRedirect("§§AC_MENU/TIMESLOT", "AccessControlTimeSlot.aspx");
+        //addMenuItemRedirect("§§AC_MENU/HOLIDAY", "AccessControlHoliday.aspx");
 
         addMenuItemRedirect("§§AC_MENU/ACCESS_LOG", "AccessControlLog.aspx");
         addMenuItemRedirect("§§AC_MENU/COMPANY", "AccessControlCompany.aspx");

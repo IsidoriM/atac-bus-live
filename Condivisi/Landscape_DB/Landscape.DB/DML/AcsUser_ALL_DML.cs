@@ -23,6 +23,7 @@ namespace Landscape.DB.DML
         int _AcsUserCompanyID;
         int _AcsUserRoleID;
         int _AcsUserBadgeRevalHours;
+        int _AcsUserTenantID;
 
         int _GenderID;
         int _AcsUserTypeID;
@@ -132,6 +133,12 @@ namespace Landscape.DB.DML
         {
             get { return _AcsUserTypeID; }
             set { _AcsUserTypeID = value; }
+        }
+
+        public int AcsUserTenantID
+        {
+            get { return _AcsUserTenantID; }
+            set { _AcsUserTenantID = value; }
         }
 
         public string AcsUserOperUnit

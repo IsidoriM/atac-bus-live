@@ -81,12 +81,40 @@
         <LangLabel>
           <Name>SELECT_BADGE</Name>
           <Text>Nessuna chiave assegnata</Text>
-        </LangLabel>
+        </LangLabel>	  
         <LangLabel>
           <Name>NOT_BADGE</Name>
           <Text>Nessuna chiave presente</Text>
         </LangLabel>
-        <LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Seleziona l'Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_USERTYPE</Name>
+			  <Text>Seleziona il Tipo di dipendente</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_LASTNAME</Name>
+			  <Text>Inserire un Cognome</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_NAME</Name>
+			  <Text>Inserire un Nome</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_IDENTCODE</Name>
+			  <Text>Inserire una Matricola</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_GENDER</Name>
+			  <Text>Seleziona il genere</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_FISCALCODE</Name>
+			  <Text>Inserire un Codice fiscale</Text>
+		  </LangLabel>
+		  <LangLabel>
           <Name>SELECT_CATEGORY</Name>
           <Text>Nessuna categoria assegnata</Text>
         </LangLabel>
@@ -151,7 +179,100 @@
           <Name>CAT_VAL_ALWAYS</Name>
           <Text>Sempre</Text>
         </LangLabel>
-      </Labels>
+		  <LangLabel>
+			  <Name>ID</Name>
+			  <Text>ID</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Tipo</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>LASTNAME</Name>
+			  <Text>Cognome</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>NAME</Name>
+			  <Text>Nome</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Luogo di nascita</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Genere</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>FISCAL_CODE</Name>
+			  <Text>Codice fiscale</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>COMPANY</Name>
+			  <Text>Azienda</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Matricola</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Codice territoriale</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Unità operativa</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>EMAIL</Name>
+			  <Text>Email</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>PHONE</Name>
+			  <Text>Telefono</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TENANT</Name>
+			  <Text>Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_DATE</Name>
+			  <Text>Data di nascita</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_PLACE</Name>
+			  <Text>Luogo di nascita</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_WORK_DATE</Name>
+			  <Text>Data inizio rapporto</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_WORK_DATE</Name>
+			  <Text>Data fine rapporto</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE</Name>
+			  <Text>Ruolo</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DOCUMENT_NUMBER</Name>
+			  <Text>N. Documento</Text>
+		  </LangLabel>
+
+	  </Labels>
     </LangGroup>
   </Groups>
 </LangFile>

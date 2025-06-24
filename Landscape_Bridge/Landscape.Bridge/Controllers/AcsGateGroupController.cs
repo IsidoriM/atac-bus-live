@@ -4,6 +4,8 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.DML.AcsGateGroupFilter;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -22,8 +24,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsGateGroupGetAsync(int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsGateGroup/AcsGateGroupGet/{AcsGateGroupID.ToString()}/{AcsGateGroupName}/{AcsGateGroupLocationID.ToString()}/{AcsGateGroupLocationName}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsGateGroup/AcsGateGroupGet/{AcsGateGroupID.ToString()}/{AcsGateGroupName}/{AcsGateGroupLocationID.ToString()}/{AcsGateGroupLocationName}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -35,8 +36,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
 
             StringContent parameter = core.Content<acsGateGroup>(gateGroup);
@@ -50,9 +50,26 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsGateGroup/AcsGateGroupDel/{AcsGateGroupID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsGateGroup/AcsGateGroupDel/{AcsGateGroupID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsGateGroupFilterGet")]
+        public HttpResponseMessage AcsGateGroupFilterGet(AcsGateGroupFilter param)
+        {
+            AcsGateGroupFilterRequest request = new AcsGateGroupFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsGateGroupFilterRequest>(request);
+
+            string command = core.getUrl("AcsGateGroup/AcsGateGroupFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
 
 

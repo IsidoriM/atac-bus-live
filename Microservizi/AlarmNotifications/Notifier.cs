@@ -63,7 +63,7 @@ namespace Landscape.AlarmNotifications
                 String EmailMessage = "", EmailSubject = "";
 
                 User_BLL user_bll = new User_BLL();
-                User user = user_bll.UserGet(-1, UserID, 0, 0, null, 0, 0, null, null, null)[0];
+                User user = user_bll.UserGet(-1, UserID, 0, null, 0, 0, null, null, null)[0];
                 user_bll.CloseConnection();
 
                 EmailMessage = NotifierLib.Config[(int)Const.NotifierTemplate.userPwdChangeRequired].ConfigValue1;

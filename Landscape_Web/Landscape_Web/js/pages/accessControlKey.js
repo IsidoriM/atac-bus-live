@@ -1,18 +1,33 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 12;
+var pageSize = 10;
 var imgOk = false;
+
 var searchTextAcsBadgeID = 0;
 var searchTextAcsBadgeCode = null
 var searchTextAcsBadgeCode2 = null;
 var searchTextAcsBadgeSN = null;
 var searchTextAcsBadgeTypeName = null;
 var searchTextAcsBadgeClassification = null;
+var searchTextAcsTenant = null;
+var searchBooleanAcsBadgeAssigned, searchBooleanAcsUserBadgeActive, searchTextAcsUserBadgeRevalHours, searchTxtAcsUserBadgeDateStart, searchTxtAcsUserBadgeDateEnd = null;
+
 var plateBadgeTypeID = 5;
 var typeBadgeCode2 = "Badge";
 var typeBadgeCliq = "CLIQ";
 var allAcsBadgeClassification2 = [];
+var tenants = [];
+
+
+var stickyTable = null;
+var loadPresetScheduled = false;
+var presetFilter = null;
+
+const nameFilterDB = 'TableColumns_Badge';
+const nameUniqueTable = 'AccessControlKey1';
+
+
 
 //RDD search
 var searchFilterDeafult = {
@@ -63,18 +78,26 @@ function setDefaultFocus() {
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
-    pagingViewModel.selectedAcsBadgeTypeID(undefined);
+    pagingViewModel.selectedAcsBadgeTypeID(4);
+    pagingViewModel.selectedAcsTenantID(0);
+
 
     $("#txtAcsBadgeCode")[0].value = "";
     $("#txtAcsBadgeCode2")[0].value = "";
     $("#txtAcsBadgeSN")[0].value = "";
-    $("#ddlAcsBadgeType")[0].selectedIndex = 0;
+    //$("#ddlAcsBadgeType")[0].selectedIndex = 2;
+
     
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
     EnableBadgeOption("");
     setDefaultFocus();
+
+    // FISSA
+    pagingViewModel.selectedAcsBadgeClassificationID(1);
+    $("#ddlAcsBadgeClassification")[0].selectedIndex = 1;
+
 }
 
 function onSelectionChanged() {
@@ -82,7 +105,14 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
+
         pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);
+
+        if (pagingViewModel.selected().AcsBadgeTenantID == 0)
+            pagingViewModel.selectedAcsTenantID(undefined);
+        else
+            pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().AcsBadgeTenantID);
+
         var a = pagingViewModel.selected().AcsBadgeTypeName;
         EnableBadgeOption(a);
 
@@ -170,8 +200,9 @@ function updateItem() {
         AcsBadgeCode: $("#txtAcsBadgeCode")[0].value,
         AcsBadgeCode2: $("#txtAcsBadgeCode2")[0].value,
         AcsBadgeSN: $("#txtAcsBadgeSN")[0].value,
-        AcsBadgeTypeID: $("#ddlAcsBadgeType")[0].value,
-        AcsBadgeClassificationID: $("#ddlAcsBadgeClassification")[0].value
+        AcsBadgeTenantID: pagingViewModel.selectedAcsTenantID(),
+        AcsBadgeTypeID: 4, //$("#ddlAcsBadgeType")[0].value,
+        AcsBadgeClassificationID: 1// $("#ddlAcsBadgeClassification")[0].value
     }, itemUpd);
 }
 
@@ -234,13 +265,22 @@ function getParamsKeys() {
     return param;
 }
 
+function getParamsKeysNew() {
+    var param = {};
+    param["TBL/ID"] = "_INT_" + searchTextAcsBadgeID;
+    param["TBL/CODE"] = searchTextAcsBadgeCode;
+    param["TBL/SN"] = searchTextAcsBadgeSN;
+    param["TBL/ACTIVE"] = searchBooleanAcsUserBadgeActive;
+    return param;
+}
+
 function pdfExport() {
 
     if ($.cookie("defaultLocationID")) {
         bootbox.alert("La funzionalità è attivabile solo da pc desktop");
         return;
     }
-    var param = getParamsKeys();
+    var param = getParamsKeysNew();
   
     window.open('AccessControlKey.aspx?par=' + JSON.stringify(param) + '&format=pdf', '_blank');
 }
@@ -276,6 +316,10 @@ function continue_btnOnConfirm(result) {
     if ($("#ddlAcsBadgeType")[0].value == "") {
         msg = "§§MSG/SELECT_ACSBADGE_TYPE";
         item = $("#ddlAcsBadgeType")[0];
+    }
+    else if ($("#lblTenantName")[0].selectedIndex == 0) {
+        msg = "§§MSG/ENTER_TENANT";
+        item = $("#lblTenantName")[0];
     }
     else if ($("#txtAcsBadgeCode")[0].value == "") {
         msg = "§§MSG/ENTER_CODE";
@@ -314,7 +358,7 @@ function btnOnDelete() {
     });
 }
 
-function onSearchAcsBadgeID() {
+function onSearchAcsBadgeID_OLD() {
     bootbox.prompt({
         title: msgItemFind,
         value: searchTextAcsBadgeID == 0 ? "" : searchTextAcsBadgeID,
@@ -393,6 +437,582 @@ function onSearchAcsBadgeClassification() {
     });
 }
 
+///////////////////////////////////////////  Section FILTER
+///////////////////////////////////////////////////////////
+
+ 
+
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    // Imposta il focus sull'elemento
+    element.focus();
+
+    // Aggiunge un listener per il keydown
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
+
+
+// Clear All filter
+function clearAllFilter() {
+
+    stickyTable.resetAllFilter(filterConfig, 'badge')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
+
+
+// filter ID  => number
+function onSearchAcsBadgeID(th, name_column) {
+    debugger;
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextAcsBadgeID_Input" 
+                    value="${searchTextAcsBadgeID && searchTextAcsBadgeID !== 0 ? searchTextAcsBadgeID : ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextAcsBadgeID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsBadgeID_Input");
+        //$("#searchTextAcsBadgeID_Input").focus();
+    });
+}
+
+// filter Marcatura badge-code => string  
+function onSearchAcsBadgeCode(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="email" id="searchTextAcsBadgeCode_Input"
+                    value="${searchTextAcsBadgeCode || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsBadgeCode_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeCode = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsBadgeCode_Input");
+    });
+}
+
+// filter Etichetta badge-sn => string   
+function onSearchAcsBadgeSN(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="email" id="searchTextAcsBadgeSN_Input"
+                    value="${searchTextAcsBadgeSN || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeSN = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsBadgeSN_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsBadgeSN = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsBadgeSN_Input");
+    });
+}
+
+// filter Unità terr / Tenant  => checkBox
+function onSearchAcsBadgeTenant(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelect(tenants).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextAcsTenant && searchTextAcsTenant.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextAcsTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextAcsTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+        }
+    });
+}
+
+// filter Badge Assigned  => boolean
+function onSearchAcsBadgeAssigned(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox" style="text-align: center;">
+                <p style="font-weight: bold;">Badge Assegnato</p>
+                <div class="bootbox-boolean-sticky">
+                    <button id="btnAssignedFalse" class="btn btn-danger">
+                        <img src="img/dashboard/access_ko.png" style="width: 30px;">
+                    </button>
+                    <button id="btnAssignedTrue" class="btn btn-success">
+                        <img src="img/dashboard/access_ok.png" style="width: 30px;">
+                    </button>
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    debugger;
+                    searchBooleanAcsBadgeAssigned = null;
+                    stickyTable.managerValueFilter(null, th,'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    debugger;
+
+                    stickyTable.managerValueFilter(searchBooleanAcsBadgeAssigned, th, 'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        // SELEZIONA AUTOMATICAMENTE IL BOTTONE BASATO SUL VALORE ATTUALE
+        if (searchBooleanAcsBadgeAssigned === true) {
+            document.getElementById("btnAssignedTrue").classList.add("active");
+        } else if (searchBooleanAcsBadgeAssigned === false) {
+            document.getElementById("btnAssignedFalse").classList.add("active");
+        }
+
+        document.getElementById("btnAssignedFalse").addEventListener("click", function () {
+            searchBooleanAcsBadgeAssigned = false;
+            this.classList.add("active");
+            document.getElementById("btnAssignedTrue").classList.remove("active");
+        });
+
+        document.getElementById("btnAssignedTrue").addEventListener("click", function () {
+            searchBooleanAcsBadgeAssigned = true;
+            this.classList.add("active");
+            document.getElementById("btnAssignedFalse").classList.remove("active");
+        });
+    });
+}
+
+// filter Badge Active  => boolean
+function onSearchAcsUserBadgeActive(th, name_column) {
+
+    let class_danger = "btn btn-danger";
+    let class_success = "btn btn-success";
+    if (searchBooleanAcsUserBadgeActive != null) {
+        if (searchBooleanAcsUserBadgeActive === true) {
+            class_success += " active";
+        } else if (searchBooleanAcsUserBadgeActive === false) {
+            class_danger += " active";
+        }
+    }
+   
+
+
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox" style="text-align: center;">
+                <p style="font-weight: bold;">Badge Attivato</p>
+                <div class="bootbox-boolean-sticky">
+                    <button id="btnActiveFalse" class="${class_danger}">
+                        <img src="img/dashboard/access_ko.png" style="width: 30px;">
+                    </button>
+                    <button id="btnActiveTrue" class="${class_success}">
+                        <img src="img/dashboard/access_ok.png" style="width: 30px;">
+                    </button>
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    debugger;
+                    searchBooleanAcsUserBadgeActive = null;
+                    stickyTable.managerValueFilter(null, th,'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    stickyTable.managerValueFilter(searchBooleanAcsUserBadgeActive, th, 'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+       
+
+        document.getElementById("btnActiveFalse").addEventListener("click", function () {
+            searchBooleanAcsUserBadgeActive = false;
+            this.classList.add("active");
+            document.getElementById("btnActiveTrue").classList.remove("active");
+        });
+
+        document.getElementById("btnActiveTrue").addEventListener("click", function () {
+            searchBooleanAcsUserBadgeActive = true;
+            this.classList.add("active");
+            document.getElementById("btnActiveFalse").classList.remove("active");
+        });
+    });
+}
+
+function onSearchTimeAdjustment(th, name_column) {
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <label for="searchDays_Input">Giorni:</label>
+                <input type="number" id="searchDays_Input" class="form-control" min="0" value="0"/>
+
+                <label for="searchHours_Input">Ore:</label>
+                <input type="number" id="searchHours_Input" class="form-control" min="0" value="0"/>
+
+                <label for="searchMinutes_Input">Minuti:</label>
+                <input type="number" id="searchMinutes_Input" class="form-control" min="0" value="0"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th,'day_hour_min');
+                    searchTextAcsUserBadgeRevalHours = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let days = Number(document.getElementById("searchDays_Input").value);
+                    let hours = Number(document.getElementById("searchHours_Input").value);
+                    let minutes = Number(document.getElementById("searchMinutes_Input").value);
+
+                    let totalMinutes = (days * 24 * 60) + (hours * 60) + minutes;
+
+                    stickyTable.managerValueFilter(totalMinutes, th, 'day_hour_min');
+                    searchTextAcsUserBadgeRevalHours = totalMinutes;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchMinutes_Input");
+        attachFocusAndEnter("searchHours_Input");
+        attachFocusAndEnter("searchDays_Input");
+        // Se esiste un valore salvato, suddividerlo nei rispettivi campi
+        if (searchTextAcsUserBadgeRevalHours && searchTextAcsUserBadgeRevalHours > 0) {
+            let totalMinutes = searchTextAcsUserBadgeRevalHours;
+            let days = Math.floor(totalMinutes / (24 * 60));
+            totalMinutes -= days * 24 * 60;
+            let hours = Math.floor(totalMinutes / 60);
+            let minutes = totalMinutes % 60;
+
+            document.getElementById("searchDays_Input").value = days;
+            document.getElementById("searchHours_Input").value = hours;
+            document.getElementById("searchMinutes_Input").value = minutes;
+        }
+    });
+}
+
+
+// filter START Rapp   => date  
+function onSearchAcsBadgeStartDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTxtAcsUserBadgeDateStart_Input"
+                    value="${searchTxtAcsUserBadgeDateStart || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserBadgeDateStart = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTxtAcsUserBadgeDateStart_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserBadgeDateStart = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTxtAcsUserBadgeDateStart_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTxtAcsUserBadgeDateStart_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        attachFocusAndEnter("searchTxtAcsUserBadgeDateStart_Input");
+    });
+}
+
+// filter END Rapp   => date  
+function onSearchAcsBadgeEndDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTxtAcsUserBadgeDateEnd_Input"
+                    value="${searchTxtAcsUserBadgeDateEnd || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserBadgeDateEnd = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTxtAcsUserBadgeDateEnd_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTxtAcsUserBadgeDateEnd = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTxtAcsUserBadgeDateEnd_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTxtAcsUserBadgeDateEnd_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchTxtAcsUserBadgeDateEnd_Input");
+
+    });
+}
+
+
+
 function getItem(result) {
 
     if (result.length == 0) {
@@ -405,29 +1025,58 @@ function getItem(result) {
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
 
-        $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+       // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
+
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+
+        $("#numRecTotale").text("/" + result._TotalCount);
     }
 
-    items = result;
-    $.each(items, function (index, value) {
-        if (value.AcsBadgeClassificationID == 0) {
-            value.AcsBadgeClassificationName = "";
-        }
-        else {
-            var badgeclass = allAcsBadgeClassification2.find(element => element.AcsBadgeClassificationID==value.AcsBadgeClassificationID);
 
-            value.AcsBadgeClassificationName = badgeclass.AcsBadgeClassificationName;
-            
-        }
+    items = result.List;
+
+    $.each(items, function (index, value) {
+
+        // value.AcsUserBadgeRevalHours = formatTimeFromMinutes(value.AcsUserBadgeRevalHours);
+        value['HtmlAcsUserBadgeRevalHours'] = formatTimeFromMinutes(value.AcsUserBadgeRevalHours);
+
+        // value.AcsBadgeAssigned = formatBooleanImg(value.AcsBadgeAssigned);
+        // value.AcsUserBadgeActive = formatBooleanImg(value.AcsUserBadgeActive);
+        value['AcsBadgeAssignedImg'] = formatBooleanImgSrc(value.AcsBadgeAssigned);
+        value['AcsUserBadgeActiveImg'] = formatBooleanImgSrc(value.AcsUserBadgeActive);
+      
+
     });
 
-    if (typeof result[0] == "undefined")
-        updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
+    if (typeof result == "undefined") {
+
+       // updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
+        updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+
+    }
     else {
-        if (pagingPageNumber > result[0].TotalPages)
+        if (pagingPageNumber > result._TotalPages)
             pagingPageNumber--;
 
-        updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
+        //updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
+        updatePagingFilterTable(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+
         $("[name='layout_paging']").addClass("orizontal");
     }
 
@@ -435,7 +1084,9 @@ function getItem(result) {
         setFirstItem();
     }
 }
-
+function formatBooleanImgSrc(value) {
+    return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+}
 function getNextPage() {
     var badgeclass = searchTextAcsBadgeClassification ? allAcsBadgeClassification2.find(element => element.AcsBadgeClassificationName.includes(searchTextAcsBadgeClassification.toUpperCase())) : null;
     var classid = 0;
@@ -443,7 +1094,10 @@ function getNextPage() {
         classid = badgeclass.AcsBadgeClassificationID;
     }
     pagingPageNumber++;
-    _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + safeParam(searchTextAcsBadgeCode) + "/" + safeParam(searchTextAcsBadgeCode2) + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid+"/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+
+    var obj = mappingAcsKeyForSearch()
+
+    _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 }
 
 function getPrevPage() {
@@ -453,7 +1107,9 @@ function getPrevPage() {
         classid = badgeclass.AcsBadgeClassificationID;
     }
     pagingPageNumber--;
-    _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingAcsKeyForSearch()
+
+    _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 }
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {
@@ -495,18 +1151,53 @@ $(document).ready(function () {
     dataGetAcsBadgeType();
     DataGetAcsBadgeClassification();
 
+    // Inizializzazione // tab
+    stickyTable = new StickyTable('tblData', nameUniqueTable)
+    dataGetAcsUserTenant();
+
+
+    ko.observable.fn.formattedTime = function () {
+        let self = this;
+        return ko.pureComputed(function () {
+            debugger;
+            let totMins = parseInt(self(), 10);
+            if (isNaN(totMins) || totMins <= 0) return "00/00:00";
+            return formatTimeFromMinutes(totMins);
+        });
+    };
+
+
     $(document).ajaxStop(function () {
         searchTextAcsBadgeID = getParam("id") ? getParam("id") : 0;
+
         $(this).unbind("ajaxStop");
 
-        buildVmEval =   "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " +
-                        "self.selectedAcsBadgeTypeID = ko.observable();" + "self.BadgeCode2Enabled = ko.observable(false);" +
-                        "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + "); " +
-                        "self.selectedAcsBadgeClassificationID = ko.observable();";
+        buildVmEval = "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " +
+            "self.selectedAcsBadgeTypeID = ko.observable();" +
+            "self.selectedAcsTenantID = ko.observable(); " +
+        // "self.BadgeCode2Enabled = ko.observable(false);" +
+        "self.selectedAcsBadgeClassificationID = ko.observable(); "+
+
+        "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + ");";
 
         pagingPageSize = pageSize;
         getNextPage();
+        
         setDefaultFocus();
+
+        // Attiva zona-filtro
+        initFilterPanel(filterConfig, 'filterPanel');
+
+        // inizializza 
+
+        if (getParam("id") === null) {
+            $(document).ajaxStop(function () {
+                $(this).unbind("ajaxStop");
+                setNewItemMode();
+
+            });
+        }
+        
     });
         
     if (!String.prototype.format) {
@@ -716,3 +1407,357 @@ $(document).on('click', '#btnSendCsv', function () {
     }
    
 });
+
+
+function formatTimeFromMinutes(totMins) {
+    var mins = totMins % 60;
+    var hours = Math.floor(totMins / 60) % 24;
+    var days = Math.floor(totMins / (60 * 24));
+
+    mins = isNaN(mins) ? 0 : mins;
+    hours = isNaN(hours) ? 0 : hours;
+    days = isNaN(days) ? 0 : days;
+
+    var formattedDays = days.toString().padStart(2, "0");
+    var formattedHours = hours.toString().padStart(2, "0");
+    var formattedMins = mins.toString().padStart(2, "0");
+
+    return `<span style="font-size:1.2em;">${formattedDays}/${formattedHours}:${formattedMins}</span>`;
+}
+ 
+
+function formatBooleanImg(value) {
+    if (value == true) {
+        return "<img src='img/dashboard/access_ok.png' style='width: 20px;'>";
+    } else if (value == false) {
+        return "<img src='img/dashboard/access_ko.png' style='width: 20px;'>";
+    } else {
+        return "";
+    }
+}
+
+/*
+var searchTextAcsBadgeID = 0;
+var searchTextAcsBadgeCode = null
+var searchTextAcsBadgeCode2 = null;
+var searchTextAcsBadgeSN = null;
+var searchTextAcsBadgeTypeName = null;
+var searchTextAcsBadgeClassification = null;
+*/
+
+// Api lookup Tenant active - Gender-type
+function dataGetAcsUserTenant() {
+    _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
+}
+function getTenant(result) {
+    tenants = _vars.Tenants;
+}
+
+/*  Funzioni che mappano le liste per select e checbox */
+function reduceSelect(type) {
+    return tenants.map(tenant => ({
+        text: tenant.TenantName,
+        value: tenant.TenantID
+    }));
+}
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "§§TBL/ID",
+        order: "AcsBadgeID",
+        get filter_value() { return searchTextAcsBadgeID; },
+        set filter_value(value) { return searchTextAcsBadgeID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "code",
+        label: "§§TBL/CODE",
+        order: "AcsBadgeCode",
+        get filter_value() { return searchTextAcsBadgeCode; },
+        set filter_value(value) { return searchTextAcsBadgeCode = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Badge Code: ${value}`)
+    },
+    {
+        field: "sn",
+        label: "§§TBL/SN",
+        order: "AcsBadgeSN",
+        get filter_value() { return searchTextAcsBadgeSN; },
+        set filter_value(value) { return searchTextAcsBadgeSN = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Etichetta: ${value}`)
+    },
+    
+    {
+        field: "tenant",
+        label: "§§TBL/TENANT",
+        order: "TenantName",
+        get filter_value() { return searchTextAcsTenant; },
+        set filter_value(value) { return searchTextAcsTenant = value; },
+
+        type: "checkbox",
+
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
+    },
+    {
+        field: "assigned",
+        label: "§§TBL/ASSIGNED",
+        order: "AcsBadgeAssigned",
+        get filter_value() { return searchBooleanAcsBadgeAssigned; },
+        set filter_value(value) { return searchBooleanAcsBadgeAssigned = value; },
+        type: "boolean",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro BadgeAssigned: ${value}`)
+    },
+    {
+        field: "active",
+        label: "§§TBL/ACTIVE",
+        order: "AcsUserBadgeActive",
+        get filter_value() { return searchBooleanAcsUserBadgeActive; },
+        set filter_value(value) { return searchBooleanAcsUserBadgeActive = value; },
+        type: "boolean",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro BadgeActive: ${value}`)
+    },
+    {
+        field: "revalHours",
+        label: "§§TBL/REVAL_HOURS",
+        order: "AcsUserBadgeRevalHours",
+        get filter_value() { return searchTextAcsUserBadgeRevalHours; },
+        set filter_value(value) { return searchTextAcsUserBadgeRevalHours = value; },
+
+        type: "day_hour_min",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Reval Hours: ${value}`)
+    },
+    {
+        field: "startDate",
+        label: "§§TBL/START_DATE",
+        order: "AcsUserBadgeDateStart",
+        get filter_value() { return searchTxtAcsUserBadgeDateStart; },
+        set filter_value(value) { return searchTxtAcsUserBadgeDateStart = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro StartDate: ${value}`)
+    },
+    {
+        field: "endDate",
+        label: "§§TBL/END_DATE",
+        order: "AcsUserBadgeDateEnd",
+        get filter_value() { return searchTxtAcsUserBadgeDateEnd; },
+        set filter_value(value) { return searchTxtAcsUserBadgeDateEnd = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro EndDate: ${value}`)
+    },
+];
+
+
+// Rendering view column  funzione aspx
+function SetPresetViewTable(elements, data) {
+
+    if (!loadPresetScheduled) {
+        loadPresetScheduled = true;
+        // Usa ko.tasks.schedule per eseguire la funzione dopo che tutti i binding sono completati.
+        ko.tasks.schedule(function () {
+            usrCfgGet('AccessControlKey.aspx', function (result) {
+                this.presetFilter = result;
+                if (presetFilter != null) {
+                    var container = document.querySelector(".table-test");
+
+                    if (container) {
+                        container.style.visibility = "hidden";
+                    }
+                    let val = presetFilter.filter(x => x.UserCfgKeyName == nameFilterDB);
+                    let hide = false;
+                    if (val != null && val.length > 0) {
+                        var userConfig = val[0].UserCfgValue;
+                        Object.keys(userConfig).forEach(key => {
+                            // Se il valore è false, aggiornare il checkbox e generare l'evento change
+                            if (!userConfig[key]) {
+                                hide = true;
+                                let checkbox = document.getElementById(key);
+                                if (checkbox) {
+                                    $("#" + key).prop("checked", false);
+                                    checkbox.dispatchEvent(new Event('change'));
+                                }
+                            }
+                        });
+                    }
+                    if (hide) {
+                        document.querySelector(".fa-eye").classList.add("hide-icon-eye");
+                    } else {
+                        document.querySelector(".fa-eye").classList.remove("hide-icon-eye");
+                    }
+
+                    // Una volta terminato l'update, ripristina la visibilità (questo genera un unico reflow)
+                    if (container) {
+                        container.style.visibility = "visible";
+                    }
+                }
+                // Resetta il flag in modo da permettere chiamate future se l'array cambia.
+                loadPresetScheduled = false;
+            });
+            loadPresetScheduled = false;
+        });
+    }
+}
+
+function SavePresetViewTable() {
+
+    const checkboxes = document.querySelectorAll('.filter-row-section-1 input[type="checkbox"]');
+    const checkboxData = {};
+
+    checkboxes.forEach(checkbox => {
+        checkboxData[checkbox.id] = checkbox.checked;
+    });
+
+    const jsonString = JSON.stringify(checkboxData);
+
+    usrCfgSetAllProps('AccessControlKey.aspx', nameFilterDB, jsonString, function (result) {
+        console.log(result); // Stampalo per verificare il risultato
+        if (result < 0) {
+            console.error('Error on save selection.')
+        }
+    });
+}
+
+/*  Apertura filtro  */
+function openFilterTable() {
+    const df = document.getElementById('filterTable_badge');
+    df.classList.toggle('show-filter');
+}
+
+/*  Funzione di inizializzazione del filtro  */ // tab
+function initFilterPanel(config, idFilterPanel) {
+    stickyTable.initFilterPanel(config, idFilterPanel);
+}
+
+/*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
+function toogleColumn(e) {
+    stickyTable.toogleColumn("badge-", 'filterPanel', e);
+    //SavePresetViewTable();
+}
+
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+    stickyTable.toggleDescAsc(event);
+    var obj = mappingAcsKeyForSearch()
+    _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
+}
+
+function newGet(e) {
+    let value = parseInt(e.target.value);
+
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
+    }
+    e.target.blur();
+    e.target.focus();
+    pagingPageNumber = 0;
+    pagingPageSize = value;
+    //LoadPresetViewTable();
+    getNextPage();
+}
+
+// MAPPATURA PER filtro query
+function mappingAcsKeyForSearch() {
+
+/*
+    // Mapping liste ID
+    var searchusercompany = searchTextAcsUserCompany ? allAcsCompany2.find(element => String(element.AcsCompanyID) == searchTextAcsUserCompany) : null;
+    var searchuserCompanyId = 0;
+    if (searchusercompany) {
+        searchuserCompanyId = searchusercompany.AcsCompanyID;
+    }
+    var searchuserRole = searchTextAcsUserRole ? allAcsRole2.find(element => String(element.AcsRoleID) == searchTextAcsUserRole) : null;
+    var searchuserRoleId = 0;
+    if (searchuserRole) {
+        searchuserRoleId = searchuserRole.AcsRoleID;
+    }
+
+
+
+    // Select
+    var searchGender = searchAcsUserGender ? allAcsGender2.find(element => String(element.Id) == searchAcsUserGender) : null;
+    var searchGenderId = 0;
+    if (searchGender) {
+        searchGenderId = searchGender.Id;
+    }
+
+    // Select
+    var searchType = searchTextAcsUserType ? allAcsUserType2.find(element => String(element.Id) == searchTextAcsUserType) : null;
+    var searchTypeId = 0;
+    if (searchType) {
+        searchTypeId = searchType.Id;
+    }
+*/
+
+    // Array - Checkbox
+    var searchTenant = searchTextAcsTenant ? tenants
+        .filter(element => searchTextAcsTenant.includes(element.TenantID))
+        .map(element => element.TenantID) : null;
+    var searchTenantIds = [];
+    if (searchTenant) {
+        searchTenantIds = searchTenant;
+    }
+
+    // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
+    if (searchTextAcsBadgeID == 0)
+        searchTextAcsBadgeID = null;
+
+    // ORDER
+    // console.log(stickyTable.orderTableX)
+    let prop_order = order_prop = null;
+
+    if (stickyTable.orderTableX != null) {
+        prop_order = stickyTable.orderTableX.split('-');
+        order_prop = filterConfig.filter(x => x.field == prop_order[1]);
+    }
+
+    var item = {
+        AcsBadgeID: mapIdObj(searchTextAcsBadgeID),     
+        AcsBadgeCode: searchTextAcsBadgeCode,           
+        AcsBadgeSN: searchTextAcsBadgeSN,  
+        AcsBadgeAssigned: searchBooleanAcsBadgeAssigned,
+        AcsUserBadgeActive: searchBooleanAcsUserBadgeActive,  
+        TenantIDs: searchTenant,
+        AcsUserBadgeDateStart: searchTxtAcsUserBadgeDateStart,
+        AcsUserBadgeDateEnd: searchTxtAcsUserBadgeDateEnd,
+        AcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
+
+        OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
+        OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
+        PageNumber: pagingPageNumber, //ok
+        PageSize: pagingPageSize  //ok
+
+    }
+    return item;
+}
+
+function mapIdObj(obj) {
+    return obj != 0 ? obj : null;
+}

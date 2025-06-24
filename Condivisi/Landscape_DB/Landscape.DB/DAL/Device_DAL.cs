@@ -15,7 +15,6 @@ namespace Landscape.DB.DAL
         }
 
         public SqlDataReader DeviceGet(         int UserID,
-                                                int TenantID,
                                                 int DeviceID,
                                                 int DeviceClassID,
                                                 int SiteID,
@@ -38,7 +37,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "DeviceGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
                 oComm.Parameters.Add("@DeviceClassID", SqlDbType.Int).Value = DeviceClassID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
@@ -60,7 +58,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int DeviceUpd(int TenantID, Device Item)
+        public int DeviceUpd(int UserID, Device Item)
         {
             SqlCommand oComm = null;
 
@@ -69,7 +67,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "DeviceUpd";
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Item.DeviceID;
             oComm.Parameters.Add("@DeviceName", SqlDbType.VarChar).Value = Item.DeviceName;
             oComm.Parameters.Add("@DeviceDescr", SqlDbType.VarChar).Value = Item.DeviceDescr;
@@ -206,13 +204,15 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int DeviceDel(int DeviceID)
+        public int DeviceDel(int UserID, int DeviceID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "DeviceDel";
+
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
@@ -250,7 +250,13 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@DeviceSerialNumb", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceSerialNumb) ? (object)filter.DeviceSerialNumb : DBNull.Value;
                 oComm.Parameters.Add("@DeviceDeviceModelID", SqlDbType.Int).Value = filter.DeviceDeviceModelID != null ? (object)filter.DeviceDeviceModelID : DBNull.Value;
                 oComm.Parameters.Add("@DeviceLocationID", SqlDbType.Int).Value = filter.DeviceLocationID != null ? (object)filter.DeviceLocationID : DBNull.Value;
+                oComm.Parameters.Add("@DeviceLocationName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.DeviceLocationName) ? (object)filter.DeviceLocationName : DBNull.Value;
                 oComm.Parameters.Add("@DeviceOnMaintenance", SqlDbType.Bit).Value = filter.DeviceOnMaintenance != null ? (object)filter.DeviceOnMaintenance : DBNull.Value;
+
+                oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = filter.DeviceID.HasValue ? (object)filter.DeviceID.Value : DBNull.Value;
+                oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
+                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID.HasValue ? (object)filter.RegionID.Value : DBNull.Value;
+                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID.HasValue ? (object)filter.ProvinceID.Value : DBNull.Value;
 
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;

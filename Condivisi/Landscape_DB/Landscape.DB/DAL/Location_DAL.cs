@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Collections.Generic;
 
 using Landscape.DB.DML;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.DB.DAL
 {
@@ -83,7 +84,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationInfoGet(int TenantID, int LocationID, bool GetThumbs)
+        public SqlDataReader LocationInfoGet(int UserID, int TenantID, int LocationID, bool GetThumbs)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -93,6 +94,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationInfoGet";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@GetThumbs", SqlDbType.Bit).Value = GetThumbs;
@@ -105,7 +107,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationPlanThumbGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        public SqlDataReader LocationPlanThumbGet(int UserID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -116,7 +118,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationPlanThumbGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@ParentLocationID", SqlDbType.Int).Value = ParentLocationID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
@@ -130,7 +131,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationPlanImageGet(int UserID, int TenantID, int LocationID, int SiteID, int PlanID)
+        public SqlDataReader LocationPlanImageGet(int UserID, int LocationID, int SiteID, int PlanID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -141,7 +142,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationPlanImageGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
                 oComm.Parameters.Add("@PlanID", SqlDbType.Int).Value = PlanID;
@@ -154,7 +154,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int LocationUpd(Location Item)
+        public int LocationUpd(int UserID, Location Item)
         {
             DataRow row;
             SqlCommand oComm = null;
@@ -164,6 +164,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "LocationUpd";
 
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = Item.LocationID;
 
             if (Item.ParentLocationID>0)
@@ -202,13 +203,66 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int LocationDel(int LocationID)
+        public SqlDataReader LocationFilterGet(int userId, LocationFilter filter)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn; 
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "LocationFilterGet"; 
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = filter.LocationID != null ? (object)filter.LocationID : DBNull.Value;
+                oComm.Parameters.Add("@LocationName", SqlDbType.VarChar, 64).Value = !string.IsNullOrEmpty(filter.LocationName) ? (object)filter.LocationName : DBNull.Value;
+                oComm.Parameters.Add("@LocationSiteID", SqlDbType.Int).Value = filter.LocationSiteID != null ? (object)filter.LocationSiteID : DBNull.Value;
+                oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 64).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
+                oComm.Parameters.Add("@SiteCityID", SqlDbType.Int).Value = filter.SiteCityID != null ? (object)filter.SiteCityID : DBNull.Value;
+                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
+                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar, 64).Value = !string.IsNullOrEmpty(filter.EnelSaitID) ? (object)filter.EnelSaitID : DBNull.Value;
+                oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar, 64).Value = !string.IsNullOrEmpty(filter.EnelSourceID) ? (object)filter.EnelSourceID : DBNull.Value;
+
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
+
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "LocationName";
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
+                DataTable tvp = new DataTable();
+                tvp.Columns.Add("Value", typeof(int)); 
+                if (filter.TenantIDs != null)
+                {
+                    foreach (int id in filter.TenantIDs)
+                    {
+                        tvp.Rows.Add(id);
+                    }
+                }
+                SqlParameter tvpParam = oComm.Parameters.Add("@TenantIDs", SqlDbType.Structured);
+                tvpParam.TypeName = "dbo.Table_INT"; 
+                tvpParam.Value = tvp;
+
+                oReader = oComm.ExecuteReader();
+
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante il recupero dei dati delle Location.", ex);
+            }
+        }
+
+
+        public int LocationDel(int UserID, int LocationID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "LocationDel";
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

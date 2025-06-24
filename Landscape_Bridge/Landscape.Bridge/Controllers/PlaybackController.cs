@@ -27,8 +27,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PlaybackInfoGetAsync(int StatusHistoryID)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Playback/PlaybackInfoGet/{StatusHistoryID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Playback/PlaybackInfoGet/{StatusHistoryID.ToString()}/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
     }

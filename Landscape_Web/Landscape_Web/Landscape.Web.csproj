@@ -252,6 +252,7 @@
     <Content Include="ConfigNoticeLevel.aspx" />
     <Content Include="css\accessControlImport.css" />
     <Content Include="css\dashboard.css" />
+    <Content Include="css\filtrableTable.css" />
     <Content Include="Dashboard.aspx" />
     <Content Include="ConfigNoticeState.aspx" />
     <Content Include="ConfigNoticeTempl.aspx" />
@@ -338,6 +339,7 @@
     <Content Include="dist\pages\cameraViewLiteExt.min.js" />
     <Content Include="dist\pages\configAlarmCommands.min.js" />
     <Content Include="dist\pages\configDevice.min.js" />
+    <Content Include="dist\pages\configLocation.min.js" />
     <Content Include="dist\pages\configNotice.min.js" />
     <Content Include="dist\pages\configNoticeGroup.min.js" />
     <Content Include="dist\pages\configNoticeLevel.min.js" />
@@ -350,6 +352,7 @@
     <Content Include="dist\pages\configRule.min.js" />
     <Content Include="dist\pages\configSite.min.js" />
     <Content Include="dist\pages\configTenant.min.js" />
+    <Content Include="dist\pages\configUser.min.js" />
     <Content Include="dist\pages\configView.min.js" />
     <Content Include="dist\pages\dashboard.min.js" />
     <Content Include="dist\pages\default.min.js" />
@@ -441,7 +444,9 @@
     <Content Include="js\pages\configAlarmCommands.js" />
     <Content Include="js\pages\configNoticeTime.js" />
     <Content Include="js\pages\configNoticeGroup.js" />
+    <Content Include="js\pages\configUser.js" />
     <Content Include="js\pages\dashboard.js" />
+    <Content Include="js\stickyTable.js" />
     <Content Include="lang\en\AccessControlArea.aspx.xml" />
     <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\en\AccessControlAssignment.aspx.xml" />
@@ -458,15 +463,18 @@
     <Content Include="lang\en\Dashboard.aspx.xml" />
     <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\en\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\en\js\pages\accessControlGates.js.xml" />
     <Content Include="lang\en\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\en\js\pages\AccessControlRole.js.xml" />
     <Content Include="lang\en\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\en\js\pages\configLocation.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
+    <Content Include="lang\en\js\pages\configUser.js.xml" />
     <Content Include="lang\en\js\pages\dashboard.js.xml" />
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
     <Content Include="lang\it\AccessControlAreaLog.aspx.xml" />
@@ -479,17 +487,20 @@
     <Content Include="lang\it\controls\cameraViewMini.html.xml" />
     <Content Include="lang\it\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\it\js\pages\accessControlGates.js.xml" />
     <Content Include="lang\it\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlRole.js.xml" />
     <Content Include="lang\it\js\pages\configAlarmCommand.js.xml" />
+    <Content Include="lang\it\js\pages\configLocation.js.xml" />
     <Content Include="lang\it\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\it\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\it\ConfigNotifyMenu.xml" />
     <Content Include="lang\it\js\pages\ConfigNoticeTime.js.xml" />
     <Content Include="lang\it\Dashboard.aspx.xml" />
+    <Content Include="lang\it\js\pages\configUser.js.xml" />
     <Content Include="lang\it\js\pages\dashboard.js.xml" />
     <Content Include="libs\AForge.dll" />
     <Content Include="libs\AForge.Imaging.dll" />
@@ -1084,6 +1095,9 @@
     <Content Include="Video.ashx" />
     <Content Include="Template_ACS_Import.xlsx" />
     <Content Include="Template_UserBadgeImport.xlsx" />
+    <Content Include="Template_BadgeCategoryImport.xlsx" />
+    <Content Include="Template_AcsUserImport.xlsx" />
+    <Content Include="Template_SiteImport.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -1798,6 +1812,9 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="js\pages\configLocation.js" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

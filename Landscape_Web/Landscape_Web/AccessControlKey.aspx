@@ -21,78 +21,165 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
     <style>
+        td.badge-revalHours {
+            text-align: right !important;
+            padding-right: 3.1vw !important;
+            font-family: "Roboto Mono", "Courier New", monospace !important;
+        }
+
+        .tableForm-control-key {
+            width: 98%;
+            min-width: 98%;
+            margin: 0px auto;
+            visibility: visible;
+            margin-top: 20px;
+            border: 3px solid white;
+            border-radius: 6px;
+        }
     </style>
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none;" data-bind="visible: true">
+        <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
+                            <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
+                </td>
+        </tr>
+        
+        <tr id="filterTable_badge" class="filterTableTrDiv">
+
+            <td class="td-filter" style="height: 90px; min-height: 110px;">
+
+                <div id="filterPanel" style="column-count: 5;">
+                    SEZIONE FILTRI
+                </div>
+
+            </td>
         </tr>
 
         <tr style="text-align: center">
-            <td style="vertical-align: top; height:55%">
+            <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-                <table id="tblData" class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto;">
-                    <thead>
+                  
+                         <!-- Tabella -->
+
+                <table id="tblData" class="table-test table-tblData-table-test">
+                    <thead class="tabel-test-thead">
                         <tr>
-                            <th onclick="onSearchAcsBadgeID()">§§TBL/ID&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeID_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeID');" src="img/closeRed.png"/>
+                            <th id="badge-id" onclick="onSearchAcsBadgeID(this,'§§TBL/ID')" class="fixed-col-left badge-id">
+                                <span class="rounded"></span>
+                                §§TBL/ID&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
-                            <th onclick="onSearchAcsBadgeCode()">§§TBL/CODE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeCode_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeCode');" src="img/closeRed.png"/>
+                            <th  id="badge-code" onclick="onSearchAcsBadgeCode(this,'§§TBL/CODE')" class="fixed-col-left fixed-col-left-2 badge-code">
+                                <span class="rounded"></span>
+                                §§TBL/CODE&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
-                            <th onclick="onSearchAcsBadgeCode2()">§§TBL/CODE_LF&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeCode2_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeCode2');" src="img/closeRed.png"/>
+
+                            <th  id="badge-sn"  onclick="onSearchAcsBadgeSN(this,'§§TBL/SN')" class="fixed-col-left fixed-col-left-3 badge-sn">
+                                <span class="rounded"></span>
+                                §§TBL/SN&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
-                            <th onclick="onSearchAcsBadgeSN()">§§TBL/SN&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeSN_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeSN');" src="img/closeRed.png"/>
+                                 <th id="badge-tenant" onclick="onSearchAcsBadgeTenant(this,'§§TBL/TENANT')" class="scrollable-col badge-tenant">
+                                 <span class="rounded"></span>
+                                 §§TBL/TENANT&ensp;
+                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                  </div>
+                             </th>
+                             <th  id="badge-assigned" onclick="onSearchAcsBadgeAssigned(this,'§§TBL/ASSIGNED')" class="scrollable-col badge-assigned" style="text-align: center">
+                                <span class="rounded"></span>
+                                §§TBL/ASSIGNED&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
-                            <th onclick="onSearchAcsBadgeTypeName()">§§TBL/TYPE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeTypeName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeTypeName');" src="img/closeRed.png"/>
+                            <th  id="badge-active" onclick="onSearchAcsUserBadgeActive(this,'§§TBL/ACTIVE')" class="scrollable-col badge-active" style="text-align: center">
+                                <span class="rounded"></span>
+                                §§TBL/ACTIVE&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
-                            <th onclick="onSearchAcsBadgeClassification()">§§TBL/CLASS&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeClassification_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeClassification');" src="img/closeRed.png"/>
+                            <th  id="badge-revalHours" onclick="onSearchTimeAdjustment(this,'§§TBL/REVAL_HOURS')" class="scrollable-col badge-revalHours">
+                                <span class="rounded"></span>
+                                §§TBL/REVAL_HOURS&ensp;
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
+                             <th  id="badge-startDate" onclick="onSearchAcsBadgeStartDate(this,'§§TBL/START_DATE')" class="scrollable-col badge-startDate">
+                                 <span class="rounded"></span>
+                                 §§TBL/START_DATE&ensp;
+                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                              </div>
+                             </th>
+                             <th  id="badge-endDate" onclick="onSearchAcsBadgeEndDate(this,'§§TBL/END_DATE')"  class="scrollable-col badge-endDate">
+                                 <span class="rounded"></span>
+                                 §§TBL/END_DATE&ensp;
+                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                              </div>
+                             </th>
                         </tr>
                     </thead>
-                    <tbody data-bind="foreach: page">
+                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td style="width: 6vw" data-bind="text: AcsBadgeID"></td>
-                            <td style="width: 12vw" data-bind="text: AcsBadgeCode"></td>
-                            <td style="width: 12vw" data-bind="text: AcsBadgeCode2"></td>
-                            <td style="width: 6vw" data-bind="text: AcsBadgeSN"></td>
-                            <td style="width: 5vw"data-bind="text: AcsBadgeTypeName"></td>
-                            <td style="width: 9vw" data-bind="text: AcsBadgeClassificationName"></td>
+                            <td style="width: 6vw" data-bind="text: AcsBadgeID"  class="fixed-col-left badge-id"></td>
+                            <td style="width: 12vw" data-bind="text: AcsBadgeCode"  class="fixed-col-left fixed-col-left-2 badge-code"></td>
+                            <td style="width: 6vw" data-bind="text: AcsBadgeSN"  class="fixed-col-left fixed-col-left-3 badge-sn"></td>
+                            <td data-bind="text: TenantName" class="scrollable-col badge-tenant"></td>    
+
+                            <td    style="width: 5vw; text-align: center;filter: none !important;"  class="scrollable-col  badge-assigned">
+                                 <img data-bind="attr: { src: AcsBadgeAssignedImg }" style="width: 20px;"/>
+                            </td>
+                            <td   style="width: 5vw; text-align: center;filter: none !important;" class="scrollable-col  badge-active">
+                                 <img data-bind="attr: { src: AcsUserBadgeActiveImg }" style="width: 20px;"/>
+                            </td>
+                            <td data-bind="html: HtmlAcsUserBadgeRevalHours"  style="width: 5vw; text-align: center;" class="scrollable-col  badge-revalHours"></td>
+                            <td data-bind="text: AcsUserBadgeDateStart"  style="width: 5vw" class="scrollable-col badge-startDate"></td>
+                            <td data-bind="text: AcsUserBadgeDateEnd"    style="width: 9vw" class="scrollable-col badge-endDate"></td>
                         </tr>
                     </tbody>
                 </table>
-                <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
+           <!-- CONTATORE -->
+                <table class="dataTable counter-table-block">
                     <thead>
                         <tr>
-
                             <th>
-
-                                  <div id="divTotale" style="visibility: collapse;display:flex; flex-direction:column; ">
-                                    <div style="position:relative">
-                                        <div style="position: absolute;margin: 0;top: 50%;transform: translateY(-50%);">
-                                            §§MSG/TOTAL_GRID&nbsp;:&nbsp;
-                                            <div id="numRecTotale" style="display:inline; margin-bottom: 5px; margin-right: 5px; "></div>
+                                <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                                    <div style="position: relative">
+                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                            §§MSG/TOTAL_GRID&ensp;
+                                <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
                                         </div>
-                                        <div id="divImport" style="position: absolute;margin: 0 0 0 10vw;display:none;  top: 25%;" >
-                                        <input type="button" class="formButton" id="btnImport" value="§§BTN/CSV_IMPORT" onclick="btnImportClick(); "  />     
-                                            </div>
-                                        <div id="tdPaging"  style="float:right">
-                                            
-                                              
-                                            <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
-                                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
-                                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
 
+                                        <div id="tdPaging" class="counter-table">
+                                               <!--  HIDDEN TMP    
+                        <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                        <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                        <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                                   
+                                                   -->
+                                            
+                                          
                                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
                                             <!--/ko-->
                                         </div>
@@ -103,59 +190,89 @@
                         </tr>
                     </thead>
                 </table>
+             
             </td>
-            </tr>
-            <tr>
-                <td>
-                    <table border="0" class="formTable table_orizontal" style:"width:100%; height:100%; border-spacing:0px; border-collapse:collapse;">
+        </tr>
+        <tr>
+            <td style="height:30%;">
+                <table border="0" class="formTable table_orizontal tableForm-control-key">
 
-                    <tr>
-                        <td class="formLabel cell_label" >§§TBL/TENANT</td>
-                        <td class="formLabel">
-                            <div class="cell" style="float: left;font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div>
-                        </td>
-                   
-                        <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE*</td>
-                        <td class="formLabel cell" style="white-space: nowrap">
-                            <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().AcsBadgeCode : '', css: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'formInputDisabled' : 'formInput'" />
-                        </td>
-                    
-                    <%--<td  style="display:flex; padding-top: 14px; width: fit-content;">--%>
-                        <td class="formLabel cell_label" name="trBadgeCode2">§§TBL/CODE_LF</td>
-                        <td class="cell" >
-                            <input id="txtAcsBadgeCode2" name="trBadgeCode2" class="formInput form_acsPerson"  style="width: 100%;" type="text" data-bind="value: selected() ? selected().AcsBadgeCode2 : ''" />
-                        </td>
-                    <%--</td>--%>
-                    
-                    </tr>
-                  
-                     <tr>
-                         
-                        <td class="formLabel cell_label">§§TBL/TYPE*</td>
-                        <td class="cell">
-                            <select id="ddlAcsBadgeType" class="formInput form_acsPerson" data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption"></select>
-                        </td>
-                        <td class="formLabel cell_label">§§TBL/SN *</td>
-                        <td class="cell" >
-                            <input id="txtAcsBadgeSN" class="formInput form_acsPerson" data-bind="value: selected() ? selected().AcsBadgeSN : ''"/>
-                        </td>
-                  
-                    <%--<td id="trAcsBadgeClassification" style="display:flex; padding-top: 14px; width: fit-content; " >--%>
-                        <td class="formLabel cell_label" name="trAcsBadgeClassification"  >§§TBL/CLASS</td>
-                        <td class="cell" >
-                            <select id="ddlAcsBadgeClassification" name="trAcsBadgeClassification" style="width: 100%" class="formInput form_acsPerson" data-bind="options: allAcsBadgeClassification, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', value: selectedAcsBadgeClassificationID, optionsCaption: selCaption"></select>
-                        </td>
-                    <%--</td>--%>
-                    </tr>
-                  
+                    <tbody style="height:120px;">
+                        <tr>
+                            <td class="formLabel cell_label">§§TBL/TENANT</td>
+                            <td class="formLabel">
+                                <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> -->
+                                <select id="lblTenantName" class="formInput form_acsPerson" 
+                                    data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption,
+                                    disable: selected() ? selectedAcsTenantID() != 35:false"></select>
+                            </td>
+
+                                <td class="formLabel cell_label">§§TBL/TYPE</td>
+                                <td class="cell">
+                                    <select id="ddlAcsBadgeType" class="formInput form_acsPerson" 
+                                        data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption" disabled="disabled"></select>
+                                </td>
+
+
+                            <td class="formLabel cell_label" name="trAcsBadgeClassification">§§TBL/CLASS</td>
+                            <td class="cell">
+                                <select id="ddlAcsBadgeClassification" name="trAcsBadgeClassification" style="width: 100%" class="formInput form_acsPerson" disabled="disabled"
+                                    data-bind="options: allAcsBadgeClassification, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', value: selectedAcsBadgeClassificationID, optionsCaption: selCaption"></select>
+                            </td>
+
+
+                              
+
+
+
+                        </tr>
+
+                        <tr>
+
+                             
+                                
+                            <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE</td>
+                            <td class="formLabel cell" style="white-space: nowrap">
+                                <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" 
+                                    data-bind="value: selected() ? selected().AcsBadgeCode : '',
+                                    css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
+                                    disable: selected() ? selectedAcsTenantID() != 35:false" />
+                            </td>
+
+
+
+                            <td class="formLabel cell_label">§§TBL/SN</td>
+                            <td class="cell">
+                                <input id="txtAcsBadgeSN" class="formInput form_acsPerson"
+                                    data-bind="value: selected() ? selected().AcsBadgeSN : '',
+                                                    css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
+                                    disable: selected() ? selectedAcsTenantID() != 35:false" />
+                            </td>
+
+
+                                <%--<td  style="display:flex; padding-top: 14px; width: fit-content;">--%>
+                                <td class="formLabel cell_label" name="trBadgeCode2">§§TBL/CODE_LF</td>
+                                <td class="cell">
+                                    <input id="txtAcsBadgeCode2" name="trBadgeCode2" class="formInput form_acsPerson" style="width: 100%;" type="text" data-bind="value: selected() ? selected().AcsBadgeCode2 : ''" />
+                                </td>
+                                <%--</td>--%>
+
+                            <%--<td id="trAcsBadgeClassification" style="display:flex; padding-top: 14px; width: fit-content; " >--%>
+
+                            <%--</td>--%>
+                        </tr>
+
                         <tr></tr>
-                </table>
-               <p style="color:white">§§TBL/OBLIG</p>
-                <%--<input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
-                    </td>
-            </tr>
+                    </tbody>
+                  
+
+            </table>
+                <p style="color:white">§§TBL/OBLIG</p>
+                    <%--<input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
+            </td>
+        </tr>
          <tr>
-                       <td class="orizontal_tdButton">
+                       <td class="orizontal_tdButton" style="margin:-30px;">
                             <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                             <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                             <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>

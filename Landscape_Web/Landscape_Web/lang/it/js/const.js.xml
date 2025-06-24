@@ -61,6 +61,23 @@
           <Name>msgItemFind</Name>
           <Text><![CDATA[Inserire il nome dell'elemento da trovare.<br/>Annulla per visualizzarli tutti.]]></Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>msgItemFindColumn</Name>
+			  <Text>Applica filtri a: </Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>bootboxRemoveOne</Name>
+			  <Text>Rimuovi</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>bootboxRemoveAll</Name>
+			  <Text>Rimuovi tutti</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>bootboxApplyOne</Name>
+			  <Text>Applica</Text>
+		  </LangLabel>
+	 
         <LangLabel>
           <Name>msgItemNotFound</Name>
           <Text>Nessun elemento trovato</Text>

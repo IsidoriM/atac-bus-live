@@ -54,9 +54,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsUserUpd(int TenantID, AcsUser Item)
+        public int AcsUserUpd(int UserID, AcsUser Item)
         {
-            return ItemDAL.AcsUserUpd(TenantID, Item);
+            return ItemDAL.AcsUserUpd(UserID, Item);
         }
 
         //public int AcsUserDataUpd(int TenantID, AcsUser Item)
@@ -69,9 +69,9 @@ namespace Landscape.DB.BLL
             return ItemDAL.AcsUserMDGUpd(TenantID, Item);
         }
 
-        public int AcsUserDel(int AcsUserID)
+        public int AcsUserDel(int UserID, int AcsUserID)
         {
-            return ItemDAL.AcsUserDel(AcsUserID);
+            return ItemDAL.AcsUserDel(UserID, AcsUserID);
         }
 
         public List<AcsUserFilterResultDTO> AcsUserFilterGet(int userId, AcsUserFilter filter, out int totalPages, out int totalCount)
@@ -80,7 +80,7 @@ namespace Landscape.DB.BLL
             totalCount = 0;
 
             List<AcsUserFilterResultDTO> result = new List<AcsUserFilterResultDTO>();
-
+                
             DateTime? parsedBirthDate = null;
 
             if (!string.IsNullOrWhiteSpace(filter.AcsUserBirthDate))

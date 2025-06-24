@@ -1,11 +1,35 @@
 ﻿const msgType = { Message: 1, Completed: 2, Error: 3 };
 
+let _selection = { pointer: null, import: null };
+
 const type_IMPORT = [
-    { status: '0', name: 'CHIAVI-CATEGORIE', call: '', img: 'img/chiave_categoria.png', param: '', img_style: 'width: 20%;' },
-    { status: '1', name: 'CHIAVI-PERSONE', call: 'LogAcsFileImport', param:'AcsUserBadgeImport', img: 'img/chiave_persone.png', img_style: 'width: 15%;' },
-    { status: '0', name: 'PERSONE', call: '', img: 'img/dashboard/persons_white.png', param: '', img_style: 'width: 15%;' },
-    { status: '0', name: 'SITI', call: '', img: 'img/dashboard/site_white.png', param: '', img_style: 'width: 15%;' }
+    {
+        id: 1, status: '1', name: 'SITI', call: 'LogAcsFileImport', param: 'SiteImport',
+        file: 'Template_SiteImport.xlsx', del: '',
+        img: 'img/dashboard/site_white.png', img_style: 'width: 15%;'
+    },
+    {
+        id: 2, status: '1', name: 'PERSONE', call: 'LogAcsFileImport', param: 'AcsUserImport',
+        file: 'Template_AcsUserImport.xlsx', del: '',
+        img: 'img/dashboard/persons_white.png', img_style: 'width: 15%;'
+    },
+    {
+        id: 3, status: '1', name: 'CHIAVI-CATEGORIE', call: 'LogAcsFileImport', param: 'AcsBadgeCategoryImport',
+        file: 'Template_BadgeCategoryImport.xlsx', del: '', 
+        img: 'img/chiave_categoria.png', img_style: 'width: 20%;'
+    },
+    {
+        id: 4, status: '1', name: 'CHIAVI-PERSONE', call: 'LogAcsFileImport', param: 'AcsUserBadgeImport',
+        file: 'Template_UserBadgeImport.xlsx', del: '', 
+        img: 'img/chiave_persone.png', img_style: 'width: 15%;'
+    },
+
+
 ];
+
+let isAnimating = false; // Flag per impedire animazioni multiple
+let isTransitioning = false;
+
 
 var blockSelected = null;
 var importDialog;
@@ -24,8 +48,10 @@ function initAccessControlImport() {
 
     // mettere nel click quando compaiono
     showGifAnimate();
+    setStartSelection();
 }
 
+// Attiva tooltip
 function activeTooltip() {
     $('[data-bs-toggle="tooltip"]').tooltip({
         container: 'body', // Posiziona il tooltip nel body
@@ -33,9 +59,10 @@ function activeTooltip() {
     });
 }
 
-let isAnimating = false; // Flag per impedire animazioni multiple
 
+// Gestisce click botton i circolari ( 1-2-0 )
 function activeSelector() {
+
     const line = document.querySelector(".connector-line");
     const line_1 = document.querySelectorAll(".connector-line")[1];
 
@@ -43,9 +70,13 @@ function activeSelector() {
 
     circles.forEach(circle => {
         circle.addEventListener("click", () => {
-            if (isAnimating) return; // Blocca ulteriori clic durante l'animazione
+            if (isAnimating || _selection.import == null) return; // Blocca ulteriori clic durante l'animazione
             isAnimating = true;
 
+            const id = circle.getAttribute("data-id");
+            _selection.pointer = id ? id.split('-')[2] : '1';
+
+          /*
             const dynamicContent = document.querySelector(".dynamic-content");
             const actionLink = dynamicContent.querySelector(".action-link");
             const dynamicIcon = dynamicContent.querySelector(".dynamic-icon");
@@ -65,7 +96,7 @@ function activeSelector() {
             button.type = "button"; // Non vogliamo un submit accidentale in caso di form
             button.style.border = "none"; // Stile base per il bottone
             button.style.backgroundColor = "transparent"; // Sfondo trasparente per evidenziare solo l'icona
-
+          */
 
             // Disabilita temporaneamente tutti i cerchi
             circles.forEach(c => c.classList.add("disable-pointer"));
@@ -81,7 +112,6 @@ function activeSelector() {
             circle.style.opacity = "1";
 
             // Determina la direzione del flusso
-            const id = circle.getAttribute("data-id");
             const previousActive = line.dataset.active || "action-import-1"; // Default partendo dall'1
 
 
@@ -89,111 +119,63 @@ function activeSelector() {
 
                 if (previousActive === "action-import-2") {
                     line.classList.remove("flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-0-2");
+                    line_1?.classList.remove("flowing-to-0-2");
 
                     line.classList.add("flowing-to-2-1");
                 }
                 else if (previousActive === "action-import-0") {
                     line.classList.remove("flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-2-0", "flowing-to-1-0");
+                    line_1?.classList.remove("flowing-to-2-0", "flowing-to-1-0");
 
-                    line_1.classList.add("flowing-to-0-1");
+                    line_1?.classList.add("flowing-to-0-1");
                      setTimeout(() => {              
                          line.classList.add("flowing-to-2-1");
-                     }, 400);
+                     }, 350);
                 }
             } else if (id === "action-import-2") {
                 if (previousActive === "action-import-1") {
                     line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
-                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
+                    line_1?.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
                     line.classList.add("flowing-to-1-2");
                 }
                 else if (previousActive === "action-import-0") {
                     line.classList.remove("flowing-to-1-2", "flowing-to-2-1");
-                    line_1.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
+                    line_1?.classList.remove("flowing-to-1-0", "flowing-to-2-0", "flowing-to-0-1");
 
-                    line_1.classList.add("flowing-to-0-2");
+                    line_1?.classList.add("flowing-to-0-2");
                 }
             } else if (id === "action-import-0") {
 
                 if (previousActive === "action-import-1") {
                     line.classList.remove("flowing-to-2-1", "flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-0-1");
+                    line_1?.classList.remove("flowing-to-0-1");
 
                     line.classList.add("flowing-to-1-2");
                     setTimeout(() => {
-                        line_1.classList.add("flowing-to-1-0");
-                    }, 400);
+                        line_1?.classList.add("flowing-to-1-0");
+                    }, 350);
      
                 }
                 else if (previousActive === "action-import-2") {
                     line.classList.remove("flowing-to-1-2");
-                    line_1.classList.remove("flowing-to-0-2");
+                    line_1?.classList.remove("flowing-to-0-2");
 
-                    line_1.classList.add("flowing-to-2-0");
+                    line_1?.classList.add("flowing-to-2-0");
                 }
             }
-
-            
 
             line.dataset.active = id; // Aggiorna il punto attivo nella linea
 
             // Aggiorna il contenuto dinamico centrale
-         
-            const import_file = document.getElementById('files');
-            if (import_file)
-                actionLink.removeChild(import_file);
 
-            const del_button = document.getElementById('deleteButton');
-            if (del_button)
-                actionLink.removeChild(del_button);
-
-            if (id === "action-import-1") {
-
-                actionLink.href = "Template_UserBadgeImport.xlsx";
-                dynamicIcon.src = "img/download_import.png";
-                dynamicIcon.alt = "Scarica modello";
-
-                dynamicLabel.setAttribute('for', '')
-                dynamicSpan.textContent = "Scarica modello";
-            }
-            else if (id === "action-import-2") {
-
-                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
-               
-                actionLink.appendChild(input_file);
-
-                actionLink.removeAttribute('href')
-                dynamicIcon.src = "img/import_file.png";
-                dynamicIcon.alt = "Carica dataset";
-
-                dynamicLabel.setAttribute('for', 'files')
-                dynamicSpan.textContent = "Carica dataset";
-            }
-            else if (id === "action-import-0") {
-               // onclick = "OpenPromptDelete()"
-                //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
-                actionLink.removeAttribute('href')
-
-                actionLink.addEventListener("click", OpenPromptDelete)
-
-                dynamicIcon.src = "img/trash.png";
-                dynamicIcon.alt = "Cancella storico log.";
-
-                dynamicLabel.setAttribute('for', '')
-                dynamicSpan.textContent = "Cancella storico log";
-
-                actionLink.appendChild(button);
-
-                
-                 
-            }
-
+            setStartSelection();
+          
+            
             // Rimuove la classe "flowing" e ripristina interazioni
             setTimeout(() => {
                 line.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-2-0", "flowing-to-0-2", "flowing-to-0-1", "flowing-to-1-0" );
-                line_1.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-2-0", "flowing-to-0-2", "flowing-to-0-1", "flowing-to-1-0");
+                line_1?.classList.remove("flowing-to-1-2", "flowing-to-2-1", "flowing-to-2-0", "flowing-to-0-2", "flowing-to-0-1", "flowing-to-1-0");
                 isAnimating = false; // Permette nuove animazioni
 
                 // Riabilita tutti i cerchi
@@ -203,20 +185,88 @@ function activeSelector() {
     });
 }
 
+/* Setta link download */
+function setStartSelection() {
 
+    if (_selection.import != null) {
+
+        const dynamicContent = document.querySelector(".dynamic-content");
+        const dynamicLabel = dynamicContent.querySelector('.dynamic-label');
+        const actionLink = dynamicContent.querySelector(".action-link");
+        const dynamicIcon = dynamicContent.querySelector(".dynamic-icon");
+        const dynamicSpan = dynamicContent.querySelector(".dynamic-span");
+
+        // create file input
+        const input_file = document.createElement("input");
+        input_file.type = 'file';
+        input_file.id = 'files';
+        input_file.accept = '.xlsx';
+        input_file.style.display = 'none'
+
+        // Crea il bottone
+        const button = document.createElement("button");
+        button.id = "deleteButton";
+        button.type = "button"; // Non vogliamo un submit accidentale in caso di form
+        button.style.border = "none"; // Stile base per il bottone
+        button.style.backgroundColor = "transparent"; // Sfondo trasparente per evidenziare solo l'icona
+
+        const import_file = document.getElementById('files');
+        if (import_file)
+            actionLink.removeChild(import_file);
+
+        const del_button = document.getElementById('deleteButton');
+        if (del_button)
+            actionLink.removeChild(del_button);
+
+        if (_selection.pointer == null || _selection.pointer == '1') {
+            
+            actionLink.href = _selection.import.file;
+            dynamicIcon.src = "img/download_import.png";
+            dynamicIcon.alt = "Scarica modello";
+
+            dynamicLabel.setAttribute('for', '')
+            dynamicSpan.textContent = "Scarica modello";
+        }
+        else if (_selection.pointer == '2') {
+            //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+
+            actionLink.appendChild(input_file);
+            actionLink.removeAttribute('href')
+            dynamicIcon.src = "img/import_file.png";
+            dynamicIcon.alt = "Carica dataset";
+
+            dynamicLabel.setAttribute('for', 'files')
+            dynamicSpan.textContent = "Carica dataset";
+        }
+        else if (_selection.pointer == '0') {
+            // onclick = "OpenPromptDelete()"
+            //  <input type="file" id="files" style="display:none;" accept=".xlsx" />
+            actionLink.removeAttribute('href')
+
+            actionLink.addEventListener("click", OpenPromptDelete)
+
+            dynamicIcon.src = "img/trash.png";
+            dynamicIcon.alt = "Cancella storico log.";
+
+            dynamicLabel.setAttribute('for', '')
+            dynamicSpan.textContent = "Cancella storico log";
+
+            actionLink.appendChild(button);
+
+        }
+    }
+}
 
 /* Crea blocchi tipologie Import massivo */
-
 function generateBlockImport() {
 
     const container = document.getElementById("containerIMPORT"); // Contenitore principale
-
     const group = document.createElement("div");
     group.classList.add("group-container");
 
-
     for (let j = 0; j < type_IMPORT.length; j++) {
 
+        const id_name = type_IMPORT[j].id + '_' + type_IMPORT[j].name;
         // Blocco
         const block = document.createElement("div");
         block.classList.add("block-container-import");
@@ -233,7 +283,6 @@ function generateBlockImport() {
         img.id = 'img_' + j + '_' + type_IMPORT[j].name;
         img.style = type_IMPORT[j].img_style;
 
-
         block.classList.add("block-area-import");
         block.appendChild(title);  
         block.appendChild(img);  
@@ -241,25 +290,24 @@ function generateBlockImport() {
         // aggancio nel div
         group.appendChild(block);
         container.appendChild(group)
+
         if (type_IMPORT[j].status == '1')
-            attachBlockEventListener(block);
+            attachBlockEventListenerImport(block, id_name);
         else {
             block.style.opacity = '0.7';
-            block.style.cursor = 'no-drop'
-            
+            block.style.cursor = 'no-drop'       
         }
     }
-
-
 }
 
-let isTransitioning = false;
-function attachBlockEventListener(block) {
+// Funzione CLICK blocchi 
+function attachBlockEventListenerImport(block, id_name) {
     const allBlocks = document.querySelectorAll(".block-container");
 
-
     block.addEventListener("click", () => {
-        const importArea = document.getElementById('block-import-area');
+
+        const importArea = document.getElementById('block-import-area'); 
+        _selection.import = type_IMPORT.find(x => x.id == id_name.split('_')[0]);
 
         // Se è in corso una transizione, blocca ulteriori azioni
         if (isTransitioning) return;
@@ -275,32 +323,27 @@ function attachBlockEventListener(block) {
             importArea.classList.toggle('active'); 
             blockSelected.classList.remove("active");
             blockSelected = null;
-
-
+            _selection.import = null;
 
         } else if (blockSelected != block && blockSelected != null) {
             blockSelected.classList.remove("active");
             block.classList.add("active");
             blockSelected = block;
 
-
         } else if (blockSelected == null) {
             blockSelected = block;
             importArea.classList.toggle('active'); 
             block.classList.add("active");
-
         }
 
-
-        getLogImport("")
-
+        getLogImport()
+        setStartSelection()
 
         /*  GESTIRE ricarica tab LOG */
         // Riabilita i click su tutti i blocchi
         allBlocks.forEach(otherBlock => {
             otherBlock.style.pointerEvents = "auto";
         });
-
 
         isTransitioning = false;
     });
@@ -310,18 +353,15 @@ function attachBlockEventListener(block) {
 function showGifAnimate() {
     const aAcsImpElements = document.querySelectorAll('.aAcsImp');
     // Aggiungi l'evento 'mouseenter' a ogni elemento con classe 'aAcsImp'
-    aAcsImpElements.forEach(element => {
-    
+    aAcsImpElements.forEach(element => {  
         eventImages(element);
     });
 
     const tdImgElements = document.querySelectorAll('.tdDownload');
     tdImgElements.forEach(element => {
-
         eventImages(element);
     });
 }
-
 function eventImages(element) {
     element.addEventListener('mouseenter', (event) => {
         const related = event.relatedTarget;
@@ -386,26 +426,21 @@ function showImportDialog() {
         }
     });
 }
-
 // Scrive messaggi nella dialog
 function importMsg(msg, type) {
     $("#divImport").html(msg);
     if (type === msgType.Completed) $("#imgCompleted").show();
     if (type === msgType.Error) $("#imgFailed").show();
 }
-
 // Invia il file letto al controller API
 function sendFile(fileName, data) {
     lastRequestID = getRandomID();
 
-    console.log("Invio file:", fileName);
-
-    _api("GetObjObj", "AcsUserBadgeImport", "ImportFile", {
+    _api("GetObjObj", _selection.import.param, "ImportFile", {
         RequestID: lastRequestID,
         FileName: fileName,
         Data: data
     }, function (result) {
-        console.log("Risposta ricevuta:", result);
         $('#loading').hide();
 
         if (!result || result === -1) {
@@ -425,11 +460,12 @@ function sendFile(fileName, data) {
             importMsg("§§MSG/SUCCESS", msgType.Completed);
         }
     }).then((result) => {
-        // reload tab....
+        // ricarica tab....
         getLogImport()
     });
 }
 
+/* Valorizza tabella Log */
 function getLogImport() {
 
     if (blockSelected != null) {
@@ -444,14 +480,12 @@ function getLogImport() {
         }
 
         if (obj && obj.call != '') {
-            
+       
             overlay.removeAttribute("hidden");
 
-
             _api("getList", obj.call, "LogAcsFileImportGet", obj.param, function (result) {
-                console.log("Risposta ricevuta:", result);
-
-                
+                // console.log("Risposta ricevuta:", result);
+               
                 for (let i = 0; i < result.length; i++) {
 
                     // Crea la riga (<tr>)
@@ -514,22 +548,24 @@ function getLogImport() {
 
                 syncTableColumnWidths()
                 adjustTableHeadAlignment()
-                 showGifAnimate() 
+                showGifAnimate() 
 
-                 overlay.setAttribute('hidden', true)
-
+                overlay.setAttribute('hidden', true)
             });
         }
     }
       
 }
 
+// Download file
 function getFile(id) {
-    console.log(id);
-
 
     _api("getObj", "LogAcsFileImport", "LogAcsFileImportDownloadFile", id, function (result) {
 
+        if (result == -1) {
+            console.error('Error on file')
+            return;
+        }
         const binaryString = atob(result.FileData); 
         const binaryData = new Uint8Array(binaryString.length);
         for (let i = 0; i < binaryString.length; i++) {
@@ -545,11 +581,14 @@ function getFile(id) {
  
 }
 
+
+/* VALORIZZA dettaglio riga */
+
 async function getDetailsImport(id) {
-   
+
     let overlay = document.getElementById('overlay-import');
     overlay.removeAttribute("hidden");
-    overlay.classList.toggle('active'); 
+    overlay.classList.toggle('active');
 
     await _api("getList", "LogAcsFileImport", "LogAcsFileImportDetailGet", id, function (result) {
 
@@ -557,8 +596,8 @@ async function getDetailsImport(id) {
         // Scrool in caso di successo ??
 
         setTimeout(() => {
-            const targetDiv = document.getElementById('ax'); // Seleziona il div con l'ID 'card-new'
-            /*
+            const targetDiv = document.getElementById('detail-card-log'); // Seleziona il div con l'ID 'card-new'
+             
             if (targetDiv) {
                 targetDiv.scrollIntoView({
                     behavior: 'smooth', // Scrolla in modo fluido
@@ -570,16 +609,17 @@ async function getDetailsImport(id) {
             } else {
                 console.error("Elemento con ID 'card-new' non trovato!");
             }
-            */
-            overlay.classList.toggle('active'); 
+            
+            overlay.classList.toggle('active');
 
             overlay.setAttribute('hidden', true)
 
-        },800);
+        }, 800);
 
     });
 }
 
+// Visualizza dettagli RIGA  cliccata
 function renderImportDetails(importData, listSelector) {
     try {
 
@@ -633,6 +673,7 @@ function renderImportDetails(importData, listSelector) {
     }
 }
 
+// Funzioni  grafiche per renderizzazione dettaglio log
 function adjustTableHeadAlignment() {
     const table = document.querySelector("#fix-tabel-import");
     const thead = table.querySelector("thead");
@@ -648,7 +689,6 @@ function adjustTableHeadAlignment() {
         thead.style.width = '100%'
     }
 }
-
 function syncTableColumnWidths() {
     // Seleziona le celle del thead
     const table = document.querySelector("#fix-tabel-import");
@@ -672,7 +712,9 @@ function syncTableColumnWidths() {
     });
 }
 
-// Mostra errori nella tabella
+
+
+// Mostra errori nella tabella dell'input file
 function renderErrors(errors) {
     $('#tblFileErrors').show().empty();
     let thead = $('<thead><tr><th>N. riga</th><th>Errore</th></tr></thead>');
@@ -685,46 +727,15 @@ function renderErrors(errors) {
         $('#tblFileErrors').append(row);
     });
 }
-
-//
-var searchBoolAcsAreaIsOutside = null;
-
-function OpenPromptDelete() {
-    console.log("§§MSG/TEXT_DEL");
-    debugger;
-    bootbox.confirm({
-        message: "§§MSG/TEXT_DEL",
-        buttons: {
-            confirm: {
-                label: "§§MSG/DELETE_LOG",
-                value: true,
-                className: 'btn-success'
-            },
-            cancel: {
-                label: "§§MSG/NULL_OPERATION",
-                value: false,
-                className: 'btn-danger'
-            }
-        },
-        callback: function (result) {
-            if (result) {
-                console.log(result)
-            }
-        }
-    });
-    
-    
-}
-
+ 
 // Quando selezioni il file
 function onFileSelect(evt) {
-    console.log("File selezionato");
     var file = evt.files[0];
     //if (!file) return;
     if (file.type != 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         && file.type != 'application/vnd.ms-excel'
-        && file.type != 'text/csv' ) {
-        importMsg("§§MSG/WRONG_FILE_TYPE",'');
+        && file.type != 'text/csv') {
+        importMsg("§§MSG/WRONG_FILE_TYPE", '');
         return;
     }
 
@@ -732,7 +743,7 @@ function onFileSelect(evt) {
     var reader = new FileReader();
     importMsg("§§LBL/UPLOADING", msgType.Message);
     $('#loading').show();
-        
+
     reader.onload = function (e) {
         lastSelectedFileData = Array.from(new Uint8Array(e.target.result));
         console.log("File letto:", lastSelectedFileData);
@@ -741,7 +752,7 @@ function onFileSelect(evt) {
     reader.readAsArrayBuffer(file);
 }
 
-// Eventi DOM
+// Eventi DOM FIle
 $(document).on("change", "#files", function (e) {
     console.log("CHANGE TRIGGERED");
     showImportDialog();
@@ -752,3 +763,34 @@ $(document).on("click", "#files", function () {
     this.value = null;
     console.log("CLICK SU FILE INPUT (RESET)");
 });
+
+// Funzione apertura form eliminazione
+function OpenPromptDelete() {
+    if (_selection.pointer == '0') {
+        console.log(_selection.import.del);
+        
+        bootbox.confirm({
+            message: "§§MSG/TEXT_DEL",
+            buttons: {
+                confirm: {
+                    label: "§§MSG/DELETE_LOG",
+                    value: true,
+                    className: 'btn-success'
+                },
+                cancel: {
+                    label: "§§MSG/NULL_OPERATION",
+                    value: false,
+                    className: 'btn-danger'
+                }
+            },
+            callback: function (result) {
+                if (result) {
+                    console.log(result)
+                    console.log(_selection);
+                }
+            }
+        });
+    }
+    
+}
+

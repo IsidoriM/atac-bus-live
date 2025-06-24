@@ -58,8 +58,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<tenant>(acs);
             string command = core.getUrl("Tenant/TenantUpd");
@@ -72,8 +71,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int tenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Tenant/TenantDel/{TenantID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{tenantID.ToString()}");
+            string command = core.getUrl($"Tenant/TenantDel/{TenantID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
     }

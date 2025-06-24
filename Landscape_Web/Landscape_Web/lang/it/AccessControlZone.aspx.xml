@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Unità Terr.</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -36,6 +36,18 @@
 		  <LangLabel>
 			  <Name>OBLIG</Name>
 			  <Text>*campo obbilgatorio</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>REGION</Name>
+			  <Text>Regione</Text>
+		  </LangLabel>
+		  <LangLabel>
+			<Name>PROVINCE</Name>
+			<Text>Provincia</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Sito</Text>
 		  </LangLabel>
       </Labels>
     </LangGroup>

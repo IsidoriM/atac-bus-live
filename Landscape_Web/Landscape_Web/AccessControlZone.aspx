@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Main.Master" AutoEventWireup="true" CodeBehind="AccessControlZone.aspx.cs" Inherits="Landscape.Web.AccessControlZone" %>
+
 <%@ Register Src="~/controls/NavMenu.ascx" TagPrefix="uc1" TagName="NavMenu" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="LeftPanel" runat="server">
@@ -20,37 +21,80 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none;" data-bind="visible: true">
+    <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
+            </td>
         </tr>
 
         <tr style="text-align: center">
-            <td style="vertical-align: top; height: 55%;">
+            <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-                <table id="tblData" class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
+
+                <table id="tblData" class="table-test table-tblData-table-test" style="display: inline-table;">
+                    <thead class="tabel-test-thead">
                         <tr>
-                            <th onclick="onSearchAcsGateGroupID()">§§TBL/ID&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsGateGroupID_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsGateGroupID');" src="img/closeRed.png"/>
+                            <th id="gateGroup-id" class="scrollable-col gateGroup-id" onclick="onSearchAcsGateGroupID(this,'§§TBL/ID')">
+                                <span class="rounded"></span>
+                                §§TBL/ID&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>                               
                             </th>
-                            <th onclick="onSearchAcsGateGroupName()">§§TBL/NAME&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsGateGroupName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsGateGroupName');" src="img/closeRed.png"/>
+                            <th id="gateGroup-name" class="scrollable-col gateGroup-name" onclick="onSearchAcsGateGroupName(this,'§§TBL/NAME')">
+                                <span class="rounded"></span>
+                                §§TBL/NAME&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>                                 
                             </th>
-                            <th onclick="onSearchAcsGateGroupLocationName()">§§TBL/LOCATION&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsGateGroupLocationName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsGateGroupLocationName');" src="img/closeRed.png"/>
+                            <th id="gateGroup-location" class="scrollable-col gateGroup-location" onclick="onSearchAcsGateGroupLocation(this,'§§TBL/LOCATION')">
+                                <span class="rounded"></span>
+                                §§TBL/LOCATION&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>                               
                             </th>
+                            <th id="gateGroup-tenant" class="scrollable-col gateGroup-tenant" onclick="onSearchAcsGateGroupTenant(this,'§§TBL/TENANT')">
+                                <span class="rounded"></span>
+                                §§TBL/TENANT&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>          
+                            </th>
+                            <th id="gateGroup-region" class="scrollable-col gateGroup-region" onclick="onSearchAcsGateGroupRegion(this,'§§TBL/REGION')">
+                                <span class="rounded"></span>
+                                §§TBL/REGION&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>          
+                            </th>
+                            <th id="gateGroup-province" class="scrollable-col gateGroup-province" onclick="onSearchAcsGateGroupProvince(this,'§§TBL/PROVINCE')">
+                                <span class="rounded"></span>
+                                §§TBL/PROVINCE&ensp;	
+                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>          
+                            </th>
+
                         </tr>
                     </thead>
-                    <tbody data-bind="foreach: page">
+                    <tbody data-bind="foreach: page" style="top: 3px; position: relative;">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td style="width: 6vw" data-bind="text: AcsGateGroupID"></td>
                             <td style="width: 12vw" data-bind="text: AcsGateGroupName"></td>
-                            <td data-bind="text: AcsGateGroupLocationName"></td>
+                            <td data-bind="text: LocationName"></td>
+                            <td style="width: 12vw" data-bind="text: TenantName"></td>
+                            <td style="width: 12vw" data-bind="text: RegionName"></td>
+                            <td style="width: 12vw" data-bind="text: ProvinceName"></td>
+
                         </tr>
                     </tbody>
                 </table>
@@ -62,7 +106,7 @@
                             </th>
                         </tr>
                     </thead>
-                </table>--%>
+                </table>-- %>
                   <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
                     <thead>
                         <tr>
@@ -72,14 +116,14 @@
                                              <div id="tdPaging" style="float:right">
                                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
                                             <!--/ko-->  
-                                        </div>--%>
+                                        </div>
                                   <div id="divTotale" style="visibility: collapse;display:flex; flex-direction:column;">
                                     <div style="position:relative">
                                         <div style="position: absolute;margin: 0;top: 50%;transform: translateY(-50%);">
                                             §§MSG/TOTAL_GRID&nbsp;:&nbsp;
                                             <div id="numRecTotale" style="display:inline; margin-bottom: 5px; margin-right: 5px; "></div>
                                         </div>
-                                        <div id="tdPaging"  style="float:right">
+                                          <div id="tdPaging" class="counter-table">
                                                <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
                                             <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
                                             <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
@@ -93,38 +137,79 @@
                             </th>
                         </tr>
                     </thead>
+                </table>--%>
+
+                <!-- CONTATORE -->
+                <table class="dataTable counter-table-block">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                                    <div style="position: relative">
+                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                            §§MSG/TOTAL_GRID&ensp;	
+                         <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
+                                        </div>
+
+                                        <div id="tdPaging" class="counter-table">
+                                               <!--  HIDDEN TMP    
+                        <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                        <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                        <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                                   -->
+                                           
+                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                            <!--/ko-->
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
                 </table>
             </td>
-            </tr>
-            <tr>
-            <td >
-                <table border="0" class="formTable table_orizontal">
+        </tr>
+        <tr>
+            <td>
+                <table border="0" class="formTable table_orizontal" style="border: 3px solid white; border-radius: 6px;">
                     <tr>
-                        <td class="formLabel cell_label" style="width:6vw;">§§TBL/TENANT</td>
+                        <td class="formLabel cell_label" style="width: 6vw;">§§TBL/TENANT *</td>
                         <td class="cell">
-                            <div style=" display: inline-flex; white-space:nowrap;" >
-                                <div class="formLabel " style="float: left;font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div>
+                            <div style="display: inline-flex; white-space: nowrap;">
+                                 <select id="lblTenantName" class="formInput form_acsPerson"  style="width: 260px;"
+                                     data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption , disable: selected() ? true:false"></select>
+                              <!-- 
+                                    <div class="formLabel " style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div>
+                                  -->
                             </div>
                         </td>
-                            <td class="formLabel cell_label">§§TBL/NAME</td>
+                        <td class="formLabel cell_label">§§TBL/NAME</td>
                         <td class="cell">
                             <input id="txtAcsGateGroupName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().AcsGateGroupName : ''" /></td>
-                 
-                   
-                    
-                
-                        <td class="formLabel cell_label">§§TBL/LOCATION*</td>
+
+
+                         <td class="formLabel cell_label">§§TBL/SITE *</td>
+                         <td class="cell">
+                             <select id="ddlAcsGateGroupSite" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredSites,  optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select>
+                             <%-- <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>  --%>
+    
+                         </td>
+
+                        <td class="formLabel cell_label" style="white-space: nowrap;">§§TBL/LOCATION *</td>
                         <td class="cell">
-                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width:90%" onchange="dataGetDevice(this)" data-bind="options: AcsGateGroupLocation, optionsText: 'LocationName', optionsValue: 'LocationID', value: selected() ? selected().AcsGateGroupLocationID : 0, optionsCaption: selCaption"></select>
-                            <%--<input type="button" class="formButton" style="width:10%" value=">>" />--%>
-                            <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>
+                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selected() ? selected().AcsGateGroupLocationID : 0, optionsCaption: selCaption"></select>
+                            <%-- <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>  --%>
+                           
                         </td>
                     </tr>
                     <tr>
-                        <td class="formLabel cell_label">§§TBL/GATE*</td>
-                        <td id="td_ddlDevice" colspan="3"  class="cell">
+                        <td class="formLabel cell_label">§§TBL/GATE *
+                              <i class="fa fa-info-circle" id="tooltip-message-gate"></i>
+                        </td>
+                        <td id="td_ddlDevice" colspan="5" class="cell" style="padding-right: 2.2vw;">
                             <%--<input id="ddlDevice" class="formInput" style="width:80%" />--%>
-<%--                            <select multiple="multiple" id="ddlDevice" class="formInput" style="width:80%"><option value="">§§MSG/SELECT_LOCATION</option></select>--%>
+                            <%--                            <select multiple="multiple" id="ddlDevice" class="formInput" style="width:80%"><option value="">§§MSG/SELECT_LOCATION</option></select>--%>
                             <%--<input type="button" class="formButton" id="btnAddDevice" value="+" onclick="btnAddDevice(this);" />--%>
                             <%--<select class="chosen" multiple="true" style="width:400px; display:none" id="ddlDevice">
 
@@ -132,13 +217,11 @@
                             
                         </td>
 
-                        
-                   
-                        <td class="formLabel cell_label">§§TBL/FREE_ACCESS</td>
-                        <td id="td_ddlAcsTime" class="cell">
-                        </td>
+
+
+                      
                     </tr>
-                  <%--  <tr>
+                    <%--  <tr>
                         <td colspan="2" style="text-align: center;">
                             <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                             &nbsp;
@@ -146,16 +229,16 @@
                         </td>
                     </tr>--%>
                 </table>
-             <p style="color:white">§§TBL/OBLIG</p>
+                <p style="color: white">§§TBL/OBLIG</p>
             </td>
         </tr>
-          <tr>
-                       <td class="orizontal_tdButton">
-                            <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
-                            <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-                            <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>
-                        </td>
-                    </tr>
+        <tr>
+            <td class="orizontal_tdButton" style="position: relative; top: -30px;">
+                <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
+                <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
+                <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style="visibility: hidden;" onclick="btnOnNew();" />
+            </td>
+        </tr>
         <%--<tr style="vertical-align: bottom; text-align: center">
             <td id="tdPaging">
                 <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->

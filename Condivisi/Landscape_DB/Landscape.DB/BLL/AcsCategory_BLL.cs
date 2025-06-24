@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.CategoryFilter;
 using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new AcsCategory_DAL();
         }
 
-        public List<AcsCategory> AcsCategoryGet(int UserID, int TenantID,int AcsCategoryID, string AcsCategoryName, DateTime? AcsCategoryDateStart, DateTime? AcsCategoryDateEnd,bool? AcsCategoryFreeAccess, int PageNumber, int PageSize)
+        public List<AcsCategory> AcsCategoryGet(int UserID, int AcsCategoryID, string AcsCategoryName, DateTime? AcsCategoryDateStart, DateTime? AcsCategoryDateEnd,bool? AcsCategoryFreeAccess, int PageNumber, int PageSize)
         {
             AcsCategory _Item = default(AcsCategory);
             List<AcsCategory> Lista = new List<AcsCategory>();
@@ -31,7 +32,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsCategoryGet(UserID, TenantID, AcsCategoryID, AcsCategoryName, AcsCategoryDateStart, AcsCategoryDateEnd, AcsCategoryFreeAccess, PageNumber, PageSize);
+                oReader = ItemDAL.AcsCategoryGet(UserID, AcsCategoryID, AcsCategoryName, AcsCategoryDateStart, AcsCategoryDateEnd, AcsCategoryFreeAccess, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsCategory();
@@ -47,14 +48,58 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsCategoryUpd(int UserID, int TenantID, AcsCategory Item)
+        public int AcsCategoryUpd(int UserID, AcsCategory Item)
         {
-            return ItemDAL.AcsCategoryUpd(UserID, TenantID, Item);
+            return ItemDAL.AcsCategoryUpd(UserID, Item);
         }
 
-        public int AcsCategoryDel(int AcsCategoryID)
+        public List<AcsCategoryFilterResultDTO> AcsCategoryFilterGet(int userId, AcsCategoryFilter filter, out int totalPages, out int totalCount)
         {
-            return ItemDAL.AcsCategoryDel(AcsCategoryID);
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsCategoryFilterResultDTO> result = new List<AcsCategoryFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsCategoryFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        AcsCategoryFilterResultDTO dto = new AcsCategoryFilterResultDTO
+                        {
+                            AcsCategoryID = Util.NullNumberToZero(reader["AcsCategoryID"]),
+                            AcsCategoryName = Util.NullStringToEmpty(reader["AcsCategoryName"]),
+                            AcsCategoryDateStart = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateStart")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateStart")).ToString("dd/MM/yyyy HH:mm"),
+                            AcsCategoryDateEnd = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateEnd")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateEnd")).ToString("dd/MM/yyyy HH:mm"),
+                            AcsCategoryFreeAccess = Util.NullBooleanToFalse(reader["AcsCategoryFreeAccess"]),
+                            AcsCategoryColor = Util.NullStringToEmpty(reader["AcsCategoryColor"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]),
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0)
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero delle AcsCategory.", ex);
+            }
+
+            return result;
+        }
+
+        public int AcsCategoryDel(int UserID, int AcsCategoryID)
+        {
+            return ItemDAL.AcsCategoryDel(UserID, AcsCategoryID);
         }
 
         AcsCategory PopulateFromReader(SqlDataReader dr)

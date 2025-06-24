@@ -21,8 +21,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("StatusAlertGet/{SiteID}")]
         public HttpResponseMessage StatusAlertGetAsync(int SiteID)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"StatusAlert/StatusAlertGet/{SiteID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"StatusAlert/StatusAlertGet/{SiteID.ToString()}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
     }

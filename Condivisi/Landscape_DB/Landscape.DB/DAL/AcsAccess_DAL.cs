@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Collections.Generic;
 
 using Landscape.DB.DML;
+using System.Linq;
 
 namespace Landscape.DB.DAL
 {
@@ -54,11 +55,15 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = Param.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = Param.PageSize;
 
-                foreach (int t in Param.Tenants)
-                {
-                    row = table.NewRow();
-                    row["Value"] = t;
-                    table.Rows.Add(row);
+
+                if(Param.Tenants?.Count() > 0 )
+                { 
+                    foreach (int t in Param.Tenants)
+                    {
+                        row = table.NewRow();
+                        row["Value"] = t;
+                        table.Rows.Add(row);
+                    }
                 }
 
                 var parameter = oComm.CreateParameter();

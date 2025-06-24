@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.DB.BLL
 {
@@ -73,7 +74,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<LocationInfo> LocationInfoGet(int TenantID, int LocationID, bool GetThumbs)
+        public List<LocationInfo> LocationInfoGet(int UserID, int TenantID, int LocationID, bool GetThumbs)
         {
             LocationInfo _Item = default(LocationInfo);
             List<LocationInfo> Lista = new List<LocationInfo>();
@@ -81,7 +82,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationInfoGet(TenantID, LocationID, GetThumbs);
+                oReader = ItemDAL.LocationInfoGet(UserID, TenantID, LocationID, GetThumbs);
                 while (oReader.Read())
                 {
                     _Item = new LocationInfo();
@@ -97,7 +98,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<Location> LocationPlanThumbGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        public List<Location> LocationPlanThumbGet(int UserID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
             Location _Item = default(Location);
             List<Location> Lista = new List<Location>();
@@ -105,7 +106,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationPlanThumbGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID);
+                oReader = ItemDAL.LocationPlanThumbGet(UserID, LocationID, ParentLocationID, SiteID, PlanID);
                 while (oReader.Read())
                 {
                     _Item = new Location();
@@ -121,7 +122,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<Location> LocationPlanImageGet(int UserID, int TenantID, int LocationID, int SiteID, int PlanID)
+        public List<Location> LocationPlanImageGet(int UserID, int LocationID, int SiteID, int PlanID)
         {
             Location _Item = default(Location);
             List<Location> Lista = new List<Location>();
@@ -129,7 +130,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationPlanImageGet(UserID, TenantID, LocationID, SiteID, PlanID);
+                oReader = ItemDAL.LocationPlanImageGet(UserID, LocationID, SiteID, PlanID);
                 while (oReader.Read())
                 {
                     _Item = new Location();
@@ -169,14 +170,74 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int LocationUpd(Location Item)
+        public int LocationUpd(int UserID, Location Item)
         {
-            return ItemDAL.LocationUpd(Item);
+            return ItemDAL.LocationUpd(UserID, Item);
         }
 
-        public int LocationDel(int LocationID)
+        public List<LocationFilterResultDTO> LocationFilterGet(int userId, LocationFilter filter, out int totalPages, out int totalCount)
         {
-            return ItemDAL.LocationDel(LocationID);
+            totalPages = 0;
+            totalCount = 0;
+
+            List<LocationFilterResultDTO> result = new List<LocationFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.LocationFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        LocationFilterResultDTO dto = new LocationFilterResultDTO
+                        {
+                            LocationID = Util.NullNumberToZero(reader["LocationID"]),
+                            LocationName = Util.NullStringToEmpty(reader["LocationName"]),
+                            LocationDescr = Util.NullStringToEmpty(reader["LocationDescr"]),
+                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]),
+
+                            LocationPlanID = Util.NullNumberToZero(reader["LocationPlanID"]),
+                            ParentLocationID = Util.NullNumberToZero(reader["ParentLocationID"]),
+
+                            SiteID = Util.NullNumberToZero(reader["SiteID"]), 
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+                            SiteDescr = Util.NullStringToEmpty(reader["SiteDescr"]),
+                            SiteCityID = Util.NullNumberToZero(reader["SiteCityID"]), 
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+                            EnelSaitID = Util.NullStringToEmpty(reader["EnelSaitID"]),
+                            EnelSourceID = Util.NullStringToEmpty(reader["EnelSourceID"]),
+
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]), 
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),     
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]),
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0) 
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero delle Location.", ex);
+            }
+
+            return result;
+        }
+
+        public int LocationDel(int UserID, int LocationID)
+        {
+            return ItemDAL.LocationDel(UserID, LocationID);
         }
 
         Location PopulateFromReader(SqlDataReader dr)

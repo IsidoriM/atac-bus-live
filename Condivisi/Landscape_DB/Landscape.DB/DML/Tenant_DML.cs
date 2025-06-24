@@ -9,7 +9,10 @@ namespace Landscape.DB.DML
         int?     _TenantID;
         string  _TenantName;
         string  _TenantDescr;
+        string _TenantCodTerr;
         int[]   _SiteRegions;
+        int _TotalPages;
+        int _TotalCount;
         #endregion
 
         #region properties
@@ -28,10 +31,26 @@ namespace Landscape.DB.DML
             get { return _TenantDescr; }
             set { _TenantDescr = value; }
         }
-       public int[] SiteRegions
+        public string TenantCodTerr
+        {
+            get { return _TenantCodTerr; }
+            set { _TenantCodTerr = value; }
+        }
+       
+        public int[] SiteRegions
         {
             get { return _SiteRegions; }
             set { _SiteRegions = value; }
+        }
+        public int TotalPages
+        {
+            get { return _TotalPages; }
+            set { _TotalPages = value; }
+        }
+        public int TotalCount
+        {
+            get { return _TotalCount; }
+            set { _TotalCount = value; }
         }
         #endregion
     }

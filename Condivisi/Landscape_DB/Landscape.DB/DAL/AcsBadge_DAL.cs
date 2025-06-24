@@ -1,4 +1,6 @@
 ﻿using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
+using Landscape.DB.Utility;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -41,7 +43,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader AcsBadgeGet(int UserID, int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName,int AcsBadgeClassificationID, int PageNumber, int PageSize)
+        public SqlDataReader AcsBadgeGet(int UserID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName,int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -52,7 +54,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AcsBadgeGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = AcsBadgeID;
                 oComm.Parameters.Add("@AcsBadgeCode", SqlDbType.VarChar).Value = AcsBadgeCode;
                 oComm.Parameters.Add("@AcsBadgeCode2", SqlDbType.VarChar).Value = AcsBadgeCode2;
@@ -129,7 +130,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeUpd(int TenantID, AcsBadge Item)
+        public int AcsBadgeUpd(int UserID, AcsBadge Item)
         {
             SqlCommand oComm = null;
 
@@ -141,7 +142,8 @@ namespace Landscape.DB.DAL
             if (Item.AcsBadgeID > 0)
                 oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = Item.AcsBadgeID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+            oComm.Parameters.Add("@AcsBadgeTenantID", SqlDbType.Int).Value = Item.AcsBadgeTenantID;
             oComm.Parameters.Add("@AcsBadgeCode", SqlDbType.VarChar).Value = Item.AcsBadgeCode;
             oComm.Parameters.Add("@AcsBadgeCode2", SqlDbType.VarChar).Value = Item.AcsBadgeCode2;
             oComm.Parameters.Add("@AcsBadgeSN", SqlDbType.VarChar).Value = Item.AcsBadgeSN;
@@ -165,7 +167,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeDel(int TenantID, int AcsBadgeID)
+        public int AcsBadgeDel(int UserID, int AcsBadgeID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
@@ -173,7 +175,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsBadgeDel";
             oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = AcsBadgeID;
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
@@ -191,6 +193,65 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        public SqlDataReader AcsBadgeFilterGet(int userId, AcsBadgeFilter filter)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AcsBadgeFilterGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = filter.AcsBadgeID;
+                oComm.Parameters.Add("@AcsBadgeCode", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AcsBadgeCode) ? (object)filter.AcsBadgeCode : DBNull.Value;
+                oComm.Parameters.Add("@AcsBadgeSN", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AcsBadgeSN) ? (object)filter.AcsBadgeSN : DBNull.Value;
+                oComm.Parameters.Add("@AcsBadgeAssigned", SqlDbType.Bit).Value = filter.AcsBadgeAssigned != null ? (object)filter.AcsBadgeAssigned : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBadgeActive", SqlDbType.Bit).Value = filter.AcsUserBadgeActive != null ? (object)filter.AcsUserBadgeActive : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBadgeDateStart", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBadgeDateStart)
+                       ? (object)(Util.StringToDate(filter.AcsUserBadgeDateStart) ?? (object)DBNull.Value) : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBadgeDateEnd", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBadgeDateEnd)
+                        ? (object)(Util.StringToDate(filter.AcsUserBadgeDateEnd) ?? (object)DBNull.Value) : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBadgeRevalHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalHours.HasValue ? (object)filter.AcsUserBadgeRevalHours.Value : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBadgeRevalStartHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalStartHours.HasValue ? (object)filter.AcsUserBadgeRevalStartHours.Value : DBNull.Value;
+                oComm.Parameters.Add("@AcsUserBadgeRevalEndHours", SqlDbType.Int).Value = filter.AcsUserBadgeRevalEndHours.HasValue ? (object)filter.AcsUserBadgeRevalEndHours.Value : DBNull.Value;
+
+
+                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
+                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
+
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsBadgeCode";
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+
+                DataTable tvp = new DataTable();
+                tvp.Columns.Add("Value", typeof(int));
+                if (filter.TenantIDs != null)
+                {
+                    foreach (int id in filter.TenantIDs)
+                    {
+                        tvp.Rows.Add(id);
+                    }
+                }
+                SqlParameter tvpParam = oComm.Parameters.Add("@BadgeTenantIDs", SqlDbType.Structured);
+                tvpParam.TypeName = "dbo.Table_INT";
+                tvpParam.Value = tvp;
+
+                oReader = oComm.ExecuteReader();
+
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
     }
 
 }

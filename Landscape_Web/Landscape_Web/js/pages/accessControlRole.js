@@ -7,6 +7,51 @@ var searchTextAcsRoleID = 0;
 var searchTextAcsRoleName = null
 var searchTextAcsRoleDescription = null;
 
+var stickyTable = null;
+const nameUniqueTable = 'AccessControlRole1';
+
+
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "§§TBL/ID",
+        order: "AcsRoleID",
+        get filter_value() { return searchTextAcsRoleID; },
+        set filter_value(value) { return searchTextAcsRoleID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "name",
+        label: "§§TBL/NAME",
+        order: "AcsRoleName",
+        get filter_value() { return searchTextAcsRoleName; },
+        set filter_value(value) { return searchTextAcsRoleName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Nome: ${value}`)
+    },
+    {
+        field: "desc",
+        label: "§§TBL/DESC",
+        order: "AcsRoleDesc",
+        get filter_value() { return searchTextAcsRoleDescription; },
+        set filter_value(value) { return searchTextAcsRoleDescription = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Description: ${value}`)
+    }
+];
+
+
+
 
 //RDD search
 var searchFilterDeafult = {
@@ -140,48 +185,174 @@ function btnOnDelete() {
     });
 }
 
-function onSearchAcsRoleID() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsRoleID == 0 ? "" : searchTextAcsRoleID,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsRoleID_Reset").css("display", "inline") : $("#searchTextAcsRoleID_Reset").css("display", "none");
-            searchTextAcsRoleID = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter ID  => number
+function onSearchAcsRoleID(th, name_column) {
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextAcsRoleID_Input"
+                    value="${searchTextAcsRoleID && searchTextAcsRoleID !== 0 ? searchTextAcsRoleID : ''}" 
+                    class="form-control" min='1'/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextAcsRoleID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsRoleID_Input");
     });
+
+     
 }
 
-function onSearchAcsRoleName() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsRoleName,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsRoleName_Reset").css("display", "inline") : $("#searchTextAcsRoleName_Reset").css("display", "none");
-            searchTextAcsRoleName = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter Name  => string
+function onSearchAcsRoleName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsRoleName_Input" value="${searchTextAcsRoleName || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsRoleName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsRoleName_Input");
     });
+ 
 }
 
-function onSearchAcsRoleDescription() {
-    bootbox.prompt({
-        title: msgItemFind,
-        value: searchTextAcsRoleDescription,
-        callback: function (result) {
-            result != null ? $("#searchTextAcsRoleDescription_Reset").css("display", "inline") : $("#searchTextAcsRoleDescription_Reset").css("display", "none");
-            searchTextAcsRoleDescription = result;
-            pagingPageNumber = 0;
-            getNextPage();
+// filter Desc  => string
+function onSearchAcsRoleDescription(th, name_column) {
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsRoleDescription_Input" value="${searchTextAcsRoleDescription || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleDescription = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsRoleDescription_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsRoleDescription = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsRoleDescription_Input");
     });
+
+    
 }
 
+// Clear All filter
+function clearAllFilter() {
+
+    stickyTable.resetAllFilter(filterConfig, 'role')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+ 
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
 
 
+    element.focus();
 
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
 
 function getItem(result) {
 
@@ -213,8 +384,17 @@ function getItem(result) {
 
 
 function btnOnConfirm() {
+    var msg = "", item;
 
-    updateItem();
+    if ($("#txtAcsRoleName")[0].value == "") {
+        msg = "§§MSG/INSERT_ROLENAME";
+        item = $("#txtAcsRoleName")[0];
+    }
+
+    if (msg != "")
+        bootbox.alert(msg, function (result) { setTimeout(function () { item.focus(); }, 100); });
+    else
+        updateItem();
 }
 
 function getNextPage() {
@@ -238,6 +418,7 @@ $(document).ready(function () {
     $(document).ready(function () {
 
         buildVmEval = "";
+        stickyTable = new StickyTable('tblData', nameUniqueTable)
 
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");

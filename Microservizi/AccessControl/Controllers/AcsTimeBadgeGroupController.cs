@@ -55,7 +55,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsTimeBadgeGroup_BLL AcsTimeBadgeGroup_bll = new AcsTimeBadgeGroup_BLL();
-                result = AcsTimeBadgeGroup_bll.AcsTimeBadgeGroupUpd(Item.TenantID, Item.item);
+                result = AcsTimeBadgeGroup_bll.AcsTimeBadgeGroupUpd(Item.UserID, Item.item);
                 AcsTimeBadgeGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

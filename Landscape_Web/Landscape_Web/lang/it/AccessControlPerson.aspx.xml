@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Unità Terr.</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>LASTNAME</Name>
@@ -167,7 +167,7 @@
         </LangLabel>
         <LangLabel>
           <Name>USERCODE</Name>
-          <Text>Tipo Documento</Text>
+          <Text>Matricola</Text>
         </LangLabel>
         <LangLabel>
           <Name>SELECT_BADGE</Name>
@@ -196,6 +196,34 @@
 		  <LangLabel>
 			  <Name>END_DATE</Name>
 			  <Text>Data fine</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Tipo</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Luogo di nascita</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Genere</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Matricola</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Codice territoriale</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Unità operativa</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*campo obbilgatorio</Text>
 		  </LangLabel>
       </Labels>
     </LangGroup>

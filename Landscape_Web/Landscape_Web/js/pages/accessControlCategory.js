@@ -1,13 +1,24 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 14;
+var pageSize = 8;
 var imgOk = false;
 var searchTextAcsCategoryID = 0;
-var searchTextAcsCategoryName = null;
-var searchTextAcsCategoryDateStart = null;
-var searchTextAcsCategoryDateEnd = null;
-var searchBoolAcsCategoryFreeAccess = null;
+
+var tenants = null;
+var searchTextAcsCategoryName, searchTextCategoryTenant,
+    searchTextAcsCategoryDateStart, searchTextAcsCategoryDateEnd,
+    searchBoolAcsCategoryFreeAccess = null;
+
+
+var stickyTable = null;
+var loadPresetScheduled = false;
+var presetFilter = null;
+
+const nameFilterDB = 'TableColumns_AcsCategory';
+const nameUniqueTable = 'AccessControlCategory1';
+
+
 var allAcsTime = [];
 var acsTimeGateGroup = [];
 var acsGateGroupIDs = [];
@@ -24,8 +35,88 @@ var searchFilterDeafult = {
     "searchTextAcsCategoryDateEnd": null,
     "searchBoolAcsCategoryFreeAccess": null
 
-
 };
+
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "§§TBL/ID",
+        order: "AcsCategoryID",
+        get filter_value() { return searchTextAcsCategoryID; },
+        set filter_value(value) { return searchTextAcsCategoryID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "name",
+        label: "§§TBL/NAME",
+        order: "AcsCategoryName",
+        get filter_value() { return searchTextAcsCategoryName; },
+        set filter_value(value) { return searchTextAcsCategoryName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Name: ${value}`)
+    },
+
+    {
+        field: "tenant",
+        label: "§§TBL/TENANT",
+        order: "TenantName",
+        get filter_value() { return searchTextCategoryTenant; },
+        set filter_value(value) { return searchTextCategoryTenant = value; },
+
+        type: "checkbox",
+
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
+    },
+
+    {
+        field: "access",
+        label: "§§TBL/FREE_ACCESS",
+        order: "AcsCategoryFreeAccess",
+        get filter_value() { return searchBoolAcsCategoryFreeAccess; },
+        set filter_value(value) { return searchBoolAcsCategoryFreeAccess = value; },
+        type: "boolean",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Free Access: ${value}`)
+    },
+    {
+        field: "startDate",
+        label: "§§TBL/DATE_START",
+        order: "AcsCategoryDateStart",
+        get filter_value() { return searchTextAcsCategoryDateStart; },
+        set filter_value(value) { return searchTextAcsCategoryDateStart = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro StartDate: ${value}`)
+    },
+    {
+        field: "endDate",
+        label: "§§TBL/DATE_END",
+        order: "AcsCategoryDateEnd",
+        get filter_value() { return searchTextAcsCategoryDateEnd; },
+        set filter_value(value) { return searchTextAcsCategoryDateEnd = value; },
+
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro EndDate: ${value}`)
+    },
+];
+
+
+
 function searchFilterDeafultReset(elem, param) {
     eval(param + "=" + searchFilterDeafult[param]);
     $(elem).css("display", "none");
@@ -97,6 +188,7 @@ function setDefaultFocus() {
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
+    pagingViewModel.selectedAcsTenantID(undefined);
 
     $("#txtAcsCategoryName")[0].value = "";
     $("#txtAcsCategoryDateStart_Date")[0].value = "";
@@ -118,13 +210,15 @@ function btnOnNew() {
 }
 
 function updateItem() {
+    debugger
     _api("GetIntObj", "AcsCategory", "AcsCategoryUpd", {
         AcsCategoryID: selectedID(),
         AcsCategoryName: $("#txtAcsCategoryName")[0].value,
         AcsCategoryDateStart: $("#txtAcsCategoryDateStart_Date")[0].value + " " + $("#txtAcsCategoryDateStart_Time")[0].value,
         AcsCategoryDateEnd: $("#txtAcsCategoryDateEnd_Date")[0].value + " " + $("#txtAcsCategoryDateEnd_Time")[0].value,
         AcsCategoryColor: $("#txtAcsCategoryColor")[0].value,
-        AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0
+        AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0,
+        TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
 function updateItemAcsGroup(categoryID) {
@@ -222,9 +316,15 @@ function onSelectionChanged() {
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
 
+        if (pagingViewModel.selected().TenantID == 0)
+            pagingViewModel.selectedAcsTenantID(undefined);
+        else
+            pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().TenantID);
+
         dataGetAcsTime();
+
         var cat = _.findWhere(items, { AcsCategoryID: selectedID() });
-        if (cat.AcsCategoryDateStart != null) {
+        if (cat.AcsCategoryDateStart != null && cat.AcsCategoryDateStart !='' ) {
             var ds = cat.AcsCategoryDateStart.split(" ");
             $("#txtAcsCategoryDateStart_Date")[0].value = ds[0];
             $("#txtAcsCategoryDateStart_Time")[0].value = ds[1];
@@ -232,7 +332,7 @@ function onSelectionChanged() {
             $("#txtAcsCategoryDateStart_Date")[0].value = "";
             $("#txtAcsCategoryDateStart_Time")[0].value = "";
         }
-        if (cat.AcsCategoryDateEnd != null) {
+        if (cat.AcsCategoryDateEnd != null && cat.AcsCategoryDateEnd != '') {
             var de = cat.AcsCategoryDateEnd.split(" ");
             $("#txtAcsCategoryDateEnd_Date")[0].value = de[0];
             $("#txtAcsCategoryDateEnd_Time")[0].value = de[1];
@@ -240,6 +340,7 @@ function onSelectionChanged() {
             $("#txtAcsCategoryDateEnd_Date")[0].value = "";
             $("#txtAcsCategoryDateEnd_Time")[0].value = "";
         }
+
 
         $("#chkFreeAccess").prop("checked", cat.AcsCategoryFreeAccess);
 
@@ -262,7 +363,11 @@ function btnOnConfirm() {
     var dtE_D = $("#txtAcsCategoryDateEnd_Date")[0].value;
     var dtE_T = $("#txtAcsCategoryDateEnd_Time")[0].value;
 
-    if (dtS_N == "") {
+    if ($("#lblTenantName")[0].value == "") {
+        msg = "§§MSG/SELECT_TENANT";
+        item = $("#lblTenantName")[0];
+    } 
+    else if (dtS_N == "") {
         msg = "§§MSG/ENTER_NAME";
         item = $("#txtAcsCategoryName")[0];
     }
@@ -498,9 +603,407 @@ function onSearchAcsCategoryDateEnd() {
 
 }
 
+
+// filter ID  => number
+function onSearchAcsCategoryID(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextAcsCategoryID_Input"
+                    value="${searchTextAcsCategoryID && searchTextAcsCategoryID !== 0 ? searchTextAcsCategoryID : ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCategoryID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextAcsCategoryID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCategoryID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsCategoryID_Input");
+        //$("#searchTextAcsCategoryID_Input").focus();
+    });
+}
+
+// filter Name   => string
+function onSearchAcsCategoryName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsCategoryName_Input" value="${searchTextAcsCategoryName || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCategoryName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsCategoryName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextAcsCategoryName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextAcsCategoryName_Input");
+    });
+}
+
+
+// filter Unità terr / Tenant  => checkBox
+function onSearchAcsCategoryTenant(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelect(tenants).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextCategoryTenant && searchTextCategoryTenant.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextCategoryTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextCategoryTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+        }
+    });
+}
+
+
+// filter Badge Active  => boolean
+function onSearchAcsCategoryFreeAccess(th, name_column) {
+
+    let class_danger = "btn btn-danger";
+    let class_success = "btn btn-success";
+    if (searchBoolAcsCategoryFreeAccess != null) {
+        if (searchBoolAcsCategoryFreeAccess === true) {
+            class_success += " active";
+        } else if (searchBoolAcsCategoryFreeAccess === false) {
+            class_danger += " active";
+        }
+    }
+
+
+
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox" style="text-align: center;">
+                <p style="font-weight: bold;">Ingresso Libero</p>
+                <div class="bootbox-boolean-sticky">
+                    <button id="btnActiveFalse" class="${class_danger}">
+                        <img src="img/dashboard/access_ko.png" style="width: 30px;">
+                    </button>
+                    <button id="btnActiveTrue" class="${class_success}">
+                        <img src="img/dashboard/access_ok.png" style="width: 30px;">
+                    </button>
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    debugger;
+                    searchBoolAcsCategoryFreeAccess = null;
+                    stickyTable.managerValueFilter(null, th,'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    stickyTable.managerValueFilter(searchBoolAcsCategoryFreeAccess, th, 'boolean');
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+
+
+        document.getElementById("btnActiveFalse").addEventListener("click", function () {
+            searchBoolAcsCategoryFreeAccess = false;
+            this.classList.add("active");
+            document.getElementById("btnActiveTrue").classList.remove("active");
+        });
+
+        document.getElementById("btnActiveTrue").addEventListener("click", function () {
+            searchBoolAcsCategoryFreeAccess = true;
+            this.classList.add("active");
+            document.getElementById("btnActiveFalse").classList.remove("active");
+        });
+    });
+}
+
+// filter START Rapp   => date   searchTextAcsCategoryDateStart, searchTextAcsCategoryDateEnd,
+function onSearchAcsCategoryDateStart(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsCategoryDateStart_Input"
+                    value="${searchTextAcsCategoryDateStart || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTextAcsCategoryDateStart = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsCategoryDateStart_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTextAcsCategoryDateStart = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTextAcsCategoryDateStart_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTextAcsCategoryDateStart_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        attachFocusAndEnter("searchTextAcsCategoryDateStart_Input");
+    });
+}
+
+// filter END Rapp   => date  
+function onSearchAcsCategoryDateEnd(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextAcsCategoryDateEnd_Input"
+                    value="${searchTextAcsCategoryDateEnd || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTextAcsCategoryDateEnd = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextAcsCategoryDateEnd_Input").value || null;
+                    stickyTable.managerValueFilter(selectedValue, th, "date");
+                    searchTextAcsCategoryDateEnd = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTextAcsCategoryDateEnd_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTextAcsCategoryDateEnd_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchTextAcsCategoryDateEnd_Input");
+
+    });
+}
+
+
+
+/*  Funzioni per attachFocus */
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    // Imposta il focus sull'elemento
+    element.focus();
+
+    // Aggiunge un listener per il keydown
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
+
+
+
+// Api lookup Tenant 
+function dataGetAcsCategoryTenant() {
+    tenants = _vars.Tenants;
+}
+ 
+
+/*  Funzioni che mappano le liste per select e checbox */
+function reduceSelect(type) {
+    return tenants.map(tenant => ({
+        text: tenant.TenantName,
+        value: tenant.TenantID
+    }));
+}
+
+
+// Clear All filter
+function clearAllFilter() {
+
+    stickyTable.resetAllFilter(filterConfig, 'category')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
 function getItem(result) {
 
-    if (result.length == 0) {
+    debugger;
+    if (result.List.length == 0) {
         if (searchTextAcsCategoryID != null || searchTextAcsCategoryName != null)
             $.alert(msgItemNotFound, { type: 'info' });
         else {
@@ -515,30 +1018,60 @@ function getItem(result) {
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
 
-        $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
+
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+
+        $("#numRecTotale").text("/" + result._TotalCount);
+        //$("#numRecTotale").text(result.length + "/" + result[0]._TotalCount);
     }
 
-    items = result;
+    items = result.List;
 
-    if (typeof result[0] == "undefined")
+    $.each(items, function (index, value) {
+        value['AcsCategoryFreeAccessImg'] = formatBooleanImgSrc(value.AcsCategoryFreeAccess);      
+    });
+
+
+    if (typeof result.List == "undefined")
         updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
     else {
-        if (pagingPageNumber > result[0].TotalPages)
+        if (pagingPageNumber > result._TotalCount)
             pagingPageNumber--;
 
-        updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
+        updatePaging(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval);
         $("[name='layout_paging']").addClass("orizontal");
     }
 }
 
 function getNextPage() {
     pagingPageNumber++;
-    _api("GetList", "AcsCategory", "AcsCategoryGet", searchTextAcsCategoryID + "/" + searchTextAcsCategoryName + "/" + searchTextAcsCategoryDateStart + "/" + searchTextAcsCategoryDateEnd + "/" + searchBoolAcsCategoryFreeAccess + "/"  + pagingPageNumber + "/" + pagingPageSize, getItem);
+    // AcsCategoryFilterGet
+
+    var obj = mappingCategoryForSearch()
+    _api("GetObjObj", "AcsCategory", "AcsCategoryFilterGet", obj, getItem);
+
+   // _api("GetList", "AcsCategory", "AcsCategoryGet", searchTextAcsCategoryID + "/" + searchTextAcsCategoryName + "/" + searchTextAcsCategoryDateStart + "/" + searchTextAcsCategoryDateEnd + "/" + searchBoolAcsCategoryFreeAccess + "/"  + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getPrevPage() {
     pagingPageNumber--;
-    _api("GetList", "AcsCategory", "AcsCategoryGet", searchTextAcsCategoryID + "/" + searchTextAcsCategoryName + "/" + searchTextAcsCategoryDateStart + "/" + searchTextAcsCategoryDateEnd + "/" + searchBoolAcsCategoryFreeAccess + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+    var obj = mappingCategoryForSearch()
+    _api("GetObjObj", "AcsCategory", "AcsCategoryFilterGet", obj, getItem);
 }
 
 function getDataGetAcsAuthCategoryGroup(result) {
@@ -741,14 +1274,94 @@ $(document).ready(function () {
     });
 
     dataGetAcsTime();
+    dataGetAcsCategoryTenant();
+
+    stickyTable = new StickyTable('tblData', nameUniqueTable)
 
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
 
-        //buildVmEval = "self.AcsGateGroupLocation = ko.observableArray(" + JSON.stringify(AcsGateGroupLocation) + ");";
+        buildVmEval ="self.selectedAcsTenantID = ko.observable(); ";
 
         pagingPageSize = pageSize;
         getNextPage();
         setDefaultFocus();
     });
 });
+
+
+// MAPPATURA PER filtro query
+function mappingCategoryForSearch() {
+
+ 
+
+    // Array - Checkbox
+    var searchTenant = searchTextCategoryTenant ? tenants
+        .filter(element => searchTextCategoryTenant.includes(element.TenantID))
+        .map(element => element.TenantID) : null;
+    var searchTenantIds = [];
+    if (searchTenant) {
+        searchTenantIds = searchTenant;
+    }
+
+
+    let prop_order = order_prop = null;
+
+    if (stickyTable.orderTableX != null) {
+        prop_order = stickyTable.orderTableX.split('-');
+        order_prop = filterConfig.filter(x => x.field == prop_order[1]);
+    }
+ 
+
+    var item = {
+        AcsCategoryID: mapIdObj(searchTextAcsCategoryID),
+        AcsCategoryName: searchTextAcsCategoryName,
+        TenantIDs: searchTenantIds,
+        AcsCategoryDateStart: searchTextAcsCategoryDateStart,
+        AcsCategoryDateEnd: searchTextAcsCategoryDateEnd,
+        AcsCategoryFreeAccess: searchBoolAcsCategoryFreeAccess,
+ 
+        OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
+        OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
+        PageNumber: pagingPageNumber, //ok
+        PageSize: pagingPageSize  //ok
+
+    }
+    return item;
+}
+
+function mapIdObj(obj) {
+    return obj != 0 ? obj : null;
+}
+
+
+/*  RICARICA LA PAGINA CON L'INPUT NUMBER  numRecTotale */  // tab contatore
+function newGet(e) {
+    let value = parseInt(e.target.value);
+
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+       // $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
+    }
+    e.target.blur();
+    e.target.focus();
+    pagingPageNumber = 0;
+    pagingPageSize = value;
+    getNextPage();
+}
+function formatBooleanImgSrc(value) {
+    return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+}
+
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+
+    stickyTable.toggleDescAsc(event);
+
+    var obj = mappingCategoryForSearch()
+    _api("GetObjObj", "AcsCategory", "AcsCategoryFilterGet", obj, getItem);
+
+}

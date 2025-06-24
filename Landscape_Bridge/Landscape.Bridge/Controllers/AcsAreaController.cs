@@ -19,15 +19,15 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsArea")]
     public class AcsAreaController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("AcsAreaGet/{AcsAreaID}/{AcsAreaName}/{AcsLocationID}/{AcsAreaIsOutside}/{PageNumber}/{PageSize}")]
-        public HttpResponseMessage AcsAreaGet(int AcsAreaID, string AcsAreaName, int AcsLocationID, bool? AcsAreaIsOutside, int PageNumber, int PageSize)
-        {
-            string AreaIsOutside = (AcsAreaIsOutside == null) ? "null" : AcsAreaIsOutside.ToString().ToUpper();
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsArea/AcsAreaGet/{AcsAreaID.ToString()}/{AcsAreaName}/{AcsLocationID.ToString()}/{AreaIsOutside}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpGet, Route("AcsAreaGet/{AcsAreaID}/{AcsAreaName}/{AcsLocationID}/{AcsAreaIsOutside}/{PageNumber}/{PageSize}")]
+        //public HttpResponseMessage AcsAreaGet(int AcsAreaID, string AcsAreaName, int AcsLocationID, bool? AcsAreaIsOutside, int PageNumber, int PageSize)
+        //{
+        //    string AreaIsOutside = (AcsAreaIsOutside == null) ? "null" : AcsAreaIsOutside.ToString().ToUpper();
+        //    int TenantID = Global.GetCurrentTenantID(this);
+        //    string command = core.getUrl($"AcsArea/AcsAreaGet/{AcsAreaID.ToString()}/{AcsAreaName}/{AcsLocationID.ToString()}/{AreaIsOutside}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
+        //    return bridge.CallGet(command);
+        //}
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("AcsAreaUpd")]

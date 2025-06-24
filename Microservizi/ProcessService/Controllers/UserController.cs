@@ -30,14 +30,14 @@ namespace Landscape.ProcessService.Controllers
             UserManager = userManager;
         }
 
-        [HttpGet, Route("UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{CurrUserID}/{CurrTenantID}")]
-        public HttpResponseMessage UserGet(int UserID, int UserRoleID, int Tenant, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, int CurrUserID, int CurrTenantID)
+        [HttpGet, Route("UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{CurrUserID}")]
+        public HttpResponseMessage UserGet(int UserID, int UserRoleID, int Tenant, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, int CurrUserID)
         {
             try
             {
                 List<User> result;
                 User_BLL user_bll = new User_BLL();
-                result = user_bll.UserGet(CurrUserID, UserID, UserRoleID, Tenant == 0 ? Tenant : CurrTenantID, null, PageNumber, PageSize, DF.Str(Username), DF.Str(UserGivenName), DF.Str(UserSurname));
+                result = user_bll.UserGet(CurrUserID, UserID, UserRoleID, null, PageNumber, PageSize, DF.Str(Username), DF.Str(UserGivenName), DF.Str(UserSurname));
                 user_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -122,8 +122,8 @@ namespace Landscape.ProcessService.Controllers
             }
         }
 
-        [HttpGet, Route("UserDel/{UserID}/{CurrUserID}/{CurrRoleID}/{CurrTenantID}")]
-        public HttpResponseMessage UserDel(int UserID, int CurrUserID, int CurrRoleID, int CurrTenantID)
+        [HttpGet, Route("UserDel/{UserID}/{CurrUserID}/{CurrRoleID}")]
+        public HttpResponseMessage UserDel(int UserID, int CurrUserID, int CurrRoleID)
         {
             try
             {
@@ -132,7 +132,7 @@ namespace Landscape.ProcessService.Controllers
 
                 LoggerOperator lo = new LoggerOperator( LoggerOperator.Crud.DELETE,
                                                         LoggerOperator.Entity.USER,
-                                                        CurrUserID, CurrRoleID, CurrTenantID,
+                                                        CurrUserID, CurrRoleID, -1,
                                                         user_bll); lo.SetOldValue(UserID);
 
                 result = user_bll.UserDel(UserID);
@@ -170,7 +170,7 @@ namespace Landscape.ProcessService.Controllers
             {
                 List<User> result;
                 User_BLL user_bll = new User_BLL();
-                result = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, null, null, null, TelegramID);
+                result = user_bll.UserGet(-1, 0, 0, null, 0, 0, null, null, null, TelegramID);
                 user_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result.FirstOrDefault());
             }

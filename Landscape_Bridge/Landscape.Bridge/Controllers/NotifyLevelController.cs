@@ -22,8 +22,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyLevelGetAsync(int PageNumber, int PageSize)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"NotifyLevel/NotifyLevelGet/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"NotifyLevel/NotifyLevelGet/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 
@@ -31,8 +30,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelInfoGet")]
         public HttpResponseMessage NotifyLevelInfoGetAsync()
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"NotifyLevel/NotifyLevelInfoGet/{TenantID.ToString()}");
+            string command = core.getUrl($"NotifyLevel/NotifyLevelInfoGet/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 
@@ -44,8 +42,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
 
             StringContent parameter = core.Content<notifyLevelUpdParam>(acs);
@@ -57,7 +54,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelDel/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelDelAsync(int NotifyLevelID)
         {
-            string command = core.getUrl($"NotifyLevel/NotifyLevelDel/{NotifyLevelID.ToString()}");
+            string command = core.getUrl($"NotifyLevel/NotifyLevelDel/{NotifyLevelID}");
             return bridge.CallGet(command);
         }
     }

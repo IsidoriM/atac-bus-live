@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Unità Terr.</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -41,7 +41,26 @@
 			  <Name>OBLIG</Name>
 			  <Text>*campo obbilgatorio</Text>
 		  </LangLabel>
-	
+		  <LangLabel>
+			  <Name>ASSIGNED</Name>
+			  <Text>Assegnata</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ACTIVE</Name>
+			  <Text>Attiva</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>REVAL_HOURS</Name>
+			  <Text>Rival. oraria (gg/hh:mm)</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_DATE</Name>
+			  <Text>Inizio validità</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_DATE</Name>
+			  <Text>Fine validità</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

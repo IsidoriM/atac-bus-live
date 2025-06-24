@@ -114,9 +114,9 @@
                                     <td style="font-size:0.8vw;line-height:1vw;">
                                         <table border="0" style="width:1%; height:1%; margin: 0 auto;">
                                             <tr style="height:2vw">
-                                                <td style="font-size:0.8vw;background-color:#d7e9ff">§§PRG/HOURS</td>
-                                                <td style="font-size:0.8vw;background-color:#d7e9ff">§§PRG/MINUTES</td>
-                                                <td style="font-size:0.8vw;background-color:#d7e9ff">§§PRG/PROGRAM</td>
+                                                <td style="font-size:0.8vw;">§§PRG/HOURS</td>
+                                                <td style="font-size:0.8vw;">§§PRG/MINUTES</td>
+                                                <td style="font-size:0.8vw;">§§PRG/PROGRAM</td>
                                             </tr>
                                             <tr>
                                                 <td><select id="ddlSkedHour" style="text-align:center; width:3vw" class="formInput" data-bind="options: $root.hours, optionsText: 'hourText', optionsValue: 'hour', value: $root.getHourVal($data), optionsCaption: ''"></select></td>
@@ -124,7 +124,7 @@
                                                 <td><select id="ddlSkedJobID" style="text-align:center" class="formInput" data-bind="options: $root.jobs, optionsText: 'SkedJobName', optionsValue: 'SkedJobID', value: SkedJobID, optionsCaption: selCaption"></select></td>
                                             </tr>
                                             <tr>
-                                                <td colspan="3" style="height:2vw;background-color:#d7e9ff">
+                                                <td colspan="3" style="height:2vw;">
                                                     <img src="img/confirm.png" data-bind="event: { click: $root.onConfirmJobClick }" style="margin-right:0.5vw" title="Conferma" class="imgConfirmAction"  />
                                                     <img src="img/delete.png" data-bind="event: { click: $root.onDelJobClick }" style="margin-right:0.5vw" title="Elimina riga" class="imgDeleteAction"  />
                                                 </td>

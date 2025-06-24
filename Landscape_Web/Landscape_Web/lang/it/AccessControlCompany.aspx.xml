@@ -21,7 +21,10 @@
                     <Name>DESC</Name>
                     <Text>Descrizione</Text>
                 </LangLabel>
-               
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*campo obbilgatorio</Text>
+				</LangLabel>
             </Labels>
         </LangGroup>
         <LangGroup>

@@ -4,6 +4,8 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsGateGroupFilter;
+using Landscape.DB.DML.CategoryFilter;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -22,8 +24,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsCategoryGetAsync(int AcsCategoryID, string AcsCategoryName, string AcsCategoryDateStart, string AcsCategoryDateEnd, string AcsCategoryFreeAccess, int PageNumber, int PageSize)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsCategory/AcsCategoryGet/{AcsCategoryID.ToString()}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsCategory/AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}/{UserID}");
             return bridge.CallGet(command);
         }
 
@@ -35,8 +36,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             }
             ;
             StringContent parameter = core.Content<acsCategory>(category);
@@ -50,9 +50,26 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsCategory/AcsCategoryDel/{AcsCategoryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsCategory/AcsCategoryDel/{AcsCategoryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsCategoryFilterGet")]
+        public HttpResponseMessage AcsCategoryFilterGet(AcsCategoryFilter param)
+        {
+            AcsCategoryFilterRequest request = new AcsCategoryFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsCategoryFilterRequest>(request);
+
+            string command = core.getUrl("AcsCategory/AcsCategoryFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }

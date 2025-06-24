@@ -4,6 +4,7 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsBadgeFilter;
 using Microsoft.Ajax.Utilities;
 using System;
 using System.Collections.Generic;
@@ -49,8 +50,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
 
             StringContent parameter = core.Content<acsUserBadge>(acs);
@@ -64,6 +64,24 @@ namespace Landscape.Server.Controllers
         {
             string command = core.getUrl($"AcsUserBadge/AcsUserBadgeDel/{AcsUserBadgeID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("AcsUserBadgeFilterGet")]
+        public HttpResponseMessage AcsUserBadgeFilterGet(AcsUserBadgeFilter param)
+        {
+            AcsUserBadgeFilterRequest request = new AcsUserBadgeFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AcsUserBadgeFilterRequest>(request);
+
+            string command = core.getUrl("AcsUserBadge/AcsUserBadgeFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }

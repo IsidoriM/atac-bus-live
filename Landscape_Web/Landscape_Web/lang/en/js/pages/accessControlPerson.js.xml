@@ -86,7 +86,36 @@
           <Name>NOT_BADGE</Name>
           <Text>Empty badge</Text>
         </LangLabel>
-        <LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Select Employee Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_USERTYPE</Name>
+			  <Text>Select the Employee Type</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_LASTNAME</Name>
+			  <Text>Enter Employee Surname</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_NAME</Name>
+			  <Text>Enter Employee First Name</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_IDENTCODE</Name>
+			  <Text>Enter Employee Registration Number</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_GENDER</Name>
+			  <Text>Select Gender</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_FISCALCODE</Name>
+			  <Text>Enter a Fiscal Code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
           <Name>SELECT_CATEGORY</Name>
           <Text>Select at least one Category</Text>
         </LangLabel>
@@ -151,7 +180,100 @@
           <Name>CAT_VAL_ALWAYS</Name>
           <Text>Always</Text>
         </LangLabel>
-      </Labels>
+		  <LangLabel>
+			  <Name>ID</Name>
+			  <Text>ID</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Type</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>LASTNAME</Name>
+			  <Text>Last name</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>NAME</Name>
+			  <Text>Name</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Birthplace</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Gender</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>FISCAL_CODE</Name>
+			  <Text>Fiscal code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>COMPANY</Name>
+			  <Text>Company</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Identification code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Territorial code</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Operational unit</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>EMAIL</Name>
+			  <Text>Email</Text>
+		  </LangLabel>
+
+		  <LangLabel>
+			  <Name>PHONE</Name>
+			  <Text>Phone</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TENANT</Name>
+			  <Text>Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_DATE</Name>
+			  <Text>Birth date</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_PLACE</Name>
+			  <Text>Birth place</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_WORK_DATE</Name>
+			  <Text>Start date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_WORK_DATE</Name>
+			  <Text>End date of employment</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE</Name>
+			  <Text>Role</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DOCUMENT_NUMBER</Name>
+			  <Text>Document N.</Text>
+		  </LangLabel>
+
+	  </Labels>
     </LangGroup>
   </Groups>
 </LangFile>

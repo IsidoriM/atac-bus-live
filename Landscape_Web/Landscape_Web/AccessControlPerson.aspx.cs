@@ -307,7 +307,7 @@ namespace Landscape.Web
                     foreach (var item in result)
                     {
                         var badge = Glb.Api(vars.ClientID).
-                           GetList("AcsBadge", "AcsBadgeGet", $"0/{item.AcsBadgeID}/NULL/NULL/NULL/0/NULL/0/0/0").
+                           GetList("AcsBadge", "AcsBadgeGet", $"{item.AcsBadgeID}/NULL/NULL/NULL/0/NULL/0/0/0").
                            Result.ToObject<List<AcsBadge>>();
                         if (badge != null && badge.Count >= 1)
                         {

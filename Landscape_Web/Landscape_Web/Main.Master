@@ -46,18 +46,18 @@
         }
 
         .content {
-            position: absolute;
-            <%if (isPageExt) {%>
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;  
-            <%} else {%>
-            top: 30px;
-            bottom: 0;
-            left: 50px;
-            right: 400px;
-            <%}%>
+               position: absolute;
+               <%if (isPageExt) {%>
+               top: 0;
+               bottom: 0;
+               left: 0;
+               right: 0;  
+               <%} else {%>
+               top: 30px;
+               bottom: 0;
+               left: 50px;
+               right: 20%;
+            <%}%>        
         }
     </style>
 
@@ -70,8 +70,8 @@
             //if (!_vars)
             //    $.cookie("locked", "0");
             $.cookie("lockEnabled", "<%=Application["LockEnabled"].ToString().ToLower()%>");
-            $.cookie("lockModalHideTimeoutMs", "<%=Application["LockModalHideTimeoutMs"].ToString()%>");
-            $.cookie("lockModalLockTimeoutMs", "<%=Application["LockModalLockTimeoutMs"].ToString()%>");
+            $.cookie("sessionTimeoutSec", "<%=Application["SessionTimeoutSec"].ToString()%>");
+            $.cookie("sessionInactivityTimeoutSec", "<%=Application["SessionInactivityTimeoutSec"].ToString()%>");
             $.cookie("streamingDeviceTypeID", "<%=Application["StreamingDeviceTypeID"].ToString()%>");
             $.cookie("browserDeviceID", "<%=Application["BrowserDeviceID"].ToString()%>");
             $.cookie("streamingCommandTypeID", "<%=Application["StreamingCommandTypeID"].ToString()%>");
@@ -137,6 +137,7 @@
     <link href="css/knockout.contextmenu.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
     <script type="text/javascript" src="js/knockout.contextmenu.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/const.js?v=<%=Application["Version"].ToString()%>"></script>
+     <script type="text/javascript" src="js/stickyTable.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/koPaging.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/utils.js?v=<%=Application["Version"].ToString()%>"></script>
     <link href="css/tab.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
@@ -190,8 +191,10 @@
     <script type="text/javascript" src="js/tooltipster.bundle.js?v=<%=Application["Version"].ToString()%>"></script>
     <%--RDD FullCalendar fork year view--%>
     <link rel="stylesheet" href="css/fullcalendar.css?v=<%=Application["Version"].ToString()%>" />
-        <link rel="stylesheet" href="css/dashboard.css?v=<%=Application["Version"].ToString()%>" />
-            <link rel="stylesheet" href="css/accessControlImport.css?v=<%=Application["Version"].ToString()%>" />
+    <link rel="stylesheet" href="css/dashboard.css?v=<%=Application["Version"].ToString()%>" />
+    <link rel="stylesheet" href="css/accessControlImport.css?v=<%=Application["Version"].ToString()%>" />
+    <link rel="stylesheet" href="css/filtrableTable.css?v=<%=Application["Version"].ToString()%>" />
+
 
     <%--<link rel="stylesheet" href="css/fullcalendar.print.css?v=<%=Application["Version"].ToString()%>" media="print"/>--%>
     <script type="text/javascript" src="js/moment-with-locales.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -237,6 +240,9 @@
     <script type="text/javascript" src="dist/navMenu.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="dist/main.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="dist/pages/master.min.js?v=<%=Application["Version"].ToString()%>"></script>
+
+
+    <script type="text/javascript" src="dist/stickyTable.min.js?v=<%=Application["Version"].ToString()%>"></script>
 
     <% #endif %>
 </head>
@@ -374,10 +380,12 @@
                                                            
                                                              %>
                                                              <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;" >
-                                                                   <a href='#' onclick="changeTenant(<%= t.TenantID%>)"><i class="fa fa-exchange"></i><span><%= t.TenantName%> 
+                                                                   <a href='#'><i class="fa fa-exchange"></i><span><%= t.TenantName%> 
                                                                        
-                                                                       <!-- Asterisco temporaneo ... -->
-                                                                       <%= currentTenant.TenantName == t.TenantName ? "*" : ""%> </span></a>
+                                                                       <!-- Asterisco temporaneo ... 
+                                                                            < % = currentTenant.TenantName == t.TenantName ? "*" : ""% >
+                                                                           -->
+                                                                       </span></a>
                                                                                                     
                                                                  
                                                                  
@@ -423,7 +431,7 @@
                 <!-- Main content --> 
                 <section id="sectionContent" class="content background_gray_434A54" <%if ( isPageOnlyLeft) {%> style="right: 0px !important;"<%} %>>
                     <div id="tdMainContent" style="border-left: 0px solid #d5d3d3; border-right: 0px solid #d5d3d3; height: 100%">
-                        <div id="tdContent" style="height: 100%; overflow: hidden; vertical-align: top;">
+                        <div id="tdContent" style="height: 100%; overflow: auto; vertical-align: top;">
                             <asp:ContentPlaceHolder ID="Content" runat="server" />
                         </div>
 
@@ -654,5 +662,22 @@
 
  
     </script>
+                    <script type="text/javascript">
+                        (function (ko) {
+                            // Definizione minimale del binding "fastForEach"
+                            // In questa versione semplificata, delega tutte le funzioni al binding "foreach"
+                            // ma qui è il punto di partenza per implementare ottimizzazioni specifiche.
+                            var fastForEachBinding = {
+                                init: function (element, valueAccessor, allBindings, viewModel, bindingContext) {
+                                    return ko.bindingHandlers.foreach.init(element, valueAccessor, allBindings, viewModel, bindingContext);
+                                },
+                                update: function (element, valueAccessor, allBindings, viewModel, bindingContext) {                                 
+                                    return ko.bindingHandlers.foreach.update(element, valueAccessor, allBindings, viewModel, bindingContext);
+                                }
+                            };
 
+                            // Registra il binding handler fastForEach
+                            ko.bindingHandlers.fastForEach = fastForEachBinding;
+                        })(ko);
+</script>
 </html>

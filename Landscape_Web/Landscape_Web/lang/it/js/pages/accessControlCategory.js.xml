@@ -62,7 +62,65 @@
           <Name>NOT_ZONE</Name>
           <Text>Nessuna zona presente</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Seleziona l'Area della categoria</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
+	  <LangGroup>
+		  <Name>TBL</Name>
+		  <Labels>
+			  <LangLabel>
+				  <Name>TENANT</Name>
+				  <Text>Area</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ID</Name>
+				  <Text>ID</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TITLE</Name>
+				  <Text>Categorie</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>NAME</Name>
+				  <Text>Nome</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>DATE_START</Name>
+				  <Text>Validità inizio</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>DATE_START_TIME</Name>
+				  <Text>Ore</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>DATE_END</Name>
+				  <Text>Validità fine</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>DATE_END_TIME</Name>
+				  <Text>Ore</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>COLOR</Name>
+				  <Text>Colore</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ZONE</Name>
+				  <Text>Zone</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>FREE_ACCESS</Name>
+				  <Text>Ingresso libero</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>OBLIG</Name>
+				  <Text>*campo obbilgatorio</Text>
+			  </LangLabel>
+		  </Labels>
+	  </LangGroup>
+
   </Groups>
 </LangFile>

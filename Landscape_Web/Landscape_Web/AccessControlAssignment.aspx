@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Main.Master" AutoEventWireup="true" CodeBehind="AccessControlAssignment.aspx.cs" Inherits="Landscape.Web.AccessControlAssignment" %>
+
 <%@ Register Src="~/controls/NavMenu.ascx" TagPrefix="uc1" TagName="NavMenu" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="LeftPanel" runat="server">
@@ -20,7 +21,7 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
-     <style>
+    <style>
         .aAcsImp {
             color: lightgray;
             cursor: pointer;
@@ -42,102 +43,194 @@
             text-decoration: underline;
         }
 
-         .aAcsImp:focus {
+        .aAcsImp:focus {
             color: lightgray !important;
             text-decoration: underline;
         }
     </style>
 
-    <table id="tblPaging" border="0" style="top: 0; position: relative; width: 95%; height: 100%; display: none;" data-bind="visible: true">
+    <div class="overlay" id="overlay" hidden="hidden"></div>
 
-        <tr style="text-align: center;height: 10%;">
-            <td class="LabelBig" colspan="2" style="text-align: center;">§§TBL/TITLE</td>
+
+    <table id="tblPaging" border="0" class="tblPaging-table-test" style="height: auto;">
+
+
+        <tr style="text-align: center;">
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
+                <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
+            </td>
+
         </tr>
+        <tr id="filterTable_assigment" class="filterTableTrDiv">
 
-        <tr style="text-align: center">
-            <td style="vertical-align: top; height: 32vw;">
-                <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
-                <table id="tblData" class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-                    <thead>
-                        <tr>     <th onclick="onSearchAcsUserLastName()">§§TBL/LASTNAME&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsUserLastName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsUserLastName');" src="img/closeRed.png"/>
-                            </th>
-                            <th onclick="onSearchAcsUserName()">§§TBL/NAME&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsUserName_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsUserName');" src="img/closeRed.png"/>
-                            </th>
-                       
-                            <th onclick="onSearchUserFiscalCode()">§§TBL/FISCAL_CODE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsUserFiscalCode_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsUserFiscalCode');" src="img/closeRed.png"/>
-                            </th>
-                             <th onclick="onSearchAcsUserTenantID()"  >§§TBL/TENANT_USER&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchAcsUserTenant_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchAcsUserTenantID');" src="img/closeRed.png"/>
-                            
-                             </th>
-                            <th onclick="onSearchAcsBadgeSN()"  >§§TBL/BADGE_SN&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeSN_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeSN');" src="img/closeRed.png"/>
-                            </th>
-                             <th onclick="onSearchAcsBadgeCode()"  >§§TBL/BADGE_CODE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchTextAcsBadgeCode_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchTextAcsBadgeCode');" src="img/closeRed.png"/>
-                            
-                             </th>
-                              <th onclick="onSearchAcsBadgeTenantID()"  >§§TBL/TENANT_BADGE&nbsp;
-                                <img src="img/search.png" style="height:13px"/>&nbsp;
-                                <img id="searchAcsBadgeTenant_Reset" style="display:none;height:13px;" onclick="event.stopPropagation();searchFilterDeafultReset(this,'searchAcsBadgeTenantID');" src="img/closeRed.png"/>
-                            
-                             </th>
-                        </tr>
-                    </thead>
-                     <tbody data-bind="foreach: page">
-                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td ondblclick="ondblclickUser()" style="width: 9vw" data-bind="text: AcsUserLastName"></td>
-                            <td ondblclick="ondblclickUser()" style="width: 9vw" data-bind="text: AcsUserName"></td>
-                            <td ondblclick="ondblclickUser()" style="width: 10vw" data-bind="text: AcsUserFiscalCode"></td>
-                            <td ondblclick="ondblclickUser()" style="width: 8vw" data-bind="text: AcsUserTenantName"></td>
-                            <td ondblclick="ondblclickKey()" style="width: 8vw" data-bind="text: AcsBadgeSN"></td>
-                            <td ondblclick="ondblclickKey()" style="width: 9vw" data-bind="text: AcsBadgeCode"></td>
-                            <td ondblclick="ondblclickKey()" style="width: 7vw" data-bind="text: AcsBadgeTenantName"></td>
-                        </tr>
-                    </tbody>
-                </table>
-               <table class="dataTable" style="width: 98%; min-width: 20vw; margin: 0 auto; vertical-align: top;">
-           
-                      <thead>
-                        <tr>
+            <td class="td-filter" style="height: 90px; min-height: 110px;">
 
-                            <th>
-                               
-                                  <div id="divTotale" style="visibility: collapse;display:flex; flex-direction:column;">
-                                    <div style="position:relative">
-                                        <div style="position: absolute;margin: 0;top: 50%;transform: translateY(-50%);">
-                                            §§MSG/TOTAL_GRID&nbsp;:&nbsp;
-                                            <div id="numRecTotale" style="display:inline; margin-bottom: 5px; margin-right: 5px; "></div>
-                                        </div>
-                                        <div id="tdPaging"  style="float:right">
-                                             <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
-                                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
-                                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width:2vw;vertical-align: unset;padding-bottom:5px"/>
-                                            
-                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                                            <!--/ko-->
-                                        </div>
+                <div id="filterPanel" style="column-count: 5;">
+                    SEZIONE FILTRI
+                </div>
 
-                                    </div>
-                                </div>
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
             </td>
         </tr>
+      
 
+        <tr style="text-align: center">
+
+            <td class="tdParent-tblData-table-test">
+                <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
+ 
+
+             
+                    <!-- Tabella -->
+                <table id="tblData" class="table-test table-tblData-table-test" style="max-height: 750px;">
+                        <thead class="tabel-test-thead">
+                            <tr>
+                                <th id="ass-lastname"  onclick="onSearchAssignmentLastName(this,'§§TBL/LASTNAME')"  class="fixed-col-left ass-lastname">
+                                    <span class="rounded"></span>
+                                    §§TBL/LASTNAME&nbsp;
+                                        &nbsp;
+                                        <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                             <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                             <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                         </div>
+                                </th>
+
+                                <th id="ass-name"  onclick="onSearchAssignmentName(this,'§§TBL/NAME')"  class="fixed-col-left fixed-col-left-2 ass-name">
+                                    <span class="rounded"></span>
+                                    §§TBL/NAME&nbsp;
+                                        &nbsp;
+                                    <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                        <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                    </div>
+                                </th>
+
+                                <th id="ass-codFIsc"  onclick="onSearchAssignmentFiscalCode(this,'§§TBL/FISCAL_CODE')"  class="fixed-col-left fixed-col-left-3 ass-codFIsc">
+                                    <span class="rounded"></span>
+                                    §§TBL/FISCAL_CODE&nbsp;
+                                        &nbsp;
+                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                </div>
+                                </th>
+
+                                <th id="ass-tenant" onclick="onSearchAssignmentTenant(this,'§§TBL/TENANT')"  class="scrollable-col ass-tenant">
+                                    <span class="rounded"></span>
+                                    §§TBL/TENANT&nbsp;
+                                        &nbsp;
+                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                </div>
+
+                                </th>
+
+                                <th id="ass-badge"  onclick="onSearchAssignmentSN(this,'§§TBL/BADGE_SN')"  class="scrollable-col ass-badge">
+                                    <span class="rounded"></span>
+                                    §§TBL/BADGE_SN&nbsp;
+                                       &nbsp;
+                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                </div>
+                                </th>
+
+                                <th id="ass-badgeCode" onclick="onSearchAssignmentBadgeCode(this,'§§TBL/BADGE_CODE')"  class="scrollable-col ass-badgeCode">
+                                    <span class="rounded"></span>
+                                    §§TBL/BADGE_CODE&nbsp;
+                                      &nbsp;
+                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                </div>
+
+                                </th>
+                                <th  id="ass-active" onclick="onSearchAssignmentActive(this,'§§TBL/ACTIVE')" class="scrollable-col ass-active">
+                                    <span class="rounded"></span>
+                                    §§TBL/ACTIVE&ensp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                 </div>
+                                </th>
+                                  <th  id="ass-startDate" onclick="onSearchAssignmentStartDate(this,'§§TBL/START_DATE')" class="scrollable-col ass-startDate">
+                                      <span class="rounded"></span>
+                                      §§TBL/START_DATE&ensp;
+                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                   </div>
+                                  </th>
+                                  <th  id="ass-endDate" onclick="onSearchAssignmentEndDate(this,'§§TBL/END_DATE')"  class="scrollable-col ass-endDate">
+                                      <span class="rounded"></span>
+                                      §§TBL/END_DATE&ensp;
+                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                   </div>
+                                  </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
+                            <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left ass-lastname" style="width: 9vw;" data-bind="text: AcsUserLastName"></td>
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left fixed-col-left-2 ass-name" style="width: 9vw;" data-bind="text: AcsUserName"></td>
+                                <td ondblclick="ondblclickUser()" class="fixed-col-left fixed-col-left-3 ass-codFIsc" style="width: 10vw;" data-bind="text: AcsUserFiscalCode"></td>
+                                <td ondblclick="ondblclickUser()" class="scrollable-col ass-tenant" style="width: 8vw;" data-bind="text: TenantName"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-badge" style="width: 8vw;" data-bind="text: AcsBadgeSN"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-badgeCode" style="width: 9vw;" data-bind="text: AcsBadgeCode"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col  ass-active" style="width: 5vw; text-align: center; filter: none !important;">
+                                    <img data-bind="attr: { src: AcsUserBadgeActiveImg }" style="width: 20px;" />
+                                </td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-startDate" style="width: 7vw" data-bind="text: AcsUserBadgeDateStart"></td>
+                                <td ondblclick="ondblclickKey()" class="scrollable-col ass-endDate" style="width: 7vw" data-bind="text: AcsUserBadgeDateEnd"></td>
+
+                            </tr>
+                        </tbody>
+
+                    </table>
+                      <!-- CONTATORE -->
+    <table class="dataTable counter-table-block">
+        <thead>
+            <tr>
+                <th>
+                    <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                        <div style="position: relative">
+                            <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                §§MSG/TOTAL_GRID&ensp;	
+             <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
+                            </div>
+
+                            <div id="tdPaging" class="counter-table">
+                                   <!--  HIDDEN TMP     
+                <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                       -->
+
+                               
+                                <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                <!--/ko-->
+                            </div>
+
+                        </div>
+                    </div>
+                </th>
+            </tr>
+        </thead>
     </table>
 
+               
+
+            </td>
+        </tr>
+        <tr>
+
+        </tr>
+    </table>
+ 
     <script id="paging-control" type="text/html"></script>
 
     <% #if DEBUG %>

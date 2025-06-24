@@ -86,7 +86,7 @@
                     </tr>
                     <tr>
                         <td>
-                            <span style="cursor:default; font-size:1.5vw; float:right" title="Aggiungi programma" onclick="addJob();">+&nbsp</span>
+                            <span style="cursor:default; font-size:1.5vw; float:right; color: white;" title="Aggiungi programma" onclick="addJob();">+&nbsp</span>
                         </td>
                     </tr>
                     

@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader UserGet(int CurrentUserID, int UserID, int UserRoleID, int TenantID, String AspNetUserID, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, string TelegramID)
+        public SqlDataReader UserGet(int CurrentUserID, int UserID, int UserRoleID, String AspNetUserID, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname, string TelegramID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -27,7 +27,6 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@CurrentUserID", SqlDbType.Int).Value = CurrentUserID;
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@UserRoleID", SqlDbType.Int).Value = UserRoleID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oComm.Parameters.Add("@Username", SqlDbType.VarChar).Value = Username;

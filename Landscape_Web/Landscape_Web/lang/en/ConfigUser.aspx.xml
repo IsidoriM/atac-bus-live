@@ -87,11 +87,11 @@
         </LangLabel>
         <LangLabel>
           <Name>DEFAULT_TENANT_ID</Name>
-          <Text>Default Terr. Unit</Text>
+          <Text>Default Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>TENANTS</Name>
-          <Text>Terr. Units</Text>
+          <Text>Areas</Text>
         </LangLabel>
         <LangLabel>
           <Name>AUTHTYPE</Name>
@@ -142,6 +142,10 @@
 			  <Name>TROLE</Name>
 			  <Text>Role</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>
@@ -186,15 +190,15 @@
         </LangLabel>
         <LangLabel>
           <Name>NO_TENANTS</Name>
-          <Text>Please select at least one territorial unit to enable</Text>
+          <Text>Please select at least one area to enable</Text>
         </LangLabel>
         <LangLabel>
           <Name>NO_DEFAULT_TENANT</Name>
-          <Text>Please select the default territorial unit</Text>
+          <Text>Please select the default Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>WRONG_DEFAULT_TENANT</Name>
-          <Text>The default territorial unit must be among those enabled</Text>
+          <Text>The default Area must be among those enabled</Text>
         </LangLabel>
         <LangLabel>
           <Name>SITE</Name>

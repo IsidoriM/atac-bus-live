@@ -16,25 +16,22 @@ using System.Web;
 using System.Web.Http;
 using CallingClasses;
 using Landscape.LogController;
+using Landscape.DB.DML.AcsBadgeFilter;
 
 namespace Landscape.AccessControl.Controllers
 {
     [RoutePrefix("AcsBadge")]
     public class AcsBadgeController : ApiController
     {
-        [HttpGet, Route("AcsBadgeGet/{TenantID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}")]
-        public HttpResponseMessage AcsBadgeGet(int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize, int UserID)
+        [HttpGet, Route("AcsBadgeGet/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}")]
+        public HttpResponseMessage AcsBadgeGet(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize, int UserID)
         {
             try
             {
                 List<AcsBadge> result;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
 
-                // se mi è stato chiesto di filtrare per uno specifico tenant
-                // allora imposto la UserID così da escludere i badge con classi
-                // che l'utente non può gestire
-
-                result = AcsBadge_bll.AcsBadgeGet(UserID, TenantID, AcsBadgeID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeCode2), DF.Str(AcsBadgeSN), AcsBadgeTypeID, DF.Str(AcsBadgeTypeName), AcsBadgeClassificationID, PageNumber, PageSize);
+                result = AcsBadge_bll.AcsBadgeGet(UserID, AcsBadgeID, DF.Str(AcsBadgeCode), DF.Str(AcsBadgeCode2), DF.Str(AcsBadgeSN), AcsBadgeTypeID, DF.Str(AcsBadgeTypeName), AcsBadgeClassificationID, PageNumber, PageSize);
                 AcsBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -106,7 +103,7 @@ namespace Landscape.AccessControl.Controllers
                    AcsBadge_bll);
                 if (Item.item.AcsBadgeID > 0) lo.SetOldValue(Item.item.AcsBadgeID);
                 #endregion
-                result = AcsBadge_bll.AcsBadgeUpd(Item.TenantID, Item.item);
+                result = AcsBadge_bll.AcsBadgeUpd(Item.UserID, Item.item);
                 #region RDD LoggerOperator
                 lo.SetNewValue(result);
                 lo.StoreLog();
@@ -199,8 +196,8 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsBadgeDel(int AcsBadgeID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsBadgeDel(int AcsBadgeID, int UserID, int RoleID)
         {
             try
             {
@@ -209,10 +206,10 @@ namespace Landscape.AccessControl.Controllers
                 //RDD LoggerOperator Start
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_BADGE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsBadge_bll); lo.SetOldValue(AcsBadgeID);
                 //RDD LoggerOperator Finish
-                result = AcsBadge_bll.AcsBadgeDel(TenantID, AcsBadgeID);
+                result = AcsBadge_bll.AcsBadgeDel(UserID, AcsBadgeID);
                 //RDD LoggerOperator Start
                 lo.StoreLog();
                 //RDD LoggerOperator Finish
@@ -297,7 +294,7 @@ namespace Landscape.AccessControl.Controllers
 
                         }
 
-                        var OldBadge = AcsBadge_bll.AcsBadgeGet(0, 0, 0, null, null, badge.AcsBadgeSN, 0, null, 0, 0, 0).FirstOrDefault();
+                        var OldBadge = AcsBadge_bll.AcsBadgeGet(0, 0, null, null, badge.AcsBadgeSN, 0, null, 0, 0, 0).FirstOrDefault();
                         #region FG LoggerOperator
                         LoggerOperator loB = new LoggerOperator(
                            OldBadge != null ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
@@ -395,6 +392,63 @@ namespace Landscape.AccessControl.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
         }
+
+        [HttpPost, Route("AcsBadgeFilterGet")]
+        public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilterRequest request)
+        {
+            AcsBadge_BLL badge_bll = new AcsBadge_BLL();
+
+            try
+            {
+                if (request == null || request.Param == null)
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
+
+                int totalPages;
+                int totalCount;
+
+                List<AcsBadgeFilterResultDTO> result = badge_bll.AcsBadgeFilterGet(
+                    request.UserID,
+                    request.Param,
+                    out totalPages,
+                    out totalCount
+                );
+
+                var response = new
+                {
+                    List = result,
+                    _TotalPages = totalPages,
+                    _TotalCount = totalCount
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL AcsBadge.AcsBadgeFilterGet: " + e.Message, "AcsBadgeFilterGet", "AcsBadge", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR AcsBadge.AcsBadgeFilterGet: " + e.Message, "AcsBadgeFilterGet", "AcsBadge", "Landscape.AccessControl", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (badge_bll != null)
+                    badge_bll.CloseConnection();
+            }
+        }
+
+
+
 
     }
 }

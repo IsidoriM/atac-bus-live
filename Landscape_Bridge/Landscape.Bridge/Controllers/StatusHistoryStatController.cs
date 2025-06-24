@@ -31,8 +31,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Params,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<statusHistoryStatParam>(acs);
             string command = core.getUrl("StatusHistoryStat/StatusHistoryStatGet");
@@ -47,8 +46,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Params,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<statusHistoryStatParam>(acs);
             string command = core.getUrl("StatusHistoryStat/StatusHistoryStatChartGet");

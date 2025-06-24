@@ -30,9 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PageDeviceNavGetAsync(int DeviceID, bool SameModel)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-
-            string command = core.getUrl($"Page/PageDeviceNavGet/{DeviceID.ToString()}/{SameModel.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Page/PageDeviceNavGet/{DeviceID.ToString()}/{SameModel.ToString()}/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
 

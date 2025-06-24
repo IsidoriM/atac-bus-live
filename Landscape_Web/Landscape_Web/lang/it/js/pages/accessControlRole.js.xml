@@ -26,8 +26,36 @@
 					<Name>DELETE_CONNECT</Name>
 					<Text>Impossibile l'eliminazione: esiste almeno una persona collegata</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>INSERT_ROLENAME</Name>
+					<Text>Inserisci il Nome del Ruolo</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
-
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Ruoli</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESC</Name>
+					<Text>Descrizione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*campo obbilgatorio</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
 	</Groups>
 </LangFile>

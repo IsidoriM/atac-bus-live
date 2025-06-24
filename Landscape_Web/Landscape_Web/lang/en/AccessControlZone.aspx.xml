@@ -7,7 +7,7 @@
       <Labels>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>ID</Name>
@@ -33,6 +33,18 @@
           <Name>FREE_ACCESS</Name>
           <Text>Free Access</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>REGION</Name>
+			  <Text>Region</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>PROVINCE</Name>
+			  <Text>Province</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SITE</Name>
+			  <Text>Site</Text>
+		  </LangLabel>
 		  <LangLabel>
 			  <Name>OBLIG</Name>
 			  <Text>*obligoratory</Text>

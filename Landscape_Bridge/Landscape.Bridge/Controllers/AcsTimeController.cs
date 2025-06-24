@@ -26,32 +26,32 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpPost, Route("AcsTimeUpd")]
-        public HttpResponseMessage AcsTimeUpdAsync(AcsTime Item)
-        {
-            acsTime acs = new acsTime()
-            {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
-            };
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpPost, Route("AcsTimeUpd")]
+        //public HttpResponseMessage AcsTimeUpdAsync(AcsTime Item)
+        //{
+        //    acsTime acs = new acsTime()
+        //    {
+        //        item = Item,
+        //        UserID = Global.GetCurrentUserID(this),
+        //        RoleID = Global.GetCurrentRoleID(this),
+        //        TenantID = Global.GetCurrentTenantID(this),
+        //    };
 
-            StringContent parameter = core.Content<acsTime>(acs);
-            string command = core.getUrl("AcsTime/AcsTimeUpd");
-            return bridge.CallPost(command, parameter);
-        }
+        //    StringContent parameter = core.Content<acsTime>(acs);
+        //    string command = core.getUrl("AcsTime/AcsTimeUpd");
+        //    return bridge.CallPost(command, parameter);
+        //}
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("AcsTimeDel/{AcsTimeID}")]
-        public HttpResponseMessage AcsTimeDelAsync(int AcsTimeID)
-        {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsTime/AcsTimeDel/{AcsTimeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpGet, Route("AcsTimeDel/{AcsTimeID}")]
+        //public HttpResponseMessage AcsTimeDelAsync(int AcsTimeID)
+        //{
+        //    int UserID = Global.GetCurrentUserID(this);
+        //    int RoleID = Global.GetCurrentRoleID(this);
+        //    int TenantID = Global.GetCurrentTenantID(this);
+        //    string command = core.getUrl($"AcsTime/AcsTimeDel/{AcsTimeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+        //    return bridge.CallGet(command);
+        //}
     }
 }

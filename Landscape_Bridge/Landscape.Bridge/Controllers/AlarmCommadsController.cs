@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AlarmCommandsGet/{SiteID}/{DeviceID}/{AttribID}/{MultiAttribStateID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AlarmCommandsGetAsync(int SiteID, int DeviceID, int AttribID, int MultiAttribStateID, int PageNumber, int PageSize)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
+            int TenantID = -1;
             string command = core.getUrl($"AlarmCommands/AlarmCommandsGet/{SiteID.ToString()}/{DeviceID.ToString()}/{AttribID.ToString()}/{MultiAttribStateID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
             return bridge.CallGet(command);
         }

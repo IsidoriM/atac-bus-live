@@ -24,12 +24,15 @@ namespace Landscape.Server.Controllers
     {
         [Authorize(Roles = "Admin, Operator, AcsOperator, ReadOnly, System, Technician")]
         [HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}")]
-        public HttpResponseMessage SiteGetSiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
+        public HttpResponseMessage SiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Site/SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}/{TenantID}");
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
+            string command = core.getUrl($"Site/SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}");
             return bridge.CallGet(command);
         }
 
@@ -60,14 +63,20 @@ namespace Landscape.Server.Controllers
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("SiteInfoGet/{SiteID}")]
-        public HttpResponseMessage SiteInfoGetAsync(int SiteID)
+        public HttpResponseMessage SiteInfoGet(int SiteID)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
+            string command = core.getUrl($"Site/SiteInfoGet/{SiteID}/{UserID}/-1");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [HttpGet, Route("SiteInfoByTenantGet/{SiteID}/{TenantID}")]
+        public HttpResponseMessage SiteInfoByTenantGet(int SiteID, int TenantID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Site/SiteInfoGet/{SiteID}/{UserID}/{TenantID}");
             return bridge.CallGet(command);
-            //var xx = bridge.CallGet(command);
-            //return xx;
         }
 
         [Authorize(Roles = "Admin")]
@@ -78,8 +87,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<site>(acs);
             string command = core.getUrl("Site/SiteUpd");
@@ -94,8 +102,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<site>(acs);
             string command = core.getUrl("Site/SitePositionUpd");
@@ -108,8 +115,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
 

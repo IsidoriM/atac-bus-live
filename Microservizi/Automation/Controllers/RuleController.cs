@@ -18,14 +18,14 @@ namespace Landscape.Automation.Controllers
     {
  
         [HttpGet, Route("RuleGet/{RuleID}/{RuleSiteID}/{PageNumber}/{PageSize}/{RuleName}/{tenant}")]
-        public HttpResponseMessage RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName, int tenant)
+        public HttpResponseMessage RuleGet(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName, int UserID)
         {
             try
             {
                 List<Rule> result;
                 Rule_BLL Rule_bll = new Rule_BLL();
-                //var tenant = Global.GetCurrentTenantID(this);
-                result = Rule_bll.RuleGet(RuleID, RuleSiteID, PageNumber, PageSize, DF.Str(RuleName), tenant);
+                //var UserID = Global.GetCurrentTenantID(this);
+                result = Rule_bll.RuleGet(RuleID, RuleSiteID, PageNumber, PageSize, DF.Str(RuleName), UserID);
                 Rule_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -55,11 +55,15 @@ namespace Landscape.Automation.Controllers
         {
             try
             {
+                /*
+                 NON GESTITO: La pagina deve passare il tenant da una dropdown
+                 
+
                 Int32 result;
                 Rule_BLL Rule_bll = new Rule_BLL();
-                result = Rule_bll.RuleUpd(Item.item, Item.TenantID);
-                Rule_bll.CloseConnection();
-                return Request.CreateResponse(HttpStatusCode.OK, result);
+                result = Rule_bll.RuleUpd(Item.item, Item.UserID);
+                Rule_bll.CloseConnection();*/
+                return Request.CreateResponse(HttpStatusCode.OK, -1);
             }
             catch (SqlException e)
             {

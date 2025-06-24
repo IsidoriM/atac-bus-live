@@ -11,7 +11,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>TAB_PARAMS</Name>
@@ -93,6 +93,18 @@
           <Name>LOCATION</Name>
           <Text>Location</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>REGION</Name>
+			  <Text>Region</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>PROVINCE</Name>
+			  <Text>Province</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

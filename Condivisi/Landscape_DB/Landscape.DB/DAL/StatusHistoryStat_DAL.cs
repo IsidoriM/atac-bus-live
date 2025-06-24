@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader StatusHistoryStatGet(int UserID, int TenantID, StatusHistoryStatParam Params)
+        public SqlDataReader StatusHistoryStatGet(int UserID, StatusHistoryStatParam Params)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -24,7 +24,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "StatusHistoryStatGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@GroupMode", SqlDbType.Int).Value = Params.GroupMode;
                 oComm.Parameters.Add("@TimeMode", SqlDbType.Int).Value = Params.TimeMode;
 

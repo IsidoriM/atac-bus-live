@@ -15,14 +15,14 @@ namespace Landscape.AccessControl.Controllers
     [RoutePrefix("AcsBadgeCategory")]
     public class AcsBadgeCategoryController : ApiController
     {
-        [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{TenantID}")]
-        public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize, int TenantID)
+        [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{UserID}")]
+        public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize, int UserID)
         {
             try
             {
                 List<AcsBadgeCategory> result;
                 AcsBadgeCategory_BLL AcsBadgeCategory_bll = new AcsBadgeCategory_BLL();
-                result = AcsBadgeCategory_bll.AcsBadgeCategoryGet(TenantID, AcsBadgeCategoryID, AcsBadgeID, AcsCategoryID, PageNumber, PageSize);
+                result = AcsBadgeCategory_bll.AcsBadgeCategoryGet(UserID, AcsBadgeCategoryID, AcsBadgeID, AcsCategoryID, PageNumber, PageSize);
                 AcsBadgeCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -54,7 +54,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsBadgeCategory_BLL AcsBadgeCategory_bll = new AcsBadgeCategory_BLL();
-                result = AcsBadgeCategory_bll.AcsBadgeCategoryUpd(Item.TenantID, Item.item);
+                result = AcsBadgeCategory_bll.AcsBadgeCategoryUpd(Item.UserID, Item.item);
                 AcsBadgeCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -79,14 +79,14 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{TenantID}")]
-        public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID, int TenantID)
+        [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{UserID}")]
+        public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID, int UserID)
         {
             try
             {
                 int result;
                 AcsBadgeCategory_BLL AcsBadgeCategory_bll = new AcsBadgeCategory_BLL();
-                result = AcsBadgeCategory_bll.AcsBadgeCategoryDel(TenantID, AcsBadgeCategoryID);
+                result = AcsBadgeCategory_bll.AcsBadgeCategoryDel(UserID, AcsBadgeCategoryID);
                 AcsBadgeCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

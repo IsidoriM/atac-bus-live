@@ -1,5 +1,6 @@
 ﻿using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.DB.DML.AcsGateGroupFilter;
 using Landscape.DB.Utility;
 using System;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new AcsGateGroup_DAL();
         }
 
-        public List<AcsGateGroup> AcsGateGroupGet(int UserID, int TenantID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
+        public List<AcsGateGroup> AcsGateGroupGet(int UserID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
         {
             AcsGateGroup _Item = default(AcsGateGroup);
             List<AcsGateGroup> Lista = new List<AcsGateGroup>();
@@ -31,7 +32,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsGateGroupGet(UserID, TenantID, AcsGateGroupID, AcsGateGroupName, AcsGateGroupLocationID, AcsGateGroupLocationName, PageNumber, PageSize);
+                oReader = ItemDAL.AcsGateGroupGet(UserID, AcsGateGroupID, AcsGateGroupName, AcsGateGroupLocationID, AcsGateGroupLocationName, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsGateGroup();
@@ -47,14 +48,67 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsGateGroupUpd(int UserID, int TenantID, AcsGateGroup Item)
+        public int AcsGateGroupUpd(int UserID, AcsGateGroup Item)
         {
-            return ItemDAL.AcsGateGroupUpd(UserID, TenantID, Item);
+            return ItemDAL.AcsGateGroupUpd(UserID, Item);
         }
 
-        public int AcsGateGroupDel(int TenantID, int AcsGateGroupID)
+        public List<AcsGateGroupFilterResultDTO> AcsGateGroupFilterGet(int userId, AcsGateGroupFilter filter, out int totalPages, out int totalCount)
         {
-            return ItemDAL.AcsGateGroupDel(TenantID, AcsGateGroupID);
+            totalPages = 0;
+            totalCount = 0;
+
+            List<AcsGateGroupFilterResultDTO> result = new List<AcsGateGroupFilterResultDTO>();
+
+            try
+            {
+                using (SqlDataReader reader = ItemDAL.AcsGateGroupFilterGet(userId, filter))
+                {
+                    while (reader.Read())
+                    {
+                        AcsGateGroupFilterResultDTO dto = new AcsGateGroupFilterResultDTO
+                        {
+                            AcsGateGroupID = Util.NullNumberToZero(reader["AcsGateGroupID"]),
+                            AcsGateGroupName = Util.NullStringToEmpty(reader["AcsGateGroupName"]),
+                            AcsGateGroupLocationID = Util.NullNumberToZero(reader["AcsGateGroupLocationID"]),
+
+                            LocationName = Util.NullStringToEmpty(reader["LocationName"]),
+                            LocationSiteID = Util.NullNumberToZero(reader["LocationSiteID"]), 
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+                            CityID = Util.NullNumberToZero(reader["CityID"]),             
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]),     
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),         
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+
+                            TenantName = Util.NullStringToEmpty(reader["TenantName"]),
+                            TenantID = Util.NullNumberToZero(reader["TenantID"]), 
+
+                            RowNum = Util.NullNumberToZero(reader["RowNum"])
+                        };
+
+                        if (totalCount == 0) 
+                        {
+                            totalCount = Util.NullNumberToZero(reader["_TotalCount"]);
+                            totalPages = Util.NullNumberToZero(reader["_TotalPages"]);
+                        }
+
+                        result.Add(dto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore nel BLL durante il recupero dei dati di AcsGateGroup.", ex);
+            }
+
+            return result;
+        }
+
+        public int AcsGateGroupDel(int UserID, int AcsGateGroupID)
+        {
+            return ItemDAL.AcsGateGroupDel(UserID, AcsGateGroupID);
         }
 
         AcsGateGroup PopulateFromReader(SqlDataReader dr)

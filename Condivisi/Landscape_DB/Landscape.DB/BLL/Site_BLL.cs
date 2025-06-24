@@ -26,7 +26,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new Site_DAL();
         }
 
-        public List<Site> SiteGet(int UserID, int TenantID, int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
+        public List<Site> SiteGet(int UserID, int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
             Site _Item = default(Site);
             List<Site> Lista = new List<Site>();
@@ -34,7 +34,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.SiteGet(UserID, TenantID, SiteID, SiteName, ProvinceName, RegionName, OrderBy, PageNumber, PageSize);
+                oReader = ItemDAL.SiteGet(UserID, SiteID, SiteName, ProvinceName, RegionName, OrderBy, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new Site();
@@ -170,9 +170,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int SiteUpd(Site Item)
+        public int SiteUpd(int UserID, Site Item)
         {
-            return ItemDAL.SiteUpd(Item);
+            return ItemDAL.SiteUpd(UserID, Item);
         }
 
         public int SitePositionUpd(Site Item)
@@ -180,9 +180,9 @@ namespace Landscape.DB.BLL
             return ItemDAL.SitePositionUpd(Item);
         }
 
-        public int SiteDel(int SiteID)
+        public int SiteDel(int UserID, int SiteID)
         {
-            return ItemDAL.SiteDel(SiteID);
+            return ItemDAL.SiteDel(UserID, SiteID);
         }
 
         public List<SiteFilterResultDTO> SiteFilterGet(int userId, SiteFilter filter, out int totalPages, out int totalCount)

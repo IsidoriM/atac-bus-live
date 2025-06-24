@@ -14,6 +14,8 @@ using CallBridge;
 using corespace;
 using System.Threading.Tasks;
 using CallingClasses;
+using Landscape.DB.DML.AcsGateGroupFilter;
+using Landscape.DB.DML.LocationFilter;
 
 namespace Landscape.Server.Controllers
 {
@@ -36,8 +38,21 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
+            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{-1}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [HttpGet, Route("LocationGetByTenant/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}/{TenantID}")]
+        public HttpResponseMessage LocationGetByTenantGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int TenantID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            int RoleID = Global.GetCurrentRoleID(this);
+            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID}");
             return bridge.CallGet(command);
         }
 
@@ -54,8 +69,15 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("LocationInfoGet/{LocationID}/{GetThumbs}")]
         public HttpResponseMessage LocationInfoGetAsync(int LocationID, int GetThumbs)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Location/LocationInfoGet/{LocationID.ToString()}/{GetThumbs.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/-1");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("LocationInfoByTenantGet/{LocationID}/{GetThumbs}/{TenantID}")]
+        public HttpResponseMessage LocationInfoByTenantGet(int LocationID, int GetThumbs, int TenantID)
+        {
+            string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/{TenantID}");
             return bridge.CallGet(command);
         }
 
@@ -64,8 +86,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LocationPlanThumbGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -74,8 +95,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LocationPlanImageGetAsync(int LocationID, int SiteID, int PlanID)
         {
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
             return bridge.CallGet(command);
         }
 
@@ -87,8 +107,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<location>(acs);
             string command = core.getUrl("Location/LocationUpd");
@@ -109,9 +128,27 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
+        }
+
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [HttpPost, Route("LocationFilterGet")]
+        public HttpResponseMessage LocationFilterGet(LocationFilter param)
+        {
+            LocationFilterRequest request = new LocationFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<LocationFilterRequest>(request);
+
+            string command = core.getUrl("Location/LocationFilterGet");
+
+            return bridge.CallPost(command, parameter);
+
         }
     }
 }

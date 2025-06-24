@@ -51,6 +51,8 @@
                     'dist/pages/configView.min.js': ['js/pages/configView.js'],
                     'dist/pages/configTenant.min.js': ['js/pages/configTenant.js'],
                     'dist/pages/configSite.min.js': ['js/pages/configSite.js'],
+                    'dist/pages/configUser.min.js': ['js/pages/configUser.js'],
+                    'dist/pages/configLocation.min.js': ['js/pages/configLocation.js'],
                     'dist/pages/accessControlAssignment.min.js': ['js/pages/accessControlAssignment.js'],
                     'dist/pages/accessControlAssignmentFileImport.min.js': ['js/pages/accessControlAssignmentFileImport.js'],
                     'dist/pages/accessControlTimeSlot.min.js': ['js/pages/accessControlTimeSlot.js'],
@@ -70,6 +72,7 @@
                     'dist/page.min.js': ['js/page.js'],
                     'dist/date.min.js': ['js/date.js'],
                     'dist/const.min.js': ['js/const.js'],
+                    'dist/stickyTable.min.js': ['js/stickyTable.js'],
                     'dist/utils.min.js': ['js/utils.js'],
                     'dist/alert.min.js': ['js/alert.js'],
                     'dist/olNS.min.js': ['js/olNS.js'],
@@ -178,8 +181,8 @@
                         'css/leaflet/Leaflet.Coordinates-0.1.5.css',
                         'css/layout_paging.css',
                         'css/dashboard.css',
-                        'css/accessControlImport.css'
-
+                        'css/accessControlImport.css',
+                        'css/filtrableTable.css'
                         //'css/fullcalendar.print.css'
 
 

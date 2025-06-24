@@ -55,7 +55,21 @@ http://www.jqueryscript.net/other/Create-Simple-Alert-Messages-with-jQuery-Boots
             if (this.options.isOnly) {
                 $('body > .alert').remove();
             }
-            this.alertDiv.appendTo($('body'));
+            if (this.options.autoClose) {
+                setTimeout(function () {
+                    this.alertDiv?.fadeOut(ops.speed, function () {
+                        $(this).remove();
+                        ops.onClose($(this));
+                    });
+                }, 3000);
+            }
+            //this.alertDiv.appendTo($('body'));
+            let alertContainer = $('#alert-container');
+            if (alertContainer.length === 0) {
+                alertContainer = $('<div id="alert-container" style="position:fixed;top:10px;right:10px;width:300px;z-index:10000;"></div>');
+                $('body').append(alertContainer);
+            }
+            this.alertDiv.appendTo(alertContainer);
         },
 
         set_css: function () {
@@ -65,6 +79,15 @@ http://www.jqueryscript.net/other/Create-Simple-Alert-Messages-with-jQuery-Boots
                 'position': 'fixed',
                 'z-index': 10001 + $(".alert").length
             });
+
+
+            let alertContainer = $('#alert-container');
+            if (alertContainer.length === 0) {
+                alertContainer = $('<div id="alert-container" style="position:fixed;top:10px;right:10px;width:300px;z-index:10000;"></div>');
+                $('body').append(alertContainer);
+            }
+
+            alertDiv.appendTo(alertContainer);
 
             var ie6 = 0;
             if ($.browser && $.browser.msie && $.browser.version == '6.0') {
@@ -97,12 +120,28 @@ http://www.jqueryscript.net/other/Create-Simple-Alert-Messages-with-jQuery-Boots
                 } else if ($.inArray(str, ['top', 'bottom']) > -1) {
                     alertDiv.css(str, pos[0] + ie6);
                 } else {
+
                     alertDiv.css({
                         'top': ($(window).height() - alertDiv.outerHeight()) / 2 + pos[0] + ie6,
                         'left': ($(window).width() - alertDiv.outerWidth()) / 2 + pos[1]
                     });
                 }
             }
+            // Trova l'alert con il valore di `top` più alto
+            let maxTop = 10; // Valore di base
+            let prev_height = 30;
+
+            alertContainer.children(".alert").each(function () {
+                let currentTop = parseInt($(this).css("top"));
+                let current_height = parseInt($(this).css("height"));
+                //prev_height = current_height;
+                if (currentTop > maxTop) {
+                    maxTop = currentTop;
+                    alertDiv.css({
+                        'top': maxTop + prev_height,
+                    });
+                }
+            });
 
             if (parseInt(alertDiv.css('top')) < this.options.minTop) {
                 alertDiv.css('top', this.options.minTop);

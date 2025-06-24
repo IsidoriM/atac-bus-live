@@ -27,7 +27,7 @@
         </LangLabel>
         <LangLabel>
           <Name>TENANT</Name>
-          <Text>Terr. Unit</Text>
+          <Text>Area</Text>
         </LangLabel>
         <LangLabel>
           <Name>LASTNAME</Name>
@@ -167,7 +167,7 @@
         </LangLabel>
         <LangLabel>
           <Name>USERCODE</Name>
-          <Text>Type Document</Text>
+          <Text>Identification Code</Text>
         </LangLabel>
         <LangLabel>
           <Name>SELECT_BADGE</Name>
@@ -197,9 +197,38 @@
 			  <Name>END_DATE</Name>
 			  <Text>End date</Text>
 		  </LangLabel>
-      </Labels>
+		  <LangLabel>
+			  <Name>TYPE</Name>
+			  <Text>Type</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTHPLACE</Name>
+			  <Text>Birthplace</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>GENDER</Name>
+			  <Text>Genere</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>IDENTCODE</Name>
+			  <Text>Identification code</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>TERRITORIALCODE</Name>
+			  <Text>Territorial code</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OPERUNIT</Name>
+			  <Text>Operational unit</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>OBLIG</Name>
+			  <Text>*obligoratory</Text>
+		  </LangLabel>
+	  </Labels>
     </LangGroup>
-    <LangGroup>
+    
+	  <LangGroup>
       <Name>BTN</Name>
       <Labels>
         <LangLabel>

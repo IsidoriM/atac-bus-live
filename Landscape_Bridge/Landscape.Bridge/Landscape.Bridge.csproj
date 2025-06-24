@@ -467,6 +467,7 @@
     <Compile Include="Controllers\AcsUserBadgeImportController.cs" />
     <Compile Include="Controllers\AcsUserController.cs" />
     <Compile Include="Controllers\AcsUserGateController.cs" />
+    <Compile Include="Controllers\AcsUserImportController.cs" />
     <Compile Include="Controllers\AlarmCommadsController.cs" />
     <Compile Include="Controllers\AlarmStateController.cs" />
     <Compile Include="Controllers\AlertActionController.cs" />
@@ -508,6 +509,7 @@
     <Compile Include="Controllers\PatrolController.cs" />
     <Compile Include="Controllers\PatrolViewController.cs" />
     <Compile Include="Controllers\PlaybackController.cs" />
+    <Compile Include="Controllers\SiteImportController.cs" />
     <Compile Include="Controllers\SkedActionController.cs" />
     <Compile Include="Controllers\SkedController.cs" />
     <Compile Include="Controllers\SkedJobController.cs" />

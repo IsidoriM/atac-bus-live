@@ -56,7 +56,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsUserUpd(int TenantID, AcsUser Item)
+        public int AcsUserUpd(int UserID, AcsUser Item)
         {
             SqlCommand oComm = null;
 
@@ -68,7 +68,8 @@ namespace Landscape.DB.DAL
             if (Item.AcsUserID > 0)
                 oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = Item.AcsUserID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+            oComm.Parameters.Add("@AcsUserTenantID", SqlDbType.Int).Value = Item.AcsUserTenantID;
             oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = Item.AcsUserName;
             oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = Item.AcsUserLastName;
             oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserBirthDate);
@@ -203,13 +204,15 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsUserDel(int AcsUserID)
+        public int AcsUserDel(int UserID, int AcsUserID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsUserDel";
+
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = AcsUserID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
@@ -245,7 +248,16 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = filter.AcsUserID != null ? (object)filter.AcsUserID : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserName) ? (object)filter.AcsUserName : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserLastName) ? (object)filter.AcsUserLastName : DBNull.Value;
+
                 oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = parsedBirthDate.HasValue ? (object)parsedBirthDate.Value : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBirthStartDate", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBirthStartDate)
+                       ? (object)(Util.StringToDate(filter.AcsUserBirthStartDate) ?? (object)DBNull.Value) : DBNull.Value;
+
+                oComm.Parameters.Add("@AcsUserBirthEndDate", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AcsUserBirthEndDate)
+                        ? (object)(Util.StringToDate(filter.AcsUserBirthEndDate) ?? (object)DBNull.Value) : DBNull.Value;
+
+
                 oComm.Parameters.Add("@AcsUserBirthPlace", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserBirthPlace) ? (object)filter.AcsUserBirthPlace : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserFiscalCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserFiscalCode) ? (object)filter.AcsUserFiscalCode : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserDocumentNumber", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserDocumentNumber) ? (object)filter.AcsUserDocumentNumber : DBNull.Value;
@@ -261,8 +273,11 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@TenantCodTerr", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.TenantCodTerr) ? (object)filter.TenantCodTerr : DBNull.Value;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
-                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
-                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = string.IsNullOrEmpty(filter.OrderByField) ? (object)DBNull.Value : filter.OrderByField;
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = string.IsNullOrEmpty(filter.OrderByDir) ? (object)DBNull.Value : filter.OrderByDir.ToUpper();
+
+                //oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
+                //oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
 
 

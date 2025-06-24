@@ -61,7 +61,7 @@
 
                             </div>
 
-                            <!-- cerchio cancella-->
+                            <!-- cerchio cancella
                              <div class="circle-container">
                                  <div class="connector-line"></div>
                                  <div class="circle-import" data-id="action-import-0" data-label="Scarica modello" data-bs-toggle="tooltip" title="Svuota lista log">
@@ -70,12 +70,13 @@
                                  </div>
      
                              </div>
+                                 -->
                         </div>
 
                         <!-- Contenuto dinamico centrale -->
                         <div class="dynamic-content">
                             <label class="dynamic-label">
-                                <a class="aAcsImp action-link" href="Template_UserBadgeImport.xlsx">
+                                <a class="aAcsImp action-link" href="">
                                     <img src="img/download_import.png" alt="Scarica modello" class="dynamic-icon" />
                                     <span class="dynamic-span">Scarica modello </span>
                                 </a>
@@ -119,7 +120,7 @@
                             <i class="fa fa-info-circle" id="tooltip-message-import" data-bs-toggle="tooltip" title="Clicca sulla riga desiderata per visualizzare i dettagli"></i>
                             <h4 class="title-section-detail">§§LBL/TAB_DETAILS</h4>
                         </div>
-                        <div id="ax" class="card-new">
+                        <div id="detail-card-log" class="card-new">
                             <ul class="graph-import-list">
                             </ul>
                         </div>

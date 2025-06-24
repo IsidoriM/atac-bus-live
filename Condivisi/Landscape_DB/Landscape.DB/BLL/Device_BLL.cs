@@ -27,7 +27,6 @@ namespace Landscape.DB.BLL
         }
 
         public List<Device> DeviceGet(          int UserID,
-                                                int TenantID,
                                                 int DeviceID,
                                                 int DeviceClassID,
                                                 int SiteID,
@@ -48,7 +47,6 @@ namespace Landscape.DB.BLL
             try
             {
                 oReader = ItemDAL.DeviceGet(    UserID,
-                                                TenantID,
                                                 DeviceID,
                                                 DeviceClassID,
                                                 SiteID,
@@ -76,9 +74,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int DeviceUpd(int TenantID, Device Item)
+        public int DeviceUpd(int UserID, Device Item)
         {
-            return ItemDAL.DeviceUpd(TenantID, Item);
+            return ItemDAL.DeviceUpd(UserID, Item);
         }
 
         public int DevicePosUpd(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
@@ -96,9 +94,9 @@ namespace Landscape.DB.BLL
             return ItemDAL.DeviceLinkUpd(DeviceID, DeviceLinkID);
         }
 
-        public int DeviceDel(int DeviceID)
+        public int DeviceDel(int UserID, int DeviceID)
         {
-            return ItemDAL.DeviceDel(DeviceID);
+            return ItemDAL.DeviceDel(UserID, DeviceID);
         }
 
         public List<DeviceFilterResultDTO> DeviceFilterGet(int userId, DeviceFilter filter, out int totalPages, out int totalCount)
@@ -122,6 +120,40 @@ namespace Landscape.DB.BLL
                             DeviceSerialNumb = Util.NullStringToEmpty(reader["DeviceSerialNumb"]),
                             DeviceDeviceModelID = Util.NullNumberToZero(reader["DeviceDeviceModelID"]),
                             DeviceLocationID = Util.NullNumberToZero(reader["DeviceLocationID"]),
+                            DeviceLocationName = Util.NullStringToEmpty(reader["DeviceLocationName"]),
+                            
+                            DevicePlanPosX = Util.NullNumberToZero(reader["DevicePlanPosX"]),
+                            DevicePlanPosY = Util.NullNumberToZero(reader["DevicePlanPosY"]),
+                            DeviceSubPlanPosX = Util.NullNumberToZero(reader["DeviceSubPlanPosX"]),
+                            DeviceSubPlanPosY = Util.NullNumberToZero(reader["DeviceSubPlanPosY"]),
+                            DeviceShowPlan = Util.NullBooleanToFalse(reader["DeviceShowPlan"]),
+                            DeviceShowTree = Util.NullBooleanToFalse(reader["DeviceShowTree"]),
+                            DeviceSkipParentAttribs = Util.NullBooleanToFalse(reader["DeviceSkipParentAttribs"]),
+
+                            DeviceBrandName = Util.NullStringToEmpty(reader["DeviceBrandName"]),
+                            DeviceModelImgIconID = Util.NullNumberToZero(reader["DeviceModelImgIconID"]),
+                            DeviceTypeImgIconID = Util.NullNumberToZero(reader["DeviceTypeImgIconID"]),
+                            DeviceModelDeviceTypeID = Util.NullNumberToZero(reader["DeviceModelDeviceTypeID"]),
+
+                            IconImgId = Util.NullNumberToZero(reader["IconImgId"]),
+
+                            DeviceParentID = Util.NullNumberToZero(reader["DeviceParentID"]),
+                            Device2ParentID = Util.NullNumberToZero(reader["Device2ParentID"]),
+                            DeviceSubLocationID = Util.NullNumberToZero(reader["DeviceSubLocationID"]),
+                            DevicePmlDeviceID = Util.NullNumberToZero(reader["DevicePmlDeviceID"]),
+                            DeviceTagID = Util.NullNumberToZero(reader["DeviceTagID"]),
+
+                            DeviceClassID = Util.NullNumberToZero(reader["DeviceClassID"]),
+                            DeviceSiteID = Util.NullNumberToZero(reader["DeviceSiteID"]),
+                            SiteName = Util.NullStringToEmpty(reader["SiteName"]),
+
+                            CityID = Util.NullNumberToZero(reader["CityID"]),
+                            ProvinceID = Util.NullNumberToZero(reader["ProvinceID"]),
+                            RegionID = Util.NullNumberToZero(reader["RegionID"]),
+                            CityName = Util.NullStringToEmpty(reader["CityName"]),
+                            ProvinceName = Util.NullStringToEmpty(reader["ProvinceName"]),
+                            RegionName = Util.NullStringToEmpty(reader["RegionName"]),
+
                             DeviceOnMaintenance = Util.NullBooleanToFalse(reader["DeviceOnMaintenance"]),
 
                             DeviceModelName = Util.NullStringToEmpty(reader["DeviceModelName"]),
