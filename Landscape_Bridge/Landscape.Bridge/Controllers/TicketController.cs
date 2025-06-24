@@ -48,8 +48,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
             StringContent parameter = core.Content<ticket>(acs);
             string command = core.getUrl("Ticket/TicketUpd");

@@ -30,6 +30,62 @@
 				  <Name>LF</Name>
 				  <Text> (LF)</Text>
 			  </LangLabel>
+			  <LangLabel>
+				  <Name>TENANT</Name>
+				  <Text>Area</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ID</Name>
+				  <Text>ID</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TITLE</Name>
+				  <Text>Keys</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE</Name>
+				  <Text>Marking</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>SN</Name>
+				  <Text>Label</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>TYPE</Name>
+				  <Text>Type</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CODE_LF</Name>
+				  <Text>Code B</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>CLASS</Name>
+				  <Text>Classification</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>OBLIG</Name>
+				  <Text>*obligoratory</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ASSIGNED</Name>
+				  <Text>Assigned</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>ACTIVE</Name>
+				  <Text>Active</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>REVAL_HOURS</Name>
+				  <Text>Reval. hours (gg/hh:mm)</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>START_DATE</Name>
+				  <Text>Start of validity</Text>
+			  </LangLabel>
+			  <LangLabel>
+				  <Name>END_DATE</Name>
+				  <Text>End of validity</Text>
+			  </LangLabel>
 		  </Labels>
 	  </LangGroup>
     <LangGroup>
@@ -67,6 +123,10 @@
           <Name>ENTER_CODE</Name>
           <Text>Enter the key code</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ENTER_TENANT</Name>
+			  <Text>Select the area</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>ENTER_SN</Name>
           <Text>Enter the serial number</Text>

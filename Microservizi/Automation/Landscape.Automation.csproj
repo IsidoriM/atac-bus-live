@@ -348,7 +348,6 @@
     <Compile Include="Controllers\SkedController.cs" />
     <Compile Include="Controllers\SkedJobController.cs" />
     <Compile Include="Controllers\StatCountController.cs" />
-    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="DataFormat.cs" />
     <Compile Include="DualKey.cs" />
     <Compile Include="Global.asax.cs">

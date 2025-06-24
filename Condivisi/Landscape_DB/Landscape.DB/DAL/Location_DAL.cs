@@ -84,7 +84,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationInfoGet(int TenantID, int LocationID, bool GetThumbs)
+        public SqlDataReader LocationInfoGet(int UserID, int TenantID, int LocationID, bool GetThumbs)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -94,6 +94,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationInfoGet";
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@GetThumbs", SqlDbType.Bit).Value = GetThumbs;
@@ -106,7 +107,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationPlanThumbGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        public SqlDataReader LocationPlanThumbGet(int UserID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -117,7 +118,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationPlanThumbGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@ParentLocationID", SqlDbType.Int).Value = ParentLocationID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
@@ -131,7 +131,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader LocationPlanImageGet(int UserID, int TenantID, int LocationID, int SiteID, int PlanID)
+        public SqlDataReader LocationPlanImageGet(int UserID, int LocationID, int SiteID, int PlanID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -142,7 +142,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "LocationPlanImageGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = SiteID;
                 oComm.Parameters.Add("@PlanID", SqlDbType.Int).Value = PlanID;
@@ -155,7 +154,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int LocationUpd(Location Item)
+        public int LocationUpd(int UserID, Location Item)
         {
             DataRow row;
             SqlCommand oComm = null;
@@ -165,6 +164,7 @@ namespace Landscape.DB.DAL
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "LocationUpd";
 
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = Item.LocationID;
 
             if (Item.ParentLocationID>0)
@@ -255,13 +255,14 @@ namespace Landscape.DB.DAL
         }
 
 
-        public int LocationDel(int LocationID)
+        public int LocationDel(int UserID, int LocationID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "LocationDel";
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

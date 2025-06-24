@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new NotifyGroup_DAL();
         }
 
-        public List<NotifyGroup> NotifyGroupGet(int TenantID, int PageNumber, int PageSize)
+        public List<NotifyGroup> NotifyGroupGet(int UserID, int PageNumber, int PageSize)
         {
             NotifyGroup _Item = default(NotifyGroup);
             List<NotifyGroup> Lista = new List<NotifyGroup>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.NotifyGroupGet(TenantID, PageNumber, PageSize);
+                oReader = ItemDAL.NotifyGroupGet(UserID, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new NotifyGroup();

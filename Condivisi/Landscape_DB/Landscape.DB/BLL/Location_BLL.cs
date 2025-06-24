@@ -74,7 +74,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<LocationInfo> LocationInfoGet(int TenantID, int LocationID, bool GetThumbs)
+        public List<LocationInfo> LocationInfoGet(int UserID, int TenantID, int LocationID, bool GetThumbs)
         {
             LocationInfo _Item = default(LocationInfo);
             List<LocationInfo> Lista = new List<LocationInfo>();
@@ -82,7 +82,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationInfoGet(TenantID, LocationID, GetThumbs);
+                oReader = ItemDAL.LocationInfoGet(UserID, TenantID, LocationID, GetThumbs);
                 while (oReader.Read())
                 {
                     _Item = new LocationInfo();
@@ -98,7 +98,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<Location> LocationPlanThumbGet(int UserID, int TenantID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
+        public List<Location> LocationPlanThumbGet(int UserID, int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
             Location _Item = default(Location);
             List<Location> Lista = new List<Location>();
@@ -106,7 +106,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationPlanThumbGet(UserID, TenantID, LocationID, ParentLocationID, SiteID, PlanID);
+                oReader = ItemDAL.LocationPlanThumbGet(UserID, LocationID, ParentLocationID, SiteID, PlanID);
                 while (oReader.Read())
                 {
                     _Item = new Location();
@@ -122,7 +122,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<Location> LocationPlanImageGet(int UserID, int TenantID, int LocationID, int SiteID, int PlanID)
+        public List<Location> LocationPlanImageGet(int UserID, int LocationID, int SiteID, int PlanID)
         {
             Location _Item = default(Location);
             List<Location> Lista = new List<Location>();
@@ -130,7 +130,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.LocationPlanImageGet(UserID, TenantID, LocationID, SiteID, PlanID);
+                oReader = ItemDAL.LocationPlanImageGet(UserID, LocationID, SiteID, PlanID);
                 while (oReader.Read())
                 {
                     _Item = new Location();
@@ -170,9 +170,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int LocationUpd(Location Item)
+        public int LocationUpd(int UserID, Location Item)
         {
-            return ItemDAL.LocationUpd(Item);
+            return ItemDAL.LocationUpd(UserID, Item);
         }
 
         public List<LocationFilterResultDTO> LocationFilterGet(int userId, LocationFilter filter, out int totalPages, out int totalCount)
@@ -235,9 +235,9 @@ namespace Landscape.DB.BLL
             return result;
         }
 
-        public int LocationDel(int LocationID)
+        public int LocationDel(int UserID, int LocationID)
         {
-            return ItemDAL.LocationDel(LocationID);
+            return ItemDAL.LocationDel(UserID, LocationID);
         }
 
         Location PopulateFromReader(SqlDataReader dr)

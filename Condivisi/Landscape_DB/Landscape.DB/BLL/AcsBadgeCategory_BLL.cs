@@ -23,7 +23,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new AcsBadgeCategory_DAL();
         }
 
-        public List<AcsBadgeCategory> AcsBadgeCategoryGet(int TenantID, int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
+        public List<AcsBadgeCategory> AcsBadgeCategoryGet(int UserID, int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
             AcsBadgeCategory _Item = default(AcsBadgeCategory);
             List<AcsBadgeCategory> Lista = new List<AcsBadgeCategory>();
@@ -31,7 +31,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsBadgeCategoryGet(TenantID, AcsBadgeCategoryID, AcsBadgeID, AcsCategoryID, PageNumber, PageSize);
+                oReader = ItemDAL.AcsBadgeCategoryGet(UserID, AcsBadgeCategoryID, AcsBadgeID, AcsCategoryID, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsBadgeCategory();
@@ -47,14 +47,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsBadgeCategoryUpd(int TenantID, AcsBadgeCategory Item)
+        public int AcsBadgeCategoryUpd(int UserID, AcsBadgeCategory Item)
         {
-            return ItemDAL.AcsBadgeCategoryUpd(TenantID, Item);
+            return ItemDAL.AcsBadgeCategoryUpd(UserID, Item);
         }
 
-        public int AcsBadgeCategoryDel(int TenantID, int AcsBadgeCategoryID)
+        public int AcsBadgeCategoryDel(int UserID, int AcsBadgeCategoryID)
         {
-            return ItemDAL.AcsBadgeCategoryDel(TenantID, AcsBadgeCategoryID);
+            return ItemDAL.AcsBadgeCategoryDel(UserID, AcsBadgeCategoryID);
         }
 
         AcsBadgeCategory PopulateFromReader(SqlDataReader dr)

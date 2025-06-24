@@ -106,7 +106,7 @@ namespace Landscape.CurrentDeviceStatus
                         User_BLL user_bll = new User_BLL();
 
                         await semaphore.WaitAsync();//inserimeto semaforo per impedire la creazione dello stesso utente più volte
-                        User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, username, null, null).FirstOrDefault();
+                        User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, username, null, null).FirstOrDefault();
                         int UserRoleID = GetUserRole();
                         //se utente non esiste si crea uno nuovo
                         if (OneUser == null)
@@ -173,7 +173,7 @@ namespace Landscape.CurrentDeviceStatus
                                 
                                 userAD.AuthType = "AD";
                                 int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                                OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, username, null, null).FirstOrDefault();
+                                OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, username, null, null).FirstOrDefault();
                             }
                             catch (Exception ex)
                             {

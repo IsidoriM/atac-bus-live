@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>accessControlAssignment.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Persons</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Lastname</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FISCAL_CODE</Name>
+					<Text>Fiscal code</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>BADGE_CODE</Name>
+					<Text>Branding</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>BADGE_SN</Name>
+					<Text>Marker</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT_USER</Name>
+					<Text>User Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT_BADGE</Name>
+					<Text>Badge Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTIVE</Name>
+					<Text>Active</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>START_DATE</Name>
+					<Text>Start Date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>END_DATE</Name>
+					<Text>End Date</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>IMPORT</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>BULK IMPORT</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>INFO</Name>
+					<Text><![CDATA[The function allows you to import an Excel file containing the assignments between people and keys within the relevant tenants.<br/>The data can be added, updated and in the case of keys, even deleted.]]></Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LINKS</Name>
+					<Text><![CDATA[<a class="aAcsImp" href="Template_ACS_Import.xlsx">Download</a>&nbsp;the template, enter the requested data and&nbsp;<label for="files" style="margin-bottom:0 !important"> <a class="aAcsImp">import it</a>&nbsp;to the system.</label>]]></Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>No records</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Total</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_PDF</Name>
+					<Text>Export to PDF file</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_CSV</Name>
+					<Text>Export to CSV file</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_XLS</Name>
+					<Text>Export to XLS file</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CSV</Name>
+					<Text>choose csv file to import </Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

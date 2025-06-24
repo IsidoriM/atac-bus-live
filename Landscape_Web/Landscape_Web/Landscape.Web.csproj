@@ -339,6 +339,7 @@
     <Content Include="dist\pages\cameraViewLiteExt.min.js" />
     <Content Include="dist\pages\configAlarmCommands.min.js" />
     <Content Include="dist\pages\configDevice.min.js" />
+    <Content Include="dist\pages\configLocation.min.js" />
     <Content Include="dist\pages\configNotice.min.js" />
     <Content Include="dist\pages\configNoticeGroup.min.js" />
     <Content Include="dist\pages\configNoticeLevel.min.js" />
@@ -351,6 +352,7 @@
     <Content Include="dist\pages\configRule.min.js" />
     <Content Include="dist\pages\configSite.min.js" />
     <Content Include="dist\pages\configTenant.min.js" />
+    <Content Include="dist\pages\configUser.min.js" />
     <Content Include="dist\pages\configView.min.js" />
     <Content Include="dist\pages\dashboard.min.js" />
     <Content Include="dist\pages\default.min.js" />
@@ -461,6 +463,7 @@
     <Content Include="lang\en\Dashboard.aspx.xml" />
     <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\en\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\en\js\pages\accessControlGates.js.xml" />
@@ -484,6 +487,7 @@
     <Content Include="lang\it\controls\cameraViewMini.html.xml" />
     <Content Include="lang\it\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAreaLog.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlAssignment.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\it\js\pages\accessControlGates.js.xml" />

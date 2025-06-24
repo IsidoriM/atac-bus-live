@@ -97,8 +97,8 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsHolidayDel/{AcsHolidayID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsHolidayDel(int AcsHolidayID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsHolidayDel/{AcsHolidayID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsHolidayDel(int AcsHolidayID, int UserID, int RoleID)
         {
             try
             {
@@ -107,7 +107,7 @@ namespace Landscape.AccessControl.Controllers
                 #region RDD LoggerOperator
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_HOLIDAY,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsHoliday_bll); lo.SetOldValue(AcsHolidayID);
                 #endregion
                 result = AcsHoliday_bll.AcsHolidayDel(AcsHolidayID);

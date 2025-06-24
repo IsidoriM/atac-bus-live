@@ -243,7 +243,36 @@
 			  <Name>PHONE</Name>
 			  <Text>Telefono</Text>
 		  </LangLabel>
-      </Labels>
+		  <LangLabel>
+			  <Name>TENANT</Name>
+			  <Text>Area</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_DATE</Name>
+			  <Text>Data di nascita</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>BIRTH_PLACE</Name>
+			  <Text>Luogo di nascita</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>START_WORK_DATE</Name>
+			  <Text>Data inizio rapporto</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>END_WORK_DATE</Name>
+			  <Text>Data fine rapporto</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE</Name>
+			  <Text>Ruolo</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>DOCUMENT_NUMBER</Name>
+			  <Text>N. Documento</Text>
+		  </LangLabel>
+
+	  </Labels>
     </LangGroup>
   </Groups>
 </LangFile>

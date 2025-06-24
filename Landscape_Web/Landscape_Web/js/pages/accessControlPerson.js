@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 8;
+var pageSize = 7;
 var imgOk = false;
 var searchTextAcsUserID = 0;
 var searchTextAcsUserLastName = null;
@@ -306,6 +306,7 @@ function updateItem_ALL() {
         });
         _AcsUserBadge_AcsGateGroup_AcsTime[value] = _AcsGateGroup_AcsTime;
     });
+
 
     _api("GetIntObj", "AcsUser", "AcsUserUpd_ALL", {
         AcsUserID: selectedID(),
@@ -701,9 +702,9 @@ function onSelectionChanged() {
             dataGetAcsBadge();
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
-
+                debugger
                 let tenant_ids = _vars.Tenants.map(x => x.TenantID)
-                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [tenant_ids] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
+                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: tenant_ids }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
             });
         });
     }
@@ -2775,7 +2776,7 @@ function BtnSendToken() {
 
 }
 function dataGetAcsBadge() { // chri
-    _api("getList", "AcsBadge", "AcsBadgeGet", "0/0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadge);
+    _api("getList", "AcsBadge", "AcsBadgeGet", "0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadge);
 }
 
 function getDataGetAcsTime(result) {
@@ -2808,7 +2809,7 @@ function dataGetAcsUserBadgeAssigned() {
 
 //RDD gestione visibilità badge tenant corrente
 function dataGetAcsBadgeTenant() {
-    _api("getList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadgeTenant);
+    _api("getList", "AcsBadge", "AcsBadgeGet", "0/NULL/NULL/NULL/0/NULL/0/0/0", getDataGetAcsBadgeTenant);
 }
 function getDataGetAcsBadgeTenant(result) {
     allAcsBadgeTenant = result;
@@ -3268,7 +3269,7 @@ function openFilterTable() {
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsUserID",
         get filter_value() { return searchTextAcsUserID; },
         set filter_value(value) { return searchTextAcsUserID = value; },
@@ -3279,19 +3280,8 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
     },
     {
-        field: "type",
-        label: "Tipologia Utente",
-        order: "AcsUserTypeID",
-        get filter_value() { return searchTextAcsUserType; },
-        set filter_value(value) { return searchTextAcsUserType = value; },
-        type: "select",
-        include: true,
-        get filterOptions() { return reduceSelectGeneral(allAcsUserType2); },
-        funzioneCallback: (value) => console.log(`Filtro Tipologia utente: ${value}`)
-    },
-    {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextAcsTenant; },
         set filter_value(value) { return searchTextAcsTenant = value; },
@@ -3303,8 +3293,41 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro Tipologia utente: ${value}`)
     },
     {
+        field: "terrCode",
+        label: "§§TBL/TERRITORIALCODE",
+        order: "TenantCodTerr",
+        get filter_value() { return searchAcsUserTerrCode; },
+        set filter_value(value) { return searchAcsUserTerrCode = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Badge: ${value}`)
+    },
+    {
+        field: "operUnit",
+        label: "§§TBL/OPERUNIT",
+        order: "AcsUserOperUnit",
+        get filter_value() { return searchAcsUserOperUnit; },
+        set filter_value(value) { return searchAcsUserOperUnit = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Codice territoriale: ${value}`)
+    },
+    {
+        field: "type",
+        label: "§§TBL/TYPE",
+        order: "AcsUserTypeID",
+        get filter_value() { return searchTextAcsUserType; },
+        set filter_value(value) { return searchTextAcsUserType = value; },
+        type: "select",
+        include: true,
+        get filterOptions() { return reduceSelectGeneral(allAcsUserType2); },
+        funzioneCallback: (value) => console.log(`Filtro Tipologia utente: ${value}`)
+    },
+    {
         field: "lastname",
-        label: "Cognome",
+        label: "§§TBL/LASTNAME",
         order: "AcsUserLastName",
         get filter_value() { return searchTextAcsUserLastName; },
         set filter_value(value) { return searchTextAcsUserLastName = value; },
@@ -3315,7 +3338,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "AcsUserName",
         get filter_value() { return searchTextAcsUserName; },
         set filter_value(value) { return searchTextAcsUserName = value; },
@@ -3325,8 +3348,19 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro Nome: ${value}`)
     },
     {
+        field: "gender",
+        label: "§§TBL/GENDER",
+        order: "GenderID",
+        get filter_value() { return searchAcsUserGender; },
+        set filter_value(value) { return searchAcsUserGender = value; },
+        type: "select",
+        include: true,
+        get filterOptions() { return reduceSelectGeneral(allAcsGender2); },
+        funzioneCallback: (value) => console.log(`Filtro Genere: ${value}`)
+    },
+    {
         field: "birthPlace",
-        label: "Luogo di nascita",
+        label: "§§TBL/BIRTH_PLACE",
         order: "AcsUserBirthPlace",
         get filter_value() { return searchAcsUserBirthPlace; },
         set filter_value(value) { return searchAcsUserBirthPlace = value; },
@@ -3337,7 +3371,7 @@ const filterConfig = [
     },
     {
         field: "birthDate",
-        label: "Data di nascita",
+        label: "§§TBL/BIRTH_DATE",
         order: "AcsUserBirthDate",
         get filter_value() { return searchAcsUserBirthDate; },
         set filter_value(value) { return searchAcsUserBirthDate = value; },
@@ -3348,7 +3382,7 @@ const filterConfig = [
     },
     {
         field: "startDate",
-        label: "Data inizio rapporto",
+        label: "§§TBL/START_WORK_DATE",
         order: "AcsUserStartWorkDate",
         get filter_value() { return searchTxtAcsUserStartWorkDate; },
         set filter_value(value) { return searchTxtAcsUserStartWorkDate = value; },
@@ -3360,7 +3394,7 @@ const filterConfig = [
     },
     {
         field: "endDate",
-        label: "Data fine rapporto",
+        label: "§§TBL/END_WORK_DATE",
         order: "AcsUserEndWorkDate",
         get filter_value() { return searchTxtAcsUserEndWorkDate; },
         set filter_value(value) { return searchTxtAcsUserEndWorkDate = value; },
@@ -3371,19 +3405,8 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro luogo di nascita: ${value}`)
     },
     {
-        field: "gender",
-        label: "Genere",
-        order: "GenderID",
-        get filter_value() { return searchAcsUserGender; },
-        set filter_value(value) { return searchAcsUserGender = value; },
-        type: "select",
-        include: true,
-        get filterOptions() { return reduceSelectGeneral(allAcsGender2); },
-        funzioneCallback: (value) => console.log(`Filtro Genere: ${value}`)
-    },
-    {
         field: "codFIsc",
-        label: "Codice fiscale",
+        label: "§§TBL/FISCAL_CODE",
         order: "AcsUserFiscalCode",
         get filter_value() { return searchTextAcsUserFiscalCode; },
         set filter_value(value) { return searchTextAcsUserFiscalCode = value; },
@@ -3396,7 +3419,7 @@ const filterConfig = [
    
     {
         field: "company",
-        label: "Azienda",
+        label: "§§TBL/COMPANY",
         order: "AcsUserCompanyID",
         get filter_value() { return searchTextAcsUserCompany; },
         set filter_value(value) { return searchTextAcsUserCompany = value; },
@@ -3408,7 +3431,7 @@ const filterConfig = [
     },
     {
         field: "identCode",
-        label: "Matricola",
+        label: "§§TBL/IDENTCODE",
         order: "AcsUserIdentCode",
         get filter_value() { return searchAcsUserIdentCode; },
         set filter_value(value) { return searchAcsUserIdentCode = value; },
@@ -3417,29 +3440,6 @@ const filterConfig = [
         include: true,
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro Azienda: ${value}`)
-    },
-    {
-        field: "terrCode",
-        label: "Codice Territoriale",
-        order: "TenantCodTerr",
-        get filter_value() { return searchAcsUserTerrCode; },
-        set filter_value(value) { return searchAcsUserTerrCode = value; },
-        type: "text",
-        include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro Badge: ${value}`)
-    },
-   
-    {
-        field: "operUnit",
-        label: "Unità operativa",
-        order: "AcsUserOperUnit",
-        get filter_value() { return searchAcsUserOperUnit; },
-        set filter_value(value) { return searchAcsUserOperUnit = value; },
-        type: "text",
-        include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro Codice territoriale: ${value}`)
     },
     {
         field: "note",
@@ -3455,7 +3455,7 @@ const filterConfig = [
     },
     {
         field: "docNum",
-        label: "Doc num",
+        label: "§§TBL/DOCUMENT_NUMBER",
         order: "AcsUserDocumentNumber",
         get filter_value() { return searchTextAcsUserDocNum; },
         set filter_value(value) { return searchTextAcsUserDocNum = value; },
@@ -3467,7 +3467,7 @@ const filterConfig = [
     },
     {
         field: "email",
-        label: "Indirizzo email",
+        label: "§§TBL/EMAIL",
         order: "AcsUserEmail",
         get filter_value() { return searchAcsUserEmail; },
         set filter_value(value) { return searchAcsUserEmail = value; },
@@ -3479,7 +3479,7 @@ const filterConfig = [
     },
     {
         field: "phone",
-        label: "Telefono",
+        label: "§§TBL/PHONE",
         order: "AcsUserPhone",
         get filter_value() { return searchAcsUserPhone; },
         set filter_value(value) { return searchAcsUserPhone = value; },
@@ -3491,7 +3491,7 @@ const filterConfig = [
 
     {
         field: "role",
-        label: "Ruolo",
+        label: "§§TBL/ROLE",
         order: "AcsUserRoleID",
         get filter_value() { return searchTextAcsUserRole; },
         set filter_value(value) { return searchTextAcsUserRole = value; },

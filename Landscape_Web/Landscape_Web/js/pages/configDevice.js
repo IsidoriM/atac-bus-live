@@ -27,7 +27,7 @@ var allBadgeRegions, allBadgeRegions2, allBadgeProvinces, allBadgeProvinces2 = n
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "DeviceID",
         get filter_value() { return searchTextBadgeID; },
         set filter_value(value) { return searchTextBadgeID = value; },
@@ -38,7 +38,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "DeviceName",
         get filter_value() { return searchTextBadgeName; },
         set filter_value(value) { return searchTextBadgeName = value; },
@@ -49,7 +49,7 @@ const filterConfig = [
     },
     {
         field: "sn",
-        label: "Serial Number",
+        label: "§§TBL/SN",
         order: "DeviceSerialNumb",
         get filter_value() { return searchTextAcsBadgeSN; },
         set filter_value(value) { return searchTextAcsBadgeSN = value; },
@@ -60,7 +60,7 @@ const filterConfig = [
     },
     {
         field: "type",
-        label: "Tipo Dispositivo",
+        label: "§§TBL/TYPE",
         order: "DeviceDeviceModelID",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },
@@ -71,7 +71,7 @@ const filterConfig = [
     },
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextBadgeTenant; },
         set filter_value(value) { return searchTextBadgeTenant = value; },
@@ -84,7 +84,7 @@ const filterConfig = [
     },
     {
         field: "region",
-        label: "Regione",
+        label: "§§TBL/REGION",
         order: "RegionID",
         get filter_value() { return searchTextBadgeRegion; },
         set filter_value(value) { return searchTextBadgeRegion = value; },
@@ -96,7 +96,7 @@ const filterConfig = [
     },
     {
         field: "province",
-        label: "Provincia",
+        label: "§§TBL/PROVINCE",
         order: "ProvinceID",
         get filter_value() { return searchTextBadgeProvince; },
         set filter_value(value) { return searchTextBadgeProvince = value; },
@@ -108,7 +108,7 @@ const filterConfig = [
     },
     {
         field: "site",
-        label: "Sito",
+        label: "§§TBL/SITE",
         order: "SiteName",
         get filter_value() { return searchTextBadgeSite; },
         set filter_value(value) { return searchTextBadgeSite = value; },
@@ -120,7 +120,7 @@ const filterConfig = [
     },
     {
         field: "location",
-        label: "Ubicazione",
+        label: "§§TBL/LOCATION",
         order: "DeviceLocationName",
         get filter_value() { return searchTextBadgeLocation; },
         set filter_value(value) { return searchTextBadgeLocation = value; },

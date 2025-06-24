@@ -47,14 +47,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsGateGroupDeviceUpd(int TenantID, AcsGateGroupDevice Item)
+        public int AcsGateGroupDeviceUpd(int UserID, AcsGateGroupDevice Item)
         {
-            return ItemDAL.AcsGateGroupDeviceUpd(TenantID, Item);
+            return ItemDAL.AcsGateGroupDeviceUpd(UserID, Item);
         }
 
-        public int AcsGateGroupDeviceDel(int TenantID, int AcsGateGroupDeviceID)
+        public int AcsGateGroupDeviceDel(int UserID, int AcsGateGroupDeviceID)
         {
-            return ItemDAL.AcsGateGroupDeviceDel(TenantID, AcsGateGroupDeviceID);
+            return ItemDAL.AcsGateGroupDeviceDel(UserID, AcsGateGroupDeviceID);
         }
 
         AcsGateGroupDevice PopulateFromReader(SqlDataReader dr)

@@ -69,7 +69,7 @@ namespace Landscape.Web
                         classid = classifications.First().AcsBadgeClassificationID;
                     }
                     var result = Glb.Api(vars.ClientID).
-                         GetList("AcsBadge", "AcsBadgeGet", vars.TenantID + $"/{Param[0]}/{Param[1]}/{Param[2]}/{Param[3]}/0/{Param[4]}/{classid}/0/0").
+                         GetList("AcsBadge", "AcsBadgeGet", $"{Param[0]}/{Param[1]}/{Param[2]}/{Param[3]}/0/{Param[4]}/{classid}/0/0").
                          Result.ToObject<List<AcsBadge>>();
                     foreach (var item in result)
                     {

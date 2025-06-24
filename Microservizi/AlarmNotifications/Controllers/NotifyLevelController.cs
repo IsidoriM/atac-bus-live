@@ -16,14 +16,14 @@ namespace Landscape.AlarmNotifications.Controllers
     [RoutePrefix("NotifyLevel")]
     public class NotifyLevelController : ApiController
     {
-        [HttpGet, Route("NotifyLevelGet/{PageNumber}/{PageSize}/{TenantID}")]
-        public HttpResponseMessage NotifyLevelGet(int PageNumber, int PageSize, int TenantID)
+        [HttpGet, Route("NotifyLevelGet/{PageNumber}/{PageSize}/{UserID}")]
+        public HttpResponseMessage NotifyLevelGet(int PageNumber, int PageSize, int UserID)
         {
             try
             {
                 List<NotifyLevel> result;
                 NotifyLevel_BLL NotifyLevel_bll = new NotifyLevel_BLL();
-                result = NotifyLevel_bll.NotifyLevelGet(TenantID, PageNumber, PageSize);
+                result = NotifyLevel_bll.NotifyLevelGet(UserID, PageNumber, PageSize);
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -48,14 +48,14 @@ namespace Landscape.AlarmNotifications.Controllers
 
         }
 
-        [HttpGet, Route("NotifyLevelInfoGet/{TenantID}")]
-        public HttpResponseMessage NotifyLevelInfoGet(int TenantID)
+        [HttpGet, Route("NotifyLevelInfoGet/{UserID}")]
+        public HttpResponseMessage NotifyLevelInfoGet(int UserID)
         {
             try
             {
                 List<NotifyLevelInfo> result;
                 NotifyLevel_BLL NotifyLevel_bll = new NotifyLevel_BLL();
-                result = NotifyLevel_bll.NotifyLevelInfoGet(TenantID);
+                result = NotifyLevel_bll.NotifyLevelInfoGet(UserID);
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

@@ -12,7 +12,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader AcsGateGroupGet(int UserID, int TenantID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
+        public SqlDataReader AcsGateGroupGet(int UserID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -23,7 +23,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AcsGateGroupGet";
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = AcsGateGroupID;
                 oComm.Parameters.Add("@AcsGateGroupName", SqlDbType.VarChar).Value = AcsGateGroupName;
                 oComm.Parameters.Add("@AcsGateGroupLocationID", SqlDbType.Int).Value = AcsGateGroupLocationID;
@@ -40,7 +39,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsGateGroupUpd(int UserID, int TenantID, AcsGateGroup Item)
+        public int AcsGateGroupUpd(int UserID, AcsGateGroup Item)
         {
             SqlCommand oComm = null;
 
@@ -53,7 +52,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = Item.AcsGateGroupID;
 
             oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@AcsGateTenantID", SqlDbType.Int).Value = Item.TenantID;
             oComm.Parameters.Add("@AcsGateGroupName", SqlDbType.VarChar).Value = Item.AcsGateGroupName;
             oComm.Parameters.Add("@AcsGateGroupLocationID", SqlDbType.Int).Value = Item.AcsGateGroupLocationID;
 
@@ -74,14 +73,14 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsGateGroupDel(int TenantID, int AcsGateGroupID)
+        public int AcsGateGroupDel(int UserID, int AcsGateGroupID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsGateGroupDel";
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = AcsGateGroupID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

@@ -82,7 +82,7 @@ namespace Landscape.DB.DAL
         }
 
 
-        public int AcsUserBadgeUpd(int TenantID, AcsUserBadge Item)
+        public int AcsUserBadgeUpd(int UserID, AcsUserBadge Item)
         {
             SqlCommand oComm = null;
 
@@ -94,7 +94,7 @@ namespace Landscape.DB.DAL
             if (Item.AcsUserBadgeID > 0)
                 oComm.Parameters.Add("@AcsUserBadgeID", SqlDbType.Int).Value = Item.AcsUserBadgeID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = Item.AcsUserID;
             oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = Item.AcsBadgeID;
             oComm.Parameters.Add("@AcsUserBadgeDateStart", SqlDbType.DateTime).Value = Util.StringToDateTime(Item.AcsUserBadgeDateStart);

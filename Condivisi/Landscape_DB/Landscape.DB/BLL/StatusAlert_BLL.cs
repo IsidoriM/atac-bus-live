@@ -25,7 +25,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new StatusAlert_DAL();
         }
 
-        public List<StatusAlert> StatusAlertGet(int TenantID)
+        public List<StatusAlert> StatusAlertGet(int UserID)
         {
             StatusAlert _Item = default(StatusAlert);
             List<StatusAlert> Lista = new List<StatusAlert>();
@@ -33,7 +33,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.StatusAlertGet(TenantID);
+                oReader = ItemDAL.StatusAlertGet(UserID);
                 while (oReader.Read())
                 {
                     _Item = new StatusAlert();

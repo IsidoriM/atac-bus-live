@@ -56,7 +56,7 @@ namespace Landscape.Automation.Controllers
                 Page_BLL Page_bll = new Page_BLL();
                 int UserID = Global.GetCurrentUserID(this);
                 int TenantID = Global.GetCurrentTenantID(this);
-                result = Page_bll.PageDeviceNavGet(DeviceID, SameModel, UserID, TenantID);
+                result = Page_bll.PageDeviceNavGet(DeviceID, SameModel, UserID);
                 Page_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

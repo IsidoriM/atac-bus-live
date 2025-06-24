@@ -25,29 +25,29 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpPost, Route("AcsGroupFreeAccessUpd")]
-        public HttpResponseMessage AcsGroupFreeAccessUpdAsync(AcsGroupFreeAccess Item)
-        {
-            acsGroupFreeAccess acs = new acsGroupFreeAccess()
-            {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
-            };
-            StringContent parameter = core.Content<acsGroupFreeAccess>(acs);
-            string command = core.getUrl("AcsGroupFreeAccess/AcsGroupFreeAccessUpd");
-            return bridge.CallPost(command, parameter);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpPost, Route("AcsGroupFreeAccessUpd")]
+        //public HttpResponseMessage AcsGroupFreeAccessUpdAsync(AcsGroupFreeAccess Item)
+        //{
+        //    acsGroupFreeAccess acs = new acsGroupFreeAccess()
+        //    {
+        //        item = Item,
+        //        UserID = Global.GetCurrentUserID(this),
+        //        RoleID = Global.GetCurrentRoleID(this),
+        //        TenantID = Global.GetCurrentTenantID(this),
+        //    };
+        //    StringContent parameter = core.Content<acsGroupFreeAccess>(acs);
+        //    string command = core.getUrl("AcsGroupFreeAccess/AcsGroupFreeAccessUpd");
+        //    return bridge.CallPost(command, parameter);
+        //}
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("AcsGroupFreeAccessDel/{AcsGroupFreeAccessID}")]
-        public HttpResponseMessage AcsGroupFreeAccessDelAsync(int AcsGroupFreeAccessID)
-        {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessDel/{AcsGroupFreeAccessID.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpGet, Route("AcsGroupFreeAccessDel/{AcsGroupFreeAccessID}")]
+        //public HttpResponseMessage AcsGroupFreeAccessDelAsync(int AcsGroupFreeAccessID)
+        //{
+        //    int TenantID = Global.GetCurrentTenantID(this);
+        //    string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessDel/{AcsGroupFreeAccessID.ToString()}/{TenantID.ToString()}");
+        //    return bridge.CallGet(command);
+        //}
     }
 }

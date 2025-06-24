@@ -77,7 +77,7 @@ namespace Landscape.TicketManagement.Controllers
                 int UserID = Global.GetCurrentUserID(this);
                 // int TenantID = Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Admin ? -1 : Global.GetCurrentTenantID(this);
                 int TenantID = Global.GetCurrentTenantID(this);
-                result = status_bll.StatusDeviceGet(UserID, TenantID, Params);
+                result = status_bll.StatusDeviceGet(Params);
                 status_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

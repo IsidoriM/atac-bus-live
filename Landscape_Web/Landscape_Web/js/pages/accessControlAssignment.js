@@ -469,7 +469,6 @@ function onSearchAssignmentActive(th, name_column) {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
-                    debugger;
                     searchBooleanAcsUserBadgeActive = null;
                     stickyTable.managerValueFilter(null, th, 'boolean');
                     pagingPageNumber = 0;
@@ -739,12 +738,10 @@ function initFilterPanel(config, idFilterPanel) {
 
 /*  Variabili da settare in pagina  */
 
- 
-
 const filterConfig = [
     {
         field: "lastname",
-        label: "Cognome",
+        label: "§§TBL/LASTNAME",
         order: "AcsUserLastName",
         get filter_value() { return searchTextAcsUserLastName; },
         set filter_value(value) { return searchTextAcsUserLastName = value; },
@@ -755,7 +752,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "AcsUserName",
         get filter_value() { return searchTextAcsUserName; },
         set filter_value(value) { return searchTextAcsUserName = value; },
@@ -766,7 +763,7 @@ const filterConfig = [
     },
     {
         field: "codFIsc",
-        label: "Codice fiscale",
+        label: "§§TBL/FISCAL_CODE",
         order: "AcsUserFiscalCode",
         get filter_value() { return searchTextAcsUserFiscalCode; },
         set filter_value(value) { return searchTextAcsUserFiscalCode = value; },
@@ -777,7 +774,7 @@ const filterConfig = [
     },
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextAcsUserBadgeTenant; },
         set filter_value(value) { return searchTextAcsUserBadgeTenant = value; },
@@ -788,7 +785,7 @@ const filterConfig = [
     },
     {
         field: "badge",
-        label: "Etichetta",
+        label: "§§TBL/BADGE_SN",
         order: "AcsBadgeSN",
         get filter_value() { return searchTextAcsUserBadgeSN; },
         set filter_value(value) { return searchTextAcsUserBadgeSN = value; },
@@ -799,7 +796,7 @@ const filterConfig = [
     },
     {
         field: "badgeCode",
-        label: "Marcatura",
+        label: "§§TBL/BADGE_CODE",
         order: "AcsBadgeCode",
         get filter_value() { return searchTextAcsUserBadgeCode; },
         set filter_value(value) { return searchTextAcsUserBadgeCode = value; },
@@ -811,7 +808,7 @@ const filterConfig = [
 
     {
         field: "active",
-        label: "Attiva",
+        label: "§§TBL/ACTIVE",
         order: "AcsUserBadgeActive",
         get filter_value() { return searchBooleanAcsUserBadgeActive; },
         set filter_value(value) { return searchBooleanAcsUserBadgeActive = value; },
@@ -822,7 +819,7 @@ const filterConfig = [
     },
     {
         field: "startDate",
-        label: "Data inizio",
+        label: "§§TBL/START_DATE",
         order: "AcsUserBadgeDateStart",
         get filter_value() { return searchTxtAcsUserBadgeDateStart; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateStart = value; },
@@ -834,7 +831,7 @@ const filterConfig = [
     },
     {
         field: "endDate",
-        label: "Data Fine",
+        label: "§§TBL/END_DATE",
         order: "AcsUserBadgeDateEnd",
         get filter_value() { return searchTxtAcsUserBadgeDateEnd; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateEnd = value; },
@@ -939,7 +936,7 @@ function getItem(result) {
         $("#numRecTotale").text("/" + result._TotalCount);
     }
     items = userBadges;
-    debugger;
+
     items.forEach(function (item) {
         //item.AcsUserTenantName = tenants.find(t => t.TenantID == item.AcsUserTenantID).TenantName;
         //item.AcsBadgeTenantName = tenants.find(t => t.TenantID == item.AcsBadgeTenantID).TenantName;

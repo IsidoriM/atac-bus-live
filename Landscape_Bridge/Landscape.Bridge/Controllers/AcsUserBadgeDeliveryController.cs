@@ -34,8 +34,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}")]
         public HttpResponseMessage AcsUserBadgeDeliveryGetBadgeAsync(string AcsUserDeviceMobileInfo, string AcsDeliveryToken)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}");
             return bridge.CallGet(command);
         }
 
@@ -48,8 +47,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
 
             StringContent parameter = core.Content<acsUserBadgeDelivery>(acs);
@@ -63,8 +61,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
     }

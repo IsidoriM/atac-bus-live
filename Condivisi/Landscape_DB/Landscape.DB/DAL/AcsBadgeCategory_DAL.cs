@@ -12,7 +12,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader AcsBadgeCategoryGet(int TenantID, int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
+        public SqlDataReader AcsBadgeCategoryGet(int UserID, int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -24,7 +24,7 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AcsBadgeCategoryGet";
                 //oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@AcsBadgeCategoryID", SqlDbType.Int).Value = AcsBadgeCategoryID;
                 oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = AcsBadgeID;
                 oComm.Parameters.Add("@AcsCategoryID", SqlDbType.Int).Value = AcsCategoryID;
@@ -40,7 +40,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeCategoryUpd(int TenantID, AcsBadgeCategory Item)
+        public int AcsBadgeCategoryUpd(int UserID, AcsBadgeCategory Item)
         {
             SqlCommand oComm = null;
 
@@ -52,7 +52,7 @@ namespace Landscape.DB.DAL
             if (Item.AcsBadgeCategoryID > 0)
                 oComm.Parameters.Add("@AcsBadgeCategoryID", SqlDbType.Int).Value = Item.AcsBadgeCategoryID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsBadgeID", SqlDbType.Int).Value = Item.AcsBadgeID;
             oComm.Parameters.Add("@AcsCategoryID", SqlDbType.Int).Value = Item.AcsCategoryID;
 
@@ -73,14 +73,14 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsBadgeCategoryDel(int TenantID, int AcsBadgeCategoryID)
+        public int AcsBadgeCategoryDel(int UserID, int AcsBadgeCategoryID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsBadgeCategoryDel";
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsBadgeCategoryID", SqlDbType.Int).Value = AcsBadgeCategoryID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

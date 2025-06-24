@@ -36,7 +36,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsGateGroupDeviceUpd(int TenantID, AcsGateGroupDevice Item)
+        public int AcsGateGroupDeviceUpd(int UserID, AcsGateGroupDevice Item)
         {
             SqlCommand oComm = null;
 
@@ -48,7 +48,7 @@ namespace Landscape.DB.DAL
             if (Item.AcsGateGroupDeviceID > 0)
                 oComm.Parameters.Add("@AcsGateGroupDeviceID", SqlDbType.Int).Value = Item.AcsGateGroupDeviceID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = Item.DeviceID;
             oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = Item.AcsGateGroupID;
 
@@ -69,14 +69,14 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsGateGroupDeviceDel(int TenantID, int AcsGateGroupDeviceID)
+        public int AcsGateGroupDeviceDel(int UserID, int AcsGateGroupDeviceID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsGateGroupDeviceDel";
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsGateGroupDeviceID", SqlDbType.Int).Value = AcsGateGroupDeviceID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

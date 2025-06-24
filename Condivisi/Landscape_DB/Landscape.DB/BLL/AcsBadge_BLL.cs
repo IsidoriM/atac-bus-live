@@ -29,7 +29,7 @@ namespace Landscape.DB.BLL
             return ItemDAL.AcsBadgeExists(AcsBadgeID, AcsBadgeCode, AcsBadgeSN);
         }
 
-        public List<AcsBadge> AcsBadgeGet(int UserID, int TenantID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName,int AcsBadgeClassificationID, int PageNumber, int PageSize)
+        public List<AcsBadge> AcsBadgeGet(int UserID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName,int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
             AcsBadge _Item = default(AcsBadge);
             List<AcsBadge> Lista = new List<AcsBadge>();
@@ -37,7 +37,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsBadgeGet(UserID, TenantID, AcsBadgeID, AcsBadgeCode, AcsBadgeCode2, AcsBadgeSN, AcsBadgeTypeID, AcsBadgeTypeName, AcsBadgeClassificationID, PageNumber, PageSize);
+                oReader = ItemDAL.AcsBadgeGet(UserID, AcsBadgeID, AcsBadgeCode, AcsBadgeCode2, AcsBadgeSN, AcsBadgeTypeID, AcsBadgeTypeName, AcsBadgeClassificationID, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsBadge();
@@ -53,14 +53,14 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsBadgeUpd(int TenantID, AcsBadge Item)
+        public int AcsBadgeUpd(int UserID, AcsBadge Item)
         {
-            return ItemDAL.AcsBadgeUpd(TenantID, Item);
+            return ItemDAL.AcsBadgeUpd(UserID, Item);
         }
 
-        public int AcsBadgeDel(int TenantID, int AcsBadgeID)
+        public int AcsBadgeDel(int UserID, int AcsBadgeID)
         {
-            return ItemDAL.AcsBadgeDel(TenantID, AcsBadgeID);
+            return ItemDAL.AcsBadgeDel(UserID, AcsBadgeID);
         }
 
         public int AcsBadgePendingUpdatesGet(int AcsBadgeID)

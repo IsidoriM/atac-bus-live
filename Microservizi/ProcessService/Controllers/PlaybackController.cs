@@ -20,8 +20,8 @@ namespace Landscape.ProcessService.Controllers
     [RoutePrefix("Playback")]
     public class PlaybackController : ApiController
     {
-        [HttpGet, Route("PlaybackInfoGet/{StatusHistoryID}/{UserID}/{TenantID}")]
-        public HttpResponseMessage PlaybackInfoGet(int StatusHistoryID, int UserID, int TenantID)
+        [HttpGet, Route("PlaybackInfoGet/{StatusHistoryID}/{UserID}")]
+        public HttpResponseMessage PlaybackInfoGet(int StatusHistoryID, int UserID)
         {
             try
             {
@@ -45,7 +45,7 @@ namespace Landscape.ProcessService.Controllers
 
                     //if(result.Info.CameraCount == fileList.Count)
                     device_bll = new Device_BLL();
-                    devices = device_bll.DeviceGet(UserID, TenantID, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null);
+                    devices = device_bll.DeviceGet(UserID, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null);
                     device_bll.CloseConnection();
 
                     result.Files = (from d in devices

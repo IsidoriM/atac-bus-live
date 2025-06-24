@@ -37,7 +37,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsAuthCategoryGroupUpd(int TenantID, AcsAuthCategoryGroup Item)
+        public int AcsAuthCategoryGroupUpd(int UserID, AcsAuthCategoryGroup Item)
         {
             SqlCommand oComm = null;
 
@@ -49,7 +49,7 @@ namespace Landscape.DB.DAL
             if (Item.AcsAuthCategoryGroupID > 0)
                 oComm.Parameters.Add("@AcsAuthCategoryGroupID", SqlDbType.Int).Value = Item.AcsAuthCategoryGroupID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = Item.AcsGateGroupID;
             oComm.Parameters.Add("@AcsCategoryID", SqlDbType.Int).Value = Item.AcsCategoryID;
 

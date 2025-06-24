@@ -15,14 +15,14 @@ namespace Landscape.AlarmNotifications.Controllers
     [RoutePrefix("NotifylevelGroup")]
     public class NotifyLevelGroupController : ApiController
     {
-        [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}/{TenantID}")]
-        public HttpResponseMessage NotifyLevelGroupGet(int NotifyLevelID, int TenantID)
+        [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}/{UserID}")]
+        public HttpResponseMessage NotifyLevelGroupGet(int NotifyLevelID, int UserID)
         {
             try
             {
                 List<NotifyLevelGroup> result;
                 NotifyLevelGroup_BLL NotifyLevel_bll = new NotifyLevelGroup_BLL();
-                result = NotifyLevel_bll.NotifyLevelGroupGet(TenantID, NotifyLevelID);
+                result = NotifyLevel_bll.NotifyLevelGroupGet(UserID, NotifyLevelID);
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

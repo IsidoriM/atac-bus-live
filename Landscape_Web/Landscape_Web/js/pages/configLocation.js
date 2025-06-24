@@ -26,7 +26,7 @@ var allLocationRegions, allLocationRegions2, allLocationProvinces, allLocationPr
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "LocationID",
         get filter_value() { return searchTextLocationID; },
         set filter_value(value) { return searchTextLocationID = value; },
@@ -37,7 +37,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "Nome",
+        label: "§§TBL/NAME",
         order: "LocationName",
         get filter_value() { return searchTextLocationName; },
         set filter_value(value) { return searchTextLocationName = value; },
@@ -48,7 +48,7 @@ const filterConfig = [
     },
     {
         field: "sait",
-        label: "Enel Sait ID",
+        label: "§§TBL/ENEL_SAIT_ID",
         order: "EnelSaitID",
         get filter_value() { return searchTextLocationSaitID; },
         set filter_value(value) { return searchTextLocationSaitID = value; },
@@ -59,7 +59,7 @@ const filterConfig = [
     },
     {
         field: "source",
-        label: "Enel Source ID",
+        label: "§§TBL/ENEL_SOURCE_ID",
         order: "EnelSourceID",
         get filter_value() { return searchTextLocationSourceID; },
         set filter_value(value) { return searchTextLocationSourceID = value; },
@@ -71,7 +71,7 @@ const filterConfig = [
  
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextLocationTenant; },
         set filter_value(value) { return searchTextLocationTenant = value; },
@@ -84,7 +84,7 @@ const filterConfig = [
     },
     {
         field: "region",
-        label: "Regione",
+        label: "§§TBL/REGION",
         order: "RegionID",
         get filter_value() { return searchTextLocationRegion; },
         set filter_value(value) { return searchTextLocationRegion = value; },
@@ -96,7 +96,7 @@ const filterConfig = [
     },
     {
         field: "province",
-        label: "Provincia",
+        label: "§§TBL/PROVINCE",
         order: "ProvinceID",
         get filter_value() { return searchTextLocationProvince; },
         set filter_value(value) { return searchTextLocationProvince = value; },
@@ -108,7 +108,7 @@ const filterConfig = [
     },
     {
         field: "site",
-        label: "Sito",
+        label: "§§TBL/SITE",
         order: "SiteName",
         get filter_value() { return searchTextLocationSite; },
         set filter_value(value) { return searchTextLocationSite = value; },
@@ -120,7 +120,7 @@ const filterConfig = [
     },
     {
         field: "city",
-        label: "Città",
+        label: "§§TBL/CITY",
         order: "SiteCityID",
         get filter_value() { return searchTextLocationCity; },
         set filter_value(value) { return searchTextLocationCity = value; },
@@ -205,7 +205,7 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton";
-        debugger;
+
         pagingViewModel.selectedTenantID(pagingViewModel.selected().TenantID);
         pagingViewModel.selectedSiteID(pagingViewModel.selected().LocationSiteID);
         pagingViewModel.selectedParentLocationID(pagingViewModel.selected().ParentLocationID);  // chri
@@ -479,7 +479,7 @@ function onSearchLocationName(th, name_column) {
 
 // filter Site  => select
 function onSearchLocationSite_OLD(th, name_column) {
-    debugger;
+
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase() + ' -SISTEMARE SITENAME - SITEID',
         message: `
@@ -545,8 +545,8 @@ function filterSitesOnOpen_OLD() {
         let siteRegionID = $(this).attr("data-region-id");
         let siteValue = $(this).attr("value");
 
-        if (siteValue == 1024)
-            debugger;
+
+
         let filterList = sites.filter(s => s.SiteID == siteValue);
         let siteProvinceID = filterList.length != 0 ? filterList[0].CityProvinceID : null;
 
@@ -667,7 +667,6 @@ function initializeSiteAutocomplete() {
         minLength: 1,
         delay: 300,
         select: function (event, ui) {
-            debugger;
 
             $("#searchSiteInput").val(ui.item.value);
             $("#searchSiteIDInput").val(ui.item.siteID);
@@ -1124,7 +1123,7 @@ function initializeAutocomplete() {
         if (event.key === "Enter") {
             let enteredCityName = $(this).val().trim();
             let matchedCity = city.find(c => c.CityName.toLowerCase() === enteredCityName.toLowerCase());
-            debugger;
+
             if (matchedCity) {
                 searchTextLocationCity = matchedCity.CityName;
                 searchTextLocationCityID = matchedCity.CityID;
@@ -1417,7 +1416,7 @@ $(document).ready(function () {
         pagingPageSize = pageSize;
         getNextPage();
         setDefaultFocus();
-        debugger;
+
         $("#files")[0].addEventListener('change', onFileSelect, false);
 
     });

@@ -50,7 +50,7 @@ namespace Landscape.AlarmNotifications
                 List<User> Operators;
                 User_BLL user_bll = new User_BLL();
                 
-                Operators = user_bll.UserGet(-1, 0, 2, SiteID, null, 0, 0, null, null, null);
+                Operators = user_bll.UserGet(-1, 0, 2, null, 0, 0, null, null, null);
                 user_bll.CloseConnection();
                 return Operators;
             }

@@ -68,7 +68,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
-                result = AcsUser_bll.AcsUserUpd(Item.TenantID, Item.item);
+                result = AcsUser_bll.AcsUserUpd(Item.UserID, Item.item);
                 AcsUser_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -122,7 +122,8 @@ namespace Landscape.AccessControl.Controllers
                     AcsUserRoleID = Item.item.AcsUserRoleID,
                     GenderID = Item.item.GenderID,
                     AcsUserTypeID = Item.item.AcsUserTypeID,
-                    AcsUserOperUnit = Item.item.AcsUserOperUnit
+                    AcsUserOperUnit = Item.item.AcsUserOperUnit,
+                    AcsUserTenantID = Item.item.AcsUserTenantID
                 };
                 #region RDD LoggerOperator
                 AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
@@ -138,7 +139,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (!aubOld.Exists(x => x.AcsBadgeID == item.AcsBadgeID))
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = item,
@@ -151,7 +152,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (!Item.item.AcsUserBadges.Exists(x => x.AcsBadgeID == ubOld.AcsBadgeID))
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = ubOld,
@@ -161,7 +162,7 @@ namespace Landscape.AccessControl.Controllers
                     }
                     else
                     {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, 0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
                         LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
                         {
                             aub = Item.item.AcsUserBadges.Find(x => x.AcsBadgeID == ubOld.AcsBadgeID),
@@ -185,7 +186,7 @@ namespace Landscape.AccessControl.Controllers
                    AcsUser_bll);
                 if (Item.item.AcsUserID > 0) lo.SetOldValue(Item.item.AcsUserID);
                 #endregion
-                result = AcsUser_bll.AcsUserUpd(Item.TenantID, Au);
+                result = AcsUser_bll.AcsUserUpd(Item.UserID, Au);
                 #region RDD LoggerOperator
                 lo.SetNewValue(result);
                 lo.StoreLog();
@@ -240,7 +241,7 @@ namespace Landscape.AccessControl.Controllers
                     {
                         ub.AcsUserID = result;
                         int AcsBadgeID = ub.AcsBadgeID;
-                        int resultUb = AcsUserBadge_bll.AcsUserBadgeUpd(Item.TenantID, ub);
+                        int resultUb = AcsUserBadge_bll.AcsUserBadgeUpd(Item.UserID, ub);
                         if (resultUb > 0)
                         {
                             if (Item.item.AcsUserBadge_AcsCategory.TryGetValue(AcsBadgeID, out List<int> lCat))
@@ -254,7 +255,7 @@ namespace Landscape.AccessControl.Controllers
                                         AcsCategoryID = cat,
                                         AcsBadgeID = AcsBadgeID
                                     };
-                                    int resultBc = AcsBadgeCategory_bll.AcsBadgeCategoryUpd(Item.TenantID, abc);
+                                    int resultBc = AcsBadgeCategory_bll.AcsBadgeCategoryUpd(-1, abc);
                                     if (resultBc > 0)
                                     {
                                     }
@@ -356,8 +357,8 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsUserDel/{AcsUserID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsUserDel(int AcsUserID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsUserDel/{AcsUserID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsUserDel(int AcsUserID, int UserID, int RoleID)
         {
             try
             {
@@ -366,10 +367,10 @@ namespace Landscape.AccessControl.Controllers
 
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_USER,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsUser_bll); lo.SetOldValue(AcsUserID);
 
-                result = AcsUser_bll.AcsUserDel(AcsUserID);
+                result = AcsUser_bll.AcsUserDel(UserID, AcsUserID);
 
                 lo.StoreLog();
 

@@ -21,8 +21,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"NotifylevelGroup/NotifyLevelGroupGet/{NotifyLevelID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"NotifylevelGroup/NotifyLevelGroupGet/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
     }

@@ -79,7 +79,7 @@ function setDefaultFocus() {
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
     pagingViewModel.selectedAcsBadgeTypeID(2);
-    pagingViewModel.selectedAcsTenantID(35);
+    pagingViewModel.selectedAcsTenantID(0);
 
 
     $("#txtAcsBadgeCode")[0].value = "";
@@ -105,7 +105,7 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
-        debugger;
+
         pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);
 
         if (pagingViewModel.selected().AcsBadgeTenantID == 0)
@@ -200,7 +200,8 @@ function updateItem() {
         AcsBadgeCode: $("#txtAcsBadgeCode")[0].value,
         AcsBadgeCode2: $("#txtAcsBadgeCode2")[0].value,
         AcsBadgeSN: $("#txtAcsBadgeSN")[0].value,
-        AcsBadgeTypeID: 2, //$("#ddlAcsBadgeType")[0].value,
+        AcsBadgeTenantID: pagingViewModel.selectedAcsTenantID(),
+        AcsBadgeTypeID: 4, //$("#ddlAcsBadgeType")[0].value,
         AcsBadgeClassificationID: 1// $("#ddlAcsBadgeClassification")[0].value
     }, itemUpd);
 }
@@ -315,6 +316,10 @@ function continue_btnOnConfirm(result) {
     if ($("#ddlAcsBadgeType")[0].value == "") {
         msg = "§§MSG/SELECT_ACSBADGE_TYPE";
         item = $("#ddlAcsBadgeType")[0];
+    }
+    else if ($("#lblTenantName")[0].selectedIndex == 0) {
+        msg = "§§MSG/ENTER_TENANT";
+        item = $("#lblTenantName")[0];
     }
     else if ($("#txtAcsBadgeCode")[0].value == "") {
         msg = "§§MSG/ENTER_CODE";
@@ -1093,8 +1098,6 @@ function getNextPage() {
     var obj = mappingAcsKeyForSearch()
 
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
-
-  //  _api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + safeParam(searchTextAcsBadgeCode) + "/" + safeParam(searchTextAcsBadgeCode2) + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid+"/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getPrevPage() {
@@ -1107,7 +1110,6 @@ function getPrevPage() {
     var obj = mappingAcsKeyForSearch()
 
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
-    //_api("GetList", "AcsBadge", "AcsBadgeGet", _vars.TenantID + "/" + searchTextAcsBadgeID + "/" + searchTextAcsBadgeCode + "/" + searchTextAcsBadgeCode2 + "/" + searchTextAcsBadgeSN + "/0/" + searchTextAcsBadgeTypeName + "/" + classid + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function checkBadge(acsBadgeCode, acsBadgeSN, continueCheck) {
@@ -1463,7 +1465,7 @@ function reduceSelect(type) {
 const filterConfig = [
     {
         field: "id",
-        label: "ID",
+        label: "§§TBL/ID",
         order: "AcsBadgeID",
         get filter_value() { return searchTextAcsBadgeID; },
         set filter_value(value) { return searchTextAcsBadgeID = value; },
@@ -1475,7 +1477,7 @@ const filterConfig = [
     },
     {
         field: "code",
-        label: "Marcatura",
+        label: "§§TBL/CODE",
         order: "AcsBadgeCode",
         get filter_value() { return searchTextAcsBadgeCode; },
         set filter_value(value) { return searchTextAcsBadgeCode = value; },
@@ -1486,7 +1488,7 @@ const filterConfig = [
     },
     {
         field: "sn",
-        label: "Etichetta",
+        label: "§§TBL/SN",
         order: "AcsBadgeSN",
         get filter_value() { return searchTextAcsBadgeSN; },
         set filter_value(value) { return searchTextAcsBadgeSN = value; },
@@ -1498,7 +1500,7 @@ const filterConfig = [
     
     {
         field: "tenant",
-        label: "Area",
+        label: "§§TBL/TENANT",
         order: "TenantName",
         get filter_value() { return searchTextAcsTenant; },
         set filter_value(value) { return searchTextAcsTenant = value; },
@@ -1511,7 +1513,7 @@ const filterConfig = [
     },
     {
         field: "assigned",
-        label: "Assegnata",
+        label: "§§TBL/ASSIGNED",
         order: "AcsBadgeAssigned",
         get filter_value() { return searchBooleanAcsBadgeAssigned; },
         set filter_value(value) { return searchBooleanAcsBadgeAssigned = value; },
@@ -1522,7 +1524,7 @@ const filterConfig = [
     },
     {
         field: "active",
-        label: "Attiva",
+        label: "§§TBL/ACTIVE",
         order: "AcsUserBadgeActive",
         get filter_value() { return searchBooleanAcsUserBadgeActive; },
         set filter_value(value) { return searchBooleanAcsUserBadgeActive = value; },
@@ -1533,7 +1535,7 @@ const filterConfig = [
     },
     {
         field: "revalHours",
-        label: "Reval Hours",
+        label: "§§TBL/REVAL_HOURS",
         order: "AcsUserBadgeRevalHours",
         get filter_value() { return searchTextAcsUserBadgeRevalHours; },
         set filter_value(value) { return searchTextAcsUserBadgeRevalHours = value; },
@@ -1545,7 +1547,7 @@ const filterConfig = [
     },
     {
         field: "startDate",
-        label: "Data inizio",
+        label: "§§TBL/START_DATE",
         order: "AcsUserBadgeDateStart",
         get filter_value() { return searchTxtAcsUserBadgeDateStart; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateStart = value; },
@@ -1557,7 +1559,7 @@ const filterConfig = [
     },
     {
         field: "endDate",
-        label: "Data Fine",
+        label: "§§TBL/END_DATE",
         order: "AcsUserBadgeDateEnd",
         get filter_value() { return searchTxtAcsUserBadgeDateEnd; },
         set filter_value(value) { return searchTxtAcsUserBadgeDateEnd = value; },

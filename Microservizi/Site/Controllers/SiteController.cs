@@ -18,15 +18,14 @@ namespace Landscape.WebSite.Controllers
 	[RoutePrefix("Site")]
 	public class SiteController : ApiController
 	{
-		[HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}/{GlobalTenantID}")]
-		public HttpResponseMessage SiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize, int UserID, int RoleID, int GlobalTenantID)
+		[HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}")]
+		public HttpResponseMessage SiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize, int UserID, int RoleID)
 		{
 			try
 			{
 				List<Site> result;
 				Site_BLL site_bll = new Site_BLL();
-				int TenantID = RoleID == (int)Const.UserRoles.Admin ? -1 : GlobalTenantID;
-				result = site_bll.SiteGet(UserID, TenantID, SiteID, DF.Str(SiteName), DF.Str(ProvinceName), DF.Str(RegionName), DF.Str(OrderBy), PageNumber, PageSize);
+				result = site_bll.SiteGet(UserID, SiteID, DF.Str(SiteName), DF.Str(ProvinceName), DF.Str(RegionName), DF.Str(OrderBy), PageNumber, PageSize);
 
 				site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -194,7 +193,7 @@ namespace Landscape.WebSite.Controllers
 				   site_bll);
 				if (Item.item.SiteID.HasValue) lo.SetOldValue(Item.item.SiteID.Value);
 				#endregion
-				result = site_bll.SiteUpd(Item.item);
+				result = site_bll.SiteUpd(Item.UserID, Item.item);
 				#region RDD LoggerOperator
 				lo.SetNewValue(result);
 				lo.StoreLog();
@@ -233,7 +232,7 @@ namespace Landscape.WebSite.Controllers
 				LoggerOperator lo = new LoggerOperator(
 				   Item.item.SiteID.HasValue ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
 				   LoggerOperator.Entity.SITE,
-				   Item.UserID, Item.RoleID, Item.TenantID,
+				   Item.UserID, Item.RoleID, -1,
 				   site_bll);
 				if (Item.item.SiteID.HasValue) lo.SetOldValue(Item.item.SiteID.Value);
 				#endregion
@@ -266,8 +265,8 @@ namespace Landscape.WebSite.Controllers
 
 		}
 
-		[HttpGet, Route("SiteDel/{SiteID}/{UserID}/{RoleID}/{TenantID}")]
-		public HttpResponseMessage SiteDel(int SiteID, int UserID, int RoleID, int TenantID)
+		[HttpGet, Route("SiteDel/{SiteID}/{UserID}/{RoleID}")]
+		public HttpResponseMessage SiteDel(int SiteID, int UserID, int RoleID)
 		{
 			try
 			{
@@ -276,10 +275,10 @@ namespace Landscape.WebSite.Controllers
 				#region RDD LoggerOperator
 				LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
 					LoggerOperator.Entity.SITE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
 					site_bll); lo.SetOldValue(SiteID);
 				#endregion
-				result = site_bll.SiteDel(SiteID);
+				result = site_bll.SiteDel(UserID, SiteID);
 				#region RDD LoggerOperator
 				lo.StoreLog();
 				#endregion

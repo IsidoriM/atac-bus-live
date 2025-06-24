@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
                 item = Params,
                 UserID = Global.GetCurrentUserID(this),
                 RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                TenantID = -1,
             };
             StringContent parameter = core.Content<logOperatorGetParam>(acs);
             string command = core.getUrl("LogOperator/LogOperatorGet");
