@@ -78,14 +78,14 @@ function setDefaultFocus() {
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
-    pagingViewModel.selectedAcsBadgeTypeID(2);
+    pagingViewModel.selectedAcsBadgeTypeID(4);
     pagingViewModel.selectedAcsTenantID(0);
 
 
     $("#txtAcsBadgeCode")[0].value = "";
     $("#txtAcsBadgeCode2")[0].value = "";
     $("#txtAcsBadgeSN")[0].value = "";
-    $("#ddlAcsBadgeType")[0].selectedIndex = 2;
+    //$("#ddlAcsBadgeType")[0].selectedIndex = 2;
 
     
     $("#btnNew")[0].style.visibility = "hidden";
