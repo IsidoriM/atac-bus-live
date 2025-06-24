@@ -380,10 +380,12 @@
                                                            
                                                              %>
                                                              <li id="liTenants_<%= t.TenantID%>" style="font-size: large !important;" >
-                                                                   <a href='#' onclick="changeTenant(<%= t.TenantID%>)"><i class="fa fa-exchange"></i><span><%= t.TenantName%> 
+                                                                   <a href='#'><i class="fa fa-exchange"></i><span><%= t.TenantName%> 
                                                                        
-                                                                       <!-- Asterisco temporaneo ... -->
-                                                                       <%= currentTenant.TenantName == t.TenantName ? "*" : ""%> </span></a>
+                                                                       <!-- Asterisco temporaneo ... 
+                                                                            < % = currentTenant.TenantName == t.TenantName ? "*" : ""% >
+                                                                           -->
+                                                                       </span></a>
                                                                                                     
                                                                  
                                                                  

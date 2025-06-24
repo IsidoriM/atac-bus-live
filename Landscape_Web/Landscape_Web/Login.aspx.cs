@@ -177,7 +177,7 @@ namespace Landscape.Web
                                                 UserInfo.CommandsEnabled,
                                                 UserInfo.MaskPrivacy,
                                                 UserInfo.PwdChangeRequired,
-                                                UserInfo.TenantID,
+                                                -1,
                                                 UserInfo.Tenants,
                                                 UserInfo.VrReception);
 
