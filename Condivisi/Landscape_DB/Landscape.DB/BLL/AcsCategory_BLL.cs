@@ -70,9 +70,10 @@ namespace Landscape.DB.BLL
                         {
                             AcsCategoryID = Util.NullNumberToZero(reader["AcsCategoryID"]),
                             AcsCategoryName = Util.NullStringToEmpty(reader["AcsCategoryName"]),
-                            AcsCategoryDateStart = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateStart")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateStart")).ToString("dd/MM/yyyy"),
-                            AcsCategoryDateEnd = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateEnd")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateEnd")).ToString("dd/MM/yyyy"),
-                            AcsCategoryFreeAccess = Util.NullBooleanToFalse(reader["AcsCategoryFreeAccess"]), 
+                            AcsCategoryDateStart = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateStart")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateStart")).ToString("dd/MM/yyyy HH:mm"),
+                            AcsCategoryDateEnd = reader.IsDBNull(reader.GetOrdinal("AcsCategoryDateEnd")) ? "" : reader.GetDateTime(reader.GetOrdinal("AcsCategoryDateEnd")).ToString("dd/MM/yyyy HH:mm"),
+                            AcsCategoryFreeAccess = Util.NullBooleanToFalse(reader["AcsCategoryFreeAccess"]),
+                            AcsCategoryColor = Util.NullStringToEmpty(reader["AcsCategoryColor"]),
                             TenantName = Util.NullStringToEmpty(reader["TenantName"]),
                             TenantID = Util.NullNumberToZero(reader["TenantID"]),
                             RowNum = Util.NullNumberToZero(reader["RowNum"])
