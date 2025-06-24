@@ -273,8 +273,11 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@TenantCodTerr", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.TenantCodTerr) ? (object)filter.TenantCodTerr : DBNull.Value;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
-                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
-                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
+                oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = string.IsNullOrEmpty(filter.OrderByField) ? (object)DBNull.Value : filter.OrderByField;
+                oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = string.IsNullOrEmpty(filter.OrderByDir) ? (object)DBNull.Value : filter.OrderByDir.ToUpper();
+
+                //oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsUserID";
+                //oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
 
 
