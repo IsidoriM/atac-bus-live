@@ -384,9 +384,12 @@
                                   </div>
 
                                   <div id="tdPaging" class="counter-table">
-                                      <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                      <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                      <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                      <!--  HIDDEN TMP
+                            <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                          -->
+                                    
                                       <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
                                       <!--/ko-->
                                   </div>
@@ -741,9 +744,11 @@
                                     <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" style="margin-right: 25px; width: 150px" />
                                     <input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden; margin-right: 25px; width: 150px" onclick="btnOnNew();" />
                                     <div data-bind="visible: selected() ? true:false">
-                                        <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                        <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                        <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                       <!--  HIDDEN TMP
+<img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+<img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+<img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                           -->
                                     </div>
                                   
                                 </div>
