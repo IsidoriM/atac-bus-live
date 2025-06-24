@@ -241,6 +241,9 @@
     <script type="text/javascript" src="dist/main.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="dist/pages/master.min.js?v=<%=Application["Version"].ToString()%>"></script>
 
+
+    <script type="text/javascript" src="dist/stickyTable.min.js?v=<%=Application["Version"].ToString()%>"></script>
+
     <% #endif %>
 </head>
 

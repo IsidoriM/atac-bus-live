@@ -702,7 +702,6 @@ function onSelectionChanged() {
             dataGetAcsBadge();
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
-                debugger
                 let tenant_ids = _vars.Tenants.map(x => x.TenantID)
                 _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: tenant_ids }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
             });
