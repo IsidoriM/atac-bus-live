@@ -13,6 +13,7 @@ namespace Landscape.DB.DML.CategoryFilter
         public string AcsCategoryDateStart { get; set; }
         public string AcsCategoryDateEnd { get; set; }
         public bool AcsCategoryFreeAccess { get; set; } 
+        public string AcsCategoryColor { get; set; }
         public string TenantName { get; set; }
         public int TenantID { get; set; }
 
