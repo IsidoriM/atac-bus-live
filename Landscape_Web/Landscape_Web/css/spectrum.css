@@ -39,11 +39,12 @@ License: MIT
   display:inline-block;
 }
 .sp-top-inner {
-   position:absolute;
-   top:0;
-   left:0;
-   bottom:0;
-   right:0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 102%;
 }
 .sp-color {
     position: absolute;
@@ -54,11 +55,13 @@ License: MIT
 }
 .sp-hue {
     position: absolute;
-    top:0;
-    right:0;
-    bottom:0;
-    left:84%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 84%;
     height: 100%;
+    border-radius: 5px;
+    transform: translateX(3px);
 }
 
 .sp-clear-enabled .sp-hue {
@@ -110,9 +113,10 @@ License: MIT
     display: none;
 }
 
-.sp-clear.sp-clear-display {
-    background-position: center;
-}
+    .sp-clear.sp-clear-display {
+        background-position: center;
+        border: none;
+    }
 
 .sp-clear-enabled .sp-clear {
     display: block;
@@ -240,14 +244,15 @@ License: MIT
 }
 .sp-slider {
     position: absolute;
-    top:0;
-    cursor:pointer;
+    top: 0;
+    cursor: pointer;
     height: 3px;
     left: -1px;
     right: -1px;
     border: 1px solid #000;
     background: white;
     opacity: .8;
+    border-radius: 20px;
 }
 
 /*
@@ -274,6 +279,10 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
 }
 .sp-color, .sp-hue, .sp-clear {
     border: solid 1px #666;
+}
+.sp-color, .sp-hue {
+    border: solid 1px #666;
+    filter: drop-shadow(black 2px 4px 6px);
 }
 
 /* Input */
@@ -309,7 +318,7 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     margin-bottom: -290px;
 }
 .sp-picker-container {
-    width: 172px;
+    width: 180px;
     border-left: solid 1px #fff;
 }
 
@@ -360,7 +369,8 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
 /* Buttons */
 .sp-palette-button-container,
 .sp-button-container {
-    float: right;
+    float: inline-start;
+    gap: 10px;
 }
 
 /* Replacer (the little preview div that shows up instead of the <input>) */
@@ -376,6 +386,7 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     background: #eee;
     color: #333;
     vertical-align: middle;
+    border-radius:3px;
 }
 .sp-replacer:hover, .sp-replacer.sp-active {
     /*border-color: #F0C49B;*/
@@ -394,13 +405,14 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     font-size:10px;
 }
 .sp-preview {
-    position:relative;
-    width:25px;
+    position: relative;
+    width: 25px;
     height: 20px;
-    border: solid 1px #222;
+    /*  border: solid 1px #222; */
     margin-right: 5px;
-    float:left;
+    float: left;
     z-index: 0;
+    border-radius: 50px;
 }
 
 .sp-palette {
@@ -420,17 +432,18 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
 
 
 /* Buttons: http://hellohappy.org/css3-buttons/ */
-.sp-container button {
-  background-color: white;
-  border: 1px solid #092f56;
-  border-bottom: 1px solid #092f56;
-  color: #092f56;
-  font-size: 1vw;
-  line-height: 1;
-  padding: 5px 4px;
-  text-align: center;
-  vertical-align: middle;
-}
+    .sp-container button {
+        background-color: white;
+        border: 1px solid #092f56;
+        border-bottom: 1px solid #092f56;
+        color: #092f56;
+        font-size: 1vw;
+        line-height: 1;
+        padding: 5px 4px;
+        text-align: center;
+        vertical-align: middle;
+        border-radius: 5px;
+    }
 .sp-container button:hover {
     background-color: #092f56;
     color:white;
@@ -442,12 +455,13 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     border: 1px solid #092f56;
     font-size: 1vw;
     color: #092f56;
-    margin:0;
-    padding:2px;
+    margin: 0;
+    padding: 2px;
     margin-right: 5px;
     vertical-align: middle;
-    text-decoration:none;
-
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: medium;
 }
 .sp-cancel:hover {
     background-color: #092f56;
@@ -465,9 +479,14 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAIAAADZF8uwAAAAGUlEQVQYV2M4gwH+YwCGIasIUwhT25BVBADtzYNYrHvv4gAAAABJRU5ErkJggg==);
 }
 .sp-preview-inner, .sp-alpha-inner, .sp-thumb-inner {
-    display:block;
-    position:absolute;
-    top:0;left:0;bottom:0;right:0;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    border-radius: 50px;
+    border: solid 1px #222;
 }
 
 .sp-palette .sp-thumb-inner {
@@ -488,3 +507,24 @@ See http://bgrins.github.io/spectrum/themes/ for instructions.
     background-position: center;
     background-image: url(data:image/gif;base64,R0lGODlhFAAUAPcAAAAAAJmZmZ2dnZ6enqKioqOjo6SkpKWlpaampqenp6ioqKmpqaqqqqurq/Hx8fLy8vT09PX19ff39/j4+Pn5+fr6+vv7+wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAP8ALAAAAAAUABQAAAihAP9FoPCvoMGDBy08+EdhQAIJCCMybCDAAYUEARBAlFiQQoMABQhKUJBxY0SPICEYHBnggEmDKAuoPMjS5cGYMxHW3IiT478JJA8M/CjTZ0GgLRekNGpwAsYABHIypcAgQMsITDtWJYBR6NSqMico9cqR6tKfY7GeBCuVwlipDNmefAtTrkSzB1RaIAoXodsABiZAEFB06gIBWC1mLVgBa0AAOw==);
 }
+
+.spellCheck-input {
+    height: 25px !important;
+    top: 5px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: larger;
+    font-weight: bolder;
+    font-family: 'One';
+}
+
+.sp-buttonsDivForms {
+    display: flex;
+    position: relative;
+}
+
+button.sp-choose {
+    font-size: medium;
+}
+
+ 

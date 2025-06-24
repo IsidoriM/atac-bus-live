@@ -90,7 +90,7 @@
         }
 
         return [
-            "<div class='sp-container sp-hidden'>",
+            "<div class='sp-container sp-hidden' style='border-radius: 5px;'>",
                 "<div class='sp-palette-container'>",
                     "<div class='sp-palette sp-thumb sp-cf'></div>",
                     "<div class='sp-palette-button-container sp-cf'>",
@@ -118,10 +118,10 @@
                         "<div class='sp-alpha'><div class='sp-alpha-inner'><div class='sp-alpha-handle'></div></div></div>",
                     "</div>",
                     "<div class='sp-input-container sp-cf'>",
-                        "<input class='sp-input' type='text' spellcheck='false'  />",
+                        "<input name='input_Color' class='sp-input spellCheck-input' type='text' spellcheck='false'  />",
                     "</div>",
                     "<div class='sp-initial sp-thumb sp-cf'></div>",
-                    "<div class='sp-button-container sp-cf'>",
+                    "<div class='sp-button-container sp-cf sp-buttonsDivForms'>",
                         "<a class='sp-cancel' href='#'></a>",
                         "<button type='button' class='sp-choose'></button>",
                     "</div>",
