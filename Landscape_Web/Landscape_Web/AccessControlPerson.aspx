@@ -740,9 +740,12 @@
                                     <input type="button" class="formButtonDisabled" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" style="margin-right: 25px; width: 150px" />
                                     <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" style="margin-right: 25px; width: 150px" />
                                     <input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden; margin-right: 25px; width: 150px" onclick="btnOnNew();" />
-                                    <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                    <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                    <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                    <div data-bind="visible: selected() ? true:false">
+                                        <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                        <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                        <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                    </div>
+                                  
                                 </div>
                             </td>
                         </tr>
