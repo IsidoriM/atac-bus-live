@@ -384,9 +384,12 @@
                                   </div>
 
                                   <div id="tdPaging" class="counter-table">
-                                      <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                      <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                      <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                      <!--  HIDDEN TMP
+                            <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                            <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                            <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                          -->
+                                    
                                       <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
                                       <!--/ko-->
                                   </div>
@@ -422,24 +425,25 @@
 
                                                 <td class="formLabel cell_label">§§TBL/TENANT *</td>
                                                 <td class="formLabel cell">
-                                                    <div style="display: inline-flex; white-space: nowrap;width: 100%;">             
-                                                    <select id="ddlAcsTenant" class="formInput form_acsPerson" data-bind="options: allAcsTenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption ,
-                                                        disable: selected() ? true:false"></select>
-                    <!--                      
+                                                    <div style="display: inline-flex; white-space: nowrap; width: 100%;">
+                                                        <select id="ddlAcsTenant" class="formInput form_acsPerson" data-bind="options: allAcsTenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption ,
+                                                        disable: selected() ? true:false">
+                                                        </select>
+                                                        <!--                      
                                                         &nbsp;&nbsp;&nbsp;&nbsp;
          <div style="float: left; display: none" id="imgTenantLock" title="§§TBL/TENANT_LOCK_PERSON"><i class="fa fa-lock" style="color: white; font-size: 1vw"></i></div>
                         -->
                                                     </div>
                                                 </td>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/BIRTH_DATE</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/TERRITORIALCODE</td>
                                                 <td class="cell">
-                                                    <input id="txtAcsUserBirthDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserBirthDate : ''" />
+                                                    <input id="txtAcsUserTerritorialCode" class="formInput form_acsPerson" style="opacity: 0.7;" type="text" data-bind="value: selected() ? selected().TenantCodTerr : ''" disabled="disabled" />
                                                 </td>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/PHONE</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/OPERUNIT</td>
                                                 <td class="cell">
-                                                    <input id="txtAcsUserPhone" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserPhone : ''" />
+                                                    <input id="txtAcsUserOperationUnit" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserOperUnit : ''" />
+
                                                 </td>
 
                                             </tr>
@@ -452,47 +456,65 @@
 
                                                 </td>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/GENDER *</td>
-                                                <td class="cell">
-
-                                                    <select id="ddlAcsGender" class="formInput form_acsPerson" data-bind="options: allAcsGender, optionsText: 'Name', optionsValue: 'Id',value: selectedAcsGenderID, optionsCaption: selCaption"></select>
-
-                                                </td>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/TERRITORIALCODE</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserTerritorialCode" class="formInput form_acsPerson" style="opacity:0.7;" type="text" data-bind="value: selected() ? selected().TenantCodTerr : ''" disabled="disabled" />
-                                                </td>
-
-                                            </tr>
-
-                                            <tr>
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/LASTNAME *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserLastName" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserLastName : ''" />
                                                 </td>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/BIRTH_PLACE</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserBirthPlace" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserBirthPlace : ''" />
-                                                </td>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/EMAIL</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserEmail" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserEmail : ''" />
-                                                </td>
-                                            </tr>
-
-                                            <tr>
 
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/NAME *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserName" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserName : ''" />
                                                 </td>
 
+
+                                            </tr>
+
+                                            <tr>
+
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/GENDER *</td>
+                                                <td class="cell">
+
+                                                    <select id="ddlAcsGender" class="formInput form_acsPerson" data-bind="options: allAcsGender, optionsText: 'Name', optionsValue: 'Id',value: selectedAcsGenderID, optionsCaption: selCaption"></select>
+
+                                                </td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/BIRTH_PLACE</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserBirthPlace" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserBirthPlace : ''" />
+                                                </td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/BIRTH_DATE</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserBirthDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserBirthDate : ''" />
+                                                </td>
+
+                                            </tr>
+
+                                            <tr>
+
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/START_WORK_DATE</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserStartWorkDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserStartWorkDate : ''" />
+                                                </td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/END_WORK_DATE</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserEndWorkDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserEndWorkDate : ''" />
+                                                </td>
+
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/FISCAL_CODE *</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserFiscalCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserFiscalCode : ''" />
+                                                </td>
+
+
+                                            </tr>
+
+                                            <tr>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/COMPANY</td>
+                                                <td class="cell">
+                                                    <select id="ddlAcsCompany" class="formInput form_acsPerson" data-bind="options: allAcsCompany, optionsText: 'AcsCompanyName', optionsValue: 'AcsCompanyID',value: selectedAcsCompanyID,optionsCaption: selCaption"></select>
+                                                </td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE *</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserIdentCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserIdentCode : ''" />
                                                 </td>
 
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/NOTE</td>
@@ -503,52 +525,35 @@
                                             </tr>
 
                                             <tr>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE *</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserIdentCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserIdentCode : ''" />
-                                                </td>
-
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/DOCUMENT_NUMBER</td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserDocumentNumber" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserDocumentNumber : ''" />
                                                 </td>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/COMPANY</td>
-                                                <td>
-                                                    <select id="ddlAcsCompany" class="formInput form_acsPerson" data-bind="options: allAcsCompany, optionsText: 'AcsCompanyName', optionsValue: 'AcsCompanyID',value: selectedAcsCompanyID,optionsCaption: selCaption"></select>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/EMAIL</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserEmail" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserEmail : ''" />
                                                 </td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/PHONE</td>
+                                                <td class="cell">
+                                                    <input id="txtAcsUserPhone" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserPhone : ''" />
+                                                </td>
+
 
 
                                             </tr>
 
                                             <tr>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/START_WORK_DATE</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserStartWorkDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserStartWorkDate : ''" />
-                                                </td>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/END_WORK_DATE</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserEndWorkDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserEndWorkDate : ''" />
-                                                </td>
                                                 <td class="formLabel form_acsPerson cell_label">§§TBL/ROLE</td>
-                                                <td>
+                                                <td class="cell">
                                                     <select id="ddlAcsRole" class="formInput form_acsPerson" data-bind="options: allAcsRole, optionsText: 'AcsRoleName', optionsValue: 'AcsRoleID',value: selectedAcsRoleID, optionsCaption: selCaption"></select>
                                                 </td>
-                                            </tr>
 
-                                            <tr>
-
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/OPERUNIT</td>
-                                                <td class="cell">
-                                                    <input id="txtAcsUserOperationUnit" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserOperUnit : ''" />
-
-                                                </td>
 
 
                                             </tr>
 
                                         </table>
-                             <p style="position: absolute;color: white">§§TBL/OBLIG</p>
+                                        <p style="position: absolute;color: white">§§TBL/OBLIG</p>
 
                                     </div>
 
@@ -738,9 +743,14 @@
                                     <input type="button" class="formButtonDisabled" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" style="margin-right: 25px; width: 150px" />
                                     <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" style="margin-right: 25px; width: 150px" />
                                     <input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden; margin-right: 25px; width: 150px" onclick="btnOnNew();" />
-                                    <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                    <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                                    <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                    <div data-bind="visible: selected() ? true:false">
+                                       <!--  HIDDEN TMP
+<img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+<img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+<img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExportUser();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
+                                           -->
+                                    </div>
+                                  
                                 </div>
                             </td>
                         </tr>
