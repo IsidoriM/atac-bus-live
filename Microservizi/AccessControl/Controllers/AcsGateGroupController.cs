@@ -17,14 +17,14 @@ namespace Landscape.AccessControl.Controllers
     public class AcsGateGroupController : ApiController
     {
         //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("AcsGateGroupGet/{AcsGateGroupID}/{AcsGateGroupName}/{AcsGateGroupLocationID}/{AcsGateGroupLocationName}/{PageNumber}/{PageSize}/{UserID}/{TenantID}")]
-        public HttpResponseMessage AcsGateGroupGet(int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize, int UserID, int TenantID)
+        [HttpGet, Route("AcsGateGroupGet/{AcsGateGroupID}/{AcsGateGroupName}/{AcsGateGroupLocationID}/{AcsGateGroupLocationName}/{PageNumber}/{PageSize}/{UserID}")]
+        public HttpResponseMessage AcsGateGroupGet(int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize, int UserID)
         {
             try
             {
                 List<AcsGateGroup> result;
                 AcsGateGroup_BLL AcsGateGroup_bll = new AcsGateGroup_BLL();
-                result = AcsGateGroup_bll.AcsGateGroupGet(UserID, TenantID, AcsGateGroupID, DF.Str(AcsGateGroupName), AcsGateGroupLocationID, DF.Str(AcsGateGroupLocationName), PageNumber, PageSize);
+                result = AcsGateGroup_bll.AcsGateGroupGet(UserID, AcsGateGroupID, DF.Str(AcsGateGroupName), AcsGateGroupLocationID, DF.Str(AcsGateGroupLocationName), PageNumber, PageSize);
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -64,7 +64,7 @@ namespace Landscape.AccessControl.Controllers
                    AcsGateGroup_bll);
                 if (Item.item.AcsGateGroupID > 0) lo.SetOldValue(Item.item.AcsGateGroupID);
                 #endregion
-                result = AcsGateGroup_bll.AcsGateGroupUpd(Item.UserID, Item.TenantID, Item.item);
+                result = AcsGateGroup_bll.AcsGateGroupUpd(Item.UserID, Item.item);
                 #region RDD LoggerOperator
                 lo.SetNewValue(result);
                 lo.StoreLog();
@@ -152,8 +152,8 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
-        [HttpGet, Route("AcsGateGroupDel/{AcsGateGroupID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage AcsGateGroupDel(int AcsGateGroupID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("AcsGateGroupDel/{AcsGateGroupID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage AcsGateGroupDel(int AcsGateGroupID, int UserID, int RoleID)
         {
             try
             {
@@ -162,10 +162,10 @@ namespace Landscape.AccessControl.Controllers
                 #region RDD LoggerOperator
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.ACS_ZONE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     AcsGateGroup_bll); lo.SetOldValue(AcsGateGroupID);
                 #endregion
-                result = AcsGateGroup_bll.AcsGateGroupDel(TenantID, AcsGateGroupID);
+                result = AcsGateGroup_bll.AcsGateGroupDel(UserID, AcsGateGroupID);
                 #region RDD LoggerOperator
                 lo.StoreLog();
                 #endregion

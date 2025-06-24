@@ -45,7 +45,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader PageDeviceNavGet(int DeviceID, bool SameModel, int UserID, int TenantID)
+        public SqlDataReader PageDeviceNavGet(int DeviceID, bool SameModel, int UserID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -56,7 +56,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "PageDeviceNavGet";
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = DeviceID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
                 oComm.Parameters.Add("@SameModel", SqlDbType.Int).Value = SameModel;
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
 

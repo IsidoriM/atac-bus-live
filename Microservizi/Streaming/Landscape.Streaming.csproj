@@ -339,7 +339,6 @@
     <Compile Include="Controllers\CommandController.cs" />
     <Compile Include="Controllers\PatrolController.cs" />
     <Compile Include="Controllers\PatrolViewController.cs" />
-    <Compile Include="Controllers\StatusController.cs" />
     <Compile Include="Controllers\StreamController.cs" />
     <Compile Include="Controllers\StreamingController.cs" />
     <Compile Include="Controllers\ViewCamController.cs" />

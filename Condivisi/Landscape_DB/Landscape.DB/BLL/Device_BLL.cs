@@ -27,7 +27,6 @@ namespace Landscape.DB.BLL
         }
 
         public List<Device> DeviceGet(          int UserID,
-                                                int TenantID,
                                                 int DeviceID,
                                                 int DeviceClassID,
                                                 int SiteID,
@@ -48,7 +47,6 @@ namespace Landscape.DB.BLL
             try
             {
                 oReader = ItemDAL.DeviceGet(    UserID,
-                                                TenantID,
                                                 DeviceID,
                                                 DeviceClassID,
                                                 SiteID,
@@ -76,9 +74,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int DeviceUpd(int TenantID, Device Item)
+        public int DeviceUpd(int UserID, Device Item)
         {
-            return ItemDAL.DeviceUpd(TenantID, Item);
+            return ItemDAL.DeviceUpd(UserID, Item);
         }
 
         public int DevicePosUpd(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
@@ -96,9 +94,9 @@ namespace Landscape.DB.BLL
             return ItemDAL.DeviceLinkUpd(DeviceID, DeviceLinkID);
         }
 
-        public int DeviceDel(int DeviceID)
+        public int DeviceDel(int UserID, int DeviceID)
         {
-            return ItemDAL.DeviceDel(DeviceID);
+            return ItemDAL.DeviceDel(UserID, DeviceID);
         }
 
         public List<DeviceFilterResultDTO> DeviceFilterGet(int userId, DeviceFilter filter, out int totalPages, out int totalCount)

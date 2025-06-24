@@ -61,8 +61,6 @@ namespace Landscape.DB.DAL
 
             if(Item.AcsHolidayCityID > 0)
                 oComm.Parameters.Add("@AcsHolidayCityID", SqlDbType.Int).Value = Item.AcsHolidayCityID;
-            if (Item.AcsHolidayTenantID > 0)
-                oComm.Parameters.Add("@AcsHolidayTenantID", SqlDbType.Int).Value = Item.AcsHolidayTenantID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;

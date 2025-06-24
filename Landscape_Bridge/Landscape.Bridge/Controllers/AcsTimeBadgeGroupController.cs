@@ -26,29 +26,28 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpPost, Route("AcsTimeBadgeGroupUpd")]
-        public HttpResponseMessage AcsTimeBadgeGroupUpdAsync(AcsTimeBadgeGroup Item)
-        {
-            acsTimeBadgeGroup acs = new acsTimeBadgeGroup()
-            {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
-            };
-            StringContent parameter = core.Content<acsTimeBadgeGroup>(acs);
-            string command = core.getUrl("AcsTimeBadgeGroup/AcsTimeBadgeGroupUpd");
-            return bridge.CallPost(command, parameter);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpPost, Route("AcsTimeBadgeGroupUpd")]
+        //public HttpResponseMessage AcsTimeBadgeGroupUpdAsync(AcsTimeBadgeGroup Item)
+        //{
+        //    acsTimeBadgeGroup acs = new acsTimeBadgeGroup()
+        //    {
+        //        item = Item,
+        //        UserID = Global.GetCurrentUserID(this),
+        //        RoleID = Global.GetCurrentRoleID(this)
+        //    };
+        //    StringContent parameter = core.Content<acsTimeBadgeGroup>(acs);
+        //    string command = core.getUrl("AcsTimeBadgeGroup/AcsTimeBadgeGroupUpd");
+        //    return bridge.CallPost(command, parameter);
+        //}
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
-        [HttpGet, Route("AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID}")]
-        public HttpResponseMessage AcsTimeBadgeGroupDelAsync(int AcsTimeBadgeGroupID)
-        {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
-        }
+        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[HttpGet, Route("AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID}")]
+        //public HttpResponseMessage AcsTimeBadgeGroupDelAsync(int AcsTimeBadgeGroupID)
+        //{
+        //    int TenantID = Global.GetCurrentTenantID(this);
+        //    string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID.ToString()}/{TenantID.ToString()}");
+        //    return bridge.CallGet(command);
+        //}
     }
 }

@@ -36,7 +36,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsTimeBadgeGroupUpd(int TenantID, AcsTimeBadgeGroup Item)
+        public int AcsTimeBadgeGroupUpd(int UserID, AcsTimeBadgeGroup Item)
         {
             SqlCommand oComm = null;
 
@@ -48,7 +48,7 @@ namespace Landscape.DB.DAL
             if (Item.AcsTimeBadgeGroupID > 0)
                 oComm.Parameters.Add("@AcsTimeBadgeGroupID", SqlDbType.Int).Value = Item.AcsTimeBadgeGroupID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsAuthBadgeGroupID", SqlDbType.Int).Value = Item.AcsAuthBadgeGroupID;
             oComm.Parameters.Add("@AcsTimeID", SqlDbType.Int).Value = Item.AcsTimeID;
 

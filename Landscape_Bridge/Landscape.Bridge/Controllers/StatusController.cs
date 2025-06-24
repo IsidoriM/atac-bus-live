@@ -50,7 +50,6 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusDeviceGet(StatusDeviceParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            Params.TenantID = Global.GetCurrentTenantID(this);
             return bridge.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
         }
 
@@ -59,7 +58,6 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusAlarmGet(StatusAlarmParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            Params.TenantID = Global.GetCurrentTenantID(this);
             return bridge.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
         }
 
@@ -68,7 +66,10 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusAttribGet(StatusAttribParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            Params.TenantID = Global.GetCurrentTenantID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                Params.UserID = -1;
+
             return bridge.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
         }
 
@@ -98,7 +99,12 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
         public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
         {
-           return bridge.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{Global.GetCurrentUserID(this)}/{Global.GetCurrentRoleID(this)}/{Global.GetCurrentTenantID(this)}"));
+            int UserID = Global.GetCurrentUserID(this);
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
+           return bridge.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
         }
 
         [Authorize(Roles = "System")]
@@ -114,7 +120,6 @@ namespace Landscape.WebSite.Controllers
         {
             Params.UserID = Global.GetCurrentUserID(this);
             Params.RoleID = Global.GetCurrentRoleID(this);
-            Params.TenantID = Global.GetCurrentTenantID(this);
 
             return bridge.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
         }
@@ -144,7 +149,7 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
         public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
         {
-           return bridge.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}/{Global.GetCurrentUserID(this)}/{Global.GetCurrentRoleID(this)}/{Global.GetCurrentTenantID(this)}"));
+           return bridge.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
         }
     }
 }

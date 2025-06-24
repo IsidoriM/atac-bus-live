@@ -24,7 +24,7 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 String text = "";
                 Device_BLL Device_bll = new Device_BLL();
-                Device device = Device_bll.DeviceGet(-1, -1, DeviceID, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
+                Device device = Device_bll.DeviceGet(-1, DeviceID, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null)[0];
                 MultiAttribState_BLL MultiAttribState_bll = new MultiAttribState_BLL();
                 MultiAttribState attribState = MultiAttribState_bll.MultiAttribStateGet(MultiAttribStateID, 0, 0, 0, 0, null, null)[0];
                 Config_BLL Config_bll = new Config_BLL();

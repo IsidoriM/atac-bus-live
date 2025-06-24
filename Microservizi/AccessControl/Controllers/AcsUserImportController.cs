@@ -161,7 +161,7 @@ namespace Landscape.AccessControl.Controllers
                         AcsUserTenantID = row.TenantID ?? 0
                     };
 
-                    int ret = user_BLL.AcsUserUpd(user.AcsUserTenantID, user);
+                    int ret = user_BLL.AcsUserUpd(-1, user);
 
                     if (ret < 1)
                     {

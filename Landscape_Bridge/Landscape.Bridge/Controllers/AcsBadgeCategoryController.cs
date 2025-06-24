@@ -22,8 +22,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryGet/{AcsBadgeCategoryID.ToString()}/{AcsBadgeID.ToString()}/{AcsCategoryID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 
@@ -36,7 +35,6 @@ namespace Landscape.Server.Controllers
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
                 RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
             };
             StringContent parameter = core.Content<acsBadgeCategory>(acs);
             string command = core.getUrl("AcsBadgeCategory/AcsBadgeCategoryUpd");
@@ -47,8 +45,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}")]
         public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryDel/{AcsBadgeCategoryID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 

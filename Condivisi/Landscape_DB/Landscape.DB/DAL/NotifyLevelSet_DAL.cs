@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader NotifyLevelSetGet(int TenantID, int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
+        public SqlDataReader NotifyLevelSetGet(int UserID, int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -33,7 +33,7 @@ namespace Landscape.DB.DAL
                 if (LocationID > 0)
                     oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = LocationID;
 
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oComm.Parameters.Add("@DeviceName", SqlDbType.VarChar).Value = DeviceName;

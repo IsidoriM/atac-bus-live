@@ -28,8 +28,7 @@ namespace Landscape.Server.Controllers
             {
                 item = Params,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
 
             StringContent parameter = core.Content<statValueParam>(acs);

@@ -18,7 +18,7 @@ namespace Landscape.DeviceConfiguration.Controllers
     [RoutePrefix("Device")]
     public class DeviceController : ApiController
     {
-        [HttpGet, Route("DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}/{GlobalTenantID}")]
+        [HttpGet, Route("DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}")]
         public HttpResponseMessage DeviceGet(int DeviceID,
                                                 int DeviceClassID,
                                                 int SiteID,
@@ -31,20 +31,17 @@ namespace Landscape.DeviceConfiguration.Controllers
                                                 String DeviceSerialNumb,
                                                 int PageNumber,
                                                 int PageSize,
-                                                int UserID,
-                                                int GlobalTenantID)
+                                                int UserID)
         {
             try
             {
                 List<Device> result;
                 Device_BLL device_bll = new Device_BLL();
 
-
                 // visualizzo solo i dispositivi del tenant e quando richiesto tutte le pml (dropdown pml nel form dispositivi)
-                int TenantID = DeviceClassID == 3 ? -1 : GlobalTenantID;
+               // int TenantID = DeviceClassID == 3 ? -1 : GlobalTenantID;
 
-                result = device_bll.DeviceGet(UserID,
-                                                TenantID,
+                result = device_bll.DeviceGet(  UserID,
                                                 DeviceID,
                                                 DeviceClassID,
                                                 SiteID,
@@ -99,7 +96,7 @@ namespace Landscape.DeviceConfiguration.Controllers
                     device_bll);
                 if (Item.item.DeviceID.HasValue) lo.SetOldValue(Item.item.DeviceID.Value);
                 #endregion
-                result = device_bll.DeviceUpd(Item.TenantID, Item.item);
+                result = device_bll.DeviceUpd(Item.UserID, Item.item);
                 #region RDD LoggerOperator
                 lo.SetNewValue(result);
                 lo.StoreLog();
@@ -225,8 +222,8 @@ namespace Landscape.DeviceConfiguration.Controllers
 
         }
 
-        [HttpGet, Route("DeviceDel/{DeviceID}/{UserID}/{RoleID}/{TenantID}")]
-        public HttpResponseMessage DeviceDel(int DeviceID, int UserID, int RoleID, int TenantID)
+        [HttpGet, Route("DeviceDel/{DeviceID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage DeviceDel(int DeviceID, int UserID, int RoleID)
         {
             try
             {
@@ -235,10 +232,10 @@ namespace Landscape.DeviceConfiguration.Controllers
                 #region RDD LoggerOperator
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.DEVICE,
-                    UserID, RoleID, TenantID,
+                    UserID, RoleID, -1,
                     device_bll); lo.SetOldValue(DeviceID);
                 #endregion
-                result = device_bll.DeviceDel(DeviceID);
+                result = device_bll.DeviceDel(UserID, DeviceID);
                 #region RDD LoggerOperator
                 lo.StoreLog();
                 #endregion

@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader StatValueGet(int UserID, int TenantID, StatValueParam Params)
+        public SqlDataReader StatValueGet(int UserID, StatValueParam Params)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -25,7 +25,6 @@ namespace Landscape.DB.DAL
                 oComm.CommandText = "StatValueGet";
 
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
 
                 if (Params.DateStart != null)
                     oComm.Parameters.Add("@DateStart", SqlDbType.DateTime).Value = Params.DateStart;

@@ -49,7 +49,7 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<StatusDevice> PageDeviceNavGet(int DeviceID, bool SameModel, int UserID, int TenantID)
+        public List<StatusDevice> PageDeviceNavGet(int DeviceID, bool SameModel, int UserID)
         {
             StatusDevice _Item = default(StatusDevice);
             List<StatusDevice> Lista = new List<StatusDevice>();
@@ -57,7 +57,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.PageDeviceNavGet(DeviceID, SameModel, UserID, TenantID);
+                oReader = ItemDAL.PageDeviceNavGet(DeviceID, SameModel, UserID);
                 while (oReader.Read())
                 {
                     _Item = PopulateFromReaderDevice(oReader);

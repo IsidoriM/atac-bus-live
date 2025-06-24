@@ -339,6 +339,7 @@
     <Content Include="dist\pages\cameraViewLiteExt.min.js" />
     <Content Include="dist\pages\configAlarmCommands.min.js" />
     <Content Include="dist\pages\configDevice.min.js" />
+    <Content Include="dist\pages\configLocation.min.js" />
     <Content Include="dist\pages\configNotice.min.js" />
     <Content Include="dist\pages\configNoticeGroup.min.js" />
     <Content Include="dist\pages\configNoticeLevel.min.js" />

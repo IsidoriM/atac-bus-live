@@ -15,14 +15,14 @@ namespace Landscape.AlarmNotifications.Controllers
     [RoutePrefix("NotifyLevelSet")]
     public class NotifyLevelSetController : ApiController
     {
-        [HttpGet, Route("NotifyLevelSetGet/{NotifyLevelSetID}/{DeviceID}/{SiteID}/{LocationID}/{PageNumber}/{PageSize}/{DeviceName}/{MultiAttribName}/{TenantID}")]
-        public HttpResponseMessage NotifyLevelSetGet(int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName, int TenantID)
+        [HttpGet, Route("NotifyLevelSetGet/{NotifyLevelSetID}/{DeviceID}/{SiteID}/{LocationID}/{PageNumber}/{PageSize}/{DeviceName}/{MultiAttribName}/{UserID}")]
+        public HttpResponseMessage NotifyLevelSetGet(int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName, int UserID)
         {
             try
             {
                 List<NotifyLevelSet> result;
                 NotifyLevelSet_BLL NotifyLevel_bll = new NotifyLevelSet_BLL();
-                result = NotifyLevel_bll.NotifyLevelSetGet(TenantID, NotifyLevelSetID, DeviceID, SiteID, LocationID, PageNumber, PageSize, DF.Str(DeviceName), DF.Str(MultiAttribName));
+                result = NotifyLevel_bll.NotifyLevelSetGet(UserID, NotifyLevelSetID, DeviceID, SiteID, LocationID, PageNumber, PageSize, DF.Str(DeviceName), DF.Str(MultiAttribName));
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

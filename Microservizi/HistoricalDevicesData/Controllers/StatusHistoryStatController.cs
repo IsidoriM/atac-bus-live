@@ -60,7 +60,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
                 {
 
                     StatusHistoryStat_BLL status_bll = new StatusHistoryStat_BLL();
-                    list = status_bll.StatusHistoryStatGet(UserID, TenantID, Params.item);
+                    list = status_bll.StatusHistoryStatGet(UserID, Params.item);
                     status_bll.CloseConnection();
                 }
                 else
@@ -155,7 +155,7 @@ namespace Landscape.HistoricalDevicesData.Controllers
                 if (Params.item.CountMode == 1)
                 {
                     StatusHistoryStat_BLL status_bll = new StatusHistoryStat_BLL();
-                    result = status_bll.StatusHistoryStatGet(UserID, TenantID, Params.item);
+                    result = status_bll.StatusHistoryStatGet(UserID, Params.item);
                     status_bll.CloseConnection();
                 }
                 else

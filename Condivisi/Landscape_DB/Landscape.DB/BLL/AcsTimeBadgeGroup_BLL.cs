@@ -47,9 +47,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsTimeBadgeGroupUpd(int TenantID, AcsTimeBadgeGroup Item)
+        public int AcsTimeBadgeGroupUpd(int UserID, AcsTimeBadgeGroup Item)
         {
-            return ItemDAL.AcsTimeBadgeGroupUpd(TenantID, Item);
+            return ItemDAL.AcsTimeBadgeGroupUpd(UserID, Item);
         }
 
         public int AcsTimeBadgeGroupDel(int TenantID, int AcsTimeBadgeGroupID)

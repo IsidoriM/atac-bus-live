@@ -307,6 +307,7 @@ function updateItem_ALL() {
         _AcsUserBadge_AcsGateGroup_AcsTime[value] = _AcsGateGroup_AcsTime;
     });
 
+
     _api("GetIntObj", "AcsUser", "AcsUserUpd_ALL", {
         AcsUserID: selectedID(),
         AcsUserLastName: $("#txtAcsUserLastName")[0].value,

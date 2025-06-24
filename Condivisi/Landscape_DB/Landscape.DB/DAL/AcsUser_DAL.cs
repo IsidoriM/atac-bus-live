@@ -56,7 +56,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsUserUpd(int TenantID, AcsUser Item)
+        public int AcsUserUpd(int UserID, AcsUser Item)
         {
             SqlCommand oComm = null;
 
@@ -68,7 +68,8 @@ namespace Landscape.DB.DAL
             if (Item.AcsUserID > 0)
                 oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = Item.AcsUserID;
 
-            oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+            oComm.Parameters.Add("@AcsUserTenantID", SqlDbType.Int).Value = Item.AcsUserTenantID;
             oComm.Parameters.Add("@AcsUserName", SqlDbType.VarChar).Value = Item.AcsUserName;
             oComm.Parameters.Add("@AcsUserLastName", SqlDbType.VarChar).Value = Item.AcsUserLastName;
             oComm.Parameters.Add("@AcsUserBirthDate", SqlDbType.DateTime).Value = Util.StringToDate(Item.AcsUserBirthDate);
@@ -203,13 +204,15 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public int AcsUserDel(int AcsUserID)
+        public int AcsUserDel(int UserID, int AcsUserID)
         {
             SqlCommand oComm = null;
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
             oComm.CommandType = System.Data.CommandType.StoredProcedure;
             oComm.CommandText = "AcsUserDel";
+
+            oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
             oComm.Parameters.Add("@AcsUserID", SqlDbType.Int).Value = AcsUserID;
 
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);

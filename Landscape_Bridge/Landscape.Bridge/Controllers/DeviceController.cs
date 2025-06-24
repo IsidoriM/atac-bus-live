@@ -37,8 +37,11 @@ namespace Landscape.Server.Controllers
                                                 int PageSize)
 		{
             int UserID = Global.GetCurrentUserID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Device/DeviceGet/{DeviceID.ToString()}/{DeviceClassID.ToString()}/{SiteID.ToString()}/{LocationID.ToString()}/{DeviceBrandID.ToString()}/{DeviceTypeID.ToString()}/{DeviceModelID.ToString()}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber.ToString()}/{PageSize.ToString()}/{ UserID.ToString()}/{ TenantID.ToString()}");
+
+            if(Global.AllTenantsEnabled(this))
+                UserID = -1;
+
+            string command = core.getUrl($"Device/DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}");
             return bridge.CallGet(command);
         }
 
@@ -50,9 +53,12 @@ namespace Landscape.Server.Controllers
             {
                 item = Item,
                 UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = Global.GetCurrentTenantID(this),
+                RoleID = Global.GetCurrentRoleID(this)
             };
+
+             if(Global.AllTenantsEnabled(this))
+                acs.UserID = -1;
+
             StringContent parameter = core.Content<device>(acs);
             string command = core.getUrl("Device/DeviceUpd");
             return bridge.CallPost(command, parameter);
@@ -89,8 +95,7 @@ namespace Landscape.Server.Controllers
 		{
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
+            string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
             return bridge.CallGet(command);
         }
 

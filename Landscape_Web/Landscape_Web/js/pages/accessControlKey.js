@@ -79,7 +79,7 @@ function setDefaultFocus() {
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
     pagingViewModel.selectedAcsBadgeTypeID(2);
-    pagingViewModel.selectedAcsTenantID(35);
+    pagingViewModel.selectedAcsTenantID(0);
 
 
     $("#txtAcsBadgeCode")[0].value = "";
@@ -105,7 +105,7 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
-        debugger;
+
         pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);
 
         if (pagingViewModel.selected().AcsBadgeTenantID == 0)
@@ -200,7 +200,8 @@ function updateItem() {
         AcsBadgeCode: $("#txtAcsBadgeCode")[0].value,
         AcsBadgeCode2: $("#txtAcsBadgeCode2")[0].value,
         AcsBadgeSN: $("#txtAcsBadgeSN")[0].value,
-        AcsBadgeTypeID: 2, //$("#ddlAcsBadgeType")[0].value,
+        AcsBadgeTenantID: pagingViewModel.selectedAcsTenantID(),
+        AcsBadgeTypeID: 4, //$("#ddlAcsBadgeType")[0].value,
         AcsBadgeClassificationID: 1// $("#ddlAcsBadgeClassification")[0].value
     }, itemUpd);
 }
@@ -315,6 +316,10 @@ function continue_btnOnConfirm(result) {
     if ($("#ddlAcsBadgeType")[0].value == "") {
         msg = "§§MSG/SELECT_ACSBADGE_TYPE";
         item = $("#ddlAcsBadgeType")[0];
+    }
+    else if ($("#lblTenantName")[0].selectedIndex == 0) {
+        msg = "§§MSG/ENTER_TENANT";
+        item = $("#lblTenantName")[0];
     }
     else if ($("#txtAcsBadgeCode")[0].value == "") {
         msg = "§§MSG/ENTER_CODE";

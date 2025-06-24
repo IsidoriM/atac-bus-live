@@ -87,7 +87,7 @@ namespace Landscape.TicketManagement.Controllers
 
                 if (result > 0)
                 {
-                    StatusController.SetSiteLastUpdate(Item.item.SiteID); // save the last update date for the device site
+                    //StatusController.SetSiteLastUpdate(Item.item.SiteID); // save the last update date for the device site
                     new System.Threading.Thread(() =>
                     {
                         //NON GESTITO AL MOMENTO

@@ -43,7 +43,7 @@ namespace Landscape.CurrentDeviceStatus
                 TimerPML.Elapsed += TimerPML_Elapsed;
 
                 Device_BLL device_bll = new Device_BLL();
-                List<Device> devicePML = device_bll.DeviceGet(-1,-1,0,3,0,0,0,0,0,0,0,null,null,null);
+                List<Device> devicePML = device_bll.DeviceGet(-1,0,3,0,0,0,0,0,0,0,null,null,null);
                 device_bll.CloseConnection();
 
                 devicePML.ForEach(x =>

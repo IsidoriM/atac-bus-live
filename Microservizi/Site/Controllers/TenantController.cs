@@ -190,8 +190,8 @@ namespace Landscape.TenantAPI.Controllers
 
         }
 
-        [HttpGet, Route("TenantDel/{TenantID}/{UserID}/{RoleID}/{GlobalTenantID}")]
-        public HttpResponseMessage TenantDel(int TenantID, int UserID, int RoleID, int GlobalTenantID)
+        [HttpGet, Route("TenantDel/{TenantID}/{UserID}/{RoleID}")]
+        public HttpResponseMessage TenantDel(int TenantID, int UserID, int RoleID)
         {
             try
             {
@@ -200,7 +200,7 @@ namespace Landscape.TenantAPI.Controllers
                 #region RDD LoggerOperator
                 LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
                     LoggerOperator.Entity.TENANT,
-                    UserID, RoleID, GlobalTenantID,
+                    UserID, RoleID, TenantID,
                     tenant_bll); lo.SetOldValue(TenantID);
                 #endregion
                 result = tenant_bll.TenantDel(TenantID);

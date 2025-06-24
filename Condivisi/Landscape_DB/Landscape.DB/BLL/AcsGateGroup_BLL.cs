@@ -24,7 +24,7 @@ namespace Landscape.DB.BLL
             ItemDAL = new AcsGateGroup_DAL();
         }
 
-        public List<AcsGateGroup> AcsGateGroupGet(int UserID, int TenantID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
+        public List<AcsGateGroup> AcsGateGroupGet(int UserID, int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
         {
             AcsGateGroup _Item = default(AcsGateGroup);
             List<AcsGateGroup> Lista = new List<AcsGateGroup>();
@@ -32,7 +32,7 @@ namespace Landscape.DB.BLL
 
             try
             {
-                oReader = ItemDAL.AcsGateGroupGet(UserID, TenantID, AcsGateGroupID, AcsGateGroupName, AcsGateGroupLocationID, AcsGateGroupLocationName, PageNumber, PageSize);
+                oReader = ItemDAL.AcsGateGroupGet(UserID, AcsGateGroupID, AcsGateGroupName, AcsGateGroupLocationID, AcsGateGroupLocationName, PageNumber, PageSize);
                 while (oReader.Read())
                 {
                     _Item = new AcsGateGroup();
@@ -48,9 +48,9 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int AcsGateGroupUpd(int UserID, int TenantID, AcsGateGroup Item)
+        public int AcsGateGroupUpd(int UserID, AcsGateGroup Item)
         {
-            return ItemDAL.AcsGateGroupUpd(UserID, TenantID, Item);
+            return ItemDAL.AcsGateGroupUpd(UserID, Item);
         }
 
         public List<AcsGateGroupFilterResultDTO> AcsGateGroupFilterGet(int userId, AcsGateGroupFilter filter, out int totalPages, out int totalCount)
@@ -106,9 +106,9 @@ namespace Landscape.DB.BLL
             return result;
         }
 
-        public int AcsGateGroupDel(int TenantID, int AcsGateGroupID)
+        public int AcsGateGroupDel(int UserID, int AcsGateGroupID)
         {
-            return ItemDAL.AcsGateGroupDel(TenantID, AcsGateGroupID);
+            return ItemDAL.AcsGateGroupDel(UserID, AcsGateGroupID);
         }
 
         AcsGateGroup PopulateFromReader(SqlDataReader dr)

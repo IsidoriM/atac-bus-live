@@ -15,8 +15,8 @@ namespace Landscape.CurrentDeviceStatus.Controllers
     [RoutePrefix("StatusAlert")]
     public class StatusAlertController : ApiController
     {
-        [HttpGet, Route("StatusAlertGet/{SiteID}/{TenantID}")]
-        public HttpResponseMessage StatusAlertGet(int SiteID, int TenantID)
+        [HttpGet, Route("StatusAlertGet/{SiteID}/{UserID}")]
+        public HttpResponseMessage StatusAlertGet(int SiteID, int UserID)
         {
             try
             {
@@ -24,7 +24,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
                 List<StatusAlert> result;
                 StatusAlert_BLL StatusAlert_bll = new StatusAlert_BLL();
                // result = StatusAlert_bll.StatusAlertGet(SiteID);
-                result = StatusAlert_bll.StatusAlertGet(TenantID);
+                result = StatusAlert_bll.StatusAlertGet(UserID);
                 StatusAlert_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

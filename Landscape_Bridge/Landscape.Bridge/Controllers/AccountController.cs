@@ -72,7 +72,7 @@ namespace Landscape.Server.Controllers
             int UserRoleID = GetUserRole();
 
             User_BLL user_bll = new User_BLL();
-            User user = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, User.Identity.Name, null, null)[0];
+            User user = user_bll.UserGet(-1, 0, 0, null, 0, 0, User.Identity.Name, null, null)[0];
             user_bll.CloseConnection();
 
             Tenant_BLL tenant_bll = new Tenant_BLL();
@@ -333,7 +333,7 @@ namespace Landscape.Server.Controllers
                     if (user != null)
                     {
                         User_BLL user_bll = new User_BLL();
-                        User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, model.UserName, null, null)[0];
+                        User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
                         if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
                         {
                             log.Message = "Login Non Autorizzato.";
@@ -359,7 +359,7 @@ namespace Landscape.Server.Controllers
                     cookieIdentity = await UserManager.CreateIdentityAsync(user, CookieAuthenticationDefaults.AuthenticationType);
 
                     User_BLL user_bll = new User_BLL();
-                    User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, model.UserName, null, null)[0];
+                    User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
 
                     oAuthIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.Label = OneUser.UserID.ToString();
@@ -777,7 +777,7 @@ namespace Landscape.Server.Controllers
                 LoggerOperator lo = new LoggerOperator(
                     LoggerOperator.Crud.CREATE,
                     LoggerOperator.Entity.USER,
-                    Global.GetCurrentUserID(this), Global.GetCurrentRoleID(this), Global.GetCurrentTenantID(this),
+                    Global.GetCurrentUserID(this), Global.GetCurrentRoleID(this), -1,
                     user_bll);
                 #endregion
                 int UserID = user_bll.UserUpd(Global.GetCurrentUserID(this), user, ref PwdChangeRequiredEnabled);
@@ -823,7 +823,7 @@ namespace Landscape.Server.Controllers
             if (user != null)
             {
                 User_BLL user_bll = new User_BLL();
-                User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, loginRequest.Username, null, null)[0];
+                User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, loginRequest.Username, null, null)[0];
                 response.Roles = user.Roles.First().Role.Name;
                 response.Email = OneUser.UserEmail;
                 response.ChangePassword = OneUser.UserPwdChangeRequired;
@@ -845,7 +845,7 @@ namespace Landscape.Server.Controllers
             try
             {
                 User_BLL user_bll = new User_BLL();
-                User OneUser = user_bll.UserGet(-1, 0, 0, 0, null, 0, 0, request.Username, null, null)[0];
+                User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, request.Username, null, null)[0];
 
                 IdentityResult result = await UserManager.ChangePasswordAsync(OneUser.UserAspNetID, request.OldPassword, request.NewPassword);
 

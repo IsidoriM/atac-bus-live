@@ -21,8 +21,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelSetGet/{NotifyLevelSetID}/{DeviceID}/{SiteID}/{LocationID}/{PageNumber}/{PageSize}/{DeviceName}/{MultiAttribName}")]
         public HttpResponseMessage NotifyLevelSetGetAsync(int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
         {
-            int TenantID = Global.GetCurrentTenantID(this);
-            string command = core.getUrl($"NotifyLevelSet/NotifyLevelSetGet/{NotifyLevelSetID.ToString()}/{DeviceID.ToString()}/{SiteID.ToString()}/{LocationID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceName}/{MultiAttribName}/{TenantID.ToString()}");
+            string command = core.getUrl($"NotifyLevelSet/NotifyLevelSetGet/{NotifyLevelSetID.ToString()}/{DeviceID.ToString()}/{SiteID.ToString()}/{LocationID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceName}/{MultiAttribName}/{Global.GetCurrentUserID(this)}");
             return bridge.CallGet(command);
         }
 

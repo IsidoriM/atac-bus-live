@@ -13,7 +13,7 @@ namespace Landscape.DB.DAL
         {
         }
 
-        public SqlDataReader NotifyLevelGet(int TenantID, int PageNumber, int PageSize)
+        public SqlDataReader NotifyLevelGet(int UserID, int PageNumber, int PageSize)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -23,7 +23,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "NotifyLevelGet";
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oReader = oComm.ExecuteReader();
@@ -35,7 +35,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        public SqlDataReader NotifyLevelInfoGet(int TenantID)
+        public SqlDataReader NotifyLevelInfoGet(int UserID)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
@@ -45,7 +45,7 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "NotifyLevelInfoGet";
-                oComm.Parameters.Add("@TenantID", SqlDbType.Int).Value = TenantID;
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

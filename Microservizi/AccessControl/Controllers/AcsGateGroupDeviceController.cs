@@ -55,7 +55,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsGateGroupDevice_BLL AcsGateGroupDevice_bll = new AcsGateGroupDevice_BLL();
-                result = AcsGateGroupDevice_bll.AcsGateGroupDeviceUpd(Item.TenantID, Item.item);
+                result = AcsGateGroupDevice_bll.AcsGateGroupDeviceUpd(Item.UserID, Item.item);
                 AcsGateGroupDevice_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
@@ -80,14 +80,14 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{TenantID}")]
-        public HttpResponseMessage AcsGateGroupDeviceDel(int AcsGateGroupDeviceID, int TenantID)
+        [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{UserID}")]
+        public HttpResponseMessage AcsGateGroupDeviceDel(int AcsGateGroupDeviceID, int UserID)
         {
             try
             {
                 int result;
                 AcsGateGroupDevice_BLL AcsGateGroupDevice_bll = new AcsGateGroupDevice_BLL();
-                result = AcsGateGroupDevice_bll.AcsGateGroupDeviceDel(TenantID, AcsGateGroupDeviceID);
+                result = AcsGateGroupDevice_bll.AcsGateGroupDeviceDel(UserID, AcsGateGroupDeviceID);
                 AcsGateGroupDevice_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

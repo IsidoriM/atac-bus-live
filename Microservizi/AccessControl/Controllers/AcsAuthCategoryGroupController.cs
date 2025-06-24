@@ -55,7 +55,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsAuthCategoryGroup_BLL AcsAuthCategoryGroup_bll = new AcsAuthCategoryGroup_BLL();
-                result = AcsAuthCategoryGroup_bll.AcsAuthCategoryGroupUpd(Item.TenantID, Item.item);
+                result = AcsAuthCategoryGroup_bll.AcsAuthCategoryGroupUpd(Item.UserID, Item.item);
                 AcsAuthCategoryGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

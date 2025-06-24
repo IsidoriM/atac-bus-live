@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}")]
         public HttpResponseMessage UserGet(int UserID, int UserRoleID, int Tenant, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname)
         {
-            return bridge.CallGet(core.getUrl($"User/UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{Global.GetCurrentUserID(this)}/{Global.GetCurrentTenantID(this)}"));
+            return bridge.CallGet(core.getUrl($"User/UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{Global.GetCurrentUserID(this)}"));
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -36,7 +36,6 @@ namespace Landscape.Server.Controllers
         {
             Item.CurrUserID = Global.GetCurrentUserID(this);
             Item.CurrRoleID = Global.GetCurrentRoleID(this);
-            Item.UserTenantID = Global.GetCurrentTenantID(this);
             return bridge.CallPost(core.getUrl($"User/UserUpd"), core.Content<User>(Item));
         }
         [Authorize(Roles = "Admin, Operator")]
@@ -45,8 +44,7 @@ namespace Landscape.Server.Controllers
         {
             int CurrUserID = Global.GetCurrentUserID(this);
             int CurrRoleID = Global.GetCurrentRoleID(this);
-            int CurrTenantID = Global.GetCurrentTenantID(this);
-            return bridge.CallGet(core.getUrl($"User/UserDel/{UserID}/{CurrUserID}/{CurrRoleID}/{CurrTenantID}"));
+            return bridge.CallGet(core.getUrl($"User/UserDel/{UserID}/{CurrUserID}/{CurrRoleID}"));
         }
 
         [Authorize(Roles = "System")]
