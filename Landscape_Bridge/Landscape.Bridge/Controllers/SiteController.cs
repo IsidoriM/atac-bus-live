@@ -71,7 +71,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
-        [HttpGet, Route("SiteInfoGet/{SiteID}/{TenantID}")]
+        [HttpGet, Route("SiteInfoByTenantGet/{SiteID}/{TenantID}")]
         public HttpResponseMessage SiteInfoByTenantGet(int SiteID, int TenantID)
         {
             int UserID = Global.GetCurrentUserID(this);

@@ -56,7 +56,10 @@ var ADMIN_ROOT_IMAGE = "iVBORw0KGgoAAAANSUhEUgAAAGQAAABLCAYAAACGGCK3AAAAGXRFWHRT
 var ADMIN_ROOT_TEXT = "";
 
 function getAllSites(f) {
-    _api("GetList", "Site", "SiteInfoGet", "0", f);
+    // _api("GetList", "Site", "SiteInfoGet", "0", f);  //OLD 
+    var TenantSelected = $.cookie("d3-TenantSelected");
+    _api("GetList", "Site", "SiteInfoByTenantGet", '0/'+TenantSelected, f);
+
 }
 
 var d3tree = {
@@ -1379,15 +1382,24 @@ function showTechTreeInSite(siteId) {
 }
 
 function showTechTree(modal, locate) {
+    openTenantSelector(modal, locate);
+    //showTechTreeTMP(modal, locate);
+}
+function showTechTreeTMP(modal, locate) {
     attrs_d3_diag.MODAL_VIEW = modal;
     attrs_d3_diag.LOCATE = locate;
+  
+
     if (attrs_d3_diag.treeCreated) {
+        console.log('FUOPRI');
         switchTechTreeDisplay(attrs_d3_diag.MODAL_VIEW);
         attachDragMoveToTree(attrs_d3_diag.MODAL_VIEW);
         openCurrentSite();
     }
     else {
         getAllSites(function (result) {
+            console.log('DENTRO');
+
             allSites = result;
             loadAllLocationsAndInitTree();
             switchTechTreeDisplay(attrs_d3_diag.MODAL_VIEW);
@@ -1395,12 +1407,62 @@ function showTechTree(modal, locate) {
     }
 }
 
+function openTenantSelector(modal, locate) {
+    var TenantSelected = $.cookie("d3-TenantSelected");
+
+    if (attrs_d3_diag.treeCreated == false) {
+        var tenantsList = _vars.Tenants;
+
+        let html = '<div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">';
+
+        tenantsList.forEach(t => {
+            let style = '';
+            if (t.TenantID == TenantSelected) {
+                style = 'outline: 6px groove;';
+            }
+            html += `
+            <div class="tenant-bubble" data-id="${t.TenantID}" style="${style}">
+                ${t.TenantName}
+            </div>
+        `;
+        });
+
+        html += '</div>';
+
+        bootbox.dialog({
+            title: 'Scegli un Tenant',
+            message: html,
+            closeButton: true
+        });
+
+        // Event delegation: evita problemi di tempistiche DOM
+        $(document).off('click', '.tenant-bubble').on('click', '.tenant-bubble', function () {
+            const selectedId = this.dataset.id;
+            bootbox.hideAll();
+            setTimeout(() => {
+                $('.modal-backdrop').remove();
+                $.cookie("d3-TenantSelected", selectedId);
+                showTechTreeTMP(modal, locate);
+            }, 300);
+        });
+    }
+    else {
+         window.location.reload();
+    }
+   
+}
+
+
 function loadAllLocationsAndInitTree() {
-    _api("getList", "Location", "LocationInfoGet", "0/0", _getAllLocationsInfo);
+    // _api("getList", "Location", "LocationInfoGet", "0/0", _getAllLocationsInfo);  OLD
+    var TenantSelected = $.cookie("d3-TenantSelected");
+    _api("getList", "Location", "LocationInfoByTenantGet", "0/0/" + TenantSelected, _getAllLocationsInfo);
 }
 
 function loadAllLocationsAndUpdate() {
-    _api("getList", "Location", "LocationInfoGet", "0/0", _getAllLocationsInfoForUpdate);
+    //  _api("getList", "Location", "LocationInfoGet", "0/0", _getAllLocationsInfoForUpdate);  OLD
+    var TenantSelected = $.cookie("d3-TenantSelected");
+    _api("getList", "Location", "LocationInfoByTenantGet", "0/0/" + TenantSelected, _getAllLocationsInfoForUpdate);
 }
 
 function _getAllLocationsInfoForUpdate(result) {
@@ -1438,7 +1500,11 @@ function _getAllLocationsInfo(result) {
 
 // caricamento di tutte le locations in archivio
 function loadLocationsAndInitTree() {
-    _api("getList", "Location", "LocationGet", "0/0/" + _currentSiteID() + "/0/0/0/NULL", getLocationsAndInitTree);
+    // _api("getList", "Location", "LocationGet", "0/0/" + _currentSiteID() + "/0/0/0/NULL", getLocationsAndInitTree);  OLD
+    var TenantSelected = $.cookie("d3-TenantSelected");
+
+    _api("getList", "Location", "LocationGetByTenant", "0/0/" + _currentSiteID() + "/0/0/0/NULL/" + TenantSelected, getLocationsAndInitTree);
+
 }
 // ricezione dati locations, caricamento su struttura albero, inizializzazione visualizzazione
 function getLocationsAndInitTree(result) {
