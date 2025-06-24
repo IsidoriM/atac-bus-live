@@ -1,7 +1,7 @@
 ﻿var items;
 var icons;
 var buildVmEval;
-var pageSize = 8;
+var pageSize = 7;
 var imgOk = false;
 var searchTextAcsUserID = 0;
 var searchTextAcsUserLastName = null;
@@ -702,9 +702,9 @@ function onSelectionChanged() {
             dataGetAcsBadge();
             $(document).ajaxStop(function () {
                 $(this).unbind("ajaxStop");
-
+                debugger
                 let tenant_ids = _vars.Tenants.map(x => x.TenantID)
-                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: [tenant_ids] }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
+                _api("GetListObj", "AcsAccess", "AcsAccessGet", { AcsUserID: selectedID(), Tenants: tenant_ids }, getAcsAccess);  // chri  leviamo parametri tenant lato Client
             });
         });
     }

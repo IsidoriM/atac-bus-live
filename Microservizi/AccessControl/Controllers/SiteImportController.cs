@@ -294,7 +294,7 @@ namespace Landscape.AccessControl.Controllers
                         EnelSourceID = row.SourceID
                     };
 
-                    int ret = site_BLL.SiteUpd(site);
+                    int ret = site_BLL.SiteUpd(-1, site);
 
                     if (ret < 1)
                     {
