@@ -25,6 +25,32 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [HttpGet, Route("RoleGetTags")]
+        public HttpResponseMessage RoleGetTagsAsync()
+        {
+            string command = core.getUrl($"Role/RoleGetTags");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
+        public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
+        {
+
+            string command = core.getUrl($"Role/RoleGrantGet/{(pageNumber.HasValue ? pageNumber.Value.ToString() : "1")}/{(pageSize.HasValue ? pageSize.Value.ToString() : "20")}");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost, Route("RoleGrantUpd")]
+        public HttpResponseMessage RoleGrantUpdAsync(AuthGrantRoleUpdt item)
+        {
+            StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
+            string command = core.getUrl($"Role/RoleGrantUpd");
+            return bridge.CallGet(command);
+        }
+
         [Authorize(Roles = "Admin")]
         [HttpPost, Route("RoleUpd")]
         public HttpResponseMessage RoleUpdAsync(Role Item)

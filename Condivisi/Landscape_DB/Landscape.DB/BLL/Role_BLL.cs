@@ -145,6 +145,63 @@ namespace Landscape.DB.BLL
             return ItemDAL.RoleDel(RoleID);
         }
 
+        public List<AuthTag> RoleGetTags()
+        {
+            AuthTag _Item = default(AuthTag);
+            List<AuthTag> Lista = new List<AuthTag>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RoleGetTags();
+                while (oReader.Read())
+                {
+                    _Item = new AuthTag();
+                    _Item = PopulateRoleTagsFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return Lista;
+        }
+
+        public List<AuthGrantRole> RoleGrantGet(int pageNumber, int pageSize)
+        {
+            AuthGrantRole _Item = default(AuthGrantRole);
+            List<AuthGrantRole> Lista = new List<AuthGrantRole>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RoleGrantGet(pageNumber, pageSize);
+                while (oReader.Read())
+                {
+                    _Item = new AuthGrantRole();
+                    _Item = PopulateAuthGrantRoleFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return Lista;
+        }
+
+        public int RoleGrantUpd(AuthGrantRoleUpdt item)
+        {
+            return ItemDAL.RoleGrantUpd(item);
+        }
+
         Role PopulateFromReader(SqlDataReader dr)
         {
             Role Item = new Role();
@@ -152,6 +209,34 @@ namespace Landscape.DB.BLL
             Item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
             Item.RoleDescr = Util.NullStringToEmpty(dr["RoleDescr"]);
             return Item;
+        }
+
+        AuthTag PopulateRoleTagsFromReader(SqlDataReader dr)
+        {
+            AuthTag Item = new AuthTag();
+            Item.AuthTagID = Util.NullNumberToZero(dr["AuthTagID"]);
+            Item.AuthTagName = Util.NullStringToEmpty(dr["AuthTagName"]);
+            return Item;
+        }
+
+        AuthGrantRole PopulateAuthGrantRoleFromReader(SqlDataReader dr)
+        {
+            AuthGrantRole item = new AuthGrantRole();
+
+            item.AuthGrantRoleID = Util.NullNumberToZero(dr["AuthGrantRoleID"]);
+            item.RoleID = Util.NullNumberToZero(dr["RoleID"]);
+            item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
+            item.RoleOrder = Util.NullNumberToZero(dr["RoleOrder"]);
+            item.AuthTagID = Util.NullNumberToZero(dr["AuthTagID"]);
+            item.AuthTagName = Util.NullStringToEmpty(dr["AuthTagName"]);
+            item.AuthFunctionID = Util.NullNumberToZero(dr["AuthFunctionID"]);
+            item.AuthFunctionName = Util.NullStringToEmpty(dr["AuthFunctionName"]);
+            item.AuthFunctionTypeID = Util.NullNumberToZero(dr["AuthFunctionTypeID"]);
+            item.AuthFunctionTypeName = Util.NullStringToEmpty(dr["AuthFunctionTypeName"]);
+            item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+            item.RowID = Util.NullNumberToZero(dr["RowID"]);
+
+            return item;
         }
     }
 }
