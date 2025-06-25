@@ -18,7 +18,7 @@ var presetFilter = null;
 const nameFilterDB = 'TableColumns_AcsCategory';
 const nameUniqueTable = 'AccessControlCategory1';
 
-
+var allGateGroupList, allGateGroupList2 = [];
 var allAcsTime = [];
 var acsTimeGateGroup = [];
 var acsGateGroupIDs = [];
@@ -198,7 +198,8 @@ function setNewItemMode() {
     $('#txtAcsCategoryColor')[0].value = "";
     $('#chkFreeAccess').prop("checked", false);
     $("#td_ddlAcsAuthCategoryGroup").html("");
-    dataGetAcsTime();
+    //dataGetAcsTime();
+    getDataGetAcsGateGroup();
 
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
@@ -321,7 +322,8 @@ function onSelectionChanged() {
         else
             pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().TenantID);
 
-        dataGetAcsTime();
+       // dataGetAcsTime();
+        getDataGetAcsGateGroup()
 
         var cat = _.findWhere(items, { AcsCategoryID: selectedID() });
         if (cat.AcsCategoryDateStart != null && cat.AcsCategoryDateStart !='' ) {
@@ -1097,14 +1099,22 @@ var getDataGetAcsTimeCategoryGroup = function (acsGateGroupID) {
 };
 
 
+function dataGetAcsTimeOnReady() {
+    _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);
+    _api("getList", "AcsGateGroup", "AcsGateGroupGet", "0/NULL/0/NULL/0/0", saveGateGroupData);
+}
 function getDataGetAcsTime(result) {
     allAcsTime = result;
-    dataGetAcsGateGroup();
+}
+function saveGateGroupData(result) {
+    allGateGroupList = allGateGroupList2 = result;
+    getDataGetAcsGateGroup();
 }
 
 function dataGetAcsTime() {
-    _api("getList", "AcsTime", "AcsTimeGet", "0/NULL/NULL/NULL/0/0", getDataGetAcsTime);
+   
 }
+
 
 function checkAcsTime(acsGateGroupID, acsTimeID, checked) {
     //alert(acsGateGroupID + ' ' + acsTimeID);
@@ -1137,7 +1147,14 @@ var tooltipAcsTimeClose = function (acsGateGroupID) {
 };
 
 
-function getDataGetAcsGateGroup(result) {
+function getDataGetAcsGateGroup_OLD(result) {
+
+    if (pagingViewModel) {
+        let tgy = pagingViewModel.selected().TenantID;
+        if (tgy != null && tgy!= 0)
+            result = result.filter(x => x.TenantID == tgy)
+    }
+
     $("#td_ddlAcsAuthCategoryGroup").html('');
     $("#td_ddlAcsAuthCategoryGroup").append('<select class="chosen drop_up" multiple="true" style="display:none" id="ddlAcsAuthCategoryGroup" data-placeholder="§§MSG/SELECT_ZONE"></select>');
     if (result.length == 0)
@@ -1198,10 +1215,87 @@ function getDataGetAcsGateGroup(result) {
     }
 }
 
-function dataGetAcsGateGroup() {
-    _api("getList", "AcsGateGroup", "AcsGateGroupGet", "0/NULL/0/NULL/0/0", getDataGetAcsGateGroup);
+function getDataGetAcsGateGroup() {
+
+    var tmp_list = allGateGroupList2;
+    // allGateGroupList
+    if (pagingViewModel) {
+        let tenant_ID = $("#lblTenantName")[0].value;
+        if (tenant_ID != null && tenant_ID != 0)
+            tmp_list = tmp_list.filter(x => x.TenantID == tenant_ID)
+    }
+
+    $("#td_ddlAcsAuthCategoryGroup").html('');
+    $("#td_ddlAcsAuthCategoryGroup").append('<select class="chosen drop_up" multiple="true" style="display:none" id="ddlAcsAuthCategoryGroup" data-placeholder="§§MSG/SELECT_ZONE"></select>');
+    if (tmp_list.length == 0) {
+        $("#ddlAcsAuthCategoryGroup").append('<option value="">§§MSG/NOT_ZONE</option>');
+        $("#td_ddlAcsAuthCategoryGroup").append('<div class="zone-message">§§MSG/NOT_ZONE</div>');
+    }
+    else {
+        var ar = _.groupBy(tmp_list, "AcsGateGroupLocationID");
+        $.each(ar, function (index, value) {
+            var locaName = value[0].AcsGateGroupLocationName;
+            var optGr = "";
+            $.each(value, function (index2, value2) {
+                optGr += '<option value="' + value2.AcsGateGroupID + '">' + locaName + ' - ' + value2.AcsGateGroupName + '</option>';
+                var acsTimeGateGroupVal = [];
+                $.each(allAcsTime, function (index, value) {
+                    var checkAcsTime = { 'AcsTimeID': value.AcsTimeID, 'AcsTimeName': value.AcsTimeName, 'checked': false };
+                    acsTimeGateGroupVal.push(checkAcsTime);
+                });
+                acsTimeGateGroup[value2.AcsGateGroupID] = acsTimeGateGroupVal;
+            });
+            $("#ddlAcsAuthCategoryGroup").append('<optGroup label="' + locaName + '">' + optGr + '</optGroup>');
+        });
+        $("#ddlAcsAuthCategoryGroup").chosen(
+            {
+                width: "100%",
+                inherit_select_classes: true
+                //include_group_label_in_selected: true,
+                // width: "400px"
+            }
+        ).change(function (e) {
+            //RDD Mi indica i value delle option selezionate
+            //alert($(this).val());
+            acsGateGroupIDs = $(this).val();
+            $('#ddlAcsAuthCategoryGroup_chosen .search-choice').tooltipster({
+                animation: 'fade',
+                //content: '<table><tr><td>Feriale</td><td><input name="chkAcsTime" class="formCheckbox" type="checkbox" /></td></tr><tr><td>Feriale</td><td><input name="chkAcsTime" class="formCheckbox" type="checkbox" /></td></tr></table>',
+                contentAsHTML: true,
+                delay: 200, interactive: true,
+                theme: 'tooltipster-punk',
+                functionBefore: tooltipAcsTimeOpen($(this).val()),
+                functionAfter: tooltipAcsTimeClose,
+                debug: false
+            });
+        });
+        //RDD permette di selezionare tutte le option della option group cliccata
+        $('#ddlAcsAuthCategoryGroup_chosen').on('click', '.group-result', function () {
+            // Get unselected items in this group
+            var unselected = $(this).nextUntil('.group-result').not('.result-selected');
+            if (unselected.length) {
+                // Select all items in this group
+                unselected.trigger('mouseup');
+            } else {
+                $(this).nextUntil('.group-result').each(function () {
+                    // Deselect all items in this group
+                    $('a.search-choice-close[data-option-array-index="' + $(this).data('option-array-index') + '"]').trigger('click');
+                });
+            }
+        });
+
+    }
 }
 
+
+$('#ddlAcsAuthCategoryGroup_chosen').on('mousedown', function () {
+    setTimeout(getDataGetAcsGateGroup, 50);
+});
+$('#lblTenantName').on('change', function () {
+    setTimeout(getDataGetAcsGateGroup, 50);
+});
+
+ 
 $(document).ready(function () {
     $(".colorInput").spectrum({
         showInput: true,
@@ -1253,7 +1347,8 @@ $(document).ready(function () {
         autoclose: true,
         todayHighlight: true,
         toggleActive: false
-    }).on("changeDate", function (e) {
+    })
+        .on("changeDate", function (e) {
 
         var date = e.date.format("MMddyyyyHHmmss");
         searchTextAcsCategoryDateStart = date;
@@ -1266,14 +1361,15 @@ $(document).ready(function () {
         autoclose: true,
         todayHighlight: true,
         toggleActive: false
-    }).on("changeDate", function (e) {
+    })
+        .on("changeDate", function (e) {
 
         var date = e.date.format("MMddyyyyHHmmss");
         searchTextAcsCategoryDateEnd = date;
         onSearchAcsCategoryDateEnd();
     });
 
-    dataGetAcsTime();
+    dataGetAcsTimeOnReady();
     dataGetAcsCategoryTenant();
 
     stickyTable = new StickyTable('tblData', nameUniqueTable)
