@@ -134,6 +134,11 @@
           <Name>PATROL</Name>
           <Text>Ronde</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE_PERMISSION</Name>
+			  <Text>Ruoli e Permessi</Text>
+		  </LangLabel>
+ 
       </Labels>
     </LangGroup>
     <LangGroup>

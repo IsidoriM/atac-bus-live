@@ -23,6 +23,7 @@
                     'dist/pages/editPage.min.js': ['js/pages/editPage.js'],
                     'dist/pages/devicePage.min.js': ['js/pages/devicePage.js'],
                     'dist/pages/configAlarmCommands.min.js': ['js/pages/configAlarmCommands.js'],
+                    'dist/pages/configRolePermission.min.js': ['js/pages/configRolePermission.js'],
                     'dist/pages/configDevice.min.js': ['js/pages/configDevice.js'],
                     'dist/pages/configNoticeState.min.js': ['js/pages/configNoticeState.js'],
                     'dist/pages/configNoticeGroup.min.js': ['js/pages/configNoticeGroup.js'],
