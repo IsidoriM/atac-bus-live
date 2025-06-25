@@ -112,7 +112,7 @@ namespace Landscape.ProcessService.Controllers
         }
 
         [HttpPost, Route("RoleGrantUpd")]
-        public HttpResponseMessage RoleGrantUpd(AuthGrantRoleUpdt Item)
+        public HttpResponseMessage RoleGrantUpd([FromBody] AuthGrantRoleUpdt Item)
         {
             try
             {

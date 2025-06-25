@@ -1,16 +1,8 @@
-using System;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
-using System.Data.SqlClient;
-using System.Collections.Generic;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
-using System.Threading.Tasks;
+using Landscape.DB.DML;
+using System.Net.Http;
+using System.Web.Http;
 
 namespace Landscape.Server.Controllers
 {
@@ -25,7 +17,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("RoleGetTags")]
         public HttpResponseMessage RoleGetTagsAsync()
         {
@@ -33,7 +25,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
@@ -42,13 +34,13 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         [HttpPost, Route("RoleGrantUpd")]
-        public HttpResponseMessage RoleGrantUpdAsync(AuthGrantRoleUpdt item)
+        public HttpResponseMessage RoleGrantUpdAsync([FromBody] AuthGrantRoleUpdt item)
         {
             StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
             string command = core.getUrl($"Role/RoleGrantUpd");
-            return bridge.CallGet(command);
+            return bridge.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]

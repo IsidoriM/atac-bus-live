@@ -170,7 +170,11 @@ namespace Landscape.DB.DAL
                 else
                     oComm.Parameters.AddWithValue("@RoleName", DBNull.Value);
 
-                oComm.Parameters.AddWithValue("@RoleID", item.RoleID);
+                if (item.RoleID.HasValue)
+                    oComm.Parameters.AddWithValue("@RoleID", item.RoleID);
+                else
+                    oComm.Parameters.AddWithValue("@RoleID", DBNull.Value);
+
                 oComm.Parameters.AddWithValue("@AuthTagIDs", table).SqlDbType = SqlDbType.Structured;
 
                 SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
