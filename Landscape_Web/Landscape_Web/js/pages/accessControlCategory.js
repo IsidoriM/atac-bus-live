@@ -1149,11 +1149,6 @@ var tooltipAcsTimeClose = function (acsGateGroupID) {
 
 function getDataGetAcsGateGroup_OLD(result) {
 
-    if (pagingViewModel) {
-        let tgy = pagingViewModel.selected().TenantID;
-        if (tgy != null && tgy!= 0)
-            result = result.filter(x => x.TenantID == tgy)
-    }
 
     $("#td_ddlAcsAuthCategoryGroup").html('');
     $("#td_ddlAcsAuthCategoryGroup").append('<select class="chosen drop_up" multiple="true" style="display:none" id="ddlAcsAuthCategoryGroup" data-placeholder="§§MSG/SELECT_ZONE"></select>');
