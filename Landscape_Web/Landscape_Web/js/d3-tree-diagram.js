@@ -1210,7 +1210,7 @@ function updateTechnologicalTree(fromEvent) {
         var nodeText = _vars.RoleID == adminRoleID ? ADMIN_ROOT_TEXT : currentTenantName();
         var rootImg = attrs_d3_diag.ROOT_IMG;
 
-        nodeText = ""; //disattivo il nome del tenant sulla root (basta il logo)
+         nodeText = ""; //disattivo il nome del tenant sulla root (basta il logo)
 
         // add site info to tree
         var siteJson = createJsonItem('f' + _siteInfo.siteID, nodeText,
@@ -1430,7 +1430,7 @@ function openTenantSelector(modal, locate) {
         html += '</div>';
 
         bootbox.dialog({
-            title: 'Scegli un Tenant',
+            title: tree_Selected_Tenant,
             message: html,
             closeButton: true
         });
