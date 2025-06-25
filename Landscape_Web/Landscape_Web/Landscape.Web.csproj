@@ -368,6 +368,7 @@
     <Content Include="dist\pages\ticket.min.js" />
     <Content Include="dist\pages\userLog.min.js" />
     <Content Include="dist\pages\viewLocation.min.js" />
+    <Content Include="dist\stickyTable.min.js" />
     <Content Include="dist\tree.min.js" />
     <Content Include="dist\utils.min.js" />
     <Content Include="EditPage.aspx" />

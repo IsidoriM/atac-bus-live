@@ -4,6 +4,7 @@ var locMap = [];
 var locImage = [];
 var siteMap = [];
 var siteImage = [];
+var centerLat, centerLng = 0;
 
 function initDivMap() {
     //hideTechTree();
@@ -42,15 +43,25 @@ function initMarkers() {
 
 function getSiteToMap(result) {
     if (result.length > 0) {
+        let sumLat = 0, sumLng = 0;
+
+        result.forEach(p => {
+            sumLat += p.SiteLatitude;
+            sumLng += p.SiteLongitude;
+        });
+        centerLat = sumLat / result.length;
+        centerLng = sumLng / result.length;
+
+
         for (var i = 0; i < result.length; i++) {
             var loadImg = 0;
             var siteID = result[i].SiteID;
-            _api("GetList", "Site", "SiteInfoGet", result[i].SiteID, getSiteInfoToMap(result[i]));
+            _api("GetList", "Site", "SiteInfoGet", result[i].SiteID, getSiteInfoToMap(result[i],i));
         }
     }
 }
 
-var getSiteInfoToMap = function (site) {
+var getSiteInfoToMap = function (site,count) {
 
     return function (result) {
         if (result.length > 0) {
@@ -98,7 +109,16 @@ var getSiteInfoToMap = function (site) {
                     }, { className: 'labelstyle'})
                 .addTo(map)
                 .bindPopup(content));
-            map.setView([site.SiteLatitude, site.SiteLongitude], 7);
+
+ 
+            // Versione ultimo punto
+            //if (result.length == count)
+            //    map.setView([site.SiteLatitude, site.SiteLongitude], 7);
+
+            // Versione media aritmetica
+            if (result.length == count) {
+                map.setView([centerLat, centerLng], 7);
+            }
             //.openPopup();
         }
     };

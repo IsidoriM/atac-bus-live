@@ -21,6 +21,13 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
+    <style>
+    
+        .zone-message {           
+            color: #888;
+            font-size: 1.5em;
+        }
+    </style>
     <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
