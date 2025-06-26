@@ -171,10 +171,11 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<AuthGrantRole> RoleGrantGet(int pageNumber, int pageSize)
+        public List<AuthRoleTags> RoleGrantGet(int pageNumber, int pageSize)
         {
             AuthGrantRole _Item = default(AuthGrantRole);
             List<AuthGrantRole> Lista = new List<AuthGrantRole>();
+            List<AuthRoleTags> ListaRoleTags = new List<AuthRoleTags>();
             SqlDataReader oReader;
 
             try
@@ -188,13 +189,27 @@ namespace Landscape.DB.BLL
                 }
 
                 oReader.Close();
+
+                if (Lista.Count > 0)
+                {
+                    var groupedRoles = Lista.GroupBy(r => r.RoleID).Select(g => new AuthRoleTags
+                    {
+                        RoleID = g.Key,
+                        RoleName = g.First().RoleName,
+                        Tags = g.GroupBy(x => x.AuthTagID.GetValueOrDefault())
+                                .ToDictionary(x => x.Key, x => x.First().AuthTagName),
+                        TotalCount = g.First().TotalCount.GetValueOrDefault(),
+                        TotalPages = (int)Math.Ceiling((double)g.First().TotalCount.GetValueOrDefault() / pageSize)
+                    }).ToList();
+                    ListaRoleTags.AddRange(groupedRoles);
+                }
             }
             catch (Exception ex)
             {
                 throw ex;
             }
 
-            return Lista;
+            return ListaRoleTags;
         }
 
         public int RoleGrantUpd(AuthGrantRoleUpdt item)
@@ -233,8 +248,8 @@ namespace Landscape.DB.BLL
             item.AuthFunctionName = Util.NullStringToEmpty(dr["AuthFunctionName"]);
             item.AuthFunctionTypeID = Util.NullNumberToZero(dr["AuthFunctionTypeID"]);
             item.AuthFunctionTypeName = Util.NullStringToEmpty(dr["AuthFunctionTypeName"]);
-            item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
-            item.RowID = Util.NullNumberToZero(dr["RowID"]);
+            item.TotalCount = Util.NullNumberToZero(dr["_TotalCount"]);
+            item.TotalPages = Util.NullNumberToZero(dr["_TotalPages"]);
 
             return item;
         }

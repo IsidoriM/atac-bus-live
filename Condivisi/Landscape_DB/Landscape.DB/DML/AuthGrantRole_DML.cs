@@ -14,6 +14,7 @@
         int? _AuthFunctionTypeID;
         string _AuthFunctionTypeName;
         int? _TotalCount;
+        int? _TotalPages;
         int? _RowID;
         #endregion
 
@@ -82,6 +83,11 @@
         {
             get { return _TotalCount; }
             set { _TotalCount = value; }
+        }
+        public int? TotalPages
+        {
+            get { return _TotalPages; }
+            set { _TotalPages = value; }
         }
 
         public int? RowID

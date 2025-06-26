@@ -29,7 +29,6 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
-
             string command = core.getUrl($"Role/RoleGrantGet/{(pageNumber.HasValue ? pageNumber.Value.ToString() : "1")}/{(pageSize.HasValue ? pageSize.Value.ToString() : "20")}");
             return bridge.CallGet(command);
         }

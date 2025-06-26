@@ -298,6 +298,7 @@
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AcsUserType_DML.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\AuthRoleTags_DML.cs" />
     <Compile Include="DML\AuthGrantRole_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterRequest_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterResultDTO_DML.cs" />
