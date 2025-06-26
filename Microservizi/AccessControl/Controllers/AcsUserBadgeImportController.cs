@@ -19,6 +19,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -382,9 +383,11 @@ namespace Landscape.AccessControl.Controllers
 
         private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
+            List<LogAcsFileImportDetail> detailList = new List<LogAcsFileImportDetail>();
+
             foreach (var (row, index) in rows.Select((r, i) => (r, i)))
             {
-                var detail = new LogAcsFileImportDetail
+                detailList.Add(new LogAcsFileImportDetail
                 {
                     ImportLogId = logId,
                     RowIndex = index + 2,
@@ -392,10 +395,10 @@ namespace Landscape.AccessControl.Controllers
                     IsRowImportedOk = row.IsValid,
                     ValidationStatus = row.IsValid ? "VALID" : "INVALID",
                     OriginalData = $"Badge:{row.AcsBadgeCode}, CF:{row.FiscalCode}, Matricola:{row.IdentCode}"
-                };
-
-                logBll.LogAcsFileImportDetailAdd(detail);
+                });
             }
+
+            logBll.LogAcsFileImportDetailAddBulk(detailList);
         }
 
         private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)

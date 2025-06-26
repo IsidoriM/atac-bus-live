@@ -79,7 +79,47 @@ namespace Landscape.DB.DAL
                 throw new Exception("Errore durante l'inserimento del dettaglio di log: " + ex.Message, ex);
             }
         }
-       
+
+        public void LogAcsFileImportDetailAddBulk(List<LogAcsFileImportDetail> details)
+        {
+            DataTable table = new DataTable();
+            table.Columns.Add("ImportLogId", typeof(int));
+            table.Columns.Add("RowIndex", typeof(int));
+            table.Columns.Add("RowErrMessage", typeof(string));
+            table.Columns.Add("IsRowImportedOk", typeof(bool));
+            table.Columns.Add("ValidationStatus", typeof(string));
+            table.Columns.Add("OriginalData", typeof(string));
+
+            foreach (var item in details)
+            {
+               
+                int importLogId = item.ImportLogId;
+                int rowIndex = item.RowIndex;
+                bool isRowOk = item.IsRowImportedOk;
+                string validationStatus = item.ValidationStatus ?? "INVALID";
+                string originalData = item.OriginalData ?? string.Empty;
+                string rowError = item.RowErrMessage ?? string.Empty;
+
+                table.Rows.Add(importLogId, rowIndex, rowError, isRowOk, validationStatus, originalData);
+
+            }
+
+            using (SqlBulkCopy bulkCopy = new SqlBulkCopy(DAL_Conn))
+            {
+                bulkCopy.DestinationTableName = "LogAcsFileImportDetail";
+
+                bulkCopy.ColumnMappings.Add("ImportLogId", "ImportLogId");
+                bulkCopy.ColumnMappings.Add("RowIndex", "RowIndex");
+                bulkCopy.ColumnMappings.Add("RowErrMessage", "RowErrMessage");
+                bulkCopy.ColumnMappings.Add("IsRowImportedOk", "IsRowImportedOk");
+                bulkCopy.ColumnMappings.Add("ValidationStatus", "ValidationStatus");
+                bulkCopy.ColumnMappings.Add("OriginalData", "OriginalData");
+
+                bulkCopy.WriteToServer(table);
+            }
+        }
+
+
         public void LogAcsFileImportUpdate(
                                             int importLogId,
                                             ImportStatus? status = null,

@@ -166,7 +166,7 @@ namespace Landscape.Client
             Client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
             // max api execution time (cannot be changed at runtime)
-            Client.Timeout = new TimeSpan(0, 0, 0, 0, 30000);
+            Client.Timeout = new TimeSpan(0, 0, 0, 0, 180000);
 
             // ignore certificate signing validation
             System.Net.ServicePointManager.ServerCertificateValidationCallback = ((sender, certificate, chain, sslPolicyErrors) => true);
