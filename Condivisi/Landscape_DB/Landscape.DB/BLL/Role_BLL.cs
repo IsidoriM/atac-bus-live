@@ -198,8 +198,8 @@ namespace Landscape.DB.BLL
                         RoleName = g.First().RoleName,
                         Tags = g.GroupBy(x => x.AuthTagID.GetValueOrDefault())
                                 .ToDictionary(x => x.Key, x => x.First().AuthTagName),
-                        TotalCount = g.Count(),
-                        TotalPages = (int)Math.Ceiling((double)g.Count() / pageSize)
+                        TotalCount = Lista.GroupBy(r => r.RoleID).Count(),
+                        TotalPages = (int)Math.Ceiling((double)Lista.GroupBy(r => r.RoleID).Count() / pageSize)
                     }).ToList();
                     ListaRoleTags.AddRange(groupedRoles);
                 }
