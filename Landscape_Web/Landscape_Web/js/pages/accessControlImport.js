@@ -436,11 +436,13 @@ function importMsg(msg, type) {
 function sendFile(fileName, data) {
     lastRequestID = getRandomID();
 
+    debugger
     _apiFile("GetObjObj", _selection.import.param, "ImportFile", {
         RequestID: lastRequestID,
         FileName: fileName,
         Data: data
     }, function (result) {
+        debugger
         $('#loading').hide();
 
         if (!result || result === -1) {
