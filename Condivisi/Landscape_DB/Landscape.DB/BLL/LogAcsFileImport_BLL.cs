@@ -45,6 +45,18 @@ namespace Landscape.DB.BLL
             }
         }
 
+        public void LogAcsFileImportDetailAddBulk(List<LogAcsFileImportDetail> items)
+        {
+            try
+            {
+                ItemDAL.LogAcsFileImportDetailAddBulk(items);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante l'inserimento massivo dei dettagli di log", ex);
+            }
+        }
+
 
         public void LogAcsFileImportUpdate(
             int importLogId,

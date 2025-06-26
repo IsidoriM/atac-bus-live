@@ -31,6 +31,7 @@ namespace Landscape.AccessControl.Controllers
 
         private List<SiteSubtype> subsite;
         private List<City> cities;
+        private List<Site> existingSites;
 
 
         [HttpPost, Route("ImportFile")]
@@ -146,7 +147,8 @@ namespace Landscape.AccessControl.Controllers
         private void LoadData()
         {
             var siteBLL = new Site_BLL();
-            subsite = siteBLL.SiteSubtypeGet(); 
+            subsite = siteBLL.SiteSubtypeGet();
+            existingSites = siteBLL.SiteGet(-1, 0, null, null, null, null, 0, 0);
             siteBLL.CloseConnection();
 
             var cityBLL = new City_BLL();
@@ -221,7 +223,17 @@ namespace Landscape.AccessControl.Controllers
                 return;
             }
 
-            row.LatitudeParsed = lat;
+            bool alreadyExists = existingSites.Any(s =>
+                                                string.Equals(s.SiteName, row.SiteName, StringComparison.OrdinalIgnoreCase) ||
+                                                string.Equals(s.EnelSaitID, row.SaitID, StringComparison.OrdinalIgnoreCase));
+
+            if (alreadyExists)
+            {
+                row.Error = $"Sito già presente nel DB: '{row.SaitID}'";
+                return;
+            }
+
+                row.LatitudeParsed = lat;
             row.LongitudeParsed = lon;
 
         }
@@ -412,9 +424,11 @@ namespace Landscape.AccessControl.Controllers
 
         private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
+            List<LogAcsFileImportDetail> detailList = new List<LogAcsFileImportDetail>();
+
             foreach (var (row, index) in rows.Select((r, i) => (r, i)))
             {
-                var detail = new LogAcsFileImportDetail
+                detailList.Add(new LogAcsFileImportDetail
                 {
                     ImportLogId = logId,
                     RowIndex = index + 2,
@@ -422,11 +436,30 @@ namespace Landscape.AccessControl.Controllers
                     IsRowImportedOk = row.IsValid,
                     ValidationStatus = row.IsValid ? "VALID" : "INVALID",
                     OriginalData = $"SaitID:{row.SaitID}, SourceID:{row.SourceID}, SiteName:{row.SiteName}, Subgroup:{row.SubsiteName}, City:{row.City}, Address:{row.Address}, Lat:{row.Latitude}, Lon:{row.Longitude}"
-                };
-
-                logBll.LogAcsFileImportDetailAdd(detail);
+                });
             }
+
+            logBll.LogAcsFileImportDetailAddBulk(detailList);
         }
+
+
+        //private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
+        //{
+        //    foreach (var (row, index) in rows.Select((r, i) => (r, i)))
+        //    {
+        //        var detail = new LogAcsFileImportDetail
+        //        {
+        //            ImportLogId = logId,
+        //            RowIndex = index + 2,
+        //            RowErrMessage = row.Error,
+        //            IsRowImportedOk = row.IsValid,
+        //            ValidationStatus = row.IsValid ? "VALID" : "INVALID",
+        //            OriginalData = $"SaitID:{row.SaitID}, SourceID:{row.SourceID}, SiteName:{row.SiteName}, Subgroup:{row.SubsiteName}, City:{row.City}, Address:{row.Address}, Lat:{row.Latitude}, Lon:{row.Longitude}"
+        //        };
+
+        //        logBll.LogAcsFileImportDetailAdd(detail);
+        //    }
+        //}
 
 
 
