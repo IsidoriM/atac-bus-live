@@ -436,12 +436,14 @@ namespace Landscape.AccessControl.Controllers
 
         private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
+            List<LogAcsFileImportDetail> detailList = new List<LogAcsFileImportDetail>();
+
             foreach (var (row, index) in rows.Select((r, i) => (r, i)))
             {
                 bool allAssigned = row.IsValid && row.Categories.All(cat =>
-                                    badgeCategories.Any(bc =>
-                                        bc.AcsBadgeID == row.Badge.AcsBadgeID &&
-                                        bc.AcsCategoryID == cat.AcsCategoryID));
+                    badgeCategories.Any(bc =>
+                        bc.AcsBadgeID == row.Badge.AcsBadgeID &&
+                        bc.AcsCategoryID == cat.AcsCategoryID));
 
                 var originalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
 
@@ -450,7 +452,7 @@ namespace Landscape.AccessControl.Controllers
                     originalData += " - Record già presente nel Db";
                 }
 
-                var detail = new LogAcsFileImportDetail
+                detailList.Add(new LogAcsFileImportDetail
                 {
                     ImportLogId = logId,
                     RowIndex = index + 2,
@@ -458,11 +460,42 @@ namespace Landscape.AccessControl.Controllers
                     IsRowImportedOk = row.IsValid,
                     ValidationStatus = row.IsValid ? "VALID" : "INVALID",
                     OriginalData = originalData
-                };
-
-                logBll.LogAcsFileImportDetailAdd(detail);
+                });
             }
+
+            logBll.LogAcsFileImportDetailAddBulk(detailList);
         }
+
+
+        //private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
+        //{
+        //    foreach (var (row, index) in rows.Select((r, i) => (r, i)))
+        //    {
+        //        bool allAssigned = row.IsValid && row.Categories.All(cat =>
+        //                            badgeCategories.Any(bc =>
+        //                                bc.AcsBadgeID == row.Badge.AcsBadgeID &&
+        //                                bc.AcsCategoryID == cat.AcsCategoryID));
+
+        //        var originalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
+
+        //        if (allAssigned)
+        //        {
+        //            originalData += " - Record già presente nel Db";
+        //        }
+
+        //        var detail = new LogAcsFileImportDetail
+        //        {
+        //            ImportLogId = logId,
+        //            RowIndex = index + 2,
+        //            RowErrMessage = row.Error,
+        //            IsRowImportedOk = row.IsValid,
+        //            ValidationStatus = row.IsValid ? "VALID" : "INVALID",
+        //            OriginalData = originalData
+        //        };
+
+        //        logBll.LogAcsFileImportDetailAdd(detail);
+        //    }
+        //}
 
         private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)
         {

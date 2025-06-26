@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.DirectoryServices.Protocols;
 using System.Net;
+using Microsoft.AspNet.Identity.EntityFramework;
 
 namespace Landscape.LDAP.Auth
 {
@@ -23,22 +24,9 @@ namespace Landscape.LDAP.Auth
         private readonly string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
         private readonly string _domain = ConfigurationManager.AppSettings["LdapDomain"];
 
-        public LdapAuthenticator()
+        public IdentityUser AuthenticateByUsername(string username, string password)
         {
-        }
-
-        public LdapAuthenticator(string server, int port, bool useSsl, string baseDn, string domain)
-        {
-            _server = server;
-            _port = port;
-            _useSsl = useSsl;
-            _baseDn = baseDn;
-            _domain = domain;
-        }
-
-        public LdapUserInfo AuthenticateByUsername(string username, string password)
-        {
-            LdapUserInfo user = null;
+            IdentityUser user = null;
             string userDn = $"{_domain}\\{username}";
 
             try
@@ -63,14 +51,10 @@ namespace Landscape.LDAP.Auth
                     if (response != null && response.Entries.Count >= 1)
                     {
                         var entry = response.Entries[0];
-                        user = new LdapUserInfo
+                        user = new IdentityUser
                         {
-                            Authenticated = true,
                             UserName = username,
-                            GivenName = entry.Attributes["givenName"]?[0]?.ToString(),
-                            Surname = entry.Attributes["sn"]?[0]?.ToString(),
-                            EmailAddress = entry.Attributes["mail"]?[0]?.ToString(),
-                            Groups = new List<string>()
+                            Email = entry.Attributes["mail"]?[0]?.ToString()
                         };
                         // Se vuoi aggiungere altre proprietà custom, puoi farlo qui
                         return user;
@@ -85,9 +69,9 @@ namespace Landscape.LDAP.Auth
             return null;
         }
 
-        public LdapUserInfo AuthenticateByEmail(string email, string password)
+        public IdentityUser AuthenticateByEmail(string email, string password)
         {
-            LdapUserInfo user = null;
+            IdentityUser user = null;
             try
             {
                 var identifier = new LdapDirectoryIdentifier(_server, _port);
