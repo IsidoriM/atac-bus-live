@@ -134,6 +134,10 @@
           <Name>PATROL</Name>
           <Text>Patrols</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ROLE_PERMISSION</Name>
+			  <Text>Role and Permission</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

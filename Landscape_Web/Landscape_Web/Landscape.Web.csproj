@@ -250,6 +250,7 @@
     <Content Include="ConfigNotice.aspx" />
     <Content Include="ConfigNoticeGroup.aspx" />
     <Content Include="ConfigNoticeLevel.aspx" />
+    <Content Include="ConfigRolePermission.aspx" />
     <Content Include="css\accessControlImport.css" />
     <Content Include="css\dashboard.css" />
     <Content Include="css\filtrableTable.css" />
@@ -368,6 +369,7 @@
     <Content Include="dist\pages\ticket.min.js" />
     <Content Include="dist\pages\userLog.min.js" />
     <Content Include="dist\pages\viewLocation.min.js" />
+    <Content Include="dist\stickyTable.min.js" />
     <Content Include="dist\tree.min.js" />
     <Content Include="dist\utils.min.js" />
     <Content Include="EditPage.aspx" />
@@ -444,6 +446,7 @@
     <Content Include="js\pages\configAlarmCommands.js" />
     <Content Include="js\pages\configNoticeTime.js" />
     <Content Include="js\pages\configNoticeGroup.js" />
+    <Content Include="js\pages\configRolePermission.js" />
     <Content Include="js\pages\configUser.js" />
     <Content Include="js\pages\dashboard.js" />
     <Content Include="js\stickyTable.js" />
@@ -459,6 +462,7 @@
     <Content Include="lang\en\ConfigNoticeGroup.aspx.xml" />
     <Content Include="lang\en\ConfigNoticeTime.aspx.xml" />
     <Content Include="lang\en\ConfigNotifyMenu.xml" />
+    <Content Include="lang\en\ConfigRolePermission.aspx.xml" />
     <Content Include="lang\en\controls\cameraViewMini.html.xml" />
     <Content Include="lang\en\Dashboard.aspx.xml" />
     <Content Include="lang\en\js\pages\accessControlArea.js.xml" />
@@ -474,6 +478,7 @@
     <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
+    <Content Include="lang\en\js\pages\configRolePermission.aspx.xml" />
     <Content Include="lang\en\js\pages\configUser.js.xml" />
     <Content Include="lang\en\js\pages\dashboard.js.xml" />
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
@@ -484,6 +489,7 @@
     <Content Include="lang\it\ConfigAlarmCommand.aspx.xml" />
     <Content Include="lang\it\ConfigNoticeGroup.aspx.xml" />
     <Content Include="lang\it\ConfigNoticeTime.aspx.xml" />
+    <Content Include="lang\it\ConfigRolePermission.aspx.xml" />
     <Content Include="lang\it\controls\cameraViewMini.html.xml" />
     <Content Include="lang\it\js\pages\accessControlArea.js.xml" />
     <Content Include="lang\it\js\pages\accessControlAreaLog.js.xml" />
@@ -500,6 +506,7 @@
     <Content Include="lang\it\ConfigNotifyMenu.xml" />
     <Content Include="lang\it\js\pages\ConfigNoticeTime.js.xml" />
     <Content Include="lang\it\Dashboard.aspx.xml" />
+    <Content Include="lang\it\js\pages\configRolePermission.aspx.xml" />
     <Content Include="lang\it\js\pages\configUser.js.xml" />
     <Content Include="lang\it\js\pages\dashboard.js.xml" />
     <Content Include="libs\AForge.dll" />
@@ -1425,6 +1432,13 @@
     </Compile>
     <Compile Include="ConfigNoticeLevel.aspx.designer.cs">
       <DependentUpon>ConfigNoticeLevel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigRolePermission.aspx.cs">
+      <DependentUpon>ConfigRolePermission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ConfigRolePermission.aspx.designer.cs">
+      <DependentUpon>ConfigRolePermission.aspx</DependentUpon>
     </Compile>
     <Compile Include="Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>

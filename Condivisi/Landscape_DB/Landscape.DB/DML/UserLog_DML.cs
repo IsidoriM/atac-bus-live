@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
     public class UserLog
     {
         #region attributes
+        [Key]
         int         _UserLogUserID;
         DateTime    _UserLogDate;
         int         _UserLogDeviceID;

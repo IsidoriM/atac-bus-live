@@ -77,7 +77,10 @@
 			  <Name>bootboxApplyOne</Name>
 			  <Text>Applica</Text>
 		  </LangLabel>
-	 
+		  <LangLabel>
+			  <Name>SELECT_TENANT</Name>
+			  <Text>Seleziona l'Area</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>msgItemNotFound</Name>
           <Text>Nessun elemento trovato</Text>

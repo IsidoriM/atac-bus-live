@@ -42,6 +42,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -297,6 +298,7 @@
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AcsUserType_DML.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\AuthGrantRole_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterRequest_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterResultDTO_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilter_DML.cs" />
@@ -350,6 +352,9 @@
     <Compile Include="DML\PersonFilter\AcsUserFilterResultDTO_DML.cs" />
     <Compile Include="DML\PersonFilter\AcsUserFilter_DML.cs" />
     <Compile Include="DML\Region_DML.cs" />
+    <Compile Include="DML\RoleGrant.cs" />
+    <Compile Include="DML\AuthTag_DML.cs" />
+    <Compile Include="DML\AuthGrantRoleUpdt_DML.cs" />
     <Compile Include="DML\SiteFilter\SiteFilterRequest_DML.cs" />
     <Compile Include="DML\SiteFilter\SiteFilterResultDTO_DML.cs" />
     <Compile Include="DML\SiteFilter\SiteFilter_DML.cs" />

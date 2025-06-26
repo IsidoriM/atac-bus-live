@@ -18,6 +18,7 @@ var msgItemFindColumn = "§§TEXT/msgItemFindColumn";
 var bootBox_Remove_One = "§§TEXT/bootboxRemoveOne";
 var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";
 var bootBox_Apply_One = "§§TEXT/bootboxApplyOne";
+var tree_Selected_Tenant = "§§TEXT/SELECT_TENANT";
 
 
 var msgItemNotFound = "§§TEXT/msgItemNotFound";

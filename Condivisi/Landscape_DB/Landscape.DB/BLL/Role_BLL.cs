@@ -1,10 +1,9 @@
 ﻿using System;
-using System.Data;
-using System.Data.SqlClient;
 using System.Collections.Generic;
-
-using Landscape.DB.DML;
+using System.Data.SqlClient;
+using System.Linq;
 using Landscape.DB.DAL;
+using Landscape.DB.DML;
 using Landscape.DB.Utility;
 
 namespace Landscape.DB.BLL
@@ -13,12 +12,35 @@ namespace Landscape.DB.BLL
     {
         private Role_DAL ItemDAL;
 
-        public SqlTransaction BeginTran() { return ItemDAL.BeginTran(); }
-        public SqlTransaction GetTran() { return ItemDAL.GetTran(); }
-        public bool SetTran(SqlTransaction tran) { return ItemDAL.SetTran(tran); }
-        public bool CommitTran() { return ItemDAL.CommitTran(); }
-        public bool RollbackTran() { return ItemDAL.RollbackTran(); }
-        public void CloseConnection() { ItemDAL.CloseConnection(); }
+        public SqlTransaction BeginTran()
+        {
+            return ItemDAL.BeginTran();
+        }
+
+        public SqlTransaction GetTran()
+        {
+            return ItemDAL.GetTran();
+        }
+
+        public bool SetTran(SqlTransaction tran)
+        {
+            return ItemDAL.SetTran(tran);
+        }
+
+        public bool CommitTran()
+        {
+            return ItemDAL.CommitTran();
+        }
+
+        public bool RollbackTran()
+        {
+            return ItemDAL.RollbackTran();
+        }
+
+        public void CloseConnection()
+        {
+            ItemDAL.CloseConnection();
+        }
 
         public Role_BLL()
         {
@@ -40,12 +62,76 @@ namespace Landscape.DB.BLL
                     _Item = PopulateFromReader(oReader);
                     Lista.Add(_Item);
                 }
+
                 oReader.Close();
             }
             catch (Exception ex)
             {
                 throw ex;
             }
+
+            return Lista;
+        }
+
+        public List<RoleGrant> RoleGetByUserId(int userId)
+        {
+            List<RoleGrant> Lista = new List<RoleGrant>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RoleGetByUserId(userId);
+
+                var roleDict = new Dictionary<int, RoleGrant>();
+
+                while (oReader.Read())
+                {
+                    int roleId = Convert.ToInt32(oReader["RoleID"]);
+                    string roleName = oReader["RoleName"].ToString();
+
+                    if (!roleDict.TryGetValue(roleId, out RoleGrant currentRole))
+                    {
+                        currentRole = new RoleGrant()
+                        {
+                            RoleID = roleId,
+                            RoleName = roleName
+                        };
+                        roleDict[roleId] = currentRole;
+                    }
+
+                    if (oReader["AuthFunctionID"] != DBNull.Value)
+                    {
+                        RolePermission perm = new RolePermission
+                        {
+                            AuthFunctionID = Convert.ToInt32(oReader["AuthFunctionID"]),
+                            AuthFunctionName = oReader["AuthFunctionName"]?.ToString(),
+
+                            AuthFunctionTypeID = Convert.ToInt32(oReader["AuthFunctionTypeID"]),
+                            AuthFunctionTypeName = oReader["AuthFunctionTypeName"]?.ToString(),
+
+                            AuthEntityID = Convert.ToInt32(oReader["AuthEntityID"]),
+                            AuthEntityName = oReader["AuthEntityName"]?.ToString(),
+
+                            AuthEntityTypeID = Convert.ToInt32(oReader["AuthEntityTypeID"]),
+                            AuthEntityType = oReader["AuthEntityType"]?.ToString(),
+
+                            AuthTagID = Convert.ToInt32(oReader["AuthTagID"]),
+                            AuthTagName = oReader["AuthTagName"]?.ToString()
+                        };
+
+                        currentRole.Permissions.Add(perm);
+                    }
+                }
+
+                oReader.Close();
+
+                Lista = roleDict.Values.ToList();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
             return Lista;
         }
 
@@ -59,6 +145,63 @@ namespace Landscape.DB.BLL
             return ItemDAL.RoleDel(RoleID);
         }
 
+        public List<AuthTag> RoleGetTags()
+        {
+            AuthTag _Item = default(AuthTag);
+            List<AuthTag> Lista = new List<AuthTag>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RoleGetTags();
+                while (oReader.Read())
+                {
+                    _Item = new AuthTag();
+                    _Item = PopulateRoleTagsFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return Lista;
+        }
+
+        public List<AuthGrantRole> RoleGrantGet(int pageNumber, int pageSize)
+        {
+            AuthGrantRole _Item = default(AuthGrantRole);
+            List<AuthGrantRole> Lista = new List<AuthGrantRole>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.RoleGrantGet(pageNumber, pageSize);
+                while (oReader.Read())
+                {
+                    _Item = new AuthGrantRole();
+                    _Item = PopulateAuthGrantRoleFromReader(oReader);
+                    Lista.Add(_Item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return Lista;
+        }
+
+        public int RoleGrantUpd(AuthGrantRoleUpdt item)
+        {
+            return ItemDAL.RoleGrantUpd(item);
+        }
+
         Role PopulateFromReader(SqlDataReader dr)
         {
             Role Item = new Role();
@@ -66,6 +209,34 @@ namespace Landscape.DB.BLL
             Item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
             Item.RoleDescr = Util.NullStringToEmpty(dr["RoleDescr"]);
             return Item;
+        }
+
+        AuthTag PopulateRoleTagsFromReader(SqlDataReader dr)
+        {
+            AuthTag Item = new AuthTag();
+            Item.AuthTagID = Util.NullNumberToZero(dr["AuthTagID"]);
+            Item.AuthTagName = Util.NullStringToEmpty(dr["AuthTagName"]);
+            return Item;
+        }
+
+        AuthGrantRole PopulateAuthGrantRoleFromReader(SqlDataReader dr)
+        {
+            AuthGrantRole item = new AuthGrantRole();
+
+            item.AuthGrantRoleID = Util.NullNumberToZero(dr["AuthGrantRoleID"]);
+            item.RoleID = Util.NullNumberToZero(dr["RoleID"]);
+            item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
+            item.RoleOrder = Util.NullNumberToZero(dr["RoleOrder"]);
+            item.AuthTagID = Util.NullNumberToZero(dr["AuthTagID"]);
+            item.AuthTagName = Util.NullStringToEmpty(dr["AuthTagName"]);
+            item.AuthFunctionID = Util.NullNumberToZero(dr["AuthFunctionID"]);
+            item.AuthFunctionName = Util.NullStringToEmpty(dr["AuthFunctionName"]);
+            item.AuthFunctionTypeID = Util.NullNumberToZero(dr["AuthFunctionTypeID"]);
+            item.AuthFunctionTypeName = Util.NullStringToEmpty(dr["AuthFunctionTypeName"]);
+            item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
+            item.RowID = Util.NullNumberToZero(dr["RowID"]);
+
+            return item;
         }
     }
 }

@@ -563,23 +563,9 @@ function initMasterPage() {
         addBlobIcons();
         $.holdReady(false);
     }
-
-    //RDD caricamento dinamico immagine tenant
-    if (_vars!=null)
-        _api("getList", "Tenant", "TenantImgGet", _vars.TenantID, getTenantImgBackground);
+  
 }
-//RDD caricamento dinamico immagine tenant
-function getTenantImgBackground(result) {
-    if (result == -1)
-        return;
 
-    imgData = result[0].TenantImage;
-    _tenantImg = imgData;
-
-    //tolto perché con la mappa iniziale non si vede e può cambiare il logo del login
-   // $("#divSiteSplash").css("background", "url(data:image;base64," + _tenantImg + ") no-repeat center center");
-    
-}
 
 //RDD cambio tenant
 function changeTenant(tenantID) {
@@ -588,7 +574,7 @@ function changeTenant(tenantID) {
     // mod temporanea
     let rf = document.getElementById('liTenants_' + tenantID);
     rf.style.backgroundColor = 'black';
-    //debugger;
+
     _apiSetCurrentTenant(tenantID, changeTenantSuccess);
 }
 
