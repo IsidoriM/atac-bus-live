@@ -234,6 +234,22 @@ function _api(name, model, method, parameters, onSuccess, onError, sync) {
         async: !sync
     });
 }
+function _apiFile(name, model, method, parameters, onSuccess, onError, sync) {
+    if (!_vars)
+        return null;
+
+    return $.ajax({
+        type: "POST",
+        url: "Methods.aspx/" + name,
+        data: JSON.stringify({ ClientID: _vars.ClientID, Model: model, Method: method, Parameters: parameters }),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (msg) { if (onSuccess) onSuccess(_js(msg)); },
+        error: function (msg) { if (onError) onError(_js(msg)); },
+        timeout: 180000,
+        async: !sync
+    });
+}
 
 function _userAdd(userName, givenName, surname, fiscalCode, email, email2, phone, phone2, company, notes, roleID, tenantID, tenants, badgeClasses, maskPrivacy, pwdChangeRequired, key, userExpireDate,
                 UserNotifyEmail, UserNotifySms, UserNotifyEmailOn, UserNotifySmsOn, UserNotifyTelegram, UserNotifyTelegramOn, UserVirtualReception, onSuccess, onError) {

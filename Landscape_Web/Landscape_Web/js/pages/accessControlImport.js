@@ -436,7 +436,7 @@ function importMsg(msg, type) {
 function sendFile(fileName, data) {
     lastRequestID = getRandomID();
 
-    _api("GetObjObj", _selection.import.param, "ImportFile", {
+    _apiFile("GetObjObj", _selection.import.param, "ImportFile", {
         RequestID: lastRequestID,
         FileName: fileName,
         Data: data
