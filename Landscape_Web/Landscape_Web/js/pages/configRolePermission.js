@@ -57,7 +57,15 @@ function itemUpd(result) {
 
     if (ret > 0) {
         $.alert(msgDataUpdated, { type: 'success' });
-        //setNewItemMode();
+        setNewItemMode();
+    }
+    else if (ret == -4) {
+        $.alert("§§MSG/ROLE_EXISTING");
+    } else if (ret == -5) {
+        $.alert("§§MSG/ROLE_BLOCKED");
+    }
+    else if (ret == -6) {
+        $.alert("§§MSG/ROLE_CONNECTED");
     }
     else
         $.alert(msgDataUpdateError);
@@ -85,6 +93,18 @@ function setDefaultFocus() {
 function btnOnNew() {
     setNewItemMode();
 }
+
+function btnOnDelete() {
+    bootbox.confirm(msgItemDeleteConfirm, function (result) {
+        if (result) {
+            if (pagingPageNumber!=1)
+                pagingPageNumber = 1;
+            _api("GetInt", "Role", "RoleDel", selectedID(), itemUpd);
+
+        }
+    });
+}
+
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
@@ -135,10 +155,7 @@ function btnOnConfirm() {
         msg = "§§MSG/SELECT_ROLE";
         item = $("#txtRoleName")[0];
     }
-    else if ($("#checkboxRoleTags")[0].value == "") {
-        msg = "§§MSG/SELECT_TAGS";
-        item = $("#checkboxRoleTags")[0];
-    }
+     
      
     if (msg != "")
         bootbox.alert(msg, function (result) { setTimeout(function () { item.focus() }, 100); });
@@ -197,7 +214,7 @@ function getItem(result) {
     if (typeof result == "undefined")
         updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
     else {
-        if (pagingPageNumber > 1)
+        if (pagingPageNumber > result[0].TotalPages)
             pagingPageNumber--;
 
         updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
@@ -279,15 +296,19 @@ function popolateTags() {
     else {
         var ar = allTags;
          tagIndexMap = {}; 
+        debugger;
 
         $.each(ar, function (index, value) {
             var locaName = value.AuthTagName;
             var selected = "";
-            if(self)
-            if (self.selected && self.selected()?.Tags.hasOwnProperty(value.AuthTagID)) {
-                selected = 'selected'
+            if (self && self.selected)
+                if (self.selected()) {
+                    const selectedIds = self.selected().AuthTagID.split(',').map(id => parseInt(id.trim()));
+                    if (selectedIds.includes(value.AuthTagID)) {
+                        selected = 'selected';
+                    }
                 }
-
+ 
             var optGr = '<option value="' + value.AuthTagID + '" ' + selected + '>' + locaName + '</option>';
             
             //$("#checkboxRoleTags").append('<optGroup label="' + locaName + '">' + optGr + '</optGroup>');  // con gruppi
@@ -341,8 +362,14 @@ function popolateTags() {
 }
 
 function setTagsFE(tags) {
-    var text = Object.values(tags);
-    return text.join(", ");
+    const ids = tags.split(',').map(id => parseInt(id.trim()));
+
+    const names = ids.map(id => {
+        const tag = allTags.find(tag => tag.AuthTagID === id);
+        return tag ? tag.AuthTagName : null;
+    }).filter(name => name !== null); 
+
+    return names.join(', ');
 }
 
 

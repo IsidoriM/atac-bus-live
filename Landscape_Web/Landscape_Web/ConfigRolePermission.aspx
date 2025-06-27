@@ -91,7 +91,7 @@
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: RoleID" class="scrollable-col rolepermission-id" style="width: 4vw"></td>
                             <td data-bind="text: RoleName" class="scrollable-col rolepermission-role" style="width: 13vw"></td>
-                            <td data-bind="text: setTagsFE(Tags)" class="scrollable-col rolepermission-tags" style="width: 13vw"></td>
+                            <td data-bind="text: setTagsFE(AuthTagID)" class="scrollable-col rolepermission-tags" style="width: 13vw"></td>
 
 
                         </tr>
