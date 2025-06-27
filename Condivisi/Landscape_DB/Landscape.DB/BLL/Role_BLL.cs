@@ -135,11 +135,6 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int RoleUpd(Role Item)
-        {
-            return ItemDAL.RoleUpd(Item);
-        }
-
         public int RoleDel(int RoleID)
         {
             return ItemDAL.RoleDel(RoleID);
@@ -214,9 +209,9 @@ namespace Landscape.DB.BLL
                 return ListaRoleTags;
         }
 
-        public int RoleGrantUpd(AuthGrantRoleUpdt item)
+        public int RoleUpd(AuthGrantRoleUpdt item)
         {
-            return ItemDAL.RoleGrantUpd(item);
+            return ItemDAL.RoleUpd(item);
         }
 
         Role PopulateFromReader(SqlDataReader dr)

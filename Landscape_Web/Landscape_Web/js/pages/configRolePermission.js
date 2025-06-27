@@ -119,7 +119,7 @@ function updateItem() {
             return;
         }
 
-    _api("GetIntObj", "Role", "RoleGrantUpd", {
+    _api("GetIntObj", "Role", "RoleUpd", {
         RoleID: selectedID(),
         RoleName: $("#txtRoleName")[0].value,
         AuthTagIDs: getSelectedIndexes(),

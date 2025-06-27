@@ -148,7 +148,7 @@ namespace Landscape.DB.DAL
             }
         }
 
-        internal int RoleGrantUpd(AuthGrantRoleUpdt item)
+        internal int RoleUpd(AuthGrantRoleUpdt item)
         {
             SqlCommand oComm = null;
             SqlDataReader oReader = null;
