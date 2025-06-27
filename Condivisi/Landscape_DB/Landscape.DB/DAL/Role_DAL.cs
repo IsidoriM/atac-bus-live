@@ -163,7 +163,7 @@ namespace Landscape.DB.DAL
                 oComm = new SqlCommand();
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
-                oComm.CommandText = "dbo.AuthGrantRole_InsertTagsForRole";
+                oComm.CommandText = "dbo.RoleUpd";
 
                 if (!string.IsNullOrEmpty(item.RoleName))
                     oComm.Parameters.AddWithValue("@RoleName", item.RoleName);
