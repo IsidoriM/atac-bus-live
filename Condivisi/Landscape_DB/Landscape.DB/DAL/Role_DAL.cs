@@ -137,8 +137,8 @@ namespace Landscape.DB.DAL
                 oComm.Connection = DAL_Conn;
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AuthRoleGrantsGetFiltered";
-                oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = pageNumber;
-                oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = pageSize;
+                //oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = pageNumber;
+                //oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = pageSize;
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

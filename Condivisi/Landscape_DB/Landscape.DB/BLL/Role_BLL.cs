@@ -208,8 +208,10 @@ namespace Landscape.DB.BLL
             {
                 throw ex;
             }
-
-            return ListaRoleTags;
+            if (ListaRoleTags.Count >= pageSize)
+                return ListaRoleTags.Take(pageSize).ToList();
+            else
+                return ListaRoleTags;
         }
 
         public int RoleGrantUpd(AuthGrantRoleUpdt item)

@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("RoleGetTags")]
         public HttpResponseMessage RoleGetTagsAsync()
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         [HttpPost, Route("RoleGrantUpd")]
         public HttpResponseMessage RoleGrantUpdAsync([FromBody] AuthGrantRoleUpdt item)
         {
