@@ -931,10 +931,6 @@ function onSearchBadgeTenant(th, name_column) {
                 let validForSite = isTenantValid(tenantId, selectedSite, 'site');
                 let validForLocation = isTenantValid(tenantId, selectedLocation, 'location');
 
-
-                if (validForRegion == true) {
-                    console.log(8)
-                }
                 // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
                 let isValid = validForRegion && validForProvince && validForSite && validForLocation;
 
@@ -2092,7 +2088,6 @@ function toggleDescAsc(event) {
 
 // Load view column
 function LoadPresetViewTable() {
-    //  console.log(9999)
     usrCfgGet('ConfigDevice.aspx', function (result) {
         this.presetFilter = result;
     });
@@ -2100,7 +2095,6 @@ function LoadPresetViewTable() {
 
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
-    // console.log(1111111)
 
     if (!loadPresetScheduled) {
         loadPresetScheduled = true;
@@ -2109,7 +2103,6 @@ function SetPresetViewTable(elements, data) {
 
             usrCfgGet('ConfigDevice.aspx', function (result) {
                 this.presetFilter = result;
-                //console.log(222222222)
                 if (presetFilter != null) {
                     // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
                     var container = document.querySelector(".table-test");
@@ -2165,10 +2158,10 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    console.log(jsonString)
+    //console.log(jsonString)
 
     usrCfgSetAllProps('ConfigDevice.aspx', nameFilterDB, jsonString, function (result) {
-        console.log(result); // Stampalo per verificare il risultato
+      //  console.log(result); // Stampalo per verificare il risultato
         if (result < 0) {
             console.error('Error on save selection.')
         }
@@ -2186,14 +2179,11 @@ function mappingDeviceForSearch() {
         searchTenantIds = searchTenant;
     }
 
-   
- 
     // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
     if (searchTextBadgeID == 0)
         searchTextBadgeID = null;
 
     // ORDER
-    // console.log(stickyTable.orderTableX)
     let prop_order = order_prop = null;
 
     if (stickyTable.orderTableX != null) {

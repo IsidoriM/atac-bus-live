@@ -472,11 +472,7 @@ function onSearchSiteTenant(th, name_column) {
                 let validForProvince = isTenantValid(tenantId, selectedProvince, 'province');
                 let validForSite = true;  //  isTenantValid(tenantId, selectedSite, 'site');        //  DISATTIVATA AL MOMENTO
                 let validForCity = isTenantValid(tenantId, selectedCity, 'city');
-
-
-                if (validForRegion == true) {
-                    console.log(8)
-                }
+ 
                 // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
                 let isValid = validForRegion && validForProvince && validForSite && validForCity;
 
@@ -909,7 +905,6 @@ function initializeAutocomplete() {
 
 /*  Funzione che mappa i tenant disponivbili */
 function reduceSelect(type) {
-    console.log(type);
 
     return tenants.map(tenant => ({
         text: tenant.TenantName,
@@ -934,7 +929,6 @@ function reduceSelectProvince(list) {
 }
 
 function reduceSelectCity(list) {
-    console.log(list)
 
     return list.map(item => ({
         text: item.CityName,
@@ -1024,7 +1018,6 @@ function getNextPage() {
         orderBy = pagingViewModel.OrderBy();
 
     var obj = mappingSiteForSearch()
-    debugger
 
     _api("GetObjObj", "Site", "SiteFilterGet", obj, getItem);
 
@@ -1035,8 +1028,8 @@ function getPrevPage() {
     pagingPageNumber--;
 
     var obj = mappingSiteForSearch()
-   // _api("GetObjObj", "Site", "SiteFilterGet", obj, getItem);
-   _api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/NULL/" + pagingPageNumber + "/" + pagingPageSize, getItem);
+     _api("GetObjObj", "Site", "SiteFilterGet", obj, getItem);
+   //_api("GetList", "Site", "SiteGet", "0/" + searchText + "/" + searchProvinceText + "/" + searchRegionText + "/NULL/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
 function getTenant(result) {
@@ -1158,7 +1151,6 @@ $('#ddlSiteCity').on('keydown', function (event) {
 
 function updateFields(selectedCity) {
     if (selectedCity) {
-        console.log("COORDINATE");
         $('#txtSiteLatitude').val(selectedCity.CityLatitude);
         $('#txtSiteLongitude').val(selectedCity.CityLongitude);
     }
@@ -1190,7 +1182,6 @@ function updateFields(selectedCity) {
                             "});";
 
             pagingPageSize = pageSize;
-            debugger
 
             getNextPage();
             setDefaultFocus();
@@ -1483,16 +1474,13 @@ function newGet(e) {
 
 /*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
 function toogleColumn(e) {
-    
-
-    
+ 
     stickyTable.toogleColumn("site-", 'filterPanel', e);
     //SavePresetViewTable();
 }
 
 // Load view column
 function LoadPresetViewTable() {
-    //  console.log(9999)
     usrCfgGet('ConfigSite.aspx', function (result) {
         this.presetFilter = result;
     });
@@ -1500,7 +1488,6 @@ function LoadPresetViewTable() {
 
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
-    // console.log(1111111)
 
     if (!loadPresetScheduled) {
         loadPresetScheduled = true;
@@ -1509,7 +1496,7 @@ function SetPresetViewTable(elements, data) {
 
             usrCfgGet('ConfigSite.aspx', function (result) {
                 this.presetFilter = result;
-                //console.log(222222222)
+
                 if (presetFilter != null) {
                     // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
                     var container = document.querySelector(".table-test");
@@ -1565,10 +1552,10 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    console.log(jsonString)
+    //console.log(jsonString)
 
     usrCfgSetAllProps('ConfigSite.aspx', nameFilterDB, jsonString, function (result) {
-        console.log(result); // Stampalo per verificare il risultato
+       // console.log(result); // Stampalo per verificare il risultato
         if (result < 0) {
             console.error('Error on save selection.')
         }

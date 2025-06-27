@@ -557,9 +557,6 @@ function onSearchAcsGateGroupTenant(th, name_column) {
                 let validForLocation = isTenantValid(tenantId, selectedLocation, 'location');
 
 
-                if (validForRegion == true) {
-                    console.log(8)
-                }
                 // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
                 let isValid = validForRegion && validForProvince && validForLocation;
 
@@ -847,7 +844,6 @@ function filterLocationsOnOpen_OLD() {
     let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
     let optionsArray = [];
 
-    console.log(AcsGateGroupLocation)
 
     $("#searchTextAcsGateGroupLocationID_Select option").each(function () {
         let tenantID = $(this).attr("data-tenant-id");

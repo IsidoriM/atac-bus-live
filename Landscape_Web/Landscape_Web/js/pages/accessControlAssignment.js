@@ -849,7 +849,6 @@ const filterConfig = [
 
 /*  Funzione che mappa i tenant disponivbili */
 function reduceSelect(type) {
-    console.log(type);
 
     return tenants.map(tenant => ({
         text: tenant.TenantName,
@@ -901,7 +900,6 @@ function ondblclickKey() {
 function getItem(result) {
 
     userBadges = result.List;
-    console.log(userBadges)
     if (userBadges.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
 
@@ -990,7 +988,6 @@ function toogleColumn(e) {
  
 // Load view column
 function LoadPresetViewTable() {
-    //  console.log(9999)
     usrCfgGet('AccessControlAssignment.aspx', function (result) {
         this.presetFilter = result;
     });
@@ -998,7 +995,6 @@ function LoadPresetViewTable() {
 
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
-    // console.log(1111111)
 
     if (!loadPresetScheduled) {
         loadPresetScheduled = true;
@@ -1006,7 +1002,7 @@ function SetPresetViewTable(elements, data) {
         ko.tasks.schedule(function () {
             usrCfgGet('AccessControlAssignment.aspx', function (result) {
                 this.presetFilter = result;
-                //console.log(222222222)
+
                 if (presetFilter != null) {
                     // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
                     var container = document.querySelector(".table-test");
@@ -1062,7 +1058,7 @@ function SavePresetViewTable() {
     const jsonString = JSON.stringify(checkboxData);
 
     usrCfgSetAllProps('AccessControlAssignment.aspx', nameFilterDB, jsonString, function (result) {
-        console.log(result); // Stampalo per verificare il risultato
+       // console.log(result); // Stampalo per verificare il risultato
         if (result < 0) {
             console.error('Error on save selection.')
         }
@@ -1151,7 +1147,6 @@ $(document).ready(function () {
         buildVmEval = "";
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
-            console.log(pageSize)
             pagingPageSize = pageSize;
             getDataInfo();
 

@@ -232,7 +232,6 @@ function btnOnConfirm() {
             },
             callback: function (result) {
                 if (result) {
-                    debugger
                     var cod_badge = $("#txtAcsBadgeCode")[0].value;
                     var sn_badge = $("#txtAcsBadgeSN")[0].value;
                     checkBadge(cod_badge, sn_badge, continue_btnOnConfirm)
@@ -241,7 +240,6 @@ function btnOnConfirm() {
         });
     }
     else {
-        debugger
         var cod_badge = $("#txtAcsBadgeCode")[0].value;
         var sn_badge = $("#txtAcsBadgeSN")[0].value;
         checkBadge(cod_badge, sn_badge, continue_btnOnConfirm)
@@ -473,7 +471,6 @@ function clearAllFilter() {
 
 // filter ID  => number
 function onSearchAcsBadgeID(th, name_column) {
-    debugger;
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
@@ -690,7 +687,6 @@ function onSearchAcsBadgeAssigned(th, name_column) {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
-                    debugger;
                     searchBooleanAcsBadgeAssigned = null;
                     stickyTable.managerValueFilter(null, th,'boolean');
                     pagingPageNumber = 0;
@@ -708,7 +704,6 @@ function onSearchAcsBadgeAssigned(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    debugger;
 
                     stickyTable.managerValueFilter(searchBooleanAcsBadgeAssigned, th, 'boolean');
                     pagingPageNumber = 0;
@@ -774,7 +769,6 @@ function onSearchAcsUserBadgeActive(th, name_column) {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
-                    debugger;
                     searchBooleanAcsUserBadgeActive = null;
                     stickyTable.managerValueFilter(null, th,'boolean');
                     pagingPageNumber = 0;
@@ -1159,7 +1153,6 @@ $(document).ready(function () {
     ko.observable.fn.formattedTime = function () {
         let self = this;
         return ko.pureComputed(function () {
-            debugger;
             let totMins = parseInt(self(), 10);
             if (isNaN(totMins) || totMins <= 0) return "00/00:00";
             return formatTimeFromMinutes(totMins);
@@ -1634,7 +1627,7 @@ function SavePresetViewTable() {
     const jsonString = JSON.stringify(checkboxData);
 
     usrCfgSetAllProps('AccessControlKey.aspx', nameFilterDB, jsonString, function (result) {
-        console.log(result); // Stampalo per verificare il risultato
+        //console.log(result); // Stampalo per verificare il risultato
         if (result < 0) {
             console.error('Error on save selection.')
         }

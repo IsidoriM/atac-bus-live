@@ -436,13 +436,11 @@ function importMsg(msg, type) {
 function sendFile(fileName, data) {
     lastRequestID = getRandomID();
 
-    debugger
     _apiFile("GetObjObj", _selection.import.param, "ImportFile", {
         RequestID: lastRequestID,
         FileName: fileName,
         Data: data
     }, function (result) {
-        debugger
         $('#loading').hide();
 
         if (!result || result === -1) {
@@ -606,8 +604,7 @@ async function getDetailsImport(id) {
                     block: 'center',    // Centra l'elemento nella pagina
                     inline: 'nearest'   // Posiziona orizzontalmente vicino
                 });
-
-                console.log("Focus sulla sezione del div centrato.");
+              
             } else {
                 console.error("Elemento con ID 'card-new' non trovato!");
             }
@@ -668,7 +665,6 @@ function renderImportDetails(importData, listSelector) {
             listElement.appendChild(noItem);
         }
 
-        console.log("Lista popolata con successo!");
     } catch (error) {
         console.error("Errore durante il rendering della lista:", error);
         alert("Si è verificato un problema durante il caricamento della lista. Controlla la console per maggiori dettagli.");
@@ -748,7 +744,6 @@ function onFileSelect(evt) {
 
     reader.onload = function (e) {
         lastSelectedFileData = Array.from(new Uint8Array(e.target.result));
-        console.log("File letto:", lastSelectedFileData);
         sendFile(lastSelectedFileName, lastSelectedFileData);
     };
     reader.readAsArrayBuffer(file);
@@ -756,20 +751,17 @@ function onFileSelect(evt) {
 
 // Eventi DOM FIle
 $(document).on("change", "#files", function (e) {
-    console.log("CHANGE TRIGGERED");
     showImportDialog();
     onFileSelect(e.target);
 });
 
 $(document).on("click", "#files", function () {
     this.value = null;
-    console.log("CLICK SU FILE INPUT (RESET)");
 });
 
 // Funzione apertura form eliminazione
 function OpenPromptDelete() {
     if (_selection.pointer == '0') {
-        console.log(_selection.import.del);
         
         bootbox.confirm({
             message: "§§MSG/TEXT_DEL",
@@ -787,8 +779,8 @@ function OpenPromptDelete() {
             },
             callback: function (result) {
                 if (result) {
-                    console.log(result)
-                    console.log(_selection);
+                 //   console.log(result)
+                 //   console.log(_selection);
                 }
             }
         });
