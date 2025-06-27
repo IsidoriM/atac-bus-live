@@ -202,7 +202,7 @@ function generateColorFromIP(ip) {
 /* TIME BUTTON*/
 // // 
 $(document).on("change", "#filterTime-start, #filterTime-end", function (e) {
-    console.log("CHANGE TRIGGERED");
+   // console.log("CHANGE TRIGGERED");
     checkTimeInterval(this.id);
 
 });
@@ -380,7 +380,7 @@ function checkHasValues(){
                 const dataId = activeBlock.getAttribute('data-id')?.split("-")[0];
                 getAccessHistoryOfTenants(dataId);
             } else {
-                console.log('Nessun block-container attivo trovato.');
+                console.error('Nessun block-container attivo trovato.');
             }
         }
 }
@@ -696,11 +696,10 @@ function GenerateBlockTerritorialUnit(result) {
     let maxHeight = 0;
 
     // Trova il blocco più alto
-    blocks.forEach(block => {
-        console.log(block.style.height);
+    blocks.forEach(block => {      
         maxHeight = Math.max(maxHeight, block.height);
     });
-    console.log(maxHeight);
+   
 
     // Imposta tutti i blocchi alla stessa altezza
     blocks.forEach(block => {
@@ -713,8 +712,8 @@ function GenerateBlockTerritorialUnit(result) {
 }
 
 async function addLinksToBlocks(obj) {
+    //console.log(obj)
     obj.setAttribute("data-id", `0`);
-    console.log(obj)
     attachBlockEventListener(obj, { TenantName: '0' })
  }
 
@@ -890,17 +889,17 @@ function setCopyLogs(logs) {
     // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
 
-    console.log('LOG IN ARRIVO: ')
-    console.log(logs)
+  //  console.log('LOG IN ARRIVO: ')
+  //  console.log(logs)
 
     if (logs != -1) {
         // Ciclo che aggiunge una proprietà "ip" a ciascun log
         logs.forEach((log, index) => {
             log.ip = testIPs[index % testIPs.length];
         });
-        console.log('LOG MODIFICATI TEMP: ')
-        console.log(logs)
-        console.log(logs.length)
+    //    console.log('LOG MODIFICATI TEMP: ')
+    //    console.log(logs)
+    //    console.log(logs.length)
 
 
 
@@ -1136,7 +1135,7 @@ function initTimelineChart(logs) {
                     const index = elements[0].index;
                     const clickedDate = this.data.labels[index];
                     const formatted_clickedDate = new Date(clickedDate).toLocaleDateString("it-IT")
-                    console.log(clickedDate)
+                     
                     // Se esiste, chiama una funzione per aggiornare la lista dei log in base alla data cliccata.
                     // Recupera il valore dall'input (assicurati che l'ID sia corretto)
 
@@ -1320,12 +1319,12 @@ function monitorTransition(filterSection, tabSection) {
 
     tabSection.style.height = `${tabHeight - filterHeight}px`;
 
-    console.log('Monitoraggio altezza durante la transizione...');
-    console.log('Altezza filtro: ' + filterHeight);
-    console.log('Nuova altezza tabella: ' + tabSection.style.height);
+   // console.log('Monitoraggio altezza durante la transizione...');
+   // console.log('Altezza filtro: ' + filterHeight);
+   // console.log('Nuova altezza tabella: ' + tabSection.style.height);
 
     if (filterHeight > 70) {
-        console.log('Transizione completata!');
+        //console.log('Transizione completata!');
         return; // Interrompi quando la transizione è completa
     }
 
@@ -1343,7 +1342,6 @@ function filterLog() {
     // Associa gli eventi "click" per i pulsanti "clear"
     document.querySelectorAll('.clear-btn').forEach(button => {
         button.addEventListener('click', function () {
-            console.log('Button clicckkattooo');
             const targetId = this.getAttribute('data-target');
             document.getElementById(targetId).value = '';
             searchLogs();
@@ -1584,7 +1582,6 @@ function renderSiteList(siteDictionary, listSelector) {
                 listElement.appendChild(listItem);
             }
         });
-        //console.log("Lista popolata con successo!");
     } catch (error) {
         console.error("Errore durante il rendering della lista:", error);
         alert("Si è verificato un problema durante il caricamento della lista. Controlla la console per maggiori dettagli.");
@@ -2152,7 +2149,6 @@ function renderAccessList(detailedOk, detailedKo, listSelector, includeOk = true
             listElement.appendChild(dateContainer);
         });
 
-        //console.log("Lista degli accessi renderizzata con successo!");
     } catch (error) {
         console.error("Errore durante il rendering della lista degli accessi:", error);
         alert("Si è verificato un problema durante il caricamento della lista degli accessi. Controlla la console per maggiori dettagli.");
@@ -2327,8 +2323,7 @@ function GenerateBarDiagramX(result) {
                     sticky: true,
                     callbacks: {
                         title: () => '',
-                        label: function (context) {
-                            console.log(context)
+                        label: function (context) {                          
                             var content = [];
                             /// Ver 1
                             content.push([`${context.chart.data.labels[context.dataIndex]}`]);
@@ -2505,7 +2500,6 @@ const xAxisLabelTooltipPlugin = {
             event.y <= xScale.bottom + 25;  // Espandi area sotto l'asse X
 
         if (label && areaSensitive) {
-            //console.log(`Tooltip generato: Label = ${label}, Index = ${labelIndex}`);
             tooltipEl.style.opacity = '1';
         } else {
             tooltipEl.style.opacity = '0';
@@ -2646,9 +2640,8 @@ function renderDeviceListFiltered(chart, deviceDictionary, listSelector) {
         listItem.appendChild(deviceDetails);
         listElement.appendChild(listItem);
     });
-
-    //console.log("Lista dispositivi aggiornata!");
 }
+
 // somma per dispositivi parziali
 function getTotalCount(data) {
     let total = 0;

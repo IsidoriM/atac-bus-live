@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>configRolePermission.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>NEW</Name>
+					<Text>New</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Create</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SAVE</Name>
+					<Text>Save</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEL</Name>
+					<Text>Delete</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Role and Authorization</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ROLE</Name>
+					<Text>Role</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TAG_PERMISSION</Name>
+					<Text>authorization</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*obligoratory</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>SELECT_ROLE</Name>
+					<Text>Insert valid name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_TAGS</Name>
+					<Text>Select authorization ..</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NO_TAGS</Name>
+					<Text>No records</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Total</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>No records</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

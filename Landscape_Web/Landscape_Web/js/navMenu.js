@@ -302,7 +302,7 @@ function initAnagConfigMenu() {
     //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/PROC", "document.location=\"ConfigProcedure.aspx\"");
     //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/ALERT", "document.location=\"ConfigAlert.aspx\"");
 
-    //if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/ROLE_PERMISSION", "ConfigRolePermission.aspx");
+    if (_vars.RoleID == adminRoleID) addMenuItemRedirect("§§REG_MENU/ROLE_PERMISSION", "ConfigRolePermission.aspx");
     addMenuItemRedirect("§§REG_MENU/DEV", "ConfigDevice.aspx");
     if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/USERS", "ConfigUser.aspx");
     if ($.cookie("multicastStreaming") == "True") {
