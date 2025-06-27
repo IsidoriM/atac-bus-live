@@ -478,7 +478,7 @@
     <Content Include="lang\en\js\pages\configNoticeLevel.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeGroup.js.xml" />
     <Content Include="lang\en\js\pages\configNoticeTime.js.xml" />
-    <Content Include="lang\en\js\pages\configRolePermission.aspx.xml" />
+    <Content Include="lang\en\js\pages\configRolePermission.js.xml" />
     <Content Include="lang\en\js\pages\configUser.js.xml" />
     <Content Include="lang\en\js\pages\dashboard.js.xml" />
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
@@ -506,7 +506,7 @@
     <Content Include="lang\it\ConfigNotifyMenu.xml" />
     <Content Include="lang\it\js\pages\ConfigNoticeTime.js.xml" />
     <Content Include="lang\it\Dashboard.aspx.xml" />
-    <Content Include="lang\it\js\pages\configRolePermission.aspx.xml" />
+    <Content Include="lang\it\js\pages\configRolePermission.js.xml" />
     <Content Include="lang\it\js\pages\configUser.js.xml" />
     <Content Include="lang\it\js\pages\dashboard.js.xml" />
     <Content Include="libs\AForge.dll" />

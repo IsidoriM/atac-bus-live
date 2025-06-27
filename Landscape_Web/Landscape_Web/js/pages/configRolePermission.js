@@ -1,4 +1,4 @@
-var items;
+ï»¿var items;
 var pageSize = 10;
 var tenants = null;
 var buildVmEval;
@@ -18,7 +18,7 @@ var allTags = [];
 const filterConfig = [
     {
         field: "id",
-        label: "§§TBL/ID",
+        label: "Â§Â§TBL/ID",
         order: "RoleGrantID",
         get filter_value() { return searchTextRoleID; },
         set filter_value(value) { return searchTextRoleID = value; },
@@ -29,7 +29,7 @@ const filterConfig = [
     },
     {
         field: "name",
-        label: "§§TBL/NAME",
+        label: "Â§Â§TBL/NAME",
         order: "RoleName",
         get filter_value() { return searchTextRoleName; },
         set filter_value(value) { return searchTextRoleName = value; },
@@ -40,7 +40,7 @@ const filterConfig = [
     },
     {
         field: "tags",
-        label: "§§TBL/TAG_PERMISSION",
+        label: "Â§Â§TBL/TAG_PERMISSION",
         order: "TagPermission",
         get filter_value() { return searchTagPermission; },
         set filter_value(value) { return searchTagPermission = value; },
@@ -94,7 +94,7 @@ function setNewItemMode() {
     //$("#ddlLocationPlanID")[0].selectedIndex = 0;
   
     $("#btnNew")[0].style.visibility = "hidden";
-    $("#btnConfirm")[0].value = "§§BTN/CREATE";
+    $("#btnConfirm")[0].value = "Â§Â§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled";
 
     setDefaultFocus();
@@ -102,7 +102,7 @@ function setNewItemMode() {
 function onSelectionChanged() {
     if (selectedID() != null) {
         $("#btnNew")[0].style.visibility = "visible";
-        $("#btnConfirm")[0].value = "§§BTN/SAVE";
+        $("#btnConfirm")[0].value = "Â§Â§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton";
 
         popolateTags();
@@ -123,11 +123,11 @@ function btnOnConfirm() {
     var msg = "", item;
 
     if ($("#txtRoleName")[0].value == "") {
-        msg = "§§MSG/SELECT_ROLE";
+        msg = "Â§Â§MSG/SELECT_ROLE";
         item = $("#txtRoleName")[0];
     }
     else if ($("#checkboxRoleTags")[0].value == "") {
-        msg = "§§MSG/SELECT_TAGS";
+        msg = "Â§Â§MSG/SELECT_TAGS";
         item = $("#checkboxRoleTags")[0];
     }
      
@@ -262,8 +262,8 @@ function popolateTags2() {
     var $select = $('#checkboxRoleTags');
     $select.className = 'permission-message';
     if (allTags.length == 0) {
-        $select.append('<option value="">§§MSG/NOT_TAGS</option>');
-        $select.after('<div class="permission-message">§§MSG/NOT_TAGS</div>');
+        $select.append('<option value="">Â§Â§MSG/NOT_TAGS</option>');
+        $select.after('<div class="permission-message">Â§Â§MSG/NOT_TAGS</div>');
     } else {
         $.each(allTags, function (index, tag) {
             $select.append('<option value="' + tag.AuthTagID + '" selected="selected">' + tag.AuthTagName + '</option>');
@@ -294,10 +294,10 @@ var tagIndexMap = {};
 function popolateTags() {
  
     $("#td_checkboxRoleTags").html('');
-    $("#td_checkboxRoleTags").append('<select class="chosen drop_up" multiple="true" style="display:none" id="checkboxRoleTags" data-placeholder="§§MSG/SELECT_TAGS"></select>');
+    $("#td_checkboxRoleTags").append('<select class="chosen drop_up" multiple="true" style="display:none" id="checkboxRoleTags" data-placeholder="Â§Â§MSG/SELECT_TAGS"></select>');
     if (allTags.length == 0) {
-        $("#checkboxRoleTags").append('<option value="">§§MSG/NOT_TAGS</option>');
-        $("#td_checkboxRoleTags").append('<div class="zone-message">§§MSG/NOT_TAGS</div>');
+        $("#checkboxRoleTags").append('<option value="">Â§Â§MSG/NOT_TAGS</option>');
+        $("#td_checkboxRoleTags").append('<div class="zone-message">Â§Â§MSG/NOT_TAGS</div>');
     }
     else {
         var ar = allTags;
