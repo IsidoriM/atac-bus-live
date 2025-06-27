@@ -393,7 +393,6 @@ function xlsExportUser() {
 }
 
 function itemUpd_ALL(result) {
-    console.log(result)
     ret = result;
     $("#btnConfirm")[0].className = "formButton";
 
@@ -959,7 +958,6 @@ function btnOnConfirm() {
     if (!check)
         return;
 
-    debugger;
     //RDD versione transazionale con unica chiamata al server
     updateItem_ALL();
     if (selectedID() == null) setNewItemMode();
@@ -988,7 +986,7 @@ function getParentThId(imgElement) {
         stickyTable.hideTooltipById(parentTh.id)
         return parentTh.id;
     } else {
-        console.log("Nessun <th> trovato!");
+        console.error("Nessun <th> trovato!");
         return null;
     }
 }
@@ -3226,7 +3224,6 @@ function getLookup(res) {
 
 /*  Funzioni che mappano le liste per select e checbox */
 function reduceSelect(type) {
-    console.log(type);
 
     return tenants.map(tenant => ({
         text: tenant.TenantName,
@@ -3545,7 +3542,6 @@ function toogleColumn(e) {
 
 // Load view column
 function LoadPresetViewTable() { 
-   //  console.log(9999)
     usrCfgGet('AccessControlPerson.aspx', function (result) {
         this.presetFilter = result;     
     });
@@ -3553,7 +3549,6 @@ function LoadPresetViewTable() {
 
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
-    // console.log(1111111)
 
     if (!loadPresetScheduled) {
         loadPresetScheduled = true;
@@ -3561,7 +3556,6 @@ function SetPresetViewTable(elements, data) {
         ko.tasks.schedule(function () {
             usrCfgGet('AccessControlPerson.aspx', function (result) {
                 this.presetFilter = result;
-                //console.log(222222222)
                 if (presetFilter != null) {
                     // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
                     var container = document.querySelector(".table-test");
@@ -3618,7 +3612,7 @@ function SavePresetViewTable() {
     const jsonString = JSON.stringify(checkboxData);
 
     usrCfgSetAllProps('AccessControlPerson.aspx', nameFilterDB, jsonString, function (result) {
-        console.log(result); // Stampalo per verificare il risultato
+        //console.log(result); // Stampalo per verificare il risultato
         if (result < 0) {
             console.error('Error on save selection.')
         }

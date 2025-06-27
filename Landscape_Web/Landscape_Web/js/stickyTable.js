@@ -101,7 +101,7 @@ function StickyTable(tableId, uniqueIdTable) {
                 });
         }
 
-        console.log(`Ordine impostato su: ${this.orderTableX}`);
+//        console.log(`Ordine impostato su: ${this.orderTableX}`);
     };
 
   /*
@@ -666,7 +666,6 @@ function StickyTable(tableId, uniqueIdTable) {
                 if (Array.isArray(variableNames)) {
                     variableNames.forEach(variableName => {
                         if (window.hasOwnProperty(variableName)) {
-                            debugger;
                             window[variableName] = null;  
                         }
                     });

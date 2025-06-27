@@ -211,7 +211,7 @@ function btnOnNew() {
 }
 
 function updateItem() {
-    debugger
+    
     _api("GetIntObj", "AcsCategory", "AcsCategoryUpd", {
         AcsCategoryID: selectedID(),
         AcsCategoryName: $("#txtAcsCategoryName")[0].value,
@@ -284,15 +284,14 @@ function itemUpd(result) {
 
 var itemUpdAcsGateGroup = function (acsGateGroupID) {
     return function (result) {
-        var ret = result;
-        console.log(ret + " " + new Date());
+        var ret = result;     
 
         if (ret > 0) {
             acsGroupUpdated++;
             var acsTimeSelect = acsTimeGateGroup[acsGateGroupID];
             $.each(acsTimeSelect, function (index, value) {
                 if (value.checked) {
-                    console.log(ret + " " + value.AcsTimeID + " " + new Date());
+                   // console.log(ret + " " + value.AcsTimeID + " " + new Date());
                     _api("GetIntObj", "AcsTimeCategoryGroup", "AcsTimeCategoryGroupUpd", {
                         AcsAuthCategoryGroupID: ret,
                         AcsTimeID: value.AcsTimeID
@@ -791,7 +790,6 @@ function onSearchAcsCategoryFreeAccess(th, name_column) {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
-                    debugger;
                     searchBoolAcsCategoryFreeAccess = null;
                     stickyTable.managerValueFilter(null, th,'boolean');
                     pagingPageNumber = 0;
@@ -1004,7 +1002,6 @@ function clearAllFilter() {
 
 function getItem(result) {
 
-    debugger;
     if (result.List.length == 0) {
         if (searchTextAcsCategoryID != null || searchTextAcsCategoryName != null)
             $.alert(msgItemNotFound, { type: 'info' });

@@ -150,9 +150,8 @@ function reduceSelectTags(tags) {
 
 function getItem(result) {
 
-    result.sort((a, b) => a.RoleID - b.RoleID)
+    //result.sort((a, b) => a.RoleID - b.RoleID)
 
-    debugger;
     if (result.length == 0)
         $.alert(msgItemNotFound, { type: 'info' });
     else {
@@ -211,7 +210,6 @@ function getPrevPage() {
    // _api("GetObjObj", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
 }
 function getTags(result) {
-    debugger;
     allTags = result;
 }
 

@@ -608,7 +608,7 @@ $(document).ready(function () {
 
     $('#divSiteInfo').append($('<div/>').load('controls/infoBar.html?' + $.cookie("Version"), function () {
         _addSiteStatusChangedListener(updateSiteInfo);
-        console.log(_vars);
+        //console.log(_vars);
         if (_vars) {
             let initial_letter = (_vars.UserGivenName[0] ?? '') + (_vars.UserSurname[0] ?? '');
             if (initial_letter == '' && _vars.Username.length > 0)
@@ -826,8 +826,7 @@ function initializeZoomable() {
 
 // Funzione per aggiungere o rimuovere la classe 'zoomable'
 function toggleZoomableClass(isZoomable) {
-    console.log("master.js    toggleZoomableClass");
-
+   // console.log("master.js    toggleZoomableClass");
     const elements = document.querySelectorAll('.zoom');
     elements.forEach(el => {
         if (isZoomable) {
@@ -836,12 +835,10 @@ function toggleZoomableClass(isZoomable) {
             el.classList.remove('zoomable');
         }
     });
-
-    console.log(`Zoom ${isZoomable ? 'abilitato' : 'disabilitato'}.`);
+   // console.log(`Zoom ${isZoomable ? 'abilitato' : 'disabilitato'}.`);
 }
 // Funzione per aggiungere o rimuovere la classe 'zoomWidgetSELECT' dal widget
 function toggleWidgetClass(isZoomable) {
-    console.log("master.js    toggleWidgetClass");
 
     const widget = document.getElementById('zoomWidget');
     if (isZoomable) {
