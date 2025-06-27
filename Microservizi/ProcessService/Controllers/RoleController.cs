@@ -84,7 +84,7 @@ namespace Landscape.ProcessService.Controllers
         {
             try
             {
-                List<AuthRoleTags> result;
+                List<AuthGrantRole> result;
                 Role_BLL role_bll = new Role_BLL();
                 result = role_bll.RoleGrantGet(pageNumber, pageSize);
                 role_bll.CloseConnection();

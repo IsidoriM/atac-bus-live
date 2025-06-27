@@ -7,7 +7,7 @@
         int? _RoleID;
         string _RoleName;
         int? _RoleOrder;
-        int? _AuthTagID;
+        string _AuthTagID;
         string _AuthTagName;
         int? _AuthFunctionID;
         string _AuthFunctionName;
@@ -43,7 +43,7 @@
             set { _RoleOrder = value; }
         }
 
-        public int? AuthTagID
+        public string AuthTagID
         {
             get { return _AuthTagID; }
             set { _AuthTagID = value; }
