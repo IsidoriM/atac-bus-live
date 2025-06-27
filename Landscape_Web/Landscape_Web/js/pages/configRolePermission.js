@@ -78,7 +78,7 @@ function selectedID() {
 }
 
 function setDefaultFocus() {
-   // setTimeout(function () { $("#txtRoleName")[0].focus() }, 100);
+    setTimeout(function () { $("#txtRoleName")[0].focus() }, 100);
 }
 
 
@@ -110,6 +110,15 @@ function onSelectionChanged() {
 }
 
 function updateItem() {
+
+    if (selectedID() != null)
+        if (selectedID() >=1 && selectedID() <= 7) {
+            msg = "§§MSG/ROLE_BLOCKED"
+            bootbox.alert(msg, function (result) { });
+            setNewItemMode();
+            return;
+        }
+
     _api("GetIntObj", "Role", "RoleGrantUpd", {
         RoleID: selectedID(),
         RoleName: $("#txtRoleName")[0].value,
@@ -193,11 +202,12 @@ function getItem(result) {
 
         updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
     }
+    setNewItemMode();
+
 }
 
 function getNextPage() {
     pagingPageNumber++;
-
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
 
     // _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
@@ -233,7 +243,7 @@ $(document).ready(function () {
 
         pagingPageSize = pageSize;
         getNextPage();
-        setDefaultFocus();
+        //setDefaultFocus();
     });
 });
 
@@ -255,38 +265,7 @@ function newGet(e) {
 
 }
 
-function popolateTags2() {
 
-    var $select = $('#checkboxRoleTags');
-    $select.className = 'permission-message';
-    if (allTags.length == 0) {
-        $select.append('<option value="">§§MSG/NOT_TAGS</option>');
-        $select.after('<div class="permission-message">§§MSG/NOT_TAGS</div>');
-    } else {
-        $.each(allTags, function (index, tag) {
-            $select.append('<option value="' + tag.AuthTagID + '" selected="selected">' + tag.AuthTagName + '</option>');
-        });
-    }
-    $select.chosen({
-        width: "100%",
-        inherit_select_classes: true
-    }).change(function (e) {
-        searchTagsPermission = $(this).val();
-    });
-
-    $('#checkboxRoleTags_chosen').on('click', '.group-result', function () {
-
-        var unselected = $(this).nextUntil('.group-result').not('.result-selected');
-        if (unselected.length) {
-            unselected.trigger('mouseup');
-        } else {
-            $(this).nextUntil('.group-result').each(function () {
-                $('.search-choice-close[data-option-array-index="' + $(this).data('option-array-index') + '"]').trigger('click');
-            });
-        }
-    });
-
-}
 var tagIndexMap = {}; 
 
 function popolateTags() {

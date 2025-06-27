@@ -73,6 +73,10 @@
 					<Name>EMPTY</Name>
 					<Text>Nessun elemento presente</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>ROLE_BLOCKED</Name>
+					<Text>Questo ruolo non puo essere aggiornato</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 	</Groups>

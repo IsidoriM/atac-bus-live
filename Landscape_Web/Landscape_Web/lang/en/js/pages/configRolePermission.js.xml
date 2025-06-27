@@ -72,7 +72,11 @@
 					<Name>EMPTY</Name>
 					<Text>No records</Text>
 				</LangLabel>
-			</Labels>
+				<LangLabel>
+				<Name>ROLE_BLOCKED</Name>
+				<Text>This role can't be update</Text>
+			</LangLabel>
+		</Labels>
 		</LangGroup>
 	</Groups>
 </LangFile>
