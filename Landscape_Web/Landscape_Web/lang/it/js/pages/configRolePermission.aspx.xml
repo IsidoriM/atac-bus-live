@@ -1,10 +1,79 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title></title>
-</head>
-<body>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>configRolePermission.js</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>NEW</Name>
+					<Text>Nuovo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Crea</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SAVE</Name>
+					<Text>Salva</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEL</Name>
+					<Text>Elimina</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	 
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>Ruoli e Permessi</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ROLE</Name>
+					<Text>Ruolo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TAG_PERMISSION</Name>
+					<Text>Permessi</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*campo obbilgatorio</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
 
-</body>
-</html>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>SELECT_ROLE</Name>
+					<Text>Inserisci un nome valido</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SELECT_TAGS</Name>
+					<Text>Seleziona un permesso ..</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NO_TAGS</Name>
+					<Text>Non ci sono permessi valdi</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Totale</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Nessun elemento presente</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+	</Groups>
+</LangFile>

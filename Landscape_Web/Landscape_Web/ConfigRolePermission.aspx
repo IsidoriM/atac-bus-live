@@ -21,141 +21,150 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
     <style>
-        
+        .formTableRolePermission {
+            border-radius: 6px;
+            column-count: 3;
+            display: block;
+            padding: 20px;
+            border: 3px solid white;
+        }
+
+        .search-field{
+            top: 15px;
+            position: relative;
+        }
+
+        li.search-choice {
+            margin: 4px 2px 4px 5px !important;
+        }
+
+        ul.chosen-choices{
+            height:100%!important;
+            min-height: 70px;
+        }
+
+        .chosen-drop{
+            margin-bottom: 40px;
+        }
+
+        #checkboxRoleTags_chosen{
+            align-self:normal;
+            top: 2px;
+                width: 800px !important;
+        }
     </style>
 
-        <table id="tblPaging" border="0" class="tblPaging-table-test">
+    <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">
-            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
-     <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
-            </td>
-
+            <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE </td>
         </tr>
 
-        <tr id="filterTable_rolepermission" class="filterTableTrDiv">
-
-            <td class="td-filter" style="height: 90px;min-height: 100px;">
-
-                <div id="filterPanel" style="column-count: 5;">
-                    SEZIONE FILTRI
-                </div>
-
-            </td>
-        </tr>
         <tr style="text-align: center">
 
             <td class="tdParent-tblData-table-test">
                 <div id="divEmpty" class="formLabel" style="visibility: collapse; position: absolute;">&nbsp;§§MSG/EMPTY</div>
 
                 <!-- TABELLA -->
-
                 <table id="tblData" class="table-test table-tblData-table-test">
                     <thead class="tabel-test-thead">
                         <tr>
-                            <th id="rolepermission-id" onclick="onSearchSiteID(this,'§§TBL/ID')" class="fixed-col-left rolepermission-id">
+                            <th id="rolepermission-id" class="scrollable-col  rolepermission-id" style="width: 25%;">
                                 <span class="rounded"></span>
-                                §§TBL/ID&ensp;
-                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                             </div>
+                                §§TBL/ID&ensp;                            
                             </th>
 
-                         <th id="rolepermission-siteName" onclick="onSearchSiteName(this,'§§TBL/NAME')" class="fixed-col-left fixed-col-left-2 rolepermission-siteName">
+                            <th id="rolepermission-role" class="scrollable-col  rolepermission-role" style="width: 30%;">
                                 <span class="rounded"></span>
-                                §§TBL/NAME&ensp;
-                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                </div>
+                                §§TBL/ROLE&ensp;
                             </th>
 
-                         <th id="rolepermission-siteType" onclick="onSearchSiteType(this,'§§TBL/SITE_TYPE')" class="fixed-col-left fixed-col-left-3 rolepermission-siteType">
+                            <th id="rolepermission-tags" class="scrollable-col  rolepermission-tags" style="width: 800px;">
                                 <span class="rounded"></span>
-                                §§TBL/SITE_TYPE&ensp;
+                                §§TBL/TAG_PERMISSION&ensp;
                             </th>
 
-                            <th id="rolepermission-siteSubType" onclick="onSearchSiteSubType(this,'§§TBL/SITE_SUBTYPE')" class="scrollable-col rolepermission-siteSubType">
-                                <span class="rounded"></span>
-                             §§TBL/SITE_SUBTYPE&ensp;
-                            <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                            </div>
-                            </th>
-        
-                            
-                        <th id="rolepermission-tenant" onclick="onSearchSiteTenant(this,'§§TBL/TENANT')" class="scrollable-col rolepermission-tenant">
-                             <span class="rounded"></span>
-                             §§TBL/TENANT&ensp;
-                              <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                  <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                  <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                              </div>
 
-                         </th>
-                  
-               
                         </tr>
                     </thead>
-                    <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }"  style="top: 3px; position: relative;">  
+                    <tbody data-bind="foreach: page" style="top: 3px; position: relative;">
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
-                            <td data-bind="text: SiteID" class="fixed-col-left rolepermission-id" style="width: 4vw" ></td>
-                            <td data-bind="text: SiteName" class="fixed-col-left fixed-col-left-2 rolepermission-siteName"  style="width: 13vw" ></td>
-                            <td data-bind="text: SiteTypeName" class="fixed-col-left fixed-col-left-3 rolepermission-siteType"  style="width: 13vw" ></td>
-                            <td data-bind="text: SiteSubtypeName" class="scrollable-col rolepermission-siteSubType"></td>
-                           
-                            <td data-bind="text: TenantName" class="scrollable-col  rolepermission-tenant"></td>
-                        
+                            <td data-bind="text: RoleID" class="scrollable-col rolepermission-id" style="width: 4vw"></td>
+                            <td data-bind="text: RoleName" class="scrollable-col rolepermission-role" style="width: 13vw"></td>
+                            <td data-bind="text: setTagsFE(Tags)" class="scrollable-col rolepermission-tags" style="width: 13vw"></td>
+
+
                         </tr>
                     </tbody>
                 </table>
+
                 <!-- CONTATORE -->
                 <table class="dataTable counter-table-block">
                     <thead>
-         <tr>
-             <th>
-                 <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
-                     <div style="position: relative">
-                         <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
-                             §§MSG/TOTAL_GRID&ensp;
+                        <tr>
+                            <th>
+                                <div id="divTotale" style="visibility: collapse; display: flex; flex-direction: column;">
+                                    <div style="position: relative">
+                                        <div style="position: absolute; margin: 0; top: 50%; transform: translateY(-50%);">
+                                            §§MSG/TOTAL_GRID&ensp;
                              <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
-                         </div>
+                                        </div>
 
-                            <div id="tdPaging" class="counter-table">
-                             <img src="img/fileType/pdf.png" title="§§MSG/EXPORT_PDF" onclick="pdfExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                             <img src="img/fileType/csv.png" title="§§MSG/EXPORT_CSV" onclick="csvExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                             <img src="img/fileType/xls.png" title="§§MSG/EXPORT_XLS" onclick="xlsExport();" style="width: 2vw; vertical-align: unset; padding-bottom: 5px" />
-                             <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                             <!--/ko-->
-                         </div>
+                                 <div id="tdPaging" class="counter-table">
+                                        <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                        <!--/ko-->
+                                    </div>
 
-                     </div>
-                 </div>
-             </th>
-         </tr>
-     </thead>
- </table>
- 
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                </table>
+
 
             </td>
 
 
-            </tr>
-
-         <tr>
-             <td style="vertical-align: top; display: inline-block; padding-top: 25px; margin: 10px;">
-                
-                 <p style="color: white">§§TBL/OBLIG</p>
-
-                 <br />
-                 <br />
-             </td>
         </tr>
-        <tr style="vertical-align: bottom; text-align: center">
+
+        <tr>
+            <td style="vertical-align: top; padding: 15px; margin: 10px;">
+   
+        <div class="formTable formTableRolePermission" style="display: flex; align-items: center;">
+            <div style="display:flex;margin-right: 20px;">
+                <label for="txtRoleName" style="align-content: center; white-space: nowrap;">
+                    §§TBL/ROLE *</label>
+                <input id="txtRoleName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().RoleName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+            </div>
+            <div style="display:flex;flex: 1;">
+                <label for="checkboxRoleTags" style="align-content: center;white-space: nowrap;">§§TBL/TAG_PERMISSION</label>
+              
+           
+                <div id="td_checkboxRoleTags">
+
+                </div>
+                     
+            
+
+             
+            </div>
+        </div>
+                <p style="color: white">§§TBL/OBLIG</p>
+                  
+                <div style="place-self: center;">
+                     <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
+                     &nbsp;
+                     <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
+                     &nbsp;
+                     <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+
+                </div>
+
  
+            </td>
         </tr>
+ 
     </table>
 
     <script id="paging-control" type="text/html"></script>
