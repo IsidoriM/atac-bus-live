@@ -218,7 +218,6 @@ namespace Landscape.DB.BLL
         {
             AuthGrantRole item = new AuthGrantRole();
 
-            item.AuthGrantRoleID = Util.NullNumberToZero(dr["AuthGrantRoleID"]);
             item.RoleID = Util.NullNumberToZero(dr["RoleID"]);
             item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
             item.RoleOrder = Util.NullNumberToZero(dr["RoleOrder"]);
