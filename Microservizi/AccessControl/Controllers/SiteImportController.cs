@@ -141,7 +141,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception ex)
             {
-                ERROREFILE = ex.Message;
+                ERROREFILE = $"{ex.Message} - {ex.InnerException?.Message} - LOG URL: {core.getUrl()}"; 
                 Log.WriteError("SiteImport.ParseExcel: " + ex.Message, "ParseExcel", "SiteImport", "Landscape.AccessControl", ex);
                 return -1;
             }
