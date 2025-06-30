@@ -33,6 +33,8 @@ namespace Landscape.AccessControl.Controllers
         private List<City> cities;
         private List<Site> existingSites;
 
+        string ERROREFILE =""; 
+
 
         [HttpPost, Route("ImportFile")]
         public async Task<HttpResponseMessage> ImportFile(GenericFileImport item)
@@ -139,6 +141,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception ex)
             {
+                ERROREFILE = ex.Message;
                 Log.WriteError("SiteImport.ParseExcel: " + ex.Message, "ParseExcel", "SiteImport", "Landscape.AccessControl", ex);
                 return -1;
             }
@@ -395,7 +398,7 @@ namespace Landscape.AccessControl.Controllers
                     item.ErrorMessage = null;
                     break;
                 case -1:
-                    item.ErrorMessage = "Impossibile aprire il file.";
+                    item.ErrorMessage = "Impossibile aprire il file.: " + ERROREFILE;
                     break;
                 case -2:
                     item.ErrorMessage = $"Il file supera il numero massimo di righe consentite ({MAX_ROWS}).";
