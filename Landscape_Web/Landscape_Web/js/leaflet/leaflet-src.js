@@ -7153,12 +7153,17 @@ var Icon = Class.extend({
 		            size && size.divideBy(2, true));
 
 		img.className = 'leaflet-marker-' + name + ' ' + (options.className || '');
-
-		if (anchor) {
-			img.style.marginLeft = (-anchor.x) + 'px';
+	
+ 		if (anchor) {
+			 img.style.marginLeft = (-anchor.x) + 'px';
 			img.style.marginTop  = (-anchor.y) + 'px';
 		}
 
+		if (name == 'icon') {
+			img.style.marginLeft = '-10px';
+			img.style.marginTop = '-25px';
+		}
+	
 		if (size) {
 			img.style.width  = size.x + 'px';
 			img.style.height = size.y + 'px';
@@ -7650,7 +7655,7 @@ var Marker = Layer.extend({
 		this._initInteraction();
 		if (newShadow && addShadow) {
 			this.getPane(options.shadowPane).appendChild(this._shadow);
-		}
+		}  
 	},
 
 	_removeIcon: function () {
