@@ -92,8 +92,14 @@ namespace Landscape.AccessControl.Controllers
 
             try
             {
-                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
-                
+                //LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
+
+                using (var fontStream = System.IO.File.OpenRead("/fonts/Calibri.ttf"))
+                {
+                    LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(fontStream);
+                }
+
+
 
                 using (var stream = new MemoryStream(fileData))
                 using (var workbook = new XLWorkbook(stream))
