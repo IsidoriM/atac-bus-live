@@ -14,7 +14,7 @@ var attrs_d3_diag = {
     BORDER_COLOR: '#BDCEE2',
     BTN_POSITION_COLOR: '#FFB722',
     BTN_INFO_COLOR: '#7AAEEA',
-    MARGIN: { top: 20, right: 20, bottom: 20, left: 50 },
+    MARGIN: { top: 50, right: 20, bottom: 20, left: 50 },
     WIDTH: window.innerWidth - 150,
     HEIGHT: window.innerHeight - 70,
     LOC_NODE_GROUP_SIZE: 100,
@@ -65,6 +65,27 @@ function getAllSites(f) {
 var d3tree = {
     generateTechDiagram: function () {
         // ************** Generate the tree diagram	 *****************
+
+        // Aumenta l'altezza in base alla lunghezza della lista dei Siti presenti
+        var num = allSites ? allSites.length : 5;
+        attrs_d3_diag.HEIGHT = attrs_d3_diag.HEIGHT + (num * 35);
+
+        var TenantSelected = $.cookie("d3-TenantSelected");
+        var name_Page = _vars.Tenants.filter(x => x.TenantID == TenantSelected)[0].TenantName
+
+
+        // Titolo Pagina
+        d3.select("#tech-tree").append("text")
+            .attr("x", attrs_d3_diag.WIDTH / 2)  // Posiziona al centro orizzontalmente
+            .attr("y", 20)  // Posiziona in alto verticalmente
+            .attr("text-anchor", "middle")  // Allinea il testo al centro
+            .text(name_Page)
+            .style("font-size", "35px")  // Dimensione del font
+            .style("left", "50%") 
+            .style("position", "sticky") 
+            .style("color", "white");  // Colore del testo
+
+
         attrs_d3_diag.TREE = d3.layout.tree()
             .size([attrs_d3_diag.HEIGHT - (attrs_d3_diag.MARGIN.top + attrs_d3_diag.MARGIN.bottom),
             attrs_d3_diag.WIDTH - (attrs_d3_diag.MARGIN.left + attrs_d3_diag.MARGIN.right)]);
@@ -282,7 +303,7 @@ var d3tree = {
         var nodeUpdate = node.transition()
             .duration(attrs_d3_diag.duration)
             .attr("transform", function (d) { return "translate(" + d.y + "," + d.x + ")"; });
-
+     
         nodeUpdate.select("text")
             .style("fill-opacity", 1);
 
@@ -582,7 +603,6 @@ var buildJsonTree = function (parent, items, locationId) {
     var listSize = Object.keys(items).length;
 
     $.each(items, function (index) {
-
         if (this.label) {
             if (this.item.AreaID || !this.item.DeviceShowTree) return true;
 
