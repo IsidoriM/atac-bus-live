@@ -92,7 +92,8 @@ namespace Landscape.AccessControl.Controllers
 
             try
             {
-                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Arial");
+                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
+                
 
                 using (var stream = new MemoryStream(fileData))
                 using (var workbook = new XLWorkbook(stream))
