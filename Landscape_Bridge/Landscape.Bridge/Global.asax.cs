@@ -58,6 +58,8 @@ namespace Landscape.Server
             Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
             Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
 
+            Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
+
             Log.Init(ONE_Config.ConnectionString);
 
             if (Global.EnableScheduler)

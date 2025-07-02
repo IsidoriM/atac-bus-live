@@ -207,7 +207,10 @@ namespace Landscape.Server.Controllers
                     }
                     else
                     {
-                        user = await UserManager.FindAsync(model.UserName, model.Password);
+                        //user = await UserManager.FindAsync(model.UserName, model.Password);
+                        log.Message = "Login LDAP Non Autorizzato.";
+                        Logging.WriteLog(log, logCom, 4, null);
+                        return Unauthorized();
                     }
                 }
                 else

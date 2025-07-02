@@ -60,7 +60,7 @@ namespace Landscape.LDAP.Auth
                     }
                 }
             }
-            catch (LdapException)
+            catch (LdapException e)
             {
             }
 
