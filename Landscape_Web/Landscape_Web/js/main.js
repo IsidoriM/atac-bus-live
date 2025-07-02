@@ -810,7 +810,7 @@ document.addEventListener("visibilitychange", function () {
 });
 
 function updateChecboxSelectAll(idObj) {
-    const checkboxes = document.querySelectorAll(`${idObj} input[type="checkbox"]`);
+    const checkboxes = document.querySelectorAll(`#${idObj} input[type="checkbox"]`);
     const isChecked = Array.from(checkboxes).some(c => c.checked);
     checkboxes.forEach(c => {
         c.checked = !isChecked;
