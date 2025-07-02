@@ -57,7 +57,15 @@ function itemUpd(result) {
 
     if (ret > 0) {
         $.alert(msgDataUpdated, { type: 'success' });
-        //setNewItemMode();
+        setNewItemMode();
+    }
+    else if (ret == -4) {
+        $.alert("§§MSG/ROLE_EXISTING");
+    } else if (ret == -5) {
+        $.alert("§§MSG/ROLE_BLOCKED");
+    }
+    else if (ret == -6) {
+        $.alert("§§MSG/ROLE_CONNECTED");
     }
     else
         $.alert(msgDataUpdateError);
@@ -78,13 +86,25 @@ function selectedID() {
 }
 
 function setDefaultFocus() {
-   // setTimeout(function () { $("#txtRoleName")[0].focus() }, 100);
+    setTimeout(function () { $("#txtRoleName")[0].focus() }, 100);
 }
 
 
 function btnOnNew() {
     setNewItemMode();
 }
+
+function btnOnDelete() {
+    bootbox.confirm(msgItemDeleteConfirm, function (result) {
+        if (result) {
+            if (pagingPageNumber!=1)
+                pagingPageNumber = 1;
+            _api("GetInt", "Role", "RoleDel", selectedID(), itemUpd);
+
+        }
+    });
+}
+
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
@@ -110,7 +130,16 @@ function onSelectionChanged() {
 }
 
 function updateItem() {
-    _api("GetIntObj", "Role", "RoleGrantUpd", {
+
+    if (selectedID() != null)
+        if (selectedID() >=1 && selectedID() <= 7) {
+            msg = "§§MSG/ROLE_BLOCKED"
+            bootbox.alert(msg, function (result) { });
+            setNewItemMode();
+            return;
+        }
+
+    _api("GetIntObj", "Role", "RoleUpd", {
         RoleID: selectedID(),
         RoleName: $("#txtRoleName")[0].value,
         AuthTagIDs: getSelectedIndexes(),
@@ -126,10 +155,7 @@ function btnOnConfirm() {
         msg = "§§MSG/SELECT_ROLE";
         item = $("#txtRoleName")[0];
     }
-    else if ($("#checkboxRoleTags")[0].value == "") {
-        msg = "§§MSG/SELECT_TAGS";
-        item = $("#checkboxRoleTags")[0];
-    }
+     
      
     if (msg != "")
         bootbox.alert(msg, function (result) { setTimeout(function () { item.focus() }, 100); });
@@ -188,16 +214,17 @@ function getItem(result) {
     if (typeof result == "undefined")
         updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
     else {
-        if (pagingPageNumber > 1)
+        if (pagingPageNumber > result[0].TotalPages)
             pagingPageNumber--;
 
         updatePaging(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
     }
+    setNewItemMode();
+
 }
 
 function getNextPage() {
     pagingPageNumber++;
-
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
 
     // _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
@@ -233,7 +260,7 @@ $(document).ready(function () {
 
         pagingPageSize = pageSize;
         getNextPage();
-        setDefaultFocus();
+        //setDefaultFocus();
     });
 });
 
@@ -255,38 +282,7 @@ function newGet(e) {
 
 }
 
-function popolateTags2() {
 
-    var $select = $('#checkboxRoleTags');
-    $select.className = 'permission-message';
-    if (allTags.length == 0) {
-        $select.append('<option value="">§§MSG/NOT_TAGS</option>');
-        $select.after('<div class="permission-message">§§MSG/NOT_TAGS</div>');
-    } else {
-        $.each(allTags, function (index, tag) {
-            $select.append('<option value="' + tag.AuthTagID + '" selected="selected">' + tag.AuthTagName + '</option>');
-        });
-    }
-    $select.chosen({
-        width: "100%",
-        inherit_select_classes: true
-    }).change(function (e) {
-        searchTagsPermission = $(this).val();
-    });
-
-    $('#checkboxRoleTags_chosen').on('click', '.group-result', function () {
-
-        var unselected = $(this).nextUntil('.group-result').not('.result-selected');
-        if (unselected.length) {
-            unselected.trigger('mouseup');
-        } else {
-            $(this).nextUntil('.group-result').each(function () {
-                $('.search-choice-close[data-option-array-index="' + $(this).data('option-array-index') + '"]').trigger('click');
-            });
-        }
-    });
-
-}
 var tagIndexMap = {}; 
 
 function popolateTags() {
@@ -300,15 +296,19 @@ function popolateTags() {
     else {
         var ar = allTags;
          tagIndexMap = {}; 
+        debugger;
 
         $.each(ar, function (index, value) {
             var locaName = value.AuthTagName;
             var selected = "";
-            if(self)
-            if (self.selected && self.selected()?.Tags.hasOwnProperty(value.AuthTagID)) {
-                selected = 'selected'
+            if (self && self.selected)
+                if (self.selected()) {
+                    const selectedIds = self.selected().AuthTagID.split(',').map(id => parseInt(id.trim()));
+                    if (selectedIds.includes(value.AuthTagID)) {
+                        selected = 'selected';
+                    }
                 }
-
+ 
             var optGr = '<option value="' + value.AuthTagID + '" ' + selected + '>' + locaName + '</option>';
             
             //$("#checkboxRoleTags").append('<optGroup label="' + locaName + '">' + optGr + '</optGroup>');  // con gruppi
@@ -362,8 +362,14 @@ function popolateTags() {
 }
 
 function setTagsFE(tags) {
-    var text = Object.values(tags);
-    return text.join(", ");
+    const ids = tags.split(',').map(id => parseInt(id.trim()));
+
+    const names = ids.map(id => {
+        const tag = allTags.find(tag => tag.AuthTagID === id);
+        return tag ? tag.AuthTagName : null;
+    }).filter(name => name !== null); 
+
+    return names.join(', ');
 }
 
 

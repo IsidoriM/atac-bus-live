@@ -135,11 +135,6 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public int RoleUpd(Role Item)
-        {
-            return ItemDAL.RoleUpd(Item);
-        }
-
         public int RoleDel(int RoleID)
         {
             return ItemDAL.RoleDel(RoleID);
@@ -171,11 +166,10 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
-        public List<AuthRoleTags> RoleGrantGet(int pageNumber, int pageSize)
+        public List<AuthGrantRole> RoleGrantGet(int pageNumber, int pageSize)
         {
             AuthGrantRole _Item = default(AuthGrantRole);
             List<AuthGrantRole> Lista = new List<AuthGrantRole>();
-            List<AuthRoleTags> ListaRoleTags = new List<AuthRoleTags>();
             SqlDataReader oReader;
 
             try
@@ -189,34 +183,18 @@ namespace Landscape.DB.BLL
                 }
 
                 oReader.Close();
-
-                if (Lista.Count > 0)
-                {
-                    var groupedRoles = Lista.GroupBy(r => r.RoleID).Select(g => new AuthRoleTags
-                    {
-                        RoleID = g.Key,
-                        RoleName = g.First().RoleName,
-                        Tags = g.GroupBy(x => x.AuthTagID.GetValueOrDefault())
-                                .ToDictionary(x => x.Key, x => x.First().AuthTagName),
-                        TotalCount = Lista.GroupBy(r => r.RoleID).Count(),
-                        TotalPages = (int)Math.Ceiling((double)Lista.GroupBy(r => r.RoleID).Count() / pageSize)
-                    }).ToList();
-                    ListaRoleTags.AddRange(groupedRoles);
-                }
             }
             catch (Exception ex)
             {
                 throw ex;
             }
-            if (ListaRoleTags.Count >= pageSize)
-                return ListaRoleTags.Take(pageSize).ToList();
-            else
-                return ListaRoleTags;
+
+           return Lista;
         }
 
-        public int RoleGrantUpd(AuthGrantRoleUpdt item)
+        public int RoleUpd(AuthGrantRoleUpdt item)
         {
-            return ItemDAL.RoleGrantUpd(item);
+            return ItemDAL.RoleUpd(item);
         }
 
         Role PopulateFromReader(SqlDataReader dr)
@@ -240,16 +218,10 @@ namespace Landscape.DB.BLL
         {
             AuthGrantRole item = new AuthGrantRole();
 
-            item.AuthGrantRoleID = Util.NullNumberToZero(dr["AuthGrantRoleID"]);
             item.RoleID = Util.NullNumberToZero(dr["RoleID"]);
             item.RoleName = Util.NullStringToEmpty(dr["RoleName"]);
             item.RoleOrder = Util.NullNumberToZero(dr["RoleOrder"]);
-            item.AuthTagID = Util.NullNumberToZero(dr["AuthTagID"]);
-            item.AuthTagName = Util.NullStringToEmpty(dr["AuthTagName"]);
-            item.AuthFunctionID = Util.NullNumberToZero(dr["AuthFunctionID"]);
-            item.AuthFunctionName = Util.NullStringToEmpty(dr["AuthFunctionName"]);
-            item.AuthFunctionTypeID = Util.NullNumberToZero(dr["AuthFunctionTypeID"]);
-            item.AuthFunctionTypeName = Util.NullStringToEmpty(dr["AuthFunctionTypeName"]);
+            item.AuthTagID = Util.NullStringToEmpty(dr["AuthTagID"]);
             item.TotalCount = Util.NullNumberToZero(dr["_TotalCount"]);
             item.TotalPages = Util.NullNumberToZero(dr["_TotalPages"]);
 

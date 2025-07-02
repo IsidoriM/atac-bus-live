@@ -114,6 +114,37 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
+        [HttpGet, Route("SiteTypeGet")]
+        public HttpResponseMessage SiteTypeGet()
+        {
+            try
+            {
+                List<SiteType> result;
+                Site_BLL Site_bll = new Site_BLL();
+                result = Site_bll.SiteTypeGet();
+                Site_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Site.SiteTypeGet: " + e.Message, "SiteTypeGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Site.SiteTypeGet: " + e.Message, "SiteTypeGet", "Site", "Landscape.WebSite", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
         [HttpGet, Route("SiteInfoGet/{SiteID}/{UserID}/{TenantID}")]
 		public HttpResponseMessage SiteInfoGet(int SiteID, int UserID, int TenantID)
 		{

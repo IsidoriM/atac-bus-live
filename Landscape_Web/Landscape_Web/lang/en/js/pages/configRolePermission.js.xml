@@ -72,7 +72,19 @@
 					<Name>EMPTY</Name>
 					<Text>No records</Text>
 				</LangLabel>
-			</Labels>
+				<LangLabel>
+				<Name>ROLE_BLOCKED</Name>
+				<Text>This role can't be update</Text>
+			</LangLabel>
+				<LangLabel>
+					<Name>ROLE_EXISTING</Name>
+					<Text>This role already exist</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ROLE_CONNECTED</Name>
+					<Text>Role associated with users, disassociate them before proceeding</Text>
+				</LangLabel>
+		</Labels>
 		</LangGroup>
 	</Groups>
 </LangFile>

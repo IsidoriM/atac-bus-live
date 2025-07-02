@@ -216,7 +216,7 @@
     <link href="css/d3-tree.css" rel="stylesheet" />
     <script src="js/header.js"></script>
     <link rel="stylesheet" href="css/leaflet/leaflet.css?v=<%=Application["Version"].ToString()%>" />
-    <script src="js/leaflet/leaflet.js"></script>
+    <script src="js/leaflet/leaflet-src.js"></script>
     <script src="js/leaflet/Leaflet.Coordinates-0.1.5.min.js"></script>
     <link rel="stylesheet" href="css/leaflet/Leaflet.Coordinates-0.1.5.css?v=<%=Application["Version"].ToString()%>" />
     <% #else %>

@@ -170,6 +170,29 @@ namespace Landscape.DB.DAL
             }
         }
 
+        public SqlDataReader SiteTypeGet()
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "SiteTypeGet";
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+
+
         public int SitePositionUpd(Site Item)
         {
             SqlCommand oComm = null;

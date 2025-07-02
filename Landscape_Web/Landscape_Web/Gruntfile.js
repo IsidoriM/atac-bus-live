@@ -137,7 +137,7 @@
                                         'js/ko_selectize.js',
                                         'js/ko_chosen.js',
                                         'js/jquery.inputmask.bundle.js',
-                                        'js/leaflet/leaflet.js',
+                                        'js/leaflet/leaflet-src.js',
                                         'js/leaflet/Leaflet.Coordinates-0.1.5.min.js']
                                         //'js/tree.js',//////
                                         //'js/navMenu.js',//////

@@ -33,21 +33,12 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin")]
-        [HttpPost, Route("RoleGrantUpd")]
-        public HttpResponseMessage RoleGrantUpdAsync([FromBody] AuthGrantRoleUpdt item)
-        {
-            StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
-            string command = core.getUrl($"Role/RoleGrantUpd");
-            return bridge.CallPost(command, parameter);
-        }
-
         [Authorize(Roles = "Admin")]
         [HttpPost, Route("RoleUpd")]
-        public HttpResponseMessage RoleUpdAsync(Role Item)
+        public HttpResponseMessage RoleUpd([FromBody] AuthGrantRoleUpdt item)
         {
-            StringContent parameter = core.Content<Role>(Item);
-            string command = core.getUrl("Role/RoleUpd");
+            StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
+            string command = core.getUrl($"Role/RoleUpd");
             return bridge.CallPost(command, parameter);
         }
 

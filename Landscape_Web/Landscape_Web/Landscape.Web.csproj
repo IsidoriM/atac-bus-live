@@ -350,6 +350,7 @@
     <Content Include="dist\pages\configPage.min.js" />
     <Content Include="dist\pages\configPatrol.min.js" />
     <Content Include="dist\pages\configProcedure.min.js" />
+    <Content Include="dist\pages\configRolePermission.min.js" />
     <Content Include="dist\pages\configRule.min.js" />
     <Content Include="dist\pages\configSite.min.js" />
     <Content Include="dist\pages\configTenant.min.js" />

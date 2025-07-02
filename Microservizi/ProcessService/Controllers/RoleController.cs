@@ -84,7 +84,7 @@ namespace Landscape.ProcessService.Controllers
         {
             try
             {
-                List<AuthRoleTags> result;
+                List<AuthGrantRole> result;
                 Role_BLL role_bll = new Role_BLL();
                 result = role_bll.RoleGrantGet(pageNumber, pageSize);
                 role_bll.CloseConnection();
@@ -111,40 +111,8 @@ namespace Landscape.ProcessService.Controllers
 
         }
 
-        [HttpPost, Route("RoleGrantUpd")]
-        public HttpResponseMessage RoleGrantUpd([FromBody] AuthGrantRoleUpdt Item)
-        {
-            try
-            {
-                Int32 result;
-                Role_BLL role_bll = new Role_BLL();
-                result = role_bll.RoleGrantUpd(Item);
-                role_bll.CloseConnection();
-                return Request.CreateResponse(HttpStatusCode.OK, result);
-            }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Role.RoleUpd: " + e.Message, "RoleUpd", "Role", "Landscape.ProcessService", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-            catch (Exception e)
-            {
-                Log.WriteError("ERROR Role.RoleUpd: " + e.Message, "RoleUpd", "Role", "Landscape.ProcessService", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-
-        }
-
         [HttpPost, Route("RoleUpd")]
-        public HttpResponseMessage RoleUpd(Role Item)
+        public HttpResponseMessage RoleUpd([FromBody] AuthGrantRoleUpdt Item)
         {
             try
             {

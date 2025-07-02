@@ -73,6 +73,18 @@
 					<Name>EMPTY</Name>
 					<Text>Nessun elemento presente</Text>
 				</LangLabel>
+				<LangLabel>
+					<Name>ROLE_BLOCKED</Name>
+					<Text>Questo ruolo non puo essere aggiornato</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ROLE_EXISTING</Name>
+					<Text>Nome ruolo già assegnato</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ROLE_CONNECTED</Name>
+					<Text>Ruolo associato a degli utenti, disassociarli prima di proseguire</Text>
+				</LangLabel>
 			</Labels>
 		</LangGroup>
 	</Groups>
