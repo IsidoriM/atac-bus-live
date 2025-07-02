@@ -92,29 +92,29 @@ namespace Landscape.AccessControl.Controllers
 
             try
             {
-                //LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
+                LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
 
                 //using (var fontStream = System.IO.File.OpenRead("/fonts/Calibri.ttf"))
                 //{
                 //    LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(fontStream);
                 //}
 
-                string basePath = AppDomain.CurrentDomain.BaseDirectory;
-                string fontsPath = Path.Combine(basePath, "fonts");
+                //string basePath = AppDomain.CurrentDomain.BaseDirectory;
+                //string fontsPath = Path.Combine(basePath, "fonts");
 
-                var fontStreams = new List<Stream>
-                {
-                    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri.ttf")),
-                    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold.ttf")),
-                    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-italic.ttf")),
-                    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold-italic.ttf")),
-                    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-regular.ttf"))
-                };
+                //var fontStreams = new List<Stream>
+                //{
+                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri.ttf")),
+                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold.ttf")),
+                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-italic.ttf")),
+                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold-italic.ttf")),
+                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-regular.ttf"))
+                //};
 
-                LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(
-                    fontStreams[0],
-                    fontStreams.Skip(1).ToArray()
-                );
+                //LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(
+                //    fontStreams[0],
+                //    fontStreams.Skip(1).ToArray()
+                //);
 
 
 

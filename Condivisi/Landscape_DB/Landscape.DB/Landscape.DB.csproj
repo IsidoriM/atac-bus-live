@@ -360,6 +360,7 @@
     <Compile Include="DML\SiteFilter\SiteFilterResultDTO_DML.cs" />
     <Compile Include="DML\SiteFilter\SiteFilter_DML.cs" />
     <Compile Include="DML\SiteSubtype_DML.cs" />
+    <Compile Include="DML\SiteType_DML.cs" />
     <Compile Include="DML\StatusClassHistoryParam_DML.cs" />
     <Compile Include="DML\StatusClassHistory_DML.cs" />
     <Compile Include="DML\StatusMaintenance_DML.cs" />

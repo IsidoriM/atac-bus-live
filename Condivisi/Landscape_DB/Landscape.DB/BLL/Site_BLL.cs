@@ -7,6 +7,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.DB.Utility;
 using Landscape.DB.DML.SiteFilter;
+using System.Runtime.Remoting.Messaging;
 
 namespace Landscape.DB.BLL
 {
@@ -72,6 +73,36 @@ namespace Landscape.DB.BLL
                 throw ex;
             }
             return Lista;
+        }
+
+        public List<SiteType> SiteTypeGet()
+        {
+            SiteType item = null;
+            List<SiteType> lista = new List<SiteType>();
+            SqlDataReader oReader;
+
+            try
+            {
+                oReader = ItemDAL.SiteTypeGet();
+
+                while (oReader.Read())
+                {
+                    item = new SiteType();
+
+                    item.SiteTypeID = oReader["SiteTypeID"] != DBNull.Value ? Convert.ToInt32(oReader["SiteTypeID"]) : 0;
+                    item.SiteTypeName = oReader["SiteTypeName"] != DBNull.Value ? oReader["SiteTypeName"].ToString() : string.Empty;
+
+                    lista.Add(item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return lista;
         }
 
         public List<Site> SiteUserGet(int UserID)

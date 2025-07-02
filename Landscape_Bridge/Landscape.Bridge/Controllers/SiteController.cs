@@ -54,6 +54,14 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [HttpGet, Route("SiteTypeGet")]
+        public HttpResponseMessage SiteTypeGet()
+        {
+            string command = core.getUrl($"Site/SiteTypeGet");
+            return bridge.CallGet(command);
+        }
+
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("RegionGet")]
         public HttpResponseMessage RegionGet()
         {
