@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using System.Collections.Generic;
 using System.Configuration;
 using System.DirectoryServices.Protocols;
@@ -55,14 +56,12 @@ namespace Landscape.LDAP.Auth
                             UserName = username,
                             EmailAddress = entry.Attributes["mail"]?[0]?.ToString()
                         };
-                        // Se vuoi aggiungere altre proprietà custom, puoi farlo qui
                         return user;
                     }
                 }
             }
             catch (LdapException)
             {
-                // ...gestione errori...
             }
 
             return null;
@@ -84,7 +83,6 @@ namespace Landscape.LDAP.Auth
                         connection.SessionOptions.SecureSocketLayer = true;
                     }
 
-                    // Cerca l'utente tramite email per ottenere lo username
                     var searchFilter = $"(mail={email})";
                     var request = new SearchRequest(_baseDn, searchFilter, SearchScope.Subtree, "sAMAccountName");
                     var response = (SearchResponse)connection.SendRequest(request);
@@ -102,7 +100,6 @@ namespace Landscape.LDAP.Auth
             }
             catch (LdapException)
             {
-                // ...gestione errori...
             }
 
             return user;
