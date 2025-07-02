@@ -95,6 +95,7 @@ namespace Landscape.Client
         public bool MaskPrivacy { get; set; }
         public bool PwdChangeRequired { get; set; }
         public int TenantID { get; set; }
+        public string PrivateIP { get; set; }
         public bool VrReception { get; set; }
         public List<Tenant> Tenants { get; set; }
     }

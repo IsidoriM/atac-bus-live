@@ -78,6 +78,10 @@
 			  <Text>Apply</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>bootboxSelectAll</Name>
+			  <Text>Select all</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>SELECT_TENANT</Name>
 			  <Text>Selected Area</Text>
 		  </LangLabel>

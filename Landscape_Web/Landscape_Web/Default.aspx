@@ -27,7 +27,7 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
-    <div id="divMap" class="map" style="height:100%;width:100%; position:relative">
+    <div id="divMap" class="map" style="height:100%;width:100%; position:absolute;">
         <div id="popup" style="background-color:white;margin-top:0px;"></div>
         <div id="mouse-position" style="background-color:white; right:0; position:absolute; z-index:9999; opacity:0.7"></div>
     </div> 

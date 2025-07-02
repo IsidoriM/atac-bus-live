@@ -15,6 +15,7 @@ using Landscape.DB.DML;
 
 using System.IO;
 using System.Data.SqlTypes;
+using Org.BouncyCastle.Asn1.Ocsp;
 
 namespace Landscape.Web
 {
@@ -25,7 +26,9 @@ namespace Landscape.Web
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            String logout = Request.QueryString["logout"];
+          
+
+           String logout = Request.QueryString["logout"];
             Dictionary<String, LangFile> langFiles = (Dictionary<String, LangFile>)Application["LangFiles"];
             lbl = langFiles[Page.AppRelativeVirtualPath.Replace("~/", "")];
 
@@ -157,12 +160,15 @@ namespace Landscape.Web
                                             password.Text.Trim(),
                                             Session);
 
+
+
                 if (ClientID!="")
                 {
                     if (RefUrl!= null && RefUrl.Contains("ViewLocation.aspx"))
                         SiteID =    Glb.Api(ClientID).GetList("Location", "LocationGet", RefID + "/0/0/0/0/0/NULL").
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
+                    var ipAddress = Request.UserHostAddress;
                     Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result;
 
                     SessionVariables Vars =
@@ -179,7 +185,9 @@ namespace Landscape.Web
                                                 UserInfo.PwdChangeRequired,
                                                 -1,
                                                 UserInfo.Tenants,
-                                                UserInfo.VrReception);
+                                                UserInfo.VrReception,
+                                                ipAddress);
+                      
 
                     Session["VARS"] = Vars;
                     Session["LogonStartTime"] = DateTime.Now;
