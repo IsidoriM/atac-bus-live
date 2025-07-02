@@ -1,8 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using System.Collections.Generic;
 using System.Configuration;
 using System.DirectoryServices.Protocols;
 using System.Net;
-using Microsoft.AspNet.Identity.EntityFramework;
 
 namespace Landscape.LDAP.Auth
 {
@@ -24,9 +24,9 @@ namespace Landscape.LDAP.Auth
         private readonly string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
         private readonly string _domain = ConfigurationManager.AppSettings["LdapDomain"];
 
-        public IdentityUser AuthenticateByUsername(string username, string password)
+        public LdapUserInfo AuthenticateByUsername(string username, string password)
         {
-            IdentityUser user = null;
+            LdapUserInfo user = null;
             string userDn = $"{_domain}\\{username}";
 
             try
@@ -51,27 +51,25 @@ namespace Landscape.LDAP.Auth
                     if (response != null && response.Entries.Count >= 1)
                     {
                         var entry = response.Entries[0];
-                        user = new IdentityUser
+                        user = new LdapUserInfo
                         {
                             UserName = username,
-                            Email = entry.Attributes["mail"]?[0]?.ToString()
+                            EmailAddress = entry.Attributes["mail"]?[0]?.ToString()
                         };
-                        // Se vuoi aggiungere altre proprietà custom, puoi farlo qui
                         return user;
                     }
                 }
             }
             catch (LdapException)
             {
-                // ...gestione errori...
             }
 
             return null;
         }
 
-        public IdentityUser AuthenticateByEmail(string email, string password)
+        public LdapUserInfo AuthenticateByEmail(string email, string password)
         {
-            IdentityUser user = null;
+            LdapUserInfo user = null;
             try
             {
                 var identifier = new LdapDirectoryIdentifier(_server, _port);
@@ -85,7 +83,6 @@ namespace Landscape.LDAP.Auth
                         connection.SessionOptions.SecureSocketLayer = true;
                     }
 
-                    // Cerca l'utente tramite email per ottenere lo username
                     var searchFilter = $"(mail={email})";
                     var request = new SearchRequest(_baseDn, searchFilter, SearchScope.Subtree, "sAMAccountName");
                     var response = (SearchResponse)connection.SendRequest(request);
@@ -103,7 +100,6 @@ namespace Landscape.LDAP.Auth
             }
             catch (LdapException)
             {
-                // ...gestione errori...
             }
 
             return user;
