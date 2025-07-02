@@ -810,7 +810,7 @@ function onSearchBadgeSN(th, name_column) {
 // filter Tipo => select
 function onSearchBadgeType(th, name_column) {
     bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase() + 'DA SISTEMARE TYPE - DA AGGIUNGERE alla query d ingresso ',
+        title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
         <div class="div-body-dialog-bootbox">
             <select id="searchTextBadgeType_Select" class="form-control">
@@ -862,6 +862,7 @@ function onSearchBadgeType(th, name_column) {
 
 // filter Unità terr / Tenant  => checkBox
 function onSearchBadgeTenant(th, name_column) {
+   
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
@@ -902,7 +903,7 @@ function onSearchBadgeTenant(th, name_column) {
                 className: "btn-primary",
                 callback: function () {
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerS input:checked'))
-                        .map(input => Number(input.value));
+                        .map(input => Number(input.value)); n
 
                     stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
                     searchTextBadgeTenant = selectedValues;
@@ -910,37 +911,31 @@ function onSearchBadgeTenant(th, name_column) {
                     getNextPage();
                 }
             },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerS");
+                    return false;
+                }
+            },
+         
+
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerS");
+ 
+        $('#checkboxContainerS').click(function (e) {
+            updateButtonSelectAll("checkboxContainerS");
+        });
 
-        let selectedRegion = searchTextBadgeRegion; 
-        let selectedProvince = searchTextBadgeProvince;
-        let selectedSite = searchTextBadgeSite;
-        let selectedLocation = searchTextBadgeLocation;
-
-
-        // Percorriamo tutti i checkbox dei tenant.
-        if (selectedRegion != null || selectedProvince != null || selectedSite != null || selectedLocation != null)
-            $("#checkboxContainerS input[type='checkbox']").each(function () {
-                let tenantId = parseInt($(this).val());
-
-                // Verifica la validità in base ai filtri "region" e "province"
-                let validForRegion = isTenantValid(tenantId, selectedRegion, 'region');
-                let validForProvince = isTenantValid(tenantId, selectedProvince, 'province');
-                let validForSite = isTenantValid(tenantId, selectedSite, 'site');
-                let validForLocation = isTenantValid(tenantId, selectedLocation, 'location');
-
-                // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
-                let isValid = validForRegion && validForProvince && validForSite && validForLocation;
-
-                $(this).prop("disabled", !isValid);
-                if (!isValid) {
-                    $(this).siblings("label").css({ "color": "#aaa", "opacity": "0.6" });
-                }
-            });
+ 
+       
     });
 }
+
+
+
 function isTenantValid(tenantId, selectedParam, filterType) {
   
     if (!selectedParam) return true;

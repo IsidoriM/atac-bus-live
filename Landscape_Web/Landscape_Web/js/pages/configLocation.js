@@ -746,10 +746,20 @@ function onSearchLocationTenant(th, name_column) {
                     pagingPageNumber = 0;
                     getNextPage();
                 }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerS");
+                    return false;
+                }
             },
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerS");
+        $('#checkboxContainerS').click(function (e) {
+            updateButtonSelectAll("checkboxContainerS");
+        });
 
         let selectedRegion = searchTextLocationRegion;
         let selectedProvince = searchTextLocationProvince;

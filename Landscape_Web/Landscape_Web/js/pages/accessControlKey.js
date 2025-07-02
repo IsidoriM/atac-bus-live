@@ -88,9 +88,9 @@ function setNewItemMode() {
     //$("#ddlAcsBadgeType")[0].selectedIndex = 2;
 
     
-    $("#btnNew")[0].style.visibility = "hidden";
+    //$("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
-    $("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
+    //$("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
     EnableBadgeOption("");
     setDefaultFocus();
 
@@ -102,9 +102,11 @@ function setNewItemMode() {
 
 function onSelectionChanged() {
     if (selectedID() != null) {
-        $("#btnNew")[0].style.visibility = "visible";
+        //$("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
-        $("#btnDelete")[0].className = "formButton orizontal_button";
+        $("#btnConfirm")[0].style.visibility = "visible";
+
+        //$("#btnDelete")[0].className = "formButton orizontal_button";
 
         pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);
 
@@ -661,7 +663,21 @@ function onSearchAcsBadgeTenant(th, name_column) {
                     getNextPage();
                 }
             },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
+                }
+            },
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("checkboxContainerT");
+
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
     });
 }
 
@@ -1209,9 +1225,9 @@ $(document).ready(function () {
     // dopo l'importazione automatica delle chiavi con la PML,
     // questo pulsanti verranno completamente rimossi
     if (!_vars.RoleID == adminRoleID) {
-        $("#btnConfirm").css("display", "none");;
-        $("#btnDelete").css("display", "none");;
-        $("#btnNew").css("display", "none");;
+        $("#btnConfirm").css("display", "none");
+        //$("#btnDelete").css("display", "none");
+        //$("#btnNew").css("display", "none");
     }
 });
 function uploadDealcsv() { };
@@ -1753,4 +1769,8 @@ function mappingAcsKeyForSearch() {
 
 function mapIdObj(obj) {
     return obj != 0 ? obj : null;
+}
+
+function canModifyTenantBadge() {   
+    return (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
 }

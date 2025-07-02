@@ -82,6 +82,10 @@
 			  <Text>Seleziona tutto</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>bootboxDeselectAll</Name>
+			  <Text>Deseleziona tutto</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>SELECT_TENANT</Name>
 			  <Text>Seleziona l'Area</Text>
 		  </LangLabel>
