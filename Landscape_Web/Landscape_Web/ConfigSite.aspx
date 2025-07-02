@@ -235,17 +235,19 @@
 
 
                          <tr>
-                             <td class="formLabel">§§TBL/SITE_TYPE</td>
+                             <td class="formLabel">§§TBL/SITE_TYPE *</td>
                              <td>
-                                 <div style="width: 300px; display: inline-flex; white-space: nowrap;">
-                                     <div class="formLabel" style="float: left" id="lblSiteType" data-bind="text: Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()) ? Subtype().find(s => s.SiteSubtypeID === selectedSubtypeID()).SiteTypeName : ''"></div>
-                                 </div>
+                            <select id="ddlSiteTypeID" class="formInput" 
+                                data-bind="options: Type, optionsText: 'SiteTypeName', optionsValue: 'SiteTypeID', value: selectedTypeID, optionsCaption: selCaption" 
+                                style="width: 100%;"></select>
+
+                                 
                              </td>
                          </tr>
                          <tr>
                              <td class="formLabel">§§TBL/SITE_SUBTYPE *</td>
                              <td>
-                                 <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: Subtype, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption"></select>
+                                 <select id="ddlSiteSubtypeID" class="formInput" data-bind="options: filteredSubType, optionsText: 'SiteSubtypeName', optionsValue: 'SiteSubtypeID', value: selectedSubtypeID, optionsCaption: selCaption" style="width: 100%;"></select>
                              </td>
                          </tr>
 

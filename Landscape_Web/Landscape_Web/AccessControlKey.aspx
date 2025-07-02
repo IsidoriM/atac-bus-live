@@ -204,33 +204,16 @@
                                 <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> -->
                                 <select id="lblTenantName" class="formInput form_acsPerson" 
                                     data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption,
-                                    disable: selected() ? selectedAcsTenantID() != 35:false"></select>
+                                    disable: (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)"></select>
                             </td>
-
-                                <td class="formLabel cell_label">§§TBL/TYPE</td>
-                                <td class="cell">
-                                    <select id="ddlAcsBadgeType" class="formInput form_acsPerson" 
-                                        data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption" disabled="disabled"></select>
-                                </td>
-
+ 
 
                             <td class="formLabel cell_label" name="trAcsBadgeClassification">§§TBL/CLASS</td>
                             <td class="cell">
                                 <select id="ddlAcsBadgeClassification" name="trAcsBadgeClassification" style="width: 100%" class="formInput form_acsPerson" disabled="disabled"
                                     data-bind="options: allAcsBadgeClassification, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', value: selectedAcsBadgeClassificationID, optionsCaption: selCaption"></select>
                             </td>
-
-
-                              
-
-
-
-                        </tr>
-
-                        <tr>
-
-                             
-                                
+                                  
                             <td id="labelCode" class="formLabel cell_label" data-bind="style: { visibility: selectedAcsBadgeTypeID() == plateBadgeTypeID ? 'hidden' : 'visible'}">§§TBL/CODE</td>
                             <td class="formLabel cell" style="white-space: nowrap">
                                 <input id="txtAcsBadgeCode" class="formInput" style="width: 100%" type="text" 
@@ -238,9 +221,17 @@
                                     css: { formInputDisabled: selected() && selectedAcsTenantID() != 35, formInput: !selected() || selectedAcsTenantID() == 35 },
                                     disable: selected() ? selectedAcsTenantID() != 35:false" />
                             </td>
+ 
+                        </tr>
 
+                        <tr>
 
-
+                              <td class="formLabel cell_label" style="display:none;">§§TBL/TYPE</td>
+                             <td class="cell"  style="display:none;">
+                                 <select id="ddlAcsBadgeType" class="formInput form_acsPerson" 
+                                     data-bind="options: AcsBadgeType, optionsText: 'AcsBadgeTypeName', optionsValue: 'AcsBadgeTypeID', value: selectedAcsBadgeTypeID, optionsCaption: selCaption" disabled="disabled"></select>
+                             </td>
+ 
                             <td class="formLabel cell_label">§§TBL/SN</td>
                             <td class="cell">
                                 <input id="txtAcsBadgeSN" class="formInput form_acsPerson"
@@ -267,16 +258,20 @@
                   
 
             </table>
-                <p style="color:white">§§TBL/OBLIG</p>
+                <p style="margin: 0 15px 10px;color:white">§§TBL/OBLIG</p>
                     <%--<input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />--%>
             </td>
         </tr>
          <tr>
-                       <td class="orizontal_tdButton" style="margin:-30px;">
-                            <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
-                            <input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-                            <input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>
-                        </td>
+                       <td class="orizontal_tdButton" style="margin:-30px;"  >
+                            <input type="button" class="formButton orizontal_button" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" style="visibility: hidden"/>
+                          
+                           <!-- 
+<input type="button" class="formButtonDisabled orizontal_button" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
+<input type="button" class="formButton orizontal_button orizontal_button" id="btnNew" value="§§BTN/NEW" style=" visibility: hidden; " onclick="btnOnNew();"/>
+                     
+                               -->
+                           </td>
                     </tr>
            
     </table>

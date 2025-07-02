@@ -458,7 +458,7 @@
 
                 </div>
 
-                <div class="button-container">
+                <div class="button-container" disabled="!_vars.RoleID == adminRoleID && _vars.RoleID != operatorRoleID">
                     <a href="LogOperator.aspx" class="button-link">§§PAGE_LABELS/LOGIN_LINK
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
