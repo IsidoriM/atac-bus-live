@@ -659,10 +659,6 @@
       <Project>{ac4a4c42-4386-45e7-b7f8-e8d3ab0f9be2}</Project>
       <Name>CallBridge</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Landscape.LDAP.Auth\Landscape.LDAP.Auth.csproj">
-      <Project>{f681e39c-3263-4095-bf80-bdb8142b9dcf}</Project>
-      <Name>Landscape.LDAP.Auth</Name>
-    </ProjectReference>
     <ProjectReference Include="..\WriteLog\WriteLog.csproj">
       <Project>{716056a8-da35-43d9-942b-8aa1bccc8f9f}</Project>
       <Name>WriteLog</Name>

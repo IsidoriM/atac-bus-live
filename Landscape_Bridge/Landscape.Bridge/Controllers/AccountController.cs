@@ -1,6 +1,6 @@
 ﻿using CallingClasses;
-using DocumentFormat.OpenXml.EMMA;
 using Landscape.ActiveDirectory.Lib.Services;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -25,7 +25,6 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WriteLog.Core;
-using WriteLog.Models;
 using static Landscape.Server.Const;
 
 namespace Landscape.Server.Controllers
@@ -168,163 +167,107 @@ namespace Landscape.Server.Controllers
                         impersonale: false
                         );
                     var userService = new UserService(configService);
+
+                    // validate AD credential for the user
                     if (userService.ValidateCredentials(model.UserName, model.Password))
                     {
-                        GroupService gs = new GroupService(configService);
-                        var userGoups = gs.GetUserGroups(model.UserName);
-                        if (userGoups.FirstOrDefault(x => x.ToLower() == "super admins") != null)
+                        // cehck if user exists in the database
+                        user = await UserManager.FindByNameAsync(model.UserName);
+
+                        // if user does not exist, create it
+                        if (user == null)
                         {
-                            user = await UserManager.FindByNameAsync(model.UserName);
-                            if (user == null)
+                            // get user's group from AD
+                            GroupService gs = new GroupService(configService);
+                            var userGoups = gs.GetUserGroups(model.UserName);
+
+                            if (userGoups == null)
                             {
-                                var uN = userService.GetUserADProp(model.UserName);
-                                IdentityUser NewUser;
-                                IdentityResult CreateResult;
-                                IdentityResult AddRoleResult;
-                                bool PwdChangeRequiredEnabled = false;
-                                Role_BLL role_bll = new Role_BLL();
-                                var role = role_bll.RoleGet((int)UserRoles.Admin)[0];
-                                RegisterBindingModel reg = new RegisterBindingModel()
-                                {
-                                    UserName = model.UserName,
-                                    RoleID = role.RoleID.Value,
-                                    RoleName = "Admin",
-                                    //RoleName = role.RoleName,
-                                    GivenName = uN.GivenName,
-                                    Surname = uN.Surname,
-                                    UserEmail = uN.EmailAddress
-                                };
-                                NewUser = new IdentityUser { UserName = reg.UserName };
-                                CreateResult = await UserManager.CreateAsync(NewUser);
-                                AddRoleResult = UserManager.AddToRole(NewUser.Id, reg.RoleName);
-                                User userAD = new User();
-                                userAD.UserName = reg.UserName;
-                                userAD.UserAspNetID = NewUser.Id;
-                                userAD.UserRoleID = reg.RoleID;
-                                userAD.UserGivenName = reg.GivenName;
-                                userAD.UserSurname = reg.Surname;
-                                userAD.UserEmail = reg.UserEmail;
-                                userAD.UserTenantID = Global.DefaultTenantIdSuperAdminActiveDirectory;
-                                userAD.AuthType = "AD";
-
-                                User_BLL user_bll = new User_BLL();
-                                int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                                user_bll.CloseConnection();
-
-                                if (UserID == 0)
-                                {
-                                    //return Unauthorized();
-                                }
-                                else
-                                {
-                                    user = await UserManager.FindByNameAsync(model.UserName);
-                                }
-
+                                log.Message = "Login Non Autorizzato. Nessun gruppo associato all'utente.";
+                                Logging.WriteLog(log, logCom, 4, null);
+                                return Unauthorized();
                             }
-                        }
-                        else if (userGoups.FirstOrDefault(x => x.ToLower() == "admins") != null)
-                        {
-                            user = await UserManager.FindByNameAsync(model.UserName);
-                            if (user == null)
+
+                            // get all AD roles mapped in database
+                            Role_BLL role_bll = new Role_BLL();
+                            var adRoles = role_bll.GetAdRoles();
+
+                            if (adRoles == null || adRoles.Count == 0)
                             {
-                                var uN = userService.GetUserADProp(model.UserName);
-                                IdentityUser NewUser;
-                                IdentityResult CreateResult;
-                                IdentityResult AddRoleResult;
-                                bool PwdChangeRequiredEnabled = false;
-                                Role_BLL role_bll = new Role_BLL();
-                                var role = role_bll.RoleGet((int)UserRoles.Admin)[0];
-                                RegisterBindingModel reg = new RegisterBindingModel()
-                                {
-                                    UserName = model.UserName,
-                                    RoleID = role.RoleID.Value,
-                                    RoleName = "Operator",
-                                    GivenName = uN.GivenName,
-                                    Surname = uN.Surname,
-                                    UserEmail = uN.EmailAddress
-                                };
-                                NewUser = new IdentityUser { UserName = reg.UserName };
-                                CreateResult = await UserManager.CreateAsync(NewUser);
-                                AddRoleResult = UserManager.AddToRole(NewUser.Id, reg.RoleName);
-                                User userAD = new User();
-                                userAD.UserName = reg.UserName;
-                                userAD.UserAspNetID = NewUser.Id;
-                                userAD.UserRoleID = reg.RoleID;
-                                userAD.UserGivenName = reg.GivenName;
-                                userAD.UserSurname = reg.Surname;
-                                userAD.UserEmail = reg.UserEmail;
-                                userAD.UserTenantID = Convert.ToInt32(server);
-                                userAD.AuthType = "AD";
-
-                                User_BLL user_bll = new User_BLL();
-                                int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                                user_bll.CloseConnection();
-
-                                if (UserID == 0)
-                                {
-                                    //return Unauthorized();
-                                }
-                                else
-                                {
-                                    user = await UserManager.FindByNameAsync(model.UserName);
-                                }
-
+                                log.Message = "Login Non Autorizzato. Nessun ruolo associato all'utente.";
+                                Logging.WriteLog(log, logCom, 4, null);
+                                return Unauthorized();
                             }
-                        }
-                        else if (userGoups.FirstOrDefault(x => x.ToLower() == "users") != null)
-                        {
-                            user = await UserManager.FindByNameAsync(model.UserName);
-                            if (user == null)
+
+                            // check if user belongs to any of the AD roles mapped in database
+                            var adRole = adRoles
+                                        .FirstOrDefault(x => userGoups
+                                                            .Select(y => y.ToUpper())
+                                                            .Contains(x.AdRoleName.ToUpper())
+                                                        );
+
+                            if (adRole == null)
                             {
-                                var uN = userService.GetUserADProp(model.UserName);
-                                IdentityUser NewUser;
-                                IdentityResult CreateResult;
-                                IdentityResult AddRoleResult;
-                                bool PwdChangeRequiredEnabled = false;
-                                Role_BLL role_bll = new Role_BLL();
-                                var role = role_bll.RoleGet((int)UserRoles.AcsOperator)[0];
-                                RegisterBindingModel reg = new RegisterBindingModel()
-                                {
-                                    UserName = model.UserName,
-                                    RoleID = role.RoleID.Value,
-                                    RoleName = "AcsOperator",
-                                    GivenName = uN.GivenName,
-                                    Surname = uN.Surname,
-                                    UserEmail = uN.EmailAddress
-                                };
-                                NewUser = new IdentityUser { UserName = reg.UserName };
-                                CreateResult = await UserManager.CreateAsync(NewUser);
-                                AddRoleResult = UserManager.AddToRole(NewUser.Id, reg.RoleName);
-                                User userAD = new User();
-                                userAD.UserName = reg.UserName;
-                                userAD.UserAspNetID = NewUser.Id;
-                                userAD.UserRoleID = reg.RoleID;
-                                userAD.UserGivenName = reg.GivenName;
-                                userAD.UserSurname = reg.Surname;
-                                userAD.UserEmail = reg.UserEmail;
-                                userAD.UserTenantID = Convert.ToInt32(server);
-                                userAD.AuthType = "AD";
-
-                                User_BLL user_bll = new User_BLL();
-                                int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                                user_bll.CloseConnection();
-
-                                if (UserID == 0)
-                                {
-                                    //return Unauthorized();
-                                }
-                                else
-                                {
-                                    user = await UserManager.FindByNameAsync(model.UserName);
-                                }
-
+                                log.Message = "Login Non Autorizzato. Nessun ruolo associato all'utente.";
+                                Logging.WriteLog(log, logCom, 4, null);
+                                return Unauthorized();
                             }
-                        }
-                        else
-                        {
-                            user = await UserManager.FindAsync(model.UserName, model.Password);
+
+                            var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
+                            if (tenants == null)
+                            {
+                                log.Message = "Login Non Autorizzato. Nessun tenant associato al ruolo.";
+                                Logging.WriteLog(log, logCom, 4, null);
+                                return Unauthorized();
+                            }
+
+                            // create a new user in the database
+                            var uN = userService.GetUserADProp(model.UserName);
+                            IdentityUser NewUser;
+                            IdentityResult CreateResult;
+                            IdentityResult AddRoleResult;
+                            bool PwdChangeRequiredEnabled = false;
+                            RegisterBindingModel reg = new RegisterBindingModel()
+                            {
+                                UserName = model.UserName,
+                                RoleID = adRole.RoleID.Value,
+                                RoleName = adRole.AdRoleName,
+                                GivenName = uN.GivenName,
+                                Surname = uN.Surname,
+                                UserEmail = uN.EmailAddress
+                            };
+                            NewUser = new IdentityUser { UserName = reg.UserName };
+                            CreateResult = await UserManager.CreateAsync(NewUser);
+                            AddRoleResult = UserManager.AddToRole(NewUser.Id, "Admin");
+                            User userAD = new User();
+                            userAD.UserName = reg.UserName;
+                            userAD.UserAspNetID = NewUser.Id;
+                            userAD.UserRoleID = reg.RoleID;
+                            userAD.UserGivenName = reg.GivenName;
+                            userAD.UserSurname = reg.Surname;
+                            userAD.UserEmail = reg.UserEmail;
+                            userAD.UserTenantID = 1;
+                            userAD.AuthType = "AD";
+                            userAD.TenantsUpd = tenants;
+                            userAD.AcsBadgeClassificationUpd = new int[0];
+
+                            User_BLL user_bll = new User_BLL();
+                            int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
+                            user_bll.CloseConnection();
+
+                            if (UserID == 0)
+                            {
+                                //return Unauthorized();
+                            }
+                            else
+                            {
+                                user = await UserManager.FindByNameAsync(model.UserName);
+                            }
 
                         }
+
+                        log.Message = "Login Autorizzato. Gruppi associati all'utente: " + string.Join(", ", user.Roles);
+                        Logging.WriteLog(log, logCom, 4, null);
                     }
                     else
                     {

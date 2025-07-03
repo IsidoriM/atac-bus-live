@@ -218,5 +218,44 @@ namespace Landscape.DB.DAL
                 throw;
             }
         }
+
+        internal SqlDataReader AdRolesGet()
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AdRolesGet";
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        internal SqlDataReader AdRoleTenantsGet(int adRoleId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AdRoleTenantsGet";
+                oComm.Parameters.Add("@AdRoleId", SqlDbType.Int).Value = adRoleId;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }
