@@ -300,6 +300,7 @@
     <Compile Include="DML\AlarmsCommand_DML.cs" />
     <Compile Include="DML\AuthRoleTags_DML.cs" />
     <Compile Include="DML\AuthGrantRole_DML.cs" />
+    <Compile Include="DML\AuthUserFunction_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterRequest_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilterResultDTO_DML.cs" />
     <Compile Include="DML\CategoryFilter\AcsCategoryFilter_DML.cs" />

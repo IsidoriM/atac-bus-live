@@ -148,6 +148,33 @@ namespace Landscape.DB.DAL
             }
         }
 
+        
+        public SqlDataReader AuthUserFunctionsGet(int userId, int authEntityTypeId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "AuthUserFunctionsGet";
+
+                oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
+                oComm.Parameters.Add("@AuthEntityTypeID", SqlDbType.Int).Value = authEntityTypeId;
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        
+
+
         internal int RoleUpd(AuthGrantRoleUpdt item)
         {
             SqlCommand oComm = null;

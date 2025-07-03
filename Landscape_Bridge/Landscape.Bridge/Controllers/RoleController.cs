@@ -33,6 +33,14 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
+        [HttpGet, Route("AuthUserFunctionsGet/{AuthEntityTypeID}")]
+        public HttpResponseMessage AuthUserFunctionsGet(int AuthEntityTypeID)
+        {
+            int UserID = Global.GetCurrentUserID(this);
+            string command = core.getUrl($"Role/AuthUserFunctionsGet/{UserID.ToString()}/{AuthEntityTypeID.ToString()}");
+            return bridge.CallGet(command);
+        }
+
         [Authorize(Roles = "Admin")]
         [HttpPost, Route("RoleUpd")]
         public HttpResponseMessage RoleUpd([FromBody] AuthGrantRoleUpdt item)

@@ -9,6 +9,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using Landscape.LogController;
+using CallingClasses;
 
 namespace Landscape.ProcessService.Controllers
 {
@@ -109,6 +110,45 @@ namespace Landscape.ProcessService.Controllers
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
             }
 
+        }
+
+        [HttpGet, Route("AuthUserFunctionsGet/{UserID}/{AuthEntityTypeID}")]
+        public HttpResponseMessage AuthUserFunctionsGet(int UserID, int AuthEntityTypeID)
+        {
+            Role_BLL role_bll = new Role_BLL();
+            try
+            {
+                List<AuthUserFunction> result;
+                
+                result = role_bll.AuthUserFunctionsGet(UserID, AuthEntityTypeID);
+                role_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException e)
+            {
+                Log.WriteError("ERROR SQL Role.AuthUserFunctionsGet: " + e.Message,
+                    "AuthUserFunctionsGet", "Role", "Landscape.ProcessService", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception e)
+            {
+                Log.WriteError("ERROR Role.AuthUserFunctionsGet: " + e.Message,
+                    "AuthUserFunctionsGet", "Role", "Landscape.ProcessService", e);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            finally
+            {
+                if (role_bll != null)
+                    role_bll.CloseConnection();
+            }
         }
 
         [HttpPost, Route("RoleUpd")]
