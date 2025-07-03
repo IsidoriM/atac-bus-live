@@ -19,6 +19,8 @@ var bootBox_Remove_One = "§§TEXT/bootboxRemoveOne";
 var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";
 var bootBox_Apply_One = "§§TEXT/bootboxApplyOne";
 var bootBox_Select_All = "§§TEXT/bootboxSelectAll";
+var bootBox_Deselect_All = "§§TEXT/bootboxDeselectAll";
+
 var tree_Selected_Tenant = "§§TEXT/SELECT_TENANT";
 
 

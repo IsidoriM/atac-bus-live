@@ -459,8 +459,7 @@ function dtSelectedChangedLog(ev) {
         return;
     $(this)[0].value = ">>";
     $("#txtDtSelectedLog")[0].value = ev.date.formatDate(dateFormatString);
-    
-
+    searchLogs() 
 }
 function checkHasValuesLog() {
 
@@ -1029,7 +1028,7 @@ function initTimelineChart(logs) {
         data: {
             labels: [], // verranno impostate in updateTimelineChart()
             datasets: [{
-                label: 'Logs per Data',
+                label: 'Accessi applicativi giornalieri',
                 data: [], // verrà riempito in updateTimelineChart()
                 borderColor: 'blue',
                 backgroundColor: 'rgba(0, 0, 255, 0.1)',
@@ -1123,8 +1122,13 @@ function initTimelineChart(logs) {
                         }
                     },
                     ticks: {
+                        precision:0,
                         color: '#b8c7ce',
-                        font: { size: 23 }
+                        font: { size: 23 },
+                        callback: function (value) {
+                            return Math.floor(value); // Mostra solo interi
+                        }
+
                     }
                 }
             
@@ -1154,6 +1158,8 @@ function initTimelineChart(logs) {
                     if (typeof updateLogListForDate === 'function') {
                         updateLogListForDate(formatted_clickedDate);
                     }
+                    searchLogs() 
+
                 }
             }
         }
@@ -2660,5 +2666,7 @@ function deviceImg_src(iconID) {
     else
         return "";
 };
+
+ 
 
  

@@ -65,8 +65,7 @@ function setNewItemMode() {
     $("#txtUserFiscalCode")[0].value = "";
     $("#ddlUserRoleID")[0].selectedIndex = 0;
     $("#ddlUserTenantID")[0].selectedIndex = -1;
-    $("#ddlAcsBadgeClassificationID")[0].selectedIndex = -1;
-    $("#ddlUserDefaultTenantID")[0].selectedIndex = 0;
+    $("#ddlAcsBadgeClassificationID")[0].selectedIndex = -1;   
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled";
@@ -111,7 +110,7 @@ function onSelectionChanged() {
 
         if (pagingViewModel.selected().AuthType == 'AD') {
             $(".formInput").prop("disabled", true);
-            $("#ddlUserDefaultTenantID").prop("disabled", false);
+             
             $("#btnDelete").prop("disabled", true);
             $("#btnChangePwd").prop("disabled", true);
 
@@ -197,7 +196,7 @@ function roleChanged(result) {
             UserSurname: $("#txtUserSurname")[0].value,
             UserFiscalCode: $("#txtUserFiscalCode")[0].value,
             UserRoleID: $("#ddlUserRoleID")[0].value,
-            UserTenantID: $("#ddlUserDefaultTenantID")[0].value,
+            UserTenantID: null, // rimuovere successivamente
             UserAspNetID: pagingViewModel.selected().UserAspNetID,
             UserEmail: $("#txtUserEmail")[0].value,
             UserPhone: $("#txtUserPhone")[0].value,
@@ -236,8 +235,7 @@ function updateItem() {
             $("#txtUserPhone2")[0].value,
             $("#txtUserCompany")[0].value,
             $("#txtUserNotes")[0].value,
-            $("#ddlUserRoleID")[0].value,
-            $("#ddlUserDefaultTenantID")[0].value,
+            $("#ddlUserRoleID")[0].value, 
             getSelectedTenants(),
             getSelectedBadgeClasses(),
             $("#chkUserMaskPrivacy")[0].checked,
@@ -288,14 +286,7 @@ function btnOnConfirm() {
         msg = "§§MSG/NO_TENANTS";
         item = $("#ddlUserTenantID")[0];
     }
-    else if (selTenants.length > 0 && $("#ddlUserDefaultTenantID")[0].selectedIndex == 0) {
-        msg = "§§MSG/NO_DEFAULT_TENANT";
-        item = $("#ddlUserDefaultTenantID")[0];
-    }
-    else if ($("#ddlUserDefaultTenantID")[0].selectedIndex > 0 && selTenants.indexOf($("#ddlUserDefaultTenantID")[0].value) == -1) {
-        msg = "§§MSG/WRONG_DEFAULT_TENANT";
-        item = $("#ddlUserDefaultTenantID")[0];
-    }
+    
     else if ($("#ddlUserRoleID")[0].value == acsOperatorRoleID && selClasses.length == 0) {
         msg = "§§MSG/BADGE_CLASS";
         item = $("#ddlAcsBadgeClassificationID")[0];
