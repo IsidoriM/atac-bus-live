@@ -297,6 +297,8 @@
     <Compile Include="DML\AcsUserBadgeAssigment_DML.cs" />
     <Compile Include="DML\AcsUserBadgeDelivery_DML.cs" />
     <Compile Include="DML\AcsUserType_DML.cs" />
+    <Compile Include="DML\AdRole.cs" />
+    <Compile Include="DML\AdRoleTenant.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
     <Compile Include="DML\AuthRoleTags_DML.cs" />
     <Compile Include="DML\AuthGrantRole_DML.cs" />
