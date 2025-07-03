@@ -1,5 +1,6 @@
 ﻿using CallingClasses;
 using Landscape.ActiveDirectory.Lib.Services;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -237,7 +238,7 @@ namespace Landscape.Server.Controllers
                             };
                             NewUser = new IdentityUser { UserName = reg.UserName };
                             CreateResult = await UserManager.CreateAsync(NewUser);
-                            AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
+                            AddRoleResult = UserManager.AddToRole(NewUser.Id, "Admin");
                             User userAD = new User();
                             userAD.UserName = reg.UserName;
                             userAD.UserAspNetID = NewUser.Id;
@@ -248,6 +249,7 @@ namespace Landscape.Server.Controllers
                             userAD.UserTenantID = 1;
                             userAD.AuthType = "AD";
                             userAD.TenantsUpd = tenants;
+                            userAD.AcsBadgeClassificationUpd = new int[0];
 
                             User_BLL user_bll = new User_BLL();
                             int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
