@@ -212,6 +212,14 @@ namespace Landscape.Server.Controllers
                                 return Unauthorized();
                             }
 
+                            var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
+                            if (tenants == null)
+                            {
+                                log.Message = "Login Non Autorizzato. Nessun tenant associato al ruolo.";
+                                Logging.WriteLog(log, logCom, 4, null);
+                                return Unauthorized();
+                            }
+
                             // create a new user in the database
                             var uN = userService.GetUserADProp(model.UserName);
                             IdentityUser NewUser;
@@ -239,7 +247,7 @@ namespace Landscape.Server.Controllers
                             userAD.UserEmail = reg.UserEmail;
                             userAD.UserTenantID = 1;
                             userAD.AuthType = "AD";
-                            userAD.TenantsUpd = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
+                            userAD.TenantsUpd = tenants;
 
                             User_BLL user_bll = new User_BLL();
                             int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
