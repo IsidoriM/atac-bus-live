@@ -5,6 +5,7 @@
         #region attributes
         int? _AdRoleID;
         int? _RoleID;
+        string _RoleName;
         string _AdRoleName;
         string _AdRoleDescr;
         #endregion
@@ -18,6 +19,11 @@
         {
             get { return _RoleID; }
             set { _RoleID = value; }
+        }
+        public string RoleName
+        {
+            get { return _RoleName; }
+            set { _RoleName = value; }
         }
         public string AdRoleName
         {

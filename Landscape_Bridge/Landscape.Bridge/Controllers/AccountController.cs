@@ -237,7 +237,7 @@ namespace Landscape.Server.Controllers
                             };
                             NewUser = new IdentityUser { UserName = reg.UserName };
                             CreateResult = await UserManager.CreateAsync(NewUser);
-                            AddRoleResult = UserManager.AddToRole(NewUser.Id, reg.RoleName);
+                            AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
                             User userAD = new User();
                             userAD.UserName = reg.UserName;
                             userAD.UserAspNetID = NewUser.Id;

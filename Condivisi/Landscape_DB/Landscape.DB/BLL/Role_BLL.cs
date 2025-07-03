@@ -268,7 +268,7 @@ namespace Landscape.DB.BLL
                     item.AuthFunctionID = oReader.IsDBNull(oReader.GetOrdinal("AuthFunctionID")) ? 0 : Util.NullNumberToZero(oReader["AuthFunctionID"]);
                     item.AuthFunctionName = oReader["AuthFunctionName"].ToString();
                     item.AuthFunctionTypeID = oReader.IsDBNull(oReader.GetOrdinal("AuthFunctionTypeID")) ? 0 : Util.NullNumberToZero(oReader["AuthFunctionTypeID"]);
-                    
+
                     list.Add(item);
                 }
 
@@ -323,6 +323,7 @@ namespace Landscape.DB.BLL
             AdRole item = new AdRole();
             item.AdRoleID = Util.NullNumberToZero(oReader["AdRoleID"]);
             item.RoleID = Util.NullNumberToZero(oReader["RoleID"]);
+            item.RoleName = Util.NullStringToEmpty(oReader["RoleName"]);
             item.AdRoleName = Util.NullStringToEmpty(oReader["AdRoleName"]);
             item.AdRoleDescr = Util.NullStringToEmpty(oReader["AdRoleDescr"]);
 
