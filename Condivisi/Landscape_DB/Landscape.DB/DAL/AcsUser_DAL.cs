@@ -265,8 +265,8 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsUserEmail", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserEmail) ? (object)filter.AcsUserEmail : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserPhone", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserPhone) ? (object)filter.AcsUserPhone : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserIdentCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserIdentCode) ? (object)filter.AcsUserIdentCode : DBNull.Value;
-                oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = filter.AcsUserCompanyID != null ? (object)filter.AcsUserCompanyID : DBNull.Value;
-                oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = filter.AcsUserRoleID != null ? (object)filter.AcsUserRoleID : DBNull.Value;
+                //oComm.Parameters.Add("@AcsUserCompanyID", SqlDbType.Int).Value = filter.AcsUserCompanyID != null ? (object)filter.AcsUserCompanyID : DBNull.Value;
+                //oComm.Parameters.Add("@AcsUserRoleID", SqlDbType.Int).Value = filter.AcsUserRoleID != null ? (object)filter.AcsUserRoleID : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserTypeID", SqlDbType.Int).Value = filter.AcsUserTypeID != null ? (object)filter.AcsUserTypeID : DBNull.Value;
                 oComm.Parameters.Add("@AcsUserOperUnitCode", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.AcsUserOperUnit) ? (object)filter.AcsUserOperUnit : DBNull.Value;
                 oComm.Parameters.Add("@GenderID", SqlDbType.Int).Value = filter.GenderID != null ? (object)filter.GenderID : DBNull.Value;
@@ -280,7 +280,7 @@ namespace Landscape.DB.DAL
                 //oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
 
-
+                // AcsUserTenantIDs 
                 DataTable tvp = new DataTable();
                 tvp.Columns.Add("Value", typeof(int));
                 if (filter.AcsUserTenantIDs != null)
@@ -293,6 +293,32 @@ namespace Landscape.DB.DAL
                 SqlParameter tvpParam = oComm.Parameters.Add("@AcsUserTenantIDs", SqlDbType.Structured);
                 tvpParam.TypeName = "dbo.Table_INT";
                 tvpParam.Value = tvp;
+
+                
+                // AcsUserCompanyIDs 
+                DataTable tvpCompany = new DataTable();
+                tvpCompany.Columns.Add("Value", typeof(int));
+                if (filter.AcsUserCompanyIDs != null)
+                {
+                    foreach (int id in filter.AcsUserCompanyIDs)
+                        tvpCompany.Rows.Add(id);
+                }
+                SqlParameter tvpCompanyParam = oComm.Parameters.Add("@AcsUserCompanyIDs", SqlDbType.Structured);
+                tvpCompanyParam.TypeName = "dbo.Table_INT";
+                tvpCompanyParam.Value = tvpCompany;
+
+                
+                // AcsUserRoleIDs 
+                DataTable tvpRole = new DataTable();
+                tvpRole.Columns.Add("Value", typeof(int));
+                if (filter.AcsUserRoleIDs != null)
+                {
+                    foreach (int id in filter.AcsUserRoleIDs)
+                        tvpRole.Rows.Add(id);
+                }
+                SqlParameter tvpRoleParam = oComm.Parameters.Add("@AcsUserRoleIDs", SqlDbType.Structured);
+                tvpRoleParam.TypeName = "dbo.Table_INT";
+                tvpRoleParam.Value = tvpRole;
 
                 oReader = oComm.ExecuteReader();
 
