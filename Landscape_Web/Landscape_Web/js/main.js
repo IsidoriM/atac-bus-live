@@ -809,3 +809,20 @@ document.addEventListener("visibilitychange", function () {
         _lastUpdateReceived = new Date();
 });
 
+function updateChecboxSelectAll(idObj) {
+    const checkboxes = document.querySelectorAll(`#${idObj} input[type="checkbox"]`);
+    const isChecked = Array.from(checkboxes).some(c => c.checked);
+    checkboxes.forEach(c => {
+        c.checked = !isChecked;
+    });
+    const button = document.querySelector('[data-bb-handler="selectAll"]');
+    button.textContent = isChecked ? bootBox_Select_All : bootBox_Deselect_All;
+    return false;
+}
+function updateButtonSelectAll(idObj) {
+    const checkboxes = document.querySelectorAll(`#${idObj} input[type="checkbox"]`);
+    const isChecked = Array.from(checkboxes).some(c => c.checked);
+    const button = document.querySelector('[data-bb-handler="selectAll"]');
+    button.textContent = !isChecked ? bootBox_Select_All : bootBox_Deselect_All;
+    return false;
+}

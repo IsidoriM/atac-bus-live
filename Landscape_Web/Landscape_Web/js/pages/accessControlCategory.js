@@ -749,7 +749,21 @@ function onSearchAcsCategoryTenant(th, name_column) {
                     getNextPage();
                 }
             },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
+                }
+            },
         }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("checkboxContainerT");
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
+
     });
 }
 

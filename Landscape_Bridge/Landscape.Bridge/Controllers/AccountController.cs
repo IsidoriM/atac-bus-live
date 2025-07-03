@@ -13,6 +13,7 @@ using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.OAuth;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -148,26 +149,30 @@ namespace Landscape.Server.Controllers
                 //var useAd = false;
                 if (useAd)
                 {
-                    Config_BLL config_bll = new Config_BLL();
-                    Config config = config_bll.ConfigGet(0, 0, 0, "ACTIVE_DIRECTORY")[0];
-                    Config configGroupsSAdmin = config_bll.ConfigGet(0, 0, 0, "ACTIVE_DIRECTORY_GROUPS_SADMIN")[0];
-                    Config configGroupsAdmin = config_bll.ConfigGet(0, 0, 0, "ACTIVE_DIRECTORY_GROUPS_ADMIN")[0];
-                    Config configGroupsOperator = config_bll.ConfigGet(0, 0, 0, "ACTIVE_DIRECTORY_GROUPS_OPERATOR")[0];
-                    Config configDefTenant = config_bll.ConfigGet(0, 0, 0, "ACTIVE_DIRECTORY_GROUPS_DEF_TENANT")[0];
-                    config_bll.CloseConnection();
+                    string _server = ConfigurationManager.AppSettings["LdapServer"];
+                    string _sserver = ConfigurationManager.AppSettings["SLdapServer"];
+                    int _port = int.Parse(ConfigurationManager.AppSettings["LdapPort"]);
+                    int _sport = int.Parse(ConfigurationManager.AppSettings["SLdapPort"]);
+                    bool _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
+                    string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
+                    string _domain = ConfigurationManager.AppSettings["LdapDomain"];
+
+                    string server = _useSsl ? _sserver : _server;
+                    int port = _useSsl ? _sport : _port;
 
                     var configService = new ActiveDirectoryConfigService(
-                        domain: config.ConfigValue1,
-                        node: config.ConfigValue2,
-                        userName: config.ConfigValue3,
-                        password: config.ConfigValue4,
+                        domain: _useSsl ? _sserver : _server,
+                        node: $"LDAP://{server}/{_baseDn}",
+                        userName: model.UserName,
+                        password: model.Password,
                         impersonale: false
                         );
                     var userService = new UserService(configService);
                     if (userService.ValidateCredentials(model.UserName, model.Password))
                     {
                         GroupService gs = new GroupService(configService);
-                        if (gs.GetUserGroups(model.UserName).FirstOrDefault(x => x == configGroupsSAdmin.ConfigValue1) != null)
+                        var userGoups = gs.GetUserGroups(model.UserName);
+                        if (userGoups.FirstOrDefault(x => x.ToLower() == "super admins") != null)
                         {
                             user = await UserManager.FindByNameAsync(model.UserName);
                             if (user == null)
@@ -217,7 +222,7 @@ namespace Landscape.Server.Controllers
 
                             }
                         }
-                        else if (gs.GetUserGroups(model.UserName).FirstOrDefault(x => x == configGroupsAdmin.ConfigValue1) != null)
+                        else if (userGoups.FirstOrDefault(x => x.ToLower() == "admins") != null)
                         {
                             user = await UserManager.FindByNameAsync(model.UserName);
                             if (user == null)
@@ -248,7 +253,7 @@ namespace Landscape.Server.Controllers
                                 userAD.UserGivenName = reg.GivenName;
                                 userAD.UserSurname = reg.Surname;
                                 userAD.UserEmail = reg.UserEmail;
-                                userAD.UserTenantID = Convert.ToInt32(configGroupsSAdmin.ConfigValue1);
+                                userAD.UserTenantID = Convert.ToInt32(server);
                                 userAD.AuthType = "AD";
 
                                 User_BLL user_bll = new User_BLL();
@@ -266,7 +271,7 @@ namespace Landscape.Server.Controllers
 
                             }
                         }
-                        else if (gs.GetUserGroups(model.UserName).FirstOrDefault(x => x == configGroupsOperator.ConfigValue1) != null)
+                        else if (userGoups.FirstOrDefault(x => x.ToLower() == "users") != null)
                         {
                             user = await UserManager.FindByNameAsync(model.UserName);
                             if (user == null)
@@ -297,7 +302,7 @@ namespace Landscape.Server.Controllers
                                 userAD.UserGivenName = reg.GivenName;
                                 userAD.UserSurname = reg.Surname;
                                 userAD.UserEmail = reg.UserEmail;
-                                userAD.UserTenantID = Convert.ToInt32(configGroupsSAdmin.ConfigValue1);
+                                userAD.UserTenantID = Convert.ToInt32(server);
                                 userAD.AuthType = "AD";
 
                                 User_BLL user_bll = new User_BLL();

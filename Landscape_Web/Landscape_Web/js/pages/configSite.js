@@ -1,4 +1,4 @@
-﻿var items, tenants, siteSubtype;
+﻿var items, tenants, siteSubtype, siteType;
 var pageSize = 10;
 var imgOk = false;
 var searchText = null;
@@ -85,6 +85,7 @@ function setNewItemMode() {
     pagingViewModel.selectedSiteCityID._manualChange = false;
     pagingViewModel.selectedSiteCityID(0);
     pagingViewModel.selectedSiteCityID._manualChange = true;
+    pagingViewModel.selectedTypeID(0);
     pagingViewModel.selectedSubtypeID(0);
     setDefaultFocus();
 }
@@ -100,7 +101,11 @@ function onSelectionChanged() {
         pagingViewModel.selectedSiteCityID._manualChange = false;
         pagingViewModel.selectedSiteCityID(pagingViewModel.selected().CityID);
         pagingViewModel.selectedSiteCityID._manualChange = true;
+        // Settagio Type e subType
+        var type_ID = siteSubtype.filter(x => x.SiteSubtypeID == pagingViewModel.selected().SiteSubtypeID)[0]?.SiteTypeID;
+        pagingViewModel.selectedTypeID(type_ID);
         pagingViewModel.selectedSubtypeID(pagingViewModel.selected().SiteSubtypeID);
+      
     }
 }
 
@@ -128,6 +133,10 @@ function btnOnConfirm() {
     if ($("#txtSiteName")[0].value == "") {
         msg = "§§MSG/SELECT_NAME";
         item = $("#txtSiteName")[0];
+    }
+    else if (!pagingViewModel.selectedTypeID()) {
+        msg = "§§MSG/SELECT_TYPE";
+        item = $("#ddlSiteTypeID")[0];
     }
     else if (!pagingViewModel.selectedSubtypeID()) {
         msg = "§§MSG/SELECT_SUBTYPE";
@@ -451,11 +460,20 @@ function onSearchSiteTenant(th, name_column) {
                     pagingPageNumber = 0;
                     getNextPage();
                 }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerS");
+                    return false;
+                }
             },
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerS");
-
+        $('#checkboxContainerS').click(function (e) {
+            updateButtonSelectAll("checkboxContainerS");
+        });
         let selectedRegion = searchTextLocationRegion;
         let selectedProvince = searchTextLocationProvince;
         let selectedSite = searchTextLocationSite;
@@ -1044,10 +1062,15 @@ function getSiteSubtype(result) {
     siteSubtype = result;
 }
 
+function getSiteType(result) {
+    siteType = result;
+}
+
 function dataGet() {
     _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
     _api("getList", "City", "CityGet", "", getCity);
-    _api("getList", "Site", "SiteSubtypeGet", "", getSiteSubtype);
+    _api("getList", "Site", "SiteTypeGet", "", getSiteType);  // getSiteType
+    _api("getList", "Site", "SiteSubtypeGet", "", getSiteSubtype);  
     _api("getObj", "LookupService", "LookupServiceGet", "", getLookup);
 
 }
@@ -1056,6 +1079,7 @@ function dataGet() {
 // Caricamento lookup Gender-type
 function getLookup(res) {
 
+    debugger;
 
     allSiteRegions = res.Regions;
     allSiteRegions2 = res.Regions
@@ -1167,19 +1191,27 @@ function updateFields(selectedCity) {
         $(document).ajaxStop(function () {
 
             $(this).unbind("ajaxStop");
-            buildVmEval =   "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
-                            "self.City = ko.observableArray(" + JSON.stringify(city) + ");" +
-                            "self.Subtype = ko.observableArray(" + JSON.stringify(siteSubtype) + ");" +
-                            "self.selectedSiteCityID = ko.observable();" +
-                            "self.selectedSubtypeID = ko.observable();" +
-                            OrderByBinding("SiteName") +
-                            "self.selectedSiteCityID.subscribe(function(newValue) {" +
-                                "var selectedCity = self.City().find(function(city) {" +
-                                    "return city.CityID === newValue;" +
-                                "});" +
-                                "if (self.selectedSiteCityID._manualChange) " +
-                                    "updateFields(selectedCity);" +
-                            "});";
+            buildVmEval = "self.Tenants = ko.observableArray(" + JSON.stringify(tenants) + ");" +
+                "self.City = ko.observableArray(" + JSON.stringify(city) + ");" +
+                "self.Type = ko.observableArray(" + JSON.stringify(siteType) + ");" +
+                "self.Subtype = ko.observableArray(" + JSON.stringify(siteSubtype) + ");" +
+                "self.selectedSiteCityID = ko.observable();" +
+                "self.selectedTypeID = ko.observable();" +
+                "self.selectedSubtypeID = ko.observable();" +
+                OrderByBinding("SiteName") +
+                "self.selectedSiteCityID.subscribe(function(newValue) {" +
+                "var selectedCity = self.City().find(function(city) {" +
+                "return city.CityID === newValue;" +
+                "});" +
+                "if (self.selectedSiteCityID._manualChange) " +
+                "updateFields(selectedCity);" +
+                "}); " +
+                "self.filteredSubType = ko.computed(function () {" +
+                "if (!self.selectedTypeID())" +
+                "return self.Subtype();" +
+                "return ko.utils.arrayFilter(self.Subtype(), function (x) {" +
+                "return (x.SiteTypeID  === self.selectedTypeID());" +
+                "});}, this); ";
 
             pagingPageSize = pageSize;
 
@@ -1340,7 +1372,7 @@ const filterConfig = [
         set filter_value(value) { return searchTextSiteType = value; },
         type: "select",
         include: true,
-        get filterOptions() { return reduceSelect(siteSubtype); },
+        get filterOptions() { return reduceSelect(siteType); },
 
         funzioneCallback: (value) => console.log(`Filtro tipo: ${value}`)
     },

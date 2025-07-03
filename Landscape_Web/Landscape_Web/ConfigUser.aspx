@@ -230,12 +230,14 @@
                          <select multiple="multiple" id="ddlAcsBadgeClassificationID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: BadgeClasses, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', selectedOptions: $root.userBadgeClass.userBadgeClasses"></select>
                      </td>
                  </tr>
-                 <tr>
-                     <td class="formLabel">§§TBL/DEFAULT_TENANT_ID *</td>
-                     <td>
-                         <select id="ddlUserDefaultTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selected() ? selected().UserTenantID : null, optionsCaption: selCaptionOptional"></select>
-                     </td>
-                 </tr>
+                <!-- 
+<tr>
+    <td class="formLabel">§§TBL/DEFAULT_TENANT_ID *</td>
+    <td>
+    <select id="ddlUserDefaultTenantID" class="formInput" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selected() ? selected().UserTenantID : null, optionsCaption: selCaptionOptional"></select>
+    </td>
+</tr>
+                    -->
                  <tr>
                      <td class="formLabel">§§TBL/EXPIRE_ACCESS</td>
                      <td>

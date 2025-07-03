@@ -177,7 +177,8 @@ namespace Landscape.Web
                                                             UserInfo.PwdChangeRequired,
                                                             UserInfo.TenantID,
                                                             UserInfo.Tenants,
-                                                            UserInfo.VrReception);
+                                                            UserInfo.VrReception,
+                                                            UserInfo.PrivateIP);
 
                                 Session["VARS"] = Vars;
 

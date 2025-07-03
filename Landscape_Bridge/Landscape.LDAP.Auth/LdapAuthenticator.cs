@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using System.Collections.Generic;
 using System.Configuration;
 using System.DirectoryServices.Protocols;
@@ -18,7 +19,9 @@ namespace Landscape.LDAP.Auth
     public class LdapAuthenticator
     {
         private readonly string _server = ConfigurationManager.AppSettings["LdapServer"];
+        private readonly string _sserver = ConfigurationManager.AppSettings["SLdapServer"];
         private readonly int _port = int.Parse(ConfigurationManager.AppSettings["LdapPort"]);
+        private readonly int _sport = int.Parse(ConfigurationManager.AppSettings["SLdapPort"]);
         private readonly bool _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
         private readonly string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
         private readonly string _domain = ConfigurationManager.AppSettings["LdapDomain"];
@@ -26,11 +29,18 @@ namespace Landscape.LDAP.Auth
         public LdapUserInfo AuthenticateByUsername(string username, string password)
         {
             LdapUserInfo user = null;
-            string userDn = $"{_domain}\\{username}";
-
+            string server = _server;
+            int port = _port;
             try
             {
-                var identifier = new LdapDirectoryIdentifier(_server, _port);
+                if (_useSsl)
+                {
+                    server = _sserver;
+                    port = _sport;
+                }
+
+                // Specify AD server and port
+                var identifier = new LdapDirectoryIdentifier(server, port);
                 using (var connection = new LdapConnection(identifier))
                 {
                     connection.SessionOptions.ProtocolVersion = 3;
@@ -41,12 +51,15 @@ namespace Landscape.LDAP.Auth
                         connection.SessionOptions.SecureSocketLayer = true;
                     }
 
-                    connection.Bind(new NetworkCredential(userDn, password));
+                    // Bind with user-provided creds and specified domain
+                    connection.Bind(new NetworkCredential(username, password, _domain));
 
+                    // Search using node path instead of _baseDn
+                    var nodePath = $"LDAP://{server}/{_baseDn}";
                     var searchFilter = $"(sAMAccountName={username})";
-                    var request = new SearchRequest(_baseDn, searchFilter, SearchScope.Subtree, null);
-                    var response = (SearchResponse)connection.SendRequest(request);
+                    var request = new SearchRequest(nodePath, searchFilter, SearchScope.Subtree, null);
 
+                    var response = (SearchResponse)connection.SendRequest(request);
                     if (response != null && response.Entries.Count >= 1)
                     {
                         var entry = response.Entries[0];
@@ -55,16 +68,14 @@ namespace Landscape.LDAP.Auth
                             UserName = username,
                             EmailAddress = entry.Attributes["mail"]?[0]?.ToString()
                         };
-                        // Se vuoi aggiungere altre proprietà custom, puoi farlo qui
                         return user;
                     }
                 }
             }
             catch (LdapException)
             {
-                // ...gestione errori...
+                // optional logging
             }
-
             return null;
         }
 
@@ -73,7 +84,8 @@ namespace Landscape.LDAP.Auth
             LdapUserInfo user = null;
             try
             {
-                var identifier = new LdapDirectoryIdentifier(_server, _port);
+                // Adjust the connection similarly
+                var identifier = new LdapDirectoryIdentifier("ldap-awseuc1.enelint.global", _port);
                 using (var connection = new LdapConnection(identifier))
                 {
                     connection.SessionOptions.ProtocolVersion = 3;
@@ -84,27 +96,29 @@ namespace Landscape.LDAP.Auth
                         connection.SessionOptions.SecureSocketLayer = true;
                     }
 
-                    // Cerca l'utente tramite email per ottenere lo username
+                    // We'll do a quick search by mail, then authenticate by username
                     var searchFilter = $"(mail={email})";
-                    var request = new SearchRequest(_baseDn, searchFilter, SearchScope.Subtree, "sAMAccountName");
+                    // Removed _baseDn, replaced with the node path
+                    var nodePath = "LDAP://ldap-awseuc1.enelint.global/OU=enel,DC=enelint,DC=global";
+                    var request = new SearchRequest(nodePath, searchFilter, SearchScope.Subtree, "sAMAccountName");
                     var response = (SearchResponse)connection.SendRequest(request);
 
                     if (response.Entries.Count == 1)
                     {
                         var entry = response.Entries[0];
-                        var username = entry.Attributes["sAMAccountName"]?[0]?.ToString();
-                        if (!string.IsNullOrEmpty(username))
+                        var foundUser = entry.Attributes["sAMAccountName"]?[0]?.ToString();
+                        if (!string.IsNullOrEmpty(foundUser))
                         {
-                            user = AuthenticateByUsername(username, password);
+                            // We now bind with found username
+                            return AuthenticateByUsername(foundUser, password);
                         }
                     }
                 }
             }
             catch (LdapException)
             {
-                // ...gestione errori...
+                // optional logging
             }
-
             return user;
         }
     }

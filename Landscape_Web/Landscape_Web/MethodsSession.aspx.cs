@@ -125,6 +125,7 @@ namespace Landscape.Web
                     return RetExpired;
 
                 var ClientID = ((SessionVariables)HttpContext.Current.Session["VARS"]).ClientID;
+                var privateIP = ((SessionVariables)HttpContext.Current.Session["VARS"]).PrivateIP;
 
                 Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result;
 
@@ -142,7 +143,8 @@ namespace Landscape.Web
                                             UserInfo.PwdChangeRequired,
                                             UserInfo.TenantID,
                                             UserInfo.Tenants,
-                                            UserInfo.VrReception);
+                                            UserInfo.VrReception,
+                                            UserInfo.PrivateIP);
 
                 HttpContext.Current.Session["VARS"] = Vars;
 
@@ -219,7 +221,8 @@ namespace Landscape.Web
                                                 UserInfo.PwdChangeRequired,
                                                 UserInfo.TenantID,
                                                 UserInfo.Tenants,
-                                                UserInfo.VrReception);
+                                                UserInfo.VrReception,
+                                                UserInfo.PrivateIP);
 
                     HttpContext.Current.Session["VARS"] = Vars;
 
