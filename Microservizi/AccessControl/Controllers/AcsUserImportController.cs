@@ -392,51 +392,29 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
-
         private void ValidateRow(ImportRow row)
         {
-            
+            List<string> errors = new List<string>();
+
             if (string.IsNullOrWhiteSpace(row.FirstName))
-            {
-                row.Error = "Campo obbligatorio mancante: Nome";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Nome");
 
             if (string.IsNullOrWhiteSpace(row.LastName))
-            {
-                row.Error = "Campo obbligatorio mancante: Cognome";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Cognome");
 
             if (string.IsNullOrWhiteSpace(row.FiscalCode))
-            {
-                row.Error = "Campo obbligatorio mancante: Codice Fiscale";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Codice Fiscale");
 
             if (string.IsNullOrWhiteSpace(row.IdentCode))
-            {
-                row.Error = "Campo obbligatorio mancante: Matricola";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Matricola");
 
             if (string.IsNullOrWhiteSpace(row.OperUnitCode))
-            {
-                row.Error = "Campo obbligatorio mancante: Codice unita operativa";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Codice unita operativa");
+            else if (row.OperUnitCode.Length != 10 || !row.OperUnitCode.All(char.IsDigit))
+                errors.Add("Codice unita operativa deve contenere 10 cifre numeriche");
 
-            if (row.OperUnitCode.Length != 10 || !row.OperUnitCode.All(char.IsDigit))
-            {
-                row.Error = "Codice unita operativa deve contenere 10 cifre numeriche";
-                return;
-            }
-
-            if (!IsValidFiscalCode(row.FiscalCode))
-            {
-                row.Error = "Codice fiscale non valido";
-                return;
-            }
+            if (!string.IsNullOrWhiteSpace(row.FiscalCode) && !IsValidFiscalCode(row.FiscalCode))
+                errors.Add("Codice fiscale non valido");
 
             if (!string.IsNullOrWhiteSpace(row.CompanyName))
             {
@@ -445,10 +423,7 @@ namespace Landscape.AccessControl.Controllers
                 if (company != null)
                     row.CompanyID = company.AcsCompanyID;
                 else
-                {
-                    row.Error = $"Azienda '{row.CompanyName}' non trovata";
-                    return;
-                }
+                    errors.Add($"Azienda '{row.CompanyName}' non trovata");
             }
 
             if (!string.IsNullOrWhiteSpace(row.RoleName))
@@ -458,10 +433,7 @@ namespace Landscape.AccessControl.Controllers
                 if (role != null)
                     row.RoleID = role.AcsRoleID;
                 else
-                {
-                    row.Error = $"Ruolo '{row.RoleName}' non trovato";
-                    return;
-                }
+                    errors.Add($"Ruolo '{row.RoleName}' non trovato");
             }
 
             if (!string.IsNullOrWhiteSpace(row.UserTypeName))
@@ -471,10 +443,7 @@ namespace Landscape.AccessControl.Controllers
                 if (type != null)
                     row.UserTypeID = type.AcsUserTypeID;
                 else
-                {
-                    row.Error = $"Tipo utente '{row.UserTypeName}' non trovato";
-                    return;
-                }
+                    errors.Add($"Tipo utente '{row.UserTypeName}' non trovato");
             }
 
             if (!string.IsNullOrWhiteSpace(row.GenderName))
@@ -484,13 +453,10 @@ namespace Landscape.AccessControl.Controllers
                 if (gender != null)
                     row.GenderID = gender.GenderID;
                 else
-                {
-                    row.Error = $"Genere '{row.GenderName}' non trovato";
-                    return;
-                }
+                    errors.Add($"Genere '{row.GenderName}' non trovato");
             }
 
-            var tenantCode = row.OperUnitCode.Length >= 5 ? row.OperUnitCode.Substring(0, 5) : null;
+            var tenantCode = row.OperUnitCode?.Length >= 5 ? row.OperUnitCode.Substring(0, 5) : null;
             if (!string.IsNullOrWhiteSpace(tenantCode))
             {
                 var tenant = tenants.FirstOrDefault(t =>
@@ -498,24 +464,147 @@ namespace Landscape.AccessControl.Controllers
                 if (tenant != null)
                     row.TenantID = tenant.TenantID;
                 else
-                {
-                    row.Error = $"Area con codice territoriale '{tenantCode}' non trovato";
-                    return;
-                }
+                    errors.Add($"Area con codice territoriale '{tenantCode}' non trovata");
             }
 
-            // Cerca l'utente già presente (per CF o Matricola)
-            row.ExistingUser = existingUsers.FirstOrDefault(u =>
-                (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
-                (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
-
-            if (row.ExistingUser != null)
+            if (!string.IsNullOrWhiteSpace(row.FiscalCode) || !string.IsNullOrWhiteSpace(row.IdentCode))
             {
-                row.Error = $"Utente già presente nel sistema (CF: {row.FiscalCode}, Matricola: {row.IdentCode})";
-                return;
+                row.ExistingUser = existingUsers.FirstOrDefault(u =>
+                    (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
+                    (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
+
+                if (row.ExistingUser != null)
+                    errors.Add($"Utente già presente nel sistema (CF: {row.FiscalCode}, Matricola: {row.IdentCode})");
             }
 
+            row.Error = errors.Any() ? string.Join("; ", errors) : null;
         }
+
+
+
+        //private void ValidateRow(ImportRow row)
+        //{
+
+        //    if (string.IsNullOrWhiteSpace(row.FirstName))
+        //    {
+        //        row.Error = "Campo obbligatorio mancante: Nome";
+        //        return;
+        //    }
+
+        //    if (string.IsNullOrWhiteSpace(row.LastName))
+        //    {
+        //        row.Error = "Campo obbligatorio mancante: Cognome";
+        //        return;
+        //    }
+
+        //    if (string.IsNullOrWhiteSpace(row.FiscalCode))
+        //    {
+        //        row.Error = "Campo obbligatorio mancante: Codice Fiscale";
+        //        return;
+        //    }
+
+        //    if (string.IsNullOrWhiteSpace(row.IdentCode))
+        //    {
+        //        row.Error = "Campo obbligatorio mancante: Matricola";
+        //        return;
+        //    }
+
+        //    if (string.IsNullOrWhiteSpace(row.OperUnitCode))
+        //    {
+        //        row.Error = "Campo obbligatorio mancante: Codice unita operativa";
+        //        return;
+        //    }
+
+        //    if (row.OperUnitCode.Length != 10 || !row.OperUnitCode.All(char.IsDigit))
+        //    {
+        //        row.Error = "Codice unita operativa deve contenere 10 cifre numeriche";
+        //        return;
+        //    }
+
+        //    if (!IsValidFiscalCode(row.FiscalCode))
+        //    {
+        //        row.Error = "Codice fiscale non valido";
+        //        return;
+        //    }
+
+        //    if (!string.IsNullOrWhiteSpace(row.CompanyName))
+        //    {
+        //        var company = companies.FirstOrDefault(c =>
+        //            string.Equals(c.AcsCompanyName, row.CompanyName, StringComparison.OrdinalIgnoreCase));
+        //        if (company != null)
+        //            row.CompanyID = company.AcsCompanyID;
+        //        else
+        //        {
+        //            row.Error = $"Azienda '{row.CompanyName}' non trovata";
+        //            return;
+        //        }
+        //    }
+
+        //    if (!string.IsNullOrWhiteSpace(row.RoleName))
+        //    {
+        //        var role = roles.FirstOrDefault(r =>
+        //            string.Equals(r.AcsRoleName, row.RoleName, StringComparison.OrdinalIgnoreCase));
+        //        if (role != null)
+        //            row.RoleID = role.AcsRoleID;
+        //        else
+        //        {
+        //            row.Error = $"Ruolo '{row.RoleName}' non trovato";
+        //            return;
+        //        }
+        //    }
+
+        //    if (!string.IsNullOrWhiteSpace(row.UserTypeName))
+        //    {
+        //        var type = userTypes.FirstOrDefault(t =>
+        //            string.Equals(t.AcsUserTypeName, row.UserTypeName, StringComparison.OrdinalIgnoreCase));
+        //        if (type != null)
+        //            row.UserTypeID = type.AcsUserTypeID;
+        //        else
+        //        {
+        //            row.Error = $"Tipo utente '{row.UserTypeName}' non trovato";
+        //            return;
+        //        }
+        //    }
+
+        //    if (!string.IsNullOrWhiteSpace(row.GenderName))
+        //    {
+        //        var gender = genders.FirstOrDefault(g =>
+        //            string.Equals(g.GenderName, row.GenderName, StringComparison.OrdinalIgnoreCase));
+        //        if (gender != null)
+        //            row.GenderID = gender.GenderID;
+        //        else
+        //        {
+        //            row.Error = $"Genere '{row.GenderName}' non trovato";
+        //            return;
+        //        }
+        //    }
+
+        //    var tenantCode = row.OperUnitCode.Length >= 5 ? row.OperUnitCode.Substring(0, 5) : null;
+        //    if (!string.IsNullOrWhiteSpace(tenantCode))
+        //    {
+        //        var tenant = tenants.FirstOrDefault(t =>
+        //            string.Equals(t.TenantCodTerr, tenantCode, StringComparison.OrdinalIgnoreCase));
+        //        if (tenant != null)
+        //            row.TenantID = tenant.TenantID;
+        //        else
+        //        {
+        //            row.Error = $"Area con codice territoriale '{tenantCode}' non trovato";
+        //            return;
+        //        }
+        //    }
+
+        //    // Cerca l'utente già presente (per CF o Matricola)
+        //    row.ExistingUser = existingUsers.FirstOrDefault(u =>
+        //        (!string.IsNullOrWhiteSpace(row.FiscalCode) && u.AcsUserFiscalCode == row.FiscalCode) ||
+        //        (!string.IsNullOrWhiteSpace(row.IdentCode) && u.AcsUserIdentCode == row.IdentCode));
+
+        //    if (row.ExistingUser != null)
+        //    {
+        //        row.Error = $"Utente già presente nel sistema (CF: {row.FiscalCode}, Matricola: {row.IdentCode})";
+        //        return;
+        //    }
+
+        //}
 
         private bool IsValidFiscalCode(string cf)
         {

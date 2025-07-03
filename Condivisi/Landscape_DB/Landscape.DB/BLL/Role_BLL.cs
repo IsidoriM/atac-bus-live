@@ -242,6 +242,46 @@ namespace Landscape.DB.BLL
             return Lista;
         }
 
+        public List<AuthUserFunction> AuthUserFunctionsGet(int userId, int authEntityTypeId)
+        {
+            List<AuthUserFunction> list = new List<AuthUserFunction>();
+            AuthUserFunction item;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oReader = ItemDAL.AuthUserFunctionsGet(userId, authEntityTypeId);
+
+                while (oReader.Read())
+                {
+                    item = new AuthUserFunction();
+
+                    item.RoleID = oReader.IsDBNull(oReader.GetOrdinal("RoleID")) ? 0 : Util.NullNumberToZero(oReader["RoleID"]);
+                    item.AuthTagID = oReader.IsDBNull(oReader.GetOrdinal("AuthTagID")) ? 0 : Util.NullNumberToZero(oReader["AuthTagID"]);
+                    item.AuthTagName = oReader["AuthTagName"].ToString();
+
+                    item.AuthEntityID = oReader.IsDBNull(oReader.GetOrdinal("AuthEntityID")) ? 0 : Util.NullNumberToZero(oReader["AuthEntityID"]);
+                    item.AuthEntityName = oReader["AuthEntityName"].ToString();
+                    item.AuthEntityTypeID = oReader.IsDBNull(oReader.GetOrdinal("AuthEntityTypeID")) ? 0 : Util.NullNumberToZero(oReader["AuthEntityTypeID"]);
+                    item.AuthEntityType = oReader["AuthEntityType"].ToString();
+
+                    item.AuthFunctionID = oReader.IsDBNull(oReader.GetOrdinal("AuthFunctionID")) ? 0 : Util.NullNumberToZero(oReader["AuthFunctionID"]);
+                    item.AuthFunctionName = oReader["AuthFunctionName"].ToString();
+                    item.AuthFunctionTypeID = oReader.IsDBNull(oReader.GetOrdinal("AuthFunctionTypeID")) ? 0 : Util.NullNumberToZero(oReader["AuthFunctionTypeID"]);
+                    
+                    list.Add(item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return list;
+        }
+
         public int RoleUpd(AuthGrantRoleUpdt item)
         {
             return ItemDAL.RoleUpd(item);
