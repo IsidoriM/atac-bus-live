@@ -860,4 +860,11 @@ function activeDragBootbox() {
             "transform": "scale(1.5)",
             "transition": "transform 0.2s ease"
         });
+    removeAriaHiddenFromBootbox()
+}
+
+function removeAriaHiddenFromBootbox() {
+    const closeButton = $(".modal-header.ui-draggable-handle .bootbox-close-button.close");
+    if (closeButton.length)
+        closeButton.removeAttr('aria-hidden');
 }
