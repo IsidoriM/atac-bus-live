@@ -277,7 +277,7 @@
                                
                             </th>
 
-                            <th id="user-company" onclick="onSearchAcsUserCompany(this,'§§TBL/COMPANY')" class="scrollable-col user-company">
+                            <th id="user-company" onclick="onSearchAcsUserCompany2(this,'§§TBL/COMPANY')" class="scrollable-col user-company">
                                 <span class="rounded"></span>
                                 §§TBL/COMPANY&ensp;	
                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
@@ -322,7 +322,7 @@
                                
                             </th>
 
-                            <th id="user-role" onclick="onSearchUserUserRole(this,'§§TBL/ROLE')" class="scrollable-col user-role">
+                            <th id="user-role" onclick="onSearchUserUserRole2(this,'§§TBL/ROLE')" class="scrollable-col user-role">
                                 <span class="rounded"></span>
                                 §§TBL/ROLE&ensp;                       
                             <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">

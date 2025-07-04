@@ -89,6 +89,10 @@
 			  <Name>SELECT_TENANT</Name>
 			  <Text>Seleziona l'Area</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>bootboxCheckboxEmpty</Name>
+			  <Text>- Campi vuoti</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>msgItemNotFound</Name>
           <Text>Nessun elemento trovato</Text>

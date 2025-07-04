@@ -20,6 +20,8 @@ var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";
 var bootBox_Apply_One = "§§TEXT/bootboxApplyOne";
 var bootBox_Select_All = "§§TEXT/bootboxSelectAll";
 var bootBox_Deselect_All = "§§TEXT/bootboxDeselectAll";
+var bootBox_EmptyField_Label = "§§TEXT/bootboxCheckboxEmpty"
+ 
 
 var tree_Selected_Tenant = "§§TEXT/SELECT_TENANT";
 

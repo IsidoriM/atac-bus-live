@@ -144,7 +144,8 @@ namespace Landscape.Web
                                             UserInfo.TenantID,
                                             UserInfo.Tenants,
                                             UserInfo.VrReception,
-                                            UserInfo.PrivateIP);
+                                            UserInfo.PrivateIP,
+                                            UserInfo.SecurityView);
 
                 HttpContext.Current.Session["VARS"] = Vars;
 
@@ -222,7 +223,8 @@ namespace Landscape.Web
                                                 UserInfo.TenantID,
                                                 UserInfo.Tenants,
                                                 UserInfo.VrReception,
-                                                UserInfo.PrivateIP);
+                                                UserInfo.PrivateIP,
+                                                UserInfo.SecurityView);
 
                     HttpContext.Current.Session["VARS"] = Vars;
 
