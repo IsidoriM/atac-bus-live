@@ -14,8 +14,12 @@ namespace Landscape.DB.DML.LocationFilter
         public int? LocationSiteID { get; set; }
         public string SiteName { get; set; }
         public int? SiteCityID { get; set; }
-        public int? ProvinceID { get; set; }
-        public int? RegionID { get; set; }
+
+        //public int? ProvinceID { get; set; }
+        //public int? RegionID { get; set; }
+
+        public List<int> ProvinceIDs { get; set; }      
+        public List<int> RegionIDs { get; set; }        
         public string EnelSaitID { get; set; }
         public string EnelSourceID { get; set; }
 
@@ -33,6 +37,8 @@ namespace Landscape.DB.DML.LocationFilter
         public LocationFilter()
         {
             TenantIDs = new List<int>();
+            ProvinceIDs = new List<int>();   
+            RegionIDs = new List<int>();     
         }
     }
 }
