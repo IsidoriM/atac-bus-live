@@ -13,8 +13,11 @@ namespace Landscape.DB.DML.AcsGateGroupFilter
         public string TenantName { get; set; }
         public string AcsGateGroupName { get; set; }
         public int? AcsGateGroupID { get; set; }
-        public int? ProvinceID { get; set; }
-        public int? RegionID { get; set; }
+        //public int? ProvinceID { get; set; }
+        //public int? RegionID { get; set; }
+
+        public List<int> ProvinceIDs { get; set; }    
+        public List<int> RegionIDs { get; set; }      
 
         public int? AcsGateGroupLocationID { get; set; }
         public string LocationName { get; set; }
