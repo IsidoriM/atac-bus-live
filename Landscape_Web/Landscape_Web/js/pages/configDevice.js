@@ -2227,7 +2227,7 @@ function mappingDeviceForSearch() {
         DeviceID: mapIdObj(searchTextBadgeID),     //ok
         DeviceName: searchTextBadgeName,   
         DeviceSerialNumb: searchTextAcsBadgeSN,
-        DeviceDeviceModelID: mapIdObj(searchTypeId), 
+        DeviceModelDeviceTypeID: mapIdObj(searchTypeId), 
         DeviceTenantIDs: searchTenantIds,
         RegionID: mapIdObj(searchRegionId),
         ProvinceID: mapIdObj(searchProvinceId),
