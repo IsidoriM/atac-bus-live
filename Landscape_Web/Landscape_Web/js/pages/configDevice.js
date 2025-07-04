@@ -61,7 +61,7 @@ const filterConfig = [
     {
         field: "type",
         label: "§§TBL/TYPE",
-        order: "DeviceDeviceModelID",
+        order: "DeviceModelDeviceTypeID",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },
         type: "select",
@@ -2227,7 +2227,7 @@ function mappingDeviceForSearch() {
         DeviceID: mapIdObj(searchTextBadgeID),     //ok
         DeviceName: searchTextBadgeName,   
         DeviceSerialNumb: searchTextAcsBadgeSN,
-        DeviceDeviceModelID: mapIdObj(searchTypeId), 
+        DeviceModelDeviceTypeID: mapIdObj(searchTypeId), 
         DeviceTenantIDs: searchTenantIds,
         RegionID: mapIdObj(searchRegionId),
         ProvinceID: mapIdObj(searchProvinceId),

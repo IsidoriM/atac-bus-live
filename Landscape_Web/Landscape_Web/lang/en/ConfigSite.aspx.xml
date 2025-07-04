@@ -69,7 +69,11 @@
 		  <LangLabel>
 			  <Name>ENELSOURCE</Name>
 			  <Text>Source Id</Text>
-		  </LangLabel>	  
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>SITE_ADDRESS</Name>
+			  <Text>Address</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>
