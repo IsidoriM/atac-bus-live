@@ -61,7 +61,7 @@ const filterConfig = [
     {
         field: "type",
         label: "§§TBL/TYPE",
-        order: "DeviceDeviceModelID",
+        order: "DeviceModelDeviceTypeID",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },
         type: "select",
