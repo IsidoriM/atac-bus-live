@@ -875,13 +875,10 @@ window.addEventListener('resize', function () {
             widget.style.top = '0px'; // Posiziona al bordo superiore
         }
 
-        const isMaximized = (window.outerWidth === screen.width && window.outerHeight === screen.height);
-
-        if (isMaximized) {
-            setTimeout(() => {
-                widget.style.inset = 'auto 25px 40px auto';
-            }, 100);          
-        } 
+        setTimeout(() => {
+            widget.style.inset = 'auto 25px 40px auto';
+        }, 50);          
+      
 
     } else {
         console.error('Elemento con classe "zoomWidget" non trovato!');

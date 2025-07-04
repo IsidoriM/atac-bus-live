@@ -826,3 +826,38 @@ function updateButtonSelectAll(idObj) {
     button.textContent = !isChecked ? bootBox_Select_All : bootBox_Deselect_All;
     return false;
 }
+// Rende Attivo il  draag nei bootbox .modal-content => .modal-header, .modal-footer
+function activeDragBootbox() {
+    const modalContent = $(".bootbox .modal-content");
+    const modalHeader = $(".bootbox .modal-header");
+    const modalFooter = $(".bootbox .modal-footer");
+    const w = $(window).width()
+    const h = $(window).height()
+
+    if (modalContent.length)
+        modalContent.draggable({
+            handle: ".modal-header, .modal-footer",
+            //containment: "window",
+            containment: [0, -100, w-200, h-100],
+            cursor: "grabbing",
+            iframeFix: true,
+            revertDuration: 10,
+            start: function (event, ui) {
+                $(".modal-header, .modal-footer").css("cursor", "grabbing");
+            },
+            stop: function (event, ui) {
+                $(".modal-header, .modal-footer").css("cursor", "grab");
+            }
+        });
+    if (modalHeader.length)
+        modalHeader.css("cursor", "grab");
+    if (modalFooter.length)
+        modalFooter.css("cursor", "grab");
+
+    const closeButton = $(".modal-header.ui-draggable-handle .bootbox-close-button.close");
+    if (closeButton.length)
+        closeButton.css({
+            "transform": "scale(1.5)",
+            "transition": "transform 0.2s ease"
+        });
+}
