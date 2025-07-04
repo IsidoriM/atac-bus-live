@@ -17,6 +17,8 @@ namespace Landscape.DB.DML.SiteFilter
         public string EnelSaitID { get; set; }
         public string EnelSourceID { get; set; }
 
+        public string SiteAddress { get; set; }
+
         public int? SiteSubtypeID { get; set; }
         public string SiteSubtypeName { get; set; }
         public string SiteTypeName { get; set; }

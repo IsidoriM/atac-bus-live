@@ -238,6 +238,8 @@ namespace Landscape.DB.BLL
                             EnelSaitID = Util.NullStringToEmpty(reader["EnelSaitID"]),
                             EnelSourceID = Util.NullStringToEmpty(reader["EnelSourceID"]),
 
+                            SiteAddress = Util.NullStringToEmpty(reader["SiteAddress"]),
+
                             SiteLongitude = Util.NullDoubleToZero(reader["SiteLongitude"]),
                             SiteLatitude = Util.NullDoubleToZero(reader["SiteLatitude"]),
 
