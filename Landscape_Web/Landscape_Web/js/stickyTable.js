@@ -604,6 +604,7 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.managerValueFilter = function (result, th, type = "string", list = []) {
+        debugger;
         if (th != undefined && th.id != '') {
             if (result != null && result !== '' && (type !== "checkbox" || (Array.isArray(result) && result.length > 0))) {
 
@@ -634,7 +635,13 @@ function StickyTable(tableId, uniqueIdTable) {
                 result = list.filter((x) => x.text.toLowerCase() == result.toLowerCase())[0]?.text;
                 break;
             case 'checkbox':
-                result = list.filter((x) => result.map(String).includes(String(x.value))).map(item => item.text).join(", ")
+                debugger;
+                let nanIncluded = result.includes(-1);
+                let filteredList = list.filter((x) => result.map(String).includes(String(x.value)))
+                if (nanIncluded) {
+                    filteredList.unshift({ value: -1, text: bootBox_EmptyField_Label });
+                }
+                result = filteredList.map(item => item.text).join(", ");
                 break;
             case 'boolean':
                 var img = this.formatBooleanImgSrc(result);
