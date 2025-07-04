@@ -269,7 +269,7 @@ function onSearchSiteID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteID_Input");
-        //$("#searchTextSiteID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -315,7 +315,7 @@ function onSearchSiteName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteName_Input");
-        //$("#searchTextSiteName_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -361,6 +361,7 @@ function onSearchSiteEnelSAIT(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteEnelSaitID_Select");
+        activeDragBootbox();
     });
 }
 
@@ -407,6 +408,7 @@ function onSearchSiteEnelSOURCE(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteEnelSourceID_Select");
+        activeDragBootbox();
     });
 }
 
@@ -474,10 +476,10 @@ function onSearchSiteTenant(th, name_column) {
         $('#checkboxContainerS').click(function (e) {
             updateButtonSelectAll("checkboxContainerS");
         });
-        let selectedRegion = searchTextLocationRegion;
-        let selectedProvince = searchTextLocationProvince;
-        let selectedSite = searchTextLocationSite;
-        let selectedCity = searchTextLocationCityID;
+        let selectedRegion = searchTextSiteRegion;
+        let selectedProvince = searchTextSiteProvince;
+        let selectedSite = searchTextSiteName;
+        let selectedCity = searchTextSiteCity;
 
 
         // Percorriamo tutti i checkbox dei tenant.
@@ -499,6 +501,7 @@ function onSearchSiteTenant(th, name_column) {
                     $(this).siblings("label").css({ "color": "#aaa", "opacity": "0.6" });
                 }
             });
+        activeDragBootbox();
     });
 }
 function isTenantValid(tenantId, selectedParam, filterType) {
@@ -533,13 +536,15 @@ function isTenantValid(tenantId, selectedParam, filterType) {
 
 // filter Tipo => select
 function onSearchSiteType(th, name_column) {
+    return;
+    // disabilitato TMP
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
         <div class="div-body-dialog-bootbox">
             <select id="searchTextSiteType_Select" class="form-control">
                 <option value="" ${!searchTextSiteType ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allSiteType).map(x => `
+                ${reduceSelectType(siteType).map(x => `
                     <option value="${x.value}" ${searchTextSiteType && parseInt(searchTextSiteType) === x.value ? "selected" : ""}>
                         ${x.text}
                     </option>
@@ -553,7 +558,7 @@ function onSearchSiteType(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteType));
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(siteType));
                     searchTextSiteType = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -571,7 +576,7 @@ function onSearchSiteType(th, name_column) {
                 className: "btn-primary",
                 callback: function () {
                     let selectedValue = document.getElementById("searchTextSiteType_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteType));
+                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(siteType));
                     searchTextSiteType = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -580,6 +585,7 @@ function onSearchSiteType(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteType_Select");
+        activeDragBootbox();
     });
 }
 
@@ -632,6 +638,7 @@ function onSearchSiteSubType(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteSubType_Select");
+        activeDragBootbox();
     });
 }
 
@@ -687,6 +694,7 @@ function onSearchSiteRegion(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteRegion_Select");
         filterRegionsOnOpen();
+        activeDragBootbox();
     });
 }
 // Filtro delle Regioni (update) – integra anche il controllo sul Tenant
@@ -787,6 +795,7 @@ function onSearchSiteProvince(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextSiteProvince_Select");
         filterProvincesOnOpen();
+        activeDragBootbox();
     });
 }
 // Filtro delle Province (update) – integra anche il controllo sul Tenant
@@ -872,6 +881,7 @@ function onSearchSiteCity(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchCityInput");
         initializeAutocomplete();
+        activeDragBootbox();
     });
 }
 // Inizializza l’autocomplete sul campo #searchCityInput per le città
@@ -934,6 +944,14 @@ function reduceSelectGeneral(list) {
     return list.map(item => ({
         text: item.Name,
         value: item.Id,
+    }));
+}
+
+function reduceSelectType(list) {
+
+    return list.map(item => ({
+        text: item.SiteTypeName,
+        value: item.SiteTypeID,
     }));
 }
 
@@ -1372,7 +1390,7 @@ const filterConfig = [
         set filter_value(value) { return searchTextSiteType = value; },
         type: "select",
         include: true,
-        get filterOptions() { return reduceSelect(siteType); },
+        get filterOptions() { return reduceSelectType(siteType); },
 
         funzioneCallback: (value) => console.log(`Filtro tipo: ${value}`)
     },

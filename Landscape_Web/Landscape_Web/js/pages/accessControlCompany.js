@@ -227,6 +227,7 @@ function onSearchAcsCompanyID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsCompanyID_Input");
+        activeDragBootbox();
     });
  
 }
@@ -274,6 +275,7 @@ function onSearchAcsCompanyName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsCompanyName_Input");
+        activeDragBootbox();
     });
  
 }
@@ -320,6 +322,7 @@ function onSearchAcsCompanyDescription(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsCompanyDescription_Input");
+        activeDragBootbox();
     });
  
 }
