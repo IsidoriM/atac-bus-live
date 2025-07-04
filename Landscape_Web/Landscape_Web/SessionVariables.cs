@@ -15,6 +15,8 @@ namespace Landscape.Web
         public int RoleID { get; set; }
         public int SiteID { get; set; }
         public string PrivateIP { get; set; }
+        public List<AuthUserFunction> SecurityView { get; set; }
+
         public String UserSurname { get; set; }
         public String UserGivenName { get; set; }
         public String ClientID { get; set; }
@@ -33,7 +35,7 @@ namespace Landscape.Web
 
         public SessionVariables(int _UserID, String _Username, string _UserGivenName, string _UserSurname, int _RoleID, int _SiteID, SiteInfo _SiteInfo,
                                 String _ClientID, bool _CommandsEnabled, bool _MaskPrivacy, bool _PwdChangeRequired,
-                                int _TenantID, List<Tenant> _Tenants, bool _UserVirtualReception, string privateIP)
+                                int _TenantID, List<Tenant> _Tenants, bool _UserVirtualReception, string privateIP, List<AuthUserFunction> jsonSecurity)
         {
             UserID = _UserID;
             Username = _Username;
@@ -52,6 +54,7 @@ namespace Landscape.Web
             Tenants = _Tenants;
             VrReception = _UserVirtualReception;
             PrivateIP = privateIP;
+            SecurityView = jsonSecurity;
         }
     }
 }
