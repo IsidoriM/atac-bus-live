@@ -85,6 +85,16 @@ namespace Landscape.Server
             return int.Parse(GetClaim(Controller, "OneRoleID"));
         }
 
+        public static string GetCurrentClientIP(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneClientIP");
+        }
+
+        public static string GetCurrentSessionID(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneSessionID");
+        }
+
         public static void SetCurrentTenantID(ApiController Controller, int TenantID)
         {
             if (TenantID < 1)
