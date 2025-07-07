@@ -658,10 +658,6 @@
       <Project>{cb921ad9-bdd5-43b7-a012-bebcb2826c3a}</Project>
       <Name>Landscape.DB</Name>
     </ProjectReference>
-    <ProjectReference Include="..\CallBridge\CallBridge.csproj">
-      <Project>{ac4a4c42-4386-45e7-b7f8-e8d3ab0f9be2}</Project>
-      <Name>CallBridge</Name>
-    </ProjectReference>
     <ProjectReference Include="..\WriteLog\WriteLog.csproj">
       <Project>{716056a8-da35-43d9-942b-8aa1bccc8f9f}</Project>
       <Name>WriteLog</Name>
