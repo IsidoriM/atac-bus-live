@@ -162,6 +162,10 @@ function getData() {
     _api("GetList", "AttribAssign", "AttribAssignDeviceModelGet", "0/0", getAttrib);
     _api("GetList", "AlarmState", "AlarmStateGet", "0", getAlarmState);
 
+    // Selzione filtri caricamento pagina
+    if (_vars.Tenants?.length > 0)
+        self.selectedTenants = ko.observableArray(_vars.Tenants.map(function (tenant) { return tenant.TenantID; }));
+
     tenants = _vars.Tenants;
     ko.mapping.fromJS(tenants, {}, alarmViewModel.Tenants);
 
@@ -234,7 +238,8 @@ function AlarmViewModel() {
     self.selectedState = ko.observable();
 
     self.Tenants = ko.observableArray([]);
-    self.selectedTenants = ko.observableArray([_vars.TenantID]);
+    //self.selectedTenants = ko.observableArray([_vars.TenantID]);
+    self.selectedTenants = ko.observableArray(self.Tenants().map(function (tenant) { return tenant.TenantID(); }));
 
     self.selectedDeviceChanged = ko.computed(function () {
         var x = self.selectedDeviceID();
