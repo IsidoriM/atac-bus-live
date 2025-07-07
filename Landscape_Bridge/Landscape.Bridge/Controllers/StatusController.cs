@@ -27,7 +27,7 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetLastUpdate")]
         public HttpResponseMessage GetLastUpdate()
         {
-            return bridge.CallGet(core.getUrl($"Status/GetLastUpdate"));
+            return this.CallGet(core.getUrl($"Status/GetLastUpdate"));
         }
 
         //RDD datetime server UTC
@@ -35,14 +35,14 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetServerTime")]
         public HttpResponseMessage GetServerTime()
         {
-            return bridge.CallGet(core.getUrl($"Status/GetServerTime"));
+            return this.CallGet(core.getUrl($"Status/GetServerTime"));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("GetLastUpdate/{SiteID}")]
         public HttpResponseMessage GetLastUpdate(int SiteID)
         {
-            return bridge.CallGet(core.getUrl($"Status/GetLastUpdate/{SiteID}"));
+            return this.CallGet(core.getUrl($"Status/GetLastUpdate/{SiteID}"));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -50,7 +50,7 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusDeviceGet(StatusDeviceParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            return bridge.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -58,7 +58,7 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusAlarmGet(StatusAlarmParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            return bridge.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -70,7 +70,7 @@ namespace Landscape.WebSite.Controllers
             if(Global.AllTenantsEnabled(this))
                 Params.UserID = -1;
 
-            return bridge.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -78,21 +78,21 @@ namespace Landscape.WebSite.Controllers
         public HttpResponseMessage StatusHistoryGet(StatusHistoryParam Params)
         {
             Params.UserID = Global.GetCurrentUserID(this);
-            return bridge.CallPost(core.getUrl($"Status/StatusHistoryGet"), core.Content<StatusHistoryParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusHistoryGet"), core.Content<StatusHistoryParam>(Params));
         }
 
         [Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGet")]
         public HttpResponseMessage StatusClassHistoryGet(StatusClassHistoryParam Params)
         {
-            return bridge.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
         }
 
         [Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGetNotify")]
         public HttpResponseMessage StatusClassHistoryGetNotify(StatusClassHistoryParam Params)
         {
-            return bridge.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
@@ -104,14 +104,14 @@ namespace Landscape.WebSite.Controllers
             if(Global.AllTenantsEnabled(this))
                 UserID = -1;
 
-           return bridge.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
+           return this.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusAlarmNotifyLevelGet")]
         public HttpResponseMessage StatusAlarmNotifyLevelGet()
         {
-          return bridge.CallGet(core.getUrl($"Status/StatusAlarmNotifyLevelGet"));
+          return this.CallGet(core.getUrl($"Status/StatusAlarmNotifyLevelGet"));
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
@@ -121,35 +121,35 @@ namespace Landscape.WebSite.Controllers
             Params.UserID = Global.GetCurrentUserID(this);
             Params.RoleID = Global.GetCurrentRoleID(this);
 
-            return bridge.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
+            return this.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}")]
         public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID)
         {
-            return bridge.CallGet(core.getUrl($"Status/StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}/{Global.GetCurrentUserID(this)}"));
+            return this.CallGet(core.getUrl($"Status/StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}/{Global.GetCurrentUserID(this)}"));
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusNotifiedUpd/{StatusID}")]
         public HttpResponseMessage StatusNotifiedUpd(String StatusID)
         {
-            return bridge.CallGet(core.getUrl($"Status/StatusNotifiedUpd/{StatusID}"));
+            return this.CallGet(core.getUrl($"Status/StatusNotifiedUpd/{StatusID}"));
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}")]
         public HttpResponseMessage StatusClassHistoryNotifyFeedbackUpd(int StatusHistoryID, string FeedbackDate)
         {
-            return bridge.CallGet(core.getUrl($"Status/StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}"));
+            return this.CallGet(core.getUrl($"Status/StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}"));
         }
 
         [Authorize(Roles = "Admin, AcsOperator,  Operator")]
         [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
         public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
         {
-           return bridge.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
+           return this.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
         }
     }
 }

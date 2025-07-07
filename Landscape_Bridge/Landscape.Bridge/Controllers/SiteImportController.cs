@@ -22,7 +22,7 @@ namespace Landscape.Bridge.Controllers
         {
             Item.UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl("SiteImport/ImportFile");
-            return bridge.CallPost(command, core.Content<AcsFile>(Item));
+            return this.CallPost(command, core.Content<AcsFile>(Item));
 
         }
     }

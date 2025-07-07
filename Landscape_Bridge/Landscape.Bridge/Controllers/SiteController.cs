@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
                 UserID = -1;
 
             string command = core.getUrl($"Site/SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}/{UserID}/{RoleID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Site/SiteUserGet/{UserID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SiteSubtypeGet()
         {
             string command = core.getUrl($"Site/SiteSubtypeGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -58,7 +58,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SiteTypeGet()
         {
             string command = core.getUrl($"Site/SiteTypeGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -66,7 +66,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RegionGet()
         {
             string command = core.getUrl($"Site/RegionGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -75,7 +75,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Site/SiteInfoGet/{SiteID}/{UserID}/-1");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -84,7 +84,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Site/SiteInfoGet/{SiteID}/{UserID}/{TenantID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -99,7 +99,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<site>(acs);
             string command = core.getUrl("Site/SiteUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -114,7 +114,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<site>(acs);
             string command = core.getUrl("Site/SitePositionUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -124,7 +124,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
@@ -132,7 +132,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SiteTenantGetAsync(int SiteID)
         {
             string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -149,7 +149,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("Site/SiteFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

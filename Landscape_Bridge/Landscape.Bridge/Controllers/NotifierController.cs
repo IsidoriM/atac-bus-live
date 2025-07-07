@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage FormatAlarmTextAsync(int MultiattribID, int MultiAttribStateID, int DeviceID, int ConfigID, int ConfigValue)
         {
             string command = core.getUrl($"Notifier/FormatAlarmText/{MultiattribID.ToString()}/{MultiAttribStateID.ToString()}/{DeviceID.ToString()}/{ConfigID.ToString()}/{ConfigValue.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Email>(email);
             string command = core.getUrl("Notifier/SendEmail");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage UpdateConfigAsync()
         {
             string command = core.getUrl($"Notifier/UpdateConfig");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserGateGetAsync(int AcsUserID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeSN/*, int PageNumber, int PageSize*/)
         {
             string command = core.getUrl($"AcsUserGate/AcsUserGateGet/{AcsUserID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeSN}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserGatePmlGetAsync(int DeviceParentID)
         {
             string command = core.getUrl($"AcsUserGate/AcsUserGatePmlGet/{DeviceParentID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

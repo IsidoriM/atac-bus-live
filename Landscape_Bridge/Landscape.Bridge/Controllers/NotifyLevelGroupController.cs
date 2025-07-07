@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
             string command = core.getUrl($"NotifylevelGroup/NotifyLevelGroupGet/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

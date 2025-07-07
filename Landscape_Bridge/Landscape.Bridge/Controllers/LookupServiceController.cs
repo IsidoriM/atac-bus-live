@@ -16,7 +16,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LogAcsFileImportGet()
         {
             string command = core.getUrl($"LookupService/LookupServiceGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
        

@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             int AcsUserID, string AcsUserLastName, string AcsUserEmail, string AcsDeliveryToken, string DateFrom, string DateTo, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{TenantID.ToString()}/{AcsUserBadgeDeliveryID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsUserName}/{AcsUserID.ToString()}/{AcsUserLastName}/{AcsUserEmail}/{AcsDeliveryToken}/{DateFrom}/{DateTo}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserBadgeDeliveryGetBadgeAsync(string AcsUserDeviceMobileInfo, string AcsDeliveryToken)
         {
             string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<acsUserBadgeDelivery>(acs);
             string command = core.getUrl("AcsUserBadgeDelivery/AcsUserBadgeDeliveryUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

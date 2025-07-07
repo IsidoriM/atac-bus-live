@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TagGetAsync(int TagID, int PageNumber, int PageSize, String TagName)
         {
             string command = core.getUrl($"Tag/TagGet/{TagID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TagName.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Tag>(Item);
             string command = core.getUrl("Tag/TagUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TagDelAsync(int TagID)
         {
             string command = core.getUrl($"Tag/TagDel/{TagID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

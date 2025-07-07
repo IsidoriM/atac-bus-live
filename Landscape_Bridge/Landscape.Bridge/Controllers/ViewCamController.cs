@@ -20,21 +20,21 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("ViewCamGet/{ViewID}")]
         public HttpResponseMessage ViewCamGet(int ViewID)
         {
-           return bridge.CallGet(core.getUrl($"Streaming/ViewCamGet/{ViewID}"));
+           return this.CallGet(core.getUrl($"Streaming/ViewCamGet/{ViewID}"));
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("ViewCamUpd")]
         public HttpResponseMessage ViewCamUpd(ViewCam Item)
         {
-             return bridge.CallPost(core.getUrl($"Streaming/ViewUpd"), core.Content<ViewCam>(Item));
+             return this.CallPost(core.getUrl($"Streaming/ViewUpd"), core.Content<ViewCam>(Item));
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ViewCamDel/{ViewCamID}")]
         public HttpResponseMessage ViewCamDel(int ViewCamID)
         {
-            return bridge.CallGet(core.getUrl($"Streaming/ViewCamDel/{ViewCamID}"));
+            return this.CallGet(core.getUrl($"Streaming/ViewCamDel/{ViewCamID}"));
         }
     }
 }

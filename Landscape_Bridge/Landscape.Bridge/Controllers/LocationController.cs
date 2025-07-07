@@ -29,7 +29,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Location/LocationAdminGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
                 UserID = -1;
 
             string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{-1}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -53,7 +53,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Location/LocationUserGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -70,7 +70,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LocationInfoGetAsync(int LocationID, int GetThumbs)
         {
             string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/-1");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LocationInfoByTenantGet(int LocationID, int GetThumbs, int TenantID)
         {
             string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/{TenantID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -87,7 +87,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -96,7 +96,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -111,7 +111,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<location>(acs);
             string command = core.getUrl("Location/LocationUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
@@ -119,7 +119,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LocationTenantGetAsync(int LocationID)
         {
             string command = core.getUrl($"Location/LocationTenantGet/{LocationID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -129,7 +129,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 
@@ -147,7 +147,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("Location/LocationFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

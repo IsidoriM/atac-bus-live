@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceStatusIconGetAsync(int DeviceStatusIconID, int PageNumber, int PageSize, String DeviceTypeName)
 		{
             string command = core.getUrl($"DeviceStatusIcon/DeviceStatusIconGet/{DeviceStatusIconID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<DeviceStatusIcon>(Item);
             string command = core.getUrl("DeviceStatusIcon/DeviceStatusIconUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage DeviceStatusIconDelAsync(int DeviceStatusIconID)
 		{
             string command = core.getUrl($"DeviceStatusIcon/DeviceStatusIconDel/{DeviceStatusIconID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

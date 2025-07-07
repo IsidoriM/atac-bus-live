@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StatusAlertGetAsync(int SiteID)
         {
             string command = core.getUrl($"StatusAlert/StatusAlertGet/{SiteID.ToString()}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

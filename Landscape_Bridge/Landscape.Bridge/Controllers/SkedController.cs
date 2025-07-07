@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Sked>(Item);
             string command = core.getUrl("Sked/SkedUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<SkedCloneDay>(Item);
             string command = core.getUrl("Sked/SkedCloneDay");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedDelAsync(int SkedID, String SkedDate)
         {
             string command = core.getUrl($"Sked/SkedDel/{SkedID.ToString()}/{SkedDate}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

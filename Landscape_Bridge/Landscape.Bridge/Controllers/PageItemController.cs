@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PageItemGetAsync(int PageID, int PageItemParentID)
         {
             string command = core.getUrl($"PageItem/PageItemGet/{PageID.ToString()}/{PageItemParentID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<PageItem>(Item);
             string command = core.getUrl("PageItem/PageItemUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PageItemDelAsync(int PageItemID)
         {
             string command = core.getUrl($"PageItem/PageItemDel/{PageItemID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

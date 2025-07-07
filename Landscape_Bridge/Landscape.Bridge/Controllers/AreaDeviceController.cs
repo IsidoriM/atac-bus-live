@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AreaDeviceGetAsync(int AreaDeviceID, int PageNumber, int PageSize, String AreaName, String DeviceName)
         {
             string command = core.getUrl($"AreaDevice/AreaDeviceGet/{AreaDeviceID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AreaName}/{DeviceName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AreaDevice>(Item);
             string command = core.getUrl("AreaDevice/AreaDeviceUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AreaDeviceDelAsync(int AreaDeviceID)
         {
             string command = core.getUrl($"AreaDevice/AreaDeviceDel/{AreaDeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

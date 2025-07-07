@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsAuthCategoryGroupGet(int AcsAuthCategoryGroupID, int AcsGateGroupID, int AcsCategoryID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsAuthCategoryGroup/AcsAuthCategoryGroupGet/{AcsAuthCategoryGroupID.ToString()}/{AcsGateGroupID.ToString()}/{AcsCategoryID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<acsAuthCategoryGroup>(acs);
             string command = core.getUrl("AcsAuthCategoryGroup/AcsAuthCategoryGroupUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

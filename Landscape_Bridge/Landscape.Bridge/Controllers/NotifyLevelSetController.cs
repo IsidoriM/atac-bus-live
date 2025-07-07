@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelSetGetAsync(int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
         {
             string command = core.getUrl($"NotifyLevelSet/NotifyLevelSetGet/{NotifyLevelSetID.ToString()}/{DeviceID.ToString()}/{SiteID.ToString()}/{LocationID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceName}/{MultiAttribName}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyEdgeDeviceGetAsync()
         {
             string command = core.getUrl($"NotifyLevelSet/NotifyEdgeDeviceGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyEdgeUsersGetAsync(int NotifyGroupID)
         {
             string command = core.getUrl($"NotifyLevelSet/NotifyEdgeUsersGet/{NotifyGroupID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<NotifyLevelSet>(Item);
             string command = core.getUrl("NotifyLevelSet/NotifyLevelSetUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -56,7 +56,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<NotifyLevelSet>(Item);
             string command = core.getUrl("NotifyLevelSet/NotifyLevelSetChk");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -64,7 +64,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelSetDelAsync(int NotifyLevelSetID)
         {
             string command = core.getUrl($"NotifyLevelSet/NotifyLevelSetDel/{NotifyLevelSetID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -72,7 +72,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelSetFillAsync(int DefaultLevelID)
         {
             string command = core.getUrl($"NotifyLevelSet/NotifyLevelSetFill/{DefaultLevelID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

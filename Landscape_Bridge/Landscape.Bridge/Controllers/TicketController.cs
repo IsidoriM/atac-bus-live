@@ -37,7 +37,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Ticket/TicketGet/{TicketID.ToString()}/{SiteID.ToString()}/{TicketDeviceID.ToString()}/{TicketAttribID.ToString()}/{TicketMultiAttribStateID.ToString()}/{TicketOwnerUserID.ToString()}/" +
                         $"{TicketAssignedUserID.ToString()}/{TicketTicketMinStatusID.ToString()}/{TicketTicketMaxStatusID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TicketDescr}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator, Technician")]
@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<ticket>(acs);
             string command = core.getUrl("Ticket/TicketUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -61,7 +61,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Ticket/TicketDel/{TicketID.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

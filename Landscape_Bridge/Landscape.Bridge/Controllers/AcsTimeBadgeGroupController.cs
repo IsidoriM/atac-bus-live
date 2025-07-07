@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsTimeBadgeGroupGetAsync(int AcsTimeBadgeGroupID, int AcsAuthBadgeGroupID, int AcsTimeID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupGet/{AcsTimeBadgeGroupID.ToString()}/{AcsAuthBadgeGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         //    };
         //    StringContent parameter = core.Content<acsTimeBadgeGroup>(acs);
         //    string command = core.getUrl("AcsTimeBadgeGroup/AcsTimeBadgeGroupUpd");
-        //    return bridge.CallPost(command, parameter);
+        //    return this.CallPost(command, parameter);
         //}
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         //{
         //    int TenantID = Global.GetCurrentTenantID(this);
         //    string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID.ToString()}/{TenantID.ToString()}");
-        //    return bridge.CallGet(command);
+        //    return this.CallGet(command);
         //}
     }
 }

@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ViewLayoutGetAsync(int ViewLayoutID, String ViewLayoutName, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"ViewLayout/ViewLayoutGet/{ViewLayoutID.ToString()}/{ViewLayoutName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

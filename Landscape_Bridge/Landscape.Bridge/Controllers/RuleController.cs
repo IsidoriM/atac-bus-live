@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleGetAsync(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName)
         {
             string command = core.getUrl($"Rule/RuleGet/{RuleID.ToString()}/{RuleSiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{RuleName}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<rule>(acs);
             string command = core.getUrl("Rule/RuleUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -46,7 +46,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleIsOrUpdAsync(int RuleID, int RuleIsOR)
         {
             string command = core.getUrl($"Rule/RuleIsOrUpd/{RuleID.ToString()}/{RuleIsOR.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -54,7 +54,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleDelAsync(int RuleID)
         {
             string command = core.getUrl($"Rule/RuleDel/{RuleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

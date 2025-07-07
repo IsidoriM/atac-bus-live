@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<statusHistoryStatParam>(acs);
             string command = core.getUrl("StatusHistoryStat/StatusHistoryStatGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<statusHistoryStatParam>(acs);
             string command = core.getUrl("StatusHistoryStat/StatusHistoryStatChartGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

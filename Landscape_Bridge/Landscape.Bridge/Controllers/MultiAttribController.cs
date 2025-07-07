@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage MultiAttribGetAsync(int MultiAttribID, int PageNumber, int PageSize, String MultiAttribName)
 		{
             string command = core.getUrl($"MultiAttrib/MultiAttribGet/{MultiAttribID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{MultiAttribName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<MultiAttrib>(Item);
             string command = core.getUrl("MultiAttrib/MultiAttribUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage MultiAttribDelAsync(int MultiAttribID)
 		{
             string command = core.getUrl($"MultiAttrib/MultiAttribDel/{MultiAttribID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage MultiAttribChkAddAsync(int MultiAttribID, int AttribID)
         {
             string command = core.getUrl($"MultiAttrib/MultiAttribChkAdd/{MultiAttribID.ToString()}/{AttribID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

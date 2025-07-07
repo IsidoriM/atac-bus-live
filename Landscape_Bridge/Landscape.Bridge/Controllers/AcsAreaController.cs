@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
         //    string AreaIsOutside = (AcsAreaIsOutside == null) ? "null" : AcsAreaIsOutside.ToString().ToUpper();
         //    int TenantID = Global.GetCurrentTenantID(this);
         //    string command = core.getUrl($"AcsArea/AcsAreaGet/{AcsAreaID.ToString()}/{AcsAreaName}/{AcsLocationID.ToString()}/{AreaIsOutside}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
-        //    return bridge.CallGet(command);
+        //    return this.CallGet(command);
         //}
 
         [Authorize(Roles = "Admin, Operator")]
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsArea>(Item);
             string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin,  Operator")]
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsAreaDel(int AcsAreaID)
         {
             string command = core.getUrl($"AcsAreaDel/{AcsAreaID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
     }

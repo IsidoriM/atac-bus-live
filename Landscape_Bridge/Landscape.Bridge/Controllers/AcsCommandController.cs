@@ -21,7 +21,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsCommandGetAsync(int Param)
         {
             string command = core.getUrl($"AcsCommand/AcsCommandGet/{Param.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsCommandDelAsync(int AcsCommandID)
         {
             string command = core.getUrl($"AcsCommand/AcsCommandDel/{AcsCommandID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 

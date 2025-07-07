@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ProcedureStepGetAsync(int ProcedureStepID, int ProcedureStepProcedureID, int PageNumber, int PageSize, String ProcedureStepDescr)
         {
             string command = core.getUrl($"ProcedureStep/ProcedureStepGet/{ProcedureStepID.ToString()}/{ProcedureStepProcedureID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{ProcedureStepDescr}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<ProcedureStep>(Item);
             string command = core.getUrl("ProcedureStep/ProcedureStepUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ProcedureStepDelAsync(int ProcedureStepID)
         {
             string command = core.getUrl($"ProcedureStep/ProcedureStepDel/{ProcedureStepID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -48,7 +48,7 @@ namespace Landscape.Server.Controllers
                                                     int ProcedureStepOrder1, int ProcedureStepOrder2)
         {
             string command = core.getUrl($"ProcedureStep/ProcedureStepSwp/{ProcedureStepID1.ToString()}/{ProcedureStepID2.ToString()}/{ProcedureStepOrder1.ToString()}/{ProcedureStepOrder2.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
                 UserID = -1;
 
             string command = core.getUrl($"Device/DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -61,7 +61,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<device>(acs);
             string command = core.getUrl("Device/DeviceUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -69,7 +69,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DevicePosUpdAsync(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
         {
             string command = core.getUrl($"Device/DevicePosUpd/{DeviceID.ToString()}/{DevicePlanPosX.ToString()}/{DevicePlanPosY.ToString()}/{IsSubPlan.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceModelSetAsync(int DeviceID, int DeviceModelID)
         {
             string command = core.getUrl($"Device/DeviceModelSet/{DeviceID.ToString()}/{DeviceModelID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -86,7 +86,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceLinkUpdAsync(int DeviceID, int DeviceLinkID)
         {
             string command = core.getUrl($"Device/DeviceLinkUpd/{DeviceID.ToString()}/{DeviceLinkID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles= "Admin, Operator")]
@@ -96,7 +96,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -113,7 +113,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("Device/DeviceFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

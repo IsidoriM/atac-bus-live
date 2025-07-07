@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TreeNodeGetAsync(int TreeNodeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
             string command = core.getUrl($"TreeNode/TreeNodeGet/{TreeNodeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TreeNodeGetParentAsync(int ChildrenDeviceModelID, int SiteID)
         {
             string command = core.getUrl($"TreeNode/TreeNodeGetParent/{ChildrenDeviceModelID.ToString()}/{SiteID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<TreeNode>(Item);
             string command = core.getUrl("TreeNode/TreeNodeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TreeNodeDelAsync(int TreeNodeID)
         {
             string command = core.getUrl($"TreeNode/TreeNodeDel/{TreeNodeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TreeNodeChkAddAsync(int TreeNodeDeviceTypeID, int TreeNodeParentDeviceTypeID)
         {
             string command = core.getUrl($"TreeNode/TreeNodeChkAdd/{TreeNodeDeviceTypeID.ToString()}/{TreeNodeParentDeviceTypeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

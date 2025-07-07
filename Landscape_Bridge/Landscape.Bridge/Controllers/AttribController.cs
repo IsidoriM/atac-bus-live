@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AttribGetAsync(int AttribID, int FromPmlOnly, int PageNumber, int PageSize, String AttribName)
 		{
             string command = core.getUrl($"Attrib/AttribGet/{AttribID.ToString()}/{FromPmlOnly.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<Attrib>(Item);
             string command = core.getUrl("Attrib/AttribUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage AttribDelAsync(int AttribID)
 		{
             string command = core.getUrl($"Attrib/AttribDel/{AttribID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

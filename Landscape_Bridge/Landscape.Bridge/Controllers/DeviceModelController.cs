@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceModelGetAsync(int DeviceModelID, int PageNumber, int PageSize, String DeviceModelName)
         {
             string command = core.getUrl($"DeviceModel/DeviceModelGet/{DeviceModelID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceModelName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StatValueDeviceModelGetAsync()
         {
             string command = core.getUrl($"DeviceModel/StatValueDeviceModelGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<DeviceModel>(Item);
             string command = core.getUrl("DeviceModel/DeviceModelUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceModelDelAsync(int DeviceModelID)
         {
             string command = core.getUrl($"DeviceModel/DeviceModelDel/{DeviceModelID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

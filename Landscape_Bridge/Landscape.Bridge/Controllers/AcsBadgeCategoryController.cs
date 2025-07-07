@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsBadgeCategory>(acs);
             string command = core.getUrl("AcsBadgeCategory/AcsBadgeCategoryUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -46,7 +46,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID)
         {
             string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

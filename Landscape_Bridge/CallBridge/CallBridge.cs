@@ -10,27 +10,34 @@ using System.Xml.Linq;
 using WriteLog.Core;
 using WriteLog.Models;
 
-
 namespace CallBridge
 {
     public static class bridge
     {
-        public static HttpResponseMessage CallGet(string command)
+        public static HttpResponseMessage CallGet(dynamic global, string command)
         {
             using (HttpClient client = new HttpClient())
             {
                 HttpRequestMessage requestMessage = new
                 HttpRequestMessage(HttpMethod.Get, command);
+                
+                requestMessage.Headers.Add("X-UserID", global.GetCurrentUserID());
+                requestMessage.Headers.Add("X-ClientIP", global.GetCurrentClientIP());
+
                 return client.SendAsync(requestMessage).Result;
             }
         }
 
-        public static HttpResponseMessage CallPost(string command, StringContent cache)
+        public static HttpResponseMessage CallPost(dynamic global, string command, StringContent cache)
         {
             using (HttpClient client = new HttpClient())
             {
                 HttpRequestMessage requestMessage = new
                 HttpRequestMessage(HttpMethod.Post, command);
+
+                requestMessage.Headers.Add("X-UserID", global.GetCurrentUserID());
+                requestMessage.Headers.Add("X-ClientIP", global.GetCurrentClientIP());
+
                 requestMessage.Content = cache;
                 return client.SendAsync(requestMessage).Result;
             }

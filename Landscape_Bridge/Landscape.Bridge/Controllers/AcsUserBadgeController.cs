@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
             string BadgeActive = (AcsUserBadgeActive == null) ? "null" : AcsUserBadgeActive.ToString().ToUpper();
             string BadgeOffline = (AcsUserBadgeActive == null) ? "null": AcsUserBadgeActive.ToString().ToUpper();
             string command = core.getUrl($"AcsUserBadge/AcsUserBadgeGet/{AcsUserBadgeID.ToString()}/{AcsUserID.ToString()}/{AcsBadgeID.ToString()}/{AcsUserBadgeDateStart}/{AcsUserBadgeDateEnd}/{BadgeActive}/{BadgeOffline}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             string AcsUserLastName, string AcsUserFiscalCode, int AcsUserTenantID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTenantID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsUserBadge/AcsUserBadgeAssignmentGet/{AcsUserBadgeID.ToString()}/{AcsUserID.ToString()}/{AcsBadgeID.ToString()}/{AcsUserName}/{AcsUserLastName}/{AcsUserFiscalCode}/{AcsUserTenantID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTenantID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<acsUserBadge>(acs);
             string command = core.getUrl("AcsUserBadge/AcsUserBadgeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -63,7 +63,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserBadgeDelAsync(int AcsUserBadgeID)
         {
             string command = core.getUrl($"AcsUserBadge/AcsUserBadgeDel/{AcsUserBadgeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -80,7 +80,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("AcsUserBadge/AcsUserBadgeFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

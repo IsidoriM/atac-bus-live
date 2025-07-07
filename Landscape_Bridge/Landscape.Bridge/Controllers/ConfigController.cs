@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ConfigGetAsync(int ConfigID, int ConfigIDMin, int ConfigIDMax)
         {
             string command = core.getUrl($"Config/ConfigGet/{ConfigID.ToString()}/{ConfigIDMin.ToString()}/{ConfigIDMax.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ConfigGetByNameAsync(String ConfigName)
         {
             string command = core.getUrl($"Config/ConfigGetByName/{ConfigName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Config>(Item);
             string command = core.getUrl("Config/ConfigUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }
