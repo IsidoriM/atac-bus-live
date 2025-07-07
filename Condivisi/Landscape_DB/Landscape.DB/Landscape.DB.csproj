@@ -61,6 +61,7 @@
     <Compile Include="BLL\AcsUserBadgeDelivery_BLL.cs" />
     <Compile Include="BLL\AcsUserType_BLL.cs" />
     <Compile Include="BLL\AlarmCommands_BLL.cs" />
+    <Compile Include="BLL\AuditTrail_BLL.cs" />
     <Compile Include="BLL\Dashboard_BLL.cs" />
     <Compile Include="BLL\Gender_BLL.cs" />
     <Compile Include="BLL\LogAcsFileImport_BLL.cs" />
@@ -169,6 +170,7 @@
     <Compile Include="DAL\AcsUserBadgeDelivery_DAL.cs" />
     <Compile Include="DAL\AcsUserType_DAL.cs" />
     <Compile Include="DAL\AlarmCommands_DAL.cs" />
+    <Compile Include="DAL\AuditTrail_DAL.cs" />
     <Compile Include="DAL\Gender_DAL.cs" />
     <Compile Include="DAL\Dashboard_DAL.cs" />
     <Compile Include="DAL\LogAcsFileImport_DAL.cs" />
@@ -300,6 +302,7 @@
     <Compile Include="DML\AdRole.cs" />
     <Compile Include="DML\AdRoleTenant.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\AuditTrail_DML.cs" />
     <Compile Include="DML\AuthRoleTags_DML.cs" />
     <Compile Include="DML\AuthGrantRole_DML.cs" />
     <Compile Include="DML\AuthUserFunction_DML.cs" />

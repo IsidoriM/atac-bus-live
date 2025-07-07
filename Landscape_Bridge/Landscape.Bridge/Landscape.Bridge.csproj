@@ -474,6 +474,7 @@
     <Compile Include="Controllers\AreaDeviceController.cs" />
     <Compile Include="Controllers\AttribAssignController.cs" />
     <Compile Include="Controllers\AttribController.cs" />
+    <Compile Include="Controllers\AuditTrailController.cs" />
     <Compile Include="Controllers\AuthController.cs" />
     <Compile Include="Controllers\CamRecController.cs" />
     <Compile Include="Controllers\CityController.cs" />
