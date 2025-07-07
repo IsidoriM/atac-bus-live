@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StreamDestGetAsync(int CamDeviceID, int ViewID, int DispatcherDeviceID)
         {
             string command = core.getUrl($"Stream/StreamDestGet/{CamDeviceID.ToString()}/{ViewID.ToString()}/{DispatcherDeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StreamPmlDestGetAsync(int PmlDeviceID)
         {
             string command = core.getUrl($"Stream/StreamPmlDestGet/{PmlDeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<CamAlive>(Alive);
             string command = core.getUrl("Stream/StreamAlive");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, System")]
@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<CamSnapshot>(Snap);
             string command = core.getUrl("Stream/SetSnapshot");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -60,7 +60,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage GetSnapshotAsync(int CommandID)
         {
             string command = core.getUrl($"Stream/GetSnapshot/{CommandID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

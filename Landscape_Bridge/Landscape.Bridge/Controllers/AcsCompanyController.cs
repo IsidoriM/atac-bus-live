@@ -21,7 +21,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsCompanyGetAsync(int AcsCompanyID, string AcsCompanyName, string AcsCompanyDescription,int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsCompany/AcsCompanyGet/{AcsCompanyID.ToString()}/{AcsCompanyName}/{AcsCompanyDescription}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsCompany>(Item);
             string command = core.getUrl("AcsCompany/AcsCompanyUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsCompanyDelAsync(int AcsCompanyID)
         {
             string command = core.getUrl($"AcsCompany/AcsCompanyDel/{AcsCompanyID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

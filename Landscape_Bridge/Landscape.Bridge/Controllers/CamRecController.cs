@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage CamRecGetAsync(int DeviceID)
         {
             string command = core.getUrl($"CamRec/CamRecGet/{DeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

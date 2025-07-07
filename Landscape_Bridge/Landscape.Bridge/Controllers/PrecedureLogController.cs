@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"ProcedureLog/ProcedureLogNewGet/{TicketID.ToString()}/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}/{StatusUpdate}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

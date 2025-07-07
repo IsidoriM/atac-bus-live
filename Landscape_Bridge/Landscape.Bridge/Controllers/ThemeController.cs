@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ThemeGetAsync()
         {
             string command = core.getUrl($"Theme/ThemeGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

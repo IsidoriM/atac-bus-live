@@ -19,8 +19,8 @@ namespace Landscape.Server.Controllers
         {
             string command = core.getUrl($"RuleConditionType/RuleConditionTypeGet/{RuleConditionTypeID.ToString()}/{RuleConditionTypeDataTypeID.ToString()}");
             HttpResponseMessage http = null;
-            return bridge.CallGet(command);
-            //HttpResponseMessage response = bridge.CallGet(command);
+            return this.CallGet(command);
+            //HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
             //{
             //    var _response = response.Content.ReadAsStringAsync();

@@ -515,7 +515,7 @@ function onSearchAcsBadgeID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeID_Input");
-        //$("#searchTextAcsBadgeID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -563,6 +563,7 @@ function onSearchAcsBadgeCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeCode_Input");
+        activeDragBootbox();
     });
 }
 
@@ -610,6 +611,7 @@ function onSearchAcsBadgeSN(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeSN_Input");
+        activeDragBootbox();
     });
 }
 
@@ -674,10 +676,10 @@ function onSearchAcsBadgeTenant(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerT");
-
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
     });
 }
 
@@ -746,6 +748,8 @@ function onSearchAcsBadgeAssigned(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnAssignedFalse").classList.remove("active");
         });
+        activeDragBootbox();
+
     });
 }
 
@@ -822,6 +826,8 @@ function onSearchAcsUserBadgeActive(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnActiveFalse").classList.remove("active");
         });
+        activeDragBootbox();
+
     });
 }
 
@@ -893,6 +899,8 @@ function onSearchTimeAdjustment(th, name_column) {
             document.getElementById("searchHours_Input").value = hours;
             document.getElementById("searchMinutes_Input").value = minutes;
         }
+        activeDragBootbox();
+
     });
 }
 
@@ -955,6 +963,7 @@ function onSearchAcsBadgeStartDate(th, name_column) {
         });
 
         attachFocusAndEnter("searchTxtAcsUserBadgeDateStart_Input");
+        activeDragBootbox();
     });
 }
 
@@ -1017,7 +1026,7 @@ function onSearchAcsBadgeEndDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserBadgeDateEnd_Input");
-
+        activeDragBootbox();
     });
 }
 

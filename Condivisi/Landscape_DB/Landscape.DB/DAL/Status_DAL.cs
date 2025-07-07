@@ -16,7 +16,10 @@ namespace Landscape.DB.DAL
 
         public SqlDataReader StatusAlarmGet(StatusAlarmParam Params)
         {
+            DataRow row;
             SqlCommand oComm = null;
+            var table = new DataTable();
+            table.Columns.Add("Value", typeof(int));
             SqlDataReader oReader = null;
 
             try
@@ -49,7 +52,18 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@LocationID", SqlDbType.Int).Value = Params.LocationID;
                 oComm.Parameters.Add("@PlanID", SqlDbType.Int).Value = Params.PlanID;
 
+                foreach (int t in Params.Tenants)
+                {
+                    row = table.NewRow();
+                    row["Value"] = t;
+                    table.Rows.Add(row);
+                }
 
+                var parameter = oComm.CreateParameter();
+                parameter.TypeName = "Table_INT";
+                parameter.Value = table;
+                parameter.ParameterName = "@Tenants";
+                oComm.Parameters.Add(parameter);
 
                 oReader = oComm.ExecuteReader();
                 return oReader;

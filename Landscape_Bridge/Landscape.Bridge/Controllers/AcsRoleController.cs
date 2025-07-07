@@ -21,7 +21,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsRoleGetAsync(int AcsRoleID, string AcsRoleName, string AcsRoleDescription, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsRole/AcsRoleGet/{AcsRoleID.ToString()}/{AcsRoleName}/{AcsRoleDescription}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsRole>(Item);
             string command = core.getUrl("AcsRole/AcsRoleUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsRoleDelAsync(int AcsRoleID)
         {
             string command = core.getUrl($"AcsRole/AcsRoleDel/{AcsRoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

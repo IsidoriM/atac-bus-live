@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PatrolViewGetAsync(int PatrolID)
         {
             string command = core.getUrl($"PatrolView/PatrolViewGet/{PatrolID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<PatrolView>(Item);
             string command = core.getUrl("PatrolView/PatrolViewUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PatrolViewDelAsync(int PatrolViewID)
         {
             string command = core.getUrl($"PatrolView/PatrolViewDel/{PatrolViewID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PatrolViewSwpAsync(int PatrolViewID1, int PatrolViewID2, int PatrolViewOrder1, int PatrolViewOrder2)
         {
             string command = core.getUrl($"PatrolView/PatrolViewSwp/{PatrolViewID1.ToString()}/{PatrolViewID2.ToString()}/{PatrolViewOrder1.ToString()}/{PatrolViewOrder2.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

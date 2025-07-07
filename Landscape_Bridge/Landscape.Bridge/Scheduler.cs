@@ -49,7 +49,7 @@ namespace Landscape.Server
                     cmd.CommandDeviceID = action.SkedActionDeviceID;
                     cmd.CommandTypeID = action.SkedActionCommandTypeID;
 
-                    bridge.CallPost(core.getUrl($"Command/CommandAdd"), core.Content<Command>(cmd));
+                 //   this.CallPost(core.getUrl($"Command/CommandAdd"), core.Content<Command>(cmd));
                     PrevSkedID = action.SkedID;
                 }
 

@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<UserLogGetParam>(Params);
             string command = core.getUrl("UserLog/UserLogGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

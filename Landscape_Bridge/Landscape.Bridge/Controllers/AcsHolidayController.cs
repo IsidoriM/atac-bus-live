@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsHolidayGetAsync(int AcsHolidayID, string AcsHolidayName, int? AcsHolidayYear, int AcsHolidayMonth, int AcsHolidayDay, int SiteID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsHoliday/AcsHolidayGet/{AcsHolidayID.ToString()}/{AcsHolidayName}/{AcsHolidayYear.ToString()}/{AcsHolidayMonth.ToString()}/{AcsHolidayDay.ToString()}/{SiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsHoliday>(acs);
             string command = core.getUrl("AcsHoliday/AcsHolidayUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -53,7 +53,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"AcsHoliday/AcsHolidayDel/{AcsHolidayID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsHolidayNationalGetAsync()
         {
             string command = core.getUrl($"AcsHoliday/AcsHolidayNationalGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

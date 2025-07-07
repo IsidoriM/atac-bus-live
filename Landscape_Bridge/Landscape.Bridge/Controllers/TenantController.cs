@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TenantGetAsync(int TenantID, string TenantName, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"Tenant/TenantGet/{TenantID.ToString()}/{TenantName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator, AcsOperator")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TenantUserGetAsync(int UserID)
         {
             string command = core.getUrl($"Tenant/TenantUserGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TenantImgGetAsync(int TenantID)
         {
             string command = core.getUrl($"Tenant/TenantImgGet/{TenantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TenantThumbGetAsync(int TenantID)
         {
             string command = core.getUrl($"Tenant/TenantThumbGet/{TenantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<tenant>(acs);
             string command = core.getUrl("Tenant/TenantUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -72,7 +72,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"Tenant/TenantDel/{TenantID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

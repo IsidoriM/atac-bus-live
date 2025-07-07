@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"AcsCategory/AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}/{UserID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             ;
             StringContent parameter = core.Content<acsCategory>(category);
             string command = core.getUrl("AcsCategory/AcsCategoryUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -51,7 +51,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"AcsCategory/AcsCategoryDel/{AcsCategoryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -68,7 +68,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("AcsCategory/AcsCategoryFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

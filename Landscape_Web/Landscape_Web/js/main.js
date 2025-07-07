@@ -858,6 +858,16 @@ function activeDragBootbox() {
     if (closeButton.length)
         closeButton.css({
             "transform": "scale(1.5)",
-            "transition": "transform 0.2s ease"
+            "transition": "transform 0.2s ease, color 1s ease,text-shadow 0.8s ease",
+            //"color": "#ef5757",
+           // "text-shadow":"0 1px 0 red"
+
         });
+    removeAriaHiddenFromBootbox()
+}
+
+function removeAriaHiddenFromBootbox() {
+    const closeButton = $(".modal-header.ui-draggable-handle .bootbox-close-button.close");
+    if (closeButton.length)
+        closeButton.removeAttr('aria-hidden');
 }

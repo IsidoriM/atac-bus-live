@@ -1058,7 +1058,7 @@ function onSearchAcsUserID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserID_Input");
-        //$("#searchTextAcsUserID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1111,11 +1111,8 @@ function onSearchAcsUserType(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserType_Select");
-        //$("#searchTextAcsUserType_Select").focus();
-    });
-
-
-    
+        activeDragBootbox();
+    });  
 }
 
 // filter Unità terr / Tenant  => checkBox
@@ -1177,11 +1174,11 @@ function onSearchAcsUserTenant(th, name_column) {
             },
         }
     }).on('shown.bs.modal', function () {
-         attachFocusAndEnter("checkboxContainerT");
-
+        updateButtonSelectAll("checkboxContainerT");
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
     });
 }
 
@@ -1229,7 +1226,7 @@ function onSearchAcsUserLastName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserLastName_Input");
-        //$("#searchTextAcsUserLastName_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1275,7 +1272,7 @@ function onSearchAcsUserName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserName_Input");
-        //$("#searchTextAcsUserName_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1323,9 +1320,7 @@ function onSearchAcsUserBirthPlace(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserBirthPlace_Input");
-        //document.getElementById("searchAcsUserBirthPlace_Input").focus();
-         
-        
+        activeDragBootbox();
     });
 }
 
@@ -1388,8 +1383,7 @@ function onSearchAcsUserBirthDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchAcsUserBirthDate_Input");
-
-        // $("#searchAcsUserBirthDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1452,7 +1446,7 @@ function onSearchAcsUserStartDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserStartWorkDate_Input");
-        //$("#searchTxtAcsUserStartWorkDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1515,8 +1509,7 @@ function onSearchAcsUserEndDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserEndWorkDate_Input");
-
-        // $("#searchTxtAcsUserEndWorkDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1569,8 +1562,7 @@ function onSearchAcsUserGender(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserGender_Select");
-
-       // $("#searchAcsUserGender_Select").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1618,7 +1610,7 @@ function onSearchAcsUserFiscalCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserFiscalCode_Input");
-        //$("#searchTextAcsUserFiscalCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1673,7 +1665,7 @@ function onSearchAcsUserCompany(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserCompany_Select");
-        $("#searchTextAcsUserCompany_Select").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1721,7 +1713,6 @@ function onSearchAcsUserCompany2(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    debugger;
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerC input:checked'))
                         .map(input => Number(input.value));
                     stickyTable.managerValueFilter(selectedValues, th, "checkbox", list_select);
@@ -1741,10 +1732,10 @@ function onSearchAcsUserCompany2(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         updateButtonSelectAll("checkboxContainerC");
-        attachFocusAndEnter("checkboxContainerC");
         $('#checkboxContainerC').click(function (e) {
             updateButtonSelectAll("checkboxContainerC");
         });
+        activeDragBootbox();
     });
 }
 
@@ -1793,7 +1784,7 @@ function onSearchAcsUserIdentCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserIdentCode_Input");
-       // $("#searchAcsUserIdentCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1841,8 +1832,7 @@ function onSearchAcsUserTerritorialCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserTerritorialCode_Input");
-
-        //$("#searchAcsUserTerritorialCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1890,8 +1880,7 @@ function onSearchAcsUserOperationUnit(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserOperationUnit_Input");
-
-        //$("#searchAcsUserOperationUnit_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1937,8 +1926,7 @@ function onSearchAcsUserNote(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserNote_Input");
-
-        // $("#searchAcsUserNote_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1986,8 +1974,7 @@ function onSearchAcsUserDocNum(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserDocNum_Input");
-
-        // $("#searchTextAcsUserDocNum_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -2035,8 +2022,7 @@ function onSearchAcsUserEmail(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserEmail_Input");
-
-       // $("#searchAcsUserEmail_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -2084,8 +2070,7 @@ function onSearchAcsUserPhone(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserPhone_Input");
-
-        // $("#searchAcsUserPhone_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -2139,8 +2124,7 @@ function onSearchUserUserRole(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserRole_Select");
-
-        //$("#searchTextAcsUserRole_Select").focus();
+        activeDragBootbox();
     });
 }
 function onSearchUserUserRole2(th, name_column) {
@@ -2208,10 +2192,10 @@ function onSearchUserUserRole2(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         updateButtonSelectAll("checkboxContainerR");
-        attachFocusAndEnter("checkboxContainerR");
         $('#checkboxContainerR').click(function (e) {
             updateButtonSelectAll("checkboxContainerR");
         });
+        activeDragBootbox();
     });
 }
 

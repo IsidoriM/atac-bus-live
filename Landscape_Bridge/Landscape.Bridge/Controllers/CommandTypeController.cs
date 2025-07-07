@@ -23,8 +23,8 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage CommandTypeGetAsync(int CommandTypeID, int PageNumber, int PageSize, String CommandTypeName)
 		{
             string command = core.getUrl($"CommandType/CommandTypeGet/{CommandTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{CommandTypeName}");
-            return bridge.CallGet(command);
-            //HttpResponseMessage response = bridge.CallGet(command);
+            return this.CallGet(command);
+            //HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
             //{
             //    var _response = response.Content.ReadAsStringAsync();
@@ -45,7 +45,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<CommandType>(Item);
             string command = core.getUrl("CommandType/CommandTypeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -53,7 +53,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage CommandTypeDelAsync(int CommandTypeID)
 		{
             string command = core.getUrl($"CommandType/CommandTypeDel/{CommandTypeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
     //public class datiCmdType

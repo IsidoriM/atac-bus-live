@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage AlarmStateGetAsync(int AlarmStateID)
 		{
             string command = core.getUrl($"AlarmState/AlarmStateGet/{AlarmStateID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

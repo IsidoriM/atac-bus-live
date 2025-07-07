@@ -21,7 +21,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsTimeCategoryGroupGetAsync(int AcsTimeCategoryGroupID, int AcsAuhtCategoryGroupID, int AcsTimeID, int AcsGateGroupID, int AcsCategoryID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupGet/{AcsTimeCategoryGroupID.ToString()}/{AcsAuhtCategoryGroupID.ToString()}/{AcsTimeID.ToString()}/{AcsGateGroupID.ToString()}/{AcsCategoryID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsTimeCategoryGroup>(Item);
             string command = core.getUrl("AcsTimeCategoryGroup/AcsTimeCategoryGroupUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsTimeCategoryGroupDelAsync(int AcsTimeCategoryGroupID)
         {
             string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupDel/{AcsTimeCategoryGroupID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

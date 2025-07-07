@@ -36,7 +36,7 @@ namespace Landscape.Server.Controllers
             string command = core.getUrl($"Procedure/ProcedureGet/{ProcedureID.ToString()}/{ProcedureDeviceID.ToString()}/{ProcedureDeviceTypeID.ToString()}/" +
                         $"{ProcedureDeviceModelID.ToString()}/{ProcedureMultiAttribStateID.ToString()}/" +
                         $"{PageNumber.ToString()}/{PageSize.ToString()}/{ProcedureName}/{ProcedureDescr}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -44,7 +44,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ProcedureAlarmGetAsync(int DeviceID, int MultiAttribStateID)
         {
             string command = core.getUrl($"Procedure/ProcedureAlarmGet/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -53,7 +53,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Procedure>(Item);
             string command = core.getUrl("Procedure/ProcedureUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -61,7 +61,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ProcedureDelAsync(int ProcedureID)
         {
             string command = core.getUrl($"Procedure/ProcedureDel/{ProcedureID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

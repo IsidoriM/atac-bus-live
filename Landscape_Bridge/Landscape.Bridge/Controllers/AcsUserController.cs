@@ -36,7 +36,7 @@ namespace Landscape.Server.Controllers
             string command = core.getUrl($"AcsUser/AcsUserGet/{AcsUserID.ToString()}/{AcsUserName}/{AcsUserLastName}/{AcsUserBirthDate}" +
             $"/{AcsUserBirthPlace}/{AcsUserFiscalCode}/{AcsUserDocumentNumber}/{AcsUserNote}" +
             $"/{AcsUserEmail}/{AcsUserPhone}/{AcsBadge}/{AcsUserIdentCode}/{AcsUserStartWorkDate}/{AcsUserEndWorkDate}/{AcsUserCompanyID.ToString()}/{AcsUserRoleID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -51,7 +51,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsUser>(acs);
             string command = core.getUrl("AcsUser/AcsUserUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -66,7 +66,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsUser_ALL>(acs);
             string command = core.getUrl("AcsUser/AcsUserUpd_ALL");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -76,7 +76,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"AcsUser/AcsUserDel/{AcsUserID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -91,7 +91,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<badgeCSVUpl>(acs);
             string command = core.getUrl("AcsUser/AcsUserCSVUpload");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
 
@@ -109,7 +109,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("AcsUser/AcsUserFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
 

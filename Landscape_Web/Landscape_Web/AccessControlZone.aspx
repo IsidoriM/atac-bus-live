@@ -191,7 +191,7 @@
 
                          <td class="formLabel cell_label">§§TBL/SITE *</td>
                          <td class="cell">
-                             <select id="ddlAcsGateGroupSite" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredSites,  optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption"></select>
+                             <select id="ddlAcsGateGroupSite" class="formInput" style="width: 90%" onchange="dataGetDevice(this)" data-bind="options: filteredSites,  optionsText: 'SiteName', optionsValue: 'SiteID', value:selected() ? selected().LocationSiteID: 0, optionsCaption: selCaption"></select>
                              <%-- <i class="fa fa-map" id="btnMap" title="Seleziona varchi da mappa" onclick="btnMapOnclick()"></i>  --%>
     
                          </td>

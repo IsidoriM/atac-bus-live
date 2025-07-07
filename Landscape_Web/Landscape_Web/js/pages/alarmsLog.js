@@ -123,6 +123,10 @@ function getData() {
     _api("GetList", "AlarmState", "AlarmStateGet", "0", getAlarmState);
     _api("GetList", "MultiAttribStateClass", "MultiAttribStateClassGet", "0/NULL/0/0", getMultiAttribStateClass);
 
+    // Selzione filtri caricamento pagina
+    if (_vars.Tenants?.length > 0)
+        self.selectedTenants = ko.observableArray(_vars.Tenants.map(function (tenant) { return tenant.TenantID; }));
+
     tenants = _vars.Tenants;
     ko.mapping.fromJS(tenants, {}, pagingViewModel.Tenants);
 
@@ -249,7 +253,8 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged) {
         pagingViewModel.selectedMultiAttribStateClassID = ko.observable();
 
         self.Tenants = ko.observableArray([]);
-        self.selectedTenants = ko.observableArray([_vars.TenantID]);
+      //  self.selectedTenants = ko.observableArray([_vars.TenantID]);
+        self.selectedTenants = ko.observableArray(self.Tenants().map(function (tenant) { return tenant.TenantID(); }));
 
         pagingViewModel.selectedDeviceChanged = ko.computed(function () {
             var x = self.selectedDeviceID();

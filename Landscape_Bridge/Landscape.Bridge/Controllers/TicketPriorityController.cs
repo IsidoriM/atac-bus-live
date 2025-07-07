@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TicketPriorityGetAsync()
         {
             string command = core.getUrl($"TicketPriority/TicketPriorityGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

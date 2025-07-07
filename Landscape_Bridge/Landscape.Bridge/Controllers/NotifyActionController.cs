@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyActionGetAsync()
         {
             string command = core.getUrl($"NotifyAction/NotifyActionGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyActionLevelGetAsync(int NotifyLevelID)
         {
             string command = core.getUrl($"NotifyAction/NotifyActionLevelGet/{NotifyLevelID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<NotifyActionLevelParam>(Params);
             string command = core.getUrl("NotifyAction/NotifyActionLevelUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

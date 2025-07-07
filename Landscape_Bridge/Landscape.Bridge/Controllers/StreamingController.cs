@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<CameraFrame>(Item);
             string command = core.getUrl("Streaming/SetCameraFrame");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage GetCameraFrameAsync(int DeviceID, int Scale, int Quality)
         {
             string command = core.getUrl($"Streaming/GetCameraFrame/{DeviceID.ToString()}/{Scale.ToString()}/{Quality.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

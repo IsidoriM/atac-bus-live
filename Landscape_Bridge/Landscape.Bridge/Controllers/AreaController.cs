@@ -16,7 +16,7 @@ namespace Landscape.Server.Controllers
 		{
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Area/AreaGet/{AreaID.ToString()}/{AreaSiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AreaName}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
 
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<Area>(Item);
             string command = core.getUrl("Area/");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Area>(Item);
             string command = core.getUrl("Area/AreaPolygonUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
 
@@ -44,7 +44,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage AreaDelAsync(int AreaID)
 		{
             string command = core.getUrl($"Area/AreaDel/{AreaID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

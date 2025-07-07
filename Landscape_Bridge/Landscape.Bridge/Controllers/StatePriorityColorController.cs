@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"StatePriorityColor/StatePriorityColorGet/{StatePriorityColorID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{StatePriorityName}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<StatePriorityColor>(Item);
             string command = core.getUrl("StatePriorityColor/StatePriorityColorUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StatePriorityColorDelAsync(int StatePriorityColorID)
         {
             string command = core.getUrl($"StatePriorityColorStatePriorityColorDel/{StatePriorityColorID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -649,7 +649,7 @@ function onSearchAcsCategoryID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsCategoryID_Input");
-        //$("#searchTextAcsCategoryID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -695,6 +695,7 @@ function onSearchAcsCategoryName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsCategoryName_Input");
+        activeDragBootbox();
     });
 }
 
@@ -763,7 +764,7 @@ function onSearchAcsCategoryTenant(th, name_column) {
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
-
+        activeDragBootbox();
     });
 }
 
@@ -841,6 +842,7 @@ function onSearchAcsCategoryFreeAccess(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnActiveFalse").classList.remove("active");
         });
+        activeDragBootbox();
     });
 }
 
@@ -902,6 +904,7 @@ function onSearchAcsCategoryDateStart(th, name_column) {
         });
 
         attachFocusAndEnter("searchTextAcsCategoryDateStart_Input");
+        activeDragBootbox();
     });
 }
 
@@ -964,7 +967,7 @@ function onSearchAcsCategoryDateEnd(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTextAcsCategoryDateEnd_Input");
-
+        activeDragBootbox();
     });
 }
 

@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedJobGetAsync(int SkedJobID, int SkedJobSiteID, String SkedJobName, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"SkedJob/SkedJobGet/{SkedJobID.ToString()}/{SkedJobSiteID.ToString()}/{SkedJobName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedDayJobGetAsync(String SkedStartDate, String SkedEndDate, int SkedJobSiteID)
         {
             string command = core.getUrl($"SkedJob/SkedDayJobGet/{SkedStartDate}/{SkedEndDate}/{SkedJobSiteID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<SkedJob>(Item);
             string command = core.getUrl("SkedJob/SkedJobUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedJobDelAsync(int SkedJobID)
         {
             string command = core.getUrl($"SkedJob/SkedJobDel/{SkedJobID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

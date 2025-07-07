@@ -27,7 +27,7 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashAcsUsersTenantStatsGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -36,7 +36,7 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashAcsUserCountByTenantGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -45,7 +45,7 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashSiteAndSubByTenantGet/{UserID.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -54,7 +54,7 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashCountInfoForDashboardGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -71,7 +71,7 @@ namespace Landscape.Bridge.Controllers
             StringContent parameter = core.Content<DashUserLoginHistoryRequestWithUser>(request);
 
             string command = core.getUrl($"Dashboard/DashUserLoginHistoryGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -80,7 +80,7 @@ namespace Landscape.Bridge.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Dashboard/DashDeviceCountByTenantGet/{UserID.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -97,7 +97,7 @@ namespace Landscape.Bridge.Controllers
 
             string command = core.getUrl("Dashboard/DashTenantAccessHistoryGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
             
         }
     }

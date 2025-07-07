@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
             int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsTime/AcsTimeGet/{AcsTimeID.ToString()}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
 
         //    StringContent parameter = core.Content<acsTime>(acs);
         //    string command = core.getUrl("AcsTime/AcsTimeUpd");
-        //    return bridge.CallPost(command, parameter);
+        //    return this.CallPost(command, parameter);
         //}
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -51,7 +51,7 @@ namespace Landscape.Server.Controllers
         //    int RoleID = Global.GetCurrentRoleID(this);
         //    int TenantID = Global.GetCurrentTenantID(this);
         //    string command = core.getUrl($"AcsTime/AcsTimeDel/{AcsTimeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
-        //    return bridge.CallGet(command);
+        //    return this.CallGet(command);
         //}
     }
 }

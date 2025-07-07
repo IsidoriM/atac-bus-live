@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleConditionGetAsync(int RuleConditionID, int RuleConditionRuleID)
         {
             string command = core.getUrl($"RuleCondition/RuleConditionGet/{RuleConditionID.ToString()}/{RuleConditionRuleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<RuleCondition>(Item);
             string command = core.getUrl("RuleCondition/RuleConditionUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleConditionDelAsync(int RuleConditionID)
         {
             string command = core.getUrl($"RuleCondition/RuleConditionDel/{RuleConditionID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage HashAsync(String licensePlate)
         {
             string command = core.getUrl($"EncodingSelea/Hash/{licensePlate}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

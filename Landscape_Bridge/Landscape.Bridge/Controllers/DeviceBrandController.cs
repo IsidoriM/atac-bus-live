@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage DeviceBrandGetAsync(int DeviceBrandID, int PageNumber, int PageSize, String DeviceBrandName)
 		{
             string command = core.getUrl($"DeviceBrand/DeviceBrandGet/{DeviceBrandID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceBrandName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<DeviceBrand>(Item);
             string command = core.getUrl("DeviceBrand/DeviceBrandUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage DeviceBrandDelAsync(int DeviceBrandID)
 		{
             string command = core.getUrl($"DeviceBrand/DeviceBrandDel/{DeviceBrandID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

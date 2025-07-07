@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage MultiAttribStateClassGetAsync(int MultiAttribStateClassID, String MultiAttribStateClassName, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"MultiAttribStateClass/MultiAttribStateClassGet/{MultiAttribStateClassID.ToString()}/{MultiAttribStateClassName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<MultiAttribStateClass>(Item);
             string command = core.getUrl("MultiAttribStateClass/MultiAttribStateClassUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage MultiAttribStateClassDelAsync(int MultiAttribStateClassID)
         {
             string command = core.getUrl($"MultiAttribStateClass/MultiAttribStateClassDel/{MultiAttribStateClassID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

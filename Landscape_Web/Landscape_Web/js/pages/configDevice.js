@@ -714,6 +714,7 @@ function onSearchBadgeID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeID_Input");
+        activeDragBootbox();
     });
 }
 
@@ -759,6 +760,7 @@ function onSearchBadgeName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeName_Input");
+        activeDragBootbox();
     });
 }
 
@@ -804,6 +806,7 @@ function onSearchBadgeSN(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeSN_Input");
+        activeDragBootbox();
     });
 }
 
@@ -856,6 +859,7 @@ function onSearchBadgeType(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeType_Select");
+        activeDragBootbox();
     });
 }
 
@@ -924,17 +928,12 @@ function onSearchBadgeTenant(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerS");
- 
         $('#checkboxContainerS').click(function (e) {
             updateButtonSelectAll("checkboxContainerS");
         });
-
- 
-       
+        activeDragBootbox();  
     });
 }
-
-
 
 function isTenantValid(tenantId, selectedParam, filterType) {
   
@@ -1016,6 +1015,7 @@ function onSearchBadgeRegion(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeRegion_Select");
         filterRegionsOnOpen();
+        activeDragBootbox();
     });
 }
 function filterRegionsOnOpen() {
@@ -1113,6 +1113,7 @@ function onSearchBadgeProvince(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeProvince_Select");
         filterProvincesOnOpen();
+        activeDragBootbox();
     });
 }
 function filterProvincesOnOpen() {
@@ -1206,6 +1207,7 @@ function onSearchBadgeSite_OLD(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeSite_Select");
         filterSitesOnOpen();
+        activeDragBootbox();
     });
 }
 function filterSitesOnOpen_OLD() {
@@ -1307,6 +1309,7 @@ function onSearchBadgeSite(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchSiteInput");
         initializeSiteAutocomplete();
+        activeDragBootbox();
     });
 }
 function initializeSiteAutocomplete() {
@@ -1437,6 +1440,7 @@ function onSearchBadgeLocation_OLD(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextBadgeLocation_Select");
         filterLocationsOnOpen();
+        activeDragBootbox();
     });
 }
 function filterLocationsOnOpen_OLD() {
@@ -1536,6 +1540,7 @@ function onSearchBadgeLocation(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchLocationInput");
         initializeLocationAutocomplete();
+        activeDragBootbox();
     });
 }
 function initializeLocationAutocomplete() {
