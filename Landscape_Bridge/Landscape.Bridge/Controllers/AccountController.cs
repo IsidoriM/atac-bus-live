@@ -110,8 +110,10 @@ namespace Landscape.Server.Controllers
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
-            string clientIp = HttpContext.Current.Request.UserHostAddress ??
-                "NoIpAdr";
+            string clientIp = HttpContext.Current.Request.UserHostAddress ?? "sconosciuto";
+
+            if(clientIp == "127.0.0.1" || clientIp == "::1")
+                clientIp = "server locale";
 
             LogParCom logCom = new LogParCom()
             {
@@ -120,11 +122,13 @@ namespace Landscape.Server.Controllers
                 Thread = "Account",
                 Microservizio = "Landscape.Bridge"
             };
+
             LogPar log = new LogPar()
             {
                 Logger = "Login",
                 Message = "Richiesta di Login"
             };
+
             try
             {
                 Logging.WriteLog(log, logCom, 4, null);
@@ -300,7 +304,8 @@ namespace Landscape.Server.Controllers
                     cookieIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.AddClaim(new Claim("OneUserID", OneUser.UserID.ToString()));
                     cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneCurrentTenantID", OneUser.UserTenantID.ToString()));
+                    cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
+                    cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
 
                     userID = OneUser.UserID;
                     userName = OneUser.UserName;
