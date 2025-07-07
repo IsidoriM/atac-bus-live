@@ -196,7 +196,7 @@ function roleChanged(result) {
             UserSurname: $("#txtUserSurname")[0].value,
             UserFiscalCode: $("#txtUserFiscalCode")[0].value,
             UserRoleID: $("#ddlUserRoleID")[0].value,
-            UserTenantID: null, // rimuovere successivamente
+            UserTenantID: 0, // rimuovere successivamente
             UserAspNetID: pagingViewModel.selected().UserAspNetID,
             UserEmail: $("#txtUserEmail")[0].value,
             UserPhone: $("#txtUserPhone")[0].value,
@@ -235,7 +235,8 @@ function updateItem() {
             $("#txtUserPhone2")[0].value,
             $("#txtUserCompany")[0].value,
             $("#txtUserNotes")[0].value,
-            $("#ddlUserRoleID")[0].value, 
+            $("#ddlUserRoleID")[0].value,
+            -1,
             getSelectedTenants(),
             getSelectedBadgeClasses(),
             $("#chkUserMaskPrivacy")[0].checked,

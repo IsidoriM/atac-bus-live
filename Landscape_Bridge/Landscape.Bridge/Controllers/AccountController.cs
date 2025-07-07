@@ -50,18 +50,6 @@ namespace Landscape.Server.Controllers
         public RoleManager<IdentityRole> RoleManager { get; private set; }
         public ISecureDataFormat<AuthenticationTicket> AccessTokenFormat { get; private set; }
 
-        private int GetUserRole()
-        {
-            if (Thread.CurrentPrincipal.IsInRole("Admin")) return 1;
-            if (Thread.CurrentPrincipal.IsInRole("Operator")) return 2;
-            if (Thread.CurrentPrincipal.IsInRole("ReadOnly")) return 3;
-            if (Thread.CurrentPrincipal.IsInRole("System")) return 4;
-            if (Thread.CurrentPrincipal.IsInRole("Technician")) return 5;
-            if (Thread.CurrentPrincipal.IsInRole("AcsOperator")) return 6;
-            if (Thread.CurrentPrincipal.IsInRole("NotifyOnly")) return 7;
-            return -1;
-        }
-
         [Authorize]
         [Route("UserInfo")]
         public UserInfoViewModel GetUserInfo()
@@ -69,7 +57,6 @@ namespace Landscape.Server.Controllers
             Tenant defaultTenant;
             List<Tenant> userTenants;
             ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
-            int UserRoleID = GetUserRole();
 
             User_BLL user_bll = new User_BLL();
             User user = user_bll.UserGet(-1, 0, 0, null, 0, 0, User.Identity.Name, null, null)[0];
@@ -88,9 +75,9 @@ namespace Landscape.Server.Controllers
                 UserSurname = user.UserSurname,
                 HasRegistered = externalLogin == null,
                 LoginProvider = externalLogin != null ? externalLogin.LoginProvider : null,
-                RoleID = UserRoleID,
-                CommandsEnabled = ((UserRoleID == (int)Const.UserRoles.Admin || UserRoleID == (int)Const.UserRoles.Operator || UserRoleID == (int)Const.UserRoles.AcsOperator)) ||
-                                    (UserRoleID == (int)Const.UserRoles.ReadOnly && Global.EnableReadOnlyRoleCommands),
+                RoleID = user.UserRoleID,
+                //CommandsEnabled = ((UserRoleID == (int)Const.UserRoles.Admin || UserRoleID == (int)Const.UserRoles.Operator || UserRoleID == (int)Const.UserRoles.AcsOperator)) ||
+                //                    (UserRoleID == (int)Const.UserRoles.ReadOnly && Global.EnableReadOnlyRoleCommands),
                 MaskPrivacy = user.UserMaskPrivacy,
                 PwdChangeRequired = user.UserPwdChangeRequired,
                 TenantID = user.UserTenantID,
@@ -669,6 +656,10 @@ namespace Landscape.Server.Controllers
                 IHttpActionResult errorResult;
                 bool PwdChangeRequiredEnabled = false;
                 RegisterResultModel Result = new RegisterResultModel();
+                Role_BLL role_bll = new Role_BLL();
+
+                model.RoleName = role_bll.RoleGet(model.RoleID)[0].RoleName;
+                role_bll.CloseConnection();
 
                 NewUser = new IdentityUser { UserName = model.UserName };
                 CreateResult = await UserManager.CreateAsync(NewUser, model.Password);
