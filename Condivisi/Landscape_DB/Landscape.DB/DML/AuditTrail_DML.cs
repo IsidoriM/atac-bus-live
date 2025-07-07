@@ -25,5 +25,6 @@ namespace Landscape.DB.DML
         public int AuditTrailItemID { get; set; }
         public int AuditTrailActionTypeID { get; set; }
         public string AuditTrailMessage { get; set; }
+        public string @AuditTrailSessionID { get; set; }
     }
 }
