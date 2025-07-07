@@ -169,7 +169,7 @@
                                 </div>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/ATTRIB<br/>
                                 <div data-bind="if: filteredAttribs().length > 0">
                                     <select id="ddlAttribID" style="width:100%" class="formInput" data-bind="options: filteredAttribs, optionsText: 'AttribName', optionsValue: 'AttribID', optionsCaption: selCaptionAll, value: selectedAttribID"></select>
@@ -179,12 +179,12 @@
                                 </div>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/PRIORITY<br/>
                                 <select id="ddlStatePriorityID" style="width:100%" class="formInput" data-bind="options: priority, optionsText: 'StatePriorityName', optionsValue: 'StatePriorityID', optionsCaption: selCaptionAll, value: selectedPriorityID"></select>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/ALARM<br/>
                                 <div data-bind="if: filteredStates().length > 0">
                                     <select id="ddlMultiAttribStateID" style="width:100%" class="formInput" data-bind="options: filteredStates, optionsText: function (i) { return i.MultiAttribName() + ':&nbsp;' + i.MultiAttribStateName() }, optionsValue: 'MultiAttribStateID', optionsCaption: selCaptionAll, value: selectedState"></select>
