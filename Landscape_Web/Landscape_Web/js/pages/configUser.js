@@ -65,7 +65,6 @@ function setNewItemMode() {
     $("#txtUserFiscalCode")[0].value = "";
     $("#ddlUserRoleID")[0].selectedIndex = 0;
     $("#ddlUserTenantID")[0].selectedIndex = -1;
-    $("#ddlAcsBadgeClassificationID")[0].selectedIndex = -1;   
     $("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled";
@@ -138,7 +137,7 @@ function onSelectionChanged() {
         pagingViewModel.selectedRoleID(0);
         pagingViewModel.selectedRoleID(pagingViewModel.selected().UserRoleID);
         userTenantGet(selectedID());
-        userBadgeClassGet(selectedID());
+      //  userBadgeClassGet(selectedID());  DEACTIVATED
     }
     else {
         $(".formInput").prop("disabled", false);
@@ -173,13 +172,9 @@ function getSelectedTenants() {
 }
 
 function getSelectedBadgeClasses() {
-    var classes = [];
-
-    $('#ddlAcsBadgeClassificationID > option:selected').each(function () {
-        classes.push($(this)[0].value);
-    });
-
+    var classes = [1];
     return classes;
+
 }
 
 function roleChanged(result) {
@@ -218,7 +213,7 @@ function roleChanged(result) {
             UserExpireDate: dateFormat($("#txtDtExpire")[0].value, dateFormatString),
             UserAuthType: pagingViewModel.selected().AuthType,
             TenantsUpd: getSelectedTenants(),
-            AcsBadgeClassificationUpd: getSelectedBadgeClasses()
+            AcsBadgeClassificationUpd: [1] // getSelectedBadgeClasses() // DEACTIVATED
         }, itemUpd);
     }
 }
@@ -238,7 +233,7 @@ function updateItem() {
             $("#ddlUserRoleID")[0].value,
             -1,
             getSelectedTenants(),
-            getSelectedBadgeClasses(),
+            [1], // getSelectedBadgeClasses(), // DEACTIIVATED
             $("#chkUserMaskPrivacy")[0].checked,
             $("#chkUserPwdChangeRequired")[0].checked,
 
@@ -266,7 +261,7 @@ function updateItem() {
 function btnOnConfirm() {
     var msg = "", item;
     var selTenants = getSelectedTenants();
-    var selClasses = getSelectedBadgeClasses();
+   // var selClasses = getSelectedBadgeClasses(); DEACTIVATED
 
     if ($("#txtUserName")[0].value == "") {
         msg = "§§MSG/USERNAME";
@@ -288,10 +283,6 @@ function btnOnConfirm() {
         item = $("#ddlUserTenantID")[0];
     }
     
-    else if ($("#ddlUserRoleID")[0].value == acsOperatorRoleID && selClasses.length == 0) {
-        msg = "§§MSG/BADGE_CLASS";
-        item = $("#ddlAcsBadgeClassificationID")[0];
-    }
 
     if (msg != "")
         bootbox.alert(msg, function (result) { setTimeout(function () { item.focus() }, 100); });
@@ -428,9 +419,30 @@ function getItem(result) {
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
 
-        $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        //$("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
+
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+
+        $("#numRecTotale").text("/" + result[0].TotalCount);
     }
 
+ 
     items = result;
 
     if (typeof result[0] == "undefined")
@@ -438,7 +450,7 @@ function getItem(result) {
     else {
         if (pagingPageNumber > result[0].TotalPages)
             pagingPageNumber--;
-
+ 
         updatePagingCustom(result[0].TotalCount, result[0].TotalPages, items, onSelectionChanged, buildVmEval);
     }
 
@@ -464,6 +476,23 @@ function getPrevPage() {
     _api("GetList", "User", "UserGet", paramUserID + "/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText + "/" + searchGivenNameText + "/" + searchSurnameText, getItem);
 }
 
+function newGet(e) {
+    let value = parseInt(e.target.value);
+
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
+    }
+    e.target.blur();
+    e.target.focus();
+    pagingPageNumber = 0;
+    pagingPageSize = value;
+    getNextPage();
+}
+
 function getRole(result) {
     roles = result;
 }
@@ -480,6 +509,7 @@ function getTenant(result) {
         })
 }
 
+// DEACTIVATED
 function getBadgeClass(result) {
     result = result.filter(function (x) { return x.AcsBadgeClassificationID > 0 });
     badgeClasses = result;
@@ -487,7 +517,7 @@ function getBadgeClass(result) {
 
 function dataGet() {
     _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
-    _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getBadgeClass);
+    // _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getBadgeClass); // DEACTIIVATED
     _api("getList", "Role", "RoleGet", _vars.RoleID == adminRoleID ? "0" : acsOperatorRoleID, getRole);
 }
 
@@ -503,6 +533,7 @@ function userTenantGet(userID) {
     _api("getList", "Tenant", "TenantUserGet", userID, getUserTenant);
 }
 
+// DEACTIVATED
 function getUserBadgeClasses(result) {
     if (result == -1)
         return;
@@ -510,9 +541,9 @@ function getUserBadgeClasses(result) {
     userBadgeClasses = result.map(function (s) { return s.AcsBadgeClassificationID; });
     ko.mapping.fromJS(userBadgeClasses, {}, userBadgeClassesViewModel.userBadgeClasses);
 }
-
+// DEACTIVATED
 function userBadgeClassGet(userID) {
-    _api("getList", "AcsBadgeClassification", "AcsUserBadgeClassificationGet", userID, getUserBadgeClasses);
+    //_api("getList", "AcsBadgeClassification", "AcsUserBadgeClassificationGet", userID, getUserBadgeClasses);
 }
 
 function UserTenantsViewModel() {
@@ -536,7 +567,7 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged, buil
         pagingData = data;
         pagingViewModel = buildPagingViewModel(data, buildVmEval);
         userTenantsViewModel = new UserTenantsViewModel();
-        userBadgeClassesViewModel = new UserBadgeClassViewModel();
+        userBadgeClassesViewModel = new UserBadgeClassViewModel();  
 
         var viewModel = {
             paging: pagingViewModel,
@@ -575,17 +606,6 @@ function onRoleSelectionChange() {
     else {
         $("#ddlUserTenantID").attr("class", "formInput");
         $('#ddlUserTenantID').css('opacity', '1');
-    }
-
-    // imposto attivazione e visibilità dell'elenco delle classi badge in base al ruolo corrente
-    if (newRoleID == acsOperatorRoleID) {
-        $("#ddlAcsBadgeClassificationID").attr("class", "formInput");
-        $('#ddlAcsBadgeClassificationID').css('opacity', '1');
-    }
-    else {
-        $("#ddlAcsBadgeClassificationID")[0].selectedIndex = -1;
-        $("#ddlAcsBadgeClassificationID").attr("class", "formInputDisabled");
-        $('#ddlAcsBadgeClassificationID').css('opacity', '0.3');
     }
 
     if (newRoleID == adminRoleID) {
