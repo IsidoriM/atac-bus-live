@@ -9,22 +9,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 
-public enum AdtAction
-{
-    LOGIN = 1,
-    ADD = 2,
-    UPD = 3,
-    DEL = 4
-}
-
-public enum AdtType
-{
-   INFO = 1,
-   WARNING = 2,
-   ERROR = 3,
-   DEBUG = 4
-}
-
 public static class AdtClient
 {
     static void GetUrlInfos(HttpRequestMessage request, out string controller, out string action)
@@ -71,7 +55,7 @@ public static class AdtClient
         return Guid.NewGuid().ToString();    
     }
 
-    public static HttpResponseMessage Add(AdtAction AuditTrailActionTypeID, AdtType AuditTrailTypeID, int TenantID, int AuditTrailEntityID, HttpRequestMessage request, dynamic item, string AuditTrailGroupID = "")
+    public static HttpResponseMessage Add(AdtAction AuditTrailActionTypeID, AdtType AuditTrailTypeID, int TenantID, AdtEntityType AuditTrailEntityTypeID, HttpRequestMessage request, dynamic item, string AuditTrailGroupID = "")
     {
         int itemID;
         StringContent content;
@@ -103,7 +87,7 @@ public static class AdtClient
         auditTrailDml.AuditTrailUserGivenName = givenName;
         auditTrailDml.AuditTrailUserSurname = surname;
         auditTrailDml.AuditTrailActionTypeID = (int)AuditTrailActionTypeID;
-        auditTrailDml.AuditTrailEntityID = AuditTrailEntityID;
+        auditTrailDml.AuditTrailEntityID = (int)AuditTrailEntityTypeID;
         auditTrailDml.AuditTrailController = AuditTrailController;
         auditTrailDml.AuditTrailFunction = AuditTrailFunction;
         auditTrailDml.AuditTrailTenantID = TenantID;

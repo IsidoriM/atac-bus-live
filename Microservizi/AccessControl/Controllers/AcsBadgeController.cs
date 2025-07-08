@@ -100,7 +100,7 @@ namespace Landscape.AccessControl.Controllers
                 result = AcsBadge_bll.AcsBadgeUpd(Item.UserID, Item.item);
 
                 AcsBadge item = AcsBadge_bll.AcsBadgeGet(0, result, null, null, null, 0, null, 0, 0, 0)[0];
-                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, item.AcsBadgeTenantID, 1, Request, item);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, item.AcsBadgeTenantID, AdtEntityType.CHIAVE, Request, item);
                 AcsBadge_bll.CloseConnection();
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);

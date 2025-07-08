@@ -106,6 +106,9 @@ namespace Landscape.AccessControl.Controllers
             AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
             AcsBadge_bll.SetTran(Tran);
 
+            AcsBadgeCategory_BLL AcsBadgeCategory_bll = new AcsBadgeCategory_BLL();
+            AcsBadgeCategory_bll.SetTran(Tran);
+
             try
             {
                 int result;
@@ -263,8 +266,6 @@ namespace Landscape.AccessControl.Controllers
                         {
                             if (Item.item.AcsUserBadge_AcsCategory.TryGetValue(AcsBadgeID, out List<int> lCat))
                             {
-                                AcsBadgeCategory_BLL AcsBadgeCategory_bll = new AcsBadgeCategory_BLL();
-                                AcsBadgeCategory_bll.SetTran(Tran);
                                 foreach (var cat in lCat)
                                 {
                                     AcsBadgeCategory abc = new AcsBadgeCategory()
@@ -284,50 +285,6 @@ namespace Landscape.AccessControl.Controllers
                                     }
                                 };
                             }
-                            if (Item.item.AcsUserBadge_AcsGateGroup_AcsTime.TryGetValue(AcsBadgeID, out Dictionary<int, List<int>> dicGateGroup))
-                            {
-                                AcsAuthBadgeGroup_BLL AcsAuthBadgeGroup_bll = new AcsAuthBadgeGroup_BLL();
-                                AcsAuthBadgeGroup_bll.SetTran(Tran);
-                                foreach (var gt_kvPair in dicGateGroup)
-                                {
-                                    AcsAuthBadgeGroup abc = new AcsAuthBadgeGroup()
-                                    {
-                                        AcsGateGroupID = gt_kvPair.Key,
-                                        AcsBadgeID = AcsBadgeID
-                                    };
-                                    int resultAbg = AcsAuthBadgeGroup_bll.AcsAuthBadgeGroupUpd(Item.TenantID, abc);
-                                    if (resultAbg > 0)
-                                    {
-                                        AcsTimeBadgeGroup_BLL AcsTimeBadgeGroup_bll = new AcsTimeBadgeGroup_BLL();
-                                        AcsTimeBadgeGroup_bll.SetTran(Tran);
-                                        foreach (var time in gt_kvPair.Value)
-                                        {
-                                            AcsTimeBadgeGroup tbg = new AcsTimeBadgeGroup()
-                                            {
-                                                AcsAuthBadgeGroupID = resultAbg,
-                                                AcsTimeID = time
-                                            };
-                                            int resultTbg = AcsTimeBadgeGroup_bll.AcsTimeBadgeGroupUpd(Item.TenantID, tbg);
-                                            if (resultTbg > 0)
-                                            {
-
-                                            }
-                                            else
-                                            {
-                                                AcsTimeBadgeGroup_bll.RollbackTran();
-                                                AcsTimeBadgeGroup_bll.CloseConnection();
-                                                return Request.CreateResponse(HttpStatusCode.OK, resultTbg);
-                                            }
-                                        }
-                                    }
-                                    else
-                                    {
-                                        AcsAuthBadgeGroup_bll.RollbackTran();
-                                        AcsAuthBadgeGroup_bll.CloseConnection();
-                                        return Request.CreateResponse(HttpStatusCode.OK, resultAbg);
-                                    }
-                                };
-                            }
                         }
                         else
                         {
@@ -337,17 +294,14 @@ namespace Landscape.AccessControl.Controllers
                         }
                     }
 
-
                     List<AcsUserBadge> assignedBadges = AcsUserBadge_bll.AcsUserBadgeGet(0, Au.AcsUserID,  0, null, null, null, null, 0, 0);
 
                     foreach(AcsUserBadge b in assignedBadges)
                     {
                         b.AcsUserBadgeRevalHours = b.AcsUserBadgeRevalHours / 60;
-                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, 2, Request, b, adtGroupID);
+                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, AdtEntityType.ASSEGNAZ_CHIAVE, Request, b, adtGroupID);
 
-                       // List<AcsBadgeCategory> assignedCat = 
-
-
+                        List<AcsBadgeCategory> assignedCat = AcsBadgeCategory_bll.AcsBadgeCategoryGet(-1, 0, b.AcsBadgeID, 0, 0, 0);
                     }
 
                     AcsUserBadge_bll.CommitTran();
