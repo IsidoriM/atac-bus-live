@@ -96,9 +96,16 @@ namespace Landscape.AccessControl.Controllers
         [HttpPost, Route("AcsUserUpd_ALL")]
         public HttpResponseMessage AcsUserUpd_ALL(acsUser_ALL Item)
         {
-
+            string adtGroupID = AdtClient.NewGroupID();
             AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
             var Tran = AcsUser_bll.BeginTran();
+
+            AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
+            AcsUserBadge_bll.SetTran(Tran);
+
+            AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
+            AcsBadge_bll.SetTran(Tran);
+
             try
             {
                 int result;
@@ -126,122 +133,132 @@ namespace Landscape.AccessControl.Controllers
                     AcsUserTenantID = Item.item.AcsUserTenantID
                 };
                 #region RDD LoggerOperator
-                AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
-                AcsUserBadge_bll.SetTran(Tran);
-                List<AcsUserBadge> aubOld = new List<AcsUserBadge>();
-                if (Item.item.AcsUserID > 0) aubOld = AcsUserBadge_bll.AcsUserBadgeGet(0, Item.item.AcsUserID, 0, null, null, null, null, 0, 0);
-                AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                AcsBadge_bll.SetTran(Tran);
-                List<LoggerOperatorAcsUserBadge> ubNew = new List<LoggerOperatorAcsUserBadge>();
-                List<LoggerOperatorAcsUserBadge> ubDel = new List<LoggerOperatorAcsUserBadge>();
-                List<Dictionary<String, LoggerOperatorAcsUserBadge>> ubEdit = new List<Dictionary<String, LoggerOperatorAcsUserBadge>>();
-                foreach (var item in Item.item.AcsUserBadges)
-                {
-                    if (!aubOld.Exists(x => x.AcsBadgeID == item.AcsBadgeID))
-                    {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
-                        LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
-                        {
-                            aub = item,
-                            ab = b
-                        };
-                        ubNew.Add(l);
-                    }
-                }
-                foreach (var ubOld in aubOld)
-                {
-                    if (!Item.item.AcsUserBadges.Exists(x => x.AcsBadgeID == ubOld.AcsBadgeID))
-                    {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
-                        LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
-                        {
-                            aub = ubOld,
-                            ab = b
-                        };
-                        ubDel.Add(l);
-                    }
-                    else
-                    {
-                        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
-                        LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
-                        {
-                            aub = Item.item.AcsUserBadges.Find(x => x.AcsBadgeID == ubOld.AcsBadgeID),
-                            ab = b
-                        };
-                        LoggerOperatorAcsUserBadge ll = new LoggerOperatorAcsUserBadge()
-                        {
-                            aub = ubOld,
-                            ab = b
-                        };
-                        var d = new Dictionary<String, LoggerOperatorAcsUserBadge>();
-                        d.Add("NEW", l);
-                        d.Add("OLD", ll);
-                        ubEdit.Add(d);
-                    }
-                }
-                LoggerOperator lo = new LoggerOperator(
-                   Item.item.AcsUserID > 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                   LoggerOperator.Entity.ACS_USER,
-                   Item.UserID, Item.RoleID, Item.TenantID,
-                   AcsUser_bll);
-                if (Item.item.AcsUserID > 0) lo.SetOldValue(Item.item.AcsUserID);
+
+                //AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
+                //AcsUserBadge_bll.SetTran(Tran);
+                //List<AcsUserBadge> aubOld = new List<AcsUserBadge>();
+                //if (Item.item.AcsUserID > 0) aubOld = AcsUserBadge_bll.AcsUserBadgeGet(0, Item.item.AcsUserID, 0, null, null, null, null, 0, 0);
+                //AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
+                //AcsBadge_bll.SetTran(Tran);
+                //List<LoggerOperatorAcsUserBadge> ubNew = new List<LoggerOperatorAcsUserBadge>();
+                //List<LoggerOperatorAcsUserBadge> ubDel = new List<LoggerOperatorAcsUserBadge>();
+                //List<Dictionary<String, LoggerOperatorAcsUserBadge>> ubEdit = new List<Dictionary<String, LoggerOperatorAcsUserBadge>>();
+
+                ////foreach (var item in Item.item.AcsUserBadges)
+                ////{
+                ////    if (!aubOld.Exists(x => x.AcsBadgeID == item.AcsBadgeID))
+                ////    {
+                ////        AdtClient.Add(AdtAction.ADD, AdtType.INFO, Au.AcsUserTenantID, 2, Request, item);
+
+                ////        //var b = AcsBadge_bll.AcsBadgeGet(0, item.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                ////        //LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
+                ////        //{
+                ////        //    aub = item,
+                ////        //    ab = b
+                ////        //};
+                ////        //ubNew.Add(l);
+                ////    }
+                ////    else
+                ////    {
+                ////        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, 2, Request, item);
+                ////    }
+                ////}
+
+                //foreach (var ubOld in aubOld)
+                //{
+                //    if (!Item.item.AcsUserBadges.Exists(x => x.AcsBadgeID == ubOld.AcsBadgeID))
+                //    {
+                //        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                //        LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
+                //        {
+                //            aub = ubOld,
+                //            ab = b
+                //        };
+                //        ubDel.Add(l);
+                //    }
+                //    else
+                //    {
+                //        var b = AcsBadge_bll.AcsBadgeGet(0, ubOld.AcsBadgeID, null, null, null, 0, null, 0, 0, 0)[0];
+                //        LoggerOperatorAcsUserBadge l = new LoggerOperatorAcsUserBadge()
+                //        {
+                //            aub = Item.item.AcsUserBadges.Find(x => x.AcsBadgeID == ubOld.AcsBadgeID),
+                //            ab = b
+                //        };
+                //        LoggerOperatorAcsUserBadge ll = new LoggerOperatorAcsUserBadge()
+                //        {
+                //            aub = ubOld,
+                //            ab = b
+                //        };
+                //        var d = new Dictionary<String, LoggerOperatorAcsUserBadge>();
+                //        d.Add("NEW", l);
+                //        d.Add("OLD", ll);
+                //        ubEdit.Add(d);
+                //    }
+                //}
+                //LoggerOperator lo = new LoggerOperator(
+                //   Item.item.AcsUserID > 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
+                //   LoggerOperator.Entity.ACS_USER,
+                //   Item.UserID, Item.RoleID, Item.TenantID,
+                //   AcsUser_bll);
+                //if (Item.item.AcsUserID > 0) lo.SetOldValue(Item.item.AcsUserID);
                 #endregion
                 result = AcsUser_bll.AcsUserUpd(Item.UserID, Au);
-                #region RDD LoggerOperator
-                lo.SetNewValue(result);
-                lo.StoreLog();
-                #endregion
+                //#region RDD LoggerOperator
+                //lo.SetNewValue(result);
+                //lo.StoreLog();
+                //#endregion
                 if (result > 0)
                 {
                     #region RDD LoggerOperator
-                    var userLog = AcsUser_bll.AcsUserGet(result, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0)[0];
-                    foreach (var item in ubNew)
-                    {
-                        LoggerOperator loN = new LoggerOperator(
-                           LoggerOperator.Crud.CREATE,
-                           LoggerOperator.Entity.ACS_USER,
-                           Item.UserID, Item.RoleID, Item.TenantID,
-                           AcsUserBadge_bll);
-                        item.au = userLog;
-                        loN.SetNewValue(0, ubNew: item);
-                        loN.StoreLog();
-                    }
-                    foreach (var item in ubEdit)
-                    {
-                        LoggerOperator loN = new LoggerOperator(
-                           LoggerOperator.Crud.UPDATE,
-                           LoggerOperator.Entity.ACS_USER,
-                           Item.UserID, Item.RoleID, Item.TenantID,
-                           AcsUserBadge_bll);
-                        LoggerOperatorAcsUserBadge n, o;
-                        item.TryGetValue("OLD", out o);
-                        item.TryGetValue("NEW", out n);
-                        o.au = userLog;
-                        n.au = userLog;
-                        loN.SetOldValue(0, ubOld: o);
-                        loN.SetNewValue(0, ubNew: n);
-                        loN.StoreLog();
-                    }
-                    foreach (var item in ubDel)
-                    {
-                        LoggerOperator loN = new LoggerOperator(
-                           LoggerOperator.Crud.DELETE,
-                           LoggerOperator.Entity.ACS_USER,
-                           Item.UserID, Item.RoleID, Item.TenantID,
-                           AcsUserBadge_bll);
-                        item.au = userLog;
-                        loN.SetOldValue(0, ubOld: item);
-                        loN.StoreLog();
-                    }
+                    //var userLog = AcsUser_bll.AcsUserGet(result, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0)[0];
+                    //foreach (var item in ubNew)
+                    //{
+                    //    LoggerOperator loN = new LoggerOperator(
+                    //       LoggerOperator.Crud.CREATE,
+                    //       LoggerOperator.Entity.ACS_USER,
+                    //       Item.UserID, Item.RoleID, Item.TenantID,
+                    //       AcsUserBadge_bll);
+                    //    item.au = userLog;
+                    //    loN.SetNewValue(0, ubNew: item);
+                    //    loN.StoreLog();
+                    //}
+                    //foreach (var item in ubEdit)
+                    //{
+                    //    LoggerOperator loN = new LoggerOperator(
+                    //       LoggerOperator.Crud.UPDATE,
+                    //       LoggerOperator.Entity.ACS_USER,
+                    //       Item.UserID, Item.RoleID, Item.TenantID,
+                    //       AcsUserBadge_bll);
+                    //    LoggerOperatorAcsUserBadge n, o;
+                    //    item.TryGetValue("OLD", out o);
+                    //    item.TryGetValue("NEW", out n);
+                    //    o.au = userLog;
+                    //    n.au = userLog;
+                    //    loN.SetOldValue(0, ubOld: o);
+                    //    loN.SetNewValue(0, ubNew: n);
+                    //    loN.StoreLog();
+                    //}
+                    //foreach (var item in ubDel)
+                    //{
+                    //    LoggerOperator loN = new LoggerOperator(
+                    //       LoggerOperator.Crud.DELETE,
+                    //       LoggerOperator.Entity.ACS_USER,
+                    //       Item.UserID, Item.RoleID, Item.TenantID,
+                    //       AcsUserBadge_bll);
+                    //    item.au = userLog;
+                    //    loN.SetOldValue(0, ubOld: item);
+                    //    loN.StoreLog();
+                    //}
                     #endregion
 
                     //AcsUserBadge_BLL AcsUserBadge_bll = new AcsUserBadge_BLL();
                     //AcsUserBadge_bll.SetTran(Tran);
-                    foreach (var ub in Item.item.AcsUserBadges)
+                    foreach (var userBadge in Item.item.AcsUserBadges)
                     {
-                        ub.AcsUserID = result;
-                        int AcsBadgeID = ub.AcsBadgeID;
-                        int resultUb = AcsUserBadge_bll.AcsUserBadgeUpd(Item.UserID, ub);
+                        userBadge.AcsUserID = result;
+                        int AcsBadgeID = userBadge.AcsBadgeID;
+                        int resultUb = AcsUserBadge_bll.AcsUserBadgeUpd(Item.UserID, userBadge);
+
                         if (resultUb > 0)
                         {
                             if (Item.item.AcsUserBadge_AcsCategory.TryGetValue(AcsBadgeID, out List<int> lCat))
@@ -318,6 +335,19 @@ namespace Landscape.AccessControl.Controllers
                             AcsUserBadge_bll.CloseConnection();
                             return Request.CreateResponse(HttpStatusCode.OK, resultUb);
                         }
+                    }
+
+
+                    List<AcsUserBadge> assignedBadges = AcsUserBadge_bll.AcsUserBadgeGet(0, Au.AcsUserID,  0, null, null, null, null, 0, 0);
+
+                    foreach(AcsUserBadge b in assignedBadges)
+                    {
+                        b.AcsUserBadgeRevalHours = b.AcsUserBadgeRevalHours / 60;
+                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, 2, Request, b, adtGroupID);
+
+                       // List<AcsBadgeCategory> assignedCat = 
+
+
                     }
 
                     AcsUserBadge_bll.CommitTran();

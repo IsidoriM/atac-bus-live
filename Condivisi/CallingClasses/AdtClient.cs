@@ -58,15 +58,24 @@ public static class AdtClient
             if (value != null && (value.GetType() == typeof(int) || value.GetType() == typeof(int?)))
                 return Convert.ToInt32(value);
         }
+        else
+        {
+            throw new Exception($"Impossibile scrivere AuditTrail. La classe {obj.GetType().Name} non ha alcuna prorietà [Key] definita.");
+        }
 
         return 0;
     }
 
-    public static HttpResponseMessage Add(AdtAction AuditTrailActionTypeID, AdtType AuditTrailTypeID, int TenantID, int AuditTrailEntityID, HttpRequestMessage request, dynamic item)
+    public static string NewGroupID()
+    {
+        return Guid.NewGuid().ToString();    
+    }
+
+    public static HttpResponseMessage Add(AdtAction AuditTrailActionTypeID, AdtType AuditTrailTypeID, int TenantID, int AuditTrailEntityID, HttpRequestMessage request, dynamic item, string AuditTrailGroupID = "")
     {
         int itemID;
         StringContent content;
-        string AuditTrailController, AuditTrailFunction;
+        string AuditTrailController, AuditTrailFunction, tmp;
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", surname = "";
 
         // estraggo l'ID dalla classe 
@@ -100,6 +109,7 @@ public static class AdtClient
         auditTrailDml.AuditTrailTenantID = TenantID;
         auditTrailDml.AuditTrailItemID = itemID;
         auditTrailDml.AuditTrailTypeID = AuditTrailTypeID;
+        auditTrailDml.AuditTrailGroupID = AuditTrailGroupID;
 
         var cfg = new JsonSerializerSettings
         {
@@ -107,7 +117,12 @@ public static class AdtClient
             Formatting = Formatting.Indented
         };
 
-        auditTrailDml.AuditTrailMessage = JsonConvert.SerializeObject(item, cfg);
+        tmp = JsonConvert.SerializeObject(item, cfg);
+
+        if(tmp.Length < 3)
+            throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
+
+        auditTrailDml.AuditTrailMessage = tmp;
         content = SerializeContent(auditTrailDml);
         
         using (HttpClient client = new HttpClient())
