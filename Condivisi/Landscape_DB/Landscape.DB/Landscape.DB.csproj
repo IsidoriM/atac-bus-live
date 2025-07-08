@@ -509,6 +509,7 @@
     <Compile Include="DML\ViewLayout_DML.cs" />
     <Compile Include="DML\View_DML.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utility\JsonAliasAttribute.cs" />
     <Compile Include="Utility\Utility.cs" />
   </ItemGroup>
   <ItemGroup>

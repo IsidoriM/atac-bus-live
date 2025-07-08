@@ -23,10 +23,13 @@ namespace CallBridge
             {
                 HttpRequestMessage requestMessage = new
                 HttpRequestMessage(HttpMethod.Get, command);
-                
-                requestMessage.Headers.Add("X-UserID", Global.GetCurrentUserID(api).ToString());
-                requestMessage.Headers.Add("X-ClientIP", Global.GetCurrentClientIP(api));
+
+                requestMessage.Headers.Add("X-UserID", Global.GetCurrentUserID(api).ToString());
+                requestMessage.Headers.Add("X-ClientIP", Global.GetCurrentClientIP(api));
                 requestMessage.Headers.Add("X-SessionID", Global.GetCurrentSessionID(api));
+                requestMessage.Headers.Add("X-UserName", Global.GetCurrentUserName(api));
+                requestMessage.Headers.Add("X-UserGivenName", Global.GetCurrentUserGivenName(api));
+                requestMessage.Headers.Add("X-UserSurname", Global.GetCurrentUserSurname(api));
 
                 return client.SendAsync(requestMessage).Result;
             }
@@ -40,8 +43,11 @@ namespace CallBridge
                 HttpRequestMessage(HttpMethod.Post, command);
 
                 requestMessage.Headers.Add("X-UserID", Global.GetCurrentUserID(api).ToString());
-                requestMessage.Headers.Add("X-ClientIP", Global.GetCurrentClientIP(api));
+                requestMessage.Headers.Add("X-ClientIP", Global.GetCurrentClientIP(api));
                 requestMessage.Headers.Add("X-SessionID", Global.GetCurrentSessionID(api));
+                requestMessage.Headers.Add("X-UserName", Global.GetCurrentUserName(api));
+                requestMessage.Headers.Add("X-UserGivenName", Global.GetCurrentUserGivenName(api));
+                requestMessage.Headers.Add("X-UserSurname", Global.GetCurrentUserSurname(api));
 
                 requestMessage.Content = cache;
                 return client.SendAsync(requestMessage).Result;

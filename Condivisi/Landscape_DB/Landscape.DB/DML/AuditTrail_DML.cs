@@ -18,13 +18,13 @@ namespace Landscape.DB.DML
         public DateTime AuditTrailDate { get; set; }
         public string AuditTrailController { get; set; }
         public int AuditTrailEntityID { get; set; }
-        public string AuditTrailEntityName { get; set; }
         public string AuditTrailFunction { get; set; }
         public int AuditTrailTenantID { get; set; }
         public string AuditTrailItemName { get; set; }
         public int AuditTrailItemID { get; set; }
         public int AuditTrailActionTypeID { get; set; }
         public string AuditTrailMessage { get; set; }
-        public string @AuditTrailSessionID { get; set; }
+        public string AuditTrailSessionID { get; set; }
+        public string AuditTrailGroupID { get; set; }
     }
 }

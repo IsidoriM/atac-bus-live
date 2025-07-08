@@ -149,6 +149,9 @@ namespace Landscape.DB.BLL
             Item.AcsUserBadgeActive = Util.NullBooleanToFalse(dr["AcsUserBadgeActive"]);
             Item.AcsUserBadgeOffline = Util.NullBooleanToFalse(dr["AcsUserBadgeOffline"]);
             Item.AcsUserBadgeRevalHours = Util.NullNumberToZero(dr["AcsUserBadgeRevalHours"]);
+            Item.AcsBadgeCode = Util.NullStringToEmpty(dr["AcsBadgeCode"]);
+            Item.AcsUserName = Util.NullStringToEmpty(dr["AcsUserName"]);
+            Item.AcsUserLastName = Util.NullStringToEmpty(dr["AcsUserLastName"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;
