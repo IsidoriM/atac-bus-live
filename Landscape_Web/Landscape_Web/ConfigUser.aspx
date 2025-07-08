@@ -224,12 +224,7 @@
                          <select multiple="multiple" id="ddlUserTenantID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID'/*, css: selected() && selected().UserRoleID == adminRoleID ? 'formInputDisabled' : 'formInput'*/, selectedOptions: $root.userTenant.userTenants"></select>
                      </td>
                  </tr>
-                 <tr>
-                     <td class="formLabel" style="white-space: nowrap;">§§TBL/BADGE_CLASS_ID *</td>
-                     <td>
-                         <select multiple="multiple" id="ddlAcsBadgeClassificationID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: BadgeClasses, optionsText: 'AcsBadgeClassificationName', optionsValue: 'AcsBadgeClassificationID', selectedOptions: $root.userBadgeClass.userBadgeClasses"></select>
-                     </td>
-                 </tr>
+                 
                 <!-- 
 <tr>
     <td class="formLabel">§§TBL/DEFAULT_TENANT_ID *</td>
