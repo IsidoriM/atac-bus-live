@@ -238,6 +238,9 @@ function getPrevPage() {
 }
 function getTags(result) {
     allTags = result;
+
+    allTags = allTags.map(enrichAuthTag);
+
 }
 
 function dataGet() {
@@ -286,93 +289,200 @@ function newGet(e) {
 var tagIndexMap = {}; 
 
 function popolateTags() {
- 
+
     $("#td_checkboxRoleTags").html('');
-    $("#td_checkboxRoleTags").append('<select class="chosen drop_up" multiple="true" style="display:none" id="checkboxRoleTags" data-placeholder="§§MSG/SELECT_TAGS"></select>');
+    $("#td_checkboxRoleTags").append('<select class="chosen drop_up" multiple="true" style="display:none;" id="checkboxRoleTags" data-placeholder="§§MSG/SELECT_TAGS"></select>');
+
     if (allTags.length == 0) {
         $("#checkboxRoleTags").append('<option value="">§§MSG/NOT_TAGS</option>');
         $("#td_checkboxRoleTags").append('<div class="zone-message">§§MSG/NOT_TAGS</div>');
     }
     else {
         var ar = allTags;
-         tagIndexMap = {}; 
-        debugger;
+        tagIndexMap = {};
+        const groupedTags = {};
 
-        $.each(ar, function (index, value) {
-            var locaName = value.AuthTagName;
-            var selected = "";
-            if (self && self.selected)
-                if (self.selected()) {
+        allTags.forEach((tag, index) => {
+            const parts = splitCamelCase(tag.AuthTagName);
+            tag.AuthTagGroup = parts.slice(0, -1).join(' ');
+            tag.AuthTagAction = parts.slice(-1)[0];
+
+            if (!groupedTags[tag.AuthTagGroup]) {
+                groupedTags[tag.AuthTagGroup] = [];
+            }
+            groupedTags[tag.AuthTagGroup].push(tag);
+            tagIndexMap[tag.AuthTagID] = index;
+        });
+        // Costruisci gli optgroup
+        var count = 1;
+        for (const group in groupedTags) {
+            let optGroupHtml = `<optgroup label="${group}">`;
+
+            groupedTags[group].forEach(tag => {
+                let selected = "";
+                if (self?.selected?.()) {
                     const selectedIds = self.selected().AuthTagID.split(',').map(id => parseInt(id.trim()));
-                    if (selectedIds.includes(value.AuthTagID)) {
+                    if (selectedIds.includes(tag.AuthTagID)) {
                         selected = 'selected';
                     }
                 }
- 
-            var optGr = '<option value="' + value.AuthTagID + '" ' + selected + '>' + locaName + '</option>';
-            
-            //$("#checkboxRoleTags").append('<optGroup label="' + locaName + '">' + optGr + '</optGroup>');  // con gruppi
-            $("#checkboxRoleTags").append(optGr);
-            tagIndexMap[value.AuthTagID] = index;
-        });
-        $("#checkboxRoleTags").chosen(
-            {
-                width: "100%",
-                inherit_select_classes: true,
-                dropUp:false
-                //include_group_label_in_selected: true,
-                // width: "400px"
-            }
-        ).change(function (e) {
-            //RDD Mi indica i value delle option selezionate
-            //alert($(this).val());
+                const groupClass = count % 2 === 0 ? 'even-group' : 'odd-group';
+
+                optGroupHtml += `<option value="${tag.AuthTagID}"  ${selected}> <span><b class="${groupClass}">${tag.AuthTagGroup} - </b></span> ${tag.AuthTagAction}  </option>`;
+            });
+
+            optGroupHtml += `</optgroup>`;
+            $("#checkboxRoleTags").append(optGroupHtml);
+            count++;
+        }
+       
+
+
+        // Inizializza Chosen
+        $("#checkboxRoleTags").chosen({
+            width: "100%",
+            inherit_select_classes: true,
+            dropUp: false
+        }).change(function () {
             searchTagsPermission = $(this).val();
-           
+
+            $(".search-choice").each(function () {
+                if ($(this).find(".even-group").length > 0) {
+                    $(this).addClass("even-group-parent");
+                } else if ($(this).find(".odd-group").length > 0) {
+                    $(this).addClass("odd-group-parent");
+                }
+            });
+
         });
 
+        // Gestione click su gruppi
         $('#checkboxRoleTags_chosen').on('click', function () {
-            var self = this;
+            const self = this;
             $(self).find('.group-result').css('pointer-events', 'none');
-            setTimeout(function () {
+            setTimeout(() => {
                 $(self).find('.group-result').css('pointer-events', 'auto');
-            }, 300); // Ritardo di 300 millisecondi
+            }, 300);
         });
-
 
         $('#checkboxRoleTags_chosen').on('mousedown', '.group-result', function (event) {
             event.preventDefault();
         });
 
-        //RDD permette di selezionare tutte le option della option group cliccata
         $('#checkboxRoleTags_chosen').on('click', '.group-result', function () {
-            // Get unselected items in this group
-            var unselected = $(this).nextUntil('.group-result').not('.result-selected');
+            const unselected = $(this).nextUntil('.group-result').not('.result-selected');
             if (unselected.length) {
-                // Select all items in this group
                 unselected.trigger('mouseup');
             } else {
                 $(this).nextUntil('.group-result').each(function () {
-                    // Deselect all items in this group
                     $('a.search-choice-close[data-option-array-index="' + $(this).data('option-array-index') + '"]').trigger('click');
                 });
             }
         });
-
+        $(".search-choice").each(function () {
+            if ($(this).find(".even-group").length > 0) {
+                $(this).addClass("even-group-parent");
+            } else if ($(this).find(".odd-group").length > 0) {
+                $(this).addClass("odd-group-parent");
+            }
+        });
     }
 }
 
-function setTagsFE(tags) {
-    const ids = tags.split(',').map(id => parseInt(id.trim()));
 
+function setTagsFE(elem,tags) {
+    const ids = tags.split(',').map(id => parseInt(id.trim()));
     const names = ids.map(id => {
         const tag = allTags.find(tag => tag.AuthTagID === id);
         return tag ? tag.AuthTagName : null;
     }).filter(name => name !== null); 
 
-    return names.join(', ');
+    const names_tooltip = ids.map(id => {
+        const tag = allTags.find(tag => tag.AuthTagID === id);
+        return tag ? '<b>(' + tag.AuthTagGroup + ')</b> ' + tag.AuthTagAction  : null;
+    }).filter(name => name !== null); 
+
+    console.log(names_tooltip)
+
+    const namesString = names.join(', ');
+    const truncatedNames = names.length > 5 ? names.slice(0, 5).join(', ') + '...' : namesString;
+    const cells = document.querySelectorAll('.rolepermission-tags');
+    const cell = cells[cells.length - 1];
+
+    if (cell) {
+        var bg = names_tooltip.join('<br>')
+        activeTooltipByElement(cell, bg)
+        elem.textContent = truncatedNames;
+    }
+
+    return truncatedNames;
 }
 
+function activeTooltipByElement(element, tooltipText) {
+   
 
+   
+
+    $(element)
+        .attr('data-original-title', tooltipText)
+        .tooltip({
+            container: 'body',
+            placement: 'right',
+            html: true,
+            trigger: 'manual'
+        });
+
+ 
+
+    $(element).on('mouseenter', function () {
+
+        const currentTooltipId = $(element).attr('aria-describedby');
+
+        $('.tooltip').each(function () {
+            const tooltipId = $(this).attr('id');
+            if (tooltipId !== currentTooltipId) {
+                // Trova l'elemento che ha questo tooltip come aria-describedby
+                const $trigger = $('[aria-describedby="' + tooltipId + '"]');
+                $trigger.tooltip('hide');
+            }
+        });
+        $(this).tooltip('show');
+    });
+ 
+
+    $(element).on('mouseout', function () {
+        const tooltipId = $(element).attr('aria-describedby');
+        const $tooltip = $('#' + tooltipId);
+
+        // Funzione per verificare se il mouse è sopra il tooltip
+        function onMouseMove(e) {
+            const rect = $tooltip[0]?.getBoundingClientRect();
+            if (!rect) return;
+
+            const insideTooltip =
+                e.clientX >= rect.left &&
+                e.clientX <= rect.right &&
+                e.clientY >= rect.top &&
+                e.clientY <= rect.bottom;
+
+            if (!insideTooltip) {
+                // Se il mouse è fuori dal tooltip, rimuovilo dopo 2.5s
+                document.removeEventListener('mousemove', onMouseMove);
+                setTimeout(() => {
+                    $tooltip.remove();
+                }, 3500);
+            }
+        }
+
+        // Aggiungi il listener per monitorare il movimento del mouse
+        document.addEventListener('mousemove', onMouseMove);
+    });
+
+  
+
+}
+
+ 
 
 function getSelectedIndexes() {
     var selectedIndexes = [];
@@ -383,3 +493,19 @@ function getSelectedIndexes() {
     });
     return selectedIndexes;
 }
+
+
+function splitCamelCase(str) {
+    return str.match(/([A-Z][a-z]*)/g) || [];
+}
+
+function enrichAuthTag(tag) {
+    const parts = splitCamelCase(tag.AuthTagName);
+
+    return {
+        ...tag,
+        AuthTagGroup: parts.slice(0, -1).join(' '), // separa con spazi
+        AuthTagAction: parts.slice(-1)[0]
+    };
+}
+
