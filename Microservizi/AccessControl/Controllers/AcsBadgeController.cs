@@ -17,6 +17,7 @@ using System.Web.Http;
 using CallingClasses;
 using Landscape.LogController;
 using Landscape.DB.DML.AcsBadgeFilter;
+using Newtonsoft.Json;
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -94,21 +95,14 @@ namespace Landscape.AccessControl.Controllers
             try
             {
                 int result;
+                bool add = Item.item.AcsBadgeID == 0;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(
-                   Item.item.AcsBadgeID > 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                   LoggerOperator.Entity.ACS_BADGE,
-                   Item.UserID, Item.RoleID, Item.TenantID,
-                   AcsBadge_bll);
-                if (Item.item.AcsBadgeID > 0) lo.SetOldValue(Item.item.AcsBadgeID);
-                #endregion
                 result = AcsBadge_bll.AcsBadgeUpd(Item.UserID, Item.item);
-                #region RDD LoggerOperator
-                lo.SetNewValue(result);
-                lo.StoreLog();
-                #endregion
+
+                AcsBadge item = AcsBadge_bll.AcsBadgeGet(0, result, null, null, null, 0, null, 0, 0, 0)[0];
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, item.AcsBadgeTenantID, 1, Request, item);
                 AcsBadge_bll.CloseConnection();
+
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (SqlException e)

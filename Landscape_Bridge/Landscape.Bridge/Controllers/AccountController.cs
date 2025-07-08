@@ -306,6 +306,9 @@ namespace Landscape.Server.Controllers
                     cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
                     cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
                     cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
+                    cookieIdentity.AddClaim(new Claim("OneUserName", OneUser.UserName));
+                    cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser.UserGivenName));
+                    cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser.UserSurname));
 
                     userID = OneUser.UserID;
                     userName = OneUser.UserName;
