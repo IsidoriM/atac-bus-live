@@ -9,7 +9,9 @@ public enum AdtAction
     LOGIN = 1,
     ADD = 2,
     UPD = 3,
-    DEL = 4
+    DEL = 4,
+    GENERIC_MICROSERVICE_CALL = 5,
+    GENERIC_BRIDGE_CALL =6
 }
 
 public enum AdtType

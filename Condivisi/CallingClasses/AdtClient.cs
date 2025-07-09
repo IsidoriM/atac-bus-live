@@ -59,11 +59,12 @@ public static class AdtClient
     {
         int itemID;
         StringContent content;
-        string AuditTrailController, AuditTrailFunction, tmp;
+        string AuditTrailController, AuditTrailFunction, tmp = "";
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", surname = "";
 
-        // estraggo l'ID dalla classe 
-        itemID = GetID(item);
+
+
+       
 
         // estraggo controller e API dalla url
         GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
@@ -91,20 +92,31 @@ public static class AdtClient
         auditTrailDml.AuditTrailController = AuditTrailController;
         auditTrailDml.AuditTrailFunction = AuditTrailFunction;
         auditTrailDml.AuditTrailTenantID = TenantID;
-        auditTrailDml.AuditTrailItemID = itemID;
+        auditTrailDml.AuditTrailItemID = 0;
         auditTrailDml.AuditTrailTypeID = AuditTrailTypeID;
         auditTrailDml.AuditTrailGroupID = AuditTrailGroupID;
 
-        var cfg = new JsonSerializerSettings
+        if(item is Exception) // l'oggetto passato è un'eccezione
         {
-            ContractResolver = new AuditTrailProps(),
-            Formatting = Formatting.Indented
-        };
+            Exception ex = (Exception)item;
+            tmp = $"{ex.Message} {ex?.InnerException?.Message}";
+        }
+        else // l'oggetto passato è presumibilmente una DML
+        {
+            // estraggo l'ID dalla classe 
+            auditTrailDml.AuditTrailItemID = GetID(item);
 
-        tmp = JsonConvert.SerializeObject(item, cfg);
+            var cfg = new JsonSerializerSettings
+            {
+                ContractResolver = new AuditTrailProps(),
+                Formatting = Formatting.Indented
+            };
 
-        if(tmp.Length < 3)
-            throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
+            tmp = JsonConvert.SerializeObject(item, cfg);
+
+            if(tmp.Length < 3)
+                throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
+        }
 
         auditTrailDml.AuditTrailMessage = tmp;
         content = SerializeContent(auditTrailDml);
