@@ -3,6 +3,7 @@ using log4net;
 using log4net.Appender;
 using log4net.Config;
 using log4net.Layout;
+using Newtonsoft.Json;
 using System;
 using System.IO;
 using System.Web.Hosting;
@@ -53,6 +54,9 @@ namespace WriteLog.Core
                     break;
             }
         }
+
+
+
     }
 
 }
