@@ -892,7 +892,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var currentPageUrl = window.location.href;
     var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
     var list_page = authBotton.filter(x => x.key == aspxPage[0])
-   // console.log(list_page)
+
+    debugger;
+    checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
     var allNumberInputs = $('input[type="number"]');
 
@@ -931,7 +933,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function intColor(num) {
     const r = (num & 0xFF0000) >> 16;
     const g = (num & 0x00FF00) >> 8;
-    const g = (num & 0x0000FF);
+    const b = (num & 0x0000FF);
 
     return "";
 }
@@ -943,7 +945,7 @@ function stringColor(text) {
     }
     const r = (hash & 0xFF0000) >> 16;
     const g = (hash & 0x00FF00) >> 8;
-    const g = (hash & 0x0000FF);
+    const b = (hash & 0x0000FF);
 
     return ""
 }
