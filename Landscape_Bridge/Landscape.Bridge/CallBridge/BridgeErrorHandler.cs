@@ -28,7 +28,7 @@ namespace CallBridge
 
         public static HttpResponseMessage Handle(this Exception exception, HttpRequestMessage request, ClaimsIdentity claims, AdtAction action, bool debugMode)
         {
-            AuditTrailController.Add(claims, AdtAction.GENERIC_BRIDGE_CALL, AdtType.ERROR, 0, AdtEntityType.INTERNO, request, exception);
+            AuditTrailController.Add(claims, AdtAction.GENERIC_BRIDGE_CALL, AdtType.ERROR, 0, AdtEntityType.INTERNAL, request, exception);
 
             if (debugMode)
                 return request.CreateErrorResponse(HttpStatusCode.InternalServerError, ErrMsg(exception.HResult, exception.Message));
