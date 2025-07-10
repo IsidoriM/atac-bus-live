@@ -899,7 +899,7 @@ function checkPermitted(action) {
 }
 function foundIdentity(pages, action) {
      
-    if ($.cookie('checkPermission') == 'True') {
+    if ($.cookie('checkPermissions') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
             var ability = checkMenuAbility(pages);
             if (ability === 1) {
