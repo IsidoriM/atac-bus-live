@@ -874,10 +874,10 @@ function removeAriaHiddenFromBootbox() {
 
 // Funzione di controllo  permessi  page-funzione with REDIRECT
 function checkPermittedWithRedirect(page, functionName) {
-
-    var isAuthorized = _vars.SecurityView.some(x => x.AuthEntityName == page && x.AuthFunctionName == functionName);
+    const redirect_page = 'NoAuth.aspx'
+    var isAuthorized = checkPermitted(page, functionName) 
     if (!isAuthorized) {
-        document.location.href = 'NoAuth.aspx';
+        document.location.href = redirect_page;
         return false;
     }
     return isAuthorized
@@ -890,9 +890,24 @@ function checkPermitted(page, action) {
 
     return foundIdentity(page, action)   
 }
+function checkPermitted(action) {
+    var page  = document.href
+    if (typeof page == 'string')
+        page = [page];
+
+    return foundIdentity(page, action)
+}
 function foundIdentity(pages, action) {
+     
     if ($.cookie('checkPermission') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
+            var ability = checkMenuAbility(pages);
+            if (ability === 1) {
+                return true;
+            }
+            else if (ability === -1) {
+                return false;
+            }
             return _vars.SecurityView.some(x => pages.includes(x.AuthEntityName) && x.AuthFunctionName == action);
         } else {
             return false
@@ -902,8 +917,31 @@ function foundIdentity(pages, action) {
     
 }
 
+function checkMenuAbility(pages) {
+    let cont = 0;
+    if (Array.isArray(pages) && pages.length == 1) {
+        switch (pages[0]) {
+            case 'ConfigMainSystem.aspx':
+                cont = checkPermittedSystemMenu() == true ? 1 : -1;
+                break;
+            case 'ConfigMainAnag.aspx':
+                cont = checkPermittedAnagraphicMenu() == true ? 1 : -1;
+                break;
+            case 'AccessControl.aspx':
+                cont = checkPermittedAccessControlMenu() == true ? 1 : -1;
+                break;
+            case 'ConfigNotifyMenu.aspx':
+                cont = checkPermittedNotifyMenu() == true ? 1 : -1;
+                break;
+            default:
+                break;
+        }
+        return cont;
+    }
+    
+}
 function checkPermittedSystemMenu() {
-    const menu = ["ConfigIcon", "ConfigIcon", "ConfigMultiAttrib", "ConfigMultiAttribState", "ConfigDeviceStatusIcon", "ConfigAttrib",
+    const menu = ["ConfigIcon","ConfigMultiAttrib", "ConfigMultiAttribState", "ConfigDeviceStatusIcon", "ConfigAttrib",
         "ConfigDeviceBrand", "ConfigDeviceType", "ConfigDeviceModel", "ConfigTree", "ConfigAttribAssign", "ConfigStatePriorityColor",
         "ConfigCommandType", "ConfigNotice", "ConfigTag", "ConfigPage"];
 
