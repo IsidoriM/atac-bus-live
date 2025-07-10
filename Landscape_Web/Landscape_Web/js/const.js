@@ -128,7 +128,7 @@ var alarmTakenStateID           = 2;
 var alarmAssignedStateID        = 3;
 var alarmClosedStateID          = 4;
 
-var streamingDeviceTypeID =     $.cookie("streamingDeviceTypeID") ?
+var streamingDeviceTypeID  =    $.cookie("streamingDeviceTypeID") ?
                                 [$.cookie("streamingDeviceTypeID").split(",").map(Number)][0] :
                                 [];
 
@@ -136,11 +136,11 @@ var streamingCommandTypeID =    $.cookie("streamingCommandTypeID") ?
                                 parseInt($.cookie("streamingCommandTypeID")) :
                                 0;
 
-var                             browserDeviceID = $.cookie("browserDeviceID") ? 
+var browserDeviceID        =    $.cookie("browserDeviceID") ? 
                                 parseInt($.cookie("browserDeviceID")) :
                                 0;
 
-var                             psimMode = $.cookie("psimMode") == "True";
+var psimMode               =    $.cookie("psimMode") == "True";
 
 var CamViewErrOffline           = 1;
 var CamViewErrInvalidUrl        = 2;

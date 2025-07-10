@@ -871,3 +871,63 @@ function removeAriaHiddenFromBootbox() {
     if (closeButton.length)
         closeButton.removeAttr('aria-hidden');
 }
+
+// Funzione di controllo  permessi  page-funzione with REDIRECT
+function checkPermittedWithRedirect(page, functionName) {
+
+    var isAuthorized = _vars.SecurityView.some(x => x.AuthEntityName == page && x.AuthFunctionName == functionName);
+    if (!isAuthorized) {
+        document.location.href = 'NoAuth.aspx';
+        return false;
+    }
+    return isAuthorized
+}
+
+// Funzione di controllo  permessi  page-funzione 
+function checkPermitted(page, action) {  
+    if (typeof page == 'string')
+        page = [page];
+
+    return foundIdentity(page, action)   
+}
+function foundIdentity(pages, action) {
+    if ($.cookie('checkPermission') == 'True') {
+        if (Array.isArray(pages) && pages.length > 0) {
+            return _vars.SecurityView.some(x => pages.includes(x.AuthEntityName) && x.AuthFunctionName == action);
+        } else {
+            return false
+        }
+    } else
+        return true;
+    
+}
+
+function checkPermittedSystemMenu() {
+    const menu = ["ConfigIcon", "ConfigIcon", "ConfigMultiAttrib", "ConfigMultiAttribState", "ConfigDeviceStatusIcon", "ConfigAttrib",
+        "ConfigDeviceBrand", "ConfigDeviceType", "ConfigDeviceModel", "ConfigTree", "ConfigAttribAssign", "ConfigStatePriorityColor",
+        "ConfigCommandType", "ConfigNotice", "ConfigTag", "ConfigPage"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+
+    return foundIdentity(menuWithAspx, "VIEW_LINK");  
+}
+function checkPermittedAnagraphicMenu() {
+    const menu = ["ConfigTenant", "ConfigSite", "ConfigLocation", "ConfigRolePermission", "ConfigDevice", "ConfigUser"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
+}
+function checkPermittedAccessControlMenu() {
+    const menu = ["AccessControlPerson", "AccessControlKey", "AccessControlAssignment", "AccessControlZone", "AccessControlCategory",
+        "AccessControlLog", "AccessControlCompany", "AccessControlRole", "AccessControlImport"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
+}
+function checkPermittedNotifyMenu() {
+    const menu = ["AccessControlHoliday", "ConfigNoticeTime", "ConfigNoticeGroup", "ConfigNoticeLevel",
+        "ConfigNoticeState", "ConfigNoticeTempl", "ConfigAlarmCommands"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
+}

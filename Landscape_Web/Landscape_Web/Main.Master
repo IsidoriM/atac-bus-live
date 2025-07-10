@@ -78,7 +78,7 @@
             $.cookie("licenseCheck", "<%=Application["LicenseCheck"].ToString()%>");
             $.cookie("multicastStreaming", "<%=Application["EnableMulticastStreaming"].ToString()%>");
             $.cookie("psimMode", "<%=Application["PsimMode"].ToString()%>");
-
+            $.cookie("checkPermissions", "<%=Application["CheckPermissions"].ToString()%>");
             if (!$.cookie("zoomable"))
                 $.cookie("zoomable", "<%=Application["Zoomable"].ToString()%>");
 

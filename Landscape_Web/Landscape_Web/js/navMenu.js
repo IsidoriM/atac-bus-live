@@ -258,96 +258,184 @@ function initNavMenu() {
 }
 
 function initSkedMenu() {
-    initMenu("§§INIT/CAL", true, 100);
-    addMenuItem("§§INIT/SCHED", "document.location=\"Sked.aspx\"");
-    addMenuItem("§§INIT/PROGRAMS", "document.location=\"SkedJob.aspx\"");
+    var sked = checkPermitted("Sked.aspx", "VIEW_LINK")
+    var skedJ = checkPermitted("SkedJob.aspx", "VIEW_LINK")
+
+    if (sked || skedJ) {
+        initMenu("§§INIT/CAL", true, 100);
+        if (sked)
+            addMenuItem("§§INIT/SCHED", "document.location=\"Sked.aspx\"");
+        if (skedJ)
+            addMenuItem("§§INIT/PROGRAMS", "document.location=\"SkedJob.aspx\"");
+    }
     drawMenu();
+
 }
 
 function initSysConfigMenu() {
-
+    const action = "VIEW_LINK";
     initMenu("§§SYS_MENU/TITLE", true, 100);
-    addMenuItemRedirect("§§SYS_MENU/ICONS", "ConfigIcon.aspx");
-    addMenuItemRedirect("§§SYS_MENU/DT", "ConfigValueType.aspx");
-    addMenuItemRedirect("§§SYS_MENU/MA", "ConfigMultiAttrib.aspx");
-    addMenuItemRedirect("§§SYS_MENU/STS", "ConfigMultiAttribState.aspx");
-    addMenuItemRedirect("§§SYS_MENU/ST_ICONS", "ConfigDeviceStatusIcon.aspx");
-    addMenuItemRedirect("§§SYS_MENU/ATTRS", "ConfigAttrib.aspx");
-    addMenuItemRedirect("§§SYS_MENU/CMP", "ConfigDeviceBrand.aspx");
-    addMenuItemRedirect("§§SYS_MENU/DEV_TYPE", "ConfigDeviceType.aspx");
-    addMenuItemRedirect("§§SYS_MENU/MOD_TYPE", "ConfigDeviceModel.aspx");
-    addMenuItemRedirect("§§SYS_MENU/TREE", "ConfigTree.aspx");
-    addMenuItemRedirect("§§SYS_MENU/ATTR_ASS", "ConfigAttribAssign.aspx");
-    addMenuItemRedirect("§§SYS_MENU/PRI", "ConfigStatePriorityColor.aspx");
-    addMenuItemRedirect("§§SYS_MENU/CMD ", "ConfigCommandType.aspx");
-    addMenuItemRedirect("§§SYS_MENU/NOT_TK", "ConfigNotice.aspx");
-    addMenuItemRedirect("§§SYS_MENU/TAG", "ConfigTag.aspx");
-    addMenuItemRedirect("§§SYS_MENU/PG", "ConfigPage.aspx");
 
+    if (checkPermittedSystemMenu()) {
+
+        if (checkPermitted("ConfigIcon.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/ICONS", "ConfigIcon.aspx");
+
+        if (checkPermitted("ConfigValueType.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/DT", "ConfigValueType.aspx");
+
+        if (checkPermitted("ConfigMultiAttrib.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/MA", "ConfigMultiAttrib.aspx");
+
+        if (checkPermitted("ConfigMultiAttribState.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/STS", "ConfigMultiAttribState.aspx");
+
+        if (checkPermitted("ConfigDeviceStatusIcon.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/ST_ICONS", "ConfigDeviceStatusIcon.aspx");
+
+        if (checkPermitted("ConfigAttrib.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/ATTRS", "ConfigAttrib.aspx");
+
+        if (checkPermitted("ConfigDeviceBrand.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/CMP", "ConfigDeviceBrand.aspx");
+
+        if (checkPermitted("ConfigDeviceType.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/DEV_TYPE", "ConfigDeviceType.aspx");
+
+        if (checkPermitted("ConfigDeviceModel.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/MOD_TYPE", "ConfigDeviceModel.aspx");
+
+        if (checkPermitted("ConfigTree.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/TREE", "ConfigTree.aspx");
+        if (checkPermitted("ConfigAttribAssign.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/ATTR_ASS", "ConfigAttribAssign.aspx");
+
+        if (checkPermitted("ConfigStatePriorityColor.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/PRI", "ConfigStatePriorityColor.aspx");
+
+        if (checkPermitted("ConfigCommandType.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/CMD ", "ConfigCommandType.aspx");
+
+        if (checkPermitted("ConfigNotice.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/NOT_TK", "ConfigNotice.aspx");
+
+        if (checkPermitted("ConfigTag.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/TAG", "ConfigTag.aspx");
+
+        if (checkPermitted("ConfigPage.aspx", action))
+            addMenuItemRedirect("§§SYS_MENU/PG", "ConfigPage.aspx");
+
+    } 
     drawMenu();
+
 }
 
 function initAnagConfigMenu() {
-
+    const action = "VIEW_LINK";
     initMenu("§§REG_MENU/TITLE", true, 100);
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/TENANT", "ConfigTenant.aspx");
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/SITE", "ConfigSite.aspx");
-    //if (_vars.RoleID == adminRoleID) addMenuItemRedirect("§§REG_MENU/PLAN", "ConfigPlan.aspx");
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/LOC", "ConfigLocation.aspx");
-    //if (_vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/AREA", "document.location=\"ConfigArea.aspx\"");
-    //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/DEV_AREA", "document.location=\"ConfigAreaDevice.aspx\"");
-    //if (_vars.RoleID == adminRoleID /*&& psimMode*/) addMenuItemRedirect("§§REG_MENU/RULES", "ConfigRule.aspx");
-    //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/PROC", "document.location=\"ConfigProcedure.aspx\"");
-    //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/ALERT", "document.location=\"ConfigAlert.aspx\"");
 
-    if (_vars.RoleID == adminRoleID) addMenuItemRedirect("§§REG_MENU/ROLE_PERMISSION", "ConfigRolePermission.aspx");
-    addMenuItemRedirect("§§REG_MENU/DEV", "ConfigDevice.aspx");
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/USERS", "ConfigUser.aspx");
-    if ($.cookie("multicastStreaming") == "True") {
-        if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/VIEW", "ConfigView.aspx");
-        if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID) addMenuItemRedirect("§§REG_MENU/PATROL", "ConfigPatrol.aspx");
-    }
+    if (checkPermittedAnagraphicMenu()) {
 
+        if (checkPermitted("ConfigTenant.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/TENANT", "ConfigTenant.aspx");
+
+        if (checkPermitted("ConfigSite.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/SITE", "ConfigSite.aspx");
+
+        if (checkPermitted("ConfigLocation.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/LOC", "ConfigLocation.aspx");
+       
+        if (checkPermitted("ConfigRolePermission.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/ROLE_PERMISSION", "ConfigRolePermission.aspx");
+
+        if (checkPermitted("ConfigDevice.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/DEV", "ConfigDevice.aspx");
+
+        if (checkPermitted("ConfigUser.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/USERS", "ConfigUser.aspx");
+
+        /*
+         //if (_vars.RoleID == adminRoleID) addMenuItemRedirect("§§REG_MENU/PLAN", "ConfigPlan.aspx");
+        //if (_vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/AREA", "document.location=\"ConfigArea.aspx\"");
+        //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/DEV_AREA", "document.location=\"ConfigAreaDevice.aspx\"");
+        //if (_vars.RoleID == adminRoleID /*&& psimMode* / )   // addMenuItemRedirect("§§REG_MENU/RULES", "ConfigRule.aspx"); ????
+        //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/PROC", "document.location=\"ConfigProcedure.aspx\"");
+        //if (_currentSiteID() != -1 && _vars.RoleID == adminRoleID) addMenuItem("§§REG_MENU/ALERT", "document.location=\"ConfigAlert.aspx\"");
+
+        if ($.cookie("multicastStreaming") == "True") {
+            if (checkPermitted("ConfigView.aspx", action))
+                addMenuItemRedirect("§§REG_MENU/VIEW", "ConfigView.aspx");
+    
+            if (checkPermitted("ConfigPatrol.aspx", action))
+            addMenuItemRedirect("§§REG_MENU/PATROL", "ConfigPatrol.aspx");
+        }
+        */
+
+    } 
     drawMenu();
+
 }
 
 
 function initNotifyMenu() {
+    const action = "VIEW_LINK";
     initMenu("§§NOT_MENU/TITLE", true, 100);
-    addMenuItemRedirect("§§NOT_MENU/HOLIDAY", "AccessControlHoliday.aspx?m=sys");
-    addMenuItemRedirect("§§NOT_MENU/TIMESLOT", "ConfigNoticeTime.aspx");
-    addMenuItemRedirect("§§NOT_MENU/GROUP", "ConfigNoticeGroup.aspx");
-    addMenuItemRedirect("§§NOT_MENU/LEVELS", "ConfigNoticeLevel.aspx");
-    addMenuItemRedirect("§§NOT_MENU/ALARMS", "ConfigNoticeState.aspx");
-    addMenuItemRedirect("§§NOT_MENU/TEMPL", "ConfigNoticeTempl.aspx");
-    addMenuItemRedirect("§§NOT_MENU/COMMAND", "ConfigAlarmCommands.aspx");
+
+    if (checkPermittedNotifyMenu()) {
+
+        if (checkPermitted("AccessControlHoliday.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/HOLIDAY", "AccessControlHoliday.aspx?m=sys");
+        if (checkPermitted("ConfigNoticeTime.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/TIMESLOT", "ConfigNoticeTime.aspx");
+        if (checkPermitted("ConfigNoticeGroup.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/GROUP", "ConfigNoticeGroup.aspx");
+        if (checkPermitted("ConfigNoticeLevel.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/LEVELS", "ConfigNoticeLevel.aspx");
+        if (checkPermitted("ConfigNoticeState.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/ALARMS", "ConfigNoticeState.aspx");
+        if (checkPermitted("ConfigNoticeTempl.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/TEMPL", "ConfigNoticeTempl.aspx");
+        if (checkPermitted("ConfigAlarmCommands.aspx", action))
+            addMenuItemRedirect("§§NOT_MENU/COMMAND", "ConfigAlarmCommands.aspx");
+    }
     drawMenu();
 }
 
 
 function initAccessControlMenu() {
+    const action = "VIEW_LINK";
     initMenu("§§AC_MENU/TITLE", true, 100);
 
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID || _vars.RoleID == acsOperatorRoleID) {
-        addMenuItemRedirect("§§AC_MENU/PERSON", "AccessControlPerson.aspx");
-        addMenuItemRedirect("§§AC_MENU/KEY", "AccessControlKey.aspx");
-        addMenuItemRedirect("§§AC_MENU/ASSIGNMENT", "AccessControlAssignment.aspx");
-        addMenuItemRedirect("§§AC_MENU/ZONE", "AccessControlZone.aspx");
-        addMenuItemRedirect("§§AC_MENU/CATEGORY", "AccessControlCategory.aspx");
+    if (checkPermittedAccessControlMenu()) {
+
+        if (checkPermitted("AccessControlPerson.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/PERSON", "AccessControlPerson.aspx");
+        if (checkPermitted("AccessControlKey.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/KEY", "AccessControlKey.aspx");
+        if (checkPermitted("AccessControlAssignment.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/ASSIGNMENT", "AccessControlAssignment.aspx");
+        if (checkPermitted("AccessControlZone.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/ZONE", "AccessControlZone.aspx");
+        if (checkPermitted("AccessControlCategory.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/CATEGORY", "AccessControlCategory.aspx");
         //addMenuItemRedirect("§§AC_MENU/TIMESLOT", "AccessControlTimeSlot.aspx");
         //addMenuItemRedirect("§§AC_MENU/HOLIDAY", "AccessControlHoliday.aspx");
 
-        addMenuItemRedirect("§§AC_MENU/ACCESS_LOG", "AccessControlLog.aspx");
-        addMenuItemRedirect("§§AC_MENU/COMPANY", "AccessControlCompany.aspx");
-        addMenuItemRedirect("§§AC_MENU/ROLE", "AccessControlRole.aspx");
+        if (checkPermitted("AccessControlLog.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/ACCESS_LOG", "AccessControlLog.aspx");
+        if (checkPermitted("AccessControlCompany.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/COMPANY", "AccessControlCompany.aspx");
+        if (checkPermitted("AccessControlRole.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/ROLE", "AccessControlRole.aspx");
 
-        if (_vars.RoleID == adminRoleID)
+        if (checkPermitted("AccessControlImport.aspx", action))
             addMenuItemRedirect("§§AC_MENU/IMPORT", "AccessControlImport.aspx");
 
     }
     if ($.cookie("AreaEnable") == "True") {
         //  if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID ) addMenuItemRedirect("§§AC_MENU/AREA", "AccessControlArea.aspx");
-        if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID || _vars.RoleID == acsOperatorRoleID ) addMenuItemRedirect("§§AC_MENU/AREALOG", "AccessControlAreaLog.aspx");
+        if (checkPermitted("AccessControlAreaLog.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/AREALOG", "AccessControlAreaLog.aspx");
     }
     drawMenu();
 }
@@ -355,7 +443,9 @@ function initAccessControlMenu() {
 function initTicketMenu() {
     initMenu("TICKET", true, 100);
 
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
+   // if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
+
+    if (checkPermitted("Ticket.aspx", action))
         addMenuItemRedirect("§§TICKET_MENU/OPEN ", "Ticket.aspx?status=open");
 
     addMenuItemRedirect("§§TICKET_MENU/CLOSED", "Ticket.aspx?status=closed");
