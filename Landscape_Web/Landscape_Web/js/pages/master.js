@@ -891,9 +891,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var currentPageUrl = window.location.href;
     var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
+    if (aspxPage == null)
+        return;
     var list_page = authBotton.filter(x => x.key == aspxPage[0])
 
-    debugger;
+
     checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
     var allNumberInputs = $('input[type="number"]');
