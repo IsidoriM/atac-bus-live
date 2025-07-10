@@ -617,10 +617,11 @@ $(document).ready(function () {
 
             const globeName = document.getElementById('initialUser')
             if (globeName) {
-                if (role_item)
-                    globeName.style.backgroundColor = role_item.color;
-             //   else
-            //        globeName.style.backgroundColor = intColor(_vars.RoleID)
+               // if (role_item)
+               //     globeName.style.backgroundColor = role_item.color;
+                // else
+                console.log(_vars.RoleID)
+                     globeName.style.backgroundColor = intColor(8)
                 globeName.innerHTML = initial_letter;
             }
 
@@ -937,7 +938,7 @@ function intColor(num) {
     const g = (num & 0x00FF00) >> 8;
     const b = (num & 0x0000FF);
 
-    return "";
+    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
 }
 function stringColor(text) {
     let hash = 0;
@@ -949,7 +950,7 @@ function stringColor(text) {
     const g = (hash & 0x00FF00) >> 8;
     const b = (hash & 0x0000FF);
 
-    return ""
+    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
 }
 
 function checkElement(elem){
