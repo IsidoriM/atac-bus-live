@@ -24,61 +24,120 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("AcsAccessGet")]
         public HttpResponseMessage AcsAccessGet(AcsAccessGetParam Param)
         {
-            acsAccess acsParam = new acsAccess()
+            try
             {
-                param = Param,
-                UserID = Global.GetCurrentUserID(this),
-            };
-            StringContent parameter = core.Content<acsAccess>(acsParam);
-            string command = core.getUrl("AcsAccess/AcsAccessGet");
-            return this.CallPost(command, parameter);
+                acsAccess acsParam = new acsAccess()
+                {
+                    param = Param,
+                    UserID = Global.GetCurrentUserID(this),
+                };
+                StringContent parameter = core.Content<acsAccess>(acsParam);
+                string command = core.getUrl("AcsAccess/AcsAccessGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("AcsAuthActiveGateGet/{PmlDeviceID}")]
         public HttpResponseMessage AcsAuthActiveGateGet(int PmlDeviceID)
         {
-            string command = core.getUrl($"AcsAccess/AcsAuthActiveGateGet/{PmlDeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsAccess/AcsAuthActiveGateGet/{PmlDeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("AcsAccessAuthGet/{DeviceID}/{GroupID}/{AcsBadgeCode}/{AcsAccessNotes}/{SkipInsert}")]
         public HttpResponseMessage AcsAccessAuthGet(int DeviceID, String GroupID, String AcsBadgeCode, String AcsAccessNotes, int SkipInsert)
         {
-            string command = core.getUrl($"AcsAccess/AcsAccessAuthGet/{DeviceID.ToString()}/{GroupID}/{AcsBadgeCode}/{AcsAccessNotes}/{SkipInsert.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsAccess/AcsAccessAuthGet/{DeviceID.ToString()}/{GroupID}/{AcsBadgeCode}/{AcsAccessNotes}/{SkipInsert.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "System")]
         [HttpPost, Route("AcsAccessAdd")]
         public HttpResponseMessage AcsAccessAdd(AcsAccessAdd Item)
         {
-            StringContent parameter = core.Content<AcsAccessAdd>(Item);
-            string command = core.getUrl("AcsAccess/AcsAccessAdd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<AcsAccessAdd>(Item);
+                string command = core.getUrl("AcsAccess/AcsAccessAdd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("AcsEventGet")]
         public HttpResponseMessage AcsEventGet()
         {
-            string command = core.getUrl($"AcsAccess/AcsEventGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsAccess/AcsEventGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsAreaAccessGet")]
         public HttpResponseMessage AcsAreaAccessGet(AcsAreaAccessGetParam Param)
         {
-            acsAccessGet acsParam = new acsAccessGet()
+            try
             {
-                param = Param,
-                UserID = Global.GetCurrentUserID(this),
-            };
-            StringContent parameter = core.Content<acsAccessGet>(acsParam);
-            string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
-            return this.CallPost(command, parameter);
+                acsAccessGet acsParam = new acsAccessGet()
+                {
+                    param = Param,
+                    UserID = Global.GetCurrentUserID(this),
+                };
+                StringContent parameter = core.Content<acsAccessGet>(acsParam);
+                string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
 
         }
     }
