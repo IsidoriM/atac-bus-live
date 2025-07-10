@@ -285,7 +285,7 @@ namespace Landscape.AccessControl.Controllers
                     foreach(AcsUserBadge b in assignedBadges)
                     {
                         b.AcsUserBadgeRevalHours = b.AcsUserBadgeRevalHours / 60;
-                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, AdtEntityType.ASSEGNAZ_CHIAVE, Request, b, adtGroupID);
+                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, AdtEntityType.USER_BADGE, Request, b, adtGroupID);
 
                         List<AcsBadgeCategory> assignedCat = AcsBadgeCategory_bll.AcsBadgeCategoryGet(-1, 0, b.AcsBadgeID, 0, 0, 0);
                     }

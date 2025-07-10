@@ -27,8 +27,13 @@ public enum AdtType
 
 public enum AdtEntityType
 {
-    CHIAVE = 1,
-    ASSEGNAZ_CHIAVE = 2,
-    INTERNO = 3,
-    USER = 4
+    BADGE = 1,
+    USER_BADGE = 2,
+    INTERNAL = 3,
+    USER = 4,
+    SITE = 5,
+    LOCATION = 6,
+    DEVICE = 7,
+    GROUP = 8,
+    CATEGORY = 9
 }

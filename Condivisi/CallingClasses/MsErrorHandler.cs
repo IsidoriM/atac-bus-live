@@ -20,7 +20,7 @@ public static class MsErrorHandler
         if(request.RequestUri.ToString().Contains($":{AdtClient.bridgePort}") )
             throw new Exception("MicroserviceErrorhandler va richiamato solo dall'interno dei microservizi. Il Bridge ha il suo gestore di errori.");
 
-        AdtClient.Add(action, AdtType.ERROR, 0, AdtEntityType.INTERNO, request, exception);
+        AdtClient.Add(action, AdtType.ERROR, 0, AdtEntityType.INTERNAL, request, exception);
 
         if (debugMode)
             return request.CreateErrorResponse(HttpStatusCode.InternalServerError, ErrMsg(exception.HResult, exception.Message));
