@@ -890,7 +890,7 @@ function checkPermitted(page, action) {
 
     return foundIdentity(page, action)   
 }
-function checkPermitted(action) {
+function checkPermitted_page(action) {
     var page  = document.href
     if (typeof page == 'string')
         page = [page];
@@ -932,6 +932,9 @@ function checkMenuAbility(pages) {
                 break;
             case 'ConfigNotifyMenu.aspx':
                 cont = checkPermittedNotifyMenu() == true ? 1 : -1;
+                break;
+            case 'NoAuth.aspx':
+                cont = 1;
                 break;
             default:
                 break;
