@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             return -1;
         }
 
-        [Authorize]
+        [CustomAuthorize]
         [Route("UserInfo")]
         public UserInfoViewModel GetUserInfo()
         {

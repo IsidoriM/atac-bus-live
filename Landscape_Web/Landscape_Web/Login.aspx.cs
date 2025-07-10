@@ -171,6 +171,7 @@ namespace Landscape.Web
                     var ipAddress = Request.UserHostAddress;
                     Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result;
 
+
                     SessionVariables Vars =
                         new SessionVariables(   UserInfo.UserID,
                                                 username.Text.Trim(),
