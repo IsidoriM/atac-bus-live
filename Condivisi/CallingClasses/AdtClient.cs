@@ -11,6 +11,8 @@ using System.Reflection;
 
 public static class AdtClient
 {
+    public const int bridgePort = 5759;
+
     static void GetUrlInfos(HttpRequestMessage request, out string controller, out string action)
     {
         controller = null;
@@ -55,16 +57,82 @@ public static class AdtClient
         return Guid.NewGuid().ToString();    
     }
 
-    public static HttpResponseMessage Add(AdtAction AuditTrailActionTypeID, AdtType AuditTrailTypeID, int TenantID, AdtEntityType AuditTrailEntityTypeID, HttpRequestMessage request, dynamic item, string AuditTrailGroupID = "")
+    public static void PrepareDML(  HttpRequestMessage request,
+                                    ref dynamic auditTrailDml,
+                                    dynamic item,
+                                    AdtAction AuditTrailActionTypeID,
+                                    AdtType AuditTrailTypeID,
+                                    AdtEntityType AuditTrailEntityTypeID,
+                                    int TenantID,
+                                    int userID,
+                                    string userName,
+                                    string userGivenName,
+                                    string userSurname,
+                                    string ipAddress,
+                                    string sessionID,
+                                    string AuditTrailGroupID = "")
     {
-        int itemID;
+        string AuditTrailController, AuditTrailFunction, message = "";
+
+        // estraggo controller e API dalla url
+        GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
+
+        // popolo la DML AdtClient
+        auditTrailDml.AuditTrailUserID = userID;
+        auditTrailDml.AuditTrailSessionID = sessionID;
+        auditTrailDml.AuditTrailIPAddress = ipAddress;
+        auditTrailDml.AuditTrailUserName = userName;
+        auditTrailDml.AuditTrailUserGivenName = userGivenName;
+        auditTrailDml.AuditTrailUserSurname = userSurname;
+        auditTrailDml.AuditTrailActionTypeID = (int)AuditTrailActionTypeID;
+        auditTrailDml.AuditTrailEntityID = (int)AuditTrailEntityTypeID;
+        auditTrailDml.AuditTrailController = AuditTrailController;
+        auditTrailDml.AuditTrailFunction = AuditTrailFunction;
+        auditTrailDml.AuditTrailTenantID = TenantID;
+        auditTrailDml.AuditTrailItemID = 0;
+        auditTrailDml.AuditTrailTypeID = AuditTrailTypeID;
+        auditTrailDml.AuditTrailGroupID = AuditTrailGroupID;
+
+        if(item is Exception) // l'oggetto passato è un'eccezione
+        {
+            Exception ex = (Exception)item;
+            message = $"{ex.Message} {ex?.InnerException?.Message}";
+        }
+        else if(item is String) // l'oggetto è un messaggio di testo
+        {
+            message = item;
+        }
+        else // l'oggetto passato è presumibilmente una DML
+        {
+            // estraggo l'ID dalla classe 
+            auditTrailDml.AuditTrailItemID = GetID(item);
+
+            var cfg = new JsonSerializerSettings
+            {
+                ContractResolver = new AuditTrailProps(),
+                Formatting = Formatting.Indented
+            };
+
+            message = JsonConvert.SerializeObject(item, cfg);
+
+            if(message.Length < 3)
+                throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
+        }
+
+        auditTrailDml.AuditTrailMessage = message;
+    }
+
+    public static HttpResponseMessage Add(  AdtAction AuditTrailActionTypeID,
+                                            AdtType AuditTrailTypeID,
+                                            int TenantID,
+                                            AdtEntityType AuditTrailEntityTypeID,
+                                            HttpRequestMessage request,
+                                            dynamic item,
+                                            string AuditTrailGroupID = "")
+    {
         StringContent content;
         string AuditTrailController, AuditTrailFunction, tmp = "";
-        String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", surname = "";
-
-
-
-       
+        String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", userSurname = "";
 
         // estraggo controller e API dalla url
         GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
@@ -78,52 +146,17 @@ public static class AdtClient
         sessionID = request.Headers.GetValues("X-SessionID").FirstOrDefault();
         userName = request.Headers.GetValues("X-UserName").FirstOrDefault();
         givenName = request.Headers.GetValues("X-UserGivenName").FirstOrDefault();
-        surname = request.Headers.GetValues("X-UserSurname").FirstOrDefault();
+        userSurname = request.Headers.GetValues("X-UserSurname").FirstOrDefault();
+        
+        PrepareDML(request, ref auditTrailDml, item, AuditTrailActionTypeID, AuditTrailTypeID, AuditTrailEntityTypeID,
+                   TenantID, userID != "" ? int.Parse(userID) : 0, userName, givenName, userSurname, ipAddress,
+                   sessionID, AuditTrailGroupID);
 
-        // popolo la DML AdtClient
-        auditTrailDml.AuditTrailUserID = userID != "" ? int.Parse(userID) : 0;
-        auditTrailDml.AuditTrailSessionID = sessionID;
-        auditTrailDml.AuditTrailIPAddress = ipAddress;
-        auditTrailDml.AuditTrailUserName = userName;
-        auditTrailDml.AuditTrailUserGivenName = givenName;
-        auditTrailDml.AuditTrailUserSurname = surname;
-        auditTrailDml.AuditTrailActionTypeID = (int)AuditTrailActionTypeID;
-        auditTrailDml.AuditTrailEntityID = (int)AuditTrailEntityTypeID;
-        auditTrailDml.AuditTrailController = AuditTrailController;
-        auditTrailDml.AuditTrailFunction = AuditTrailFunction;
-        auditTrailDml.AuditTrailTenantID = TenantID;
-        auditTrailDml.AuditTrailItemID = 0;
-        auditTrailDml.AuditTrailTypeID = AuditTrailTypeID;
-        auditTrailDml.AuditTrailGroupID = AuditTrailGroupID;
-
-        if(item is Exception) // l'oggetto passato è un'eccezione
-        {
-            Exception ex = (Exception)item;
-            tmp = $"{ex.Message} {ex?.InnerException?.Message}";
-        }
-        else // l'oggetto passato è presumibilmente una DML
-        {
-            // estraggo l'ID dalla classe 
-            auditTrailDml.AuditTrailItemID = GetID(item);
-
-            var cfg = new JsonSerializerSettings
-            {
-                ContractResolver = new AuditTrailProps(),
-                Formatting = Formatting.Indented
-            };
-
-            tmp = JsonConvert.SerializeObject(item, cfg);
-
-            if(tmp.Length < 3)
-                throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
-        }
-
-        auditTrailDml.AuditTrailMessage = tmp;
         content = SerializeContent(auditTrailDml);
         
         using (HttpClient client = new HttpClient())
         {
-            return client.PostAsync($"http://localhost:5759/AuditTrail/AuditTrailAdd", content).Result;
+            return client.PostAsync($"http://localhost:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
         }
     }
           
@@ -149,6 +182,7 @@ public class AuditTrailProps : DefaultContractResolver
                 jsonProperty.PropertyName = aliasAttr.Alias;
                 return jsonProperty;
             })
+            .OrderBy(prop => prop.PropertyName)
             .ToList();
     }
 }

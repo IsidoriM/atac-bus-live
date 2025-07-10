@@ -26,6 +26,7 @@ using System.Web;
 using System.Web.Http;
 using WriteLog.Core;
 using static Landscape.Server.Const;
+using CallBridge;
 
 namespace Landscape.Server.Controllers
 {
@@ -34,13 +35,11 @@ namespace Landscape.Server.Controllers
     {
         private const string LocalLoginProvider = "Locale";
 
-        public AccountController()
-            : this(Startup.UserManagerFactory(), Startup.OAuthOptions.AccessTokenFormat)
+        public AccountController() : this(Startup.UserManagerFactory(), Startup.OAuthOptions.AccessTokenFormat)
         {
         }
 
-        public AccountController(UserManager<IdentityUser> userManager,
-            ISecureDataFormat<AuthenticationTicket> accessTokenFormat)
+        public AccountController(UserManager<IdentityUser> userManager, ISecureDataFormat<AuthenticationTicket> accessTokenFormat)
         {
             UserManager = userManager;
             AccessTokenFormat = accessTokenFormat;
@@ -90,53 +89,71 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("SetCurrentTenant/{TenantID}")]
         public HttpResponseMessage SetCurrentTenant(int TenantID)
         {
-            try
-            {
-                Global.SetCurrentTenantID(this, TenantID);
-                return Request.CreateResponse(HttpStatusCode.OK, TenantID);
-            }
-            catch (Exception e)
-            {
-                Log.WriteError("ERROR AccountController.SetCurrentTenant: " + e.Message, "Account", "SetCurrentTenant", "Landscape.Bridge", e);
+            // NON PIU' USATA
+            //try
+            //{
+            //    Global.SetCurrentTenantID(this, TenantID);
+            //    return Request.CreateResponse(HttpStatusCode.OK, TenantID);
+            //}
+            //catch (Exception e)
+            //{
+            //    Log.WriteError("ERROR AccountController.SetCurrentTenant: " + e.Message, "Account", "SetCurrentTenant", "Landscape.Bridge", e);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
+            //    if (ONE_Config.DebugMode)
+            //        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+            //    else
+            //        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            //}
+
+             return Request.CreateResponse(HttpStatusCode.OK, 0);
+        }
+
+        void FixTemporanoNomeRuolo(int RoleID, ref ClaimsIdentity oAuthIdentity, ref ClaimsIdentity cookieIdentity)
+        {
+            string ApiRoleName = "";
+
+            if(RoleID == 1)
+                ApiRoleName = "Admin";
+            else if(RoleID == 2)
+                ApiRoleName = "Operator";
+            else if(RoleID == 3)
+                ApiRoleName = "ReadOnly";
+            else if(RoleID == 4)
+                ApiRoleName = "System";
+            else if(RoleID == 5)
+                ApiRoleName = "Technician";
+            else if(RoleID == 6)
+                ApiRoleName = "AcsOperator";
+            else if(RoleID == 7)
+                ApiRoleName = "NotifyOnly";
+
+            Global.UpdateClaim(oAuthIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
+            Global.UpdateClaim(cookieIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
         }
 
         [AllowAnonymous]
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
+            ClaimsIdentity oAuthIdentity = new ClaimsIdentity();
+            ClaimsIdentity cookieIdentity = new ClaimsIdentity();
+
+            User OneUser = new User() { UserName = model.UserName };
             string clientIp = HttpContext.Current.Request.UserHostAddress ?? "sconosciuto";
 
             if(clientIp == "127.0.0.1" || clientIp == "::1")
                 clientIp = "server locale";
 
-            LogParCom logCom = new LogParCom()
-            {
-                User = model.UserName,
-                IpAdress = clientIp,
-                Thread = "Account",
-                Microservizio = "Landscape.Bridge"
-            };
-
-            LogPar log = new LogPar()
-            {
-                Logger = "Login",
-                Message = "Richiesta di Login"
-            };
-
             try
             {
-                Logging.WriteLog(log, logCom, 4, null);
-                ClaimsIdentity oAuthIdentity, cookieIdentity;
                 IdentityUser user = null;
-                //RDD Active Directory
+                cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
+                cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
+                cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
+                
                 var useAd = Global.EnableLoginActiveDirectory;
-                //var useAd = false;
+
+                #region Recupero l'utente da Landscape
                 if (useAd)
                 {
                     string _server = ConfigurationManager.AppSettings["LdapServer"];
@@ -157,6 +174,7 @@ namespace Landscape.Server.Controllers
                         password: model.Password,
                         impersonale: false
                         );
+
                     var userService = new UserService(configService);
 
                     // validate AD credential for the user
@@ -174,8 +192,8 @@ namespace Landscape.Server.Controllers
 
                             if (userGoups == null)
                             {
-                                log.Message = "Login Non Autorizzato. Nessun gruppo associato all'utente.";
-                                Logging.WriteLog(log, logCom, 4, null);
+                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                        $"Login Non Autorizzato. Nessun gruppo associato all'utente {model.UserName}.");
                                 return Unauthorized();
                             }
 
@@ -185,8 +203,8 @@ namespace Landscape.Server.Controllers
 
                             if (adRoles == null || adRoles.Count == 0)
                             {
-                                log.Message = "Login Non Autorizzato. Nessun ruolo associato all'utente.";
-                                Logging.WriteLog(log, logCom, 4, null);
+                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
                                 return Unauthorized();
                             }
 
@@ -199,16 +217,17 @@ namespace Landscape.Server.Controllers
 
                             if (adRole == null)
                             {
-                                log.Message = "Login Non Autorizzato. Nessun ruolo associato all'utente.";
-                                Logging.WriteLog(log, logCom, 4, null);
+                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
+
                                 return Unauthorized();
                             }
 
                             var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
                             if (tenants == null)
                             {
-                                log.Message = "Login Non Autorizzato. Nessun tenant associato al ruolo.";
-                                Logging.WriteLog(log, logCom, 4, null);
+                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                        $"Login Non Autorizzato. Nessun tenant associato al ruolo. {model.UserName}.");
                                 return Unauthorized();
                             }
 
@@ -254,11 +273,8 @@ namespace Landscape.Server.Controllers
                             {
                                 user = await UserManager.FindByNameAsync(model.UserName);
                             }
-
                         }
-
-                        log.Message = "Login Autorizzato. Gruppi associati all'utente: " + string.Join(", ", user.Roles);
-                        Logging.WriteLog(log, logCom, 4, null);
+                        
                     }
                     else
                     {
@@ -272,41 +288,49 @@ namespace Landscape.Server.Controllers
                     if (user != null)
                     {
                         User_BLL user_bll = new User_BLL();
-                        User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
+                        OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
+
                         if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
                         {
-                            log.Message = "Login Non Autorizzato.";
-                            Logging.WriteLog(log, logCom, 4, null);
+                            AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0,
+                                                    AdtEntityType.USER, Request, $"Login Non Autorizzato per l'utente {model.UserName}: Account scaduto.");
+
                             return Unauthorized();
                         }
                     }
 
                 }
-                ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
+                #endregion
 
-                bool hasRegistered = user != null;
                 int userID = -1;
                 string userName = "";
                 int userRoleID = -1;
                 int userTenantID = -1;
+                bool hasRegistered = user != null;
+                User_BLL userInfo_bll = new User_BLL();
+                ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
+
+                OneUser = userInfo_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
 
                 if (hasRegistered)
                 {
                     Authentication.SignOut(DefaultAuthenticationTypes.ExternalCookie);
-
                     oAuthIdentity = await UserManager.CreateIdentityAsync(user, OAuthDefaults.AuthenticationType);
                     cookieIdentity = await UserManager.CreateIdentityAsync(user, CookieAuthenticationDefaults.AuthenticationType);
 
-                    User_BLL user_bll = new User_BLL();
-                    User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
+                    // i nomi dei ruoli nella tabella Role devono coincidere con quelli della tabella AspNetRoles
+                    // perché i ruoli ora sono dinamici e possono essere creati e modificati
+                    // però negli Authorize delle api del bridge i nomi sono ancora fissi, quindi per farli funzionare
+                    // al momento finché questi non verranno sostituiti con la nuova logica, vanno corretti al login
+                    FixTemporanoNomeRuolo(OneUser.UserRoleID, ref oAuthIdentity, ref cookieIdentity);
 
                     oAuthIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.Label = OneUser.UserID.ToString();
-                    cookieIdentity.AddClaim(new Claim("OneUserID", OneUser.UserID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
                     cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
                     cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneUserName", OneUser.UserName));
+                    cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
+                    cookieIdentity.AddClaim(new Claim("OneUserID", OneUser.UserID.ToString()));
+                    cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
                     cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser.UserGivenName));
                     cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser.UserSurname));
 
@@ -322,46 +346,45 @@ namespace Landscape.Server.Controllers
                                                                     new GenericIdentity(OneUser.UserID.ToString()),
                                                                     new string[] { }
                                                                     );
+
+                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_SUCCESS, AdtType.INFO, 0, AdtEntityType.USER, Request, OneUser);
+                    return Ok();
                 }
                 else
                 {
-                    log.Message = "Login Non Autorizzato.";
-                    Logging.WriteLog(log, logCom, 4, null);
+                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, OneUser);
                     return Unauthorized();
                 }
-                LoggerOperator.StaticLog(LoggerOperator.Crud.LOGIN, LoggerOperator.Entity.USER, userID.ToString(), user.UserName, null, null, userID, userRoleID, userTenantID);
-                log.Message = "Login Autorizzato";
-                Logging.WriteLog(log, logCom, 4, null);
-                return Ok();
+                
             }
             catch (Exception e)
             {
-                log.Message = "Login Non Autorizzato.";
-                Logging.WriteLog(log, logCom, 4, e);
-                return Unauthorized();
+               // qui non ho ancora letto i cookie quindi non ho i claims: devo passargli quelli generati per il login (cookieIdentity),
+               // ma in tutti gli altri casi gli va passato this
+               return (IHttpActionResult)e.Handle(Request, cookieIdentity, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
-        [Route("Logout")]
-        public IHttpActionResult Logout()
-        {
-            LogParCom logCom = new LogParCom()
-            {
-                User = Authentication.User.Identity.Name,
-                IpAdress = "NoIpAdr",
-                Thread = "Account",
-                Microservizio = "Landscape.Bridge"
-            };
-            LogPar log = new LogPar()
-            {
-                Logger = "Logout",
-                Message = "Disconnessione Utente"
-            };
-            Logging.WriteLog(log, logCom, 4, null);
-            Authentication.SignOut(CookieAuthenticationDefaults.AuthenticationType);
-            return Ok();
-        }
+        //NON USATA
+        //[Route("Logout")]
+        //public IHttpActionResult Logout()
+        //{
+        //    LogParCom logCom = new LogParCom()
+        //    {
+        //        User = Authentication.User.Identity.Name,
+        //        IpAdress = "NoIpAdr",
+        //        Thread = "Account",
+        //        Microservizio = "Landscape.Bridge"
+        //    };
+        //    LogPar log = new LogPar()
+        //    {
+        //        Logger = "Logout",
+        //        Message = "Disconnessione Utente"
+        //    };
+        //    Logging.WriteLog(log, logCom, 4, null);
+        //    Authentication.SignOut(CookieAuthenticationDefaults.AuthenticationType);
+        //    return Ok();
+        //}
 
         [Route("ManageInfo")]
         public async Task<ManageInfoViewModel> GetManageInfo(string returnUrl, bool generateState = false)
@@ -406,8 +429,15 @@ namespace Landscape.Server.Controllers
         [Route("ChangePassword")]
         public async Task<HttpResponseMessage> ChangePassword(ChangePasswordBindingModel model)
         {
+            User_BLL user_bll;
+            User user = new DB.DML.User();
+
             try
             {
+                user_bll = new User_BLL();
+                user = user_bll.UserGet(-1, 0, 0, model.UserId, 0, 0, "", "", "")[0];
+                user_bll.CloseConnection();
+
                 UserManager.RemovePassword(model.UserId);
                 IdentityResult result = await UserManager.AddPasswordAsync(model.UserId, model.NewPassword);
 
@@ -417,29 +447,29 @@ namespace Landscape.Server.Controllers
                 {
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-2, result.Errors.ElementAt(0)));
                 }
-                else
-                {
-                    User_BLL user_bll = new User_BLL();
-                    user_bll.CloseConnection();
-                }
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangePassword: " + e.Message, "ChangePassword", "Account", "Landscape.Bridge", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+               return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
+            AuditTrailController.Add(this, AdtAction.CHANGE_PASSWORD, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
             return Request.CreateResponse(HttpStatusCode.OK, 1);
         }
 
         [Route("ChangeMyPassword")]
         public async Task<HttpResponseMessage> ChangeMyPassword(ChangePasswordBindingModel model)
         {
+            User_BLL user_bll;
+            User user = new DB.DML.User();
+
             try
             {
+                user_bll = new User_BLL();
                 model.UserId = User.Identity.GetUserId();
+                user = user_bll.UserGet(-1, 0, 0, model.UserId, 0, 0, "", "", "")[0];
+                
                 IdentityResult result = await UserManager.ChangePasswordAsync(model.UserId, model.OldPassword, model.NewPassword);
-
                 IHttpActionResult errorResult = GetErrorResult(result);
 
                 if (errorResult != null)
@@ -448,15 +478,15 @@ namespace Landscape.Server.Controllers
                 }
                 else
                 {
-                    User_BLL user_bll = new User_BLL();
                     int ret = user_bll.UserPasswordChanged(model.UserId);
-                    user_bll.CloseConnection();
+                    AuditTrailController.Add(this, AdtAction.CHANGE_PASSWORD, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
                 }
+
+                user_bll.CloseConnection();
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message, "Account", "ChangeMyPassword", "Landscape.Bridge", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+               return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
             return Request.CreateResponse(HttpStatusCode.OK, 1);
@@ -466,6 +496,10 @@ namespace Landscape.Server.Controllers
         [Route("ChangeRole")]
         public async Task<HttpResponseMessage> ChangeRole(ChangeRoleBindingModel model)
         {
+            User_BLL user_bll;
+            User user = new DB.DML.User();
+            Role_BLL role_bll = new Role_BLL();
+            Role newRole = new Role(); 
             var currentUser = await UserManager.FindByNameAsync(model.UserName);
 
             try
@@ -473,15 +507,28 @@ namespace Landscape.Server.Controllers
                 if (currentUser == null)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-2, ""));
 
-                // gli admin di tenant possono gestire solo utenti con ruolo Acs Operator
-                if (Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Operator && model.RoleNew != "AcsOperator")
-                    return Request.CreateErrorResponse(HttpStatusCode.Unauthorized, DF.ErrMsg(-2, ""));
+                //// gli admin di tenant possono gestire solo utenti con ruolo Acs Operator
+               // if (Global.GetCurrentRoleID(this) == (int)Const.UserRoles.Operator && model.RoleNew != "AcsOperator")
+                //    return Request.CreateErrorResponse(HttpStatusCode.Unauthorized, DF.ErrMsg(-2, ""));
 
                 var roleAddResult = await UserManager.RemoveFromRoleAsync(currentUser.Id, model.RoleNow);
 
                 if (roleAddResult != null)
                 {
                     IdentityResult resultNewRole1 = await UserManager.AddToRoleAsync(currentUser.Id, model.RoleNew); // associazione nuovo ruolo
+
+                    user_bll = new User_BLL();
+                    user = user_bll.UserGet(-1, 0, 0, "", 0, 0, model.UserName, "", "")[0];
+                    user_bll.CloseConnection();
+
+                    role_bll = new Role_BLL();
+                    newRole = role_bll.RoleGet(0).FirstOrDefault(_ => _.RoleName == model.RoleNew);
+                    role_bll.CloseConnection();
+
+                    user.UserRoleID = (int)newRole.RoleID;
+                    user.UserRoleName = newRole.RoleName;
+
+                    AuditTrailController.Add(this, AdtAction.CHANGE_ROLE, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
                     return Request.CreateResponse(HttpStatusCode.OK, 1);
                 }
                 else
@@ -491,125 +538,129 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, e.Message));
+               return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin")]
-        [Route("DeleteRole")]
-        public async Task<IHttpActionResult> DeleteRole(ChangeRoleBindingModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-            var currentUser = await UserManager.FindByNameAsync(model.UserName);
-            try
-            {
-                if (currentUser != null)
-                {
-                    var roleAddResult = await UserManager.RemoveFromRoleAsync(currentUser.Id, model.RoleNow);
-                    if (roleAddResult != null)
-                    {
-                        return Ok();
-                    }
-                    else
-                    {
-                        return null;
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                Console.Write(e);
-                return null;
-            }
-            return Ok();
-        }
+        //NON USATA
+        //[Authorize(Roles = "Admin")]
+        //[Route("DeleteRole")]
+        //public async Task<IHttpActionResult> DeleteRole(ChangeRoleBindingModel model)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState);
+        //    }
+        //    var currentUser = await UserManager.FindByNameAsync(model.UserName);
+        //    try
+        //    {
+        //        if (currentUser != null)
+        //        {
+        //            var roleAddResult = await UserManager.RemoveFromRoleAsync(currentUser.Id, model.RoleNow);
+        //            if (roleAddResult != null)
+        //            {
+        //                return Ok();
+        //            }
+        //            else
+        //            {
+        //                return null;
+        //            }
+        //        }
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        Console.Write(e);
+        //        return null;
+        //    }
+        //    return Ok();
+        //}
 
-        [Authorize(Roles = "Admin")]
-        [Route("AddRole")]
-        public async Task<IHttpActionResult> AddRole(ChangeRoleBindingModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-            var currentUser = await UserManager.FindByNameAsync(model.UserName);
-            try
-            {
+        //NON USATA
+        //[Authorize(Roles = "Admin")]
+        //[Route("AddRole")]
+        //public async Task<IHttpActionResult> AddRole(ChangeRoleBindingModel model)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState);
+        //    }
+        //    var currentUser = await UserManager.FindByNameAsync(model.UserName);
+        //    try
+        //    {
 
-                if (currentUser != null)
-                {
-                    var roleAddResult = await UserManager.AddToRoleAsync(currentUser.Id, model.RoleNow);
-                    if (roleAddResult != null)
-                    {
-                        return Ok();
-                    }
-                    else
-                    {
-                        return null;
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                Console.Write(e);
-                return null;
-            }
-            return Ok();
-        }
+        //        if (currentUser != null)
+        //        {
+        //            var roleAddResult = await UserManager.AddToRoleAsync(currentUser.Id, model.RoleNow);
+        //            if (roleAddResult != null)
+        //            {
+        //                return Ok();
+        //            }
+        //            else
+        //            {
+        //                return null;
+        //            }
+        //        }
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        Console.Write(e);
+        //        return null;
+        //    }
+        //    return Ok();
+        //}
 
-        [Authorize(Roles = "Admin")]
-        [Route("SetPassword")]
-        public async Task<IHttpActionResult> SetPassword(SetPasswordBindingModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+        //NON USATA
+        //[Authorize(Roles = "Admin")]
+        //[Route("SetPassword")]
+        //public async Task<IHttpActionResult> SetPassword(SetPasswordBindingModel model)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState);
+        //    }
 
-            IdentityResult result = await UserManager.AddPasswordAsync(User.Identity.GetUserId(), model.NewPassword);
-            IHttpActionResult errorResult = GetErrorResult(result);
+        //    IdentityResult result = await UserManager.AddPasswordAsync(User.Identity.GetUserId(), model.NewPassword);
+        //    IHttpActionResult errorResult = GetErrorResult(result);
 
-            if (errorResult != null)
-            {
-                return errorResult;
-            }
+        //    if (errorResult != null)
+        //    {
+        //        return errorResult;
+        //    }
 
-            return Ok();
-        }
+        //    return Ok();
+        //}
 
-        [Authorize(Roles = "Admin")]
-        [Route("RemoveLogin")]
-        public async Task<IHttpActionResult> RemoveLogin(RemoveLoginBindingModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+        //NON USATA
+        //[Authorize(Roles = "Admin")]
+        //[Route("RemoveLogin")]
+        //public async Task<IHttpActionResult> RemoveLogin(RemoveLoginBindingModel model)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState);
+        //    }
 
-            IdentityResult result;
+        //    IdentityResult result;
 
-            if (model.LoginProvider == LocalLoginProvider)
-            {
-                result = await UserManager.RemovePasswordAsync(User.Identity.GetUserId());
-            }
-            else
-            {
-                result = await UserManager.RemoveLoginAsync(User.Identity.GetUserId(),
-                    new UserLoginInfo(model.LoginProvider, model.ProviderKey));
-            }
+        //    if (model.LoginProvider == LocalLoginProvider)
+        //    {
+        //        result = await UserManager.RemovePasswordAsync(User.Identity.GetUserId());
+        //    }
+        //    else
+        //    {
+        //        result = await UserManager.RemoveLoginAsync(User.Identity.GetUserId(),
+        //            new UserLoginInfo(model.LoginProvider, model.ProviderKey));
+        //    }
 
-            IHttpActionResult errorResult = GetErrorResult(result);
+        //    IHttpActionResult errorResult = GetErrorResult(result);
 
-            if (errorResult != null)
-            {
-                return errorResult;
-            }
+        //    if (errorResult != null)
+        //    {
+        //        return errorResult;
+        //    }
 
-            return Ok();
-        }
+        //    return Ok();
+        //}
 
 
         [AllowAnonymous]
@@ -665,6 +716,7 @@ namespace Landscape.Server.Controllers
                 bool PwdChangeRequiredEnabled = false;
                 RegisterResultModel Result = new RegisterResultModel();
                 Role_BLL role_bll = new Role_BLL();
+                User_BLL user_bll;
 
                 model.RoleName = role_bll.RoleGet(model.RoleID)[0].RoleName;
                 role_bll.CloseConnection();
@@ -719,19 +771,10 @@ namespace Landscape.Server.Controllers
                 user.UserExpireDate = model.UserExpireDate;
                 user.AuthType = "LC";
 
-                User_BLL user_bll = new User_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(
-                    LoggerOperator.Crud.CREATE,
-                    LoggerOperator.Entity.USER,
-                    Global.GetCurrentUserID(this), Global.GetCurrentRoleID(this), -1,
-                    user_bll);
-                #endregion
+                user_bll = new User_BLL();
                 int UserID = user_bll.UserUpd(Global.GetCurrentUserID(this), user, ref PwdChangeRequiredEnabled);
-                #region RDD LoggerOperator
-                lo.SetNewValue(UserID);
-                lo.StoreLog();
-                #endregion
+                user = user_bll.UserGet(-1, UserID, 0, "", 0, 0, "", "", "")[0];
+                AuditTrailController.Add(this, AdtAction.ADD, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
                 user_bll.CloseConnection();
 
                 // if (PwdChangeRequiredEnabled)
@@ -745,8 +788,7 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.Register: " + e.Message, "Register", "Account", "Landscape.Bridge", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+               return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -811,14 +853,13 @@ namespace Landscape.Server.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Account.ChangeMyPassword: " + e.Message, "ChangePasswordIS", "Account", "Landscape.Bridge", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+               return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
             return Request.CreateResponse(HttpStatusCode.OK, 1);
         }
 
-        protected override void Dispose(bool disposing)
+      /*  protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
@@ -826,7 +867,7 @@ namespace Landscape.Server.Controllers
             }
 
             base.Dispose(disposing);
-        }
+        }*/
 
         #region Helper
 

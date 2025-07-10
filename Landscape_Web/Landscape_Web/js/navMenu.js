@@ -287,8 +287,6 @@ function initSysConfigMenu() {
     drawMenu();
 }
 
-
-
 function initAnagConfigMenu() {
 
     initMenu("§§REG_MENU/TITLE", true, 100);

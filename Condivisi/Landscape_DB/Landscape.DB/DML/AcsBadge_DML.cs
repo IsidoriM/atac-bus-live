@@ -21,7 +21,7 @@ namespace Landscape.DB.DML
 
         #region properties
         [Key]
-        [JsonAlias("ID Chiave")]
+        [JsonAlias("Chiave ID")]
         public int AcsBadgeID
         {
             get { return _AcsBadgeID; }

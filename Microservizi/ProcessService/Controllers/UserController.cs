@@ -69,29 +69,21 @@ namespace Landscape.ProcessService.Controllers
                 Int32 result;
                 bool PwdChangeRequiredEnabled = false;
                 User_BLL user_bll = new User_BLL();
+                bool add = Item.UserID == 0;
 
                 // gli admin di tenant possono gestire solo utenti con ruolo Acs Operator
-                if (Item.CurrRoleID == (int)Const.UserRoles.Operator && Item.UserRoleID != (int)Const.UserRoles.AcsOperator)
-                    return Request.CreateErrorResponse(HttpStatusCode.Unauthorized, DF.ErrMsg(-2, ""));
-
-                LoggerOperator lo = new LoggerOperator( Item.UserID != 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                                                        LoggerOperator.Entity.USER,
-                                                        Item.CurrUserID, Item.CurrRoleID, Item.CurrTenantID,
-                                                        user_bll);
-
-                if (Item.UserID != 0)
-                    lo.SetOldValue(Item.UserID);
+                //if (Item.CurrRoleID == (int)Const.UserRoles.Operator && Item.UserRoleID != (int)Const.UserRoles.AcsOperator)
+                //    return Request.CreateErrorResponse(HttpStatusCode.Unauthorized, DF.ErrMsg(-2, ""));
 
                 result = user_bll.UserUpd(Item.CurrUserID, Item, ref PwdChangeRequiredEnabled);
 
-                lo.SetNewValue(result);
-                lo.StoreLog();
-
+                User user = user_bll.UserGet(-1, result, 0, null, 0, 0, null, null, null)[0];
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
                 user_bll.CloseConnection();
 
                 if (PwdChangeRequiredEnabled)
                 {
-                    //RDD aggiunta gestione password temporanea
+                    // aggiunta gestione password temporanea
                     UserManager.RemovePassword(Item.UserAspNetID);
                     string pas = Membership.GeneratePassword(8, 2);
                     IdentityResult r = UserManager.AddPassword(Item.UserAspNetID, pas);
@@ -102,23 +94,9 @@ namespace Landscape.ProcessService.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL User.UserUpd: " + e.Message, "UserUpd", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserUpd: " + e.Message, "UserUpd", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -130,37 +108,17 @@ namespace Landscape.ProcessService.Controllers
                 Int32 result;
                 User_BLL user_bll = new User_BLL();
 
-                LoggerOperator lo = new LoggerOperator( LoggerOperator.Crud.DELETE,
-                                                        LoggerOperator.Entity.USER,
-                                                        CurrUserID, CurrRoleID, -1,
-                                                        user_bll); lo.SetOldValue(UserID);
-
+                User user = user_bll.UserGet(-1, UserID, 0, null, 0, 0, null, null, null)[0];
                 result = user_bll.UserDel(UserID);
-
-                lo.StoreLog();
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.USER, Request, user);
 
                 user_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL User.UserDel: " + e.Message, "UserDel", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserDel: " + e.Message, "UserDel", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
         [HttpGet, Route("UserTelegramGet/{TelegramID}")]
@@ -174,23 +132,9 @@ namespace Landscape.ProcessService.Controllers
                 user_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result.FirstOrDefault());
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL User.UserGet: " + e.Message, "UserTelegramGet", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR User.UserGet: " + e.Message, "UserTelegramGet", "User", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 

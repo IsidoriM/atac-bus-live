@@ -436,6 +436,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="CallBridge\BridgeErrorHandler.cs" />
     <Compile Include="CallBridge\CallBridge.cs" />
     <Compile Include="CallBridge\Gateway.cs" />
     <Compile Include="Charts.cs" />

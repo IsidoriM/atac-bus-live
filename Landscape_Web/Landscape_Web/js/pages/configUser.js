@@ -22,6 +22,7 @@ var roles, tenants, userTenants, badgeClasses, userBadgeClasses;
 var buildVmEval;
 var userTenantsViewModel, userBadgeClassesViewModel;
 var originalRoleID = 0;
+var originalRoleName = 0;
 var pwdText = "";
 var paramUserID = null;
 
@@ -98,6 +99,7 @@ function setNewItemMode() {
 function onSelectionChanged() {
     if (selectedID() != null) {
         originalRoleID = pagingViewModel.selected().UserRoleID;
+        originalRoleName = pagingViewModel.selected().UserRoleName;
 
         $("#txtUserName").attr('disabled', 'disabled');
         $("#btnNew")[0].style.visibility = "visible";
@@ -251,9 +253,10 @@ function updateItem() {
             onUserAdd);
     }
     else {
+        debugger
         _userChangeRole($("#txtUserName")[0].value,
-            originalRoleID,
-            $("#ddlUserRoleID")[0].value,
+            originalRoleName,
+            $("#ddlUserRoleID option:selected").text(),
             roleChanged);
     }
 }

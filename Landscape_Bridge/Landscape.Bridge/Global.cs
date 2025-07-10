@@ -60,14 +60,18 @@ namespace Landscape.Server
                 return identity.FindFirst(Key).Value;
             }
             catch(Exception e)
-            {
+            {   
                 return null;
             }
         }
 
-        static void UpdateClaim(ApiController Controller, String Key, String Value)
+        public static void UpdateClaim(ApiController Controller, String Key, String Value)
         {
-            var identity = ((System.Security.Claims.ClaimsIdentity)Controller.User.Identity);
+            UpdateClaim((ClaimsIdentity)Controller.User.Identity, Key, Value);
+        }
+
+        public static void UpdateClaim(ClaimsIdentity identity, String Key, String Value)
+        {
             identity.TryRemoveClaim(identity.FindFirst(Key));
             identity.AddClaim(new Claim(Key, Value));
             var authenticationManager = HttpContext.Current.GetOwinContext().Authentication;

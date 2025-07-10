@@ -306,11 +306,11 @@ function _userChangeMyPwd(oldKey, key, onSuccess, onError, sync) {
     });
 }
 
-function _userChangeRole(username, roleIDNow, roleIDNew, onSuccess, onError) {
+function _userChangeRole(username, roleNameNow, roleNameNew, onSuccess, onError) {
     return $.ajax({
         type: "POST",
         url: "Methods.aspx/UserChangeRole",
-        data: JSON.stringify({ ClientID: _vars.ClientID, Username: username, RoleIDNow: roleIDNow, RoleIDNew: roleIDNew }),
+        data: JSON.stringify({ ClientID: _vars.ClientID, Username: username, RoleNameNow: roleNameNow, RoleNameNew: roleNameNew }),
         contentType: "application/json; charset=utf-8",
         dataType: "json",
         success: function (msg) { if (onSuccess) onSuccess(_js(msg)); },

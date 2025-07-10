@@ -8,7 +8,7 @@ using System.Web;
 using System.Text;
 using System.Threading.Tasks;
 
-public static class HandleError
+public static class MsErrorHandler
 {
     static String ErrMsg(int Code, String Message)
     {
@@ -17,7 +17,10 @@ public static class HandleError
 
     public static HttpResponseMessage Handle(this Exception exception, HttpRequestMessage request, AdtAction action, bool debugMode)
     {
-        AdtClient.Add(action, AdtType.ERROR, 0, AdtEntityType.CHIAVE, request, exception);
+        if(request.RequestUri.ToString().Contains($":{AdtClient.bridgePort}") )
+            throw new Exception("MicroserviceErrorhandler va richiamato solo dall'interno dei microservizi. Il Bridge ha il suo gestore di errori.");
+
+        AdtClient.Add(action, AdtType.ERROR, 0, AdtEntityType.INTERNO, request, exception);
 
         if (debugMode)
             return request.CreateErrorResponse(HttpStatusCode.InternalServerError, ErrMsg(exception.HResult, exception.Message));

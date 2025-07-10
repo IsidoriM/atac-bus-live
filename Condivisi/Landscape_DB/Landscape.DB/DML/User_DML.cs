@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
@@ -46,31 +47,38 @@ namespace Landscape.DB.DML
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("Utente ID")]
         public int UserID
         {
             get { return _UserID; }
             set { _UserID = value; }
         }
+        [JsonAlias("Ruolo ID")]
         public int UserRoleID
         {
             get { return _UserRoleID; }
             set { _UserRoleID = value; }
         }
+        [JsonAlias("Username")]
         public String UserName
         {
             get { return _UserName; }
             set { _UserName = value; }
         }
+        [JsonAlias("Utente cognome")]
         public String UserSurname
         {
             get { return _UserSurname; }
             set { _UserSurname = value; }
         }
+        [JsonAlias("Utente nome")]
         public String UserGivenName
         {
             get { return _UserGivenName; }
             set { _UserGivenName = value; }
         }
+        [JsonAlias("Ruolo nome")]
         public String UserRoleName
         {
             get { return _UserRoleName; }

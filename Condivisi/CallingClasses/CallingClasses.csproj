@@ -58,7 +58,7 @@
   <ItemGroup>
     <Compile Include="AdtClient.cs" />
     <Compile Include="AdtEnums.cs" />
-    <Compile Include="HandleError.cs" />
+    <Compile Include="MsErrorHandler.cs" />
     <Compile Include="Models.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Servizio.cs" />

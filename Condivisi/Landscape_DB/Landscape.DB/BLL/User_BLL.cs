@@ -89,6 +89,7 @@ namespace Landscape.DB.BLL
             Item.UserGivenName = Util.NullStringToEmpty(dr["UserGivenName"]);
             Item.UserSurname = Util.NullStringToEmpty(dr["UserSurname"]);
             Item.UserRoleID = Util.NullNumberToZero(dr["UserRoleID"]);
+            Item.UserRoleName = Util.NullStringToEmpty(dr["RoleName"]);
             Item.UserAspNetID = Util.NullStringToEmpty(dr["UserAspNetID"]);
             Item.UserEmail = Util.NullStringToEmpty(dr["UserEmail"]);
             Item.UserEmail2 = Util.NullStringToEmpty(dr["UserEmail2"]);
