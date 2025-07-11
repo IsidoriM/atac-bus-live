@@ -184,7 +184,7 @@
                     &nbsp;
                      <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                     &nbsp;
-                     <input type="button" data-bind="visible: !checkPermitted_page('btnConfirm')" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                     <input type="button" data-bind="visible: checkPermitted_page('btnNew')" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
 
                 </div>
 
