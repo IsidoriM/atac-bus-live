@@ -204,7 +204,7 @@ namespace Landscape.Web
             {
                 isPageExt = true;
             }
-            if (currentPageName == "Dashboard.aspx")
+            if (currentPageName == "Dashboard.aspx" || currentPageName == "NoAuth.aspx")
             {
                 isPageOnlyLeft = true;
             }
