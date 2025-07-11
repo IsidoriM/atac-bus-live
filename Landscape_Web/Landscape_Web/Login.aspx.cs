@@ -169,7 +169,6 @@ namespace Landscape.Web
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
                     var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
-                    string jsonSecurity =  JsonConvert.SerializeObject(security);
  
 
                     var ipAddress = Request.UserHostAddress;
