@@ -75,6 +75,7 @@ namespace Landscape.Server.Controllers
                 HasRegistered = externalLogin == null,
                 LoginProvider = externalLogin != null ? externalLogin.LoginProvider : null,
                 RoleID = user.UserRoleID,
+                RoleName = user.UserRoleName,
                 //CommandsEnabled = ((UserRoleID == (int)Const.UserRoles.Admin || UserRoleID == (int)Const.UserRoles.Operator || UserRoleID == (int)Const.UserRoles.AcsOperator)) ||
                 //                    (UserRoleID == (int)Const.UserRoles.ReadOnly && Global.EnableReadOnlyRoleCommands),
                 MaskPrivacy = user.UserMaskPrivacy,

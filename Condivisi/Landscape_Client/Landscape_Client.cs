@@ -91,6 +91,7 @@ namespace Landscape.Client
         public bool HasRegistered { get; set; }
         public string LoginProvider { get; set; }
         public int RoleID { get; set; }
+        public string RoleName { get; set; }
         public bool CommandsEnabled { get; set; }
         public bool MaskPrivacy { get; set; }
         public bool PwdChangeRequired { get; set; }

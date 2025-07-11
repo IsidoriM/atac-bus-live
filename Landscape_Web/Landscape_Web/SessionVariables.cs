@@ -13,6 +13,7 @@ namespace Landscape.Web
         public String Username { get; set; }
         public int UserID { get; set; }
         public int RoleID { get; set; }
+        public string RoleName { get; set; }
         public int SiteID { get; set; }
         public string PrivateIP { get; set; }
         public List<AuthUserFunction> SecurityView { get; set; }
@@ -33,13 +34,14 @@ namespace Landscape.Web
         public SessionVariables()
         { }
 
-        public SessionVariables(int _UserID, String _Username, string _UserGivenName, string _UserSurname, int _RoleID, int _SiteID, SiteInfo _SiteInfo,
+        public SessionVariables(int _UserID, String _Username, string _UserGivenName, string _UserSurname, int _RoleID, string _RoleName, int _SiteID, SiteInfo _SiteInfo,
                                 String _ClientID, bool _CommandsEnabled, bool _MaskPrivacy, bool _PwdChangeRequired,
                                 int _TenantID, List<Tenant> _Tenants, bool _UserVirtualReception, string privateIP, List<AuthUserFunction> jsonSecurity)
         {
             UserID = _UserID;
             Username = _Username;
             RoleID = _RoleID;
+            RoleName = _RoleName;
             SiteID = _SiteID;
             UserGivenName = _UserGivenName;
             UserSurname = _UserSurname;
