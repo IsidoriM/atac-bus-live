@@ -126,6 +126,8 @@ namespace Landscape.Server.Controllers
                 ApiRoleName = "AcsOperator";
             else if(RoleID == 7)
                 ApiRoleName = "NotifyOnly";
+            else // ruolo sconosciuto dalle api, lo forzo ad admin
+                ApiRoleName = "Admin";
 
             Global.UpdateClaim(oAuthIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
             Global.UpdateClaim(cookieIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
