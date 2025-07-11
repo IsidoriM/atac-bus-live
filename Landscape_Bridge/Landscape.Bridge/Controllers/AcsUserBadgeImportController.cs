@@ -15,7 +15,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage GetResponse(string RequestID)
         {
             string command = core.getUrl($"AcsUserBadgeImport/GetResponse/{RequestID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         {
             Item.UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl("AcsUserBadgeImport/ImportFile");
-            return bridge.CallPost(command, core.Content<AcsFile>(Item));
+            return this.CallPost(command, core.Content<AcsFile>(Item));
 
         }
     }

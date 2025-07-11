@@ -62,7 +62,7 @@
                 </tr>
               </thead>
               <tbody data-bind="foreach: $root.alarm.alarms">
-                <tr class="trAlarmTable" data-bind="event: { click: $root.alarm.onAlarmClick }, attr: { oncontextmenu: 'return false', id: 'trAlarm' + $index() }, contextMenu: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID ? $root.menu($index()) : undefined, style: { color: IsArea() ? 'black' : TextColor, backgroundColor: IsArea() ? 'red' : TextBgColor }">
+                <tr class="trAlarmTable" data-bind="attr: { oncontextmenu: 'return false', id: 'trAlarm' + $index() },style: { color: IsArea() ? 'black' : TextColor, backgroundColor: IsArea() ? 'red' : TextBgColor }">
                     <td class="tdAlarmTable" style="font-size:0.8vw; width:1vw; user-select: none"  data-bind="attr: { id: 'tdAlarmDate' + $index() }, style: { backgroundColor: colorLum((IsArea() ? '#FF0000' : TextBgColor()), -0.2) }, text: fullDate(StatusUpdate())"></td>
                     <td class="tdAlarmTableIcon" style="width:3vw;" data-bind="style: { backgroundImage: deviceImage(IconId()) }">
                         <img src="img/procedureAlarm.png" data-bind="visible: StatusProcedureID() /*&& StatusDeviceParentID() == DeviceID()*/" style="float:right; margin-right:0.2vw; margin-top:0vw; height:1vw; opacity:0.5" />
@@ -169,7 +169,7 @@
                                 </div>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/ATTRIB<br/>
                                 <div data-bind="if: filteredAttribs().length > 0">
                                     <select id="ddlAttribID" style="width:100%" class="formInput" data-bind="options: filteredAttribs, optionsText: 'AttribName', optionsValue: 'AttribID', optionsCaption: selCaptionAll, value: selectedAttribID"></select>
@@ -179,12 +179,12 @@
                                 </div>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/PRIORITY<br/>
                                 <select id="ddlStatePriorityID" style="width:100%" class="formInput" data-bind="options: priority, optionsText: 'StatePriorityName', optionsValue: 'StatePriorityID', optionsCaption: selCaptionAll, value: selectedPriorityID"></select>
                             </td>
                         </tr>
-                        <tr>
+                        <tr style="display:none;">
                             <td class="formLabel">§§FILTER/ALARM<br/>
                                 <div data-bind="if: filteredStates().length > 0">
                                     <select id="ddlMultiAttribStateID" style="width:100%" class="formInput" data-bind="options: filteredStates, optionsText: function (i) { return i.MultiAttribName() + ':&nbsp;' + i.MultiAttribStateName() }, optionsValue: 'MultiAttribStateID', optionsCaption: selCaptionAll, value: selectedState"></select>

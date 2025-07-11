@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TicketStatusGetAsync()
         {
             string command = core.getUrl($"TicketStatus/TicketStatusGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

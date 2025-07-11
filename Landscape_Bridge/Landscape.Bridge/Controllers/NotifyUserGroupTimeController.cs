@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyUserGroupTimeGetAsync( int NotifyUserID, int NotifyGroupID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"NotifyUserGroupTime/NotifyUserGroupTimeGet/{NotifyUserID.ToString()}/{NotifyGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

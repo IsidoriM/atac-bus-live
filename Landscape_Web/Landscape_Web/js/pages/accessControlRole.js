@@ -230,6 +230,7 @@ function onSearchAcsRoleID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsRoleID_Input");
+        activeDragBootbox();
     });
 
      
@@ -277,6 +278,7 @@ function onSearchAcsRoleName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsRoleName_Input");
+        activeDragBootbox();
     });
  
 }
@@ -324,6 +326,7 @@ function onSearchAcsRoleDescription(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsRoleDescription_Input");
+        activeDragBootbox();
     });
 
     

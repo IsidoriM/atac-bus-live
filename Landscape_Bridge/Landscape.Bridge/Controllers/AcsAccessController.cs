@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsAccess>(acsParam);
             string command = core.getUrl("AcsAccess/AcsAccessGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "System")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsAuthActiveGateGet(int PmlDeviceID)
         {
             string command = core.getUrl($"AcsAccess/AcsAuthActiveGateGet/{PmlDeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsAccessAuthGet(int DeviceID, String GroupID, String AcsBadgeCode, String AcsAccessNotes, int SkipInsert)
         {
             string command = core.getUrl($"AcsAccess/AcsAccessAuthGet/{DeviceID.ToString()}/{GroupID}/{AcsBadgeCode}/{AcsAccessNotes}/{SkipInsert.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -56,7 +56,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsAccessAdd>(Item);
             string command = core.getUrl("AcsAccess/AcsAccessAdd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -64,7 +64,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsEventGet()
         {
             string command = core.getUrl($"AcsAccess/AcsEventGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsAccessGet>(acsParam);
             string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
     }

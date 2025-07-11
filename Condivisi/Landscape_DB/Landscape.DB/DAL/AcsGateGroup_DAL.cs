@@ -115,8 +115,8 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@TenantName", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.TenantName) ? (object)filter.TenantName : DBNull.Value;
                 oComm.Parameters.Add("@AcsGateGroupName", SqlDbType.VarChar, 64).Value = !string.IsNullOrEmpty(filter.AcsGateGroupName) ? (object)filter.AcsGateGroupName : DBNull.Value;
                 oComm.Parameters.Add("@AcsGateGroupID", SqlDbType.Int).Value = filter.AcsGateGroupID != null ? (object)filter.AcsGateGroupID : DBNull.Value;
-                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
-                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
+                //oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
+                //oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
 
                 oComm.Parameters.Add("@AcsGateGroupLocationID", SqlDbType.Int).Value = filter.AcsGateGroupLocationID != null ? (object)filter.AcsGateGroupLocationID : DBNull.Value;
                 oComm.Parameters.Add("@LocationName", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.LocationName) ? (object)filter.LocationName : DBNull.Value;
@@ -127,6 +127,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "AcsGateGroupName";
                 oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
+                // TenantIDs
                 DataTable tvp = new DataTable();
                 tvp.Columns.Add("Value", typeof(int)); 
                 if (filter.TenantIDs != null)
@@ -139,6 +140,31 @@ namespace Landscape.DB.DAL
                 SqlParameter tvpParam = oComm.Parameters.Add("@TenantIDs", SqlDbType.Structured);
                 tvpParam.TypeName = "dbo.Table_INT"; 
                 tvpParam.Value = tvp;
+
+                // ProvinceIDs
+                DataTable tvpProvince = new DataTable();
+                tvpProvince.Columns.Add("Value", typeof(int));
+                if (filter.ProvinceIDs != null)
+                {
+                    foreach (int id in filter.ProvinceIDs)
+                        tvpProvince.Rows.Add(id);
+                }
+                SqlParameter tvpProvinceParam = oComm.Parameters.Add("@ProvinceIDs", SqlDbType.Structured);
+                tvpProvinceParam.TypeName = "dbo.Table_INT";
+                tvpProvinceParam.Value = tvpProvince;
+
+                // RegionIDs
+                DataTable tvpRegion = new DataTable();
+                tvpRegion.Columns.Add("Value", typeof(int));
+                if (filter.RegionIDs != null)
+                {
+                    foreach (int id in filter.RegionIDs)
+                        tvpRegion.Rows.Add(id);
+                }
+                SqlParameter tvpRegionParam = oComm.Parameters.Add("@RegionIDs", SqlDbType.Structured);
+                tvpRegionParam.TypeName = "dbo.Table_INT";
+                tvpRegionParam.Value = tvpRegion;
+
 
                 oReader = oComm.ExecuteReader();
 

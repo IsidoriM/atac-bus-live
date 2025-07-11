@@ -32,15 +32,19 @@ namespace Landscape.DB.DML
 
         public string AcsUserPhone { get; set; }
 
-        public int? AcsUserTenantID { get; set; }  // Solo per il ritorno come output, non utilizzato per il filtro
+        public int? AcsUserTenantID { get; set; }  
 
-        public List<int> AcsUserTenantIDs { get; set; }  // TenantID multipli
+        public List<int> AcsUserTenantIDs { get; set; }  
 
         public string AcsUserIdentCode { get; set; }
 
-        public int? AcsUserCompanyID { get; set; }
+        //public int? AcsUserCompanyID { get; set; }
 
-        public int? AcsUserRoleID { get; set; }
+        //public int? AcsUserRoleID { get; set; }
+
+        public List<int> AcsUserCompanyIDs { get; set; }
+        public List<int> AcsUserRoleIDs { get; set; }
+
 
         public int? AcsUserTypeID { get; set; }
 
@@ -48,7 +52,7 @@ namespace Landscape.DB.DML
 
         public int? GenderID { get; set; }
 
-        public string TenantCodTerr { get; set; }  // Campo aggiuntivo per il filtro sul codice territoriale (da tabella Tenant)
+        public string TenantCodTerr { get; set; }  
         public string TenantName { get; set; }
         public string AcsUserStartWorkDate { get; set; }
         public string AcsUserEndWorkDate { get; set; }
@@ -71,6 +75,9 @@ namespace Landscape.DB.DML
         public AcsUserFilter()
         {
             AcsUserTenantIDs = new List<int>();
+            
+            AcsUserCompanyIDs = new List<int>();
+            AcsUserRoleIDs = new List<int>();
         }
     }
 

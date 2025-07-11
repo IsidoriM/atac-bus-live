@@ -168,8 +168,11 @@ namespace Landscape.Web
                         SiteID =    Glb.Api(ClientID).GetList("Location", "LocationGet", RefID + "/0/0/0/0/0/NULL").
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
+                    var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
+ 
+
                     var ipAddress = Request.UserHostAddress;
-                    Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result;
+                    Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result; 
 
 
                     SessionVariables Vars =
@@ -178,6 +181,7 @@ namespace Landscape.Web
                                                 UserInfo.UserGivenName,
                                                 UserInfo.UserSurname,
                                                 UserInfo.RoleID,
+                                                UserInfo.RoleName,
                                                 SiteID,
                                                 new SiteInfo(),
                                                 ClientID,
@@ -187,7 +191,8 @@ namespace Landscape.Web
                                                 -1,
                                                 UserInfo.Tenants,
                                                 UserInfo.VrReception,
-                                                ipAddress);
+                                                ipAddress,
+                                                security);
                       
 
                     Session["VARS"] = Vars;
@@ -214,3 +219,4 @@ namespace Landscape.Web
         }
     }
 }
+

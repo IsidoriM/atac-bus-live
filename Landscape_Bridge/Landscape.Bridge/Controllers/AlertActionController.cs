@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AlertActionGetAsync(int AlertActionID, int AlertActionAlertID)
         {
             string command = core.getUrl($"AlertAction/AlertActionGet/{AlertActionID.ToString()}/{AlertActionAlertID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AlertAction>(Item);
             string command = core.getUrl("AlertAction/AlertActionUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AlertActionDelAsync(int AlertActionID)
         {
             string command = core.getUrl($"AlertAction/AlertActionDel/{AlertActionID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

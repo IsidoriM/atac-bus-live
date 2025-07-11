@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<ModelMDGUserBadge>(Param);
             string command = core.getUrl("AcsMDG/AcsMDGUserBadgeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

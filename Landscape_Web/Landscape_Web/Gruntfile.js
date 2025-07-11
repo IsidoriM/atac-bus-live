@@ -16,6 +16,7 @@
                     //correggere quindi l'include
 
                     'dist/cameraView.min.js': ['js/cameraView.js'],
+                    'dist/pages/noAuth.min.js': ['js/pages/noAuth.js'],
 
                     'dist/pages/default.min.js': ['js/pages/default.js'],
                     'dist/pages/master.min.js': ['js/pages/master.js'],

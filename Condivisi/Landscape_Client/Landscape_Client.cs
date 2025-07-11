@@ -91,11 +91,14 @@ namespace Landscape.Client
         public bool HasRegistered { get; set; }
         public string LoginProvider { get; set; }
         public int RoleID { get; set; }
+        public string RoleName { get; set; }
         public bool CommandsEnabled { get; set; }
         public bool MaskPrivacy { get; set; }
         public bool PwdChangeRequired { get; set; }
         public int TenantID { get; set; }
         public string PrivateIP { get; set; }
+        public List<AuthUserFunction> SecurityView { get; set; }
+
         public bool VrReception { get; set; }
         public List<Tenant> Tenants { get; set; }
     }
@@ -584,6 +587,30 @@ namespace Landscape.Client
             if (response.IsSuccessStatusCode)
             {
                 return await response.Content.ReadAsAsync<UserInfoViewModel>().ConfigureAwait(false);
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
+            {
+                ParseErr(response.Content.ReadAsStringAsync().Result, out ErrCode, out ErrMsg);
+                throw new ONE_Exception(ErrCode, ErrMsg);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public async Task<List<AuthUserFunction>> GetUserInfoSecurity()
+        {
+
+            int ErrCode = 0;
+            String ErrMsg = "";
+            HttpResponseMessage response = new HttpResponseMessage();
+
+            response = await Client.GetAsync(GetUri("Role", "AuthUserFunctionsGet", "2")).ConfigureAwait(false);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return await response.Content.ReadAsAsync<List<AuthUserFunction>>().ConfigureAwait(false);
             }
             else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
             {

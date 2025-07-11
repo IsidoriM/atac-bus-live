@@ -135,6 +135,7 @@ namespace Landscape.Web
                                             UserInfo.UserGivenName,
                                             UserInfo.UserSurname,
                                             UserInfo.RoleID,
+                                            UserInfo.RoleName,
                                             ((SessionVariables)HttpContext.Current.Session["VARS"]).SiteID,
                                             new SiteInfo(),
                                             ClientID,
@@ -144,7 +145,8 @@ namespace Landscape.Web
                                             UserInfo.TenantID,
                                             UserInfo.Tenants,
                                             UserInfo.VrReception,
-                                            UserInfo.PrivateIP);
+                                            UserInfo.PrivateIP,
+                                            UserInfo.SecurityView);
 
                 HttpContext.Current.Session["VARS"] = Vars;
 
@@ -213,6 +215,7 @@ namespace Landscape.Web
                                                 UserInfo.UserGivenName,
                                                 UserInfo.UserSurname,
                                                 UserInfo.RoleID,
+                                                UserInfo.RoleName,
                                                 -1,
                                                 new SiteInfo(),
                                                 ClientID,
@@ -222,7 +225,8 @@ namespace Landscape.Web
                                                 UserInfo.TenantID,
                                                 UserInfo.Tenants,
                                                 UserInfo.VrReception,
-                                                UserInfo.PrivateIP);
+                                                UserInfo.PrivateIP,
+                                                UserInfo.SecurityView);
 
                     HttpContext.Current.Session["VARS"] = Vars;
 

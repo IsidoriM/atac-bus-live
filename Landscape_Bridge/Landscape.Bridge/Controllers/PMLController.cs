@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AliveAsync(int DeviceID)
         {
             string command = core.getUrl($"PML/Alive/{DeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PmlParentAsync(int DeviceID)
         {
             string command = core.getUrl($"PML/PmlParent/{DeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PageGetAsync(int PageID, int DeviceID, int LocationID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"Page/PageGet/{PageID.ToString()}/{DeviceID.ToString()}/{LocationID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Page/PageDeviceNavGet/{DeviceID.ToString()}/{SameModel.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Page/PageLocationGet/{PageID.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -49,7 +49,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Page>(Item);
             string command = core.getUrl("Page/PageUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -57,7 +57,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage PageDelAsync(int PageID)
         {
             string command = core.getUrl($"Page/PageDel/{PageID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<logOperatorGetParam>(acs);
             string command = core.getUrl("LogOperator/LogOperatorGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
         {
              StringContent parameter = core.Content<LogOperator>(Item);
             string command = core.getUrl("LogOperator/LogOperatorUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

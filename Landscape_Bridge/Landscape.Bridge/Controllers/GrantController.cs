@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage GrantGetAsync(int GrantID)
 		{
             string command = core.getUrl($"Grant/GrantGet/{GrantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<Grant>(Item);
             string command = core.getUrl("Grant/GrantUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage GrantDelAsync(int GrantID)
 		{
             string command = core.getUrl($"Grant/GrantDel/{GrantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

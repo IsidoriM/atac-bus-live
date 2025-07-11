@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"AcsBadgeClassification/AcsBadgeClassificationGet/{AcsBadgeClassificationID.ToString()}/{AcsBadgeClassificationName}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserBadgeClassificationGetAsync(int UserID)
         {
             string command = core.getUrl($"AcsBadgeClassification/AcsUserBadgeClassificationGet/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

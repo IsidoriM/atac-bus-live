@@ -1058,7 +1058,7 @@ function onSearchAcsUserID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserID_Input");
-        //$("#searchTextAcsUserID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1111,11 +1111,8 @@ function onSearchAcsUserType(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserType_Select");
-        //$("#searchTextAcsUserType_Select").focus();
-    });
-
-
-    
+        activeDragBootbox();
+    });  
 }
 
 // filter Unità terr / Tenant  => checkBox
@@ -1177,11 +1174,11 @@ function onSearchAcsUserTenant(th, name_column) {
             },
         }
     }).on('shown.bs.modal', function () {
-         attachFocusAndEnter("checkboxContainerT");
-
+        updateButtonSelectAll("checkboxContainerT");
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
     });
 }
 
@@ -1229,7 +1226,7 @@ function onSearchAcsUserLastName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserLastName_Input");
-        //$("#searchTextAcsUserLastName_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1275,7 +1272,7 @@ function onSearchAcsUserName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserName_Input");
-        //$("#searchTextAcsUserName_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1323,9 +1320,7 @@ function onSearchAcsUserBirthPlace(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserBirthPlace_Input");
-        //document.getElementById("searchAcsUserBirthPlace_Input").focus();
-         
-        
+        activeDragBootbox();
     });
 }
 
@@ -1388,8 +1383,7 @@ function onSearchAcsUserBirthDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchAcsUserBirthDate_Input");
-
-        // $("#searchAcsUserBirthDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1452,7 +1446,7 @@ function onSearchAcsUserStartDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserStartWorkDate_Input");
-        //$("#searchTxtAcsUserStartWorkDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1515,8 +1509,7 @@ function onSearchAcsUserEndDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserEndWorkDate_Input");
-
-        // $("#searchTxtAcsUserEndWorkDate_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1569,8 +1562,7 @@ function onSearchAcsUserGender(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserGender_Select");
-
-       // $("#searchAcsUserGender_Select").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1618,7 +1610,7 @@ function onSearchAcsUserFiscalCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserFiscalCode_Input");
-        //$("#searchTextAcsUserFiscalCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1673,9 +1665,80 @@ function onSearchAcsUserCompany(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserCompany_Select");
-        $("#searchTextAcsUserCompany_Select").focus();
+        activeDragBootbox();
     });
 }
+
+function onSearchAcsUserCompany2(th, name_column) {
+    let list_select = reduceSelectCompany(allAcsCompany2);
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div id="checkboxContainerC" class="div-body-dialog-bootbox">
+            <div class="check-dialog-bootbox">
+                    <input type="checkbox" id="nullValue" value="-1"
+                    ${(searchTextAcsUserCompany && searchTextAcsUserCompany.includes(-1)) ? "checked" : ""}>
+                    <label for="nullValue">${bootBox_EmptyField_Label}</label>
+                </div>
+                ${list_select.map(x => `
+                    <div class="check-dialog-bootbox">
+                        <input type="checkbox" id="${x.value}" value="${x.value}" 
+                        ${(searchTextAcsUserCompany && searchTextAcsUserCompany.includes(x.value)) ? "checked" : ""}>
+                        <label for="${x.value}">${x.text}</label>
+                    </div>
+                `).join('')}
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", list_select);
+                    searchTextAcsUserCompany = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerC input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", list_select);
+                    searchTextAcsUserCompany = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerC");
+                    return false;
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerC");
+        $('#checkboxContainerC').click(function (e) {
+            updateButtonSelectAll("checkboxContainerC");
+        });
+        activeDragBootbox();
+    });
+}
+
 
 // filter Matricola/Ident-Code => string
 function onSearchAcsUserIdentCode(th, name_column) {
@@ -1721,7 +1784,7 @@ function onSearchAcsUserIdentCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserIdentCode_Input");
-       // $("#searchAcsUserIdentCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1769,8 +1832,7 @@ function onSearchAcsUserTerritorialCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserTerritorialCode_Input");
-
-        //$("#searchAcsUserTerritorialCode_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1818,8 +1880,7 @@ function onSearchAcsUserOperationUnit(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserOperationUnit_Input");
-
-        //$("#searchAcsUserOperationUnit_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1865,8 +1926,7 @@ function onSearchAcsUserNote(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserNote_Input");
-
-        // $("#searchAcsUserNote_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1914,8 +1974,7 @@ function onSearchAcsUserDocNum(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserDocNum_Input");
-
-        // $("#searchTextAcsUserDocNum_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -1963,8 +2022,7 @@ function onSearchAcsUserEmail(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserEmail_Input");
-
-       // $("#searchAcsUserEmail_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -2012,8 +2070,7 @@ function onSearchAcsUserPhone(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsUserPhone_Input");
-
-        // $("#searchAcsUserPhone_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -2067,8 +2124,78 @@ function onSearchUserUserRole(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserRole_Select");
+        activeDragBootbox();
+    });
+}
+function onSearchUserUserRole2(th, name_column) {
+    let list_select = reduceSelectRole(allAcsRole2);
 
-        //$("#searchTextAcsUserRole_Select").focus();
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div id="checkboxContainerR" class="div-body-dialog-bootbox">
+
+                <div class="check-dialog-bootbox">
+                    <input type="checkbox" id="nullValue" value="-1"
+                    ${(searchTextAcsUserRole && searchTextAcsUserRole.includes(-1)) ? "checked" : ""}>
+                    <label for="nullValue">${bootBox_EmptyField_Label}</label>
+                </div>
+
+                ${list_select.map(x => `
+                    <div class="check-dialog-bootbox">
+                        <input type="checkbox" id="${x.value}" value="${x.value}" 
+                        ${(searchTextAcsUserRole && searchTextAcsUserRole.includes(x.value)) ? "checked" : ""}>
+                        <label for="${x.value}">${x.text}</label>
+                    </div>
+                `).join('')}
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", list_select);
+                    searchTextAcsUserRole = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerR input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", list_select);
+                    searchTextAcsUserRole = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerR");
+                    return false;
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerR");
+        $('#checkboxContainerR').click(function (e) {
+            updateButtonSelectAll("checkboxContainerR");
+        });
+        activeDragBootbox();
     });
 }
 
@@ -2126,7 +2253,7 @@ function onSearchUserEndWorkDate() {
 }
 
 // OLD
-function onSearchUserUserRole2() {
+function onSearchUserUserRoleOLD() {
     bootbox.prompt({
         title: msgItemFind,
         value: searchTextAcsUserRole,
@@ -2143,8 +2270,12 @@ function onSearchUserUserRole2() {
 
 // Setta riga
 function getItem(result) {
+    if (result == -1) {
+        $.alert(msgItemNotFound, { type: 'info' });
+        return;
+    }
 
-    if (result.length == 0) {
+    if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
     }
@@ -2252,7 +2383,6 @@ function getNextPage() {
     var obj = mappingAcsPersonForSearch()
 
     _api("GetObjObj", "AcsUser", "AcsUserFilterGet", obj, getItem);
-
   //  _api("GetList", "AcsUser", "AcsUserGet", searchTextAcsUserID + "/" + searchTextAcsUserName + "/" + searchTextAcsUserLastName + "/NULL/NULL/" + searchTextAcsUserFiscalCode + "/NULL/NULL/NULL/NULL/" + safeParam(searchTextBadge) +
   //      "/NULL/" + searchTextAcsUserStartWorkDate + "/" + searchTextAcsUserEndWorkDate + "/" + searchusercompanyId + "/" + searchuserRoleId + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
@@ -2271,6 +2401,7 @@ function mappingAcsPersonForSearch() {
     if (searchuserRole) {
         searchuserRoleId = searchuserRole.AcsRoleID;
     }
+ 
 
     // Array - Checkbox
     var searchTenant = searchTextAcsTenant ? tenants
@@ -2280,6 +2411,36 @@ function mappingAcsPersonForSearch() {
     if (searchTenant) {
         searchTenantIds = searchTenant;
     }
+
+ 
+
+        var searchusercompany = searchTextAcsUserCompany ? allAcsCompany2
+            .filter(element => searchTextAcsUserCompany.includes(element.AcsCompanyID))
+        .map(element => element.AcsCompanyID) : null; 
+
+        var searchuserCompanyIds = [];
+            if (searchusercompany) {
+                        searchuserCompanyIds = searchusercompany;
+        }
+    // Dovuto al fatto che il campo è opzionale
+        if (searchTextAcsUserCompany && searchTextAcsUserCompany.includes(-1)) {
+            searchuserCompanyIds.push(-1)
+        }
+
+
+        var searchuserRole = searchTextAcsUserRole ? allAcsRole2
+            .filter(element => searchTextAcsUserRole.includes(element.AcsRoleID))
+            .map(element => element.AcsRoleID) : null; 
+        var searchuserRoleIds = [];
+        if (searchuserRole) {
+            searchuserRoleIds = searchuserRole;
+    }
+        // Dovuto al fatto che il campo è opzionale
+        if (searchTextAcsUserRole && searchTextAcsUserRole.includes(-1)) {
+            searchuserRoleIds.push(-1)
+        }
+ 
+
 
     // Select
     var searchGender = searchAcsUserGender ? allAcsGender2.find(element => String(element.Id) == searchAcsUserGender) : null;
@@ -2324,8 +2485,8 @@ function mappingAcsPersonForSearch() {
         AcsUserTenantIDs: searchTenantIds, //ok
         AcsUserIdentCode: searchAcsUserIdentCode,  // NO
         AcsUserDocumentNumber: searchTextAcsUserDocNum,
-        AcsUserCompanyID: mapIdObj(searchuserCompanyId),  // ok
-        AcsUserRoleID: mapIdObj(searchuserRoleId), //ok
+        AcsUserCompanyIDs: searchuserCompanyIds,  // ok
+        AcsUserRoleIDs: searchuserRoleIds , //ok
         AcsUserTypeID: mapIdObj(searchTypeId),//ok
         AcsUserOperUnit: searchAcsUserOperUnit, // NO
         GenderID: mapIdObj(searchGenderId), //ok
@@ -2933,7 +3094,13 @@ function getDataGetAcsRole(result) {
     allAcsRole2 = result;
 }
 
+ 
 $(document).ready(function () {
+    // Scegliere strategia .... di blocco
+   // checkPermittedWithRedirect("AccessControlPerson.aspx", "VIEW_LINK")
+ 
+
+
     if (importEnable == "True") {
         $('#btnImport').show();
 
@@ -2942,6 +3109,7 @@ $(document).ready(function () {
         $('#btnImport').hide();
     }
     searchTextAcsUserID = getParam("id") ? getParam("id") : 0;
+ 
 
     //FR 
     DataGetAcsCompany();
@@ -3432,7 +3600,7 @@ const filterConfig = [
         order: "AcsUserCompanyID",
         get filter_value() { return searchTextAcsUserCompany; },
         set filter_value(value) { return searchTextAcsUserCompany = value; },
-        type: "text",
+        type: "checkbox",// "select",
         include: true,
         get filterOptions() { return reduceSelectCompany(allAcsCompany2); },
 
@@ -3505,7 +3673,7 @@ const filterConfig = [
         get filter_value() { return searchTextAcsUserRole; },
         set filter_value(value) { return searchTextAcsUserRole = value; },
 
-        type: "select",
+        type: "checkbox",// "select",
         include: true,
         get filterOptions() { return reduceSelectRole(allAcsRole2); },
         funzioneCallback: (value) => console.log(`Filtro Ruolo ${value}`)

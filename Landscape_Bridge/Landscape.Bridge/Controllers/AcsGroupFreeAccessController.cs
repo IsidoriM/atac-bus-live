@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsGroupFreeAccessGetAsync(int AcsGroupFreeAccessID, int AcsGateGroupID, int AcsTimeID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessGet/{AcsGroupFreeAccessID.ToString()}/{AcsGateGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         //    };
         //    StringContent parameter = core.Content<acsGroupFreeAccess>(acs);
         //    string command = core.getUrl("AcsGroupFreeAccess/AcsGroupFreeAccessUpd");
-        //    return bridge.CallPost(command, parameter);
+        //    return this.CallPost(command, parameter);
         //}
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         //{
         //    int TenantID = Global.GetCurrentTenantID(this);
         //    string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessDel/{AcsGroupFreeAccessID.ToString()}/{TenantID.ToString()}");
-        //    return bridge.CallGet(command);
+        //    return this.CallGet(command);
         //}
     }
 }

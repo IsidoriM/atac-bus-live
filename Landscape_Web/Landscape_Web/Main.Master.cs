@@ -169,6 +169,7 @@ namespace Landscape.Web
                                                             UserInfo.UserGivenName,
                                                             UserInfo.UserSurname,
                                                             UserInfo.RoleID,
+                                                            UserInfo.RoleName,
                                                             -1,
                                                             new SiteInfo(),
                                                             clientID,
@@ -178,7 +179,8 @@ namespace Landscape.Web
                                                             UserInfo.TenantID,
                                                             UserInfo.Tenants,
                                                             UserInfo.VrReception,
-                                                            UserInfo.PrivateIP);
+                                                            UserInfo.PrivateIP,
+                                                            UserInfo.SecurityView);
 
                                 Session["VARS"] = Vars;
 
@@ -202,7 +204,7 @@ namespace Landscape.Web
             {
                 isPageExt = true;
             }
-            if (currentPageName == "Dashboard.aspx")
+            if (currentPageName == "Dashboard.aspx" || currentPageName == "NoAuth.aspx")
             {
                 isPageOnlyLeft = true;
             }

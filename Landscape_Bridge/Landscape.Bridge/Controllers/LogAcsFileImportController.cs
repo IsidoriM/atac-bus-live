@@ -16,7 +16,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LogAcsFileImportGet(string Logger)
         {
             string command = core.getUrl($"LogAcsFileImport/LogAcsFileImportGet/{Logger}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LogAcsFileImportDetailGet(string importLogId)
         {
             string command = core.getUrl($"LogAcsFileImport/LogAcsFileImportDetailGet/{importLogId}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage LogAcsFileImportDownloadFile(string importLogId)
         {
             string command = core.getUrl($"LogAcsFileImport/LogAcsFileImportDownloadFile/{importLogId}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

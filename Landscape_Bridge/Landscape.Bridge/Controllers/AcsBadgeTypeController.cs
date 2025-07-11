@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsBadgeTypeGetAsync(int AcsBadgeTypeID, string AcsBadgeTypeName, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsBadgeType/AcsBadgeTypeGet/{AcsBadgeTypeID.ToString()}/{AcsBadgeTypeName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AcsBadgeType>(Item);
             string command = core.getUrl("AcsBadgeType/AcsBadgeTypeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsBadgeTypeDelAsync(int AcsBadgeTypeID)
         {
             string command = core.getUrl($"AcsBadgeType/AcsBadgeTypeDel/{AcsBadgeTypeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

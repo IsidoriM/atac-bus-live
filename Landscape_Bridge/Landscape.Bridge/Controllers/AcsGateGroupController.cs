@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"AcsGateGroup/AcsGateGroupGet/{AcsGateGroupID.ToString()}/{AcsGateGroupName}/{AcsGateGroupLocationID.ToString()}/{AcsGateGroupLocationName}/{PageNumber.ToString()}/{PageSize.ToString()}/{UserID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<acsGateGroup>(gateGroup);
             string command = core.getUrl("AcsGateGroup/AcsGateGroupUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -51,7 +51,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"AcsGateGroup/AcsGateGroupDel/{AcsGateGroupID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -68,7 +68,7 @@ namespace Landscape.Server.Controllers
 
             string command = core.getUrl("AcsGateGroup/AcsGateGroupFilterGet");
 
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
 
         }
 

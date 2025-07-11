@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
             int PageNumber, int PageSize)
         {
             string command = core.getUrl($"NotifyTime/NotifyTimeGet/{NotifyTimeID.ToString()}/{NotifyTimeName}/{NotifyTimeHourStart}/{NotifyTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<notifyTime>(acs);
             string command = core.getUrl("NotifyTime/NotifyTimeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -48,7 +48,7 @@ namespace Landscape.Server.Controllers
             int UserID = Global.GetCurrentUserID(this);
             int RoleID = Global.GetCurrentRoleID(this);
             string command = core.getUrl($"NotifyTime/NotifyTimeDel/{NotifyTimeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

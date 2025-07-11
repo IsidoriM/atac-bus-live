@@ -25,14 +25,14 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetLastUpdate/{PmlDeviceID}")]
         public HttpResponseMessage GetLastUpdate(int PmlDeviceID)
         {
-            return bridge.CallGet(core.getUrl($"Command/GetLastUpdate/{PmlDeviceID}"));
+            return this.CallGet(core.getUrl($"Command/GetLastUpdate/{PmlDeviceID}"));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
 		[HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
 		public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
 		{
-			return bridge.CallGet(core.getUrl($"Command/CommandGet/{CommandID}/{PmlDeviceID}"));
+			return this.CallGet(core.getUrl($"Command/CommandGet/{CommandID}/{PmlDeviceID}"));
 
 		}
 
@@ -48,7 +48,7 @@ namespace Landscape.WebSite.Controllers
 
                 Item.CommandUserID = Global.GetCurrentUserID(this);
                 Item.RoleID = Global.GetCurrentRoleID(this);
-                response = bridge.CallPost(core.getUrl($"Command/CommandAdd"), core.Content<Command>(Item));
+                response = this.CallPost(core.getUrl($"Command/CommandAdd"), core.Content<Command>(Item));
                 
                 content = response.Content.ReadAsStringAsync().Result;
                 cmdResult = JsonConvert.DeserializeObject<CommandResult>(content);
@@ -84,7 +84,7 @@ namespace Landscape.WebSite.Controllers
 
                 Item.CommandUserID = Global.GetCurrentUserID(this);
                 Item.RoleID = Global.GetCurrentRoleID(this);
-                response = bridge.CallPost(core.getUrl($"Command/CommandAddBySystem"), core.Content<Command>(Item));
+                response = this.CallPost(core.getUrl($"Command/CommandAddBySystem"), core.Content<Command>(Item));
                 
                 content = response.Content.ReadAsStringAsync().Result;
                 cmdResult = JsonConvert.DeserializeObject<CommandResult>(content);

@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ValueTypeGetAsync(int ValueTypeID, int PageNumber, int PageSize, String ValueTypeName)
         {
             string command = core.getUrl($"ValueType/ValueTypeGet/{ValueTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{ValueTypeName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<Landscape.DB.DML.ValueType>(Item);
             string command = core.getUrl("ValueType/ValueTypeUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ValueTypeDelAsync(int ValueTypeID)
         {
             string command = core.getUrl($"ValueType/ValueTypeDel/{ValueTypeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

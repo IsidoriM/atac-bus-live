@@ -30,10 +30,16 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
                 oComm.Parameters.Add("@Username", SqlDbType.VarChar).Value = Username;
-                oComm.Parameters.Add("@AspNetUserID", SqlDbType.VarChar).Value = AspNetUserID;
+
+                if(AspNetUserID != "")
+                    oComm.Parameters.Add("@AspNetUserID", SqlDbType.VarChar).Value = AspNetUserID;
+
                 oComm.Parameters.Add("@UserGivenName", SqlDbType.VarChar).Value = UserGivenName;
                 oComm.Parameters.Add("@UserSurname", SqlDbType.VarChar).Value = UserSurname;
-                oComm.Parameters.Add("@TelegramID", SqlDbType.VarChar).Value = TelegramID;
+
+                if(TelegramID != "")
+                    oComm.Parameters.Add("@TelegramID", SqlDbType.VarChar).Value = TelegramID;
+
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

@@ -1,4 +1,7 @@
-﻿namespace Landscape.DB.DML
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace Landscape.DB.DML
 {
     public class AcsBadge
     {
@@ -17,11 +20,15 @@
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("Chiave ID")]
         public int AcsBadgeID
         {
             get { return _AcsBadgeID; }
             set { _AcsBadgeID = value; }
         }
+
+        [JsonAlias("Marking")]
         public string AcsBadgeCode
         {
             get { return _AcsBadgeCode; }
@@ -34,6 +41,7 @@
             set { _AcsBadgeCode2 = value; }
         }
 
+        [JsonAlias("Numero seriale")]
         public string AcsBadgeSN
         {
             get { return _AcsBadgeSN; }
@@ -59,6 +67,7 @@
             get { return _AcsBadgeTenantID; }
             set { _AcsBadgeTenantID = value; }
         }
+        [JsonAlias("Area")]
         public string TenantName
         {
             get { return _TenantName; }

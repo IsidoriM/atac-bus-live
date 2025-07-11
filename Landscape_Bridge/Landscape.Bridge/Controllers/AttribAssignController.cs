@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AttribAssignGetAsync(int AttribAssignID, int PageNumber, int PageSize, String AttribName, String DeviceTypeName, String DeviceModelName)
         {
             string command = core.getUrl($"AttribAssign/AttribAssignGet/{AttribAssignID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}/{DeviceTypeName}/{DeviceModelName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -31,9 +31,9 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AttribAssignDeviceModelGetAsync(int DeviceModelID, int HidePML)
         {
             string command = core.getUrl($"AttribAssign/AttribAssignDeviceModelGet/{DeviceModelID.ToString()}/{HidePML.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
-            //HttpResponseMessage response = bridge.CallGet(command);
+            //HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
             //{
             //    var _response = response.Content.ReadAsStringAsync();
@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AttribAssignDeviceTypeGetAsync(int DeviceTypeID, int HidePML)
         {
             string command = core.getUrl($"AttribAssign/AttribAssignDeviceTypeGet/{DeviceTypeID.ToString()}/{HidePML.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -61,7 +61,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AttribAssign>(Item);
             string command = core.getUrl("AttribAssign/AttribAssignUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -69,7 +69,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AttribAssignDelAsync(int AttribAssignID)
         {
             string command = core.getUrl($"AttribAssign/AttribAssignDel/{AttribAssignID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
     //public class datiAttr

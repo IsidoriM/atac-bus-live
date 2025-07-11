@@ -566,11 +566,12 @@
             };
 
             self.menuTest = function (index) {
+                return null;
                 index = index();
                 var menuList = [];
 
-                if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
-                    return null;
+                //if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
+                //    return null;
 
                 if (self.alarms()[index].AlarmStateID == 1)
                     menuList[0] = {
@@ -1179,12 +1180,10 @@
         }
 
         function userTenants() {
-            var tenants = [_vars.TenantID];
-
-            if (_vars.RoleID == adminRoleID)
-                tenants = _vars.Tenants.map(function (v) {
-                    return v.TenantID;
-                });
+ 
+            var tenants = _vars.Tenants.map(function (v) {
+                return v.TenantID;
+            });
 
             return tenants;
         }

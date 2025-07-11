@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleActionGetAsync(int RuleActionID, int RuleActionRuleID)
         {
             string command = core.getUrl($"RuleAction/RuleActionGet/{RuleActionID.ToString()}/{RuleActionRuleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<RuleAction>(Item);
             string command = core.getUrl("RuleAction/RuleActionUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RuleActionDelAsync(int RuleActionID)
         {
             string command = core.getUrl($"RuleAction/RuleActionDel/{RuleActionID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

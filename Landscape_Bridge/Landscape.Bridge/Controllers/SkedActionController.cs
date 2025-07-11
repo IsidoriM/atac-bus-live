@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedActionGetAsync(int SkedActionID, int SkedActionJobID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"SkedAction/SkedActionGet/{SkedActionID.ToString()}/{SkedActionJobID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<SkedAction>(Item);
             string command = core.getUrl("SkedAction/SkedActionUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SkedActionDelAsync(int SkedActionID)
         {
             string command = core.getUrl($"SkedAction/SkedActionDel/{SkedActionID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

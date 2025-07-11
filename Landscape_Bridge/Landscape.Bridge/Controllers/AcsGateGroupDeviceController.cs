@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsGateGroupDeviceGetAsync(int AcsGateGroupDeviceID, int DeviceID, int AcsGateGroupID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceGet/{AcsGateGroupDeviceID.ToString()}/{DeviceID.ToString()}/{AcsGateGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -37,7 +37,7 @@ namespace Landscape.Server.Controllers
             };
             StringContent parameter = core.Content<acsGateGroupDevice>(acs);
             string command = core.getUrl("AcsGateGroupDevice/AcsGateGroupDeviceUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -45,7 +45,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsGateGroupDeviceDelAsync(int AcsGateGroupDeviceID)
         {
             string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

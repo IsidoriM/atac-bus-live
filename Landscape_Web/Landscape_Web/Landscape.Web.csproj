@@ -450,6 +450,7 @@
     <Content Include="js\pages\configRolePermission.js" />
     <Content Include="js\pages\configUser.js" />
     <Content Include="js\pages\dashboard.js" />
+    <Content Include="js\pages\noAuth.js" />
     <Content Include="js\stickyTable.js" />
     <Content Include="lang\en\AccessControlArea.aspx.xml" />
     <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
@@ -482,6 +483,8 @@
     <Content Include="lang\en\js\pages\configRolePermission.js.xml" />
     <Content Include="lang\en\js\pages\configUser.js.xml" />
     <Content Include="lang\en\js\pages\dashboard.js.xml" />
+    <Content Include="lang\en\js\pages\noAuth.js.xml" />
+    <Content Include="lang\en\NoAuth.aspx.xml" />
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
     <Content Include="lang\it\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\it\AccessControlAssignment.aspx.xml" />
@@ -510,9 +513,12 @@
     <Content Include="lang\it\js\pages\configRolePermission.js.xml" />
     <Content Include="lang\it\js\pages\configUser.js.xml" />
     <Content Include="lang\it\js\pages\dashboard.js.xml" />
+    <Content Include="lang\it\js\pages\noAuth.js.xml" />
+    <Content Include="lang\it\NoAuth.aspx.xml" />
     <Content Include="libs\AForge.dll" />
     <Content Include="libs\AForge.Imaging.dll" />
     <Content Include="Logout.aspx" />
+    <Content Include="NoAuth.aspx" />
     <Content Include="PlaybackExt.aspx" />
     <Content Include="img\camOffline.jpg" />
     <Content Include="img\checkmarkBig.png" />
@@ -1636,6 +1642,13 @@
     </Compile>
     <Compile Include="Logout.aspx.designer.cs">
       <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoAuth.aspx.cs">
+      <DependentUpon>NoAuth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NoAuth.aspx.designer.cs">
+      <DependentUpon>NoAuth.aspx</DependentUpon>
     </Compile>
     <Compile Include="PlaybackExt.aspx.cs">
       <DependentUpon>PlaybackExt.aspx</DependentUpon>

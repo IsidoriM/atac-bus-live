@@ -226,6 +226,7 @@ namespace Landscape.Web
             Application["DefaultSiteID"] = Properties.Settings.Default.DefaultSiteID;
             Application["EnableMulticastStreaming"] = Properties.Settings.Default.EnableMulticastStreaming;
             Application["PsimMode"] = Properties.Settings.Default.PsimMode;
+            Application["CheckPermissions"] = Properties.Settings.Default.CheckPermissions;
             Application["Zoomable"] = Properties.Settings.Default.Zoomable;
 
             Application["EnableIdentityServer"] = Properties.Settings.Default.EnableIdentityServer;

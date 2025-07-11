@@ -73,7 +73,7 @@ const filterConfig = [
         order: "RegionID",
         get filter_value() { return searchTextAcsGateGroupRegionID; },
         set filter_value(value) { return searchTextAcsGateGroupRegionID = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
         get filterOptions() { return reduceSelectGeneral(allLocationRegions); },
 
@@ -85,7 +85,7 @@ const filterConfig = [
         order: "ProvinceID",
         get filter_value() { return searchTextAcsGateGroupProvinceID; },
         set filter_value(value) { return searchTextAcsGateGroupProvinceID = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
         get filterOptions() { return reduceSelectProvince(allSiteProvinces); },
 
@@ -437,6 +437,7 @@ function onSearchAcsGateGroupID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsGateGroupID_Input");
+        activeDragBootbox();
     });
 }
 
@@ -482,6 +483,7 @@ function onSearchAcsGateGroupName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsGateGroupName_Input");
+        activeDragBootbox();
     });
 }
 
@@ -534,7 +536,8 @@ function onSearchAcsGateGroupTenant(th, name_column) {
                     pagingPageNumber = 0;
                     getNextPage();
                 }
-            }, selectAll: {
+            },
+            selectAll: {
                 label: bootBox_Select_All,
                 className: "btn-secondary",
                 callback: function () {
@@ -544,91 +547,38 @@ function onSearchAcsGateGroupTenant(th, name_column) {
             },
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("checkboxContainerT");
+
+        updateButtonSelectAll("checkboxContainerT");
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
  
-
-        let selectedRegion = searchTextAcsGateGroupRegionID;
-        let selectedProvince = searchTextAcsGateGroupProvinceID;
-        let selectedLocation = searchTextAcsGateGroupLocationID;
-
-
-        // Percorriamo tutti i checkbox dei tenant.
-        if (selectedRegion != null || selectedProvince != null || selectedLocation != null)
-            $("#checkboxContainerT input[type='checkbox']").each(function () {
-                let tenantId = parseInt($(this).val());
-
-                // Verifica la validità in base ai filtri "region" e "province"
-                let validForRegion = isTenantValid(tenantId, selectedRegion, 'region');
-                let validForProvince = isTenantValid(tenantId, selectedProvince, 'province');
-                let validForLocation = isTenantValid(tenantId, selectedLocation, 'location');
-
-
-                // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
-                let isValid = validForRegion && validForProvince && validForLocation;
-
-                $(this).prop("disabled", !isValid);
-                if (!isValid) {
-                    $(this).siblings("label").css({ "color": "#aaa", "opacity": "0.6" });
-                }
-            });
     });
 }
-
-function isTenantValid(tenantId, selectedParam, filterType) {
-
-    if (!selectedParam) return true;
-
-    if (filterType === 'region') {
-        const region = allBadgeRegions.filter(c => c.Id.toString() == selectedParam);
-        return tenantId === region[0].TenantID;
-    }
-
-    if (filterType === 'province') {
-        const province = allBadgeProvinces.filter(c => c.Id.toString() == selectedParam);
-        const region = allBadgeRegions.filter(r => r.Id == province[0].ProvinceRegion)
-        return tenantId === region[0].TenantID;
-    }
-
-    if (filterType === 'location') {
-        const location = locations.filter(c => c.LocationID.toString() == selectedParam);
-        return tenantId === location[0].SiteTenantID;
-    }
-
-    if (filterType === 'site') {
-        const site = sites.filter(c => c.SiteID.toString() == selectedParam);
-        return tenantId === site[0].SiteTenantID;
-    }
-
-    return false; // Se filterType non corrisponde a quelli previsti.
-}
-
+ 
 // filter Regione =>  select
 function onSearchAcsGateGroupRegion(th, name_column) {
-    bootbox.dialog({
+    bootbox.dialog({  //  reduceSelectGeneral(allBadgeRegions) ${searchTextAcsGateGroupRegionI
         title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextAcsGateGroupRegion_Select" class="form-control">
-                <option value="" ${!searchTextAcsGateGroupRegionID ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allBadgeRegions).map(x => `
-                    <option value="${x.value}" ${searchTextAcsGateGroupRegionID && parseInt(searchTextAcsGateGroupRegionID) === x.value ? "selected" : ""}
-                        data-region-id="${x.value}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
+        message: ` <div>
+                <div id="checkboxContainerR" class="div-body-dialog-bootbox">
+                    ${reduceSelectGeneral(allBadgeRegions).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextAcsGateGroupRegionID && searchTextAcsGateGroupRegionID.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`,
         buttons: {
             cancel: {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allBadgeRegions));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectGeneral(allBadgeRegions));
                     searchTextAcsGateGroupRegionID = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -645,58 +595,31 @@ function onSearchAcsGateGroupRegion(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextAcsGateGroupRegion_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allBadgeRegions));
-                    searchTextAcsGateGroupRegionID = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerR input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(allBadgeRegions));
+                    searchTextAcsGateGroupRegionID = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
-            }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerR");
+                    return false;
+                }
+            },
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextAcsGateGroupRegion_Select");
-        filterRegionsOnOpen();
-    });
-}
-function filterRegionsOnOpen() {
- 
-    let selectedProvince = searchTextAcsGateGroupProvinceID;
-    let selectedLocation = searchTextAcsGateGroupLocationID;
-    // Per il Tenant, ci aspettiamo un array; se è non vuoto lo usiamo per filtrare
-    let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
-
-    let optionsArray = [];
-
-    // Applichiamo il filtro solo se almeno un filtro (Provincia, Città o Tenant) è attivo
-    if (selectedProvince || selectedLocation || selectedTenant) {
-        $("#searchTextAcsGateGroupRegion_Select option").each(function () {
-            let regionID = $(this).attr("value");
-
-            let validFromTenant = !selectedTenant ||
-                allBadgeRegions.some(c => c.Id == regionID && selectedTenant.includes(c.TenantID));
-
-            let validFromProvince = !selectedProvince ||
-                allBadgeProvinces.some(p => p.Id == parseInt(selectedProvince) && p.ProvinceRegion == regionID);
-
- 
-            let validFromLocation = !selectedLocation || locations.some(c =>
-                c.LocationID == selectedLocation &&
-                allBadgeRegions.some(r => r.TenantID == c.SiteTenantID && r.Id == regionID)
-            );
-
-            let isRegionValid = validFromProvince  && validFromLocation && validFromTenant;
-
-            // Applica lo stile per indicare che l'opzione non è selezionabile se non valida
-            $(this).prop("disabled", !isRegionValid)
-                .css("color", isRegionValid ? "" : "#aaa")
-                .css("opacity", isRegionValid ? "" : "0.6");
-
-            optionsArray.push({ element: this, isValid: isRegionValid });
+        updateButtonSelectAll("checkboxContainerR");
+        $('#checkboxContainerR').click(function (e) {
+            updateButtonSelectAll("checkboxContainerR");
         });
-        // Ordiniamo: le opzioni valide (isValid true) vengono posizionate in cima
-        optionsArray.sort((a, b) => b.isValid - a.isValid);
-        optionsArray.forEach(opt => $("#searchTextAcsGateGroupRegion_Select").append(opt.element));
-    }
+        activeDragBootbox();
+    });
 }
 
 
@@ -705,17 +628,17 @@ function onSearchAcsGateGroupProvince(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextAcsGateGroupProvince_Select" class="form-control">
-                <option value="" ${!searchTextAcsGateGroupProvinceID ? "selected" : ""}></option>
-                ${reduceSelectProvince(allBadgeProvinces).map(x => `
-                    <option value="${x.value}" ${searchTextAcsGateGroupProvinceID && parseInt(searchTextAcsGateGroupProvinceID) === x.value ? "selected" : ""}
-                        data-region-id="${x.ProvinceRegion}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+        <div>
+                <div id="checkboxContainerP" class="div-body-dialog-bootbox">
+                    ${reduceSelectProvince(allBadgeProvinces).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextAcsGateGroupProvinceID && searchTextAcsGateGroupProvinceID.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
     `,
         buttons: {
             cancel: {
@@ -723,7 +646,7 @@ function onSearchAcsGateGroupProvince(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allBadgeProvinces));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectProvince(allBadgeProvinces));
                     searchTextAcsGateGroupProvinceID = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -740,154 +663,35 @@ function onSearchAcsGateGroupProvince(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextAcsGateGroupProvince_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allBadgeProvinces));
-                    searchTextAcsGateGroupProvinceID = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerP input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectProvince(allBadgeProvinces));
+                    searchTextAcsGateGroupProvinceID = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
-            }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerR");
+                    return false;
+                }
+            },
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextAcsGateGroupProvince_Select");
-        filterProvincesOnOpen();
+        updateButtonSelectAll("checkboxContainerP");
+        $('#checkboxContainerP').click(function (e) {
+            updateButtonSelectAll("checkboxContainerP");
+        });
+        activeDragBootbox();
     });
 }
-function filterProvincesOnOpen() {
- 
-    let selectedRegion = searchTextAcsGateGroupRegionID;
-   
-    let selectedLocation = searchTextAcsGateGroupLocationID;
-    let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
-    let optionsArray = [];
-
-    $("#searchTextAcsGateGroupProvince_Select option").each(function () {
-        let provinceRegionID = $(this).attr("data-region-id");
-        let provinceValue = $(this).attr("value");
-
-        // Condizione in base alla Regione: se una regione è selezionata, la provincia deve appartenere a quella Regione.
-        let validFromRegion = !selectedRegion ||
-            allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == provinceRegionID);
-
-        
-
-        let validFromLocation = !selectedLocation || locations.some(c =>
-            c.LocationID == selectedLocation &&
-            sites.some(r => r.SiteID == c.LocationSiteID && r.CityProvinceID == provinceValue)
-        );
-
-        let validFromTenant = !selectedTenant ||
-            allBadgeRegions.some(c => c.Id == provinceRegionID && selectedTenant.includes(c.TenantID));
-
-        let isProvinceValid = validFromRegion  && validFromLocation && validFromTenant;
-
-        $(this).prop("disabled", !isProvinceValid)
-            .css("color", isProvinceValid ? "" : "#aaa")
-            .css("opacity", isProvinceValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isProvinceValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextAcsGateGroupProvince_Select").append(opt.element));
-}
-
  
 // filter Ubicazione - Location => select
-function onSearchAcsGateGroupLocation_OLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextAcsGateGroupLocationID_Select" class="form-control">
-                <option value="" ${!searchTextAcsGateGroupLocationID ? "selected" : ""}></option>
-                ${reduceSelectLocation(AcsGateGroupLocation()).map(x => `
-                    <option value="${x.value}" ${searchTextAcsGateGroupLocationID && parseInt(searchTextAcsGateGroupLocationID) === x.value ? "selected" : ""}
-                         data-location-id="${x.LocationID}" data-tenant-id="${x.TenantID}" data-site-id="${x.LocationSiteID}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectLocation(AcsGateGroupLocation()));
-                    searchTextAcsGateGroupLocationID = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextAcsGateGroupLocationID_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectLocation(AcsGateGroupLocation()));
-                    searchTextAcsGateGroupLocationID = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextAcsGateGroupLocationID_Select");
-        filterLocationsOnOpen();
-    });
-}
-function filterLocationsOnOpen_OLD() {
-
-    let selectedRegion = searchTextAcsGateGroupRegionID;
-    let selectedProvince = searchTextAcsGateGroupProvinceID;
-    let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
-    let optionsArray = [];
-
-
-    $("#searchTextAcsGateGroupLocationID_Select option").each(function () {
-        let tenantID = $(this).attr("data-tenant-id");
-        let locationSiteID = $(this).attr("data-site-id");
-        let value = $(this).attr("value");
-
-
-
-        let filterList = sites.filter(s => s.SiteTenantID == tenantID && s.SiteID == locationSiteID);
-        let RegionID = filterList.length != 0 ? filterList[0].RegionID : null;
-        let ProvinceID = filterList.length != 0 ? filterList[0].CityProvinceID : null;
-
-
-        let validFromRegion = !selectedRegion ||
-            allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == RegionID);
-
-        let validFromProvince = !selectedProvince ||
-            ProvinceID == selectedProvince;
-
-        let validFromTenant = !selectedTenant ||
-            allBadgeRegions.some(c => c.Id == RegionID && selectedTenant.includes(c.TenantID));
-
-        let isSiteValid = validFromRegion && validFromProvince && validFromTenant;
-
-        $(this).prop("disabled", !isSiteValid)
-            .css("color", isSiteValid ? "" : "#aaa")
-            .css("opacity", isSiteValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isSiteValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextAcsGateGroupLocationID_Select").append(opt.element));
-}
-
+ 
 function onSearchAcsGateGroupLocation(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
@@ -956,6 +760,7 @@ function onSearchAcsGateGroupLocation(th, name_column) {
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchAcsGateGroupLocationInput");
         filterLocationsOnOpen();
+        activeDragBootbox();
     });
 }
 
@@ -964,8 +769,8 @@ function filterLocationsOnOpen() {
         source: function (request, response) {
             let term = $.ui.autocomplete.escapeRegex(request.term);
             let matcher = new RegExp(term, "i");
-            let selectedRegion = searchTextAcsGateGroupRegionID;
-            let selectedProvince = searchTextAcsGateGroupProvinceID;
+            let selectedRegion = (searchTextAcsGateGroupRegionID && searchTextAcsGateGroupRegionID.length > 0) ? searchTextAcsGateGroupRegionID : null;
+            let selectedProvince = (searchTextAcsGateGroupProvinceID && searchTextAcsGateGroupProvinceID.length > 0) ? searchTextAcsGateGroupProvinceID : null;
             let selectedTenant = (searchTextAcsGateGroupTenant && searchTextAcsGateGroupTenant.length > 0) ? searchTextAcsGateGroupTenant : null;
 
             let filteredLocations = AcsGateGroupLocation().filter(function (item) {
@@ -974,8 +779,11 @@ function filterLocationsOnOpen() {
                 let matchingSites = sites.filter(s => s.SiteTenantID == item.SiteTenantID && s.SiteID == item.LocationSiteID);
                 let regionID = matchingSites.length > 0 ? matchingSites[0].RegionID : null;
                 let provinceID = matchingSites.length > 0 ? matchingSites[0].CityProvinceID : null;
-                let validFromRegion = !selectedRegion || (regionID && parseInt(selectedRegion) === regionID);
-                let validFromProvince = !selectedProvince || provinceID == selectedProvince;
+
+                let validFromRegion = !selectedRegion || (selectedRegion && selectedRegion.includes(regionID))
+                let validFromProvince = !selectedProvince || (selectedProvince && selectedProvince.includes(provinceID))
+ 
+
                 let validFromTenant = !selectedTenant || (selectedTenant && selectedTenant.includes(item.TenantID));
                 return validFromRegion && validFromProvince && validFromTenant;
             });
@@ -1323,8 +1131,8 @@ function mappingZoneForSearch() {
         AcsGateGroupID: mapIdObj(searchTextAcsGateGroupID),
         AcsGateGroupName: searchTextAcsGateGroupName,
         TenantIDs: searchTenantIds,
-        RegionID: mapIdObj(searchTextAcsGateGroupRegionID),
-        ProvinceID: mapIdObj(searchTextAcsGateGroupProvinceID),
+        RegionIDs: searchTextAcsGateGroupRegionID,
+        ProvinceIDs: searchTextAcsGateGroupProvinceID,
         AcsGateGroupLocationID: mapIdObj(searchTextAcsGateGroupLocationID),
         LocationName: searchTextAcsGateGroupLocationName,
 

@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         {
             int TenantID = -1;
             string command = core.getUrl($"AlarmCommands/AlarmCommandsGet/{SiteID.ToString()}/{DeviceID.ToString()}/{AttribID.ToString()}/{MultiAttribStateID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TenantID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AlarmsCommand>(Item);
             string command = core.getUrl("AlarmCommands/AlarmCommandsUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AlarmCommandsDelAsync(int AlarmCommandsID)
         {
             string command = core.getUrl($"AlarmCommands/AlarmCommandsDel/{AlarmCommandsID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
     }

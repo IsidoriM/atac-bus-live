@@ -20,6 +20,8 @@ var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";
 var bootBox_Apply_One = "§§TEXT/bootboxApplyOne";
 var bootBox_Select_All = "§§TEXT/bootboxSelectAll";
 var bootBox_Deselect_All = "§§TEXT/bootboxDeselectAll";
+var bootBox_EmptyField_Label = "§§TEXT/bootboxCheckboxEmpty"
+ 
 
 var tree_Selected_Tenant = "§§TEXT/SELECT_TENANT";
 
@@ -126,7 +128,7 @@ var alarmTakenStateID           = 2;
 var alarmAssignedStateID        = 3;
 var alarmClosedStateID          = 4;
 
-var streamingDeviceTypeID =     $.cookie("streamingDeviceTypeID") ?
+var streamingDeviceTypeID  =    $.cookie("streamingDeviceTypeID") ?
                                 [$.cookie("streamingDeviceTypeID").split(",").map(Number)][0] :
                                 [];
 
@@ -134,11 +136,11 @@ var streamingCommandTypeID =    $.cookie("streamingCommandTypeID") ?
                                 parseInt($.cookie("streamingCommandTypeID")) :
                                 0;
 
-var                             browserDeviceID = $.cookie("browserDeviceID") ? 
+var browserDeviceID        =    $.cookie("browserDeviceID") ? 
                                 parseInt($.cookie("browserDeviceID")) :
                                 0;
 
-var                             psimMode = $.cookie("psimMode") == "True";
+var psimMode               =    $.cookie("psimMode") == "True";
 
 var CamViewErrOffline           = 1;
 var CamViewErrInvalidUrl        = 2;

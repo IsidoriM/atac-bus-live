@@ -90,6 +90,14 @@ select:invalid {
     margin: 10px;
 }
 
+.tblPaging-table-noauth {
+    top: 0px;
+    position: relative;
+    width: 95% !important;
+    height: 90%;
+    margin: 10px;
+}
+
 /*           
     <td class="tdParent-tblData-table-test">
   */

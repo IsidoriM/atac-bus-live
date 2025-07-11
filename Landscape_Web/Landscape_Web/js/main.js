@@ -306,11 +306,11 @@ function _userChangeMyPwd(oldKey, key, onSuccess, onError, sync) {
     });
 }
 
-function _userChangeRole(username, roleIDNow, roleIDNew, onSuccess, onError) {
+function _userChangeRole(username, roleNameNow, roleNameNew, onSuccess, onError) {
     return $.ajax({
         type: "POST",
         url: "Methods.aspx/UserChangeRole",
-        data: JSON.stringify({ ClientID: _vars.ClientID, Username: username, RoleIDNow: roleIDNow, RoleIDNew: roleIDNew }),
+        data: JSON.stringify({ ClientID: _vars.ClientID, Username: username, RoleNameNow: roleNameNow, RoleNameNew: roleNameNew }),
         contentType: "application/json; charset=utf-8",
         dataType: "json",
         success: function (msg) { if (onSuccess) onSuccess(_js(msg)); },
@@ -559,21 +559,8 @@ function _checkIdle() {
     }, 3000);
 };
 
-function menuAuth(menuLinkID) {
 
-    if (_vars.RoleID == adminRoleID)
-        return menuAdmin.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == operatorRoleID)
-        return menuoperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == acsOperatorRoleID)
-        return menuAcsOperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == readOnlyRoleID)
-        return menuReadOnly.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == systemRoleID)
-        return menuSystemRoleID.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == technicianRoleID)
-        return menuTechnician.indexOf(menuLinkID) > -1;
-}
+ 
 
 function onCommandClose(command) {
     var index = _commandsSent.indexOf(command.CommandID);
@@ -825,4 +812,159 @@ function updateButtonSelectAll(idObj) {
     const button = document.querySelector('[data-bb-handler="selectAll"]');
     button.textContent = !isChecked ? bootBox_Select_All : bootBox_Deselect_All;
     return false;
+}
+// Rende Attivo il  draag nei bootbox .modal-content => .modal-header, .modal-footer
+function activeDragBootbox() {
+    const modalContent = $(".bootbox .modal-content");
+    const modalHeader = $(".bootbox .modal-header");
+    const modalFooter = $(".bootbox .modal-footer");
+    const w = $(window).width()
+    const h = $(window).height()
+
+    if (modalContent.length)
+        modalContent.draggable({
+            handle: ".modal-header, .modal-footer",
+            //containment: "window",
+            containment: [0, -100, w-200, h-100],
+            cursor: "grabbing",
+            iframeFix: true,
+            revertDuration: 10,
+            start: function (event, ui) {
+                $(".modal-header, .modal-footer").css("cursor", "grabbing");
+            },
+            stop: function (event, ui) {
+                $(".modal-header, .modal-footer").css("cursor", "grab");
+            }
+        });
+    if (modalHeader.length)
+        modalHeader.css("cursor", "grab");
+    if (modalFooter.length)
+        modalFooter.css("cursor", "grab");
+
+    const closeButton = $(".modal-header.ui-draggable-handle .bootbox-close-button.close");
+    if (closeButton.length)
+        closeButton.css({
+            "transform": "scale(1.5)",
+            "transition": "transform 0.2s ease, color 1s ease,text-shadow 0.8s ease",
+            //"color": "#ef5757",
+           // "text-shadow":"0 1px 0 red"
+
+        });
+    removeAriaHiddenFromBootbox()
+}
+
+function removeAriaHiddenFromBootbox() {
+    const closeButton = $(".modal-header.ui-draggable-handle .bootbox-close-button.close");
+    if (closeButton.length)
+        closeButton.removeAttr('aria-hidden');
+}
+
+// Funzione di controllo  permessi  page-funzione with REDIRECT
+function checkPermittedWithRedirect(page, functionName) {
+    const redirect_page = 'NoAuth.aspx'
+    var isAuthorized = checkPermitted(page, functionName) 
+    if (!isAuthorized) {
+        document.location.href = redirect_page;
+        return false;
+    }
+    return isAuthorized
+}
+
+// Funzione di controllo  permessi  page-funzione 
+function checkPermitted(page, action) {  
+    if (typeof page == 'string')
+        page = [page];
+
+    return foundIdentity(page, action)   
+}
+function checkPermitted_page(action) {
+    debugger;
+    const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
+    var currentPageUrl = window.location.href;
+    var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
+    if (aspxPage == null)
+        return;
+    var list_page = authBotton.filter(x => x.key == aspxPage[0])
+
+    return list_page.some(x => x.value == action);
+}
+function foundIdentity(pages, action) {
+    debugger;
+    if ($.cookie('checkPermissions') == 'True') {
+        if (Array.isArray(pages) && pages.length > 0) {
+            var ability = checkMenuAbility(pages);
+            if (ability === 1) {
+                return true;
+            }
+            else if (ability === -1) {
+                return false;
+            }
+            return _vars.SecurityView.some(x => pages.includes(x.AuthEntityName) && x.AuthFunctionName == action);
+        } else {
+            return false
+        }
+    } else
+        return true;
+    
+}
+
+function checkMenuAbility(pages) {
+    let cont = 0;
+    debugger;
+
+    if (Array.isArray(pages) && pages.length == 1) {
+        switch (pages[0]) {
+            case 'ConfigMainSystem.aspx':
+                cont = checkPermittedSystemMenu() == true ? 1 : -1;
+                break;
+            case 'ConfigMainAnag.aspx':
+                cont = checkPermittedAnagraphicMenu() == true ? 1 : -1;
+                break;
+            case 'AccessControl.aspx':
+                cont = checkPermittedAccessControlMenu() == true ? 1 : -1;
+                break;
+            case 'ConfigNotifyMenu.aspx':
+                cont = checkPermittedNotifyMenu() == true ? 1 : -1;
+                break;
+            case 'NoAuth.aspx':
+                cont = 1;
+                break;
+            case 'Login.aspx':
+                cont = 1;
+                break;
+            default:
+                break;
+        }
+        return cont;
+    }
+    
+}
+function checkPermittedSystemMenu() {
+    const menu = ["ConfigIcon","ConfigMultiAttrib", "ConfigMultiAttribState", "ConfigDeviceStatusIcon", "ConfigAttrib",
+        "ConfigDeviceBrand", "ConfigDeviceType", "ConfigDeviceModel", "ConfigTree", "ConfigAttribAssign", "ConfigStatePriorityColor",
+        "ConfigCommandType", "ConfigNotice", "ConfigTag", "ConfigPage"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+
+    return foundIdentity(menuWithAspx, "VIEW_LINK");  
+}
+function checkPermittedAnagraphicMenu() {
+    const menu = ["ConfigTenant", "ConfigSite", "ConfigLocation", "ConfigRolePermission", "ConfigDevice", "ConfigUser"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
+}
+function checkPermittedAccessControlMenu() {
+    const menu = ["AccessControlPerson", "AccessControlKey", "AccessControlAssignment", "AccessControlZone", "AccessControlCategory",
+        "AccessControlLog", "AccessControlCompany", "AccessControlRole", "AccessControlImport"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
+}
+function checkPermittedNotifyMenu() {
+    const menu = ["AccessControlHoliday", "ConfigNoticeTime", "ConfigNoticeGroup", "ConfigNoticeLevel",
+        "ConfigNoticeState", "ConfigNoticeTempl", "ConfigAlarmCommands"];
+
+    const menuWithAspx = menu.map(item => `${item}.aspx`);
+    return foundIdentity(menuWithAspx, "VIEW_LINK");
 }

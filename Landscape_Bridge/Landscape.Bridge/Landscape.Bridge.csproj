@@ -436,6 +436,9 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="CallBridge\BridgeErrorHandler.cs" />
+    <Compile Include="CallBridge\CallBridge.cs" />
+    <Compile Include="CallBridge\Gateway.cs" />
     <Compile Include="Charts.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AcsAccessController.cs" />
@@ -474,6 +477,7 @@
     <Compile Include="Controllers\AreaDeviceController.cs" />
     <Compile Include="Controllers\AttribAssignController.cs" />
     <Compile Include="Controllers\AttribController.cs" />
+    <Compile Include="Controllers\AuditTrailController.cs" />
     <Compile Include="Controllers\AuthController.cs" />
     <Compile Include="Controllers\CamRecController.cs" />
     <Compile Include="Controllers\CityController.cs" />
@@ -654,10 +658,6 @@
     <ProjectReference Include="..\..\Condivisi\Landscape_DB\Landscape.DB\Landscape.DB.csproj">
       <Project>{cb921ad9-bdd5-43b7-a012-bebcb2826c3a}</Project>
       <Name>Landscape.DB</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\CallBridge\CallBridge.csproj">
-      <Project>{ac4a4c42-4386-45e7-b7f8-e8d3ab0f9be2}</Project>
-      <Name>CallBridge</Name>
     </ProjectReference>
     <ProjectReference Include="..\WriteLog\WriteLog.csproj">
       <Project>{716056a8-da35-43d9-942b-8aa1bccc8f9f}</Project>

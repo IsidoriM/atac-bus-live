@@ -1093,14 +1093,15 @@ function createMenu(deviceID, deviceTypeID) {
 
     var menuList = [];
 
-    if (_vars.RoleID == adminRoleID)
+    // TMP CONTROLLARE  8/9
+   // if (_vars.RoleID == adminRoleID)
         menuList.push({
             text: '§§TEXT/VERTEX',
             action: function () { editArea(); },
             visible: isAreaMode
         });
 
-    if (_vars.RoleID == adminRoleID)
+  //  if (_vars.RoleID == adminRoleID)
         menuList.push({
             text: '§§TEXT/REDRAW_AREA',
             action: function () { createArea(); },
@@ -1116,7 +1117,7 @@ function createMenu(deviceID, deviceTypeID) {
         //    }
         //});
 
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
+   // if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
         menuList.push({
             text: '§§TEXT/CONFIGURE',
             visible: isDeviceMode,
@@ -1125,7 +1126,7 @@ function createMenu(deviceID, deviceTypeID) {
             }
         });
 
-    if (_vars.RoleID == adminRoleID)
+   // if (_vars.RoleID == adminRoleID)
         menuList.push({
             text: '§§TEXT/CONNECT',
             visible: isDeviceMode,
@@ -1134,7 +1135,7 @@ function createMenu(deviceID, deviceTypeID) {
             }
         });
 
-    if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
+  //  if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
         menuList.push({
             text: '§§TEXT/MOVE',
             visible: isDeviceMode,
@@ -1147,7 +1148,7 @@ function createMenu(deviceID, deviceTypeID) {
             }
         });
 
-    if (_vars.RoleID == adminRoleID)
+  //  if (_vars.RoleID == adminRoleID)
         menuList.push({
             text: '§§TEXT/DELETE',
             visible: isLinkMode,

@@ -54,13 +54,24 @@ namespace Landscape.Server
 
         static string GetClaim(ApiController Controller, String Key)
         {
-            var identity = ((System.Security.Claims.ClaimsIdentity)Controller.User.Identity);
-            return identity.FindFirst(Key).Value;
+            try
+            { 
+                var identity = ((System.Security.Claims.ClaimsIdentity)Controller.User.Identity);
+                return identity.FindFirst(Key).Value;
+            }
+            catch(Exception e)
+            {   
+                return null;
+            }
         }
 
-        static void UpdateClaim(ApiController Controller, String Key, String Value)
+        public static void UpdateClaim(ApiController Controller, String Key, String Value)
         {
-            var identity = ((System.Security.Claims.ClaimsIdentity)Controller.User.Identity);
+            UpdateClaim((ClaimsIdentity)Controller.User.Identity, Key, Value);
+        }
+
+        public static void UpdateClaim(ClaimsIdentity identity, String Key, String Value)
+        {
             identity.TryRemoveClaim(identity.FindFirst(Key));
             identity.AddClaim(new Claim(Key, Value));
             var authenticationManager = HttpContext.Current.GetOwinContext().Authentication;
@@ -83,6 +94,31 @@ namespace Landscape.Server
         public static int GetCurrentRoleID(ApiController Controller)
         {
             return int.Parse(GetClaim(Controller, "OneRoleID"));
+        }
+
+        public static string GetCurrentClientIP(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneClientIP");
+        }
+
+        public static string GetCurrentSessionID(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneSessionID");
+        }
+
+        public static string GetCurrentUserName(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneUserName");
+        }
+
+        public static string GetCurrentUserGivenName(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneUserGivenName");
+        }
+
+        public static string GetCurrentUserSurname(ApiController Controller)
+        {
+            return GetClaim(Controller, "OneUserSurname");
         }
 
         public static void SetCurrentTenantID(ApiController Controller, int TenantID)

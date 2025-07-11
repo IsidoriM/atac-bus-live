@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StatCountGetAsync(int StatCountID, string StatCountEvent, int StatCountDeviceID, int StatCountAttributeID, int PageNumber, int PageSize)
         {
             string command = core.getUrl($"StatCount/StatCountGet/{StatCountID.ToString()}/{StatCountEvent}/{StatCountDeviceID.ToString()}/{StatCountAttributeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<StatCount>(Item);
             string command = core.getUrl("StatCount/StatCountUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "System")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<StatCount>(Item);
             string command = core.getUrl("StatCount/StatCountEvent");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -48,7 +48,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage StatCountDelAsync(int StatCountID)
         {
             string command = core.getUrl($"StatCount/StatCountDel/{StatCountID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
@@ -57,7 +57,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<StatCountParam>(Params);
             string command = core.getUrl("StatCount/StatCountRGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

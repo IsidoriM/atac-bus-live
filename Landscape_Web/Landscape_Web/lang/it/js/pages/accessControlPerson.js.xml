@@ -18,6 +18,10 @@
     <LangGroup>
       <Name>MSG</Name>
       <Labels>
+		  <LangLabel>
+			  <Name>NO_AUTH</Name>
+			  <Text>Non hai l'autorizzazione per procedere</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>EMPTY</Name>
           <Text>Nessun elemento</Text>

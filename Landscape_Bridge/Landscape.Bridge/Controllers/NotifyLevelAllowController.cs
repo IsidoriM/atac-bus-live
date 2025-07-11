@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelAllowAttribGetAsync(int DeviceID)
 		{
             string command = core.getUrl($"NotifyLevelAllow/NotifyLevelAllowAttribGet/{DeviceID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

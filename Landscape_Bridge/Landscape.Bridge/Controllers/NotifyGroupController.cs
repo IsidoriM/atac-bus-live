@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyGroupGetAsync(int PageNumber, int PageSize)
         {
             string command = core.getUrl($"NotifyGroup/NotifyGroupGet/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
             string command = core.getUrl($"NotifyGroup/NotifyLevelGroupGet/{NotifyLevelID}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         // DA IMPLEMANTARE AGGIUNGENDO NELLA PAGINA LA SCELTA DEL TENANT
@@ -48,7 +48,7 @@ namespace Landscape.Server.Controllers
         //    };
         //    StringContent parameter = core.Content<notifyGroup_ALL>(acs);
         //    string command = core.getUrl("NotifyGroup/NotifyGroupUpd");
-        //    return bridge.CallPost(command, parameter);
+        //    return this.CallPost(command, parameter);
         //}
 
         //[Authorize(Roles = "Admin, Operator")]
@@ -59,7 +59,7 @@ namespace Landscape.Server.Controllers
         //    int RoleID = Global.GetCurrentRoleID(this);
         //    int TenantID = Global.GetCurrentTenantID(this);
         //    string command = core.getUrl($"NotifyGroup/NotifyGroupDel/{NotifyGroupID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID.ToString()}");
-        //    return bridge.CallGet(command);
+        //    return this.CallGet(command);
 
         //}
 

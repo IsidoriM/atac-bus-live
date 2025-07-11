@@ -10,7 +10,7 @@ namespace WriteLog.Core
     {
         public static void Init(string connectionString)
         {
-            WriteLog4Db.Init(connectionString);
+            //WriteLog4Db.Init(connectionString);
         }
 
         public static void Insert(LogDati _request)
@@ -21,7 +21,7 @@ namespace WriteLog.Core
         public static void WriteLog(LogPar App, LogParCom logCom, int Tipo, Exception Err)
         {
             WriteLog4Files.Write(App, logCom, Tipo, Err);
-            WriteLog4Db.Write(App, logCom, Tipo, Err);
+            //WriteLog4Db.Write(App, logCom, Tipo, Err);
         }
 
         public static LogLandscape GetSingle(long id)

@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("UserCfgGet/{UserCfgPageName}")]
         public HttpResponseMessage UserCfgGet(string UserCfgPageName)
         {
-            return bridge.CallGet(core.getUrl($"UserCfg/UserCfgGet/{Global.GetCurrentUserID(this)}/{UserCfgPageName}"));
+            return this.CallGet(core.getUrl($"UserCfg/UserCfgGet/{Global.GetCurrentUserID(this)}/{UserCfgPageName}"));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage UserCfgUpd(UserCfgUpdParam Item)
         {
             Item.UserID = Global.GetCurrentUserID(this);
-            return bridge.CallPost(core.getUrl("UserCfg/UserCfgUpd"), core.Content<UserCfgUpdParam>(Item));
+            return this.CallPost(core.getUrl("UserCfg/UserCfgUpd"), core.Content<UserCfgUpdParam>(Item));
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage UserCfgAllUpd(UserCfgAllUpdParam Item)
         {
             Item.UserID = Global.GetCurrentUserID(this);
-            return bridge.CallPost(core.getUrl("UserCfg/UserCfgAllUpd"), core.Content<UserCfgAllUpdParam>(Item));
+            return this.CallPost(core.getUrl("UserCfg/UserCfgAllUpd"), core.Content<UserCfgAllUpdParam>(Item));
         }
     }
 }

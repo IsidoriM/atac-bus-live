@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage AuthGetAsync(int AuthID)
 		{
             string command = core.getUrl($"Auth/AuthGet/{AuthID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<Auth>(Item);
             string command = core.getUrl("Auth/AuthUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage AuthDelAsync(int AuthID)
 		{
             string command = core.getUrl($"Auth/AuthDel/{AuthID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

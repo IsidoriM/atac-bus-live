@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<statValueParam>(acs);
             string command = core.getUrl("StatValue/StatValueGet");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
     }
 }

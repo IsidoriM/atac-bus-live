@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage ProcedureStepFileGetAsync(int FileID, int ProcedureID, int ProcedureStepID)
         {
             string command = core.getUrl($"File/ProcedureStepFileGet/{FileID.ToString()}/{ProcedureID.ToString()}/{ProcedureStepID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TicketFileGetAsync(int FileID, int TicketID)
         {
             string command = core.getUrl($"File/TicketFileGet/{FileID.ToString()}/{TicketID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage FileDataGetAsync(int FileID)
         {
             string command = core.getUrl($"File/FileDataGet/{FileID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<File>(Item);
             string command = core.getUrl("File/FileUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage FileDelAsync(int FileID)
         {
             string command = core.getUrl($"File/FileDel/{FileID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
 
         }
     }

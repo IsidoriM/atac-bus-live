@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage IconGetAsync(int IconID, int GetImage, int PageNumber, int PageSize, String IconName)
 		{
             string command = core.getUrl($"Icon/IconGet/{IconID.ToString()}/{GetImage.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{IconName}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles="Admin")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 		{
             StringContent parameter = core.Content<Icon>(Item);
             string command = core.getUrl("Icon/IconUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles="Admin")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage IconDelAsync(int IconID)
 		{
             string command = core.getUrl($"Icon/IconDel/{IconID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
 

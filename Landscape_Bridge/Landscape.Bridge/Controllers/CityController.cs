@@ -13,7 +13,7 @@ namespace Landscape.Server.Controllers
 		public HttpResponseMessage CityGetAsync()
 		{
             string command = core.getUrl($"City/CityGet");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
     }

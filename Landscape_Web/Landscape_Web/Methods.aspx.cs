@@ -180,12 +180,12 @@ namespace Landscape.Web
         {
             try
             {
-                String RoleName = Glb.AspNetRoleName(RoleID);
+               // String RoleName = Glb.AspNetRoleName(RoleID);
 
                 return Glb.Api(ClientID).
                         Register(UserName, GivenName, Surname, FiscalCode,
                                     Email, Email2, Phone, Phone2, Company, Notes,
-                                    RoleID, RoleName, TenantID, UserTenants, UserBadgeClasses, UserMaskPrivacy, UserPwdChangeRequired, Key, UserExpireDate,
+                                    RoleID, "", TenantID, UserTenants, UserBadgeClasses, UserMaskPrivacy, UserPwdChangeRequired, Key, UserExpireDate,
                                     UserNotifyEmail, UserNotifySms, UserNotifyEmailOn, UserNotifySmsOn, UserNotifyTelegram, UserNotifyTelegramOn, UserVirtualReception).
                         Result.ToString();
             }
@@ -212,12 +212,12 @@ namespace Landscape.Web
         }
 
         [WebMethod(EnableSession = false)]
-        public static String UserChangeRole(String ClientID, String Username, int RoleIDNow, int RoleIDNew)
+        public static String UserChangeRole(String ClientID, String Username, string RoleNameNow, string RoleNameNew)
         {
             try
             {
                 return  Glb.Api(ClientID).
-                        ChangeRole(Username, Glb.AspNetRoleName(RoleIDNow), Glb.AspNetRoleName(RoleIDNew)).
+                        ChangeRole(Username, RoleNameNow, RoleNameNew).
                         Result.ToString();
             }
             catch (Exception)

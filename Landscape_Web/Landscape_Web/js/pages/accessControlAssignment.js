@@ -196,6 +196,8 @@ function onSearchAssignmentLastName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserLastName_Input");
+        activeDragBootbox();
+
     });
 }
 
@@ -241,6 +243,7 @@ function onSearchAssignmentName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserName_Input");
+        activeDragBootbox();
     });
 }
 
@@ -286,6 +289,7 @@ function onSearchAssignmentFiscalCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserFiscalCode_Input");
+        activeDragBootbox();
     });
 }
 
@@ -331,6 +335,7 @@ function onSearchAssignmentSN(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsUserBadgeSN_Input");
+        activeDragBootbox();
     });
 }
 
@@ -375,7 +380,8 @@ function onSearchAssignmentBadgeCode(th, name_column) {
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("");
+        attachFocusAndEnter("searchTextAcsUserBadgeCode_Input");
+        activeDragBootbox();
     });
 }
 
@@ -440,10 +446,10 @@ function onSearchAssignmentTenant(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerT");
-
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
     });
 }
 
@@ -520,6 +526,7 @@ function onSearchAssignmentActive(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnActiveFalse").classList.remove("active");
         });
+        activeDragBootbox();
     });
 }
 
@@ -582,6 +589,7 @@ function onSearchAssignmentStartDate(th, name_column) {
         });
 
         attachFocusAndEnter("searchTxtAcsUserBadgeDateStart_Input");
+        activeDragBootbox();
     });
 }
 
@@ -644,7 +652,7 @@ function onSearchAssignmentEndDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserBadgeDateEnd_Input");
-
+        activeDragBootbox();
     });
 }
 

@@ -1028,7 +1028,7 @@ function initTimelineChart(logs) {
         data: {
             labels: [], // verranno impostate in updateTimelineChart()
             datasets: [{
-                label: 'Accessi applicativi giornalieri',
+                label: "Accessi giornalieri dell'utente loggato",
                 data: [], // verrà riempito in updateTimelineChart()
                 borderColor: 'blue',
                 backgroundColor: 'rgba(0, 0, 255, 0.1)',

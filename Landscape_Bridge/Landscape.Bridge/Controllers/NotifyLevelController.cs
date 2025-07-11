@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelGetAsync(int PageNumber, int PageSize)
         {
             string command = core.getUrl($"NotifyLevel/NotifyLevelGet/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelInfoGetAsync()
         {
             string command = core.getUrl($"NotifyLevel/NotifyLevelInfoGet/{Global.GetCurrentUserID(this)}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
 
             StringContent parameter = core.Content<notifyLevelUpdParam>(acs);
             string command = core.getUrl("NotifyLevel/NotifyLevelUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin, Operator")]
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage NotifyLevelDelAsync(int NotifyLevelID)
         {
             string command = core.getUrl($"NotifyLevel/NotifyLevelDel/{NotifyLevelID}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

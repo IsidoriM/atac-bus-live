@@ -70,6 +70,10 @@
 			  <Name>ENELSOURCE</Name>
 			  <Text>Source Id</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>SITE_ADDRESS</Name>
+			  <Text>Indirizzo</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
     <LangGroup>

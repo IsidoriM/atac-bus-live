@@ -233,6 +233,7 @@ function onSearchName(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchText_Input");
+        activeDragBootbox();
     });
 }
 

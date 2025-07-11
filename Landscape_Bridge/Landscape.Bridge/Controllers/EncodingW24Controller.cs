@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage HashAsync(String licensePlate)
         {
             string command = core.getUrl($"Wiegand24/Hash/{licensePlate}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }

@@ -6,17 +6,17 @@ var imgOk = false;
 
 var searchTextAcsBadgeID = 0;
 var searchTextAcsBadgeCode = null
-var searchTextAcsBadgeCode2 = null;
+var searchTextAcsBadgeCode2 = null;   
 var searchTextAcsBadgeSN = null;
-var searchTextAcsBadgeTypeName = null;
-var searchTextAcsBadgeClassification = null;
+var searchTextAcsBadgeTypeName = null;  // DEACTIVATED
+var searchTextAcsBadgeClassification = null; // DEACTIVATED
 var searchTextAcsTenant = null;
 var searchBooleanAcsBadgeAssigned, searchBooleanAcsUserBadgeActive, searchTextAcsUserBadgeRevalHours, searchTxtAcsUserBadgeDateStart, searchTxtAcsUserBadgeDateEnd = null;
 
 var plateBadgeTypeID = 5;
 var typeBadgeCode2 = "Badge";
 var typeBadgeCliq = "CLIQ";
-var allAcsBadgeClassification2 = [];
+// var allAcsBadgeClassification2 = []; // DEACTIVATED
 var tenants = [];
 
 
@@ -78,12 +78,12 @@ function setDefaultFocus() {
 
 function setNewItemMode() {
     pagingViewModel.select(-1, null);
-    pagingViewModel.selectedAcsBadgeTypeID(4);
+    // pagingViewModel.selectedAcsBadgeTypeID(4);  // DEACTIVATED
     pagingViewModel.selectedAcsTenantID(0);
 
 
     $("#txtAcsBadgeCode")[0].value = "";
-    $("#txtAcsBadgeCode2")[0].value = "";
+    //  $("#txtAcsBadgeCode2")[0].value = "";  // DEACTIVATED
     $("#txtAcsBadgeSN")[0].value = "";
     //$("#ddlAcsBadgeType")[0].selectedIndex = 2;
 
@@ -91,12 +91,12 @@ function setNewItemMode() {
     //$("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     //$("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
-    EnableBadgeOption("");
+   // EnableBadgeOption("");
     setDefaultFocus();
 
     // FISSA
-    pagingViewModel.selectedAcsBadgeClassificationID(1);
-    $("#ddlAcsBadgeClassification")[0].selectedIndex = 1;
+    // pagingViewModel.selectedAcsBadgeClassificationID(1); // DEACTIVATED
+    // $("#ddlAcsBadgeClassification")[0].selectedIndex = 1; // DEACTIVATED
 
 }
 
@@ -108,21 +108,22 @@ function onSelectionChanged() {
 
         //$("#btnDelete")[0].className = "formButton orizontal_button";
 
-        pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);
+      //   pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);  // DEACTIVATED
 
         if (pagingViewModel.selected().AcsBadgeTenantID == 0)
             pagingViewModel.selectedAcsTenantID(undefined);
         else
             pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().AcsBadgeTenantID);
 
-        var a = pagingViewModel.selected().AcsBadgeTypeName;
-        EnableBadgeOption(a);
+        // DEACTIVATED
+        //var a = pagingViewModel.selected().AcsBadgeTypeName;
+        //EnableBadgeOption(a);
 
     }
 }
 
 
-
+// DEACTIVATED
 function EnableBadgeOption(type) {
     let badge1 = "§§TBL/MIFARE";
     let badge2 = "§§TBL/LF";
@@ -134,15 +135,21 @@ function EnableBadgeOption(type) {
             $("#labelCode")[0].innerHTML += badge1;
             $("[name='trBadgeCode2']")[0].innerHTML += badge2;
         }
-        $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
-        $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
+        // DEACTIVATED
+       // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
+       // $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
         $("[name='trBadgeCode2']")[0].style.visibility = "visible";
         $("[name='trBadgeCode2']")[1].style.visibility = "visible";
-        if (!pagingViewModel.selected() || pagingViewModel.selected().AcsBadgeClassificationID == 0)
+
+        // DEACTIVATED
+        /*
+         if (!pagingViewModel.selected() || pagingViewModel.selected().AcsBadgeClassificationID == 0)
             pagingViewModel.selectedAcsBadgeClassificationID(undefined);
         else {
             pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
         }
+        */
+       
     }
     else {
         if ($("#labelCode")[0].innerHTML.includes(badge1)) {
@@ -150,31 +157,38 @@ function EnableBadgeOption(type) {
             $("[name='trBadgeCode2']")[0].innerHTML = $("[name='trBadgeCode2']")[0].innerHTML.replace(badge2, '');
         }
        // $("#trAcsBadgeClassification").hide();
-        $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
-        $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
+        // DEACTIVATED
+       // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
+        // $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
+
       //  $("#trBadgeCode2")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[1].style.visibility = "hidden";
         $("#txtAcsBadgeCode2")[0].value = "";
 
-        if (!pagingViewModel.selected() || pagingViewModel.selected().AcsBadgeClassificationID == 0)
+        // DEACTIVATED
+        /*
+         if (!pagingViewModel.selected() || pagingViewModel.selected().AcsBadgeClassificationID == 0)
             pagingViewModel.selectedAcsBadgeClassificationID(undefined);
         else {
             pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
         }
+        */
+       
     }
 }
 
 
 $(document).on('change', '#ddlAcsBadgeType', function () {
     var a = $(this).find(":selected").text();
-    EnableBadgeOption(a);
+   // EnableBadgeOption(a);
 });
 
 $(document).on('keyup', "#txtAcsBadgeSN", function (e) {
 
-    if (pagingViewModel.selectedAcsBadgeTypeID() != plateBadgeTypeID)
-        return;
+    // DEACTIVATED
+    //if (pagingViewModel.selectedAcsBadgeTypeID() != plateBadgeTypeID)
+    //    return;
 
     var licensePlate = $("#txtAcsBadgeSN")[0].value;
 
@@ -200,11 +214,11 @@ function updateItem() {
     _api("GetIntObj", "AcsBadge", "AcsBadgeUpd", {
         AcsBadgeID: selectedID(),
         AcsBadgeCode: $("#txtAcsBadgeCode")[0].value,
-        AcsBadgeCode2: $("#txtAcsBadgeCode2")[0].value,
+        AcsBadgeCode2: "", //$("#txtAcsBadgeCode2")[0].value,
         AcsBadgeSN: $("#txtAcsBadgeSN")[0].value,
         AcsBadgeTenantID: pagingViewModel.selectedAcsTenantID(),
         AcsBadgeTypeID: 4, //$("#ddlAcsBadgeType")[0].value,
-        AcsBadgeClassificationID: 1// $("#ddlAcsBadgeClassification")[0].value
+        AcsBadgeClassificationID: 1// $("#ddlAcsBadgeClassification")[0].value // DEACTIVATED
     }, itemUpd);
 }
 
@@ -216,9 +230,7 @@ function btnOnConfirm() {
     if (hasWhiteSpace($("#txtAcsBadgeSN")[0].value)) { 
         msgerror ='§§MSG/NIC'
     }
-    if (hasWhiteSpace($("#txtAcsBadgeCode2")[0].value)) {
-        msgerror = '§§MSG/CODE_LF'
-    }
+    
     if (msgerror != "") {
         bootbox.confirm({
             message: msgerror + '§§MSG/WHITE_SPACE',
@@ -313,11 +325,7 @@ function xlsExport() {
 function continue_btnOnConfirm(result) {
     var msg = "", item;
 
-    if ($("#ddlAcsBadgeType")[0].value == "") {
-        msg = "§§MSG/SELECT_ACSBADGE_TYPE";
-        item = $("#ddlAcsBadgeType")[0];
-    }
-    else if ($("#lblTenantName")[0].selectedIndex == 0) {
+    if ($("#lblTenantName")[0].selectedIndex == 0) {
         msg = "§§MSG/ENTER_TENANT";
         item = $("#lblTenantName")[0];
     }
@@ -329,10 +337,7 @@ function continue_btnOnConfirm(result) {
         msg = "§§MSG/ENTER_SN";
         item = $("#txtAcsBadgeSN")[0];
     }
-    else if ($("#ddlAcsBadgeClassification")[0].selectedIndex == 0) {
-        msg = "§§MSG/ENTER_CLASS";
-        item = $("#ddlAcsBadgeClassification")[0];
-    }
+    
     else if (result != 0) {
 
         if (result == -2) {
@@ -411,6 +416,8 @@ function onSearchAcsBadgeSN() {
     });
 }
 
+
+//OLD
 function onSearchAcsBadgeTypeName() {
     bootbox.prompt({
         title: msgItemFind,
@@ -424,6 +431,7 @@ function onSearchAcsBadgeTypeName() {
     });
 }
 
+// OLD
 function onSearchAcsBadgeClassification() {
     bootbox.prompt({
         title: msgItemFind,
@@ -515,7 +523,7 @@ function onSearchAcsBadgeID(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeID_Input");
-        //$("#searchTextAcsBadgeID_Input").focus();
+        activeDragBootbox();
     });
 }
 
@@ -563,6 +571,7 @@ function onSearchAcsBadgeCode(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeCode_Input");
+        activeDragBootbox();
     });
 }
 
@@ -610,6 +619,7 @@ function onSearchAcsBadgeSN(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchTextAcsBadgeSN_Input");
+        activeDragBootbox();
     });
 }
 
@@ -674,10 +684,10 @@ function onSearchAcsBadgeTenant(th, name_column) {
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("checkboxContainerT");
-
         $('#checkboxContainerT').click(function (e) {
             updateButtonSelectAll("checkboxContainerT");
         });
+        activeDragBootbox();
     });
 }
 
@@ -746,6 +756,8 @@ function onSearchAcsBadgeAssigned(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnAssignedFalse").classList.remove("active");
         });
+        activeDragBootbox();
+
     });
 }
 
@@ -822,6 +834,8 @@ function onSearchAcsUserBadgeActive(th, name_column) {
             this.classList.add("active");
             document.getElementById("btnActiveFalse").classList.remove("active");
         });
+        activeDragBootbox();
+
     });
 }
 
@@ -893,6 +907,8 @@ function onSearchTimeAdjustment(th, name_column) {
             document.getElementById("searchHours_Input").value = hours;
             document.getElementById("searchMinutes_Input").value = minutes;
         }
+        activeDragBootbox();
+
     });
 }
 
@@ -955,6 +971,7 @@ function onSearchAcsBadgeStartDate(th, name_column) {
         });
 
         attachFocusAndEnter("searchTxtAcsUserBadgeDateStart_Input");
+        activeDragBootbox();
     });
 }
 
@@ -1017,7 +1034,7 @@ function onSearchAcsBadgeEndDate(th, name_column) {
 
         // Imposta subito il focus sull'input
         attachFocusAndEnter("searchTxtAcsUserBadgeDateEnd_Input");
-
+        activeDragBootbox();
     });
 }
 
@@ -1098,24 +1115,14 @@ function formatBooleanImgSrc(value) {
     return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
 }
 function getNextPage() {
-    var badgeclass = searchTextAcsBadgeClassification ? allAcsBadgeClassification2.find(element => element.AcsBadgeClassificationName.includes(searchTextAcsBadgeClassification.toUpperCase())) : null;
-    var classid = 0;
-    if (badgeclass) {
-        classid = badgeclass.AcsBadgeClassificationID;
-    }
+    
     pagingPageNumber++;
-
     var obj = mappingAcsKeyForSearch()
-
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 }
 
 function getPrevPage() {
-    var badgeclass = searchTextAcsBadgeClassification ? allAcsBadgeClassification2.find(element => element.AcsBadgeClassificationName.includes(searchTextAcsBadgeClassification)) : null;
-    var classid = 0;
-    if (badgeclass) {
-        classid = badgeclass.AcsBadgeClassificationID;
-    }
+ 
     pagingPageNumber--;
     var obj = mappingAcsKeyForSearch()
 
@@ -1131,19 +1138,19 @@ function getAcsBadgeType(result) {
     AcsBadgeType = result;
 
 }
-
+// DEACTIVATED
 function dataGetAcsBadgeType() {
-    _api("GetList", "AcsBadgeType", "AcsBadgeTypeGet", "0//0/0", getAcsBadgeType);
+   // _api("GetList", "AcsBadgeType", "AcsBadgeTypeGet", "0//0/0", getAcsBadgeType);
 }
 
-//FG
+//DEACTIVATED
 function DataGetAcsBadgeClassification() {
-    _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getDataGetAcsBadgeClassification);
+   // _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getDataGetAcsBadgeClassification);
 }
 function getDataGetAcsBadgeClassification(result) {
-    result = result.filter(function (x) { return x.Managed && x.AcsBadgeClassificationID > 0 });
-    allAcsBadgeClassification = result;
-    allAcsBadgeClassification2 = result;
+   // result = result.filter(function (x) { return x.Managed && x.AcsBadgeClassificationID > 0 });
+   // allAcsBadgeClassification = result;
+   // allAcsBadgeClassification2 = result;
 }
 
 function setFirstItem() {
@@ -1158,8 +1165,8 @@ $(document).ready(function () {
     else 
         $('#divImport').hide();
     
-    dataGetAcsBadgeType();
-    DataGetAcsBadgeClassification();
+    // dataGetAcsBadgeType();
+    // DataGetAcsBadgeClassification(); // DEACTIVATED
 
     // Inizializzazione // tab
     stickyTable = new StickyTable('tblData', nameUniqueTable)
@@ -1181,13 +1188,12 @@ $(document).ready(function () {
 
         $(this).unbind("ajaxStop");
 
-        buildVmEval = "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " +
-            "self.selectedAcsBadgeTypeID = ko.observable();" +
-            "self.selectedAcsTenantID = ko.observable(); " +
+        buildVmEval = "self.selectedAcsBadgeTypeID = ko.observable();" +
+            "self.selectedAcsTenantID = ko.observable(); ";
+       // "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " + 
         // "self.BadgeCode2Enabled = ko.observable(false);" +
-        "self.selectedAcsBadgeClassificationID = ko.observable(); "+
-
-        "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + ");";
+      //   "self.selectedAcsBadgeClassificationID = ko.observable(); "+
+        // "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + ");"; allAcsBadgeClassification
 
         pagingPageSize = pageSize;
         getNextPage();
@@ -1224,11 +1230,7 @@ $(document).ready(function () {
     // temporaneo: nascondo i pulsanti se non si è amministratore.
     // dopo l'importazione automatica delle chiavi con la PML,
     // questo pulsanti verranno completamente rimossi
-    if (!_vars.RoleID == adminRoleID) {
-        $("#btnConfirm").css("display", "none");
-        //$("#btnDelete").css("display", "none");
-        //$("#btnNew").css("display", "none");
-    }
+   
 });
 function uploadDealcsv() { };
 var csvdata;
@@ -1694,37 +1696,7 @@ function newGet(e) {
 
 // MAPPATURA PER filtro query
 function mappingAcsKeyForSearch() {
-
-/*
-    // Mapping liste ID
-    var searchusercompany = searchTextAcsUserCompany ? allAcsCompany2.find(element => String(element.AcsCompanyID) == searchTextAcsUserCompany) : null;
-    var searchuserCompanyId = 0;
-    if (searchusercompany) {
-        searchuserCompanyId = searchusercompany.AcsCompanyID;
-    }
-    var searchuserRole = searchTextAcsUserRole ? allAcsRole2.find(element => String(element.AcsRoleID) == searchTextAcsUserRole) : null;
-    var searchuserRoleId = 0;
-    if (searchuserRole) {
-        searchuserRoleId = searchuserRole.AcsRoleID;
-    }
-
-
-
-    // Select
-    var searchGender = searchAcsUserGender ? allAcsGender2.find(element => String(element.Id) == searchAcsUserGender) : null;
-    var searchGenderId = 0;
-    if (searchGender) {
-        searchGenderId = searchGender.Id;
-    }
-
-    // Select
-    var searchType = searchTextAcsUserType ? allAcsUserType2.find(element => String(element.Id) == searchTextAcsUserType) : null;
-    var searchTypeId = 0;
-    if (searchType) {
-        searchTypeId = searchType.Id;
-    }
-*/
-
+ 
     // Array - Checkbox
     var searchTenant = searchTextAcsTenant ? tenants
         .filter(element => searchTextAcsTenant.includes(element.TenantID))
@@ -1770,7 +1742,4 @@ function mappingAcsKeyForSearch() {
 function mapIdObj(obj) {
     return obj != 0 ? obj : null;
 }
-
-function canModifyTenantBadge() {   
-    return (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
-}
+ 

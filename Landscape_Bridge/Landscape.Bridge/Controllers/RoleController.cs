@@ -14,7 +14,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RoleGetAsync(int RoleID)
         {
             string command = core.getUrl($"Role/RoleGet/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RoleGetTagsAsync()
         {
             string command = core.getUrl($"Role/RoleGetTags");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
@@ -30,7 +30,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
             string command = core.getUrl($"Role/RoleGrantGet/{(pageNumber.HasValue ? pageNumber.Value.ToString() : "1")}/{(pageSize.HasValue ? pageSize.Value.ToString() : "20")}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [HttpGet, Route("AuthUserFunctionsGet/{AuthEntityTypeID}")]
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
         {
             int UserID = Global.GetCurrentUserID(this);
             string command = core.getUrl($"Role/AuthUserFunctionsGet/{UserID.ToString()}/{AuthEntityTypeID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
 
         [Authorize(Roles = "Admin")]
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         {
             StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
             string command = core.getUrl($"Role/RoleUpd");
-            return bridge.CallPost(command, parameter);
+            return this.CallPost(command, parameter);
         }
 
         [Authorize(Roles = "Admin")]
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage RoleDelAsync(int RoleID)
         {
             string command = core.getUrl($"Role/RoleDel/{RoleID.ToString()}");
-            return bridge.CallGet(command);
+            return this.CallGet(command);
         }
     }
 }
