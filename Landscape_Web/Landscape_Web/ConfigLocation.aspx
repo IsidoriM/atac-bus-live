@@ -182,30 +182,30 @@
            <tr>
                <td class="formLabel">§§TBL/NAME *</td>
                <td>
-                   <input id="txtLocationName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+                   <input id="txtLocationName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationName : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" /></td>
            </tr>
            <tr>
                <td class="formLabel">§§TBL/DESCR</td>
                <td>
-                   <input id="txtLocationDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" /></td>
+                   <input id="txtLocationDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().LocationDescr : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" /></td>
            </tr>
            <tr>
                <td class="formLabel">§§TBL/TENANT_ID *</td>
                <td>
                    <select id="ddlLocationTenantID" class="formInput" style="width: 100%; display: inline-grid;" 
-                       data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                       data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', value: selectedTenantID, optionsCaption: selCaption, css: { formInputDisabled: !checkPermitted_page('btnConfirm') }"></select>
                </td>
            </tr>
            <tr>
                <td class="formLabel">§§TBL/SITE *</td>
                <td>
                    <select id="ddlLocationSiteID" class="formInput" style="width: 100%; display: inline-grid;"
-                       data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select></td>
+                       data-bind="options: filteredSites, optionsText: 'SiteName', optionsValue: 'SiteID', value: selectedSiteID, optionsCaption: selCaption, css: { formInputDisabled: !checkPermitted_page('btnConfirm') }"></select></td>
            </tr>
            <tr data-bind="visible: filteredLocations().length>0">
                <td class="formLabel">§§TBL/PARENT</td>
                <td>
-                   <select id="ddlParentLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
+                   <select id="ddlParentLocationID" class="formInput" data-bind="options: filteredLocations, optionsText: 'LocationName', optionsValue: 'LocationID', value: selectedParentLocationID, optionsCaption: selCaptionOptional, css: { formInputDisabled: !checkPermitted_page('btnConfirm') }"></select>
                </td>
            </tr>
     <tr>
@@ -251,7 +251,7 @@
                    <select id="ddlLocationViewID" class="formInput" data-bind="options: View, optionsText: 'ViewName', optionsValue: 'ViewID', value: selectedViewID, optionsCaption: selCaptionOptional, css: { formInputDisabled: _vars.RoleID != adminRoleID }"></select>
                </td>--%>
            </tr>
-           <tr data-bind="visible: _vars.RoleID == adminRoleID">
+           <tr data-bind="visible: checkPermitted_page('btnConfirm')">
                <td colspan="2" style="text-align: center;"></td>
            </tr>
        </table>
@@ -264,7 +264,7 @@
                 &nbsp;
                 <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                 &nbsp;
-                <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                <input type="button" data-bind="visible: checkPermitted_page('btnNew')" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
             </td>
         </tr>
     </table>

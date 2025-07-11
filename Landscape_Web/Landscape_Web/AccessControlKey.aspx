@@ -202,10 +202,11 @@
                             
 <td class="formLabel cell_label">§§TBL/TENANT</td>
 <td class="formLabel" style="padding-right: 1vw;width: 25%;">
-    <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> -->
+    <!-- <div class="cell" style="float: left; font-weight: bold" id="lblTenantName" data-bind="text: selected() ? selected().TenantName : currentTenantName()"></div> 
+        (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)-->
     <select id="lblTenantName" class="formInput form_acsPerson"
         data-bind="options: tenants, optionsText: 'TenantName', optionsValue: 'TenantID',value: selectedAcsTenantID,optionsCaption: selCaption,
-        disable: (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)">
+        disable: !checkPermitted_page('btnConfirm') ">
     </select>
 </td> 
                             

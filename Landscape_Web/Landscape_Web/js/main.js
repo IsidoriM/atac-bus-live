@@ -891,14 +891,18 @@ function checkPermitted(page, action) {
     return foundIdentity(page, action)   
 }
 function checkPermitted_page(action) {
-    var page  = document.href
-    if (typeof page == 'string')
-        page = [page];
+    debugger;
+    const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
+    var currentPageUrl = window.location.href;
+    var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
+    if (aspxPage == null)
+        return;
+    var list_page = authBotton.filter(x => x.key == aspxPage[0])
 
-    return foundIdentity(page, action)
+    return list_page.some(x => x.value == action);
 }
 function foundIdentity(pages, action) {
-     
+    debugger;
     if ($.cookie('checkPermissions') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
             var ability = checkMenuAbility(pages);
@@ -919,6 +923,8 @@ function foundIdentity(pages, action) {
 
 function checkMenuAbility(pages) {
     let cont = 0;
+    debugger;
+
     if (Array.isArray(pages) && pages.length == 1) {
         switch (pages[0]) {
             case 'ConfigMainSystem.aspx':
@@ -934,6 +940,9 @@ function checkMenuAbility(pages) {
                 cont = checkPermittedNotifyMenu() == true ? 1 : -1;
                 break;
             case 'NoAuth.aspx':
+                cont = 1;
+                break;
+            case 'Login.aspx':
                 cont = 1;
                 break;
             default:

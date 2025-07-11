@@ -635,7 +635,7 @@ $(document).ready(function () {
 
             const roleUser = document.getElementById('roleActual') // userNameActual
             if (roleUser)
-                roleUser.innerHTML = role_item.role ;
+                roleUser.innerHTML = _vars?.RoleName ? _vars.RoleName: "- ERROR -";
 
             //RDD
             if ($('#divUserName').length != 0) {
@@ -899,7 +899,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
-    var allNumberInputs = $('input[type="number"]');
+    var allNumberInputs = $('input[type="button"]');
 
     allNumberInputs.each(function () {
         var inputId = $(this).attr('id')
