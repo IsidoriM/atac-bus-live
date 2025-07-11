@@ -2011,6 +2011,7 @@ $(document).ready(function () {
     dataGet();
 
     stickyTable = new StickyTable('tblData', nameUniqueTable)
+    searchTextBadgeID = getParam("id") ? getParam("id") : 0;
 
 
     $(document).ajaxStop(function () {
