@@ -181,6 +181,7 @@ namespace Landscape.Web
                                                 UserInfo.UserGivenName,
                                                 UserInfo.UserSurname,
                                                 UserInfo.RoleID,
+                                                UserInfo.RoleName,
                                                 SiteID,
                                                 new SiteInfo(),
                                                 ClientID,
