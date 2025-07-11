@@ -22,9 +22,17 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("UserLogGet")]
         public HttpResponseMessage UserLogGetAsync(UserLogGetParam Params)
         {
-            StringContent parameter = core.Content<UserLogGetParam>(Params);
-            string command = core.getUrl("UserLog/UserLogGet");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<UserLogGetParam>(Params);
+                string command = core.getUrl("UserLog/UserLogGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

@@ -21,8 +21,16 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("TicketStatusGet")]
         public HttpResponseMessage TicketStatusGetAsync()
         {
-            string command = core.getUrl($"TicketStatus/TicketStatusGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TicketStatus/TicketStatusGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

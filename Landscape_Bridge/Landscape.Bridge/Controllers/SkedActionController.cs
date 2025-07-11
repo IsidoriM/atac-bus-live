@@ -21,25 +21,49 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("SkedActionGet/{SkedActionID}/{SkedActionJobID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SkedActionGetAsync(int SkedActionID, int SkedActionJobID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"SkedAction/SkedActionGet/{SkedActionID.ToString()}/{SkedActionJobID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"SkedAction/SkedActionGet/{SkedActionID.ToString()}/{SkedActionJobID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("SkedActionUpd")]
         public HttpResponseMessage SkedActionUpdAsync(SkedAction Item)
         {
-            StringContent parameter = core.Content<SkedAction>(Item);
-            string command = core.getUrl("SkedAction/SkedActionUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<SkedAction>(Item);
+                string command = core.getUrl("SkedAction/SkedActionUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("SkedActionDel/{SkedActionID}")]
         public HttpResponseMessage SkedActionDelAsync(int SkedActionID)
         {
-            string command = core.getUrl($"SkedAction/SkedActionDel/{SkedActionID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"SkedAction/SkedActionDel/{SkedActionID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

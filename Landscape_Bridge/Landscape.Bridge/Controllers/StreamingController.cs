@@ -29,17 +29,33 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("SetCameraFrame")]
         public HttpResponseMessage SetCameraFrameAsync(CameraFrame Item)
         {
-            StringContent parameter = core.Content<CameraFrame>(Item);
-            string command = core.getUrl("Streaming/SetCameraFrame");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<CameraFrame>(Item);
+                string command = core.getUrl("Streaming/SetCameraFrame");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("GetCameraFrame/{DeviceID}/{Scale}/{Quality}")]
         public HttpResponseMessage GetCameraFrameAsync(int DeviceID, int Scale, int Quality)
         {
-            string command = core.getUrl($"Streaming/GetCameraFrame/{DeviceID.ToString()}/{Scale.ToString()}/{Quality.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Streaming/GetCameraFrame/{DeviceID.ToString()}/{Scale.ToString()}/{Quality.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }
