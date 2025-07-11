@@ -175,7 +175,7 @@ function itemUpd(result) {
 }
 
 function selectedID() {
-    var item = pagingViewModel.selected();
+    var item = pagingViewModel?.selected();
     if (item == null) return null;
     return typeof item.DeviceID == "function" ? item.DeviceID() : item.DeviceID;
 }
@@ -201,10 +201,13 @@ function setNewItemMode() {
     $("#ddlDeviceLocationID")[0].selectedIndex = 0;
     $("#btnNew")[0].className = "formButtonDisabled";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
-    if (_vars.RoleID == adminRoleID)
+
+    /*
+     if (_vars.RoleID == adminRoleID)
         $("#btnConfirm")[0].style.visibility = "visible";
     else
         $("#btnConfirm")[0].style.visibility = "hidden";
+    */
     $("#btnDelete")[0].className = "formButtonDisabled";
     setDefaultFocus();
     resetAttrib();
@@ -221,8 +224,6 @@ function onSelectionChanged() {
         $("#ddlDeviceParentID")[0].selectedIndex = 0;
         $("#ddlDevice2ParentID")[0].selectedIndex = 0;
 
-        if (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
-            $("#btnConfirm")[0].style.visibility = "visible";
 
         currentDeviceID = selDevice.DeviceID;
         pagingViewModel.selectedDeviceTypeID(selDevice.DeviceModelDeviceTypeID);
@@ -1288,16 +1289,16 @@ function onSearchBadgeSite(th, name_column) {
                 callback: function () {
 
                     let selectedName = document.getElementById("searchSiteInput").value || null;
-                    let selectedID = document.getElementById("searchSiteIDInput").value || null;
+                    let sel_ID = document.getElementById("searchSiteIDInput").value || null;
 
-                    if (selectedID == null && (selectedName != null && selectedName!= '')) {
-                        selectedID = sites.find(s => s.SiteName.toLowerCase() === selectedName.toLowerCase())?.SiteID;
+                    if (sel_ID == null && (selectedName != null && selectedName!= '')) {
+                        sel_ID = sites.find(s => s.SiteName.toLowerCase() === selectedName.toLowerCase())?.SiteID;
                     }
 
-                    if (selectedID != null) {
+                    if (sel_ID != null) {
                         stickyTable.managerValueFilter(selectedName, th, "autocompleteselect", reduceSelectSite(sites));
                         searchTextBadgeSite = selectedName;
-                        searchTextBadgeSiteID = selectedID;
+                        searchTextBadgeSiteID = sel_ID;
 
                         pagingPageNumber = 0;
                         getNextPage();
@@ -1521,16 +1522,16 @@ function onSearchBadgeLocation(th, name_column) {
                 className: "btn-primary",
                 callback: function () {
                     const selectedName = document.getElementById("searchLocationInput").value || null;
-                    let selectedID = document.getElementById("searchLocationIDInput").value || null;
+                    let sel_ID = document.getElementById("searchLocationIDInput").value || null;
 
-                    if (selectedID == null && (selectedName != null && selectedName != '')) {
-                        selectedID = locations.find(l => l.LocationName.toLowerCase() === selectedName.toLowerCase())?.LocationID;
+                    if (sel_ID == null && (selectedName != null && selectedName != '')) {
+                        sel_ID = locations.find(l => l.LocationName.toLowerCase() === selectedName.toLowerCase())?.LocationID;
                     }
 
-                    if (selectedID != null) {
+                    if (sel_ID != null) {
                         stickyTable.managerValueFilter(selectedName, th, "autocompleteselect", reduceSelectLocation(locations));
                         searchTextBadgeLocation = selectedName;
-                        searchTextBadgeLocationID = selectedID;
+                        searchTextBadgeLocationID = sel_ID;
                         pagingPageNumber = 0;
                         getNextPage();
                     }      
@@ -2255,7 +2256,7 @@ function mapIdObj(obj) {
 
 // funzione per la tabella front-end
 function foundSite(idLocation) {
-    return  locations.filter(l => l.LocationID == idLocation)[0].SiteName;
+    return  locations.filter(l => l.LocationID == idLocation)[0]?.SiteName;
    // return sites.filter(s => s.SiteID == location.LocationSiteID)[0].SiteName;
    // return "";
     //sites.filter(x=>x.)

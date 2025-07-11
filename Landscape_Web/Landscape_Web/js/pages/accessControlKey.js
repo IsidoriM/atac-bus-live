@@ -1230,11 +1230,7 @@ $(document).ready(function () {
     // temporaneo: nascondo i pulsanti se non si è amministratore.
     // dopo l'importazione automatica delle chiavi con la PML,
     // questo pulsanti verranno completamente rimossi
-    if (!_vars.RoleID == adminRoleID) {
-        $("#btnConfirm").css("display", "none");
-        //$("#btnDelete").css("display", "none");
-        //$("#btnNew").css("display", "none");
-    }
+   
 });
 function uploadDealcsv() { };
 var csvdata;
@@ -1746,7 +1742,4 @@ function mappingAcsKeyForSearch() {
 function mapIdObj(obj) {
     return obj != 0 ? obj : null;
 }
-
-function canModifyTenantBadge() {   
-    return (_vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID)
-}
+ 

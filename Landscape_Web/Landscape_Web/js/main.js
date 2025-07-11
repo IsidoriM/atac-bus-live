@@ -559,21 +559,8 @@ function _checkIdle() {
     }, 3000);
 };
 
-function menuAuth(menuLinkID) {
 
-    if (_vars.RoleID == adminRoleID)
-        return menuAdmin.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == operatorRoleID)
-        return menuoperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == acsOperatorRoleID)
-        return menuAcsOperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == readOnlyRoleID)
-        return menuReadOnly.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == systemRoleID)
-        return menuSystemRoleID.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == technicianRoleID)
-        return menuTechnician.indexOf(menuLinkID) > -1;
-}
+ 
 
 function onCommandClose(command) {
     var index = _commandsSent.indexOf(command.CommandID);

@@ -97,7 +97,7 @@ $(document).ready(function () {
         statusParam = getParam("status");
 
         if (!statusParam) {
-            if (_vars.RoleID == 1 || _vars.RoleID == 2)
+            if (true)
                 statusParam = "open";
             else
                 statusParam = "assigned";

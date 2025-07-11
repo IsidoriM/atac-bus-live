@@ -617,11 +617,11 @@ $(document).ready(function () {
 
             const globeName = document.getElementById('initialUser')
             if (globeName) {
-               // if (role_item)
-               //     globeName.style.backgroundColor = role_item.color;
-                // else
-                console.log(_vars.RoleID)
-                     globeName.style.backgroundColor = intColor(8)
+                if (role_item)
+                    globeName.style.backgroundColor = role_item.color;
+                else
+                    globeName.style.backgroundColor = intColor(_vars.RoleID)
+
                 globeName.innerHTML = initial_letter;
             }
 
@@ -641,9 +641,7 @@ $(document).ready(function () {
             if ($('#divUserName').length != 0) {
                 $('#divUserName')[0].innerHTML = _vars.Username;
                 $('#divUserMenu')[0].style.visibility = "visible";
-
-               // if (_vars.RoleID == adminRoleID)
-               //     $('#divUserName')[0].style.color = 'red';
+ 
             }
         }
     }));
@@ -900,19 +898,25 @@ document.addEventListener("DOMContentLoaded", function () {
     checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
     var allNumberInputs = $('input[type="button"]');
-
+    debugger;
     allNumberInputs.each(function () {
         var inputId = $(this).attr('id')
         var isPresent = list_page.some(function (item) {
             return item.value === inputId;
         });
+
         if (!isPresent) {
             this.style.setProperty('opacity', '0', 'important');
             this.style.setProperty('pointer-events', 'none', 'important');
         }
+        var tg = list_page.filter(x => x.value == "btnNew")[0];
+        if (tg == null && $(this).attr('id') == "btnConfirm") {
+            $("#btnConfirm")[0].style.visibility = "hidden";
+        }
+        
     })
 
-    /*
+    
     // Seleziona il nodo da osservare (ad esempio, il body)
     const targetNode = document.body;
     // Opzioni per l'osservatore (quali mutazioni osservare)
@@ -923,22 +927,39 @@ document.addEventListener("DOMContentLoaded", function () {
         for (const mutation of mutationList) {
             if (mutation.type === "childList") {
                 // Controlla se il pulsante è stato aggiunto
-                var tg = document.getElementById('btnConfirm');
-                //checkElement(tg)
+              
+                var tg = list_page.filter(x => x.value == "btnNew")[0];
+                if (tg == null && document.getElementById('btnConfirm')) {
+                    $("#btnConfirm")[0].style.visibility = "hidden";
+                    if (self?.selectedID() != null) {
+                        $("#btnConfirm")[0].style.visibility = "visible";
+
+                    }
+                }
             }
         }
     };
     const observer = new MutationObserver(callback);
     observer.observe(targetNode, config);
-    */
+     
 })
 
 function intColor(num) {
-    const r = (num & 0xFF0000) >> 16;
-    const g = (num & 0x00FF00) >> 8;
-    const b = (num & 0x0000FF);
 
-    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+    let hash = num * 2654435761 % 2 ** 32
+
+    const r = (hash & 0xFF0000) >> 16;
+    const g = (hash & 0x00FF00) >> 8;
+    const b = (hash & 0x0000FF);
+    const darken = (value) => Math.floor((value / 255) * 100);
+
+    const dr = darken(r)
+    const dg = darken(g)
+    const db = darken(b)
+
+
+
+    return `#${dr.toString(16).padStart(2, '0')}${dg.toString(16).padStart(2, '0')}${db.toString(16).padStart(2, '0')}`;
 }
 function stringColor(text) {
     let hash = 0;

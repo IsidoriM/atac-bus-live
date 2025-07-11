@@ -329,10 +329,12 @@ function showLevels() {
     if (!pageViewMode)
         return;
 
+    /*
     if (_vars.RoleID != adminRoleID) {
         bootbox.alert("Utente non autorizzato");
         return;
     }
+    */
 
     $("#frLevels")[0].src = "ConfigNoticeState.aspx?d=" + _pageDeviceID;
     $("#divLevels").draggable({});
