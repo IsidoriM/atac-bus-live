@@ -227,15 +227,12 @@ function getItem(result) {
 function getNextPage() {
     pagingPageNumber++;
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
-
-    // _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
 }
 
 function getPrevPage() {
 
     pagingPageNumber--;
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
-   // _api("GetObjObj", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
 }
 function getTags(result) {
     allTags = result;

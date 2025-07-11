@@ -144,11 +144,11 @@
                                         &nbsp;
                                     </td>
                                 </tr>
-                                <tr data-bind="visible: _vars.RoleID == adminRoleID">
+                                <tr >
                                     <td colspan="2" style="text-align:center;">
                                         <input type="button" class="formButton" id="btnConfirm" value="Crea" onclick="btnOnConfirm();"/>
                                         <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();"/>
-                                        <input data-bind="visible: _vars.RoleID == adminRoleID" type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="visibility:hidden" onclick="btnOnNew();"/>
+                                        <input type="button" class="formButton" id="btnNew" value="§§BTN/NEW" style="visibility:hidden" onclick="btnOnNew();"/>
                                     </td>
                                 </tr>
                             </table>

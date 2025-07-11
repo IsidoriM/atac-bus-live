@@ -904,7 +904,7 @@ document.addEventListener("DOMContentLoaded", function () {
     allNumberInputs.each(function () {
         var inputId = $(this).attr('id')
         var isPresent = list_page.some(function (item) {
-            return item.id === inputId;
+            return item.value === inputId;
         });
         if (!isPresent) {
             this.style.setProperty('opacity', '0', 'important');
