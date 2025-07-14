@@ -53,11 +53,4 @@
     <% #endif %>
     
 </asp:Content>
-
-<asp:Content ID="Content3" ContentPlaceHolderID="ContentInfo" runat="server">
-</asp:Content>
-
-<asp:Content ID="Content4" ContentPlaceHolderID="ContentAlarms" runat="server" Visible="false">
-    <style>
-    </style>
-</asp:Content>
+ 

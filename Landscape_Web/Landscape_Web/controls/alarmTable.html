@@ -258,11 +258,12 @@
             };
 
             self.menuTest = function (index) {
+                return null;
                 index = index();
                 var menuList = [];
 
-                if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
-                    return null;
+               // if (_vars.RoleID != adminRoleID && _vars.RoleID != operatorRoleID)
+               //     return null;
 
                 if (self.alarms()[index].AlarmStateID == 1)
                     menuList[0] = {

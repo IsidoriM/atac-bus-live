@@ -293,6 +293,10 @@
     background-color: #eee;
 }
 
+.user-icon{
+    transform:scale(1.2);
+}
+
  
     </style>
     <form id="form1" runat="server" style="height: 100%">

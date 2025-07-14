@@ -3097,7 +3097,7 @@ function getDataGetAcsRole(result) {
  
 $(document).ready(function () {
     // Scegliere strategia .... di blocco
-    checkPermittedWithRedirect("AccessControlPerson.aspx", "VIEW_LINK")
+   // checkPermittedWithRedirect("AccessControlPerson.aspx", "VIEW_LINK")
  
 
 

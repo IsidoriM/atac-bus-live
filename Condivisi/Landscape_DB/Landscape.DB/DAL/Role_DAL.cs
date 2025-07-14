@@ -147,7 +147,6 @@ namespace Landscape.DB.DAL
             }
         }
 
-        
         public SqlDataReader AuthUserFunctionsGet(int userId, int authEntityTypeId)
         {
             SqlCommand oComm = null;
@@ -171,8 +170,6 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
-        
-
 
         internal int RoleUpd(AuthGrantRoleUpdt item)
         {
@@ -249,6 +246,37 @@ namespace Landscape.DB.DAL
                 oComm.CommandType = System.Data.CommandType.StoredProcedure;
                 oComm.CommandText = "AdRoleTenantsGet";
                 oComm.Parameters.Add("@AdRoleId", SqlDbType.Int).Value = adRoleId;
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public SqlDataReader AuthFunctionsByRoleGet(int roleId)
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.Text;
+                oComm.CommandText = @"SELECT DISTINCT 
+                                        f.AuthFunctionName,
+                                        e.AuthEntityName
+                                      FROM AuthFunction f
+                                      INNER JOIN AuthEntity e ON f.AuthEntityId = e.AuthEntityID
+                                      INNER JOIN AuthGrantTag gt ON gt.AuthFunctionID = f.AuthFunctionID
+                                      INNER JOIN AuthGrantRole gr ON gr.AuthTagID = gt.AuthTagID
+                                      WHERE f.AuthFunctionTypeID = 1 AND gr.RoleID = @RoleID
+                                      ORDER BY f.AuthFunctionName";
+
+                oComm.Parameters.Add("@RoleID", SqlDbType.Int).Value = roleId;
+
                 oReader = oComm.ExecuteReader();
                 return oReader;
             }

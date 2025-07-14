@@ -49,7 +49,19 @@ namespace Landscape.Server.Controllers
         public RoleManager<IdentityRole> RoleManager { get; private set; }
         public ISecureDataFormat<AuthenticationTicket> AccessTokenFormat { get; private set; }
 
-        [Authorize]
+        private int GetUserRole()
+        {
+            if (Thread.CurrentPrincipal.IsInRole("Admin")) return 1;
+            if (Thread.CurrentPrincipal.IsInRole("Operator")) return 2;
+            if (Thread.CurrentPrincipal.IsInRole("ReadOnly")) return 3;
+            if (Thread.CurrentPrincipal.IsInRole("System")) return 4;
+            if (Thread.CurrentPrincipal.IsInRole("Technician")) return 5;
+            if (Thread.CurrentPrincipal.IsInRole("AcsOperator")) return 6;
+            if (Thread.CurrentPrincipal.IsInRole("NotifyOnly")) return 7;
+            return -1;
+        }
+
+        [CustomAuthorize]
         [Route("UserInfo")]
         public UserInfoViewModel GetUserInfo()
         {
@@ -75,6 +87,7 @@ namespace Landscape.Server.Controllers
                 HasRegistered = externalLogin == null,
                 LoginProvider = externalLogin != null ? externalLogin.LoginProvider : null,
                 RoleID = user.UserRoleID,
+                RoleName = user.UserRoleName,
                 //CommandsEnabled = ((UserRoleID == (int)Const.UserRoles.Admin || UserRoleID == (int)Const.UserRoles.Operator || UserRoleID == (int)Const.UserRoles.AcsOperator)) ||
                 //                    (UserRoleID == (int)Const.UserRoles.ReadOnly && Global.EnableReadOnlyRoleCommands),
                 MaskPrivacy = user.UserMaskPrivacy,
@@ -126,6 +139,8 @@ namespace Landscape.Server.Controllers
                 ApiRoleName = "AcsOperator";
             else if(RoleID == 7)
                 ApiRoleName = "NotifyOnly";
+            else // ruolo sconosciuto dalle api, lo forzo ad admin
+                ApiRoleName = "Admin";
 
             Global.UpdateClaim(oAuthIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
             Global.UpdateClaim(cookieIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);

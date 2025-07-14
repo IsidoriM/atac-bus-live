@@ -62,7 +62,7 @@
                 </tr>
               </thead>
               <tbody data-bind="foreach: $root.alarm.alarms">
-                <tr class="trAlarmTable" data-bind="event: { click: $root.alarm.onAlarmClick }, attr: { oncontextmenu: 'return false', id: 'trAlarm' + $index() }, contextMenu: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID ? $root.menu($index()) : undefined, style: { color: IsArea() ? 'black' : TextColor, backgroundColor: IsArea() ? 'red' : TextBgColor }">
+                <tr class="trAlarmTable" data-bind="attr: { oncontextmenu: 'return false', id: 'trAlarm' + $index() },style: { color: IsArea() ? 'black' : TextColor, backgroundColor: IsArea() ? 'red' : TextBgColor }">
                     <td class="tdAlarmTable" style="font-size:0.8vw; width:1vw; user-select: none"  data-bind="attr: { id: 'tdAlarmDate' + $index() }, style: { backgroundColor: colorLum((IsArea() ? '#FF0000' : TextBgColor()), -0.2) }, text: fullDate(StatusUpdate())"></td>
                     <td class="tdAlarmTableIcon" style="width:3vw;" data-bind="style: { backgroundImage: deviceImage(IconId()) }">
                         <img src="img/procedureAlarm.png" data-bind="visible: StatusProcedureID() /*&& StatusDeviceParentID() == DeviceID()*/" style="float:right; margin-right:0.2vw; margin-top:0vw; height:1vw; opacity:0.5" />

@@ -169,11 +169,11 @@ namespace Landscape.Web
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
                     var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
-                    string jsonSecurity =  JsonConvert.SerializeObject(security);
  
 
                     var ipAddress = Request.UserHostAddress;
                     Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result; 
+
 
                     SessionVariables Vars =
                         new SessionVariables(   UserInfo.UserID,
@@ -181,6 +181,7 @@ namespace Landscape.Web
                                                 UserInfo.UserGivenName,
                                                 UserInfo.UserSurname,
                                                 UserInfo.RoleID,
+                                                UserInfo.RoleName,
                                                 SiteID,
                                                 new SiteInfo(),
                                                 ClientID,

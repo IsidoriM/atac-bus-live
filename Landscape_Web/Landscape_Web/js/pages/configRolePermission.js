@@ -126,6 +126,7 @@ function onSelectionChanged() {
         $("#btnDelete")[0].className = "formButton";
 
         popolateTags();
+        
     }
 }
 
@@ -142,7 +143,7 @@ function updateItem() {
     _api("GetIntObj", "Role", "RoleUpd", {
         RoleID: selectedID(),
         RoleName: $("#txtRoleName")[0].value,
-        AuthTagIDs: getSelectedIndexes(),
+        AuthTagIDs: $("#checkboxRoleTags").val()
       
     }, itemUpd);
 }
@@ -226,15 +227,12 @@ function getItem(result) {
 function getNextPage() {
     pagingPageNumber++;
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
-
-    // _api("GetList", "Location", "LocationAdminGet", "0/0/0/0/" + pagingPageNumber + "/" + pagingPageSize + "/" + searchText, getItem);
 }
 
 function getPrevPage() {
 
     pagingPageNumber--;
     _api("GetList", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
-   // _api("GetObjObj", "Role", "RoleGrantGet", pagingPageNumber + '/' + pagingPageSize, getItem);
 }
 function getTags(result) {
     allTags = result;
@@ -287,7 +285,8 @@ function newGet(e) {
 
 
 var tagIndexMap = {}; 
-
+var groupClassMap = {};
+var currentClass = '';
 function popolateTags() {
 
     $("#td_checkboxRoleTags").html('');
@@ -333,11 +332,9 @@ function popolateTags() {
 
             optGroupHtml += `</optgroup>`;
             $("#checkboxRoleTags").append(optGroupHtml);
-            count++;
+            count++;           
         }
-       
-
-
+ 
         // Inizializza Chosen
         $("#checkboxRoleTags").chosen({
             width: "100%",
@@ -345,15 +342,22 @@ function popolateTags() {
             dropUp: false
         }).change(function () {
             searchTagsPermission = $(this).val();
+            groupClassMap = {};
+            currentClass = 'even-group-parent';
 
-            $(".search-choice").each(function () {
-                if ($(this).find(".even-group").length > 0) {
-                    $(this).addClass("even-group-parent");
-                } else if ($(this).find(".odd-group").length > 0) {
-                    $(this).addClass("odd-group-parent");
+            $("li.search-choice").each(function () {
+                var nomignolo = $(this).find("b").text().trim();
+                if (nomignolo) {
+                    if (!groupClassMap[nomignolo]) {
+                        // Da la classe a͏ttuale al gruppo
+                        groupClassMap[nomignolo] = currentClass;
+                        // cambia la classe per il successivo gr͏up͏po
+                        currentClass = (currentClass == 'even-group-parent') ? 'odd-group-parent' : 'even-group-parent';
+                    }
+
+                    this.classList.add(currentClass)
                 }
             });
-
         });
 
         // Gestione click su gruppi
@@ -379,11 +383,19 @@ function popolateTags() {
                 });
             }
         });
-        $(".search-choice").each(function () {
-            if ($(this).find(".even-group").length > 0) {
-                $(this).addClass("even-group-parent");
-            } else if ($(this).find(".odd-group").length > 0) {
-                $(this).addClass("odd-group-parent");
+        
+
+        $("li.search-choice").each(function () {
+            currentCl͏ass = 'even-group-parent';
+            const nomignolo = $(this).find("b").text().trim();
+            if (nomignolo) {
+                if (!groupClassMap[nomignolo]) {
+                    // Da la classe a͏ttuale al gruppo
+                    groupClassMap[nomignolo] = currentClass;
+                    // cambia la classe per il successivo gr͏up͏po
+                    currentClass = (currentClass == 'even-group-parent') ? 'odd-group-parent' : 'even-group-parent';
+                }
+                this.classList.add(currentClass)
             }
         });
     }
@@ -402,7 +414,7 @@ function setTagsFE(elem,tags) {
         return tag ? '<b>(' + tag.AuthTagGroup + ')</b> ' + tag.AuthTagAction  : null;
     }).filter(name => name !== null); 
 
-    console.log(names_tooltip)
+    //console.log(names_tooltip)
 
     const namesString = names.join(', ');
     const truncatedNames = names.length > 5 ? names.slice(0, 5).join(', ') + '...' : namesString;
@@ -420,9 +432,6 @@ function setTagsFE(elem,tags) {
 
 function activeTooltipByElement(element, tooltipText) {
    
-
-   
-
     $(element)
         .attr('data-original-title', tooltipText)
         .tooltip({
@@ -431,8 +440,6 @@ function activeTooltipByElement(element, tooltipText) {
             html: true,
             trigger: 'manual'
         });
-
- 
 
     $(element).on('mouseenter', function () {
 
@@ -484,14 +491,15 @@ function activeTooltipByElement(element, tooltipText) {
 
  
 
-function getSelectedIndexes() {
-    var selectedIndexes = [];
-    $('#checkboxRoleTags_chosen .chosen-choices .search-choice').each(function () {
-        var optionIndex = $(this).find('.search-choice-close').data('option-array-index');
-        var authTagID = Object.keys(tagIndexMap).find(key => tagIndexMap[key] == optionIndex);
-        selectedIndexes.push(authTagID);
-    });
-    return selectedIndexes;
+ 
+
+function getKeyIDByIndex(list,value) {
+    for (var key in list) {
+        if (tagIndexMap[key] === value) {
+            return key;
+        }
+    }
+    return null;
 }
 
 

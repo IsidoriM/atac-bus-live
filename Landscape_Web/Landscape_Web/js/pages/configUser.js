@@ -501,10 +501,7 @@ function getRole(result) {
 }
 
 function getTenant(result) {
-    if (_vars.RoleID == adminRoleID)
-        tenants = result; // visualizzo tutti i tenants
-    else
-        // visualizzo solo i tenants di mia competenza
+     
         tenants = result.filter(function (t) {
             return _vars.Tenants.some(function (authorizedObj) {
                 return authorizedObj.TenantID === t.TenantID;
@@ -521,7 +518,7 @@ function getBadgeClass(result) {
 function dataGet() {
     _api("getList", "Tenant", "TenantGet", "0/NULL/0/0", getTenant);
     // _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getBadgeClass); // DEACTIIVATED
-    _api("getList", "Role", "RoleGet", _vars.RoleID == adminRoleID ? "0" : acsOperatorRoleID, getRole);
+    _api("getList", "Role", "RoleGet", "0", getRole);
 }
 
 function getUserTenant(result) {

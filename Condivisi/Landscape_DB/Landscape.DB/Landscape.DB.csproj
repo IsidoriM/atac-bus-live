@@ -306,6 +306,7 @@
     <Compile Include="DML\AdRole.cs" />
     <Compile Include="DML\AdRoleTenant.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\AuthFunctionEntity_DML.cs" />
     <Compile Include="DML\AuditTrail_DML.cs" />
     <Compile Include="DML\AuthRoleTags_DML.cs" />
     <Compile Include="DML\AuthGrantRole_DML.cs" />

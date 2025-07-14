@@ -13,11 +13,11 @@ using corespace;
 
 namespace Landscape.Server.Controllers
 {
-    [RoutePrefix("ViewCam")]
+    [RoutePrefix("View")]
     public class ViewCamController : ApiController
     {
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
-        [HttpGet, Route("ViewCamGet/{ViewID}")]
+        [HttpGet, Route("ViewGet/{ViewID}")]
         public HttpResponseMessage ViewCamGet(int ViewID)
         {
             try
@@ -32,7 +32,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
-        [HttpPost, Route("ViewCamUpd")]
+        [HttpPost, Route("ViewUpd")]
         public HttpResponseMessage ViewCamUpd(ViewCam Item)
         {
             try
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
-        [HttpGet, Route("ViewCamDel/{ViewCamID}")]
+        [HttpGet, Route("ViewDel/{ViewCamID}")]
         public HttpResponseMessage ViewCamDel(int ViewCamID)
         {
             try

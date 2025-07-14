@@ -237,13 +237,13 @@
                         <tr>
                             <td class="formLabel textFormSite">§§TBL/NAME *</td>
                             <td>
-                                <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteName : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
                         </tr>
                         <tr>
                             <td class="formLabel textFormSite">§§TBL/DESCR</td>
                             <td>
-                                <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteDescr : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
                         </tr>
 
@@ -269,7 +269,7 @@
                         <tr>
                             <td class="formLabel textFormSite">§§TBL/ENELSAIT *</td>
                             <td>
-                                <input id="txtSiteEnelSaitID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSaitID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteEnelSaitID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSaitID : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
                         </tr>
 
@@ -277,7 +277,7 @@
                         <tr>
                             <td class="formLabel textFormSite">§§TBL/ENELSOURCE *</td>
                             <td>
-                                <input id="txtSiteEnelSourceID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSourceID : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteEnelSourceID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSourceID : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
                         </tr>
                         <tr>
@@ -324,16 +324,16 @@
                         <tr style="display: table-row;">
                             <td class="formLabel textFormSite">§§TBL/LATI</td>
                             <td>
-                                <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteLatitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLatitude : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
                         </tr>
                         <tr>
                             <td class="formLabel textFormSite">§§TBL/LONGI</td>
                             <td>
-                                <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                                <input id="txtSiteLongitude" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().SiteLongitude : '', css: { formInputDisabled:!checkPermitted_page('btnConfirm')}" />
                             </td>
                         </tr>
-                        <tr data-bind="visible: _vars.RoleID == adminRoleID">
+                        <tr>
                             <td colspan="2" style="text-align: center; padding-top: 15px; padding-bottom: 5px;">
                                 <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                                 &nbsp;
@@ -341,7 +341,7 @@
                                 &nbsp;
                        <input type="button" class="formButtonDisabled" id="btnSetPosition" value="§§BTN/POS" onclick="openMapSelectLatLong();" />
                                 &nbsp;
-                        <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="margin: 10px; width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                        <input type="button"   class="formButton" id="btnNew" value="§§BTN/NEW" style="margin: 10px; width: 10vw; visibility: hidden" onclick="btnOnNew();" />
 
                             </td>
 

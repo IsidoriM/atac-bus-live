@@ -201,7 +201,8 @@ var d3tree = {
             .style('fill', attrs_d3_diag.BTN_INFO_COLOR)
             .text(attrs_d3_diag.INFO_SYMBOL);
 
-        if (_vars.RoleID == adminRoleID) {
+            // CONTROLLARE TMP
+        if (true) {
             var nodeConfig = null;
             if (modeTouch) {
                 nodeConfig = nodeEnter.append("g")
@@ -1226,8 +1227,9 @@ function updateTechnologicalTree(fromEvent) {
         }
     }
     else {
+        var _TenantSelected = $.cookie("d3-TenantSelected");
 
-        var nodeText = _vars.RoleID == adminRoleID ? ADMIN_ROOT_TEXT : currentTenantName();
+        var nodeText = _vars.RoleID == adminRoleID ? ADMIN_ROOT_TEXT : _TenantSelected;
         var rootImg = attrs_d3_diag.ROOT_IMG;
 
          nodeText = ""; //disattivo il nome del tenant sulla root (basta il logo)

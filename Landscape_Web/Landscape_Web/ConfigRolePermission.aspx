@@ -163,7 +163,7 @@
                     <div style="display: flex; flex: 1;gap: 15px;justify-content:space-around; margin-right: 20px;">
                         <label for="txtRoleName" style="align-content: center; white-space: nowrap;">
                             §§TBL/ROLE *</label>
-                        <input id="txtRoleName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().RoleName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
+                        <input id="txtRoleName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().RoleName : '', css: { formInputDisabled:  !checkPermitted_page('btnConfirm') }" />
                     </div>
                     <div style="display: flex; flex: 1;gap: 15px;justify-content:space-around;">
                         <label for="checkboxRoleTags" style="align-content: center; white-space: nowrap;">§§TBL/TAG_PERMISSION</label>
@@ -184,7 +184,7 @@
                     &nbsp;
                      <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
                     &nbsp;
-                     <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                     <input type="button" data-bind="visible: checkPermitted_page('btnNew')" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
 
                 </div>
 

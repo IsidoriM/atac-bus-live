@@ -185,7 +185,7 @@
                             </div>
                         </td>
                     </tr>
-                    <tr style="text-align:center" data-bind="visible: _vars.RoleID != readOnlyRoleID">
+                    <tr style="text-align:center">
                         <td colspan="2" style="width:100%; vertical-align:bottom">
                             <input type="button" class="formButton" id="_tkBtnConfirm" value="§§INFO/BTN_CONTINUE" onclick="_tkBtnOnConfirm();" />
                             &nbsp;
@@ -663,7 +663,7 @@
         ticketViewModel.Ticket(ticketData);
         $("#_tkBtnConfirm")[0].value = "§§INFO/BTN_SAVE";
         $("#_tkBtnConfirm")[0].className = "formButtonDisabled";
-        if (_vars.RoleID == adminRoleID)
+         
             $("#_tkBtnDelete")[0].style.display = "inline";
         $("#_tkBtnNew")[0].style.display = "inline";
         $("#secLog")[0].style.visibility = "visible";

@@ -559,21 +559,8 @@ function _checkIdle() {
     }, 3000);
 };
 
-function menuAuth(menuLinkID) {
 
-    if (_vars.RoleID == adminRoleID)
-        return menuAdmin.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == operatorRoleID)
-        return menuoperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == acsOperatorRoleID)
-        return menuAcsOperator.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == readOnlyRoleID)
-        return menuReadOnly.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == systemRoleID)
-        return menuSystemRoleID.indexOf(menuLinkID) > -1;
-    else if (_vars.RoleID == technicianRoleID)
-        return menuTechnician.indexOf(menuLinkID) > -1;
-}
+ 
 
 function onCommandClose(command) {
     var index = _commandsSent.indexOf(command.CommandID);
@@ -890,16 +877,20 @@ function checkPermitted(page, action) {
 
     return foundIdentity(page, action)   
 }
-function checkPermitted(action) {
-    var page  = document.href
-    if (typeof page == 'string')
-        page = [page];
+function checkPermitted_page(action) {
+    debugger;
+    const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
+    var currentPageUrl = window.location.href;
+    var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
+    if (aspxPage == null)
+        return;
+    var list_page = authBotton.filter(x => x.key == aspxPage[0])
 
-    return foundIdentity(page, action)
+    return list_page.some(x => x.value == action);
 }
 function foundIdentity(pages, action) {
-     
-    if ($.cookie('checkPermission') == 'True') {
+    debugger;
+    if ($.cookie('checkPermissions') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
             var ability = checkMenuAbility(pages);
             if (ability === 1) {
@@ -919,6 +910,8 @@ function foundIdentity(pages, action) {
 
 function checkMenuAbility(pages) {
     let cont = 0;
+    debugger;
+
     if (Array.isArray(pages) && pages.length == 1) {
         switch (pages[0]) {
             case 'ConfigMainSystem.aspx':
@@ -932,6 +925,12 @@ function checkMenuAbility(pages) {
                 break;
             case 'ConfigNotifyMenu.aspx':
                 cont = checkPermittedNotifyMenu() == true ? 1 : -1;
+                break;
+            case 'NoAuth.aspx':
+                cont = 1;
+                break;
+            case 'Login.aspx':
+                cont = 1;
                 break;
             default:
                 break;

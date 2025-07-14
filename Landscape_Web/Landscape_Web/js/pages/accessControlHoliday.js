@@ -192,7 +192,7 @@ function createCalendar(result) {
                 if (calEvent.source.id == strSourceRecur)
                     checkRecu = 'checked';
 
-                if( (_vars.RoleID == adminRoleID) || (calEvent.tenantID == _vars.TenantID)) {
+                if(true) {
 
                     var dialog = bootbox.dialog({
                         title: '§§TBL/DIALOG_UPD_DEL <span style="float:right;margin-right: 30px;">' + start.locale(calendarLanguage).format('DD-MMMM-YYYY') + '</span>',
