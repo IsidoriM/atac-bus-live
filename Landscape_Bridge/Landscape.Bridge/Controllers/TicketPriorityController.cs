@@ -21,8 +21,16 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("TicketPriorityGet")]
         public HttpResponseMessage TicketPriorityGetAsync()
         {
-            string command = core.getUrl($"TicketPriority/TicketPriorityGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TicketPriority/TicketPriorityGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

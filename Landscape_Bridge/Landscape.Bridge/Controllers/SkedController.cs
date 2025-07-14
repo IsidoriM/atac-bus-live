@@ -21,26 +21,50 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("SkedUpd")]
         public HttpResponseMessage SkedUpdAsync(Sked Item)
         {
-            StringContent parameter = core.Content<Sked>(Item);
-            string command = core.getUrl("Sked/SkedUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Sked>(Item);
+                string command = core.getUrl("Sked/SkedUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("SkedCloneDay")]
         public HttpResponseMessage SkedCloneDayAsync(SkedCloneDay Item)
         {
-            StringContent parameter = core.Content<SkedCloneDay>(Item);
-            string command = core.getUrl("Sked/SkedCloneDay");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<SkedCloneDay>(Item);
+                string command = core.getUrl("Sked/SkedCloneDay");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("SkedDel/{SkedID}/{SkedDate}")]
         public HttpResponseMessage SkedDelAsync(int SkedID, String SkedDate)
         {
-            string command = core.getUrl($"Sked/SkedDel/{SkedID.ToString()}/{SkedDate}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Sked/SkedDel/{SkedID.ToString()}/{SkedDate}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

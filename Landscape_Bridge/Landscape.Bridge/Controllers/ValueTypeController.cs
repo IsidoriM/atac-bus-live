@@ -21,25 +21,49 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("ValueTypeGet/{ValueTypeID}/{PageNumber}/{PageSize}/{ValueTypeName}")]
         public HttpResponseMessage ValueTypeGetAsync(int ValueTypeID, int PageNumber, int PageSize, String ValueTypeName)
         {
-            string command = core.getUrl($"ValueType/ValueTypeGet/{ValueTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{ValueTypeName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"ValueType/ValueTypeGet/{ValueTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{ValueTypeName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("ValueTypeUpd")]
         public HttpResponseMessage ValueTypeUpdAsync(Landscape.DB.DML.ValueType Item)
         {
-            StringContent parameter = core.Content<Landscape.DB.DML.ValueType>(Item);
-            string command = core.getUrl("ValueType/ValueTypeUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Landscape.DB.DML.ValueType>(Item);
+                string command = core.getUrl("ValueType/ValueTypeUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("ValueTypeDel/{ValueTypeID}")]
         public HttpResponseMessage ValueTypeDelAsync(int ValueTypeID)
         {
-            string command = core.getUrl($"ValueType/ValueTypeDel/{ValueTypeID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"ValueType/ValueTypeDel/{ValueTypeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

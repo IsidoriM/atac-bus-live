@@ -21,41 +21,81 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("TreeNodeGet/{TreeNodeID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage TreeNodeGetAsync(int TreeNodeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
-            string command = core.getUrl($"TreeNode/TreeNodeGet/{TreeNodeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TreeNode/TreeNodeGet/{TreeNodeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("TreeNodeGetParent/{ChildrenDeviceModelID}/{SiteID}")]
         public HttpResponseMessage TreeNodeGetParentAsync(int ChildrenDeviceModelID, int SiteID)
         {
-            string command = core.getUrl($"TreeNode/TreeNodeGetParent/{ChildrenDeviceModelID.ToString()}/{SiteID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TreeNode/TreeNodeGetParent/{ChildrenDeviceModelID.ToString()}/{SiteID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("TreeNodeUpd")]
         public HttpResponseMessage TreeNodeUpdAsync(TreeNode Item)
         {
-            StringContent parameter = core.Content<TreeNode>(Item);
-            string command = core.getUrl("TreeNode/TreeNodeUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<TreeNode>(Item);
+                string command = core.getUrl("TreeNode/TreeNodeUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("TreeNodeDel/{TreeNodeID}")]
         public HttpResponseMessage TreeNodeDelAsync(int TreeNodeID)
         {
-            string command = core.getUrl($"TreeNode/TreeNodeDel/{TreeNodeID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TreeNode/TreeNodeDel/{TreeNodeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("TreeNodeChkAdd/{TreeNodeDeviceTypeID}/{TreeNodeParentDeviceTypeID}")]
         public HttpResponseMessage TreeNodeChkAddAsync(int TreeNodeDeviceTypeID, int TreeNodeParentDeviceTypeID)
         {
-            string command = core.getUrl($"TreeNode/TreeNodeChkAdd/{TreeNodeDeviceTypeID.ToString()}/{TreeNodeParentDeviceTypeID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"TreeNode/TreeNodeChkAdd/{TreeNodeDeviceTypeID.ToString()}/{TreeNodeParentDeviceTypeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

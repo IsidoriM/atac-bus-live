@@ -10,6 +10,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.UI.WebControls.WebParts;
 
 namespace Landscape.Server.Controllers
 {
@@ -20,8 +21,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsCommandGet/{Param}")]
         public HttpResponseMessage AcsCommandGetAsync(int Param)
         {
-            string command = core.getUrl($"AcsCommand/AcsCommandGet/{Param.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsCommand/AcsCommandGet/{Param.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
 
         }
 
@@ -29,8 +40,17 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsCommandDel/{AcsCommandID}")]
         public HttpResponseMessage AcsCommandDelAsync(int AcsCommandID)
         {
-            string command = core.getUrl($"AcsCommand/AcsCommandDel/{AcsCommandID.ToString()}");
-            return this.CallGet(command);
+           
+            try
+            {
+                string command = core.getUrl($"AcsCommand/AcsCommandDel/{AcsCommandID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
 
         }
 

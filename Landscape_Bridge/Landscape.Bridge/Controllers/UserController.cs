@@ -34,24 +34,50 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("UserUpd")]
         public HttpResponseMessage UserUpd(User Item)
         {
-            Item.CurrUserID = Global.GetCurrentUserID(this);
-            Item.CurrRoleID = Global.GetCurrentRoleID(this);
-            return this.CallPost(core.getUrl($"User/UserUpd"), core.Content<User>(Item));
+            try
+            {
+                Item.CurrUserID = Global.GetCurrentUserID(this);
+                Item.CurrRoleID = Global.GetCurrentRoleID(this);
+                return this.CallPost(core.getUrl($"User/UserUpd"), core.Content<User>(Item));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
         [CustomAuthorize]
         [HttpGet, Route("UserDel/{UserID}")]
         public HttpResponseMessage UserDel(int UserID)
         {
-            int CurrUserID = Global.GetCurrentUserID(this);
-            int CurrRoleID = Global.GetCurrentRoleID(this);
-            return this.CallGet(core.getUrl($"User/UserDel/{UserID}/{CurrUserID}/{CurrRoleID}"));
+            try
+            {
+                int CurrUserID = Global.GetCurrentUserID(this);
+                int CurrRoleID = Global.GetCurrentRoleID(this);
+                return this.CallGet(core.getUrl($"User/UserDel/{UserID}/{CurrUserID}/{CurrRoleID}"));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("UserTelegramGet/{TelegramID}")]
         public HttpResponseMessage UserTelegramGet(string TelegramID)
         {
-            return this.CallGet(core.getUrl($"User/UserTelegramGet/{TelegramID}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"User/UserTelegramGet/{TelegramID}"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

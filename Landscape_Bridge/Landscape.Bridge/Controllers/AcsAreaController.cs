@@ -33,17 +33,37 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("AcsAreaUpd")]
         public HttpResponseMessage AcsAreaUpd(AcsArea Item)
         {
-            StringContent parameter = core.Content<AcsArea>(Item);
-            string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
-            return this.CallPost(command, parameter);
+
+            try
+            {
+                StringContent parameter = core.Content<AcsArea>(Item);
+                string command = core.getUrl("AcsAccess/AcsAreaAccessGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsAreaDel/{AcsAreaID}")]
         public HttpResponseMessage AcsAreaDel(int AcsAreaID)
         {
-            string command = core.getUrl($"AcsAreaDel/{AcsAreaID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsAreaDel/{AcsAreaID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
 
         }
     }

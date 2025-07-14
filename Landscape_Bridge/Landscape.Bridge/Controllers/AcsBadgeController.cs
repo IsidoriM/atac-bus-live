@@ -31,62 +31,123 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsBadgeGet/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeGetAsync(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
-            int UserID = Global.GetCurrentUserID(this);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
 
-            if(Global.AllTenantsEnabled(this))
-                UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    UserID = -1;
 
-            string command = core.getUrl($"AcsBadge/AcsBadgeGet/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}");
-            return this.CallGet(command);
+                string command = core.getUrl($"AcsBadge/AcsBadgeGet/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}/{UserID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsBadgeExists/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeSN}")]
         public HttpResponseMessage AcsBadgeExistsAsync(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeSN)
         {
-            string command = core.getUrl($"AcsBadge/AcsBadgeExists/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeSN}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsBadge/AcsBadgeExists/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsBadgeSN}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpPost, Route("AcsBadgeUpd")]
         public HttpResponseMessage AcsBadgeUpdAsync(AcsBadge Item)
         {
-            acsBadge acs = new acsBadge(){
-                item = Item,
-                RoleID = Global.GetCurrentRoleID(this),
-                UserID = Global.GetCurrentUserID(this),
-            };
-            StringContent parameter = core.Content<acsBadge>(acs);
-            string command = core.getUrl("AcsBadge/AcsBadgeUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                acsBadge acs = new acsBadge()
+                {
+                    item = Item,
+                    RoleID = Global.GetCurrentRoleID(this),
+                    UserID = Global.GetCurrentUserID(this),
+                };
+                StringContent parameter = core.Content<acsBadge>(acs);
+                string command = core.getUrl("AcsBadge/AcsBadgeUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsBadgePendingUpdatesGet/{AcsBadgeID}")]
         public HttpResponseMessage AcsBadgePendingUpdatesGetAsync(int AcsBadgeID)
         {
-            string command = core.getUrl($"AcsBadge/AcsBadgePendingUpdatesGet/{AcsBadgeID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsBadge/AcsBadgePendingUpdatesGet/{AcsBadgeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsBadgePendingUpdatesUpd/{AcsBadgeID}/{PendingUpdates}")]
         public HttpResponseMessage AcsBadgePendingUpdatesUpdAsync(int AcsBadgeID, int PendingUpdates)
         {
-            string command = core.getUrl($"AcsBadge/AcsBadgePendingUpdatesUpd/{AcsBadgeID.ToString()}/{PendingUpdates.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsBadge/AcsBadgePendingUpdatesUpd/{AcsBadgeID.ToString()}/{PendingUpdates.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return
+                    e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}")]
         public HttpResponseMessage AcsBadgeDelAsync(int AcsBadgeID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
 
-            string command = core.getUrl($"AcsBadge/AcsBadgeDel/{AcsBadgeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+                string command = core.getUrl($"AcsBadge/AcsBadgeDel/{AcsBadgeID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         //[CustomAuthorize]
@@ -109,17 +170,28 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("AcsBadgeFilterGet")]
         public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilter param)
         {
-            AcsBadgeFilterRequest request = new AcsBadgeFilterRequest()
+
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                AcsBadgeFilterRequest request = new AcsBadgeFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<AcsBadgeFilterRequest>(request);
+                StringContent parameter = core.Content<AcsBadgeFilterRequest>(request);
 
-            string command = core.getUrl("AcsBadge/AcsBadgeFilterGet");
+                string command = core.getUrl("AcsBadge/AcsBadgeFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
 
         }
 

@@ -24,16 +24,24 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("StatValueGet")]
         public HttpResponseMessage StatValueGetAsync(StatValueParam Params)
         {
-            statValueParam acs = new statValueParam()
+            try
             {
-                item = Params,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
+                statValueParam acs = new statValueParam()
+                {
+                    item = Params,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
 
-            StringContent parameter = core.Content<statValueParam>(acs);
-            string command = core.getUrl("StatValue/StatValueGet");
-            return this.CallPost(command, parameter);
+                StringContent parameter = core.Content<statValueParam>(acs);
+                string command = core.getUrl("StatValue/StatValueGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

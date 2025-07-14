@@ -898,7 +898,7 @@ document.addEventListener("DOMContentLoaded", function () {
     checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
     var allNumberInputs = $('input[type="button"]');
-    debugger;
+
     allNumberInputs.each(function () {
         var inputId = $(this).attr('id')
         var isPresent = list_page.some(function (item) {

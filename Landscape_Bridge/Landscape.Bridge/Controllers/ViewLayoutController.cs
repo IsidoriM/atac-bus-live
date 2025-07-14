@@ -21,8 +21,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("ViewLayoutGet/{ViewLayoutID}/{ViewLayoutName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage ViewLayoutGetAsync(int ViewLayoutID, String ViewLayoutName, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"ViewLayout/ViewLayoutGet/{ViewLayoutID.ToString()}/{ViewLayoutName}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"ViewLayout/ViewLayoutGet/{ViewLayoutID.ToString()}/{ViewLayoutName}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
 }

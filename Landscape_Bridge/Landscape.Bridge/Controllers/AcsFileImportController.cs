@@ -32,25 +32,52 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)
         {
-            string command = core.getUrl($"AcsFileImport/GetResponse/{RequestID}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsFileImport/GetResponse/{RequestID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("ProcessFile/{RequestID}")]
         public HttpResponseMessage ProcessFile(string RequestID)
         {
-            string command = core.getUrl($"AcsFileImport/ProcessFile/{RequestID}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsFileImport/ProcessFile/{RequestID}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [CustomAuthorize]
         [HttpPost, Route("ImportFile")]
         public HttpResponseMessage ImportFile(AcsFile Item)
         {
-            Item.UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl("AcsFileImport/ImportFile");
-            return this.CallPost(command, core.Content<AcsFile>(Item));
+            try
+            {
+                Item.UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl("AcsFileImport/ImportFile");
+                return this.CallPost(command, core.Content<AcsFile>(Item));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
 
         }
     }

@@ -21,25 +21,49 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("TagGet/{TagID}/{PageNumber}/{PageSize}/{TagName}")]
         public HttpResponseMessage TagGetAsync(int TagID, int PageNumber, int PageSize, String TagName)
         {
-            string command = core.getUrl($"Tag/TagGet/{TagID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TagName.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Tag/TagGet/{TagID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TagName.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("TagUpd")]
         public HttpResponseMessage TagUpdAsync(Tag Item)
         {
-            StringContent parameter = core.Content<Tag>(Item);
-            string command = core.getUrl("Tag/TagUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Tag>(Item);
+                string command = core.getUrl("Tag/TagUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("TagDel/{TagID}")]
         public HttpResponseMessage TagDelAsync(int TagID)
         {
-            string command = core.getUrl($"Tag/TagDel/{TagID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Tag/TagDel/{TagID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

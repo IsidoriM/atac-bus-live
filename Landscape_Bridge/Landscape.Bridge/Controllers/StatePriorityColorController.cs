@@ -22,26 +22,53 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("StatePriorityColorGet/{StatePriorityColorID}/{PageNumber}/{PageSize}/{StatePriorityName}")]
         public HttpResponseMessage StatePriorityColorGetAsync(int StatePriorityColorID, int PageNumber, int PageSize, String StatePriorityName)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"StatePriorityColor/StatePriorityColorGet/{StatePriorityColorID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{StatePriorityName}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"StatePriorityColor/StatePriorityColorGet/{StatePriorityColorID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{StatePriorityName}/{UserID.ToString()}");
+                return this.CallGet(command);
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("StatePriorityColorUpd")]
         public HttpResponseMessage StatePriorityColorUpdAsync(StatePriorityColor Item)
         {
-            StringContent parameter = core.Content<StatePriorityColor>(Item);
-            string command = core.getUrl("StatePriorityColor/StatePriorityColorUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<StatePriorityColor>(Item);
+                string command = core.getUrl("StatePriorityColor/StatePriorityColorUpd");
+                return this.CallPost(command, parameter);
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("StatePriorityColorDel/{StatePriorityColorID}")]
         public HttpResponseMessage StatePriorityColorDelAsync(int StatePriorityColorID)
         {
-            string command = core.getUrl($"StatePriorityColorStatePriorityColorDel/{StatePriorityColorID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"StatePriorityColorStatePriorityColorDel/{StatePriorityColorID.ToString()}");
+                return this.CallGet(command);
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

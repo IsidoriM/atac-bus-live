@@ -24,23 +24,47 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("UserCfgGet/{UserCfgPageName}")]
         public HttpResponseMessage UserCfgGet(string UserCfgPageName)
         {
-            return this.CallGet(core.getUrl($"UserCfg/UserCfgGet/{Global.GetCurrentUserID(this)}/{UserCfgPageName}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"UserCfg/UserCfgGet/{Global.GetCurrentUserID(this)}/{UserCfgPageName}"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("UserCfgUpd")]
         public HttpResponseMessage UserCfgUpd(UserCfgUpdParam Item)
         {
-            Item.UserID = Global.GetCurrentUserID(this);
-            return this.CallPost(core.getUrl("UserCfg/UserCfgUpd"), core.Content<UserCfgUpdParam>(Item));
+            try
+            {
+                Item.UserID = Global.GetCurrentUserID(this);
+                return this.CallPost(core.getUrl("UserCfg/UserCfgUpd"), core.Content<UserCfgUpdParam>(Item));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("UserCfgAllUpd")]
         public HttpResponseMessage UserCfgAllUpd(UserCfgAllUpdParam Item)
         {
-            Item.UserID = Global.GetCurrentUserID(this);
-            return this.CallPost(core.getUrl("UserCfg/UserCfgAllUpd"), core.Content<UserCfgAllUpdParam>(Item));
+            try
+            {
+                Item.UserID = Global.GetCurrentUserID(this);
+                return this.CallPost(core.getUrl("UserCfg/UserCfgAllUpd"), core.Content<UserCfgAllUpdParam>(Item));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }
