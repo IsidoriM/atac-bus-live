@@ -45,6 +45,19 @@ namespace Landscape.DB.BLL
             }
         }
 
+        public int LogAcsFileImportAttachmentAdd(LogAcsFileImportAttachment item)
+        {
+           
+            try
+            {
+                return ItemDAL.LogAcsFileImportAttachmentAdd(item);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante l'inserimento del dettaglio importazione massiva", ex);
+            }
+        }
+
         public void LogAcsFileImportDetailAddBulk(List<LogAcsFileImportDetail> items)
         {
             try
@@ -162,6 +175,9 @@ namespace Landscape.DB.BLL
             return result;
 
         }
+
+        
+
 
     }
 }
