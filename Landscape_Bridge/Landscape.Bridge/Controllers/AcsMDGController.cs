@@ -20,7 +20,7 @@ namespace Landscape.Server.Controllers
     public class AcsMDGController : ApiController
     {
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsMDGUserBadgeUpd")]
         public HttpResponseMessage AcsMDGUserBadgeUpdAsync(ModelMDGUserBadge Param)
         {

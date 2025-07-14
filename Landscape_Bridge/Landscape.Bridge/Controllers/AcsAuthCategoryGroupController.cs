@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsAuthCategoryGroup")]
     public class AcsAuthCategoryGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsAuthCategoryGroupGet/{AcsAuthCategoryGroupID}/{AcsGateGroupID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsAuthCategoryGroupGet(int AcsAuthCategoryGroupID, int AcsGateGroupID, int AcsCategoryID, int PageNumber, int PageSize)
         {
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsAuthCategoryGroupUpd")]
         public HttpResponseMessage AcsAuthCategoryGroupUpd(AcsAuthCategoryGroup Item)
         {

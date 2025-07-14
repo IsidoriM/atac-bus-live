@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Tag")]
     public class TagController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TagGet/{TagID}/{PageNumber}/{PageSize}/{TagName}")]
         public HttpResponseMessage TagGetAsync(int TagID, int PageNumber, int PageSize, String TagName)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("TagUpd")]
         public HttpResponseMessage TagUpdAsync(Tag Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TagDel/{TagID}")]
         public HttpResponseMessage TagDelAsync(int TagID)
         {

@@ -12,6 +12,7 @@ using CallBridge;
 using corespace;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
@@ -26,7 +27,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDeviceModelGet/{DeviceModelID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceModelGetAsync(int DeviceModelID, int HidePML)
         {
@@ -47,7 +48,7 @@ namespace Landscape.Server.Controllers
             //return response;
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDeviceTypeGet/{DeviceTypeID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceTypeGetAsync(int DeviceTypeID, int HidePML)
         {
@@ -55,7 +56,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AttribAssignUpd")]
         public HttpResponseMessage AttribAssignUpdAsync(AttribAssign Item)
         {
@@ -64,7 +65,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDel/{AttribAssignID}")]
         public HttpResponseMessage AttribAssignDelAsync(int AttribAssignID)
         {

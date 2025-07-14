@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("CamRec")]
     public class CamRecController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("CamRecGet/{DeviceID}")]
         public HttpResponseMessage CamRecGetAsync(int DeviceID)
         {

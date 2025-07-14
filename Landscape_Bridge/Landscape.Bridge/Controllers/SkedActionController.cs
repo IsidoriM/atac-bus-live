@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedActionUpd")]
         public HttpResponseMessage SkedActionUpdAsync(SkedAction Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedActionDel/{SkedActionID}")]
         public HttpResponseMessage SkedActionDelAsync(int SkedActionID)
         {

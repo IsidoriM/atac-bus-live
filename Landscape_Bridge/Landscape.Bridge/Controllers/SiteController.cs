@@ -36,7 +36,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteUserGet")]
         public HttpResponseMessage SiteUserGetAsync()
         {
@@ -45,7 +45,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteSubtypeGet")]
         public HttpResponseMessage SiteSubtypeGet()
         {
@@ -53,7 +53,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteTypeGet")]
         public HttpResponseMessage SiteTypeGet()
         {
@@ -61,7 +61,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RegionGet")]
         public HttpResponseMessage RegionGet()
         {
@@ -69,7 +69,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteInfoGet/{SiteID}")]
         public HttpResponseMessage SiteInfoGet(int SiteID)
         {
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteInfoByTenantGet/{SiteID}/{TenantID}")]
         public HttpResponseMessage SiteInfoByTenantGet(int SiteID, int TenantID)
         {
@@ -87,7 +87,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("SiteUpd")]
         public HttpResponseMessage SiteUpdAsync(Site Item)
         {
@@ -102,7 +102,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("SitePositionUpd")]
         public HttpResponseMessage SitePositionUpdAsync(Site Item)
         {
@@ -117,7 +117,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteDel/{SiteID}")]
         public HttpResponseMessage SiteDelAsync(int SiteID)
         {
@@ -135,7 +135,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SiteFilterGet")]
         public HttpResponseMessage SiteFilterGet(SiteFilter param)
         {

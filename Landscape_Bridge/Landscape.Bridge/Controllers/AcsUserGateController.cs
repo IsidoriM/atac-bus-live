@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsUserGate")]
     public class AcsUserGateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserGateGet/{AcsUserID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeSN}")]
         //[HttpGet, Route("AcsUserGateGet/{AcsUserID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeSN}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserGateGetAsync(int AcsUserID, int AcsBadgeID, string AcsBadgeCode, string AcsBadgeSN/*, int PageNumber, int PageSize*/)
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserGatePmlGet/{DeviceParentID}")]
         public HttpResponseMessage AcsUserGatePmlGetAsync(int DeviceParentID)
         {

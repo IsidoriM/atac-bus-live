@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("AttribUpd")]
 		public HttpResponseMessage AttribUpdAsync(Attrib Item)
 		{

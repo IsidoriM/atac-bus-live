@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedJobUpd")]
         public HttpResponseMessage SkedJobUpdAsync(SkedJob Item)
         {
@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedJobDel/{SkedJobID}")]
         public HttpResponseMessage SkedJobDelAsync(int SkedJobID)
         {

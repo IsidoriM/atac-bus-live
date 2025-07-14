@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("TicketPriority")]
     public class TicketPriorityController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketPriorityGet")]
         public HttpResponseMessage TicketPriorityGetAsync()
         {

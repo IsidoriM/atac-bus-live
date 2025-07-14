@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyAction")]
     public class NotifyActionController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyActionGet")]
         public HttpResponseMessage NotifyActionGetAsync()
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyActionLevelGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyActionLevelGetAsync(int NotifyLevelID)
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyActionLevelUpd")]
         public HttpResponseMessage NotifyActionLevelUpdAsync(NotifyActionLevelParam Params)
         {

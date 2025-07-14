@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Patrol")]
     public class PatrolController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage PatrolGetAsync(int PageNumber, int PageSize)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("PatrolUpd")]
         public HttpResponseMessage PatrolUpdAsync(Patrol Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolDel/{PatrolID}")]
         public HttpResponseMessage PatrolDelAsync(int PatrolID)
         {

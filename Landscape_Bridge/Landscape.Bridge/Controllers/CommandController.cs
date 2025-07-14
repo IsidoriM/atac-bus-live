@@ -21,14 +21,14 @@ namespace Landscape.WebSite.Controllers
 	[RoutePrefix("Command")]
 	public class CommandController : ApiController
 	{
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("GetLastUpdate/{PmlDeviceID}")]
         public HttpResponseMessage GetLastUpdate(int PmlDeviceID)
         {
             return this.CallGet(core.getUrl($"Command/GetLastUpdate/{PmlDeviceID}"));
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
 		[HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
 		public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
 		{
@@ -72,7 +72,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("CommandAddBySystem")]
         public HttpResponseMessage CommandAddBySystem(Command Item)
         {
@@ -108,7 +108,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpPost, Route("CommandClose")]
         public HttpResponseMessage CommandClose(Command Item)
         {

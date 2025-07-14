@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("PageItem")]
     public class PageItemController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PageItemGet/{PageID}/{PageItemParentID}")]
         public HttpResponseMessage PageItemGetAsync(int PageID, int PageItemParentID)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("PageItemUpd")]
         public HttpResponseMessage PageItemUpdAsync(PageItem Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PageItemDel/{PageItemID}")]
         public HttpResponseMessage PageItemDelAsync(int PageItemID)
         {

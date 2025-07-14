@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyUserGroupTime")]
     public class NotifyUserGroupTimeController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyUserGroupTimeGet/{NotifyUserID}/{NotifyGroupID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyUserGroupTimeGetAsync( int NotifyUserID, int NotifyGroupID, int PageNumber, int PageSize)
         {

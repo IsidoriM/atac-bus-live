@@ -19,7 +19,7 @@ namespace Landscape.Server.Controllers
     public class LogOperatorController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("LogOperatorGet")]
         public HttpResponseMessage LogOperatorGetAsync(LogOperatorGetParam Params)
         {

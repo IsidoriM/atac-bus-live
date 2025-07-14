@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Sked")]
     public class SkedController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedUpd")]
         public HttpResponseMessage SkedUpdAsync(Sked Item)
         {
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedCloneDay")]
         public HttpResponseMessage SkedCloneDayAsync(SkedCloneDay Item)
         {
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedDel/{SkedID}/{SkedDate}")]
         public HttpResponseMessage SkedDelAsync(int SkedID, String SkedDate)
         {

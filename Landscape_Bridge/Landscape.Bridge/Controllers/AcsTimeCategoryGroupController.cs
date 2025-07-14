@@ -16,7 +16,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsTimeCategoryGroup")]
     public class AcsTimeCategoryGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsTimeCategoryGroupGet/{AcsTimeCategoryGroupID}/{AcsAuhtCategoryGroupID}/{AcsTimeID}/{AcsGateGroupID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsTimeCategoryGroupGetAsync(int AcsTimeCategoryGroupID, int AcsAuhtCategoryGroupID, int AcsTimeID, int AcsGateGroupID, int AcsCategoryID, int PageNumber, int PageSize)
         {
@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsTimeCategoryGroupUpd")]
         public HttpResponseMessage AcsTimeCategoryGroupUpdAsync(AcsTimeCategoryGroup Item)
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsTimeCategoryGroupDel/{AcsTimeCategoryGroupID}")]
         public HttpResponseMessage AcsTimeCategoryGroupDelAsync(int AcsTimeCategoryGroupID)
         {

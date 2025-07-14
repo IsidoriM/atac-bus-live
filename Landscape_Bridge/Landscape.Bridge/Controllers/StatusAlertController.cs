@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("StatusAlert")]
     public class StatusAlertController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusAlertGet/{SiteID}")]
         public HttpResponseMessage StatusAlertGetAsync(int SiteID)
         {

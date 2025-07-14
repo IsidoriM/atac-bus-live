@@ -23,14 +23,14 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("User")]
     public class UserController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}")]
         public HttpResponseMessage UserGet(int UserID, int UserRoleID, int Tenant, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname)
         {
             return this.CallGet(core.getUrl($"User/UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{Global.GetCurrentUserID(this)}"));
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("UserUpd")]
         public HttpResponseMessage UserUpd(User Item)
         {
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             Item.CurrRoleID = Global.GetCurrentRoleID(this);
             return this.CallPost(core.getUrl($"User/UserUpd"), core.Content<User>(Item));
         }
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("UserDel/{UserID}")]
         public HttpResponseMessage UserDel(int UserID)
         {
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(core.getUrl($"User/UserDel/{UserID}/{CurrUserID}/{CurrRoleID}"));
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("UserTelegramGet/{TelegramID}")]
         public HttpResponseMessage UserTelegramGet(string TelegramID)
         {

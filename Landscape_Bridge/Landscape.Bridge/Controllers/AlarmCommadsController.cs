@@ -1,24 +1,25 @@
-﻿using Landscape.DB.BLL;
+﻿using CallBridge;
+using corespace;
+using Landscape.Bridge.Helpers;
+using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Net.Http;
 using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
-using CallBridge;
-using corespace;
-using System.Threading.Tasks;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AlarmCommands")]
     public class AlarmCommadsController : ApiController
     {
-        [Authorize(Roles = "System, Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlarmCommandsGet/{SiteID}/{DeviceID}/{AttribID}/{MultiAttribStateID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AlarmCommandsGetAsync(int SiteID, int DeviceID, int AttribID, int MultiAttribStateID, int PageNumber, int PageSize)
         {
@@ -27,7 +28,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AlarmCommandsUpd")]
         public HttpResponseMessage AlarmCommandsUpdAsync(AlarmsCommand Item)
         {
@@ -36,7 +37,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlarmCommandsDel/{AlarmCommandsID}")]
         public HttpResponseMessage AlarmCommandsDelAsync(int AlarmCommandsID)
         {

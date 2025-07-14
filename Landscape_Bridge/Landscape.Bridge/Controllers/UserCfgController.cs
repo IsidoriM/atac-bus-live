@@ -20,14 +20,14 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("UserCfg")]
     public class UserCfgController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("UserCfgGet/{UserCfgPageName}")]
         public HttpResponseMessage UserCfgGet(string UserCfgPageName)
         {
             return this.CallGet(core.getUrl($"UserCfg/UserCfgGet/{Global.GetCurrentUserID(this)}/{UserCfgPageName}"));
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("UserCfgUpd")]
         public HttpResponseMessage UserCfgUpd(UserCfgUpdParam Item)
         {
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(core.getUrl("UserCfg/UserCfgUpd"), core.Content<UserCfgUpdParam>(Item));
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("UserCfgAllUpd")]
         public HttpResponseMessage UserCfgAllUpd(UserCfgAllUpdParam Item)
         {

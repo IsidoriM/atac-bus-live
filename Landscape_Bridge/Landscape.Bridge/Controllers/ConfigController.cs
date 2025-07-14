@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("ConfigUpd")]
         public HttpResponseMessage ConfigUpdAsync(Config Item)
         {

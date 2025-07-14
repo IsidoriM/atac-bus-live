@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("UserLog")]
     public class UserLogController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("UserLogGet")]
         public HttpResponseMessage UserLogGetAsync(UserLogGetParam Params)
         {

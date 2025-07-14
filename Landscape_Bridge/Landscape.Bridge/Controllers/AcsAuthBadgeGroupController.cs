@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsAuthBadgeGroup")]
     public class AcsAuthBadgeGroupController : ApiController
     {
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsAuthBadgeGroupGet/{AcsAuthBadgeGroupID}/{AcsBadgeID}/{AcsGateGroupID}/{PageNumber}/{PageSize}")]
         //public HttpResponseMessage AcsAuthBadgeGroupGet(int AcsAuthBadgeGroupID, int AcsBadgeID, int AcsGateGroupID, int PageNumber, int PageSize)
         //{
@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallGet(command);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsAuthBadgeGroupUpd")]
         //public HttpResponseMessage AcsAuthBadgeGroupUpd(AcsAuthBadgeGroup Item)
         //{
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsAuthBadgeGroupDel/{AcsAuthBadgeGroupID}")]
         //public HttpResponseMessage AcsAuthBadgeGroupDel(int AcsAuthBadgeGroupID)
         //{

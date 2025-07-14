@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
         const int MaxFrameAgeMs = 3000;
         static ConcurrentDictionary<int, CameraFrame> DeviceFrames = new ConcurrentDictionary<int, CameraFrame>();
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("SetCameraFrame")]
         public HttpResponseMessage SetCameraFrameAsync(CameraFrame Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("GetCameraFrame/{DeviceID}/{Scale}/{Quality}")]
         public HttpResponseMessage GetCameraFrameAsync(int DeviceID, int Scale, int Quality)
         {

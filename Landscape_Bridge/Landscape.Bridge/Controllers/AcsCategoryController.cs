@@ -19,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsCategory")]
     public class AcsCategoryController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsCategoryGetAsync(int AcsCategoryID, string AcsCategoryName, string AcsCategoryDateStart, string AcsCategoryDateEnd, string AcsCategoryFreeAccess, int PageNumber, int PageSize)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsCategoryUpd")]
         public HttpResponseMessage AcsCategoryUpdAsync(AcsCategory Item)
         {
@@ -44,7 +44,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCategoryDel/{AcsCategoryID}")]
         public HttpResponseMessage AcsCategoryDelAsync(int AcsCategoryID)
         {
@@ -54,7 +54,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsCategoryFilterGet")]
         public HttpResponseMessage AcsCategoryFilterGet(AcsCategoryFilter param)
         {

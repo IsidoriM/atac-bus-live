@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("ProcedureStepLog")]
     public class ProcedureStepLogController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureStepLogNewGet/{TicketID}/{ProcedureLogID}")]
         public HttpResponseMessage ProcedureStepLogNewGetAsync(int TicketID, int ProcedureLogID)
         {

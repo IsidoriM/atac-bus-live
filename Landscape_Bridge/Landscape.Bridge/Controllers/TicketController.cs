@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Ticket")]
     public class TicketController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketGet/{TicketID}/{SiteID}/{TicketDeviceID}/{TicketAttribID}/{TicketMultiAttribStateID}/{TicketOwnerUserID}/" +
                         "{TicketAssignedUserID}/{TicketTicketMinStatusID}/{TicketTicketMaxStatusID}/{PageNumber}/{PageSize}/{TicketDescr}")]
         public HttpResponseMessage TicketGetAsync(int TicketID,
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketDel/{TicketID}")]
         public HttpResponseMessage TicketDelAsync(int TicketID)
         {

@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Rule")]
     public class RuleController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleGet/{RuleID}/{RuleSiteID}/{PageNumber}/{PageSize}/{RuleName}")]
         public HttpResponseMessage RuleGetAsync(int RuleID, int RuleSiteID, int PageNumber, int PageSize, String RuleName)
         {
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("RuleUpd")]
         public HttpResponseMessage RuleUpdAsync(Rule Item)
         {
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleIsOrUpd/{RuleID}/{RuleIsOR}")]
         public HttpResponseMessage RuleIsOrUpdAsync(int RuleID, int RuleIsOR)
         {
@@ -49,7 +49,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleDel/{RuleID}")]
         public HttpResponseMessage RuleDelAsync(int RuleID)
         {

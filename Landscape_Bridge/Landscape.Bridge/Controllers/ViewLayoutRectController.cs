@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("ViewLayoutRect")]
     public class ViewLayoutRectController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewLayoutRectGet/{ViewLayoutRectID}")]
         public HttpResponseMessage ViewLayoutRectGetAsync(int ViewLayoutRectID)
         {

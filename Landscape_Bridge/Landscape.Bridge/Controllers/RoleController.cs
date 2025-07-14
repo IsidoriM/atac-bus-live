@@ -9,7 +9,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Role")]
     public class RoleController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("RoleGet/{RoleID}")]
         public HttpResponseMessage RoleGetAsync(int RoleID)
         {
@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[CustomAuthorize]
         [HttpGet, Route("RoleGetTags")]
         public HttpResponseMessage RoleGetTagsAsync()
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[CustomAuthorize]
         [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("RoleUpd")]
         public HttpResponseMessage RoleUpd([FromBody] AuthGrantRoleUpdt item)
         {
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RoleDel/{RoleID}")]
         public HttpResponseMessage RoleDelAsync(int RoleID)
         {

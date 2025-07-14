@@ -98,7 +98,7 @@ namespace Landscape.Server.Controllers
             };
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SetCurrentTenant/{TenantID}")]
         public HttpResponseMessage SetCurrentTenant(int TenantID)
         {
@@ -440,7 +440,7 @@ namespace Landscape.Server.Controllers
             };
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [Route("ChangePassword")]
         public async Task<HttpResponseMessage> ChangePassword(ChangePasswordBindingModel model)
         {
@@ -507,7 +507,7 @@ namespace Landscape.Server.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, 1);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [Route("ChangeRole")]
         public async Task<HttpResponseMessage> ChangeRole(ChangeRoleBindingModel model)
         {
@@ -558,7 +558,7 @@ namespace Landscape.Server.Controllers
         }
 
         //NON USATA
-        //[Authorize(Roles = "Admin")]
+        //[CustomAuthorize]
         //[Route("DeleteRole")]
         //public async Task<IHttpActionResult> DeleteRole(ChangeRoleBindingModel model)
         //{
@@ -591,7 +591,7 @@ namespace Landscape.Server.Controllers
         //}
 
         //NON USATA
-        //[Authorize(Roles = "Admin")]
+        //[CustomAuthorize]
         //[Route("AddRole")]
         //public async Task<IHttpActionResult> AddRole(ChangeRoleBindingModel model)
         //{
@@ -625,7 +625,7 @@ namespace Landscape.Server.Controllers
         //}
 
         //NON USATA
-        //[Authorize(Roles = "Admin")]
+        //[CustomAuthorize]
         //[Route("SetPassword")]
         //public async Task<IHttpActionResult> SetPassword(SetPasswordBindingModel model)
         //{
@@ -646,7 +646,7 @@ namespace Landscape.Server.Controllers
         //}
 
         //NON USATA
-        //[Authorize(Roles = "Admin")]
+        //[CustomAuthorize]
         //[Route("RemoveLogin")]
         //public async Task<IHttpActionResult> RemoveLogin(RemoveLoginBindingModel model)
         //{
@@ -718,7 +718,7 @@ namespace Landscape.Server.Controllers
             return logins;
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [Route("Register")]
         public async Task<HttpResponseMessage> Register(RegisterBindingModel model)
         {

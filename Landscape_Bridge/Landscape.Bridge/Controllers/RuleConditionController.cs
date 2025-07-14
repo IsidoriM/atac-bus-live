@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("RuleCondition")]
     public class RuleConditionController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleConditionGet/{RuleConditionID}/{RuleConditionRuleID}")]
         public HttpResponseMessage RuleConditionGetAsync(int RuleConditionID, int RuleConditionRuleID)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("RuleConditionUpd")]
         public HttpResponseMessage RuleConditionUpdAsync(RuleCondition Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleConditionDel/{RuleConditionID}")]
         public HttpResponseMessage RuleConditionDelAsync(int RuleConditionID)
         {

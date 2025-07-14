@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("DeviceType")]
     public class DeviceTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceTypeGet/{DeviceTypeID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage DeviceTypeGetAsync(int DeviceTypeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("StatValueDeviceTypeGet")]
         public HttpResponseMessage StatValueDeviceTypeGetAsync()
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("DeviceTypeUpd")]
         public HttpResponseMessage DeviceTypeUpdAsync(DeviceType Item)
         {
@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceTypeDel/{DeviceTypeID}")]
         public HttpResponseMessage DeviceTypeDelAsync(int DeviceTypeID)
         {

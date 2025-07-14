@@ -16,7 +16,7 @@ namespace Landscape.Bridge.Controllers
     public class SiteImportController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ImportFile")]
         public HttpResponseMessage ImportFile(AcsFile Item)
         {

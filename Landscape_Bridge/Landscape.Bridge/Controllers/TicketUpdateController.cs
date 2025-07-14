@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("TicketUpdate")]
     public class TicketUpdateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketUpdateGet/{TicketUpdateID}/{TicketUpdateStatusID}/{TicketUpdateTicketID}/" +
                         "{PageNumber}/{PageSize}/{TicketUpdateComment}")]
         public HttpResponseMessage TicketUpdateGetAsync(int TicketUpdateID,

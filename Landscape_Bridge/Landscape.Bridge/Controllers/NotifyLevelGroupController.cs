@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifylevelGroup")]
     public class NotifyLevelGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {

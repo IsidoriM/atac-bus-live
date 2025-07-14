@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("MultiAttribStateClass")]
     public class MultiAttribStateClassController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateClassGet/{MultiAttribStateClassID}/{MultiAttribStateClassName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage MultiAttribStateClassGetAsync(int MultiAttribStateClassID, String MultiAttribStateClassName, int PageNumber, int PageSize)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("MultiAttribStateClassUpd")]
         public HttpResponseMessage MultiAttribStateClassUpdAsync(MultiAttribStateClass Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateClassDel/{MultiAttribStateClassID}")]
         public HttpResponseMessage MultiAttribStateClassDelAsync(int MultiAttribStateClassID)
         {

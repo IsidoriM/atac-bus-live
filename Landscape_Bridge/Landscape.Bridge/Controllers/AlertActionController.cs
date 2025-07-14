@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AlertAction")]
     public class AlertActionController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AlertActionGet/{AlertActionID}/{AlertActionAlertID}")]
         public HttpResponseMessage AlertActionGetAsync(int AlertActionID, int AlertActionAlertID)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AlertActionUpd")]
         public HttpResponseMessage AlertActionUpdAsync(AlertAction Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlertActionDel/{AlertActionID}")]
         public HttpResponseMessage AlertActionDelAsync(int AlertActionID)
         {

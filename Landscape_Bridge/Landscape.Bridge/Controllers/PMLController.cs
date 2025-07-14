@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("PML")]
     public class PMLController : ApiController
     {
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("Alive/{DeviceID}")]
         public HttpResponseMessage AliveAsync(int DeviceID)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("PmlParent/{DeviceID}")]
         public HttpResponseMessage PmlParentAsync(int DeviceID)
         {

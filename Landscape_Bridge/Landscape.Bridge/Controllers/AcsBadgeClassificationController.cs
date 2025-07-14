@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsBadgeClassification")]
     public class AcsBadgeClassificationController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeClassificationGet/{AcsBadgeClassificationID}/{AcsBadgeClassificationName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeClassificationGet(int AcsBadgeClassificationID, string AcsBadgeClassificationName,  int PageNumber, int PageSize)
         {
@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeClassificationGet/{UserID}")]
         public HttpResponseMessage AcsUserBadgeClassificationGetAsync(int UserID)
         {

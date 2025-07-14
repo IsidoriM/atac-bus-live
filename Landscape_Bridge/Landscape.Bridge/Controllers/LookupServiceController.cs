@@ -11,7 +11,7 @@ namespace Landscape.Server.Controllers
     public class LookupServiceController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("LookupServiceGet")]
         public HttpResponseMessage LogAcsFileImportGet()
         {

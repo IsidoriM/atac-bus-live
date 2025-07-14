@@ -8,7 +8,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("City")]
 	public class CityController : ApiController
 	{
-		[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
 		[HttpGet, Route("CityGet")]
 		public HttpResponseMessage CityGetAsync()
 		{

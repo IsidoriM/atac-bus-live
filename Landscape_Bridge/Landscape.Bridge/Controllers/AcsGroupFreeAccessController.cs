@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsGroupFreeAccess")]
     public class AcsGroupFreeAccessController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGroupFreeAccessGet/{AcsGroupFreeAccessID}/{AcsGateGroupID}/{AcsTimeID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsGroupFreeAccessGetAsync(int AcsGroupFreeAccessID, int AcsGateGroupID, int AcsTimeID, int PageNumber, int PageSize)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsGroupFreeAccessUpd")]
         //public HttpResponseMessage AcsGroupFreeAccessUpdAsync(AcsGroupFreeAccess Item)
         //{
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsGroupFreeAccessDel/{AcsGroupFreeAccessID}")]
         //public HttpResponseMessage AcsGroupFreeAccessDelAsync(int AcsGroupFreeAccessID)
         //{

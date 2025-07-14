@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AreaDevice")]
     public class AreaDeviceController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AreaDeviceGet/{AreaDeviceID}/{PageNumber}/{PageSize}/{AreaName}/{DeviceName}")]
         public HttpResponseMessage AreaDeviceGetAsync(int AreaDeviceID, int PageNumber, int PageSize, String AreaName, String DeviceName)
         {
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AreaDeviceUpd")]
         public HttpResponseMessage AreaDeviceUpdAsync(AreaDevice Item)
         {
@@ -35,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AreaDeviceDel/{AreaDeviceID}")]
         public HttpResponseMessage AreaDeviceDelAsync(int AreaDeviceID)
         {

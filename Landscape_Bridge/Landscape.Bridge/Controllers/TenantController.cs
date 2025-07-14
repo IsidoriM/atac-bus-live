@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantImgGet/{TenantID}")]
         public HttpResponseMessage TenantImgGetAsync(int TenantID)
         {
@@ -42,7 +42,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantThumbGet/{TenantID}")]
         public HttpResponseMessage TenantThumbGetAsync(int TenantID)
         {
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("TenantUpd")]
         public HttpResponseMessage TenantUpdAsync(Tenant Item)
         {
@@ -65,7 +65,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantDel/{TenantID}")]
         public HttpResponseMessage TenantDelAsync(int TenantID)
         {

@@ -16,21 +16,21 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("View")]
     public class ViewController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewGet/{ViewID}/{PageNumber}/{PageSize}/{ViewName}/{Patrol}")]
         public HttpResponseMessage ViewGet(int ViewID, int PageNumber, int PageSize, String ViewName, int Patrol)
         {
            return this.CallGet(core.getUrl($"Streaming/ViewGet/{ViewID}/{PageNumber}/{PageSize}/{ViewName}/{Patrol}"));
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ViewUpd")]
         public HttpResponseMessage ViewUpd(View Item)
         {
             return this.CallPost(core.getUrl($"Streaming/ViewUpd"), core.Content<View>(Item));
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewDel/{ViewID}")]
         public HttpResponseMessage ViewDel(int ViewID)
         {

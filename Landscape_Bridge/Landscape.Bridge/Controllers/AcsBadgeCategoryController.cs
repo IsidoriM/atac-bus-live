@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsBadgeCategory")]
     public class AcsBadgeCategoryController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsBadgeCategoryUpd")]
         public HttpResponseMessage AcsBadgeCategoryUpd(AcsBadgeCategory Item)
         {
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}")]
         public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID)
         {

@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("StatCount")]
     public class StatCountController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("StatCountGet/{StatCountID}/{StatCountEvent}/{StatCountDeviceID}/{StatCountAttributeID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage StatCountGetAsync(int StatCountID, string StatCountEvent, int StatCountDeviceID, int StatCountAttributeID, int PageNumber, int PageSize)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("StatCountUpd")]
         public HttpResponseMessage StatCountUpdAsync(StatCount Item)
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatCountEvent")]
         public HttpResponseMessage StatCountEventAsync(StatCount Item)
         {
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("StatCountDel/{StatCountID}")]
         public HttpResponseMessage StatCountDelAsync(int StatCountID)
         {

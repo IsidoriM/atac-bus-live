@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("CommandType")]
 	public class CommandTypeController : ApiController
 	{
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("CommandTypeGet/{CommandTypeID}/{PageNumber}/{PageSize}/{CommandTypeName}")]
         public HttpResponseMessage CommandTypeGetAsync(int CommandTypeID, int PageNumber, int PageSize, String CommandTypeName)
 		{

@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Procedure")]
     public class ProcedureController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureGet/{ProcedureID}/{ProcedureDeviceID}/{ProcedureDeviceTypeID}/" +
                         "{ProcedureDeviceModelID}/{ProcedureMultiAttribStateID}/" +
                         "{PageNumber}/{PageSize}/{ProcedureName}/{ProcedureDescr}")]
@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureAlarmGet/{DeviceID}/{MultiAttribStateID}")]
         public HttpResponseMessage ProcedureAlarmGetAsync(int DeviceID, int MultiAttribStateID)
         {
@@ -47,7 +47,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ProcedureUpd")]
         public HttpResponseMessage ProcedureUpdAsync(Procedure Item)
         {
@@ -56,7 +56,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureDel/{ProcedureID}")]
         public HttpResponseMessage ProcedureDelAsync(int ProcedureID)
         {

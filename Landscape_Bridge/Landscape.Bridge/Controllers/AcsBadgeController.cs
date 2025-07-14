@@ -27,7 +27,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsBadge")]
     public class AcsBadgeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeGet/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{AcsBadgeClassificationID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeGetAsync(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeCode2, string AcsBadgeSN, int AcsBadgeTypeID, string AcsBadgeTypeName, int AcsBadgeClassificationID, int PageNumber, int PageSize)
         {
@@ -40,7 +40,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeExists/{AcsBadgeID}/{AcsBadgeCode}/{AcsBadgeSN}")]
         public HttpResponseMessage AcsBadgeExistsAsync(int AcsBadgeID, string AcsBadgeCode, string AcsBadgeSN)
         {
@@ -48,7 +48,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsBadgeUpd")]
         public HttpResponseMessage AcsBadgeUpdAsync(AcsBadge Item)
         {
@@ -62,7 +62,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgePendingUpdatesGet/{AcsBadgeID}")]
         public HttpResponseMessage AcsBadgePendingUpdatesGetAsync(int AcsBadgeID)
         {
@@ -70,7 +70,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgePendingUpdatesUpd/{AcsBadgeID}/{PendingUpdates}")]
         public HttpResponseMessage AcsBadgePendingUpdatesUpdAsync(int AcsBadgeID, int PendingUpdates)
         {
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeDel/{AcsBadgeID}")]
         public HttpResponseMessage AcsBadgeDelAsync(int AcsBadgeID)
         {
@@ -89,7 +89,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsBadgeCSVUpload")]
         //public HttpResponseMessage AcsBadgeCSVUploadAsync(byte[] fileCsv)
         //{
@@ -105,7 +105,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsBadgeFilterGet")]
         public HttpResponseMessage AcsBadgeFilterGet(AcsBadgeFilter param)
         {

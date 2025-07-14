@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsTime")]
     public class AcsTimeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsTimeGet/{AcsTimeID}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsTimeGetAsync(int AcsTimeID, string AcsTimeName, string AcsTimeHourStart, string AcsTimeHourEnd,
             int PageNumber, int PageSize)
@@ -26,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsTimeUpd")]
         //public HttpResponseMessage AcsTimeUpdAsync(AcsTime Item)
         //{
@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsTimeDel/{AcsTimeID}")]
         //public HttpResponseMessage AcsTimeDelAsync(int AcsTimeID)
         //{

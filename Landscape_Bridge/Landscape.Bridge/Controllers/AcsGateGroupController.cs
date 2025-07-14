@@ -19,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsGateGroup")]
     public class AcsGateGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGateGroupGet/{AcsGateGroupID}/{AcsGateGroupName}/{AcsGateGroupLocationID}/{AcsGateGroupLocationName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsGateGroupGetAsync(int AcsGateGroupID, string AcsGateGroupName, int AcsGateGroupLocationID, string AcsGateGroupLocationName, int PageNumber, int PageSize)
         {
@@ -28,7 +28,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsGateGroupUpd")]
         public HttpResponseMessage AcsGateGroupUpdAsync(AcsGateGroup Item)
         {
@@ -44,7 +44,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGateGroupDel/{AcsGateGroupID}")]
         public HttpResponseMessage AcsGateGroupDelAsync(int AcsGateGroupID)
         {
@@ -54,7 +54,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsGateGroupFilterGet")]
         public HttpResponseMessage AcsGateGroupFilterGet(AcsGateGroupFilter param)
         {

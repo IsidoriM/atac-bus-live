@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("StatusHistoryStat")]
     public class StatStateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusHistoryStatGet")]
         public HttpResponseMessage StatusHistoryStatGetAsync(StatusHistoryStatParam Params)
         {
@@ -38,7 +38,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusHistoryStatChartGet")]
         public HttpResponseMessage StatusHistoryStatChartGetAsync(StatusHistoryStatParam Params)
         {

@@ -22,7 +22,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsHoliday")]
     public class AcsHolidayController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsHolidayGet/{AcsHolidayID}/{AcsHolidayName}/{AcsHolidayYear}/{AcsHolidayMonth}/{AcsHolidayDay}/{SiteID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsHolidayGetAsync(int AcsHolidayID, string AcsHolidayName, int? AcsHolidayYear, int AcsHolidayMonth, int AcsHolidayDay, int SiteID, int PageNumber, int PageSize)
         {
@@ -31,7 +31,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsHolidayUpd")]
         public HttpResponseMessage AcsHolidayUpdAsync(AcsHoliday Item)
         {
@@ -46,7 +46,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsHolidayDel/{AcsHolidayID}")]
         public HttpResponseMessage AcsHolidayDelAsync(int AcsHolidayID)
         {
@@ -57,7 +57,7 @@ namespace Landscape.Server.Controllers
         }
 
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsHolidayNationalGet")]
         public HttpResponseMessage AcsHolidayNationalGetAsync()
         {

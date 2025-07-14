@@ -21,7 +21,7 @@ namespace Landscape.Server.Controllers
         static object Lock = new object();
         static Dictionary<int, CamSnapshot> Snapshots = new Dictionary<int, CamSnapshot>();
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("StreamDestGet/{CamDeviceID}/{ViewID}/{DispatcherDeviceID}")]
         public HttpResponseMessage StreamDestGetAsync(int CamDeviceID, int ViewID, int DispatcherDeviceID)
         {
@@ -29,7 +29,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("StreamPmlDestGet/{PmlDeviceID}")]
         public HttpResponseMessage StreamPmlDestGetAsync(int PmlDeviceID)
         {
@@ -37,7 +37,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StreamAlive")]
         public HttpResponseMessage StreamAliveAsync(CamAlive Alive)
         {
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("GetSnapshot/{CommandID}")]
         public HttpResponseMessage GetSnapshotAsync(int CommandID)
         {

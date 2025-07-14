@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyLevelSet")]
     public class NotifyLevelSetController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelSetGet/{NotifyLevelSetID}/{DeviceID}/{SiteID}/{LocationID}/{PageNumber}/{PageSize}/{DeviceName}/{MultiAttribName}")]
         public HttpResponseMessage NotifyLevelSetGetAsync(int NotifyLevelSetID, int DeviceID, int SiteID, int LocationID, int PageNumber, int PageSize, String DeviceName, String MultiAttribName)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyEdgeDeviceGet")]
         public HttpResponseMessage NotifyEdgeDeviceGetAsync()
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyEdgeUsersGet/{NotifyGroupID}")]
         public HttpResponseMessage NotifyEdgeUsersGetAsync(int NotifyGroupID)
         {
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyLevelSetUpd")]
         public HttpResponseMessage NotifyLevelSetUpdAsync(NotifyLevelSet Item)
         {
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyLevelSetChk")]
         public HttpResponseMessage NotifyLevelSetChkAsync(NotifyLevelSet Item)
         {
@@ -59,7 +59,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelSetDel/{NotifyLevelSetID}")]
         public HttpResponseMessage NotifyLevelSetDelAsync(int NotifyLevelSetID)
         {
@@ -67,7 +67,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelSetFill/{DefaultLevelID}")]
         public HttpResponseMessage NotifyLevelSetFillAsync(int DefaultLevelID)
         {

@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("File")]
     public class FileController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureStepFileGet/{FileID}/{ProcedureID}/{ProcedureStepID}")]
         public HttpResponseMessage ProcedureStepFileGetAsync(int FileID, int ProcedureID, int ProcedureStepID)
         {
@@ -25,7 +25,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketFileGet/{FileID}/{TicketID}")]
         public HttpResponseMessage TicketFileGetAsync(int FileID, int TicketID)
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("FileDataGet/{FileID}")]
         public HttpResponseMessage FileDataGetAsync(int FileID)
         {
@@ -41,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("FileUpd")]
         public HttpResponseMessage FileUpdAsync(File Item)
         {
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("FileDel/{FileID}")]
         public HttpResponseMessage FileDelAsync(int FileID)
         {
