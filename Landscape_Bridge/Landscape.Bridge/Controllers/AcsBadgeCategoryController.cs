@@ -22,31 +22,61 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsBadgeCategoryUpd")]
         public HttpResponseMessage AcsBadgeCategoryUpd(AcsBadgeCategory Item)
         {
-            acsBadgeCategory acs = new acsBadgeCategory()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-            };
-            StringContent parameter = core.Content<acsBadgeCategory>(acs);
-            string command = core.getUrl("AcsBadgeCategory/AcsBadgeCategoryUpd");
-            return this.CallPost(command, parameter);
+                acsBadgeCategory acs = new acsBadgeCategory()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this),
+                };
+                StringContent parameter = core.Content<acsBadgeCategory>(acs);
+                string command = core.getUrl("AcsBadgeCategory/AcsBadgeCategoryUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}")]
         public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID)
         {
-            string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsBadgeCategory/AcsBadgeCategoryDel/{AcsBadgeCategoryID}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
 

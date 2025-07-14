@@ -221,7 +221,7 @@
                  <tr>
                      <td class="formLabel">§§TBL/TENANT_ID *</td>
                      <td>
-                         <select multiple="multiple" id="ddlUserTenantID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID'/*, css: selected() && selected().UserRoleID == adminRoleID ? 'formInputDisabled' : 'formInput'*/, selectedOptions: $root.userTenant.userTenants"></select>
+                         <select multiple="multiple" id="ddlUserTenantID" size="3" class="formInputDisabled" style="width: 100%;    min-height: 100px; opacity: 0.3" data-bind="options: Tenants, optionsText: 'TenantName', optionsValue: 'TenantID', selectedOptions: $root.userTenant.userTenants"></select>
                      </td>
                  </tr>
                  
@@ -303,7 +303,7 @@
          <div style="width: 100%; display: flex; justify-content: space-around;padding: 5px 12px 0px 12px;">
                <input type="button" style="width: 100%;margin: 4px;" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
               &nbsp;
-              <input  style="width: 100% ;margin: 4px;visibility: hidden" data-bind="visible: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID" type="button" class="formButton" id="btnNew" value="§§BTN/NEW"  onclick="btnOnNew();" />
+              <input  style="width: 100% ;margin: 4px;visibility: hidden" type="button" class="formButton" id="btnNew" value="§§BTN/NEW"  onclick="btnOnNew();" />
          </div>
 
 

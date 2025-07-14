@@ -287,6 +287,34 @@ namespace Landscape.DB.BLL
             return ItemDAL.RoleUpd(item);
         }
 
+        public List<AuthFunctionEntity> GetAuthFunctionsByRole(int roleId)
+        {
+            List<AuthFunctionEntity> list = new List<AuthFunctionEntity>();
+            AuthFunctionEntity item;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oReader = ItemDAL.AuthFunctionsByRoleGet(roleId);
+
+                while (oReader.Read())
+                {
+                    item = new AuthFunctionEntity();
+                    item.AuthFunctionName = oReader["AuthFunctionName"].ToString();
+                    item.AuthEntityName = oReader["AuthEntityName"].ToString();
+                    list.Add(item);
+                }
+
+                oReader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return list;
+        }
+
         Role PopulateFromReader(SqlDataReader dr)
         {
             Role Item = new Role();

@@ -96,12 +96,12 @@
                     <tr>
                         <td class="formLabel">§§TBL/NAME</td>
                         <td>
-                            <input id="txtTenantName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().TenantName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" disabled="disabled"/></td>
+                            <input id="txtTenantName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().TenantName : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" disabled="disabled"/></td>
                     </tr>
                     <tr>
                         <td class="formLabel">§§TBL/DESCR</td>
                         <td>
-                            <input id="txtTenantDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().TenantDescr : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" disabled="disabled" /></td>
+                            <input id="txtTenantDescr" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().TenantDescr : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" disabled="disabled" /></td>
                     </tr>
 
                      <tr>
@@ -117,7 +117,7 @@
                          </td>
                      </tr>
                    
-                    <tr data-bind="visible: _vars.RoleID == adminRoleID">
+                    <tr >
                         <td colspan="2" style="text-align: center;">
                             <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
                             &nbsp;
@@ -128,7 +128,7 @@
 
                 <br />
                 <br />
-                <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="Nuovo" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                <input type="button" class="formButton" id="btnNew" value="Nuovo" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
             </td>
         </tr>
       

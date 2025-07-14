@@ -34,25 +34,41 @@ namespace Landscape.Server.Controllers
                                                 int PageSize,
                                                 String TicketDescr)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Ticket/TicketGet/{TicketID.ToString()}/{SiteID.ToString()}/{TicketDeviceID.ToString()}/{TicketAttribID.ToString()}/{TicketMultiAttribStateID.ToString()}/{TicketOwnerUserID.ToString()}/" +
-                        $"{TicketAssignedUserID.ToString()}/{TicketTicketMinStatusID.ToString()}/{TicketTicketMaxStatusID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TicketDescr}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Ticket/TicketGet/{TicketID.ToString()}/{SiteID.ToString()}/{TicketDeviceID.ToString()}/{TicketAttribID.ToString()}/{TicketMultiAttribStateID.ToString()}/{TicketOwnerUserID.ToString()}/" +
+                            $"{TicketAssignedUserID.ToString()}/{TicketTicketMinStatusID.ToString()}/{TicketTicketMaxStatusID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{TicketDescr}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator, Technician")]
         [HttpPost, Route("TicketUpd")]
         public HttpResponseMessage TicketUpdAsync(Ticket Item)
         {
-            ticket acs = new ticket()
-            {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<ticket>(acs);
-            string command = core.getUrl("Ticket/TicketUpd");
-            return this.CallPost(command, parameter);
+            try
+{
+ ticket acs = new ticket()
+{
+    item = Item,
+    UserID = Global.GetCurrentUserID(this),
+    RoleID = Global.GetCurrentRoleID(this)
+};
+StringContent parameter = core.Content<ticket>(acs);
+string command = core.getUrl("Ticket/TicketUpd");
+return this.CallPost(command, parameter);
+}
+
+catch (Exception e)
+{
+    return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+}
         }
 
         [Authorize(Roles = "Admin")]

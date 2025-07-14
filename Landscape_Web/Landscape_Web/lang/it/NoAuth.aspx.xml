@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>NoAuth.aspx</FileName>
+	<Groups>
+
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>NON AUTORIZZATO</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MSG_BLOCKED</Name>
+					<Text>Mancanza di permessi autorizzativi</Text>
+				</LangLabel>
+
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+
+
+
+			</Labels>
+		</LangGroup>
+
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+
+
+
+			</Labels>
+		</LangGroup>
+
+	</Groups>
+</LangFile>

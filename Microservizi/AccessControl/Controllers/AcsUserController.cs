@@ -69,28 +69,14 @@ namespace Landscape.AccessControl.Controllers
                 int result;
                 AcsUser_BLL AcsUser_bll = new AcsUser_BLL();
                 result = AcsUser_bll.AcsUserUpd(Item.UserID, Item.item);
+
                 AcsUser_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsUser.AcsUserUpd: " + e.Message, "AcsUserUpd", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUser.AcsUserUpd: " + e.Message, "AcsUserUpd", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
         [HttpPost, Route("AcsUserUpd_ALL")]
@@ -299,7 +285,7 @@ namespace Landscape.AccessControl.Controllers
                     foreach(AcsUserBadge b in assignedBadges)
                     {
                         b.AcsUserBadgeRevalHours = b.AcsUserBadgeRevalHours / 60;
-                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, AdtEntityType.ASSEGNAZ_CHIAVE, Request, b, adtGroupID);
+                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, Au.AcsUserTenantID, AdtEntityType.USER_BADGE, Request, b, adtGroupID);
 
                         List<AcsBadgeCategory> assignedCat = AcsBadgeCategory_bll.AcsBadgeCategoryGet(-1, 0, b.AcsBadgeID, 0, 0, 0);
                     }
@@ -316,27 +302,9 @@ namespace Landscape.AccessControl.Controllers
                 }
 
             }
-            catch (SqlException e)
-            {
-                AcsUser_bll.RollbackTran();
-                AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR SQL AcsUser.AcsUserUpd: " + e.Message, "AcsUserUpd_ALL", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                AcsUser_bll.RollbackTran();
-                AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR AcsUser.AcsUserUpd: " + e.Message, "AcsUserUpd_ALL", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -361,23 +329,9 @@ namespace Landscape.AccessControl.Controllers
                 AcsUser_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsUser.AcsUserDel: " + e.Message, "AcsUserDel", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUser.AcsUserDel: " + e.Message, "AcsUserDel", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -528,25 +482,9 @@ namespace Landscape.AccessControl.Controllers
                 Log.WriteInfo("End sucessufully AcsUserCSVUpload", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl");
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                AcsUser_bll.RollbackTran();
-                Log.WriteError("ERROR SQL AcsUser.AcsUserCSVUpload: " + e.Message, "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                AcsUser_bll.RollbackTran();
-                Log.WriteError("ERROR AcsUser.AcsUserCSVUpload: " + e.Message, "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -579,23 +517,9 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsUser.AcsUserFilterGet: " + e.Message, "AcsUserFilterGet", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUser.AcsUserFilterGet: " + e.Message, "AcsUserFilterGet", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {

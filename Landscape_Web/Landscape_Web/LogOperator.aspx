@@ -44,7 +44,7 @@
                                 </tr>
                             </thead>
                             <tbody data-bind="foreach: page">
-                                <tr class="trAlarmTable" style="line-height: 1.5vw; border: 0" data-bind="attr: { oncontextmenu: 'return false' }, contextMenu: _vars.RoleID == adminRoleID || _vars.RoleID == operatorRoleID ? $root.menu($index()) : undefined">
+                                <tr class="trAlarmTable" style="line-height: 1.5vw; border: 0" data-bind="attr: { oncontextmenu: 'return false' }, contextMenu: $root.menu($index()) ">
                                     <td style="width: 10vw; font-size: 0.95vw" data-bind="text: fullDate(LogOperatorDate)"></td>
                                     <td style="font-size: 0.95vw" data-bind="text: LogOperatorOperation"></td>
                                     <td style="font-size: 0.95vw" data-bind="text: LogOperatorUserName"></td>

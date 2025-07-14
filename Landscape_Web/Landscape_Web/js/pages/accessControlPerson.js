@@ -3094,12 +3094,13 @@ function getDataGetAcsRole(result) {
     allAcsRole2 = result;
 }
 
-
-function LOL(res) {
-    console.log(res)
-    debugger;
-}
+ 
 $(document).ready(function () {
+    // Scegliere strategia .... di blocco
+   // checkPermittedWithRedirect("AccessControlPerson.aspx", "VIEW_LINK")
+ 
+
+
     if (importEnable == "True") {
         $('#btnImport').show();
 

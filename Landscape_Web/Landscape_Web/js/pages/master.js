@@ -84,21 +84,26 @@ function goHome() {
 //6 Feb 2019 - Add Load left Menu
 function loadSidebarMenu() {
 
-    var lAlarms = menuAuth(menuLinkAlarms);
-    var lAlarmsLog = menuAuth(menuLinkAlarmsLog);
-    var lTiket = menuAuth(menuLinkTiket);
-    var lStats = menuAuth(menuLinkStats);
-    var lStatsVal = menuAuth(menuLinkStatsValue);
-    var lUserLog = menuAuth(menuLinkUserLog);
-    var lCfSys = menuAuth(menuLinkConfSys);
-    var lCfAnag = menuAuth(menuLinkConfAnag);
-    var lAsset = menuAuth(menuLinkAsset);
-    var lSked = menuAuth(menuLinkSked);
-    var lAccessControl = menuAuth(menuLinkAccessControl) && !psimMode;
-    var lStatsCount = menuAuth(menuLinkStatsCount);
-    var lNotify = menuAuth(menuLinkNotify);
+    const detail = 'VIEW_LINK';
 
-    strMenuConfig = (lAccessControl ? "<li><a href='Dashboard.aspx'><i class='fa fa-dashboard'></i> <span>§§MENU/DASH</span></a></li>" : "") +
+    var lAlarms = checkPermitted('Alarms.aspx', detail); //  menuAuth(menuLinkAlarms);
+    var lAlarmsLog = checkPermitted('AlarmsLog.aspx', detail); //   menuAuth(menuLinkAlarmsLog);
+    var lTiket = checkPermitted('Ticket.aspx', detail); // menuAuth(menuLinkTiket);
+    var lStats =  checkPermitted('Stats.aspx', detail); // menuAuth(menuLinkStats);
+    var lStatsVal =  checkPermitted('StatsValue.aspx', detail); // menuAuth(menuLinkStatsValue);
+    var lUserLog = checkPermitted('LogOperator.aspx', detail); // menuAuth(menuLinkUserLog); 
+    var lAsset = checkPermitted('Asset.aspx', detail); // menuAuth(menuLinkAsset);
+    var lDash = checkPermitted('Dashboard.aspx', detail); 
+    var lStatsCount = checkPermitted('StatsCount.aspx', detail); // menuAuth(menuLinkStatsCount);
+    var lSked = checkPermitted('Sked.aspx', detail) || checkPermitted('SkedJob.aspx', detail); // menuAuth(menuLinkSked);
+
+    var lCfSys = checkPermittedSystemMenu(); // menuAuth(menuLinkConfSys);
+    var lCfAnag = checkPermittedAnagraphicMenu(); // menuAuth(menuLinkConfAnag);
+    var lAccessControl = checkPermittedAccessControlMenu(); // menuAuth(menuLinkAccessControl) && !psimMode;
+    var lNotify = checkPermittedNotifyMenu(); // (menuLinkNotify);
+
+
+    strMenuConfig = (lDash ? "<li><a href='Dashboard.aspx'><i class='fa fa-dashboard'></i> <span>§§MENU/DASH</span></a></li>" : "") +
                     (lAlarms || lAlarmsLog ? "<li class='treeview'><a href='#'><i class='fa fa-bullhorn'></i><span>§§MENU/ALARMS</span></a>" +
                         "<ul class='treeview-menu'>" +
                             (lAlarms ? "<li><a href='Alarms.aspx'><i class='fa fa-archive'></i>§§MENU/CURRENT</a></li>" : "") +
@@ -106,7 +111,7 @@ function loadSidebarMenu() {
                         "</ul>" +
                     "</li>" : "") +
                     //(lTiket ? "<li><a href='Ticket.aspx?status=open'><i class='fa fa-ticket'></i> <span>§§MENU/TICKET</span></a></li>" : "") +
-                    (lStats || lUserLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
+        (lStats || lStatsVal || lUserLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
                         "<ul class='treeview-menu'>" +
                             //(lStatsCount ? "<li><a href='StatsCount.aspx'><i class='fa fa-industry'></i> <span>§§MENU/STATS_COUNT</span></a></li>" : "") +
                             (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
@@ -115,7 +120,7 @@ function loadSidebarMenu() {
                             //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
                         "</ul>" +
                         "</li>" : "") +
-                    (lCfSys || lCfAnag || lAsset || lSked ? "<li class='treeview'><a href='#'><i class='fa fa-briefcase'></i> <span>§§MENU/MANAG</span></a>" +
+                    (lCfSys || lCfAnag || lAsset  ? "<li class='treeview'><a href='#'><i class='fa fa-briefcase'></i> <span>§§MENU/MANAG</span></a>" +
                         "<ul class='treeview-menu'>" +
                             (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><i class='fa fa-desktop'></i> <span>§§MENU/SYS</span></a></li>" : "") +
                             (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><i class='fa fa-archive'></i> <span>§§MENU/REG</span></a></li>" : "") +
@@ -123,13 +128,7 @@ function loadSidebarMenu() {
                         "</ul>" +
                     "</li>" : "") +
                     (lNotify ? "<li><a href='ConfigNotifyMenu.aspx'><i class='fa fa-envelope-o'></i> <span>§§MENU/NOTIFY</span></a></li>" : "") +
-                    (lAccessControl ? "<li><a href='AccessControl.aspx'><i class='fa fa-id-badge'></i> <span>§§MENU/AC</span></a></li>" : "") +
-                    (lSked ? "<li class='treeview'><a href='#'><i class='fa fa-calendar'></i><span>§§MENU/CAL</span></a>" +
-                        "<ul class='treeview-menu'>" +
-                            "<li><a href='Sked.aspx'><i class='fa fa-calendar-plus-o'></i> <span>§§MENU/PLAN</span></a></li>" +
-                            "<li><a href='SkedJob.aspx'><i class='fa fa-th-list'></i> <span>§§MENU/PROGRAM</span></a></li>" +
-                        "</ul>" +
-                    "</li>" : "");
+                    (lAccessControl ? "<li><a href='AccessControl.aspx'><i class='fa fa-id-badge'></i> <span>§§MENU/AC</span></a></li>" : "");
 
     $('#sidebar-menu .sidebar-menu').prepend(strMenuConfig);
 
@@ -153,22 +152,23 @@ function loadSidebarMenu() {
 
 function updateSiteInfo() {
     var siteInfo;
+    const detail = 'VIEW_LINK';
 
     if (!_vars || !_siteInfo)
         return;
 
-    var lAlarms = menuAuth(menuLinkAlarms);
-    var lAlarmsLog = menuAuth(menuLinkAlarmsLog);
-    var lTiket = menuAuth(menuLinkTiket);
-    var lStats = menuAuth(menuLinkStats);
-    var lStatsVal = menuAuth(menuLinkStatsValue);
-    var lUserLog = menuAuth(menuLinkUserLog);
-    var lCfSys = menuAuth(menuLinkConfSys);
-    var lCfAnag = menuAuth(menuLinkConfAnag);
-    var lAsset = menuAuth(menuLinkAsset);
-    var lSked = menuAuth(menuLinkSked);
-    var lAccessControl = menuAuth(menuLinkAccessControl) && !psimMode;
-    var lStatsCount = menuAuth(menuLinkStatsCount);
+    var lAlarms = checkPermitted('Alarms.aspx', detail); // menuAuth(menuLinkAlarms);
+    var lAlarmsLog = checkPermitted('AlarmsLog.aspx', detail); //menuAuth(menuLinkAlarmsLog);
+    var lTiket = checkPermitted('Ticket.aspx', detail); //menuAuth(menuLinkTiket);
+    var lStats = checkPermitted('Stats.aspx', detail); //menuAuth(menuLinkStats);
+    var lStatsVal = checkPermitted('StatsValue.aspx', detail); //menuAuth(menuLinkStatsValue);
+    var lUserLog = checkPermitted('LogOperator.aspx', detail); //menuAuth(menuLinkUserLog);
+    var lCfSys = checkPermitted('ConfigMainSystem.aspx', detail); //menuAuth(menuLinkConfSys);
+    var lCfAnag = checkPermitted('ConfigMainAnag.aspx', detail); //menuAuth(menuLinkConfAnag);
+    var lAsset = checkPermitted('Asset.aspx', detail); // menuAuth(menuLinkAsset);
+    var lSked = checkPermitted('Sked.aspx', detail); //menuAuth(menuLinkSked);
+    var lAccessControl = checkPermitted('AccessControl.aspx', detail); //menuAuth(menuLinkAccessControl) && !psimMode;
+    var lStatsCount = checkPermitted('StatsCount.aspx', detail); //menuAuth(menuLinkStatsCount);
     updateHeader();
     if (_siteInfo != undefined) {
         if (_menuInitDone != (_siteInfo ? 1 : 2)) {
@@ -189,12 +189,11 @@ function updateSiteInfo() {
                         //(lUserLog ? "<li><a href='UserLog.aspx'><span>§§MENU/STATS_USER</span></a></li>" : "") +
                     "</ul>" +
                 "</li>" : "") +
-                (lCfSys || lCfAnag || lAsset || lSked ? "<li class='has-sub'><a href='#'><span>§§MENU/MANAG</span></a>" +
+                (lCfSys || lCfAnag || lAsset  ? "<li class='has-sub'><a href='#'><span>§§MENU/MANAG</span></a>" +
                     "<ul>" +
                         (lCfSys ? "<li><a href='ConfigMainSystem.aspx'><span>§§MENU/SYS</span></a></li>" : "") +
                         (lCfAnag ? "<li><a href='ConfigMainAnag.aspx'><span>§§MENU/REG</span></a></li>" : "") +
                         (lAsset ? "<li><a href='Asset.aspx'><span>§§MENU/ASSET</span></a></li>" : "") +
-                        (lSked ? "<li><a href='Sked.aspx'><span>§§MENU/CAL</span></a></li>" : "") +
                     "</ul>" +
                 "</li>" : "")+
                 (lAccessControl ? "<li class='treeview'><a href='AccessControl.aspx'><span>§§MENU/AC</span></a></li>" : "");
@@ -620,6 +619,9 @@ $(document).ready(function () {
             if (globeName) {
                 if (role_item)
                     globeName.style.backgroundColor = role_item.color;
+                else
+                    globeName.style.backgroundColor = intColor(_vars.RoleID)
+
                 globeName.innerHTML = initial_letter;
             }
 
@@ -633,15 +635,13 @@ $(document).ready(function () {
 
             const roleUser = document.getElementById('roleActual') // userNameActual
             if (roleUser)
-                roleUser.innerHTML = role_item.role ;
+                roleUser.innerHTML = _vars?.RoleName ? _vars.RoleName: "- ERROR -";
 
             //RDD
             if ($('#divUserName').length != 0) {
                 $('#divUserName')[0].innerHTML = _vars.Username;
                 $('#divUserMenu')[0].style.visibility = "visible";
-
-               // if (_vars.RoleID == adminRoleID)
-               //     $('#divUserName')[0].style.color = 'red';
+ 
             }
         }
     }));
@@ -885,6 +885,103 @@ window.addEventListener('resize', function () {
     }
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
+
+    var currentPageUrl = window.location.href;
+    var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
+    if (aspxPage == null)
+        return;
+    var list_page = authBotton.filter(x => x.key == aspxPage[0])
+
+
+    checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
+
+    var allNumberInputs = $('input[type="button"]');
+    debugger;
+    allNumberInputs.each(function () {
+        var inputId = $(this).attr('id')
+        var isPresent = list_page.some(function (item) {
+            return item.value === inputId;
+        });
+
+        if (!isPresent) {
+            this.style.setProperty('opacity', '0', 'important');
+            this.style.setProperty('pointer-events', 'none', 'important');
+        }
+        var tg = list_page.filter(x => x.value == "btnNew")[0];
+        if (tg == null && $(this).attr('id') == "btnConfirm") {
+            $("#btnConfirm")[0].style.visibility = "hidden";
+        }
+        
+    })
+
+    
+    // Seleziona il nodo da osservare (ad esempio, il body)
+    const targetNode = document.body;
+    // Opzioni per l'osservatore (quali mutazioni osservare)
+    const config = { childList: true, subtree: true };
+
+    const callback = (mutationList, observer) => {
+
+        for (const mutation of mutationList) {
+            if (mutation.type === "childList") {
+                // Controlla se il pulsante è stato aggiunto
+              
+                var tg = list_page.filter(x => x.value == "btnNew")[0];
+                if (tg == null && document.getElementById('btnConfirm')) {
+                    $("#btnConfirm")[0].style.visibility = "hidden";
+                    if (self?.selectedID() != null) {
+                        $("#btnConfirm")[0].style.visibility = "visible";
+
+                    }
+                }
+            }
+        }
+    };
+    const observer = new MutationObserver(callback);
+    observer.observe(targetNode, config);
+     
+})
+
+function intColor(num) {
+
+    let hash = num * 2654435761 % 2 ** 32
+
+    const r = (hash & 0xFF0000) >> 16;
+    const g = (hash & 0x00FF00) >> 8;
+    const b = (hash & 0x0000FF);
+    const darken = (value) => Math.floor((value / 255) * 100);
+
+    const dr = darken(r)
+    const dg = darken(g)
+    const db = darken(b)
+
+
+
+    return `#${dr.toString(16).padStart(2, '0')}${dg.toString(16).padStart(2, '0')}${db.toString(16).padStart(2, '0')}`;
+}
+function stringColor(text) {
+    let hash = 0;
+
+    for (let i = 0; i < text.length; i++) {
+        hash = text.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const r = (hash & 0xFF0000) >> 16;
+    const g = (hash & 0x00FF00) >> 8;
+    const b = (hash & 0x0000FF);
+
+    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+}
+
+function checkElement(elem){
+    if (elem) {
+        console.log('Ci siamo')
+    } else {
+        console.log('NON Ci siamo')
+
+    }
+}
 
 //FG auto-logout after inactivity
 

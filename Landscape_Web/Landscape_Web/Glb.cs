@@ -225,18 +225,6 @@ namespace Landscape.Web
             //}
         }
 
-        public static String AspNetRoleName(int RoleID)
-        {
-            if (RoleID == 1) return "Admin";
-            else if (RoleID == 2) return "Operator";
-            else if (RoleID == 3) return "ReadOnly";
-            else if (RoleID == 4) return "System";
-            else if (RoleID == 5) return "Technician";
-            else if (RoleID == 6) return "AcsOperator";
-            else if (RoleID == 7) return "NotifyOnly";
-            else return "";
-        }
-
         public static string GetMD5(string input)
         {
             // Use input string to calculate MD5 hash

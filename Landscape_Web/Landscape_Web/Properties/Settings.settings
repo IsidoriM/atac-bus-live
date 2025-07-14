@@ -44,6 +44,9 @@
     <Setting Name="PsimMode" Type="System.Boolean" Scope="Application">
       <Value Profile="(Default)">False</Value>
     </Setting>
+	  <Setting Name="CheckPermissions" Type="System.Boolean" Scope="Application">
+		  <Value Profile="(Default)">True</Value>
+	  </Setting>
     <Setting Name="EnableIdentityServer" Type="System.Boolean" Scope="Application">
       <Value Profile="(Default)">False</Value>
     </Setting>

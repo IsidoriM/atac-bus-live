@@ -25,42 +25,82 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("StreamDestGet/{CamDeviceID}/{ViewID}/{DispatcherDeviceID}")]
         public HttpResponseMessage StreamDestGetAsync(int CamDeviceID, int ViewID, int DispatcherDeviceID)
         {
-            string command = core.getUrl($"Stream/StreamDestGet/{CamDeviceID.ToString()}/{ViewID.ToString()}/{DispatcherDeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Stream/StreamDestGet/{CamDeviceID.ToString()}/{ViewID.ToString()}/{DispatcherDeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("StreamPmlDestGet/{PmlDeviceID}")]
         public HttpResponseMessage StreamPmlDestGetAsync(int PmlDeviceID)
         {
-            string command = core.getUrl($"Stream/StreamPmlDestGet/{PmlDeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Stream/StreamPmlDestGet/{PmlDeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StreamAlive")]
         public HttpResponseMessage StreamAliveAsync(CamAlive Alive)
         {
-            StringContent parameter = core.Content<CamAlive>(Alive);
-            string command = core.getUrl("Stream/StreamAlive");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<CamAlive>(Alive);
+                string command = core.getUrl("Stream/StreamAlive");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, System")]
         [HttpPost, Route("SetSnapshot")]
         public HttpResponseMessage SetSnapshotAsync(CamSnapshot Snap)
         {
-            StringContent parameter = core.Content<CamSnapshot>(Snap);
-            string command = core.getUrl("Stream/SetSnapshot");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<CamSnapshot>(Snap);
+                string command = core.getUrl("Stream/SetSnapshot");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpGet, Route("GetSnapshot/{CommandID}")]
         public HttpResponseMessage GetSnapshotAsync(int CommandID)
         {
-            string command = core.getUrl($"Stream/GetSnapshot/{CommandID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Stream/GetSnapshot/{CommandID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

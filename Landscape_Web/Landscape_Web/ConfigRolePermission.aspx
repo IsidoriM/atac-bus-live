@@ -29,30 +29,62 @@
             border: 3px solid white;
         }
 
-        .search-field{
+        .search-field {
             top: 15px;
             position: relative;
+            justify-self: center;
         }
 
         li.search-choice {
             margin: 4px 2px 4px 5px !important;
+            align-content: space-evenly;
+            max-height: max-content;
+            padding: 6px 20px 7px 10px !important;
         }
 
-        ul.chosen-choices{
-            height:100%!important;
+        ul.chosen-choices {
+            height: 100% !important;
             min-height: 70px;
+            height: 170px !important;
+            gap: 1px;
+            overflow: auto !important;
+            font-size: medium;
+            display: grid;
+            padding: 10px !important;
         }
 
-        .chosen-drop{
+        .chosen-drop {
             margin-bottom: 40px;
+            bottom: 80% !important;
         }
 
-        #checkboxRoleTags_chosen{
-            align-self:normal;
-            top: 2px;
-                width: 800px !important;
+            .chosen-drop span {
+                display: none
+            }
+
+        .even-group-parent {
+            background-color: rgb(255 255 255 / 15%) !important;
         }
+    
+
+        #checkboxRoleTags_chosen {
+            align-self: normal;
+            top: 2px;
+            width: 800px !important;
+        }
+
+        .tooltip-inner {
+            max-width: 300px; /* Limita la larghezza del tooltip */
+            max-height: 200px; /* Limita l'altezza del tooltip */
+            white-space: normal; /* Permette il wrapping del testo */
+            word-wrap: break-word;
+            overflow-y: auto;
+        }
+           .chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+                color:white !important;
+            }
     </style>
+       
 
     <table id="tblPaging" border="0" class="tblPaging-table-test">
 
@@ -91,7 +123,7 @@
                         <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
                             <td data-bind="text: RoleID" class="scrollable-col rolepermission-id" style="width: 4vw"></td>
                             <td data-bind="text: RoleName" class="scrollable-col rolepermission-role" style="width: 13vw"></td>
-                            <td data-bind="text: setTagsFE(AuthTagID)" class="scrollable-col rolepermission-tags" style="width: 13vw"></td>
+                            <td data-bind="html: setTagsFE(this,AuthTagID)" class="scrollable-col rolepermission-tags" style="width: 13vw"></td>
 
 
                         </tr>
@@ -110,10 +142,10 @@
                              <div id="numRecTotale" style="display: inline; margin-bottom: 5px; margin-right: 5px;"></div>
                                         </div>
 
-                                 <div id="tdPaging" class="counter-table">
-                                        <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
-                                        <!--/ko-->
-                                    </div>
+                                        <div id="tdPaging" class="counter-table">
+                                            <!--ko paging-control: { pageIndex: pageIndex, itemCount: itemCount, perPage: perPage }-->
+                                            <!--/ko-->
+                                        </div>
 
                                     </div>
                                 </div>
@@ -130,41 +162,40 @@
 
         <tr>
             <td style="vertical-align: top; padding: 15px; margin: 10px;">
-   
-        <div class="formTable formTableRolePermission" style="display: flex; align-items: center;">
-            <div style="display:flex;margin-right: 20px;">
-                <label for="txtRoleName" style="align-content: center; white-space: nowrap;">
-                    §§TBL/ROLE *</label>
-                <input id="txtRoleName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().RoleName : '', css: { formInputDisabled: _vars.RoleID != adminRoleID }" />
-            </div>
-            <div style="display:flex;flex: 1;">
-                <label for="checkboxRoleTags" style="align-content: center;white-space: nowrap;">§§TBL/TAG_PERMISSION</label>
-              
-           
-                <div id="td_checkboxRoleTags">
 
+                <div class="formTable formTableRolePermission" style="display: flex; align-items: center;gap: 15px;">
+                    <div style="display: flex; flex: 1;gap: 15px;justify-content:space-around; margin-right: 20px;">
+                        <label for="txtRoleName" style="align-content: center; white-space: nowrap;">
+                            §§TBL/ROLE *</label>
+                        <input id="txtRoleName" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().RoleName : '', css: { formInputDisabled:  !checkPermitted_page('btnConfirm') }" />
+                    </div>
+                    <div style="display: flex; flex: 1;gap: 15px;justify-content:space-around;">
+                        <label for="checkboxRoleTags" style="align-content: center; white-space: nowrap;">§§TBL/TAG_PERMISSION</label>
+
+
+                        <div id="td_checkboxRoleTags">
+                        </div>
+
+
+
+
+                    </div>
                 </div>
-                     
-            
-
-             
-            </div>
-        </div>
                 <p style="color: white">§§TBL/OBLIG</p>
-                  
+
                 <div style="place-self: center;">
-                     <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
-                     &nbsp;
+                    <input type="button" class="formButton" id="btnConfirm" value="§§BTN/CREATE" onclick="btnOnConfirm();" />
+                    &nbsp;
                      <input type="button" class="formButtonDisabled" id="btnDelete" value="§§BTN/DEL" onclick="btnOnDelete();" />
-                     &nbsp;
-                     <input type="button" data-bind="visible: _vars.RoleID == adminRoleID" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
+                    &nbsp;
+                     <input type="button" data-bind="visible: checkPermitted_page('btnNew')" class="formButton" id="btnNew" value="§§BTN/NEW" style="width: 10vw; visibility: hidden" onclick="btnOnNew();" />
 
                 </div>
 
- 
+
             </td>
         </tr>
- 
+
     </table>
 
     <script id="paging-control" type="text/html"></script>

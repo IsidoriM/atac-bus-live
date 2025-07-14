@@ -36,7 +36,7 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@AuditTrailActionTypeID", SqlDbType.Int).Value = item.AuditTrailActionTypeID;
             oComm.Parameters.Add("@AuditTrailMessage", SqlDbType.VarChar).Value = (object)item.AuditTrailMessage ?? DBNull.Value;
             oComm.Parameters.Add("@AuditTrailSessionID", SqlDbType.VarChar).Value = (object)item.AuditTrailSessionID ?? DBNull.Value;
-            oComm.Parameters.Add("@AuditTrailGroupID", SqlDbType.VarChar).Value = (object)item.AuditTrailSessionID ?? DBNull.Value;
+            oComm.Parameters.Add("@AuditTrailGroupID", SqlDbType.VarChar).Value = (object)item.AuditTrailGroupID ?? DBNull.Value;
 
             try
             {

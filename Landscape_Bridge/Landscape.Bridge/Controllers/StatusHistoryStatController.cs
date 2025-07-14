@@ -27,30 +27,46 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("StatusHistoryStatGet")]
         public HttpResponseMessage StatusHistoryStatGetAsync(StatusHistoryStatParam Params)
         {
-            statusHistoryStatParam acs = new statusHistoryStatParam()
+            try
             {
-                item = Params,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<statusHistoryStatParam>(acs);
-            string command = core.getUrl("StatusHistoryStat/StatusHistoryStatGet");
-            return this.CallPost(command, parameter);
+                statusHistoryStatParam acs = new statusHistoryStatParam()
+                {
+                    item = Params,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<statusHistoryStatParam>(acs);
+                string command = core.getUrl("StatusHistoryStat/StatusHistoryStatGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusHistoryStatChartGet")]
         public HttpResponseMessage StatusHistoryStatChartGetAsync(StatusHistoryStatParam Params)
         {
-            statusHistoryStatParam acs = new statusHistoryStatParam()
+            try
             {
-                item = Params,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<statusHistoryStatParam>(acs);
-            string command = core.getUrl("StatusHistoryStat/StatusHistoryStatChartGet");
-            return this.CallPost(command, parameter);
+                statusHistoryStatParam acs = new statusHistoryStatParam()
+                {
+                    item = Params,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<statusHistoryStatParam>(acs);
+                string command = core.getUrl("StatusHistoryStat/StatusHistoryStatChartGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

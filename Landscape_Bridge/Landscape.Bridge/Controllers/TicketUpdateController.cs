@@ -28,34 +28,58 @@ namespace Landscape.Server.Controllers
                                                     int PageSize,
                                                     String TicketUpdateComment)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"TicketUpdate/TicketUpdateGet/{TicketUpdateID.ToString()}/{TicketUpdateStatusID.ToString()}/{TicketUpdateTicketID.ToString()}/" +
-                        $"{PageNumber.ToString()}/{PageSize.ToString()}/{TicketUpdateComment}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"TicketUpdate/TicketUpdateGet/{TicketUpdateID.ToString()}/{TicketUpdateStatusID.ToString()}/{TicketUpdateTicketID.ToString()}/" +
+                            $"{PageNumber.ToString()}/{PageSize.ToString()}/{TicketUpdateComment}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator, Technician")]
         [HttpPost, Route("TicketUpdateUpd")]
         public HttpResponseMessage TicketUpdateUpdAsync(TicketUpdate Item)
         {
-            ticketUpdate acs = new ticketUpdate()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<ticketUpdate>(acs);
-            string command = core.getUrl("TicketUpdate/TicketUpdateUpd");
-            return this.CallPost(command, parameter);
+                ticketUpdate acs = new ticketUpdate()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<ticketUpdate>(acs);
+                string command = core.getUrl("TicketUpdate/TicketUpdateUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator, Technician")]
         [HttpGet, Route("TicketUpdateDel/{TicketUpdateID}")]
         public HttpResponseMessage TicketUpdateDelAsync(int TicketUpdateID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"TicketUpdate/TicketUpdateDel/{TicketUpdateID.ToString()}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"TicketUpdate/TicketUpdateDel/{TicketUpdateID.ToString()}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

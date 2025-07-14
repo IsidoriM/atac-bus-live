@@ -27,7 +27,15 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetLastUpdate")]
         public HttpResponseMessage GetLastUpdate()
         {
-            return this.CallGet(core.getUrl($"Status/GetLastUpdate"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/GetLastUpdate"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         //RDD datetime server UTC
@@ -35,121 +43,251 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetServerTime")]
         public HttpResponseMessage GetServerTime()
         {
-            return this.CallGet(core.getUrl($"Status/GetServerTime"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/GetServerTime"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("GetLastUpdate/{SiteID}")]
         public HttpResponseMessage GetLastUpdate(int SiteID)
         {
-            return this.CallGet(core.getUrl($"Status/GetLastUpdate/{SiteID}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/GetLastUpdate/{SiteID}"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusDeviceGet")]
         public HttpResponseMessage StatusDeviceGet(StatusDeviceParam Params)
         {
-            Params.UserID = Global.GetCurrentUserID(this);
-            return this.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
+            try
+            {
+                Params.UserID = Global.GetCurrentUserID(this);
+                return this.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusAlarmGet")]
         public HttpResponseMessage StatusAlarmGet(StatusAlarmParam Params)
         {
-            Params.UserID = Global.GetCurrentUserID(this);
-            return this.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
+            try
+            {
+                Params.UserID = Global.GetCurrentUserID(this);
+                return this.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusAttribGet")]
         public HttpResponseMessage StatusAttribGet(StatusAttribParam Params)
         {
-            Params.UserID = Global.GetCurrentUserID(this);
+            try
+            {
+                Params.UserID = Global.GetCurrentUserID(this);
 
-            if(Global.AllTenantsEnabled(this))
-                Params.UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    Params.UserID = -1;
 
-            return this.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
+                return this.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [HttpPost, Route("StatusHistoryGet")]
         public HttpResponseMessage StatusHistoryGet(StatusHistoryParam Params)
         {
-            Params.UserID = Global.GetCurrentUserID(this);
-            return this.CallPost(core.getUrl($"Status/StatusHistoryGet"), core.Content<StatusHistoryParam>(Params));
+            try
+            {
+                Params.UserID = Global.GetCurrentUserID(this);
+                return this.CallPost(core.getUrl($"Status/StatusHistoryGet"), core.Content<StatusHistoryParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGet")]
         public HttpResponseMessage StatusClassHistoryGet(StatusClassHistoryParam Params)
         {
-            return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            try
+            {
+                return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "System")]
         [HttpPost, Route("StatusClassHistoryGetNotify")]
         public HttpResponseMessage StatusClassHistoryGetNotify(StatusClassHistoryParam Params)
         {
-            return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            try
+            {
+                return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
         [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
         public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
         {
-            int UserID = Global.GetCurrentUserID(this);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
 
-            if(Global.AllTenantsEnabled(this))
-                UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    UserID = -1;
 
-           return this.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
+                return this.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusAlarmNotifyLevelGet")]
         public HttpResponseMessage StatusAlarmNotifyLevelGet()
         {
-          return this.CallGet(core.getUrl($"Status/StatusAlarmNotifyLevelGet"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/StatusAlarmNotifyLevelGet"));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpPost, Route("StatusUpd")]
         public HttpResponseMessage StatusUpd(StatusUpdParams Params)
         {
-            Params.UserID = Global.GetCurrentUserID(this);
-            Params.RoleID = Global.GetCurrentRoleID(this);
+            try
+            {
+                Params.UserID = Global.GetCurrentUserID(this);
+                Params.RoleID = Global.GetCurrentRoleID(this);
 
-            return this.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
+                return this.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}")]
         public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID)
         {
-            return this.CallGet(core.getUrl($"Status/StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}/{Global.GetCurrentUserID(this)}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}/{Global.GetCurrentUserID(this)}"));
+
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusNotifiedUpd/{StatusID}")]
         public HttpResponseMessage StatusNotifiedUpd(String StatusID)
         {
-            return this.CallGet(core.getUrl($"Status/StatusNotifiedUpd/{StatusID}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/StatusNotifiedUpd/{StatusID}"));
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "System")]
         [HttpGet, Route("StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}")]
         public HttpResponseMessage StatusClassHistoryNotifyFeedbackUpd(int StatusHistoryID, string FeedbackDate)
         {
-            return this.CallGet(core.getUrl($"Status/StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}"));
+
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator,  Operator")]
         [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
         public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
         {
-           return this.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
+
+
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }
