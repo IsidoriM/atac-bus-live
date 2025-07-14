@@ -80,7 +80,11 @@
             word-wrap: break-word;
             overflow-y: auto;
         }
+           .chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+                color:white !important;
+            }
     </style>
+       
 
     <table id="tblPaging" border="0" class="tblPaging-table-test">
 
