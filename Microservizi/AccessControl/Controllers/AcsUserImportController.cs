@@ -206,25 +206,80 @@ namespace Landscape.AccessControl.Controllers
 
         private void ImportData(GenericFileImport item, List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
-            if (rows.All(r => r.IsValid))
-            {
-                bool importOk = ImportRows(ref item, rows);
+            bool importOk = rows.Any(r => r.IsValid);
+            List<ImportRow> errorRows = rows.Where(r => !r.IsValid).ToList();
+            string logMessage = "";
 
-                if (!importOk)
-                {
-                    item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
-                }
-                else
-                {
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, "Importazione completata con successo.");
-                }
-            }
-            else
+            try
             {
-                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante il parsing dei dati");
+                // Importa solo le righe valide
+                if (importOk)
+                {
+                    var validRows = rows.Where(r => r.IsValid).ToList();
+                    ImportRows(ref item, validRows);
+                }
+
+                // Se ci sono righe con errori, salva il file degli errori
+                if (errorRows.Count > 0)
+                {
+                    byte[] errorFile = GenerateErrorExcel(errorRows);
+
+                    var attachment = new LogAcsFileImportAttachment
+                    {
+                        ImportLogId = logId,
+                        FileType = "ERROR",
+                        FileName = "AcsUserImport_Error.xlsx",
+                        FileData = errorFile
+                    };
+
+                    logBll.LogAcsFileImportAttachmentAdd(attachment);
+
+                    logMessage = importOk
+                        ? "Importazione completata parzialmente con errori"
+                        : "Errore durante l'importazione. Nessuna riga valida trovata.";
+
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
+                }
+                else if (importOk)
+                {
+                    logMessage = "Importazione completata con successo.";
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, logMessage);
+                }
+                //else
+                //{
+                //    logMessage = "Errore durante l'importazione. Nessuna riga valida presente.";
+                //    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante l'importazione: " + ex.Message);
+                throw;
             }
         }
+
+
+        //private void ImportData(GenericFileImport item, List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
+        //{
+        //    if (rows.All(r => r.IsValid))
+        //    {
+        //        bool importOk = ImportRows(ref item, rows);
+
+        //        if (!importOk)
+        //        {
+        //            item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
+        //            logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
+        //        }
+        //        else
+        //        {
+        //            logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, "Importazione completata con successo.");
+        //        }
+        //    }
+        //    else
+        //    {
+        //        logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante il parsing dei dati");
+        //    }
+        //}
 
 
         private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)
@@ -302,6 +357,54 @@ namespace Landscape.AccessControl.Controllers
             return !hasParseError;
         }
 
+        private byte[] GenerateErrorExcel(List<ImportRow> errorRows)
+        {
+            using (var workbook = new XLWorkbook())
+            {
+                var ws = workbook.Worksheets.Add("Errori_AcsUserImport");
+
+                var headers = new[]
+                {
+            "Ruolo", "Cognome", "Nome", "Azienda", "Matricola",
+            "Codice Fiscale", "Email", "Cellulare",
+            "Codice Unita Operativa", "Descrizione Unita Operativa",
+            "Tipo", "Genere"
+        };
+
+                // Intestazioni
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    ws.Cell(1, i + 1).Value = headers[i];
+                    ws.Cell(1, i + 1).Style.Font.Bold = true;
+                }
+
+                // Righe con errore
+                int rowIdx = 2;
+                foreach (var row in errorRows)
+                {
+                    ws.Cell(rowIdx, 1).Value = row.RoleName;
+                    ws.Cell(rowIdx, 2).Value = row.LastName;
+                    ws.Cell(rowIdx, 3).Value = row.FirstName;
+                    ws.Cell(rowIdx, 4).Value = row.CompanyName;
+                    ws.Cell(rowIdx, 5).Value = row.IdentCode;
+                    ws.Cell(rowIdx, 6).Value = row.FiscalCode;
+                    ws.Cell(rowIdx, 7).Value = row.Email;
+                    ws.Cell(rowIdx, 8).Value = row.Phone;
+                    ws.Cell(rowIdx, 9).Value = row.OperUnitCode;
+                    ws.Cell(rowIdx, 10).Value = row.OperUnitDescr;
+                    ws.Cell(rowIdx, 11).Value = row.UserTypeName;
+                    ws.Cell(rowIdx, 12).Value = row.GenderName;
+
+                    rowIdx++;
+                }
+
+                using (var stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+                    return stream.ToArray();
+                }
+            }
+        }
 
 
 

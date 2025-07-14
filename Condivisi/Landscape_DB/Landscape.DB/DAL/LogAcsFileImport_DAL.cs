@@ -37,7 +37,7 @@ namespace Landscape.DB.DAL
             oComm.Parameters.Add("@FileName", SqlDbType.NVarChar, 255).Value = (object)item.FileName ?? DBNull.Value;
             oComm.Parameters.Add("@FileMimeType", SqlDbType.NVarChar, 100).Value = (object)item.FileMimeType ?? DBNull.Value;
             oComm.Parameters.Add("@FileData", SqlDbType.VarBinary).Value = (object)item.FileData ?? DBNull.Value;
-
+            
             SqlParameter oParamOutput = new SqlParameter("@NewId", SqlDbType.Int)
             {
                 Direction = ParameterDirection.Output
@@ -78,6 +78,30 @@ namespace Landscape.DB.DAL
             {
                 throw new Exception("Errore durante l'inserimento del dettaglio di log: " + ex.Message, ex);
             }
+        }
+
+        public int LogAcsFileImportAttachmentAdd(LogAcsFileImportAttachment item)
+        {
+            SqlCommand oComm = new SqlCommand();
+            oComm.Connection = DAL_Conn;
+            oComm.CommandType = CommandType.StoredProcedure;
+            oComm.CommandText = "LogAcsFileImportAttachmentAdd";
+
+            oComm.Parameters.Add("@ImportLogId", SqlDbType.Int).Value = item.ImportLogId;
+            oComm.Parameters.Add("@FileType", SqlDbType.NVarChar, 50).Value = item.FileType;
+            oComm.Parameters.Add("@FileName", SqlDbType.NVarChar, 255).Value = item.FileName ?? (object)DBNull.Value;
+            oComm.Parameters.Add("@FileData", SqlDbType.VarBinary).Value = item.FileData ?? (object)DBNull.Value;
+
+            try
+            {
+                oComm.ExecuteNonQuery();
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante l'inserimento del dettaglio di log: " + ex.Message, ex);
+            }
+
         }
 
         public void LogAcsFileImportDetailAddBulk(List<LogAcsFileImportDetail> details)
@@ -214,6 +238,9 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        
+
 
 
 
