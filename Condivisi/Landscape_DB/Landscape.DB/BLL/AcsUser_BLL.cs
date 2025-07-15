@@ -174,9 +174,12 @@ namespace Landscape.DB.BLL
             Item.TenantName = Util.NullStringToEmpty(dr["TenantName"]);
             Item.AcsUserIdentCode = Util.NullStringToEmpty(dr["AcsUserIdentCode"]);
             Item.AcsUserCompanyID = Util.NullNumberToZero(dr["AcsUserCompanyID"]);
+            Item.AcsUserCompanyName = Util.NullStringToEmpty(dr["AcsCompanyName"]);
             Item.AcsUserRoleID = Util.NullNumberToZero(dr["AcsUserRoleID"]);
+            Item.AcsUserRoleName = Util.NullStringToEmpty(dr["AcsRoleName"]);
             Item.GenderID = Util.NullNumberToZero(dr["GenderID"]);
             Item.AcsUserTypeID = Util.NullNumberToZero(dr["AcsUserTypeID"]);
+            Item.AcsUserTypeName = Util.NullStringToEmpty(dr["AcsUserTypeName"]);
             Item.AcsUserOperUnit = Util.NullStringToEmpty(dr["AcsUserOperUnit"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);

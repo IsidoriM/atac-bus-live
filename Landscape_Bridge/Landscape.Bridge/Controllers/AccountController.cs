@@ -49,18 +49,6 @@ namespace Landscape.Server.Controllers
         public RoleManager<IdentityRole> RoleManager { get; private set; }
         public ISecureDataFormat<AuthenticationTicket> AccessTokenFormat { get; private set; }
 
-        private int GetUserRole()
-        {
-            if (Thread.CurrentPrincipal.IsInRole("Admin")) return 1;
-            if (Thread.CurrentPrincipal.IsInRole("Operator")) return 2;
-            if (Thread.CurrentPrincipal.IsInRole("ReadOnly")) return 3;
-            if (Thread.CurrentPrincipal.IsInRole("System")) return 4;
-            if (Thread.CurrentPrincipal.IsInRole("Technician")) return 5;
-            if (Thread.CurrentPrincipal.IsInRole("AcsOperator")) return 6;
-            if (Thread.CurrentPrincipal.IsInRole("NotifyOnly")) return 7;
-            return -1;
-        }
-
         [CustomAuthorize]
         [Route("UserInfo")]
         public UserInfoViewModel GetUserInfo()
@@ -103,21 +91,6 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage SetCurrentTenant(int TenantID)
         {
             // NON PIU' USATA
-            //try
-            //{
-            //    Global.SetCurrentTenantID(this, TenantID);
-            //    return Request.CreateResponse(HttpStatusCode.OK, TenantID);
-            //}
-            //catch (Exception e)
-            //{
-            //    Log.WriteError("ERROR AccountController.SetCurrentTenant: " + e.Message, "Account", "SetCurrentTenant", "Landscape.Bridge", e);
-
-            //    if (ONE_Config.DebugMode)
-            //        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-            //    else
-            //        return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            //}
-
              return Request.CreateResponse(HttpStatusCode.OK, 0);
         }
 

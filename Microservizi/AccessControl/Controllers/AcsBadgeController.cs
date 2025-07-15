@@ -71,7 +71,7 @@ namespace Landscape.AccessControl.Controllers
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
                 result = AcsBadge_bll.AcsBadgeUpd(Item.UserID, Item.item);
 
-                AcsBadge item = AcsBadge_bll.AcsBadgeGet(0, result, null, null, null, 0, null, 0, 0, 0)[0];
+                AcsBadge item = AcsBadge_bll.AcsBadgeGet(0, result, null, null, null, 0, null, 0, 0, 0).FirstOrDefault();
                 AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, item.AcsBadgeTenantID, AdtEntityType.BADGE, Request, item);
                 AcsBadge_bll.CloseConnection();
 
