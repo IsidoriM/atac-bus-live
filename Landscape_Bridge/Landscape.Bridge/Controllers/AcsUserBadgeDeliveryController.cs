@@ -13,6 +13,8 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.Bridge.Helpers;
+
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsUserBadgeDelivery")]

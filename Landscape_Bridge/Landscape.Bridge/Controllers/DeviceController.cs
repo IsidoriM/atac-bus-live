@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using CallingClasses;
 using Landscape.DB.DML.PersonFilter;
 using Landscape.DB.DML.DeviceFilter;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {

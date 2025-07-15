@@ -6,6 +6,7 @@ using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
 using System.Drawing;
+using Landscape.Bridge.Helpers;
 
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Linq;
