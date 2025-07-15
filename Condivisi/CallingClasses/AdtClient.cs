@@ -93,12 +93,18 @@ public static class AdtClient
         auditTrailDml.AuditTrailTypeID = AuditTrailTypeID;
         auditTrailDml.AuditTrailGroupID = AuditTrailGroupID;
 
-        if(item is Exception) // l'oggetto passato è un'eccezione
+
+        if (item is null)
+        {
+            message = "Acquisizione DML per Audit Trail con riferimento nullo!";
+            auditTrailDml.AuditTrailTypeID = AdtType.ERROR;
+        }
+        else if (item is Exception) // l'oggetto passato è un'eccezione
         {
             Exception ex = (Exception)item;
             message = $"{ex.Message} {ex?.InnerException?.Message}";
         }
-        else if(item is String) // l'oggetto è un messaggio di testo
+        else if (item is String) // l'oggetto è un messaggio di testo
         {
             message = item;
         }
@@ -109,13 +115,13 @@ public static class AdtClient
 
             var cfg = new JsonSerializerSettings
             {
-                ContractResolver = new AuditTrailProps(),
-                Formatting = Formatting.Indented
+                ContractResolver = new AuditTrailProps(),
+                Formatting = Formatting.Indented
             };
 
             message = JsonConvert.SerializeObject(item, cfg);
 
-            if(message.Length < 3)
+            if (message.Length < 3)
                 throw new Exception($"Impossibile scrivere AuditTrail. La classe {item.GetType().Name} non ha alcuna prorietà [JsonAlias] definita.");
         }
 
@@ -135,7 +141,7 @@ public static class AdtClient
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", userSurname = "";
 
         // estraggo controller e API dalla url
-        GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
+        //GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
 
         // oggetto dinamico perché da qui non vedo le DML
         dynamic auditTrailDml = new ExpandoObject();

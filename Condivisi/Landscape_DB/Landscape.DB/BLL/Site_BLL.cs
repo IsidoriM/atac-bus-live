@@ -302,6 +302,9 @@ namespace Landscape.DB.BLL
             Item.CityProvinceID = Util.NullNumberToZero(dr["CityProvinceID"]);
             Item.ProvinceName = Util.NullStringToEmpty(dr["ProvinceName"]);
             Item.SiteSubtypeID = Util.NullNumberToZero(dr["SiteSubtypeID"]);
+            Item.SiteSubtypeName = Util.NullStringToEmpty(dr["SiteSubtypeName"]);
+            Item.EnelSaitID = Util.NullStringToEmpty(dr["EnelSaitID"]);
+            Item.EnelSourceID = Util.NullStringToEmpty(dr["EnelSourceID"]);
             return Item;
         }
 

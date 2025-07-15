@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
@@ -25,6 +26,7 @@ namespace Landscape.DB.DML
         string  _ProvinceName;
 
         int     _SiteSubtypeID;
+        string _SiteSubtypeName;
 
         string _EnelSaitID;
         string _EnelSourceID;
@@ -34,31 +36,43 @@ namespace Landscape.DB.DML
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("Sito ID")]
         public int? SiteID
         {
             get { return _SiteID; }
             set { _SiteID = value; }
         }
+
+        [JsonAlias("Sito Indirizzo")]
         public string SiteAddress
         {
             get { return _SiteAddress; }
             set { _SiteAddress = value; }
         }
+
+        [JsonAlias("Nome Sito")]
         public String SiteName
         {
             get { return _SiteName; }
             set { _SiteName = value; }
         }
+
+        [JsonAlias("Descrizione Sito")]
         public String SiteDescr
         {
             get { return _SiteDescr; }
             set { _SiteDescr = value; }
         }
+
+        [JsonAlias("Latitudine")]
         public Double SiteLatitude
         {
             get { return _SiteLatitude; }
             set { _SiteLatitude = value; }
         }
+
+        [JsonAlias("Longitudine")]
         public Double SiteLongitude
         {
             get { return _SiteLongitude; }
@@ -74,6 +88,13 @@ namespace Landscape.DB.DML
             get { return _SiteTenantName; }
             set { _SiteTenantName = value; }
         }
+
+        [JsonAlias("Sito Tipo")]
+        public string SiteSubtypeName
+        {
+            get { return _SiteSubtypeName; }
+            set { _SiteSubtypeName = value; }
+        }
         public int SiteImgIconID
         {
             get { return _SiteImgIconID; }
@@ -84,16 +105,21 @@ namespace Landscape.DB.DML
             get { return _SiteCityID; }
             set { _SiteCityID = value; }
         }
+
+        [JsonAlias("Nome Citta")]
         public string CityName
         {
             get { return _CityName; }
             set { _CityName = value; }
         }
+
         public int RegionID
         {
             get { return _RegionID; }
             set { _RegionID = value; }
         }
+
+        [JsonAlias("Regione")]
         public string RegionName
         {
             get { return _RegionName; }
@@ -104,6 +130,8 @@ namespace Landscape.DB.DML
             get { return _CityProvinceID; }
             set { _CityProvinceID = value; }
         }
+
+        [JsonAlias("Provincia")]
         public string ProvinceName
         {
             get { return _ProvinceName; }
@@ -114,11 +142,15 @@ namespace Landscape.DB.DML
             get { return _SiteSubtypeID; }
             set { _SiteSubtypeID = value; }
         }
+
+        [JsonAlias("Enel Sait ID")]
         public string EnelSaitID
         {
             get { return _EnelSaitID; }
             set { _EnelSaitID = value; }
         }
+
+        [JsonAlias("Enel Source ID")]
         public string EnelSourceID
         {
             get { return _EnelSourceID; }

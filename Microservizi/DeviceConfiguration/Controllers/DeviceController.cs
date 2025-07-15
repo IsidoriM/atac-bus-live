@@ -12,6 +12,7 @@ using Landscape.DB.DAL;
 using CallingClasses;
 using Landscape.LogController;
 using Landscape.DB.DML.DeviceFilter;
+using System.Linq;
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -57,23 +58,9 @@ namespace Landscape.DeviceConfiguration.Controllers
                 device_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceGet: " + e.Message, "DeviceGet", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceGet: " + e.Message, "DeviceGet", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -88,40 +75,19 @@ namespace Landscape.DeviceConfiguration.Controllers
                 int UserID = Item.UserID;
                 int RoleID = Item.RoleID;
                 device_bll = new Device_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(
-                    Item.item.DeviceID.HasValue ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                    LoggerOperator.Entity.DEVICE,
-                    Item.UserID, Item.RoleID, Item.TenantID,
-                    device_bll);
-                if (Item.item.DeviceID.HasValue) lo.SetOldValue(Item.item.DeviceID.Value);
-                #endregion
+                bool add = Item.UserID == 0;
+
                 result = device_bll.DeviceUpd(Item.UserID, Item.item);
-                #region RDD LoggerOperator
-                lo.SetNewValue(result);
-                lo.StoreLog();
-                #endregion
+                Device device = device_bll.DeviceGet(-1, result, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null).FirstOrDefault();
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.DEVICE, Request, device);
+
                 device_bll.CloseConnection();
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceUpd: " + e.Message, "DeviceUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceUpd: " + e.Message, "DeviceUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -137,23 +103,9 @@ namespace Landscape.DeviceConfiguration.Controllers
                 device_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DevicePosUpd: " + e.Message, "DevicePosUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DevicePosUpd: " + e.Message, "DevicePosUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -169,23 +121,9 @@ namespace Landscape.DeviceConfiguration.Controllers
                 device_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceModelUpd: " + e.Message, "DeviceModelSet", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceModelUpd: " + e.Message, "DeviceModelSet", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -201,23 +139,9 @@ namespace Landscape.DeviceConfiguration.Controllers
                 device_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceLinkUpd: " + e.Message, "DeviceLinkUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceLinkUpd: " + e.Message, "DeviceLinkUpd", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -229,36 +153,17 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 Int32 result;
                 Device_BLL device_bll = new Device_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
-                    LoggerOperator.Entity.DEVICE,
-                    UserID, RoleID, -1,
-                    device_bll); lo.SetOldValue(DeviceID);
-                #endregion
+
+                Device device = device_bll.DeviceGet(-1, DeviceID, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null).FirstOrDefault();
                 result = device_bll.DeviceDel(UserID, DeviceID);
-                #region RDD LoggerOperator
-                lo.StoreLog();
-                #endregion
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.DEVICE, Request, device);
+
                 device_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceDel: " + e.Message, "DeviceDel", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceDel: " + e.Message, "DeviceDel", "Device", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -293,23 +198,9 @@ namespace Landscape.DeviceConfiguration.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Device.DeviceFilterGet: " + e.Message, "DeviceFilterGet", "Device", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Device.DeviceFilterGet: " + e.Message, "DeviceFilterGet", "Device", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {
