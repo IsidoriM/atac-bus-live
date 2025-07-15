@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AlertAction")]
     public class AlertActionController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AlertActionGet/{AlertActionID}/{AlertActionAlertID}")]
         public HttpResponseMessage AlertActionGetAsync(int AlertActionID, int AlertActionAlertID)
         {
@@ -34,7 +35,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AlertActionUpd")]
         public HttpResponseMessage AlertActionUpdAsync(AlertAction Item)
         {
@@ -53,7 +54,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlertActionDel/{AlertActionID}")]
         public HttpResponseMessage AlertActionDelAsync(int AlertActionID)
         {

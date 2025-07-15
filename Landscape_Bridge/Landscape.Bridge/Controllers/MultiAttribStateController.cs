@@ -13,13 +13,16 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("MultiAttribState")]
     public class MultiAttribStateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateGet/{MultiAttribStateID}/{MultiAttribID}/{IconID}/{PageNumber}/{PageSize}/{MultiAttribStateName}/{MultiAttribName}")]
         public HttpResponseMessage MultiAttribStateGetAsync(int MultiAttribStateID, int MultiAttribID, int IconID, int PageNumber, int PageSize, String MultiAttribStateName, String MultiAttribName)
         {
@@ -49,7 +52,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("MultiAttribStateUpd")]
         public HttpResponseMessage MultiAttribStateUpdAsync(MultiAttribState Item)
         {
@@ -69,6 +72,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateDel/{MultiAttribStateID}")]
         public HttpResponseMessage MultiAttribStateDelAsync(int MultiAttribStateID)
         {

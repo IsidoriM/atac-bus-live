@@ -13,6 +13,8 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
@@ -20,7 +22,7 @@ namespace Landscape.Server.Controllers
     public class AcsMDGController : ApiController
     {
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsMDGUserBadgeUpd")]
         public HttpResponseMessage AcsMDGUserBadgeUpdAsync(ModelMDGUserBadge Param)
         {

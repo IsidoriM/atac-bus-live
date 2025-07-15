@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 
 namespace Landscape.Server.Controllers
@@ -14,7 +15,7 @@ namespace Landscape.Server.Controllers
     public class LogAcsFileImportController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("LogAcsFileImportGet/{Logger}")]
         public HttpResponseMessage LogAcsFileImportGet(string Logger)
         {
@@ -32,7 +33,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("LogAcsFileImportDetailGet/{importLogId}")]
         public HttpResponseMessage LogAcsFileImportDetailGet(string importLogId)
         {
@@ -50,7 +51,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
         public HttpResponseMessage LogAcsFileImportDownloadFile(string importLogId)
         {

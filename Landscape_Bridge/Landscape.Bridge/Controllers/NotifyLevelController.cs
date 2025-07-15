@@ -12,13 +12,24 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
+
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
+using CallingClasses;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("NotifyLevel")]
     public class NotifyLevelController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyLevelGetAsync(int PageNumber, int PageSize)
         {
@@ -81,6 +92,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelDel/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelDelAsync(int NotifyLevelID)
         {

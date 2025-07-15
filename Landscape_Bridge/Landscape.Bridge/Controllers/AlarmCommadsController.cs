@@ -1,4 +1,7 @@
 ﻿using CallBridge;
+using corespace;
+using Landscape.Bridge.Helpers;
+using CallBridge;
 using CallingClasses;
 using corespace;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -20,7 +23,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AlarmCommands")]
     public class AlarmCommadsController : ApiController
     {
-        [Authorize(Roles = "System, Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlarmCommandsGet/{SiteID}/{DeviceID}/{AttribID}/{MultiAttribStateID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AlarmCommandsGetAsync(int SiteID, int DeviceID, int AttribID, int MultiAttribStateID, int PageNumber, int PageSize)
         {
@@ -60,6 +63,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AlarmCommandsDel/{AlarmCommandsID}")]
         public HttpResponseMessage AlarmCommandsDelAsync(int AlarmCommandsID)
         {

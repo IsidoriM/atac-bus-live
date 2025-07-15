@@ -12,13 +12,15 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("NotifyTime")]
     public class NotifyTimeController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyTimeGet/{NotifyTimeID}/{NotifyTimeName}/{NotifyTimeHourStart}/{NotifyTimeHourEnd}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyTimeGetAsync(int NotifyTimeID, string NotifyTimeName, string NotifyTimeHourStart, string NotifyTimeHourEnd,
             int PageNumber, int PageSize)
@@ -36,7 +38,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyTimeUpd")]
         public HttpResponseMessage NotifyTimeUpdAsync(NotifyTime Item)
         {
@@ -62,7 +64,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyTimeDel/{NotifyTimeID}")]
         public HttpResponseMessage NotifyTimeDelAsync(int NotifyTimeID)
         {

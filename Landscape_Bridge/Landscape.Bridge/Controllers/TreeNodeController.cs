@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("TreeNode")]
     public class TreeNodeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TreeNodeGet/{TreeNodeID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage TreeNodeGetAsync(int TreeNodeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
@@ -33,7 +34,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TreeNodeGetParent/{ChildrenDeviceModelID}/{SiteID}")]
         public HttpResponseMessage TreeNodeGetParentAsync(int ChildrenDeviceModelID, int SiteID)
         {
@@ -49,7 +50,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("TreeNodeUpd")]
         public HttpResponseMessage TreeNodeUpdAsync(TreeNode Item)
         {
@@ -66,7 +67,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TreeNodeDel/{TreeNodeID}")]
         public HttpResponseMessage TreeNodeDelAsync(int TreeNodeID)
         {
@@ -82,7 +83,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TreeNodeChkAdd/{TreeNodeDeviceTypeID}/{TreeNodeParentDeviceTypeID}")]
         public HttpResponseMessage TreeNodeChkAddAsync(int TreeNodeDeviceTypeID, int TreeNodeParentDeviceTypeID)
         {

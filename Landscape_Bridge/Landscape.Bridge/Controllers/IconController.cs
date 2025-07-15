@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("Icon")]
 	public class IconController : ApiController
 	{
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("IconGet/{IconID}/{GetImage}/{PageNumber}/{PageSize}/{IconName}")]
         public HttpResponseMessage IconGetAsync(int IconID, int GetImage, int PageNumber, int PageSize, String IconName)
 		{

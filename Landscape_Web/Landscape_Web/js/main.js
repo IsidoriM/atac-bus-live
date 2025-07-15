@@ -878,7 +878,6 @@ function checkPermitted(page, action) {
     return foundIdentity(page, action)   
 }
 function checkPermitted_page(action) {
-    debugger;
     const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
     var currentPageUrl = window.location.href;
     var aspxPage = currentPageUrl.match(/[^\/]+\.aspx/);
@@ -889,7 +888,6 @@ function checkPermitted_page(action) {
     return list_page.some(x => x.value == action);
 }
 function foundIdentity(pages, action) {
-    debugger;
     if ($.cookie('checkPermissions') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
             var ability = checkMenuAbility(pages);
@@ -910,7 +908,7 @@ function foundIdentity(pages, action) {
 
 function checkMenuAbility(pages) {
     let cont = 0;
-    debugger;
+
 
     if (Array.isArray(pages) && pages.length == 1) {
         switch (pages[0]) {

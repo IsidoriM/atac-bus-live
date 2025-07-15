@@ -13,13 +13,15 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsUserBadge")]
     public class AcsUserBadgeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeGet/{AcsUserBadgeID}/{AcsUserID}/{AcsBadgeID}/{AcsUserBadgeDateStart}" +
             "/{AcsUserBadgeDateEnd}/{AcsUserBadgeActive}/{AcsUserBadgeOffline}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserBadgeGetAsync(int AcsUserBadgeID, int AcsUserID, int AcsBadgeID, string AcsUserBadgeDateStart,
@@ -41,7 +43,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeAssignmentGet/{AcsUserBadgeID}/{AcsUserID}/{AcsBadgeID}/{AcsUserName}/{AcsUserLastName}/{AcsUserFiscalCode}/" +
             "{AcsUserTenantID}/{AcsBadgeCode}/{AcsBadgeCode2}/{AcsBadgeSN}/{AcsBadgeTenantID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserBadgeAssignmentGetAsync(int AcsUserBadgeID, int AcsUserID, int AcsBadgeID, string AcsUserName,
@@ -62,7 +64,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserBadgeUpd")]
         public HttpResponseMessage AcsUserBadgeUpdAsync(AcsUserBadge Item)
         {
@@ -88,7 +90,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeDel/{AcsUserBadgeID}")]
         public HttpResponseMessage AcsUserBadgeDelAsync(int AcsUserBadgeID)
         {
@@ -106,7 +108,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserBadgeFilterGet")]
         public HttpResponseMessage AcsUserBadgeFilterGet(AcsUserBadgeFilter param)
         {

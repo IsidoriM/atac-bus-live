@@ -12,13 +12,22 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Notifier")]
     public class NotifierController : ApiController
     {
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("FormatAlarmText/{MultiattribID}/{MultiAttribStateID}/{DeviceID}/{ConfigID}/{ConfigValue}")]
         public HttpResponseMessage FormatAlarmTextAsync(int MultiattribID, int MultiAttribStateID, int DeviceID, int ConfigID, int ConfigValue)
         {
@@ -37,6 +46,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("SendEmail")]
         public HttpResponseMessage SendEmailAsync(Email email)
         {
@@ -57,6 +67,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("UpdateConfig")]
         public HttpResponseMessage UpdateConfigAsync()
         {

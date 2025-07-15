@@ -12,13 +12,23 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
+
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AreaDevice")]
     public class AreaDeviceController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AreaDeviceGet/{AreaDeviceID}/{PageNumber}/{PageSize}/{AreaName}/{DeviceName}")]
         public HttpResponseMessage AreaDeviceGetAsync(int AreaDeviceID, int PageNumber, int PageSize, String AreaName, String DeviceName)
         {

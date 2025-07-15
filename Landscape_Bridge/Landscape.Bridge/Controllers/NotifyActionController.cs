@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
-
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyAction")]
     public class NotifyActionController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyActionGet")]
         public HttpResponseMessage NotifyActionGetAsync()
         {
@@ -34,7 +34,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyActionLevelGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyActionLevelGetAsync(int NotifyLevelID)
         {
@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyActionLevelUpd")]
         public HttpResponseMessage NotifyActionLevelUpdAsync(NotifyActionLevelParam Params)
         {

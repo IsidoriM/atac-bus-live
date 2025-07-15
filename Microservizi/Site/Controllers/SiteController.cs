@@ -12,6 +12,7 @@ using Landscape.DB.DAL;
 using Landscape.LogController;
 using CallingClasses;
 using Landscape.DB.DML.SiteFilter;
+using System.Linq;
 
 namespace Landscape.WebSite.Controllers
 {
@@ -30,24 +31,10 @@ namespace Landscape.WebSite.Controllers
 				site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteGet: " + e.Message, "SiteGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteGet: " + e.Message, "SiteGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -62,24 +49,10 @@ namespace Landscape.WebSite.Controllers
 				Site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteUserGet: " + e.Message, "SiteUserGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteUserGet: " + e.Message, "SiteUserGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -94,23 +67,9 @@ namespace Landscape.WebSite.Controllers
                 Site_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Site.SiteSubtypeGet: " + e.Message, "SiteSubtypeGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SiteSubtypeGet: " + e.Message, "SiteSubtypeGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -125,23 +84,9 @@ namespace Landscape.WebSite.Controllers
                 Site_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Site.SiteTypeGet: " + e.Message, "SiteTypeGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SiteTypeGet: " + e.Message, "SiteTypeGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -156,24 +101,10 @@ namespace Landscape.WebSite.Controllers
 				site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteInfoGet: " + e.Message, "SiteInfoGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteInfoGet: " + e.Message, "SiteInfoGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -188,23 +119,9 @@ namespace Landscape.WebSite.Controllers
                 site_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Site.RegionGet: " + e.Message, "RegionGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.RegionGet: " + e.Message, "RegionGet", "Site", "Landscape.WebSite", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -216,40 +133,22 @@ namespace Landscape.WebSite.Controllers
 			{
 				Int32 result;
 				Site_BLL site_bll = new Site_BLL();
-				#region RDD LoggerOperator
-				LoggerOperator lo = new LoggerOperator(
-				   Item.item.SiteID.HasValue ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-				   LoggerOperator.Entity.SITE,
-				   Item.UserID, Item.RoleID, Item.TenantID,
-				   site_bll);
-				if (Item.item.SiteID.HasValue) lo.SetOldValue(Item.item.SiteID.Value);
-				#endregion
-				result = site_bll.SiteUpd(Item.UserID, Item.item);
-				#region RDD LoggerOperator
-				lo.SetNewValue(result);
-				lo.StoreLog();
-				#endregion
-				site_bll.CloseConnection();
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteUpd: " + e.Message, "SiteUpd", "Site", "Landscape.WebSite", e);
+                bool add = Item.UserID == 0;
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                result = site_bll.SiteUpd(Item.UserID, Item.item);
+
+                Site site = site_bll.SiteGet(-1, result, null, null, null, null, 0, 0).FirstOrDefault();
+
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.SITE, Request, site);
+
+
+                site_bll.CloseConnection();
+				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteUpd: " + e.Message, "SiteUpd", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 		}
 
 		[HttpPost, Route("SitePositionUpd")]
@@ -275,24 +174,10 @@ namespace Landscape.WebSite.Controllers
 				site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SitePositionUpd: " + e.Message, "SitePositionUpd", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SitePositionUpd: " + e.Message, "SitePositionUpd", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -303,37 +188,18 @@ namespace Landscape.WebSite.Controllers
 			{
 				Int32 result;
 				Site_BLL site_bll = new Site_BLL();
-				#region RDD LoggerOperator
-				LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
-					LoggerOperator.Entity.SITE,
-                    UserID, RoleID, -1,
-					site_bll); lo.SetOldValue(SiteID);
-				#endregion
-				result = site_bll.SiteDel(UserID, SiteID);
-				#region RDD LoggerOperator
-				lo.StoreLog();
-				#endregion
-				site_bll.CloseConnection();
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteDel: " + e.Message, "SiteDel", "Site", "Landscape.WebSite", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                Site site = site_bll.SiteGet(-1, SiteID, null, null, null, null, 0, 0).FirstOrDefault();
+                result = site_bll.SiteDel(UserID, SiteID);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.SITE, Request, site);
+
+                site_bll.CloseConnection();
+				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteDel: " + e.Message, "SiteDel", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -348,24 +214,10 @@ namespace Landscape.WebSite.Controllers
 				location_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Site.SiteTenantGet: " + e.Message, "SiteTenantGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
 			catch (Exception e)
 			{
-				Log.WriteError("ERROR Site.SiteTenantGet: " + e.Message, "SiteTenantGet", "Site", "Landscape.WebSite", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 		}
 
@@ -400,23 +252,9 @@ namespace Landscape.WebSite.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Site.SiteFilterGet: " + e.Message, "SiteFilterGet", "Site", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Site.SiteFilterGet: " + e.Message, "SiteFilterGet", "Site", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {

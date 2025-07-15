@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -16,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("View")]
     public class ViewController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewGet/{ViewID}/{PageNumber}/{PageSize}/{ViewName}/{Patrol}")]
         public HttpResponseMessage ViewGet(int ViewID, int PageNumber, int PageSize, String ViewName, int Patrol)
         {
@@ -32,7 +33,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ViewUpd")]
         public HttpResponseMessage ViewUpd(View Item)
         {
@@ -48,7 +49,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewDel/{ViewID}")]
         public HttpResponseMessage ViewDel(int ViewID)
         {

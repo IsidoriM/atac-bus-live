@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
-
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
@@ -17,7 +17,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("ValueType")]
     public class ValueTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ValueTypeGet/{ValueTypeID}/{PageNumber}/{PageSize}/{ValueTypeName}")]
         public HttpResponseMessage ValueTypeGetAsync(int ValueTypeID, int PageNumber, int PageSize, String ValueTypeName)
         {
@@ -33,7 +33,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("ValueTypeUpd")]
         public HttpResponseMessage ValueTypeUpdAsync(Landscape.DB.DML.ValueType Item)
         {
@@ -50,7 +50,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("ValueTypeDel/{ValueTypeID}")]
         public HttpResponseMessage ValueTypeDelAsync(int ValueTypeID)
         {

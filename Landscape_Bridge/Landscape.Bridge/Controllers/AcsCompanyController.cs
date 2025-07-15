@@ -10,13 +10,14 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsCompany")]
     public class AcsCompanyController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCompanyGet/{AcsCompanyID}/{AcsCompanyName}/{AcsCompanyDescription}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsCompanyGetAsync(int AcsCompanyID, string AcsCompanyName, string AcsCompanyDescription,int PageNumber, int PageSize)
         {
@@ -33,7 +34,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsCompanyUpd")]
         public HttpResponseMessage AcsCompanyUpdAsync(AcsCompany Item)
         {
@@ -51,7 +52,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCompanyDel/{AcsCompanyID}")]
         public HttpResponseMessage AcsCompanyDelAsync(int AcsCompanyID)
         {

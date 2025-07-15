@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
@@ -45,26 +46,36 @@ namespace Landscape.DB.DML
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("ID dispositivo")]
         public int? DeviceID
         {
             get { return _DeviceID; }
             set { _DeviceID = value; }
         }
+
+        [JsonAlias("Nome dispositivo")]
         public String DeviceName
         {
             get { return _DeviceName; }
             set { _DeviceName = value; }
         }
+
+        [JsonAlias("Descrizione dispositivo")]
         public String DeviceDescr
         {
             get { return _DeviceDescr; }
             set { _DeviceDescr = value; }
         }
+
+        [JsonAlias("Numero di serie dispositivo")]
         public String DeviceSerialNumb
         {
             get { return _DeviceSerialNumb; }
             set { _DeviceSerialNumb = value; }
         }
+
+        [JsonAlias("Nome modello dispositivo")]
         public String DeviceModelName
         {
             get { return _DeviceModelName; }
@@ -115,6 +126,8 @@ namespace Landscape.DB.DML
             get { return _DeviceSubLocationID; }
             set { _DeviceSubLocationID = value; }
         }
+
+        [JsonAlias("Nome Ubicazione")]
         public String LocationName
         {
             get { return _LocationName; }
@@ -125,6 +138,8 @@ namespace Landscape.DB.DML
             get { return _DeviceSiteID; }
             set { _DeviceSiteID = value; }
         }
+
+        [JsonAlias("Nome Sito")]
         public String SiteName
         {
             get { return _SiteName; }
@@ -160,6 +175,8 @@ namespace Landscape.DB.DML
             get { return _DeviceSubPlanPosY; }
             set { _DeviceSubPlanPosY = value; }
         }
+
+        [JsonAlias("Nome tipo dispositivo")]
         public String DeviceTypeName
         {
             get { return _DeviceTypeName; }

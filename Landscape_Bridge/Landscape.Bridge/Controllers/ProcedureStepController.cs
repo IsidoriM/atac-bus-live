@@ -12,12 +12,21 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
 
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
+
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("ProcedureStep")]
     public class ProcedureStepController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureStepGet/{ProcedureStepID}/{ProcedureStepProcedureID}/{PageNumber}/{PageSize}/{ProcedureStepDescr}")]
         public HttpResponseMessage ProcedureStepGetAsync(int ProcedureStepID, int ProcedureStepProcedureID, int PageNumber, int PageSize, String ProcedureStepDescr)
         {
@@ -31,11 +40,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ProcedureStepUpd")]
         public HttpResponseMessage ProcedureStepUpdAsync(ProcedureStep Item)
         {
@@ -55,6 +62,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureStepDel/{ProcedureStepID}")]
         public HttpResponseMessage ProcedureStepDelAsync(int ProcedureStepID)
         {
@@ -73,6 +81,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureStepSwp/{ProcedureStepID1}/{ProcedureStepID2}/{ProcedureStepOrder1}/{ProcedureStepOrder2}")]
         public HttpResponseMessage ProcedureStepSwpAsync(int ProcedureStepID1, int ProcedureStepID2,
                                                     int ProcedureStepOrder1, int ProcedureStepOrder2)

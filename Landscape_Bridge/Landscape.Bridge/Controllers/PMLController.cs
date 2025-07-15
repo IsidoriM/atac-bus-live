@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("PML")]
     public class PMLController : ApiController
     {
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("Alive/{DeviceID}")]
         public HttpResponseMessage AliveAsync(int DeviceID)
         {
@@ -35,7 +36,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("PmlParent/{DeviceID}")]
         public HttpResponseMessage PmlParentAsync(int DeviceID)
         {

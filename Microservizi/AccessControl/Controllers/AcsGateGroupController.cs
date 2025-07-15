@@ -7,6 +7,7 @@ using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
@@ -28,23 +29,9 @@ namespace Landscape.AccessControl.Controllers
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroup.AcsGateGroupGet: " + e.Message, "AcsGateGroupGet", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroup.AcsGateGroupGet: " + e.Message, "AcsGateGroupGet", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -56,39 +43,18 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsGateGroup_BLL AcsGateGroup_bll = new AcsGateGroup_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(
-                   Item.item.AcsGateGroupID > 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                   LoggerOperator.Entity.ACS_ZONE,
-                   Item.UserID, Item.RoleID, Item.TenantID,
-                   AcsGateGroup_bll);
-                if (Item.item.AcsGateGroupID > 0) lo.SetOldValue(Item.item.AcsGateGroupID);
-                #endregion
+                bool add = Item.UserID == 0;
+
                 result = AcsGateGroup_bll.AcsGateGroupUpd(Item.UserID, Item.item);
-                #region RDD LoggerOperator
-                lo.SetNewValue(result);
-                lo.StoreLog();
-                #endregion
+                AcsGateGroup group = AcsGateGroup_bll.AcsGateGroupGet(-1, result, null, 0, null, 0, 0).FirstOrDefault();
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.GROUP, Request, group);
+
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroup.AcsGateGroupUpd: " + e.Message, "AcsGateGroupUpd", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroup.AcsGateGroupUpd: " + e.Message, "AcsGateGroupUpd", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -126,23 +92,9 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroup.AcsGateGroupFilterGet: " + e.Message, "AcsGateGroupFilterGet", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroup.AcsGateGroupFilterGet: " + e.Message, "AcsGateGroupFilterGet", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {
@@ -159,36 +111,17 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsGateGroup_BLL AcsGateGroup_bll = new AcsGateGroup_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
-                    LoggerOperator.Entity.ACS_ZONE,
-                    UserID, RoleID, -1,
-                    AcsGateGroup_bll); lo.SetOldValue(AcsGateGroupID);
-                #endregion
+
+                AcsGateGroup group = AcsGateGroup_bll.AcsGateGroupGet(-1, AcsGateGroupID, null, 0, null, 0, 0).FirstOrDefault();
                 result = AcsGateGroup_bll.AcsGateGroupDel(UserID, AcsGateGroupID);
-                #region RDD LoggerOperator
-                lo.StoreLog();
-                #endregion
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.GROUP, Request, group);
+
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroup.AcsGateGroupDel: " + e.Message, "AcsGateGroupDel", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroup.AcsGateGroupDel: " + e.Message, "AcsGateGroupDel", "AcsGateGroup", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }

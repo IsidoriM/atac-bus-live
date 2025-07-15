@@ -11,13 +11,14 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("DeviceType")]
     public class DeviceTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceTypeGet/{DeviceTypeID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage DeviceTypeGetAsync(int DeviceTypeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
@@ -31,11 +32,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("StatValueDeviceTypeGet")]
         public HttpResponseMessage StatValueDeviceTypeGetAsync()
         {
@@ -54,6 +53,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("DeviceTypeUpd")]
         public HttpResponseMessage DeviceTypeUpdAsync(DeviceType Item)
         {

@@ -11,13 +11,15 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.UI.WebControls.WebParts;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsBadgeType")]
     public class AcsBadgeTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeTypeGet/{AcsBadgeTypeID}/{AcsBadgeTypeName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeTypeGetAsync(int AcsBadgeTypeID, string AcsBadgeTypeName, int PageNumber, int PageSize)
         {
@@ -35,7 +37,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsBadgeTypeUpd")]
         public HttpResponseMessage AcsBadgeTypeUpdAsync(AcsBadgeType Item)
         {
@@ -54,7 +56,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeTypeDel/{AcsBadgeTypeID}")]
         public HttpResponseMessage AcsBadgeTypeDelAsync(int AcsBadgeTypeID)
         {

@@ -12,12 +12,21 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
 
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
+
 namespace Landscape.Server.Controllers
 {
 	[RoutePrefix("MultiAttrib")]
 	public class MultiAttribController : ApiController
 	{
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribGet/{MultiAttribID}/{PageNumber}/{PageSize}/{MultiAttribName}")]
         public HttpResponseMessage MultiAttribGetAsync(int MultiAttribID, int PageNumber, int PageSize, String MultiAttribName)
 		{

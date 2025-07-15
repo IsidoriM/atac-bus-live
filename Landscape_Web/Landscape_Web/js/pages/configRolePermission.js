@@ -321,7 +321,7 @@ function popolateTags() {
                 let selected = "";
                 if (self?.selected?.()) {
                     const selectedIds = self.selected().AuthTagID.split(',').map(id => parseInt(id.trim()));
-                    if (selectedIds.includes(tag.AuthTagID)) {
+                    if (selectedIds.includes(tag.AuthTagID) || self.selected().RoleID == 1) {
                         selected = 'selected';
                     }
                 }
@@ -362,6 +362,7 @@ function popolateTags() {
 
         // Gestione click su gruppi
         $('#checkboxRoleTags_chosen').on('click', function () {
+         
             const self = this;
             $(self).find('.group-result').css('pointer-events', 'none');
             setTimeout(() => {
@@ -374,6 +375,7 @@ function popolateTags() {
         });
 
         $('#checkboxRoleTags_chosen').on('click', '.group-result', function () {
+            
             const unselected = $(this).nextUntil('.group-result').not('.result-selected');
             if (unselected.length) {
                 unselected.trigger('mouseup');
@@ -388,6 +390,7 @@ function popolateTags() {
         $("li.search-choice").each(function () {
             currentCl͏ass = 'even-group-parent';
             const nomignolo = $(this).find("b").text().trim();
+            groupClassMap = {};
             if (nomignolo) {
                 if (!groupClassMap[nomignolo]) {
                     // Da la classe a͏ttuale al gruppo
@@ -402,8 +405,12 @@ function popolateTags() {
 }
 
 
-function setTagsFE(elem,tags) {
-    const ids = tags.split(',').map(id => parseInt(id.trim()));
+function setTagsFE(elem,roleID, tags) {
+    var ids = tags.split(',').map(id => parseInt(id.trim()));
+    if (roleID == 1) {
+        return "ALL"
+    }
+
     const names = ids.map(id => {
         const tag = allTags.find(tag => tag.AuthTagID === id);
         return tag ? tag.AuthTagName : null;
@@ -424,7 +431,7 @@ function setTagsFE(elem,tags) {
     if (cell) {
         var bg = names_tooltip.join('<br>')
         activeTooltipByElement(cell, bg)
-        elem.textContent = truncatedNames;
+        //elem.textContent = truncatedNames;
     }
 
     return truncatedNames;

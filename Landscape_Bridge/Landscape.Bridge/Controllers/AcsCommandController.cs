@@ -11,13 +11,15 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.UI.WebControls.WebParts;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsCommand")]
     public class AcsCommandController : ApiController
     {
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCommandGet/{Param}")]
         public HttpResponseMessage AcsCommandGetAsync(int Param)
         {
@@ -36,7 +38,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCommandDel/{AcsCommandID}")]
         public HttpResponseMessage AcsCommandDelAsync(int AcsCommandID)
         {

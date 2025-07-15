@@ -5,6 +5,8 @@ using Landscape.DB.DML;
 using System;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 
 namespace Landscape.Server.Controllers
@@ -13,7 +15,7 @@ namespace Landscape.Server.Controllers
     public class LookupServiceController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("LookupServiceGet")]
         public HttpResponseMessage LogAcsFileImportGet()
         {

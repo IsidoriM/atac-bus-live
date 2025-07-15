@@ -1,5 +1,9 @@
 using CallBridge;
 using corespace;
+using Landscape.Bridge.Helpers;
+using Landscape.DB.DML;
+using CallBridge;
+using corespace;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
@@ -17,7 +21,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("DeviceModel")]
     public class DeviceModelController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceModelGet/{DeviceModelID}/{PageNumber}/{PageSize}/{DeviceModelName}")]
         public HttpResponseMessage DeviceModelGetAsync(int DeviceModelID, int PageNumber, int PageSize, String DeviceModelName)
         {
@@ -36,6 +40,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("StatValueDeviceModelGet")]
         public HttpResponseMessage StatValueDeviceModelGetAsync()
         {
@@ -54,6 +59,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("DeviceModelUpd")]
         public HttpResponseMessage DeviceModelUpdAsync(DeviceModel Item)
         {
@@ -73,6 +79,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceModelDel/{DeviceModelID}")]
         public HttpResponseMessage DeviceModelDelAsync(int DeviceModelID)
         {

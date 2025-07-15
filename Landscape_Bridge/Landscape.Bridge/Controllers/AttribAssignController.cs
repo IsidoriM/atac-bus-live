@@ -14,6 +14,15 @@ using System.Threading.Tasks;
 using System.Web.Http;
 using WebGrease.Css.Ast.Selectors;
 
+using Landscape.DB.BLL;
+using Landscape.DB.DML;
+using Landscape.DB.DAL;
+using CallBridge;
+using corespace;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Landscape.Bridge.Helpers;
+
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AttribAssign")]
@@ -69,7 +78,7 @@ namespace Landscape.Server.Controllers
             //return response;
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDeviceTypeGet/{DeviceTypeID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceTypeGetAsync(int DeviceTypeID, int HidePML)
         {

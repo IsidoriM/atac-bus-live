@@ -15,13 +15,14 @@ using System.Threading.Tasks;
 using CallingClasses;
 using Landscape.DB.DML.PersonFilter;
 using Landscape.DB.DML.DeviceFilter;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
 	[RoutePrefix("Device")]
 	public class DeviceController : ApiController
 	{
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage DeviceGetAsync(   int DeviceID,
                                                 int DeviceClassID,
@@ -54,7 +55,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
 		[HttpPost, Route("DeviceUpd")]
 		public HttpResponseMessage DeviceUpdAsync(Device Item)
         {
@@ -82,7 +83,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("DevicePosUpd/{DeviceID}/{DevicePlanPosX}/{DevicePlanPosY}/{IsSubPlan}")]
         public HttpResponseMessage DevicePosUpdAsync(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
         {
@@ -120,7 +121,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceLinkUpd/{DeviceID}/{DeviceLinkID}")]
         public HttpResponseMessage DeviceLinkUpdAsync(int DeviceID, int DeviceLinkID)
         {
@@ -157,7 +158,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("DeviceFilterGet")]
         public HttpResponseMessage DeviceFilterGet(DeviceFilter param)
         {

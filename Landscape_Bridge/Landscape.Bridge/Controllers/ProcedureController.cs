@@ -11,13 +11,16 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Procedure")]
     public class ProcedureController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureGet/{ProcedureID}/{ProcedureDeviceID}/{ProcedureDeviceTypeID}/" +
                         "{ProcedureDeviceModelID}/{ProcedureMultiAttribStateID}/" +
                         "{PageNumber}/{PageSize}/{ProcedureName}/{ProcedureDescr}")]
@@ -46,10 +49,10 @@ namespace Landscape.Server.Controllers
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
-            
+
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureAlarmGet/{DeviceID}/{MultiAttribStateID}")]
         public HttpResponseMessage ProcedureAlarmGetAsync(int DeviceID, int MultiAttribStateID)
         {
@@ -68,6 +71,7 @@ namespace Landscape.Server.Controllers
         }
 
         [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ProcedureUpd")]
         public HttpResponseMessage ProcedureUpdAsync(Procedure Item)
         {

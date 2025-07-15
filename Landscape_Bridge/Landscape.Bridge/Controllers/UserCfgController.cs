@@ -14,13 +14,14 @@ using System.Web.UI.WebControls.WebParts;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("UserCfg")]
     public class UserCfgController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("UserCfgGet/{UserCfgPageName}")]
         public HttpResponseMessage UserCfgGet(string UserCfgPageName)
         {
@@ -35,7 +36,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("UserCfgUpd")]
         public HttpResponseMessage UserCfgUpd(UserCfgUpdParam Item)
         {
@@ -51,7 +52,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("UserCfgAllUpd")]
         public HttpResponseMessage UserCfgAllUpd(UserCfgAllUpdParam Item)
         {
