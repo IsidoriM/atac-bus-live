@@ -21,25 +21,55 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AttribGet/{AttribID}/{FromPmlOnly}/{PageNumber}/{PageSize}/{AttribName}")]
         public HttpResponseMessage AttribGetAsync(int AttribID, int FromPmlOnly, int PageNumber, int PageSize, String AttribName)
 		{
-            string command = core.getUrl($"Attrib/AttribGet/{AttribID.ToString()}/{FromPmlOnly.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Attrib/AttribGet/{AttribID.ToString()}/{FromPmlOnly.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin")]
 		[HttpPost, Route("AttribUpd")]
 		public HttpResponseMessage AttribUpdAsync(Attrib Item)
 		{
-            StringContent parameter = core.Content<Attrib>(Item);
-            string command = core.getUrl("Attrib/AttribUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Attrib>(Item);
+                string command = core.getUrl("Attrib/AttribUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles="Admin")]
 		[HttpGet, Route("AttribDel/{AttribID}")]
 		public HttpResponseMessage AttribDelAsync(int AttribID)
 		{
-            string command = core.getUrl($"Attrib/AttribDel/{AttribID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Attrib/AttribDel/{AttribID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

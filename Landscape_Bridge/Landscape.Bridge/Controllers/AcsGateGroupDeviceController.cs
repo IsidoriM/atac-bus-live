@@ -1,6 +1,7 @@
 ﻿using CallBridge;
 using CallingClasses;
 using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -21,31 +22,61 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsGateGroupDeviceGet/{AcsGateGroupDeviceID}/{DeviceID}/{AcsGateGroupID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsGateGroupDeviceGetAsync(int AcsGateGroupDeviceID, int DeviceID, int AcsGateGroupID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceGet/{AcsGateGroupDeviceID.ToString()}/{DeviceID.ToString()}/{AcsGateGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceGet/{AcsGateGroupDeviceID.ToString()}/{DeviceID.ToString()}/{AcsGateGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+          
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsGateGroupDeviceUpd")]
         public HttpResponseMessage AcsGateGroupDeviceUpdAsync(AcsGateGroupDevice Item)
         {
-            acsGateGroupDevice acs = new acsGateGroupDevice()
+           
+
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<acsGateGroupDevice>(acs);
-            string command = core.getUrl("AcsGateGroupDevice/AcsGateGroupDeviceUpd");
-            return this.CallPost(command, parameter);
+                acsGateGroupDevice acs = new acsGateGroupDevice()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<acsGateGroupDevice>(acs);
+                string command = core.getUrl("AcsGateGroupDevice/AcsGateGroupDeviceUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}")]
         public HttpResponseMessage AcsGateGroupDeviceDelAsync(int AcsGateGroupDeviceID)
         {
-            string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsGateGroupDevice/AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
 

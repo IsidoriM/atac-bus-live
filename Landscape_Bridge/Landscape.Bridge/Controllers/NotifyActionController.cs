@@ -21,25 +21,56 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyActionGet")]
         public HttpResponseMessage NotifyActionGetAsync()
         {
-            string command = core.getUrl($"NotifyAction/NotifyActionGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifyAction/NotifyActionGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("NotifyActionLevelGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyActionLevelGetAsync(int NotifyLevelID)
         {
-            string command = core.getUrl($"NotifyAction/NotifyActionLevelGet/{NotifyLevelID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifyAction/NotifyActionLevelGet/{NotifyLevelID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpPost, Route("NotifyActionLevelUpd")]
         public HttpResponseMessage NotifyActionLevelUpdAsync(NotifyActionLevelParam Params)
         {
-            StringContent parameter = core.Content<NotifyActionLevelParam>(Params);
-            string command = core.getUrl("NotifyAction/NotifyActionLevelUpd");
-            return this.CallPost(command, parameter);
+
+            try
+            {
+                StringContent parameter = core.Content<NotifyActionLevelParam>(Params);
+                string command = core.getUrl("NotifyAction/NotifyActionLevelUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+            
         }
     }
 }

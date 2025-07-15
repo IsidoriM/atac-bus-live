@@ -21,25 +21,55 @@ namespace Landscape.Server.Controllers
 		[HttpGet, Route("GrantGet/{GrantID}")]
 		public HttpResponseMessage GrantGetAsync(int GrantID)
 		{
-            string command = core.getUrl($"Grant/GrantGet/{GrantID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Grant/GrantGet/{GrantID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles="Admin")]
 		[HttpPost, Route("GrantUpd")]
 		public HttpResponseMessage GrantUpdAsync(Grant Item)
 		{
-            StringContent parameter = core.Content<Grant>(Item);
-            string command = core.getUrl("Grant/GrantUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Grant>(Item);
+                string command = core.getUrl("Grant/GrantUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles="Admin")]
 		[HttpGet, Route("GrantDel/{GrantID}")]
 		public HttpResponseMessage GrantDelAsync(int GrantID)
 		{
-            string command = core.getUrl($"Grant/GrantDel/{GrantID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Grant/GrantDel/{GrantID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

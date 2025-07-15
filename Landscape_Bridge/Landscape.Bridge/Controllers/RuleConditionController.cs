@@ -21,25 +21,55 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("RuleConditionGet/{RuleConditionID}/{RuleConditionRuleID}")]
         public HttpResponseMessage RuleConditionGetAsync(int RuleConditionID, int RuleConditionRuleID)
         {
-            string command = core.getUrl($"RuleCondition/RuleConditionGet/{RuleConditionID.ToString()}/{RuleConditionRuleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"RuleCondition/RuleConditionGet/{RuleConditionID.ToString()}/{RuleConditionRuleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin")]
         [HttpPost, Route("RuleConditionUpd")]
         public HttpResponseMessage RuleConditionUpdAsync(RuleCondition Item)
         {
-            StringContent parameter = core.Content<RuleCondition>(Item);
-            string command = core.getUrl("RuleCondition/RuleConditionUpd");
-            return this.CallPost(command, parameter);
+            
+
+            try
+            {
+                StringContent parameter = core.Content<RuleCondition>(Item);
+                string command = core.getUrl("RuleCondition/RuleConditionUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin")]
         [HttpGet, Route("RuleConditionDel/{RuleConditionID}")]
         public HttpResponseMessage RuleConditionDelAsync(int RuleConditionID)
         {
-            string command = core.getUrl($"RuleCondition/RuleConditionDel/{RuleConditionID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"RuleCondition/RuleConditionDel/{RuleConditionID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

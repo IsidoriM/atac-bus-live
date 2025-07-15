@@ -23,6 +23,7 @@ namespace Landscape.Server.Controllers
     {
         static void AddTrail(AuditTrail item)
         {
+
             var log = FromAuditTrail(item);
             Logging.Insert(log);
 

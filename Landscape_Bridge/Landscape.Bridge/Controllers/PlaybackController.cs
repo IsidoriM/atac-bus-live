@@ -26,9 +26,19 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("PlaybackInfoGet/{StatusHistoryID}")]
         public HttpResponseMessage PlaybackInfoGetAsync(int StatusHistoryID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Playback/PlaybackInfoGet/{StatusHistoryID.ToString()}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Playback/PlaybackInfoGet/{StatusHistoryID.ToString()}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

@@ -20,25 +20,55 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsTimeCategoryGroupGet/{AcsTimeCategoryGroupID}/{AcsAuhtCategoryGroupID}/{AcsTimeID}/{AcsGateGroupID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsTimeCategoryGroupGetAsync(int AcsTimeCategoryGroupID, int AcsAuhtCategoryGroupID, int AcsTimeID, int AcsGateGroupID, int AcsCategoryID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupGet/{AcsTimeCategoryGroupID.ToString()}/{AcsAuhtCategoryGroupID.ToString()}/{AcsTimeID.ToString()}/{AcsGateGroupID.ToString()}/{AcsCategoryID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupGet/{AcsTimeCategoryGroupID.ToString()}/{AcsAuhtCategoryGroupID.ToString()}/{AcsTimeID.ToString()}/{AcsGateGroupID.ToString()}/{AcsCategoryID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsTimeCategoryGroupUpd")]
         public HttpResponseMessage AcsTimeCategoryGroupUpdAsync(AcsTimeCategoryGroup Item)
         {
-            StringContent parameter = core.Content<AcsTimeCategoryGroup>(Item);
-            string command = core.getUrl("AcsTimeCategoryGroup/AcsTimeCategoryGroupUpd");
-            return this.CallPost(command, parameter);
+            
+
+            try
+            {
+                StringContent parameter = core.Content<AcsTimeCategoryGroup>(Item);
+                string command = core.getUrl("AcsTimeCategoryGroup/AcsTimeCategoryGroupUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("AcsTimeCategoryGroupDel/{AcsTimeCategoryGroupID}")]
         public HttpResponseMessage AcsTimeCategoryGroupDelAsync(int AcsTimeCategoryGroupID)
         {
-            string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupDel/{AcsTimeCategoryGroupID.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsTimeCategoryGroup/AcsTimeCategoryGroupDel/{AcsTimeCategoryGroupID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
 

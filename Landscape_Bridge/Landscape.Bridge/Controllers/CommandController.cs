@@ -25,16 +25,35 @@ namespace Landscape.WebSite.Controllers
         [HttpGet, Route("GetLastUpdate/{PmlDeviceID}")]
         public HttpResponseMessage GetLastUpdate(int PmlDeviceID)
         {
-            return this.CallGet(core.getUrl($"Command/GetLastUpdate/{PmlDeviceID}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"Command/GetLastUpdate/{PmlDeviceID}"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
 		[HttpGet, Route("CommandGet/{CommandID}/{PmlDeviceID}")]
 		public HttpResponseMessage CommandGet(int CommandID, int PmlDeviceID)
 		{
-			return this.CallGet(core.getUrl($"Command/CommandGet/{CommandID}/{PmlDeviceID}"));
+			
+            try
+            {
+                return this.CallGet(core.getUrl($"Command/CommandGet/{CommandID}/{PmlDeviceID}"));
+            }
 
-		}
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+        }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator, System, ReadOnly")]
         [HttpPost, Route("CommandAdd")]
@@ -61,14 +80,12 @@ namespace Landscape.WebSite.Controllers
                 return response;
 
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandAdd: " + e.Message, "CommandAdd", "Command", "Landscape.Bridge", e);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+           
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -97,14 +114,9 @@ namespace Landscape.WebSite.Controllers
                 return response;
 
             }
-            catch (SqlException e)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Command.CommandAddBySystem: " + e.Message, "CommandAddBySystem", "Command", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -120,14 +132,9 @@ namespace Landscape.WebSite.Controllers
                 EventsHub.NotifyCloseCommand(Item);
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (SqlException e)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.Bridge", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
 
         }

@@ -21,25 +21,55 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("PageItemGet/{PageID}/{PageItemParentID}")]
         public HttpResponseMessage PageItemGetAsync(int PageID, int PageItemParentID)
         {
-            string command = core.getUrl($"PageItem/PageItemGet/{PageID.ToString()}/{PageItemParentID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"PageItem/PageItemGet/{PageID.ToString()}/{PageItemParentID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [Authorize(Roles = "Admin")]
         [HttpPost, Route("PageItemUpd")]
         public HttpResponseMessage PageItemUpdAsync(PageItem Item)
         {
-            StringContent parameter = core.Content<PageItem>(Item);
-            string command = core.getUrl("PageItem/PageItemUpd");
-            return this.CallPost(command, parameter);
+           
+
+            try
+            {
+                StringContent parameter = core.Content<PageItem>(Item);
+                string command = core.getUrl("PageItem/PageItemUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [Authorize(Roles = "Admin")]
         [HttpGet, Route("PageItemDel/{PageItemID}")]
         public HttpResponseMessage PageItemDelAsync(int PageItemID)
         {
-            string command = core.getUrl($"PageItem/PageItemDel/{PageItemID.ToString()}");
-            return this.CallGet(command);
+
+            try
+            {
+                string command = core.getUrl($"PageItem/PageItemDel/{PageItemID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
 }

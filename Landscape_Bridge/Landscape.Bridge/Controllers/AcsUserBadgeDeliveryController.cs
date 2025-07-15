@@ -25,8 +25,19 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsUserBadgeDeliveryGetAsync(int TenantID, int AcsUserBadgeDeliveryID, int AcsBadgeID, string AcsBadgeCode, string AcsUserName,
             int AcsUserID, string AcsUserLastName, string AcsUserEmail, string AcsDeliveryToken, string DateFrom, string DateTo, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{TenantID.ToString()}/{AcsUserBadgeDeliveryID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsUserName}/{AcsUserID.ToString()}/{AcsUserLastName}/{AcsUserEmail}/{AcsDeliveryToken}/{DateFrom}/{DateTo}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{TenantID.ToString()}/{AcsUserBadgeDeliveryID.ToString()}/{AcsBadgeID.ToString()}/{AcsBadgeCode}/{AcsUserName}/{AcsUserID.ToString()}/{AcsUserLastName}/{AcsUserEmail}/{AcsDeliveryToken}/{DateFrom}/{DateTo}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
         }
 
         [Authorize(Roles = "System")]
@@ -34,35 +45,62 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}")]
         public HttpResponseMessage AcsUserBadgeDeliveryGetBadgeAsync(string AcsUserDeviceMobileInfo, string AcsDeliveryToken)
         {
-            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("AcsUserBadgeDeliveryUpd")]
         public HttpResponseMessage AcsUserBadgeDeliveryUpdAsync(AcsUserBadgeDelivery Item)
         {
-
-            acsUserBadgeDelivery acs = new acsUserBadgeDelivery()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
+                acsUserBadgeDelivery acs = new acsUserBadgeDelivery()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
 
-            StringContent parameter = core.Content<acsUserBadgeDelivery>(acs);
-            string command = core.getUrl("AcsUserBadgeDelivery/AcsUserBadgeDeliveryUpd");
-            return this.CallPost(command, parameter);
+                StringContent parameter = core.Content<acsUserBadgeDelivery>(acs);
+                string command = core.getUrl("AcsUserBadgeDelivery/AcsUserBadgeDeliveryUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpGet, Route("AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID}")]
         public HttpResponseMessage AcsUserBadgeDeliveryDelAsync(int AcsUserBadgeDeliveryID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"AcsUserBadgeDelivery/AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
     }
 }

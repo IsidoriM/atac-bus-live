@@ -22,8 +22,19 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyUserGroupGet/{NotifyUserGroupID}/{NotifyUserID}/{NotifyGroupID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyUserGroupGetAsync(int NotifyUserGroupID, int NotifyUserID, int NotifyGroupID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"NotifyUserGroup/NotifyUserGroupGet/{NotifyUserGroupID.ToString()}/{NotifyUserID.ToString()}/{NotifyGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifyUserGroup/NotifyUserGroupGet/{NotifyUserGroupID.ToString()}/{NotifyUserID.ToString()}/{NotifyGroupID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+          
         }
     }
 }

@@ -199,35 +199,64 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("SiteDel/{SiteID}")]
         public HttpResponseMessage SiteDelAsync(int SiteID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("SiteTenantGet/{SiteID}")]
         public HttpResponseMessage SiteTenantGetAsync(int SiteID)
         {
-            string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, AcsOperator, Operator")]
         [HttpPost, Route("SiteFilterGet")]
         public HttpResponseMessage SiteFilterGet(SiteFilter param)
         {
-            SiteFilterRequest request = new SiteFilterRequest()
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                SiteFilterRequest request = new SiteFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<SiteFilterRequest>(request);
+                StringContent parameter = core.Content<SiteFilterRequest>(request);
 
-            string command = core.getUrl("Site/SiteFilterGet");
+                string command = core.getUrl("Site/SiteFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
 
         }
     }
