@@ -105,6 +105,7 @@
                                     <th style="width: 20%">§§TBL/TYPE </th>
                                     <th style="width: 20%">§§TBL/USERS </th>
                                     <th style="width: 10%">§§TBL/FILE </th>
+                                     <th style="width: 10%">§§TBL/FILE_ERROR </th>
                                 </tr>
                             </thead>
                             <tbody id="import-tbody-details" class="fixed-table">
