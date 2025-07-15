@@ -3,6 +3,8 @@ using corespace;
 using Landscape.DB.DML;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 
 namespace Landscape.Server.Controllers
@@ -10,7 +12,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsUserBadgeImport")]
     public class AcsUserBadgeImportController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)
         {
@@ -18,7 +20,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ImportFile")]
         public HttpResponseMessage ImportFile(AcsFile Item)
         {

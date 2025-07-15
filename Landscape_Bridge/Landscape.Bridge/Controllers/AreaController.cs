@@ -4,6 +4,7 @@ using Landscape.DB.DML;
 using System;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
@@ -20,7 +21,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("AreaUpd")]
 		public HttpResponseMessage AreaUpdAsync(Area Item)
 		{
@@ -29,7 +30,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AreaPolygonUpd")]
         public HttpResponseMessage AreaPolygonUpdAsync(Area Item)
         {

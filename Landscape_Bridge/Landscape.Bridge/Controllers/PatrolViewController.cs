@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("PatrolView")]
     public class PatrolViewController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolViewGet/{PatrolID}")]
         public HttpResponseMessage PatrolViewGetAsync(int PatrolID)
         {
@@ -25,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("PatrolViewUpd")]
         public HttpResponseMessage PatrolViewUpdAsync(PatrolView Item)
         {
@@ -34,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolViewDel/{PatrolViewID}")]
         public HttpResponseMessage PatrolViewDelAsync(int PatrolViewID)
         {
@@ -42,7 +43,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolViewSwp/{PatrolViewID1}/{PatrolViewID2}/{PatrolViewOrder1}/{PatrolViewOrder2}")]
         public HttpResponseMessage PatrolViewSwpAsync(int PatrolViewID1, int PatrolViewID2, int PatrolViewOrder1, int PatrolViewOrder2)
         {

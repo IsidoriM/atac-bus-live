@@ -19,13 +19,15 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsUser")]
     public class AcsUserController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserGet/{AcsUserID}/{AcsUserName}/{AcsUserLastName}/{AcsUserBirthDate}" +
             "/{AcsUserBirthPlace}/{AcsUserFiscalCode}/{AcsUserDocumentNumber}/{AcsUserNote}" +
             "/{AcsUserEmail}/{AcsUserPhone}/{AcsBadge}/{AcsUserIdentCode}/{AcsUserStartWorkDate}/{AcsUserEndWorkDate}/{AcsUserCompanyID}/{AcsUserRoleID}/{PageNumber}/{PageSize}")]
@@ -39,7 +41,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserUpd")]
         public HttpResponseMessage AcsUserUpdAsync(AcsUser Item)
         {
@@ -54,7 +56,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserUpd_ALL")]
         public HttpResponseMessage AcsUserUpd_ALLAsync(AcsUser_ALL Item)
         {
@@ -69,7 +71,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserDel/{AcsUserID}")]
         public HttpResponseMessage AcsUserDelAsync(int AcsUserID)
         {
@@ -79,7 +81,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserCSVUpload")]
         public HttpResponseMessage AcsUserCSVUploadAsync(byte[] fileCsv)
         {
@@ -95,7 +97,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserFilterGet")]
         public HttpResponseMessage AcsUserFilterGet(AcsUserFilter param)
         {

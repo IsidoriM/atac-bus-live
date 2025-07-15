@@ -11,13 +11,15 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsGateGroupDevice")]
     public class AcsGateGroupDeviceController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGateGroupDeviceGet/{AcsGateGroupDeviceID}/{DeviceID}/{AcsGateGroupID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsGateGroupDeviceGetAsync(int AcsGateGroupDeviceID, int DeviceID, int AcsGateGroupID, int PageNumber, int PageSize)
         {
@@ -25,7 +27,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsGateGroupDeviceUpd")]
         public HttpResponseMessage AcsGateGroupDeviceUpdAsync(AcsGateGroupDevice Item)
         {
@@ -40,7 +42,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}")]
         public HttpResponseMessage AcsGateGroupDeviceDelAsync(int AcsGateGroupDeviceID)
         {

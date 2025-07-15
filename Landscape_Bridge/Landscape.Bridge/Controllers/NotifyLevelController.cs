@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -18,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyLevel")]
     public class NotifyLevelController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyLevelGetAsync(int PageNumber, int PageSize)
         {
@@ -26,7 +27,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelInfoGet")]
         public HttpResponseMessage NotifyLevelInfoGetAsync()
         {
@@ -34,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyLevelUpd")]
         public HttpResponseMessage NotifyLevelUpdAsync(NotifyLevelUpdParam Item)
         {
@@ -50,7 +51,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelDel/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelDelAsync(int NotifyLevelID)
         {

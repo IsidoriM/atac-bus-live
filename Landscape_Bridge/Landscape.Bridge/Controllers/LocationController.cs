@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using CallingClasses;
 using Landscape.DB.DML.AcsGateGroupFilter;
 using Landscape.DB.DML.LocationFilter;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
@@ -32,7 +33,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
         public HttpResponseMessage LocationGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
@@ -46,7 +47,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationGetByTenant/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}/{TenantID}")]
         public HttpResponseMessage LocationGetByTenantGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int TenantID)
         {
@@ -56,7 +57,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationUserGet")]
         public HttpResponseMessage LocationUserGetAsync()
         {
@@ -65,7 +66,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationInfoGet/{LocationID}/{GetThumbs}")]
         public HttpResponseMessage LocationInfoGetAsync(int LocationID, int GetThumbs)
         {
@@ -73,7 +74,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationInfoByTenantGet/{LocationID}/{GetThumbs}/{TenantID}")]
         public HttpResponseMessage LocationInfoByTenantGet(int LocationID, int GetThumbs, int TenantID)
         {
@@ -81,7 +82,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationPlanThumbGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}")]
         public HttpResponseMessage LocationPlanThumbGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
@@ -90,7 +91,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationPlanImageGet/{LocationID}/{SiteID}/{PlanID}")]
         public HttpResponseMessage LocationPlanImageGetAsync(int LocationID, int SiteID, int PlanID)
         {
@@ -99,7 +100,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("LocationUpd")]
         public HttpResponseMessage LocationUpdAsync(Location Item)
         {
@@ -122,7 +123,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationDel/{LocationID}")]
         public HttpResponseMessage LocationDelAsync(int LocationID)
         {
@@ -133,7 +134,7 @@ namespace Landscape.Server.Controllers
         }
 
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("LocationFilterGet")]
         public HttpResponseMessage LocationFilterGet(LocationFilter param)
         {

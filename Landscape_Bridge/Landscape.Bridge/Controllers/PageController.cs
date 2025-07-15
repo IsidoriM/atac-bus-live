@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Page")]
     public class PageController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PageGet/{PageID}/{DeviceID}/{LocationID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage PageGetAsync(int PageID, int DeviceID, int LocationID, int PageNumber, int PageSize)
         {
@@ -25,7 +26,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PageDeviceNavGet/{DeviceID}/{SameModel}")]
         public HttpResponseMessage PageDeviceNavGetAsync(int DeviceID, bool SameModel)
         {
@@ -34,7 +35,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PageLocationGet/{PageID}")]
         public HttpResponseMessage PageLocationGetAsync(int PageID)
         {
@@ -43,7 +44,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("PageUpd")]
         public HttpResponseMessage PageUpdAsync(Page Item)
         {
@@ -52,7 +53,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PageDel/{PageID}")]
         public HttpResponseMessage PageDelAsync(int PageID)
         {

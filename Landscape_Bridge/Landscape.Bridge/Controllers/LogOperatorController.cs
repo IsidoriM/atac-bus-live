@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
@@ -19,7 +20,7 @@ namespace Landscape.Server.Controllers
     public class LogOperatorController : ApiController
     {
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("LogOperatorGet")]
         public HttpResponseMessage LogOperatorGetAsync(LogOperatorGetParam Params)
         {

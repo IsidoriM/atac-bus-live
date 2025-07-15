@@ -12,13 +12,15 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("NotifyUserGroupTime")]
     public class NotifyUserGroupTimeController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyUserGroupTimeGet/{NotifyUserID}/{NotifyGroupID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyUserGroupTimeGetAsync( int NotifyUserID, int NotifyGroupID, int PageNumber, int PageSize)
         {

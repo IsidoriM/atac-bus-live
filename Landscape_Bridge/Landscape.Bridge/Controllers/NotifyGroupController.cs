@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -19,7 +20,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyGroup")]
     public class NotifyGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyGroupGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyGroupGetAsync(int PageNumber, int PageSize)
         {
@@ -27,7 +28,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
@@ -36,7 +37,7 @@ namespace Landscape.Server.Controllers
         }
 
         // DA IMPLEMANTARE AGGIUNGENDO NELLA PAGINA LA SCELTA DEL TENANT
-        //[Authorize(Roles = "Admin, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("NotifyGroupUpd")]
         //public HttpResponseMessage NotifyGroupUpdAsync(NotifyGroup_ALL Item)
         //{
@@ -51,7 +52,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("NotifyGroupDel/{NotifyGroupID}")]
         //public HttpResponseMessage NotifyGroupDelAsync(int NotifyGroupID)
         //{

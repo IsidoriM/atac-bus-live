@@ -11,13 +11,15 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Sked")]
     public class SkedController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedUpd")]
         public HttpResponseMessage SkedUpdAsync(Sked Item)
         {
@@ -34,7 +36,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedCloneDay")]
         public HttpResponseMessage SkedCloneDayAsync(SkedCloneDay Item)
         {
@@ -51,7 +53,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedDel/{SkedID}/{SkedDate}")]
         public HttpResponseMessage SkedDelAsync(int SkedID, String SkedDate)
         {

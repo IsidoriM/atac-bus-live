@@ -2,13 +2,14 @@
 using corespace;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("City")]
 	public class CityController : ApiController
 	{
-		[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
 		[HttpGet, Route("CityGet")]
 		public HttpResponseMessage CityGetAsync()
 		{

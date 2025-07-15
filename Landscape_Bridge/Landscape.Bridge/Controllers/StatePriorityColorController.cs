@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -18,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("StatePriorityColor")]
     public class StatePriorityColorController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatePriorityColorGet/{StatePriorityColorID}/{PageNumber}/{PageSize}/{StatePriorityName}")]
         public HttpResponseMessage StatePriorityColorGetAsync(int StatePriorityColorID, int PageNumber, int PageSize, String StatePriorityName)
         {
@@ -36,7 +37,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("StatePriorityColorUpd")]
         public HttpResponseMessage StatePriorityColorUpdAsync(StatePriorityColor Item)
         {
@@ -54,7 +55,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("StatePriorityColorDel/{StatePriorityColorID}")]
         public HttpResponseMessage StatePriorityColorDelAsync(int StatePriorityColorID)
         {

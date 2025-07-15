@@ -13,13 +13,15 @@ using corespace;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using Landscape.Bridge.Helpers;
+
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsUserBadgeDelivery")]
     public class AcsUserBadgeDeliveryController : ApiController
     {
         // GET: AcsUserBadgeDelivery
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeDeliveryGet/{TenantID}/{AcsUserBadgeDeliveryID}/{AcsBadgeID}/{AcsBadgeCode}/{AcsUserName}/{AcsUserID}/{AcsUserLastName}/{AcsUserEmail}" +
             "/{AcsDeliveryToken}/{DateFrom}/{DateTo}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsUserBadgeDeliveryGetAsync(int TenantID, int AcsUserBadgeDeliveryID, int AcsBadgeID, string AcsBadgeCode, string AcsUserName,
@@ -29,7 +31,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [Route]
         [HttpGet, Route("AcsUserBadgeDeliveryGet/{AcsUserDeviceMobileInfo}/{AcsDeliveryToken}")]
         public HttpResponseMessage AcsUserBadgeDeliveryGetBadgeAsync(string AcsUserDeviceMobileInfo, string AcsDeliveryToken)
@@ -38,7 +40,7 @@ namespace Landscape.Server.Controllers
             return this.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsUserBadgeDeliveryUpd")]
         public HttpResponseMessage AcsUserBadgeDeliveryUpdAsync(AcsUserBadgeDelivery Item)
         {
@@ -55,7 +57,7 @@ namespace Landscape.Server.Controllers
             return this.CallPost(command, parameter);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsUserBadgeDeliveryDel/{AcsUserBadgeDeliveryID}")]
         public HttpResponseMessage AcsUserBadgeDeliveryDelAsync(int AcsUserBadgeDeliveryID)
         {

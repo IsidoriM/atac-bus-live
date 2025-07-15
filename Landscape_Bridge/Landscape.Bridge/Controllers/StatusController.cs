@@ -17,13 +17,15 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.WebSite.Controllers
 {
     [RoutePrefix("Status")]
     public class StatusController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("GetLastUpdate")]
         public HttpResponseMessage GetLastUpdate()
         {
@@ -39,7 +41,7 @@ namespace Landscape.WebSite.Controllers
         }
 
         //RDD datetime server UTC
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("GetServerTime")]
         public HttpResponseMessage GetServerTime()
         {
@@ -54,7 +56,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("GetLastUpdate/{SiteID}")]
         public HttpResponseMessage GetLastUpdate(int SiteID)
         {
@@ -69,7 +71,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusDeviceGet")]
         public HttpResponseMessage StatusDeviceGet(StatusDeviceParam Params)
         {
@@ -85,7 +87,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusAlarmGet")]
         public HttpResponseMessage StatusAlarmGet(StatusAlarmParam Params)
         {
@@ -101,7 +103,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusAttribGet")]
         public HttpResponseMessage StatusAttribGet(StatusAttribParam Params)
         {
@@ -121,7 +123,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusHistoryGet")]
         public HttpResponseMessage StatusHistoryGet(StatusHistoryParam Params)
         {
@@ -137,7 +139,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusClassHistoryGet")]
         public HttpResponseMessage StatusClassHistoryGet(StatusClassHistoryParam Params)
         {
@@ -152,7 +154,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusClassHistoryGetNotify")]
         public HttpResponseMessage StatusClassHistoryGetNotify(StatusClassHistoryParam Params)
         {
@@ -167,7 +169,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusManintenanceGet/{DeviceID}/{LocationID}")]
         public HttpResponseMessage StatusManintenanceGet(int DeviceID, int LocationID)
         {
@@ -188,7 +190,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusAlarmNotifyLevelGet")]
         public HttpResponseMessage StatusAlarmNotifyLevelGet()
         {
@@ -240,7 +242,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusNotifiedUpd/{StatusID}")]
         public HttpResponseMessage StatusNotifiedUpd(String StatusID)
         {
@@ -256,7 +258,7 @@ namespace Landscape.WebSite.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}")]
         public HttpResponseMessage StatusClassHistoryNotifyFeedbackUpd(int StatusHistoryID, string FeedbackDate)
         {
