@@ -48,37 +48,38 @@ namespace Landscape.AccessControl.Controllers
 
         }
 
-        [HttpPost, Route("AcsGateGroupDeviceUpd")]
-        public HttpResponseMessage AcsGateGroupDeviceUpd(acsGateGroupDevice Item)
-        {
-            try
-            {
-                int result;
-                AcsGateGroupDevice_BLL AcsGateGroupDevice_bll = new AcsGateGroupDevice_BLL();
-                result = AcsGateGroupDevice_bll.AcsGateGroupDeviceUpd(Item.UserID, Item.item);
-                AcsGateGroupDevice_bll.CloseConnection();
-                return Request.CreateResponse(HttpStatusCode.OK, result);
-            }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
+        // NON PIU' USATA
+        //[HttpPost, Route("AcsGateGroupDeviceUpd")]
+        //public HttpResponseMessage AcsGateGroupDeviceUpd(acsGateGroupDevice Item)
+        //{
+        //    try
+        //    {
+        //        int result;
+        //        AcsGateGroupDevice_BLL AcsGateGroupDevice_bll = new AcsGateGroupDevice_BLL();
+        //        result = AcsGateGroupDevice_bll.AcsGateGroupDeviceUpd(Item.UserID, Item.item);
+        //        AcsGateGroupDevice_bll.CloseConnection();
+        //        return Request.CreateResponse(HttpStatusCode.OK, result);
+        //    }
+        //    catch (SqlException e)
+        //    {
+        //        Log.WriteError("ERROR SQL AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-            catch (Exception e)
-            {
-                Log.WriteError("ERROR AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
+        //        if (ONE_Config.DebugMode)
+        //            return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
+        //        else
+        //            return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        Log.WriteError("ERROR AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
+        //        if (ONE_Config.DebugMode)
+        //            return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+        //        else
+        //            return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+        //    }
 
-        }
+        //}
 
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{UserID}")]
         public HttpResponseMessage AcsGateGroupDeviceDel(int AcsGateGroupDeviceID, int UserID)
