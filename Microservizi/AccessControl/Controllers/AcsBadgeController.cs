@@ -36,10 +36,12 @@ namespace Landscape.AccessControl.Controllers
                 AcsBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
+            
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -56,8 +58,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -79,8 +82,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -97,8 +101,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -115,8 +120,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -142,8 +148,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsBadgeCSVUpload")]
@@ -283,8 +290,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsBadgeFilterGet")]
@@ -318,8 +326,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (badge_bll != null)

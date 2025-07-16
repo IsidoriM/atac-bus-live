@@ -27,24 +27,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 command_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.AlarmCommandsGet: " + e.Message, "AlarmCommandsGet", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.AlarmCommandsGet: " + e.Message, "AlarmCommandsGet", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -59,24 +46,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 AlarmCommands_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsUpd: " + e.Message, "AlarmCommandsUpd", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AlarmCommands.AlarmCommandsUpd: " + e.Message, "AlarmCommandsUpd", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -91,24 +65,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 AlarmCommands_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AlarmCommands.AlarmCommandsDel: " + e.Message, "AlarmCommandsDel", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AlarmCommands.AlarmCommandsDel: " + e.Message, "AlarmCommandsDel", "AlarmCommands", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 

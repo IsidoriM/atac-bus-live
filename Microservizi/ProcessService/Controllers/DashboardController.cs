@@ -27,26 +27,11 @@ namespace Landscape.ProcessService.Controllers
                 return Request.CreateResponse(HttpStatusCode.OK, result);
 
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashUsersTenantStatsGet: " + ex.Message, "DashUsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashUsersTenantStatsGet: " + ex.Message, "DashUsersTenantStatsGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-
-            }
             finally
             {
                 if (dashboard_BLL != null)
@@ -66,23 +51,9 @@ namespace Landscape.ProcessService.Controllers
                 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashAcsUserCountByTenantGet: " + ex.Message, "DashAcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashAcsUserCountByTenantGet: " + ex.Message, "DashAcsUserCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {
@@ -101,24 +72,11 @@ namespace Landscape.ProcessService.Controllers
                 result = dashboard_BLL.DashSiteAndSubByTenantGet(UserID, TenantID);
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashSiteAndSubByTenantGet: " + ex.Message, "DashSiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashSiteAndSubByTenantGet: " + ex.Message, "DashSiteAndSubByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             finally
             {
                 if (dashboard_BLL != null)
@@ -135,24 +93,11 @@ namespace Landscape.ProcessService.Controllers
                 DashboardStatsCountInfo result = dashboard_BLL.DashCountInfoForDashboardGet(UserID);
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashCountInfoForDashboardGet: " + ex.Message, "DashCountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashCountInfoForDashboardGet: " + ex.Message, "DashCountInfoForDashboardGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             finally
             {
                 if (dashboard_BLL != null)
@@ -177,25 +122,11 @@ namespace Landscape.ProcessService.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
-
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashUserLoginHistoryGet: " + ex.Message, "DashUserLoginHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             finally
             {
                 if (dashboard_BLL != null)
@@ -212,24 +143,11 @@ namespace Landscape.ProcessService.Controllers
                 List<DashDeviceCountByTenant> result = dashboard_BLL.DashDeviceCountByTenantGet(UserID, TenantID);
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashDeviceCountByTenantGet: " + ex.Message, "DashDeviceCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashDeviceCountByTenantGet: " + ex.Message, "DashDeviceCountByTenantGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             finally
             {
                 if (dashboard_BLL != null)
@@ -256,24 +174,11 @@ namespace Landscape.ProcessService.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, accessHistory);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL Dashboard.DashTenantAccessHistoryGet: " + ex.Message, "DashTenantAccessHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR Dashboard.DashTenantAccessHistoryGet: " + ex.Message, "DashTenantAccessHistoryGet", "Dashboard", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             finally
             {
                 if (dashboard_BLL != null)

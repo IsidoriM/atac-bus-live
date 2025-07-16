@@ -51,13 +51,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUser.AcsUserGet: " + e.Message, "AcsUserGet", "AcsUser", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -75,8 +71,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsUserUpd_ALL")]
@@ -304,8 +301,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -331,8 +329,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -484,8 +483,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsUserFilterGet")]
@@ -519,8 +519,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (AcsUser_bll != null)

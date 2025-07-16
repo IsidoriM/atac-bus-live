@@ -35,6 +35,7 @@ namespace Landscape.AccessControl.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpPost, Route("AcsCategoryUpd")]
@@ -58,6 +59,7 @@ namespace Landscape.AccessControl.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         //[AllowAnonymous] //[Authorize(Roles = "Admin, AcsOperator, Operator")]
@@ -80,6 +82,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -112,11 +115,12 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-           
+
             catch (Exception e)
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (AcsCategory_bll != null)

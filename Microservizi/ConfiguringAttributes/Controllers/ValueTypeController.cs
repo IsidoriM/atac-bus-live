@@ -26,26 +26,12 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				valuetype_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeGet: " + e.Message, "ValueTypeGet", "ValueType", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR ValueType.ValueTypeGet: " + e.Message, "ValueTypeGet", "ValueType", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
 		[HttpPost, Route("ValueTypeUpd")]
 		public HttpResponseMessage ValueTypeUpd(Landscape.DB.DML.ValueType Item)
@@ -58,26 +44,12 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				valuetype_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeUpd: " + e.Message, "ValueTypeUpd", "ValueType", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR ValueType.ValueTypeUpd: " + e.Message, "ValueTypeUpd", "ValueType", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
 		[HttpGet, Route("ValueTypeDel/{ValueTypeID}")]
 		public HttpResponseMessage ValueTypeDel(int ValueTypeID)
@@ -90,26 +62,12 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				valuetype_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL ValueType.ValueTypeDel: " + e.Message, "ValueTypeDel", "ValueType", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR ValueType.ValueTypeDel: " + e.Message, "ValueTypeDel", "ValueType", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
 
 	}

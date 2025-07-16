@@ -41,8 +41,16 @@ namespace Landscape.Streaming.Controllers
         [HttpGet, Route("GetLastUpdate/{PmlDeviceID}")]
         public HttpResponseMessage GetLastUpdate(int PmlDeviceID)
         {
-            AddPmlLastUpdateIfEmpty(PmlDeviceID);
-            return Request.CreateResponse(HttpStatusCode.OK, GetPmlLastUpdate(PmlDeviceID));
+            try
+            {
+                AddPmlLastUpdateIfEmpty(PmlDeviceID);
+                return Request.CreateResponse(HttpStatusCode.OK, GetPmlLastUpdate(PmlDeviceID));
+            }
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
+
         }
 
         // [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
@@ -57,24 +65,11 @@ namespace Landscape.Streaming.Controllers
                 command_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandGet: " + e.Message, "CommandGet", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -118,24 +113,11 @@ namespace Landscape.Streaming.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, cmdResult);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAdd", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -150,24 +132,11 @@ namespace Landscape.Streaming.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, cmdResult);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandUpd: " + e.Message, "CommandAddBySystem", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -182,24 +151,11 @@ namespace Landscape.Streaming.Controllers
                 EventsHub.NotifyCloseCommand(Item);
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Command.CommandClose: " + e.Message, "CommandClose", "Command", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 

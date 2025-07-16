@@ -26,23 +26,9 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 multiattribstateclass_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message, "MultiAttribStateClassGet", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassGet: " + e.Message, "MultiAttribStateClassGet", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -58,23 +44,9 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 multiattribstateclass_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message, "MultiAttribStateClassUpd", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassUpd: " + e.Message, "MultiAttribStateClassUpd", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -90,23 +62,9 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 multiattribstateclass_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message, "MultiAttribStateClassDel", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttribStateClass.MultiAttribStateClassDel: " + e.Message, "MultiAttribStateClassDel", "MultiAttribStateClass", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }

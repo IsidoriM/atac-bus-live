@@ -32,23 +32,9 @@ namespace Landscape.Streaming.Controllers
                 DeviceFrames.AddOrUpdate(Item.CameraFrameDeviceID, Item, (k, v) => Item);
                 return Request.CreateResponse(HttpStatusCode.OK, 1);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Streaming.SetCameraFrame: " + e.Message, "SetCameraFrame", "Streaming", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Streaming.SetCameraFrame: " + e.Message, "SetCameraFrame", "Streaming", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -105,23 +91,9 @@ namespace Landscape.Streaming.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, CamFrames);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Streaming.GetCameraFrame: " + e.Message, "GetCameraFrame", "Streaming", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Streaming.GetCameraFrame: " + e.Message, "GetCameraFrame", "Streaming", "Landscape.Streaming", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }

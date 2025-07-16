@@ -34,6 +34,7 @@ namespace Landscape.AccessControl.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpPost, Route("AcsGateGroupUpd")]
@@ -56,6 +57,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -96,6 +98,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (acsGateGroup_bll != null)
@@ -123,6 +126,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
