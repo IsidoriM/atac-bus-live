@@ -1,5 +1,6 @@
 ﻿using CallBridge;
 using corespace;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -19,7 +20,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsArea")]
     public class AcsAreaController : ApiController
     {
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsAreaGet/{AcsAreaID}/{AcsAreaName}/{AcsLocationID}/{AcsAreaIsOutside}/{PageNumber}/{PageSize}")]
         //public HttpResponseMessage AcsAreaGet(int AcsAreaID, string AcsAreaName, int AcsLocationID, bool? AcsAreaIsOutside, int PageNumber, int PageSize)
         //{
@@ -29,7 +30,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallGet(command);
         //}
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsAreaUpd")]
         public HttpResponseMessage AcsAreaUpd(AcsArea Item)
         {
@@ -49,7 +50,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin,  Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsAreaDel/{AcsAreaID}")]
         public HttpResponseMessage AcsAreaDel(int AcsAreaID)
         {

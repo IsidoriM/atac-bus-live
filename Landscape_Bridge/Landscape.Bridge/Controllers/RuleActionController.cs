@@ -11,35 +11,67 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("RuleAction")]
     public class RuleActionController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleActionGet/{RuleActionID}/{RuleActionRuleID}")]
         public HttpResponseMessage RuleActionGetAsync(int RuleActionID, int RuleActionRuleID)
         {
-            string command = core.getUrl($"RuleAction/RuleActionGet/{RuleActionID.ToString()}/{RuleActionRuleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"RuleAction/RuleActionGet/{RuleActionID.ToString()}/{RuleActionRuleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("RuleActionUpd")]
         public HttpResponseMessage RuleActionUpdAsync(RuleAction Item)
         {
-            StringContent parameter = core.Content<RuleAction>(Item);
-            string command = core.getUrl("RuleAction/RuleActionUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<RuleAction>(Item);
+                string command = core.getUrl("RuleAction/RuleActionUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleActionDel/{RuleActionID}")]
         public HttpResponseMessage RuleActionDelAsync(int RuleActionID)
         {
-            string command = core.getUrl($"RuleAction/RuleActionDel/{RuleActionID.ToString()}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"RuleAction/RuleActionDel/{RuleActionID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

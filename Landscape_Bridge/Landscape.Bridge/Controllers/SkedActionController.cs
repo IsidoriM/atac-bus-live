@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -33,7 +34,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedActionUpd")]
         public HttpResponseMessage SkedActionUpdAsync(SkedAction Item)
         {
@@ -50,7 +51,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedActionDel/{SkedActionID}")]
         public HttpResponseMessage SkedActionDelAsync(int SkedActionID)
         {

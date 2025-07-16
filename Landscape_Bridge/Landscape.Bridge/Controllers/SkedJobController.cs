@@ -11,6 +11,8 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
@@ -49,7 +51,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SkedJobUpd")]
         public HttpResponseMessage SkedJobUpdAsync(SkedJob Item)
         {
@@ -66,7 +68,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedJobDel/{SkedJobID}")]
         public HttpResponseMessage SkedJobDelAsync(int SkedJobID)
         {

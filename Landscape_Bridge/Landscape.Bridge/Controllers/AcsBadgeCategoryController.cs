@@ -12,13 +12,15 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.UI.WebControls.WebParts;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsBadgeCategory")]
     public class AcsBadgeCategoryController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeCategoryGet/{AcsBadgeCategoryID}/{AcsBadgeID}/{AcsCategoryID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsBadgeCategoryGet(int AcsBadgeCategoryID, int AcsBadgeID, int AcsCategoryID, int PageNumber, int PageSize)
         {
@@ -36,7 +38,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsBadgeCategoryUpd")]
         public HttpResponseMessage AcsBadgeCategoryUpd(AcsBadgeCategory Item)
         {
@@ -61,7 +63,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsBadgeCategoryDel/{AcsBadgeCategoryID}")]
         public HttpResponseMessage AcsBadgeCategoryDel(int AcsBadgeCategoryID)
         {

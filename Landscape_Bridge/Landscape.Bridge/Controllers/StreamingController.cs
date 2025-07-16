@@ -6,9 +6,8 @@ using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
-
 using System.Drawing;
-
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
@@ -25,7 +24,7 @@ namespace Landscape.Server.Controllers
         const int MaxFrameAgeMs = 3000;
         static ConcurrentDictionary<int, CameraFrame> DeviceFrames = new ConcurrentDictionary<int, CameraFrame>();
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("SetCameraFrame")]
         public HttpResponseMessage SetCameraFrameAsync(CameraFrame Item)
         {
@@ -42,7 +41,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("GetCameraFrame/{DeviceID}/{Scale}/{Quality}")]
         public HttpResponseMessage GetCameraFrameAsync(int DeviceID, int Scale, int Quality)
         {

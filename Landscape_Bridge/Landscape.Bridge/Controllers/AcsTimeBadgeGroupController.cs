@@ -12,21 +12,34 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsTimeBadgeGroup")]
     public class AcsTimeBadgeGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsTimeBadgeGroupGet/{AcsTimeBadgeGroupID}/{AcsAuthBadgeGroupID}/{AcsTimeID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsTimeBadgeGroupGetAsync(int AcsTimeBadgeGroupID, int AcsAuthBadgeGroupID, int AcsTimeID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupGet/{AcsTimeBadgeGroupID.ToString()}/{AcsAuthBadgeGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsTimeBadgeGroup/AcsTimeBadgeGroupGet/{AcsTimeBadgeGroupID.ToString()}/{AcsAuthBadgeGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsTimeBadgeGroupUpd")]
         //public HttpResponseMessage AcsTimeBadgeGroupUpdAsync(AcsTimeBadgeGroup Item)
         //{
@@ -41,7 +54,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsTimeBadgeGroupDel/{AcsTimeBadgeGroupID}")]
         //public HttpResponseMessage AcsTimeBadgeGroupDelAsync(int AcsTimeBadgeGroupID)
         //{

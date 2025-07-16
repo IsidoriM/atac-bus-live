@@ -10,13 +10,14 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("View")]
     public class ViewCamController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewGet/{ViewID}")]
         public HttpResponseMessage ViewCamGet(int ViewID)
         {
@@ -31,7 +32,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ViewUpd")]
         public HttpResponseMessage ViewCamUpd(ViewCam Item)
         {
@@ -46,7 +47,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewDel/{ViewCamID}")]
         public HttpResponseMessage ViewCamDel(int ViewCamID)
         {

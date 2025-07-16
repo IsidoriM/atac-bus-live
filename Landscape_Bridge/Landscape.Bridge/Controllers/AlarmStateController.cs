@@ -21,8 +21,18 @@ namespace Landscape.Server.Controllers
 		[HttpGet, Route("AlarmStateGet/{AlarmStateID}")]
 		public HttpResponseMessage AlarmStateGetAsync(int AlarmStateID)
 		{
-            string command = core.getUrl($"AlarmState/AlarmStateGet/{AlarmStateID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AlarmState/AlarmStateGet/{AlarmStateID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
 }

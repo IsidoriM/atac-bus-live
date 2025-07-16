@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -50,7 +51,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantImgGet/{TenantID}")]
         public HttpResponseMessage TenantImgGetAsync(int TenantID)
         {
@@ -66,7 +67,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantThumbGet/{TenantID}")]
         public HttpResponseMessage TenantThumbGetAsync(int TenantID)
         {
@@ -82,7 +83,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("TenantUpd")]
         public HttpResponseMessage TenantUpdAsync(Tenant Item)
         {
@@ -105,7 +106,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantDel/{TenantID}")]
         public HttpResponseMessage TenantDelAsync(int TenantID)
         {

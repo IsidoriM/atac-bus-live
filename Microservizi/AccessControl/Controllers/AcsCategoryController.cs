@@ -7,6 +7,7 @@ using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
@@ -29,23 +30,9 @@ namespace Landscape.AccessControl.Controllers
                 AcsCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsCategory.AcsCategoryGet: " + e.Message, "AcsCategoryGet", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsCategory.AcsCategoryGet: " + e.Message, "AcsCategoryGet", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -57,39 +44,18 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsCategory_BLL AcsCategory_bll = new AcsCategory_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(
-                   Item.item.AcsCategoryID > 0 ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-                   LoggerOperator.Entity.ACS_CATEGORY,
-                   Item.UserID, Item.RoleID, Item.TenantID,
-                   AcsCategory_bll);
-                if (Item.item.AcsCategoryID > 0) lo.SetOldValue(Item.item.AcsCategoryID);
-                #endregion
+                bool add = Item.UserID == 0;
+
                 result = AcsCategory_bll.AcsCategoryUpd(Item.UserID, Item.item);
-                #region RDD LoggerOperator
-                lo.SetNewValue(result);
-                lo.StoreLog();
-                #endregion
+                AcsCategory category = AcsCategory_bll.AcsCategoryGet(-1, result, null, null, null, null, 0, 0).FirstOrDefault();
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.CATEGORY, Request, category);
+
                 AcsCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsCategory.AcsCategoryUpd: " + e.Message, "AcsCategoryUpd", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsCategory.AcsCategoryUpd: " + e.Message, "AcsCategoryUpd", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -102,36 +68,17 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsCategory_BLL AcsCategory_bll = new AcsCategory_BLL();
-                #region RDD LoggerOperator
-                LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
-                    LoggerOperator.Entity.ACS_CATEGORY,
-                    UserID, RoleID, -1,
-                    AcsCategory_bll); lo.SetOldValue(AcsCategoryID);
-                #endregion
+
+                AcsCategory category = AcsCategory_bll.AcsCategoryGet(-1, AcsCategoryID, null, null, null, null, 0, 0).FirstOrDefault();
                 result = AcsCategory_bll.AcsCategoryDel(UserID, AcsCategoryID);
-                #region RDD LoggerOperator
-                lo.StoreLog();
-                #endregion
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.CATEGORY, Request, category);
+
                 AcsCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsCategory.AcsCategoryDel: " + e.Message, "AcsCategoryDel", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsCategory.AcsCategoryDel: " + e.Message, "AcsCategoryDel", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }
@@ -165,23 +112,10 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsCategory.AcsCategoryFilterGet: " + e.Message, "AcsCategoryFilterGet", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
+           
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsCategory.AcsCategoryFilterGet: " + e.Message, "AcsCategoryFilterGet", "AcsCategory", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
             finally
             {

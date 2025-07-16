@@ -527,9 +527,23 @@ function getLogImport() {
                     imgDownload.src = "img/download_import.png";
                     imgDownload.title = "Scarica modello inserito";
                     imgDownload.classList.add("image-import");
-                    imgDownload.onclick = function () { getFile(result[i].Id) };
+                    imgDownload.onclick = function () { getFile(1,result[i].Id) };
                     imgDownload.setAttribute("data-id", `idFileImport-${result[i].Id}`);
                     tdDownload.appendChild(imgDownload);
+
+                     
+                    // download file ERROR(<td>)
+
+                    const tdDownload_Error = document.createElement("td");
+                    tdDownload_Error.classList.add("tdDownload");
+                    const imgDownload_Error = document.createElement("img");
+                    imgDownload_Error.src = "img/download_import.png";
+                    imgDownload_Error.title = "Scarica modello righe errate";
+                    imgDownload_Error.classList.add("image-import");
+                    imgDownload_Error.onclick = function () { getFile(2,result[i].Id) };
+                    imgDownload_Error.setAttribute("data-id", `idFileError-${result[i].Id}`);
+                    tdDownload_Error.appendChild(imgDownload_Error);
+                   
 
                     // Aggiungi le colonne alla riga
                     tr.appendChild(tdImage);
@@ -538,6 +552,7 @@ function getLogImport() {
                     tr.appendChild(tdType);
                     tr.appendChild(tdFullName);
                     tr.appendChild(tdDownload);
+                    tr.appendChild(tdDownload_Error);
 
                     tr.onclick = function () {
                         getDetailsImport(result[i].Id); // La funzione viene chiamata solo al click
@@ -558,9 +573,10 @@ function getLogImport() {
 }
 
 // Download file
-function getFile(id) {
+function getFile(num,id) {
 
-    _api("getObj", "LogAcsFileImport", "LogAcsFileImportDownloadFile", id, function (result) {
+    var func_name = num == 1 ? "LogAcsFileImportDownloadFile":"";
+    _api("getObj", "LogAcsFileImport", func_name, id, function (result) {
 
         if (result == -1) {
             console.error('Error on file')

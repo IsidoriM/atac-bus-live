@@ -1,6 +1,7 @@
 ﻿using CallBridge;
 using CallingClasses;
 using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -13,62 +14,105 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsCategory")]
     public class AcsCategoryController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsCategoryGetAsync(int AcsCategoryID, string AcsCategoryName, string AcsCategoryDateStart, string AcsCategoryDateEnd, string AcsCategoryFreeAccess, int PageNumber, int PageSize)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"AcsCategory/AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}/{UserID}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"AcsCategory/AcsCategoryGet/{AcsCategoryID}/{AcsCategoryName}/{AcsCategoryDateStart}/{AcsCategoryDateEnd}/{AcsCategoryFreeAccess}/{PageNumber}/{PageSize}/{UserID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsCategoryUpd")]
         public HttpResponseMessage AcsCategoryUpdAsync(AcsCategory Item)
         {
-            acsCategory category = new acsCategory()
+            
+
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            }
+                acsCategory category = new acsCategory()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                }
             ;
-            StringContent parameter = core.Content<acsCategory>(category);
-            string command = core.getUrl("AcsCategory/AcsCategoryUpd");
-            return this.CallPost(command, parameter);
+                StringContent parameter = core.Content<acsCategory>(category);
+                string command = core.getUrl("AcsCategory/AcsCategoryUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsCategoryDel/{AcsCategoryID}")]
         public HttpResponseMessage AcsCategoryDelAsync(int AcsCategoryID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"AcsCategory/AcsCategoryDel/{AcsCategoryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"AcsCategory/AcsCategoryDel/{AcsCategoryID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsCategoryFilterGet")]
         public HttpResponseMessage AcsCategoryFilterGet(AcsCategoryFilter param)
         {
-            AcsCategoryFilterRequest request = new AcsCategoryFilterRequest()
+
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                AcsCategoryFilterRequest request = new AcsCategoryFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<AcsCategoryFilterRequest>(request);
+                StringContent parameter = core.Content<AcsCategoryFilterRequest>(request);
 
-            string command = core.getUrl("AcsCategory/AcsCategoryFilterGet");
+                string command = core.getUrl("AcsCategory/AcsCategoryFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+           
 
         }
     }

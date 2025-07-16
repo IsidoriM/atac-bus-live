@@ -22,13 +22,14 @@ using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using WebGrease.Activities;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsFileImport")]
     public class AcsFileImportController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)
         {
@@ -45,7 +46,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcessFile/{RequestID}")]
         public HttpResponseMessage ProcessFile(string RequestID)
         {
@@ -62,7 +63,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ImportFile")]
         public HttpResponseMessage ImportFile(AcsFile Item)
         {

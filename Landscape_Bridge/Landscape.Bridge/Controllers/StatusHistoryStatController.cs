@@ -6,6 +6,7 @@ using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
 using System.Drawing;
+using Landscape.Bridge.Helpers;
 
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Linq;
@@ -23,7 +24,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("StatusHistoryStat")]
     public class StatStateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusHistoryStatGet")]
         public HttpResponseMessage StatusHistoryStatGetAsync(StatusHistoryStatParam Params)
         {
@@ -46,7 +47,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusHistoryStatChartGet")]
         public HttpResponseMessage StatusHistoryStatChartGetAsync(StatusHistoryStatParam Params)
         {

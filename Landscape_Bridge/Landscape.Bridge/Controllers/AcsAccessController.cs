@@ -14,13 +14,14 @@ using CallBridge;
 using System.Threading.Tasks;
 using System.Web.UI.WebControls.WebParts;
 using CallingClasses;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsAccess")]
     public class AcsAccessController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsAccessGet")]
         public HttpResponseMessage AcsAccessGet(AcsAccessGetParam Param)
         {
@@ -44,7 +45,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsAuthActiveGateGet/{PmlDeviceID}")]
         public HttpResponseMessage AcsAuthActiveGateGet(int PmlDeviceID)
         {
@@ -61,7 +62,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsAccessAuthGet/{DeviceID}/{GroupID}/{AcsBadgeCode}/{AcsAccessNotes}/{SkipInsert}")]
         public HttpResponseMessage AcsAccessAuthGet(int DeviceID, String GroupID, String AcsBadgeCode, String AcsAccessNotes, int SkipInsert)
         {
@@ -79,7 +80,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsAccessAdd")]
         public HttpResponseMessage AcsAccessAdd(AcsAccessAdd Item)
         {
@@ -98,7 +99,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsEventGet")]
         public HttpResponseMessage AcsEventGet()
         {
@@ -116,7 +117,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("AcsAreaAccessGet")]
         public HttpResponseMessage AcsAreaAccessGet(AcsAreaAccessGetParam Param)
         {

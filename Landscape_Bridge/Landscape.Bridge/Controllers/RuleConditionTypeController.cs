@@ -1,25 +1,39 @@
 ﻿using CallBridge;
 using corespace;
+using Landscape.DB.DAL;
 using Landscape.DB.DML;
 using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using System.Web.Http.Results;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("RuleConditionType")]
     public class RuleConditionTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RuleConditionTypeGet/{RuleConditionTypeID}/{RuleConditionTypeDataTypeID}")]
         public HttpResponseMessage RuleConditionTypeGetAsync(int RuleConditionTypeID, int RuleConditionTypeDataTypeID)
         {
-            string command = core.getUrl($"RuleConditionType/RuleConditionTypeGet/{RuleConditionTypeID.ToString()}/{RuleConditionTypeDataTypeID.ToString()}");
-            HttpResponseMessage http = null;
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"RuleConditionType/RuleConditionTypeGet/{RuleConditionTypeID.ToString()}/{RuleConditionTypeDataTypeID.ToString()}");
+                HttpResponseMessage http = null;
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
             //HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
             //{

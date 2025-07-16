@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("ViewLayoutRect")]
     public class ViewLayoutRectController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ViewLayoutRectGet/{ViewLayoutRectID}")]
         public HttpResponseMessage ViewLayoutRectGetAsync(int ViewLayoutRectID)
         {

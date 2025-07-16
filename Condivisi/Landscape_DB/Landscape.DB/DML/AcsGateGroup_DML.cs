@@ -1,4 +1,6 @@
-﻿namespace Landscape.DB.DML
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Landscape.DB.DML
 {
     public class AcsGateGroup
     {
@@ -14,11 +16,15 @@
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("ID Zona")]
         public int AcsGateGroupID
         {
             get { return _AcsGateGroupID; }
             set { _AcsGateGroupID = value; }
         }
+
+        [JsonAlias("Nome Zona")]
         public string AcsGateGroupName
         {
             get { return _AcsGateGroupName; }
@@ -29,6 +35,8 @@
             get { return _AcsGateGroupLocationID; }
             set { _AcsGateGroupLocationID = value; }
         }
+
+        [JsonAlias("Nome ubicazione zona")]
         public string AcsGateGroupLocationName
         {
             get { return _AcsGateGroupLocationName; }

@@ -27,6 +27,14 @@ namespace Landscape.DB.BLL
 
         public List<City> CityGet()
         {
+            string cacheKey = "CityList";
+            var cachedData = CacheHelper.GetFromCache(cacheKey) as List<City>;
+
+            if (cachedData != null)
+            {
+                return cachedData;
+            }
+
             City _Item = default(City);
             List<City> Lista = new List<City>();
             SqlDataReader oReader;
@@ -41,6 +49,9 @@ namespace Landscape.DB.BLL
                     Lista.Add(_Item);
                 }
                 oReader.Close();
+
+                CacheHelper.AddToCache(cacheKey, Lista, DateTimeOffset.UtcNow.AddMinutes(30));
+
             }
             catch (Exception ex)
             {

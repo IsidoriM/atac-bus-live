@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
@@ -28,6 +29,8 @@ namespace Landscape.DB.DML
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("Ubicazione ID")]
         public int? LocationID
         {
             get { return _LocationID; }
@@ -38,6 +41,8 @@ namespace Landscape.DB.DML
             get { return _ParentLocationID; }
             set { _ParentLocationID = value; }
         }
+
+        [JsonAlias("Nome Ubicazione")]
         public String LocationName
         {
             get { return _LocationName; }
@@ -48,6 +53,8 @@ namespace Landscape.DB.DML
             get { return _PlanFileName; }
             set { _PlanFileName = value; }
         }
+
+        [JsonAlias("Descrizione Ubicazione")]
         public String LocationDescr
         {
             get { return _LocationDescr; }
@@ -73,6 +80,8 @@ namespace Landscape.DB.DML
             get { return _PlanImage; }
             set { _PlanImage = value; }
         }
+
+        [JsonAlias("Nome Sito")]
         public String SiteName
         {
             get { return _SiteName; }
@@ -83,11 +92,15 @@ namespace Landscape.DB.DML
             get { return _AlarmCount; }
             set { _AlarmCount = value; }
         }
+
+        [JsonAlias("Latitudine")]
         public double LocationLatitude
         {
             get { return _LocationLatitude; }
             set { _LocationLatitude = value; }
         }
+
+        [JsonAlias("Longitudine")]
         public double LocationLongitude
         {
             get { return _LocationLongitude; }

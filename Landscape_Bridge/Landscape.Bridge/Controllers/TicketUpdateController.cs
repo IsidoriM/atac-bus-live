@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -18,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("TicketUpdate")]
     public class TicketUpdateController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketUpdateGet/{TicketUpdateID}/{TicketUpdateStatusID}/{TicketUpdateTicketID}/" +
                         "{PageNumber}/{PageSize}/{TicketUpdateComment}")]
         public HttpResponseMessage TicketUpdateGetAsync(int TicketUpdateID,

@@ -16,6 +16,7 @@ using CallingClasses;
 using Newtonsoft.Json;
 using Landscape.DB.DML.PersonFilter;
 using Landscape.DB.DML.SiteFilter;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
@@ -44,7 +45,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteUserGet")]
         public HttpResponseMessage SiteUserGetAsync()
         {
@@ -61,7 +62,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteSubtypeGet")]
         public HttpResponseMessage SiteSubtypeGet()
         {
@@ -77,7 +78,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteTypeGet")]
         public HttpResponseMessage SiteTypeGet()
         {
@@ -93,7 +94,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("RegionGet")]
         public HttpResponseMessage RegionGet()
         {
@@ -109,7 +110,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteInfoGet/{SiteID}")]
         public HttpResponseMessage SiteInfoGet(int SiteID)
         {
@@ -127,7 +128,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteInfoByTenantGet/{SiteID}/{TenantID}")]
         public HttpResponseMessage SiteInfoByTenantGet(int SiteID, int TenantID)
         {
@@ -145,7 +146,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("SiteUpd")]
         public HttpResponseMessage SiteUpdAsync(Site Item)
         {
@@ -170,7 +171,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("SitePositionUpd")]
         public HttpResponseMessage SitePositionUpdAsync(Site Item)
         {
@@ -195,39 +196,68 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteDel/{SiteID}")]
         public HttpResponseMessage SiteDelAsync(int SiteID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"Site/SiteDel/{SiteID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("SiteTenantGet/{SiteID}")]
         public HttpResponseMessage SiteTenantGetAsync(int SiteID)
         {
-            string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Site/SiteTenantGet/{SiteID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("SiteFilterGet")]
         public HttpResponseMessage SiteFilterGet(SiteFilter param)
         {
-            SiteFilterRequest request = new SiteFilterRequest()
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                SiteFilterRequest request = new SiteFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<SiteFilterRequest>(request);
+                StringContent parameter = core.Content<SiteFilterRequest>(request);
 
-            string command = core.getUrl("Site/SiteFilterGet");
+                string command = core.getUrl("Site/SiteFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
 
         }
     }

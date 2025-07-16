@@ -1,53 +1,93 @@
-using System;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
-using System.Data.SqlClient;
-using System.Collections.Generic;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Net;
+using System.Net.Http;
 using System.Threading.Tasks;
+using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("DeviceType")]
     public class DeviceTypeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceTypeGet/{DeviceTypeID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage DeviceTypeGetAsync(int DeviceTypeID, int PageNumber, int PageSize, String DeviceTypeName)
         {
-            string command = core.getUrl($"DeviceType/DeviceTypeGet/{DeviceTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"DeviceType/DeviceTypeGet/{DeviceTypeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{DeviceTypeName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("StatValueDeviceTypeGet")]
         public HttpResponseMessage StatValueDeviceTypeGetAsync()
         {
-            string command = core.getUrl($"DeviceType/StatValueDeviceTypeGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"DeviceType/StatValueDeviceTypeGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("DeviceTypeUpd")]
         public HttpResponseMessage DeviceTypeUpdAsync(DeviceType Item)
         {
-            StringContent parameter = core.Content<DeviceType>(Item);
-            string command = core.getUrl("DeviceType/DeviceTypeUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<DeviceType>(Item);
+                string command = core.getUrl("DeviceType/DeviceTypeUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin")]
         [HttpGet, Route("DeviceTypeDel/{DeviceTypeID}")]
         public HttpResponseMessage DeviceTypeDelAsync(int DeviceTypeID)
         {
-            string command = core.getUrl($"DeviceType/DeviceTypeDel/{DeviceTypeID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"DeviceType/DeviceTypeDel/{DeviceTypeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

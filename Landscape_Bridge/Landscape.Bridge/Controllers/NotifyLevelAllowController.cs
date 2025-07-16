@@ -21,8 +21,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelAllowAttribGet/{DeviceID}")]
         public HttpResponseMessage NotifyLevelAllowAttribGetAsync(int DeviceID)
 		{
-            string command = core.getUrl($"NotifyLevelAllow/NotifyLevelAllowAttribGet/{DeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifyLevelAllow/NotifyLevelAllowAttribGet/{DeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Landscape.DB.DML
 {
@@ -18,21 +19,29 @@ namespace Landscape.DB.DML
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("ID categoria")]
         public int AcsCategoryID
         {
             get { return _AcsCategoryID; }
             set { _AcsCategoryID = value; }
         }
+
+        [JsonAlias("Nome categoria")]
         public string AcsCategoryName
         {
             get { return _AcsCategoryName; }
             set { _AcsCategoryName = value; }
         }
+
+        [JsonAlias("Data inizio categoria")]
         public string AcsCategoryDateStart
         {
             get { return _AcsCategoryDateStart; }
             set { _AcsCategoryDateStart = value; }
         }
+
+        [JsonAlias("Data fine categoria")]
         public string AcsCategoryDateEnd
         {
             get { return _AcsCategoryDateEnd; }

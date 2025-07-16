@@ -11,19 +11,31 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("ProcedureLog")]
     public class ProcedureLogController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureLogNewGet/{TicketID}/{DeviceID}/{MultiAttribStateID}/{StatusUpdate}")]
         public HttpResponseMessage ProcedureLogNewGetAsync(int TicketID, int DeviceID, int MultiAttribStateID, String StatusUpdate)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"ProcedureLog/ProcedureLogNewGet/{TicketID.ToString()}/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}/{StatusUpdate}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"ProcedureLog/ProcedureLogNewGet/{TicketID.ToString()}/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}/{StatusUpdate}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

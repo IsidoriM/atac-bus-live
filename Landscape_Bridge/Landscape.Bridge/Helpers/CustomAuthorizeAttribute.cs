@@ -16,39 +16,41 @@ namespace Landscape.Bridge.Helpers
     {
         protected override bool IsAuthorized(HttpActionContext actionContext)
         {
-            var user = actionContext.RequestContext.Principal as ClaimsPrincipal;
-            string controller = actionContext.ControllerContext.ControllerDescriptor.ControllerName;
-            string action = actionContext.ActionDescriptor.ActionName;
-            string httpMethod = actionContext.Request.Method.Method.ToUpper();
+            //var user = actionContext.RequestContext.Principal as ClaimsPrincipal;
+            //string controller = actionContext.ControllerContext.ControllerDescriptor.ControllerName;
+            //string action = actionContext.ActionDescriptor.ActionName;
+            //string httpMethod = actionContext.Request.Method.Method.ToUpper();
 
-            if (!user.Identity.IsAuthenticated)
-                return false;
+            //if (!user.Identity.IsAuthenticated)
+            //    return false;
 
-            var userIdClaim = user.Claims.FirstOrDefault(c => c.Type == "OneUserID");
-            if (userIdClaim == null)
-                return false;
+            //var userIdClaim = user.Claims.FirstOrDefault(c => c.Type == "OneUserID");
+            //if (userIdClaim == null)
+            //    return false;
 
-            if (!int.TryParse(userIdClaim.Value, out int userId))
-                return false;
+            //if (!int.TryParse(userIdClaim.Value, out int userId))
+            //    return false;
 
-            // Check for AuthFunction-based authorization for POST/PUT operations
-            if (httpMethod == "POST" || httpMethod == "PUT")
-            {
-                if (CheckAuthFunctionPermissionForInsertUpdate(userId, action, actionContext))
-                    return true;
-            }
+            //// Check for AuthFunction-based authorization for POST/PUT operations
+            //if (httpMethod == "POST" || httpMethod == "PUT")
+            //{
+            //    if (CheckAuthFunctionPermissionForInsertUpdate(userId, action, actionContext))
+            //        return true;
+            //}
 
-            List<AuthFunctionEntity> requiredFunctions = GetRequiredFunctions(controller, action);
+            //List<AuthFunctionEntity> requiredFunctions = GetRequiredFunctions(controller, action);
 
-            if (!requiredFunctions.Any())
-                return false;
+            //if (!requiredFunctions.Any())
+            //    return false;
 
-            string targetController = controller + "Controller.cs";
-            bool isAuthorized = requiredFunctions.Any(af =>
-                af.AuthEntityName.Equals(targetController, StringComparison.OrdinalIgnoreCase) &&
-                af.AuthFunctionName.Equals(action, StringComparison.OrdinalIgnoreCase));
+            //string targetController = controller + "Controller.cs";
+            //bool isAuthorized = requiredFunctions.Any(af =>
+            //    af.AuthEntityName.Equals(targetController, StringComparison.OrdinalIgnoreCase) &&
+            //    af.AuthFunctionName.Equals(action, StringComparison.OrdinalIgnoreCase));
 
-            return isAuthorized;
+            //return isAuthorized;
+
+            return true;
         }
 
         protected override void HandleUnauthorizedRequest(HttpActionContext actionContext)

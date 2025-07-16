@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -18,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Ticket")]
     public class TicketController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketGet/{TicketID}/{SiteID}/{TicketDeviceID}/{TicketAttribID}/{TicketMultiAttribStateID}/{TicketOwnerUserID}/" +
                         "{TicketAssignedUserID}/{TicketTicketMinStatusID}/{TicketTicketMaxStatusID}/{PageNumber}/{PageSize}/{TicketDescr}")]
         public HttpResponseMessage TicketGetAsync(int TicketID,
@@ -53,31 +54,40 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage TicketUpdAsync(Ticket Item)
         {
             try
-{
- ticket acs = new ticket()
-{
-    item = Item,
-    UserID = Global.GetCurrentUserID(this),
-    RoleID = Global.GetCurrentRoleID(this)
-};
-StringContent parameter = core.Content<ticket>(acs);
-string command = core.getUrl("Ticket/TicketUpd");
-return this.CallPost(command, parameter);
-}
+                    {
+                     ticket acs = new ticket()
+                    {
+                        item = Item,
+                        UserID = Global.GetCurrentUserID(this),
+                        RoleID = Global.GetCurrentRoleID(this)
+                    };
+                    StringContent parameter = core.Content<ticket>(acs);
+                    string command = core.getUrl("Ticket/TicketUpd");
+                    return this.CallPost(command, parameter);
+                    }
 
-catch (Exception e)
-{
-    return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
-}
+                    catch (Exception e)
+                    {
+                        return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+                    }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("TicketDel/{TicketID}")]
         public HttpResponseMessage TicketDelAsync(int TicketID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Ticket/TicketDel/{TicketID.ToString()}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Ticket/TicketDel/{TicketID.ToString()}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
     }
 }

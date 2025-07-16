@@ -1,9 +1,21 @@
-﻿using System;
+﻿using CallBridge;
+using CallingClasses;
+using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -19,24 +31,44 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("NotifyGroup")]
     public class NotifyGroupController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyGroupGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage NotifyGroupGetAsync(int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"NotifyGroup/NotifyGroupGet/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifyGroup/NotifyGroupGet/{PageNumber}/{PageSize}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
-            string command = core.getUrl($"NotifyGroup/NotifyLevelGroupGet/{NotifyLevelID}/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"NotifyGroup/NotifyLevelGroupGet/{NotifyLevelID}/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         // DA IMPLEMANTARE AGGIUNGENDO NELLA PAGINA LA SCELTA DEL TENANT
-        //[Authorize(Roles = "Admin, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("NotifyGroupUpd")]
         //public HttpResponseMessage NotifyGroupUpdAsync(NotifyGroup_ALL Item)
         //{
@@ -51,7 +83,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("NotifyGroupDel/{NotifyGroupID}")]
         //public HttpResponseMessage NotifyGroupDelAsync(int NotifyGroupID)
         //{

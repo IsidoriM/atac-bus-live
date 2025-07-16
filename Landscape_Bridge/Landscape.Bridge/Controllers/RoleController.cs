@@ -1,61 +1,126 @@
 using CallBridge;
 using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.DB.DAL;
 using Landscape.DB.DML;
+using System;
 using System.Net.Http;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Role")]
     public class RoleController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("RoleGet/{RoleID}")]
         public HttpResponseMessage RoleGetAsync(int RoleID)
         {
-            string command = core.getUrl($"Role/RoleGet/{RoleID.ToString()}");
-            return this.CallGet(command);
+          
+
+            try
+            {
+                string command = core.getUrl($"Role/RoleGet/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[CustomAuthorize]
         [HttpGet, Route("RoleGetTags")]
         public HttpResponseMessage RoleGetTagsAsync()
         {
-            string command = core.getUrl($"Role/RoleGetTags");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"Role/RoleGetTags");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        //[CustomAuthorize]
         [HttpGet, Route("RoleGrantGet/{pageNumber}/{pageSize}")]
         public HttpResponseMessage RoleGrantGetAsync(int? pageNumber, int? pageSize)
         {
-            string command = core.getUrl($"Role/RoleGrantGet/{(pageNumber.HasValue ? pageNumber.Value.ToString() : "1")}/{(pageSize.HasValue ? pageSize.Value.ToString() : "20")}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"Role/RoleGrantGet/{(pageNumber.HasValue ? pageNumber.Value.ToString() : "1")}/{(pageSize.HasValue ? pageSize.Value.ToString() : "20")}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [HttpGet, Route("AuthUserFunctionsGet/{AuthEntityTypeID}")]
         public HttpResponseMessage AuthUserFunctionsGet(int AuthEntityTypeID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Role/AuthUserFunctionsGet/{UserID.ToString()}/{AuthEntityTypeID.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Role/AuthUserFunctionsGet/{UserID.ToString()}/{AuthEntityTypeID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("RoleUpd")]
         public HttpResponseMessage RoleUpd([FromBody] AuthGrantRoleUpdt item)
         {
-            StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
-            string command = core.getUrl($"Role/RoleUpd");
-            return this.CallPost(command, parameter);
+            
+
+            try
+            {
+                StringContent parameter = core.Content<AuthGrantRoleUpdt>(item);
+                string command = core.getUrl($"Role/RoleUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("RoleDel/{RoleID}")]
         public HttpResponseMessage RoleDelAsync(int RoleID)
         {
-            string command = core.getUrl($"Role/RoleDel/{RoleID.ToString()}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"Role/RoleDel/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

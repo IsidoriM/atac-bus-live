@@ -11,21 +11,33 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsGroupFreeAccess")]
     public class AcsGroupFreeAccessController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsGroupFreeAccessGet/{AcsGroupFreeAccessID}/{AcsGateGroupID}/{AcsTimeID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsGroupFreeAccessGetAsync(int AcsGroupFreeAccessID, int AcsGateGroupID, int AcsTimeID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessGet/{AcsGroupFreeAccessID.ToString()}/{AcsGateGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsGroupFreeAccess/AcsGroupFreeAccessGet/{AcsGroupFreeAccessID.ToString()}/{AcsGateGroupID.ToString()}/{AcsTimeID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsGroupFreeAccessUpd")]
         //public HttpResponseMessage AcsGroupFreeAccessUpdAsync(AcsGroupFreeAccess Item)
         //{
@@ -41,7 +53,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsGroupFreeAccessDel/{AcsGroupFreeAccessID}")]
         //public HttpResponseMessage AcsGroupFreeAccessDelAsync(int AcsGroupFreeAccessID)
         //{

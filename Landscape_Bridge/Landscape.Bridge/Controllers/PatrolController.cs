@@ -11,35 +11,67 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
+
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Patrol")]
     public class PatrolController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolGet/{PageNumber}/{PageSize}")]
         public HttpResponseMessage PatrolGetAsync(int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"Patrol/PatrolGet/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Patrol/PatrolGet/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("PatrolUpd")]
         public HttpResponseMessage PatrolUpdAsync(Patrol Item)
         {
-            StringContent parameter = core.Content<Patrol>(Item);
-            string command = core.getUrl("Patrol/PatrolUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Patrol>(Item);
+                string command = core.getUrl("Patrol/PatrolUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PatrolDel/{PatrolID}")]
         public HttpResponseMessage PatrolDelAsync(int PatrolID)
         {
-            string command = core.getUrl($"Patrol/PatrolDel/{PatrolID.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"Patrol/PatrolDel/{PatrolID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

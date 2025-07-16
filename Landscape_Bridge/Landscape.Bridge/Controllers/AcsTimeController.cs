@@ -11,22 +11,33 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("AcsTime")]
     public class AcsTimeController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("AcsTimeGet/{AcsTimeID}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsTimeGetAsync(int AcsTimeID, string AcsTimeName, string AcsTimeHourStart, string AcsTimeHourEnd,
             int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsTime/AcsTimeGet/{AcsTimeID.ToString()}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsTime/AcsTimeGet/{AcsTimeID.ToString()}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpPost, Route("AcsTimeUpd")]
         //public HttpResponseMessage AcsTimeUpdAsync(AcsTime Item)
         //{
@@ -43,7 +54,7 @@ namespace Landscape.Server.Controllers
         //    return this.CallPost(command, parameter);
         //}
 
-        //[Authorize(Roles = "Admin, AcsOperator, Operator")]
+        //[CustomAuthorize]
         //[HttpGet, Route("AcsTimeDel/{AcsTimeID}")]
         //public HttpResponseMessage AcsTimeDelAsync(int AcsTimeID)
         //{

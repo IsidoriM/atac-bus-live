@@ -5,6 +5,7 @@ using System.Web.Http;
 using System.Web.Security;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using Landscape.Bridge.Helpers;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -23,14 +24,23 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("User")]
     public class UserController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}")]
         public HttpResponseMessage UserGet(int UserID, int UserRoleID, int Tenant, int PageNumber, int PageSize, String Username, String UserGivenName, String UserSurname)
         {
-            return this.CallGet(core.getUrl($"User/UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{Global.GetCurrentUserID(this)}"));
+            try
+            {
+                return this.CallGet(core.getUrl($"User/UserGet/{UserID}/{UserRoleID}/{Tenant}/{PageNumber}/{PageSize}/{Username}/{UserGivenName}/{UserSurname}/{Global.GetCurrentUserID(this)}"));
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("UserUpd")]
         public HttpResponseMessage UserUpd(User Item)
         {
@@ -47,7 +57,7 @@ namespace Landscape.Server.Controllers
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("UserDel/{UserID}")]
         public HttpResponseMessage UserDel(int UserID)
         {
@@ -65,7 +75,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("UserTelegramGet/{TelegramID}")]
         public HttpResponseMessage UserTelegramGet(string TelegramID)
         {
