@@ -52,7 +52,7 @@ namespace Landscape.AccessControl.Controllers
             }
 
 
-        }
+        //}
 
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{UserID}")]
         public HttpResponseMessage AcsGateGroupDeviceDel(int AcsGateGroupDeviceID, int UserID)

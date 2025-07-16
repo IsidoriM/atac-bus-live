@@ -41,7 +41,10 @@ namespace Landscape.DB.DAL
 
         public int AcsGateGroupUpd(int UserID, AcsGateGroup Item)
         {
+            DataRow row;
             SqlCommand oComm = null;
+            var table = new DataTable();
+            table.Columns.Add("Value", typeof(int));
 
             oComm = new SqlCommand();
             oComm.Connection = DAL_Conn;
@@ -59,6 +62,19 @@ namespace Landscape.DB.DAL
             SqlParameter oParamOutput = new SqlParameter("@Result", SqlDbType.Int);
             oParamOutput.Direction = ParameterDirection.Output;
             oComm.Parameters.Add(oParamOutput);
+
+            foreach (int d in Item.DevicesID)
+            {
+                row = table.NewRow();
+                row["Value"] = d;
+                table.Rows.Add(row);
+            }
+
+            var parameter = oComm.CreateParameter();
+            parameter.TypeName = "Table_INT";
+            parameter.Value = table;
+            parameter.ParameterName = "@DevicesID";
+            oComm.Parameters.Add(parameter);
 
             oComm.Transaction = DAL_Tran;
 
