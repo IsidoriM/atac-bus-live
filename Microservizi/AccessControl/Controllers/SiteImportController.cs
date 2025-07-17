@@ -231,6 +231,15 @@ namespace Landscape.AccessControl.Controllers
             if (string.IsNullOrWhiteSpace(row.City))
                 errors.Add("Campo obbligatorio mancante: Comune");
 
+            if (string.IsNullOrWhiteSpace(row.Address))
+                errors.Add("Campo obbligatorio mancante: Indirizzo");
+
+            if (string.IsNullOrWhiteSpace(row.Latitude))
+                errors.Add("Campo obbligatorio mancante: Latitudine");
+
+            if (string.IsNullOrWhiteSpace(row.Longitude))
+                errors.Add("Campo obbligatorio mancante: Longitudine");
+
             if (!string.IsNullOrWhiteSpace(row.SubsiteName))
             {
                 var subgroup = subsite.FirstOrDefault(s =>

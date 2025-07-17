@@ -179,7 +179,9 @@ namespace Landscape.AccessControl.Controllers
         private int ParseExcel(byte[] fileData, out List<ImportRow> rows)
         {
             rows = new List<ImportRow>();
-            
+
+            var badgeCodesInFile = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
             try
             {
                 LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Arial");
@@ -189,7 +191,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     var ws = workbook.Worksheet(1);
 
-                    var expectedHeaders = new[] { "Codice chiave", "Codice fiscale", "Matricola" };
+                    var expectedHeaders = new[] { "Marcatura", "Codice fiscale", "Matricola" };
 
                     for (int i = 0; i < expectedHeaders.Length; i++)
                     {
@@ -220,7 +222,25 @@ namespace Landscape.AccessControl.Controllers
                             IdentCode = identCode
                         };
 
-                        ValidateRow(row);
+                        var errors = new List<string>();
+
+                        // Verifica duplicati all'interno del file
+                        if (!string.IsNullOrWhiteSpace(badgeCode))
+                        {
+                            if (badgeCodesInFile.Contains(badgeCode))
+                            {
+                                errors.Add("Chiave duplicata nel file Excel.");
+                            }
+                            else
+                            {
+                                badgeCodesInFile.Add(badgeCode);
+                            }
+                        }
+
+                        ValidateRow(row, errors);
+
+                        row.Error = errors.Any() ? string.Join("; ", errors) : null;
+
                         rows.Add(row);
                     }
                 }
@@ -233,12 +253,12 @@ namespace Landscape.AccessControl.Controllers
             }
         }
 
-        private void ValidateRow(ImportRow row)
+        private void ValidateRow(ImportRow row, List<string> errors)
         {
-            List<string> errors = new List<string>();
+            
 
             if (string.IsNullOrWhiteSpace(row.AcsBadgeCode))
-                errors.Add("Codice badge mancante.");
+                errors.Add("Marcatura mancante.");
 
             if (!string.IsNullOrWhiteSpace(row.FiscalCode) && !string.IsNullOrWhiteSpace(row.IdentCode))
                 errors.Add("Valorizzare o il Codice Fiscale o la Matricola (non entrambi).");
@@ -249,7 +269,7 @@ namespace Landscape.AccessControl.Controllers
             // Validazione badge
             row.Badge = badges.FirstOrDefault(b => b.AcsBadgeCode == row.AcsBadgeCode);
             if (row.Badge == null)
-                errors.Add("Badge non trovato.");
+                errors.Add("Chiave non trovata.");
 
             // Validazione utente
             row.User = users.FirstOrDefault(u =>
@@ -263,7 +283,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (alreadyAssigned)
             {
-                errors.Add("Questo badge è già assegnato a un utente.");
+                errors.Add("Questa chiave è già assegnata ad un utente.");
             }
 
             var assignedToAnotherUser = userBadges.FirstOrDefault(ub =>
@@ -272,10 +292,10 @@ namespace Landscape.AccessControl.Controllers
 
             if (assignedToAnotherUser != null)
             {
-                errors.Add("Questo badge è già associato a questo utente.");
+                errors.Add("Questa chiave è già associata a questo utente.");
             }
 
-            row.Error = errors.Any() ? string.Join("; ", errors) : null;
+            
         }
 
         private bool IsValidFiscalCode(string cf)
@@ -301,7 +321,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (row.Badge == null || row.User == null)
                     {
-                        row.Error = $"Badge o utente non trovati per la riga con codice {row.AcsBadgeCode}";
+                        row.Error = $"Chiave o utente non trovati per la riga con codice {row.AcsBadgeCode}";
                         result = false;
                         continue;
                     }
@@ -417,7 +437,7 @@ namespace Landscape.AccessControl.Controllers
                     RowErrMessage = row.Error,
                     IsRowImportedOk = row.IsValid,
                     ValidationStatus = row.IsValid ? "VALID" : "INVALID",
-                    OriginalData = $"Badge:{row.AcsBadgeCode}, CF:{row.FiscalCode}, Matricola:{row.IdentCode}"
+                    OriginalData = $"Marcatura:{row.AcsBadgeCode}, CF:{row.FiscalCode}, Matricola:{row.IdentCode}"
                 });
             }
 
@@ -430,7 +450,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 var worksheet = workbook.Worksheets.Add("Errori");
 
-                worksheet.Cell(1, 1).Value = "Codice chiave";
+                worksheet.Cell(1, 1).Value = "Marcatura";
                 worksheet.Cell(1, 2).Value = "Codice fiscale";
                 worksheet.Cell(1, 3).Value = "Matricola";
 

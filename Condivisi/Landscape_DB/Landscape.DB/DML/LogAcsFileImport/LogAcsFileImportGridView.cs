@@ -15,6 +15,7 @@ namespace Landscape.DB.DML.LogAcsFileImport
         public string Logger { get; set; }
         public string FullName { get; set; } 
         public string Message { get; set; }
-        
+        public bool HasAttachment { get; set; }
+
     }
 }
