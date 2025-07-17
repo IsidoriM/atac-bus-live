@@ -101,7 +101,8 @@ namespace Landscape.DB.BLL
                         ImportStatus = Util.NullStringToEmpty(reader["ImportStatus"]),
                         Logger = Util.NullStringToEmpty(reader["Logger"]),
                         FullName = Util.NullStringToEmpty(reader["FullName"]),
-                        Message = Util.NullStringToEmpty(reader["Message"])
+                        Message = Util.NullStringToEmpty(reader["Message"]),
+                        HasAttachment = Util.NullBooleanToFalse(reader["HasAttachment"])
                     };
 
                     result.Add(item);

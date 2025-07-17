@@ -202,6 +202,8 @@ namespace Landscape.AccessControl.Controllers
         {
             rows = new List<ImportRow>();
 
+            var badgeCodeSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
             try
             {
                 LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Arial");
@@ -211,7 +213,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     var ws = workbook.Worksheet(1);
 
-                    var expectedHeaders = new[] { "Codice chiave", "Categorie" };
+                    var expectedHeaders = new[] { "Marcatura", "Categorie" };
 
                     for (int i = 0; i < expectedHeaders.Length; i++)
                     {
@@ -240,7 +242,23 @@ namespace Landscape.AccessControl.Controllers
                             CategoryNamesRaw = categoryString
                         };
 
-                        ValidateRow(row);
+                        var errors = new List<string>();
+
+
+
+                        // Check per badgeCode duplicato nel file
+                        if (!string.IsNullOrWhiteSpace(badgeCode))
+                        {
+                            if (!badgeCodeSet.Add(badgeCode))
+                            {
+                                errors.Add("Chiave duplicata nel file.");
+                            }
+                        }
+
+                        ValidateRow(row, errors);
+
+                        row.Error = errors.Any() ? string.Join("; ", errors) : null;
+
                         rows.Add(row);
                     }
                 }
@@ -254,13 +272,13 @@ namespace Landscape.AccessControl.Controllers
         }
 
 
-        private void ValidateRow(ImportRow row)
+        private void ValidateRow(ImportRow row, List<string> errors)
         {
-            var errors = new List<string>();
+            
 
             if (string.IsNullOrWhiteSpace(row.AcsBadgeCode))
             {
-                errors.Add("Codice chiave mancante.");
+                errors.Add("Marcatura mancante.");
             }
 
             if (string.IsNullOrWhiteSpace(row.CategoryNamesRaw))
@@ -285,7 +303,7 @@ namespace Landscape.AccessControl.Controllers
 
             if (row.Badge == null)
             {
-                errors.Add("Chiave (badge) non trovata.");
+                errors.Add("Chiave non trovata.");
             }
 
             // Verifica che il badge sia assegnato a un utente
@@ -325,7 +343,6 @@ namespace Landscape.AccessControl.Controllers
                 errors.Add($"Le seguenti categorie non sono valide: {string.Join(", ", nomiMancanti)}");
             }
 
-            row.Error = errors.Any() ? string.Join("; ", errors) : null;
         }
 
 
@@ -344,7 +361,7 @@ namespace Landscape.AccessControl.Controllers
                 {
                     if (row.Badge == null || row.Categories == null || !row.Categories.Any())
                     {
-                        row.Error = $"Badge o categoria non trovati per la riga con codice {row.AcsBadgeCode}";
+                        row.Error = $"Chiave o categoria non trovati per la riga con codice {row.AcsBadgeCode}";
                         result = false;
                         continue;
                     }
@@ -471,7 +488,7 @@ namespace Landscape.AccessControl.Controllers
                         bc.AcsBadgeID == row.Badge.AcsBadgeID &&
                         bc.AcsCategoryID == cat.AcsCategoryID));
 
-                var originalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
+                var originalData = $"Marcatura:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
 
                 if (allAssigned)
                 {
@@ -527,7 +544,7 @@ namespace Landscape.AccessControl.Controllers
             {
                 var worksheet = workbook.Worksheets.Add("Errori");
 
-                worksheet.Cell(1, 1).Value = "Codice chiave";
+                worksheet.Cell(1, 1).Value = "Marcatura";
                 worksheet.Cell(1, 2).Value = "Categorie";
 
                 int rowIndex = 2;
