@@ -63,6 +63,10 @@
 			  <Name>FILE</Name>
 			  <Text>FILE</Text>
 		  </LangLabel>
+		  <LangLabel>
+			  <Name>FILE_ERROR</Name>
+			  <Text>ERRORI</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
   </Groups>

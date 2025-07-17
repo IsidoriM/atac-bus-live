@@ -23,25 +23,55 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("RuleActionGet/{RuleActionID}/{RuleActionRuleID}")]
         public HttpResponseMessage RuleActionGetAsync(int RuleActionID, int RuleActionRuleID)
         {
-            string command = core.getUrl($"RuleAction/RuleActionGet/{RuleActionID.ToString()}/{RuleActionRuleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"RuleAction/RuleActionGet/{RuleActionID.ToString()}/{RuleActionRuleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpPost, Route("RuleActionUpd")]
         public HttpResponseMessage RuleActionUpdAsync(RuleAction Item)
         {
-            StringContent parameter = core.Content<RuleAction>(Item);
-            string command = core.getUrl("RuleAction/RuleActionUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<RuleAction>(Item);
+                string command = core.getUrl("RuleAction/RuleActionUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("RuleActionDel/{RuleActionID}")]
         public HttpResponseMessage RuleActionDelAsync(int RuleActionID)
         {
-            string command = core.getUrl($"RuleAction/RuleActionDel/{RuleActionID.ToString()}");
-            return this.CallGet(command);
+           
+
+            try
+            {
+                string command = core.getUrl($"RuleAction/RuleActionDel/{RuleActionID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
     }
 }

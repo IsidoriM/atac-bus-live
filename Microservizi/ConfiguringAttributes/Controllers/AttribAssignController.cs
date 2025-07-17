@@ -26,26 +26,13 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attribassign_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignGet: " + e.Message, "AttribAssignGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignGet: " + e.Message, "AttribAssignGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
         [HttpGet, Route("AttribAssignDeviceModelGet/{DeviceModelID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceModelGet(int DeviceModelID, int HidePML)
@@ -58,24 +45,11 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 attribassign_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceModelGet: " + e.Message, "AttribAssignDeviceModelGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceModelGet: " + e.Message, "AttribAssignDeviceModelGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -90,28 +64,15 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 attribassign_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AttribAssign.AttribAssignDeviceTypeGet: " + e.Message, "AttribAssignDeviceTypeGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AttribAssign.AttribAssignDeviceTypeGet: " + e.Message, "AttribAssignDeviceTypeGet", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
-		[HttpPost, Route("AttribAssignUpd")]
+        [HttpPost, Route("AttribAssignUpd")]
 		public HttpResponseMessage AttribAssignUpd(AttribAssign Item)
 		{
 			try
@@ -122,28 +83,15 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attribassign_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignUpd: " + e.Message, "AttribAssignUpd", "AttribAssign", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignUpd: " + e.Message, "AttribAssignUpd", "AttribAssign", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpGet, Route("AttribAssignDel/{AttribAssignID}")]
+        [HttpGet, Route("AttribAssignDel/{AttribAssignID}")]
 		public HttpResponseMessage AttribAssignDel(int AttribAssignID)
 		{
 			try
@@ -154,27 +102,14 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attribassign_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL AttribAssign.AttribAssignDel: " + e.Message, "AttribAssignDel", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR AttribAssign.AttribAssignDel: " + e.Message, "AttribAssignDel", "AttribAssign", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 
-	}
+        }
+
+
+    }
 }

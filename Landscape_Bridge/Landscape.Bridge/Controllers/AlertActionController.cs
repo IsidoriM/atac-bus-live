@@ -22,25 +22,54 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AlertActionGet/{AlertActionID}/{AlertActionAlertID}")]
         public HttpResponseMessage AlertActionGetAsync(int AlertActionID, int AlertActionAlertID)
         {
-            string command = core.getUrl($"AlertAction/AlertActionGet/{AlertActionID.ToString()}/{AlertActionAlertID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AlertAction/AlertActionGet/{AlertActionID.ToString()}/{AlertActionAlertID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [CustomAuthorize]
         [HttpPost, Route("AlertActionUpd")]
         public HttpResponseMessage AlertActionUpdAsync(AlertAction Item)
         {
-            StringContent parameter = core.Content<AlertAction>(Item);
-            string command = core.getUrl("AlertAction/AlertActionUpd");
-            return this.CallPost(command, parameter);
+           
+
+            try
+            {
+                StringContent parameter = core.Content<AlertAction>(Item);
+                string command = core.getUrl("AlertAction/AlertActionUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AlertActionDel/{AlertActionID}")]
         public HttpResponseMessage AlertActionDelAsync(int AlertActionID)
         {
-            string command = core.getUrl($"AlertAction/AlertActionDel/{AlertActionID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AlertAction/AlertActionDel/{AlertActionID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
 

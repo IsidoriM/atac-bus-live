@@ -27,26 +27,11 @@ namespace Landscape.ProcessService.Controllers
                 return Request.CreateResponse(HttpStatusCode.OK, result);
 
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL LookupService.LookupServiceGet: " + ex.Message, "LookupServiceGet", "LookupService", "Landscape.ProcessService", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR LookupService.LookupServiceGet: " + ex.Message, "LookupServiceGet", "LookupService", "Landscape.ProcessService", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-
-            }
 
         }
     }

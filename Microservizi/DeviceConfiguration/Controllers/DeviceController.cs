@@ -63,6 +63,7 @@ namespace Landscape.DeviceConfiguration.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpPost, Route("DeviceUpd")]
@@ -90,6 +91,7 @@ namespace Landscape.DeviceConfiguration.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpGet, Route("DevicePosUpd/{DeviceID}/{DevicePlanPosX}/{DevicePlanPosY}/{IsSubPlan}")]
@@ -107,6 +109,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -126,6 +129,7 @@ namespace Landscape.DeviceConfiguration.Controllers
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpGet, Route("DeviceLinkUpd/{DeviceID}/{DeviceLinkID}")]
@@ -143,6 +147,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -165,6 +170,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -202,6 +208,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (device_bll != null)

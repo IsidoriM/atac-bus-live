@@ -1,18 +1,21 @@
+using CallBridge;
+using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Drawing;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
 using Landscape.Bridge.Helpers;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
-using CallBridge;
-using corespace;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
 
 namespace Landscape.Server.Controllers
 {
@@ -23,8 +26,7 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("MultiAttribStateGet/{MultiAttribStateID}/{MultiAttribID}/{IconID}/{PageNumber}/{PageSize}/{MultiAttribStateName}/{MultiAttribName}")]
         public HttpResponseMessage MultiAttribStateGetAsync(int MultiAttribStateID, int MultiAttribID, int IconID, int PageNumber, int PageSize, String MultiAttribStateName, String MultiAttribName)
         {
-            string command = core.getUrl($"MultiAttribState/MultiAttribStateGet/{MultiAttribStateID.ToString()}/{MultiAttribID.ToString()}/{IconID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{MultiAttribStateName}/{MultiAttribName}");
-            return this.CallGet(command);
+           
             //if (response != null)
             //    HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
@@ -38,23 +40,54 @@ namespace Landscape.Server.Controllers
             //    }
             //}
             //return response;
+            try
+            {
+                string command = core.getUrl($"MultiAttribState/MultiAttribStateGet/{MultiAttribStateID.ToString()}/{MultiAttribID.ToString()}/{IconID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{MultiAttribStateName}/{MultiAttribName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         [CustomAuthorize]
         [HttpPost, Route("MultiAttribStateUpd")]
         public HttpResponseMessage MultiAttribStateUpdAsync(MultiAttribState Item)
         {
-            StringContent parameter = core.Content<MultiAttribState>(Item);
-            string command = core.getUrl("MultiAttribState/MultiAttribStateUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<MultiAttribState>(Item);
+                string command = core.getUrl("MultiAttribState/MultiAttribStateUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
+        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateDel/{MultiAttribStateID}")]
         public HttpResponseMessage MultiAttribStateDelAsync(int MultiAttribStateID)
         {
-            string command = core.getUrl($"MultiAttribState/MultiAttribStateDel/{MultiAttribStateID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"MultiAttribState/MultiAttribStateDel/{MultiAttribStateID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
     //public class datiMAS

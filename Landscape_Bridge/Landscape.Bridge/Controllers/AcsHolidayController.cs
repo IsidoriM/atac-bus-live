@@ -28,8 +28,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsHolidayGet/{AcsHolidayID}/{AcsHolidayName}/{AcsHolidayYear}/{AcsHolidayMonth}/{AcsHolidayDay}/{SiteID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage AcsHolidayGetAsync(int AcsHolidayID, string AcsHolidayName, int? AcsHolidayYear, int AcsHolidayMonth, int AcsHolidayDay, int SiteID, int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsHoliday/AcsHolidayGet/{AcsHolidayID.ToString()}/{AcsHolidayName}/{AcsHolidayYear.ToString()}/{AcsHolidayMonth.ToString()}/{AcsHolidayDay.ToString()}/{SiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsHoliday/AcsHolidayGet/{AcsHolidayID.ToString()}/{AcsHolidayName}/{AcsHolidayYear.ToString()}/{AcsHolidayMonth.ToString()}/{AcsHolidayDay.ToString()}/{SiteID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
 
         }
 
@@ -37,25 +47,45 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("AcsHolidayUpd")]
         public HttpResponseMessage AcsHolidayUpdAsync(AcsHoliday Item)
         {
-            acsHoliday acs = new acsHoliday()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<acsHoliday>(acs);
-            string command = core.getUrl("AcsHoliday/AcsHolidayUpd");
-            return this.CallPost(command, parameter);
+                acsHoliday acs = new acsHoliday()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<acsHoliday>(acs);
+                string command = core.getUrl("AcsHoliday/AcsHolidayUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("AcsHolidayDel/{AcsHolidayID}")]
         public HttpResponseMessage AcsHolidayDelAsync(int AcsHolidayID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"AcsHoliday/AcsHolidayDel/{AcsHolidayID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"AcsHoliday/AcsHolidayDel/{AcsHolidayID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
 
@@ -63,8 +93,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AcsHolidayNationalGet")]
         public HttpResponseMessage AcsHolidayNationalGetAsync()
         {
-            string command = core.getUrl($"AcsHoliday/AcsHolidayNationalGet");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AcsHoliday/AcsHolidayNationalGet");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
 

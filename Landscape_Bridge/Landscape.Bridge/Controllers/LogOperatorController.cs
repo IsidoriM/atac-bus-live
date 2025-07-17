@@ -24,25 +24,44 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("LogOperatorGet")]
         public HttpResponseMessage LogOperatorGetAsync(LogOperatorGetParam Params)
         {
-            logOperatorGetParam acs = new logOperatorGetParam()
+            try
             {
-                item = Params,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this),
-                TenantID = -1,
-            };
-            StringContent parameter = core.Content<logOperatorGetParam>(acs);
-            string command = core.getUrl("LogOperator/LogOperatorGet");
-            return this.CallPost(command, parameter);
+                logOperatorGetParam acs = new logOperatorGetParam()
+                {
+                    item = Params,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this),
+                    TenantID = -1,
+                };
+                StringContent parameter = core.Content<logOperatorGetParam>(acs);
+                string command = core.getUrl("LogOperator/LogOperatorGet");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpPost, Route("LogOperatorUpd")]
         public HttpResponseMessage LogOperatorUpdAsync(LogOperator Item)
         {
-             StringContent parameter = core.Content<LogOperator>(Item);
-            string command = core.getUrl("LogOperator/LogOperatorUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<LogOperator>(Item);
+                string command = core.getUrl("LogOperator/LogOperatorUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
 }

@@ -33,24 +33,12 @@ namespace Landscape.AccessControl.Controllers
                 AcsUserBadgeDelivery_BLL.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
+
         }
 
         [Route]
@@ -84,24 +72,11 @@ namespace Landscape.AccessControl.Controllers
                 }
 
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryGet: " + e.Message, "AcsUserBadgeDeliveryGet", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsUserBadgeDeliveryUpd")]
@@ -213,24 +188,11 @@ namespace Landscape.AccessControl.Controllers
                         return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
                 }
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message, "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsBadge.AcsUserBadgeDeliveryUpd: " + e.Message, "AcsUserBadgeDeliveryUpd", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -258,24 +220,11 @@ namespace Landscape.AccessControl.Controllers
                 AcsUserBadgeDelivery_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message, "AcsUserBadgeDeliveryDel", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsUserBadgeDelivery.AcsUserBadgeDeliveryDel: " + e.Message, "AcsUserBadgeDeliveryDel", "AcsUserBadgeDelivery", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
     }
 }

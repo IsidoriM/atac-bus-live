@@ -22,16 +22,36 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("Alive/{DeviceID}")]
         public HttpResponseMessage AliveAsync(int DeviceID)
         {
-            string command = core.getUrl($"PML/Alive/{DeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"PML/Alive/{DeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("PmlParent/{DeviceID}")]
         public HttpResponseMessage PmlParentAsync(int DeviceID)
         {
-            string command = core.getUrl($"PML/PmlParent/{DeviceID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"PML/PmlParent/{DeviceID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

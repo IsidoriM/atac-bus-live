@@ -27,24 +27,11 @@ namespace Landscape.AccessControl.Controllers
                 AcsGateGroupDevice_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroupDevice.AcsGateGroupDeviceGet: " + e.Message, "AcsGateGroupDeviceGet", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroupDevice.AcsGateGroupDeviceGet: " + e.Message, "AcsGateGroupDeviceGet", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -59,26 +46,13 @@ namespace Landscape.AccessControl.Controllers
                 AcsGateGroupDevice_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroupDevice.AcsGateGroupDeviceUpd: " + e.Message, "AcsGateGroupDeviceUpd", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
         }
+
+        //}
 
         [HttpGet, Route("AcsGateGroupDeviceDel/{AcsGateGroupDeviceID}/{UserID}")]
         public HttpResponseMessage AcsGateGroupDeviceDel(int AcsGateGroupDeviceID, int UserID)
@@ -91,24 +65,11 @@ namespace Landscape.AccessControl.Controllers
                 AcsGateGroupDevice_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL AcsGateGroupDevice.AcsGateGroupDeviceDel: " + e.Message, "AcsGateGroupDeviceDel", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR AcsGateGroupDevice.AcsGateGroupDeviceDel: " + e.Message, "AcsGateGroupDeviceDel", "AcsGateGroupDevice", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 

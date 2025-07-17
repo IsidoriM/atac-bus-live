@@ -1,17 +1,19 @@
-﻿using System;
+﻿using CallBridge;
+using CallingClasses;
+using corespace;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Data.SqlClient;
 using System.Collections.Generic;
 using Landscape.Bridge.Helpers;
-
-using Landscape.DB.BLL;
-using Landscape.DB.DML;
-using Landscape.DB.DAL;
-using CallBridge;
-using corespace;
-using System.Threading.Tasks;
 
 namespace Landscape.Server.Controllers
 {
@@ -33,36 +35,77 @@ namespace Landscape.Server.Controllers
                                                 String ProcedureName,
                                                 String ProcedureDescr)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Procedure/ProcedureGet/{ProcedureID.ToString()}/{ProcedureDeviceID.ToString()}/{ProcedureDeviceTypeID.ToString()}/" +
-                        $"{ProcedureDeviceModelID.ToString()}/{ProcedureMultiAttribStateID.ToString()}/" +
-                        $"{PageNumber.ToString()}/{PageSize.ToString()}/{ProcedureName}/{ProcedureDescr}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Procedure/ProcedureGet/{ProcedureID.ToString()}/{ProcedureDeviceID.ToString()}/{ProcedureDeviceTypeID.ToString()}/" +
+                            $"{ProcedureDeviceModelID.ToString()}/{ProcedureMultiAttribStateID.ToString()}/" +
+                            $"{PageNumber.ToString()}/{PageSize.ToString()}/{ProcedureName}/{ProcedureDescr}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
         }
 
         [CustomAuthorize]
         [HttpGet, Route("ProcedureAlarmGet/{DeviceID}/{MultiAttribStateID}")]
         public HttpResponseMessage ProcedureAlarmGetAsync(int DeviceID, int MultiAttribStateID)
         {
-            string command = core.getUrl($"Procedure/ProcedureAlarmGet/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Procedure/ProcedureAlarmGet/{DeviceID.ToString()}/{MultiAttribStateID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
+        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpPost, Route("ProcedureUpd")]
         public HttpResponseMessage ProcedureUpdAsync(Procedure Item)
         {
-            StringContent parameter = core.Content<Procedure>(Item);
-            string command = core.getUrl("Procedure/ProcedureUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<Procedure>(Item);
+                string command = core.getUrl("Procedure/ProcedureUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
-        [CustomAuthorize]
+        [Authorize(Roles = "Admin, Operator")]
         [HttpGet, Route("ProcedureDel/{ProcedureID}")]
         public HttpResponseMessage ProcedureDelAsync(int ProcedureID)
         {
-            string command = core.getUrl($"Procedure/ProcedureDel/{ProcedureID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Procedure/ProcedureDel/{ProcedureID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
 }

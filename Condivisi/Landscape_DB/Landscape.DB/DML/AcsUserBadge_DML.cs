@@ -23,19 +23,19 @@ namespace Landscape.DB.DML
 
         #region properties
         [Key]
-        [JsonAlias("ID Relazione")]
+        [JsonAlias("Relazione ID")]
         public int AcsUserBadgeID
         {
             get { return _AcsUserBadgeID; }
             set { _AcsUserBadgeID = value; }
         }
-        [JsonAlias("ID Persona")]
+        [JsonAlias("Persona ID")]
         public int AcsUserID
         {
             get { return _AcsUserID; }
             set { _AcsUserID = value; }
         }
-        [JsonAlias("ID Chiave")]
+        [JsonAlias("Chiave ID")]
         public int AcsBadgeID
         {
             get { return _AcsBadgeID; }

@@ -63,6 +63,9 @@ namespace Landscape.DB.BLL
             Item.AcsBadgeCategoryID = Util.NullNumberToZero(dr["AcsBadgeCategoryID"]);
             Item.AcsBadgeID = Util.NullNumberToZero(dr["AcsBadgeID"]);
             Item.AcsCategoryID = Util.NullNumberToZero(dr["AcsCategoryID"]);
+            Item.AcsCategoryName = Util.NullStringToEmpty(dr["AcsCategoryName"]);
+            Item.AcsBadgeCode = Util.NullStringToEmpty(dr["AcsBadgeCode"]);
+            Item.AcsBadgeSN = Util.NullStringToEmpty(dr["AcsBadgeSN"]);
             Item.TotalCount = Util.NullNumberToZero(dr["TotalCount"]);
             Item.TotalPages = Util.NullNumberToZero(dr["TotalPages"]);
             return Item;

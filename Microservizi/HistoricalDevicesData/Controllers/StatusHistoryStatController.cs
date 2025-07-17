@@ -108,24 +108,11 @@ namespace Landscape.HistoricalDevicesData.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStat: " + e.Message, "StatusHistoryStatGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStat: " + e.Message, "StatusHistoryStatGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("StatusHistoryStatChartGet")]
@@ -197,24 +184,11 @@ namespace Landscape.HistoricalDevicesData.Controllers
                     return Request.CreateResponse(HttpStatusCode.OK, Charts.ChartStatusHistory(result, Params.item));
                 }
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message, "StatusHistoryStatChartGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR StatusHistoryStat.StatusHistoryStatChartGet: " + e.Message, "StatusHistoryStatChartGet", "StatusHistoryStat", "Landscape.HistoricalDevicesData", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
     }
 }

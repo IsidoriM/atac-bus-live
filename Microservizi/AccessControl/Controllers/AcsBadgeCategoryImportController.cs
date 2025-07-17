@@ -59,30 +59,42 @@ namespace Landscape.AccessControl.Controllers
         [HttpPost, Route("ImportFile")]
         public async Task<HttpResponseMessage> ImportFile(GenericFileImport item)
         {
-            if (string.IsNullOrWhiteSpace(item.RequestID))
+            try
             {
-                item.ErrorMessage = "RequestID non fornito.";
-                return Request.CreateResponse(HttpStatusCode.OK, item);
+                if (string.IsNullOrWhiteSpace(item.RequestID))
+                {
+                    item.ErrorMessage = "RequestID non fornito.";
+                    return Request.CreateResponse(HttpStatusCode.OK, item);
+                }
+
+                item.RequestDate = DateTime.Now;
+
+                if (!IsValidXlsxFile(item.Data))
+                {
+                    var logBll = new LogAcsFileImport_BLL();
+
+                    item.ErrorMessage = "Il file non è in formato .xlsx. L'importazione è stata annullata.";
+                    item.Status = (int)FileStatus.ERROR;
+                    item.Data = null;
+
+                    var logErrore = CreateLogImportErroreEstensione(item);
+                    logBll.LogAcsFileImportAdd(logErrore);
+                    logBll.CloseConnection();
+
+                    return Request.CreateResponse(HttpStatusCode.OK, item);
+
+
+                }
+
+                SaveRequest(item.RequestID, item);
             }
 
-            item.RequestDate = DateTime.Now;
-
-            if (!IsValidXlsxFile(item.Data))
+            catch (Exception e)
             {
-                var logBll = new LogAcsFileImport_BLL();
-
-                item.ErrorMessage = "Il file non è in formato .xlsx. L'importazione è stata annullata.";
-                item.Status = (int)FileStatus.ERROR;
-                item.Data = null;
-
-                var logErrore = CreateLogImportErroreEstensione(item);
-                logBll.LogAcsFileImportAdd(logErrore);
-                logBll.CloseConnection();
-
-                return Request.CreateResponse(HttpStatusCode.OK, item);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
-            SaveRequest(item.RequestID, item);
+           
 
             await Task.Run(() =>
             {
@@ -106,6 +118,7 @@ namespace Landscape.AccessControl.Controllers
         }
         private void SaveRequest(string requestId, GenericFileImport item)
         {
+
             requests[requestId] = item;
         }
 

@@ -21,8 +21,18 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
-            string command = core.getUrl($"NotifylevelGroup/NotifyLevelGroupGet/{Global.GetCurrentUserID(this)}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"NotifylevelGroup/NotifyLevelGroupGet/{Global.GetCurrentUserID(this)}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

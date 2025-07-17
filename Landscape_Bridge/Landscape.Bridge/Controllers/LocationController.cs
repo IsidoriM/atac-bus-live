@@ -28,109 +28,216 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("LocationAdminGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
         public HttpResponseMessage LocationAdminGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Location/LocationAdminGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Location/LocationAdminGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
         public HttpResponseMessage LocationGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
 
-            if(Global.AllTenantsEnabled(this))
-                UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    UserID = -1;
 
-            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{-1}");
-            return this.CallGet(command);
+                string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{-1}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationGetByTenant/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}/{TenantID}")]
         public HttpResponseMessage LocationGetByTenantGet(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName, int TenantID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"Location/LocationGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{LocationName}/{UserID.ToString()}/{RoleID.ToString()}/{TenantID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationUserGet")]
         public HttpResponseMessage LocationUserGetAsync()
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Location/LocationUserGet/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Location/LocationUserGet/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationInfoGet/{LocationID}/{GetThumbs}")]
         public HttpResponseMessage LocationInfoGetAsync(int LocationID, int GetThumbs)
         {
-            string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/-1");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/-1");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationInfoByTenantGet/{LocationID}/{GetThumbs}/{TenantID}")]
         public HttpResponseMessage LocationInfoByTenantGet(int LocationID, int GetThumbs, int TenantID)
         {
-            string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/{TenantID}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Location/LocationInfoGet/{LocationID}/{GetThumbs}/{Global.GetCurrentUserID(this)}/{TenantID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationPlanThumbGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}")]
         public HttpResponseMessage LocationPlanThumbGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Location/LocationPlanThumbGet/{LocationID.ToString()}/{ParentLocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationPlanImageGet/{LocationID}/{SiteID}/{PlanID}")]
         public HttpResponseMessage LocationPlanImageGetAsync(int LocationID, int SiteID, int PlanID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                string command = core.getUrl($"Location/LocationPlanImageGet/{LocationID.ToString()}/{SiteID.ToString()}/{PlanID.ToString()}/{UserID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+           
         }
 
         [CustomAuthorize]
         [HttpPost, Route("LocationUpd")]
         public HttpResponseMessage LocationUpdAsync(Location Item)
         {
-            location acs = new location()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
-            StringContent parameter = core.Content<location>(acs);
-            string command = core.getUrl("Location/LocationUpd");
-            return this.CallPost(command, parameter);
+                location acs = new location()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
+                StringContent parameter = core.Content<location>(acs);
+                string command = core.getUrl("Location/LocationUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin, Operator, System")]
         [HttpGet, Route("LocationTenantGet/{LocationID}")]
         public HttpResponseMessage LocationTenantGetAsync(int LocationID)
         {
-            string command = core.getUrl($"Location/LocationTenantGet/{LocationID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Location/LocationTenantGet/{LocationID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("LocationDel/{LocationID}")]
         public HttpResponseMessage LocationDelAsync(int LocationID)
         {
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"Location/LocationDel/{LocationID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
 
@@ -138,17 +245,28 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("LocationFilterGet")]
         public HttpResponseMessage LocationFilterGet(LocationFilter param)
         {
-            LocationFilterRequest request = new LocationFilterRequest()
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                LocationFilterRequest request = new LocationFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<LocationFilterRequest>(request);
+                StringContent parameter = core.Content<LocationFilterRequest>(request);
 
-            string command = core.getUrl("Location/LocationFilterGet");
+                string command = core.getUrl("Location/LocationFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+           
 
         }
     }

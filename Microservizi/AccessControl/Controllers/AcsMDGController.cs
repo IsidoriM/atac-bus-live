@@ -168,37 +168,30 @@ namespace Landscape.AccessControl.Controllers
                 return Request.CreateResponse(HttpStatusCode.OK, 1);
 
             }
-            catch (SqlException e)
-            {
-                AcsUser_bll.RollbackTran();
-                AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR SQL AcsMDG.AcsMDGUserBadgeUpd: " + e.Message, "AcsMDGUserBadgeUpd", "AcsMDG", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                AcsUser_bll.RollbackTran();
-                AcsUser_bll.CloseConnection();
-                Log.WriteError("ERROR AcsMDG.AcsMDGUserBadgeUpd: " + e.Message, "AcsMDGUserBadgeUpd", "AcsMDG", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
 
         }
 
         private HttpResponseMessage ReturnRollBack(AcsUser_BLL AcsUser_bll, string message)
         {
-            AcsUser_bll.RollbackTran();
-            AcsUser_bll.CloseConnection();
-            return Request.CreateResponse(HttpStatusCode.BadRequest, message);
+            try
+            {
+                AcsUser_bll.RollbackTran();
+                AcsUser_bll.CloseConnection();
+                return Request.CreateResponse(HttpStatusCode.BadRequest, message);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
     }
 }

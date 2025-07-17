@@ -26,28 +26,15 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Attrib.AttribGet: " + e.Message, "AttribGet", "Attrib", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Attrib.AttribGet: " + e.Message, "AttribGet", "Attrib", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpPost, Route("AttribUpd")]
+        [HttpPost, Route("AttribUpd")]
 		public HttpResponseMessage AttribUpd(Attrib Item)
 		{
 			try
@@ -58,28 +45,15 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Attrib.AttribUpd: " + e.Message, "AttribUpd", "Attrib", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Attrib.AttribUpd: " + e.Message, "AttribUpd", "Attrib", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpGet, Route("AttribDel/{AttribID}")]
+        [HttpGet, Route("AttribDel/{AttribID}")]
 		public HttpResponseMessage AttribDel(int AttribID)
 		{
 			try
@@ -90,27 +64,14 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				attrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Attrib.AttribDel: " + e.Message, "AttribDel", "Attrib", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Attrib.AttribDel: " + e.Message, "AttribDel", "Attrib", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
 
-	}
+        }
+
+
+    }
 }

@@ -1,9 +1,18 @@
+using CallBridge;
+using corespace;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.DB.BLL;
+using Landscape.DB.DAL;
+using Landscape.DB.DML;
+using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.Http;
-using System.Data.SqlClient;
-using System.Collections.Generic;
+using WebGrease.Css.Ast.Selectors;
 
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
@@ -23,16 +32,37 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AttribAssignGet/{AttribAssignID}/{PageNumber}/{PageSize}/{AttribName}/{DeviceTypeName}/{DeviceModelName}")]
         public HttpResponseMessage AttribAssignGetAsync(int AttribAssignID, int PageNumber, int PageSize, String AttribName, String DeviceTypeName, String DeviceModelName)
         {
-            string command = core.getUrl($"AttribAssign/AttribAssignGet/{AttribAssignID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}/{DeviceTypeName}/{DeviceModelName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AttribAssign/AttribAssignGet/{AttribAssignID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AttribName}/{DeviceTypeName}/{DeviceModelName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
-        [CustomAuthorize]
+        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [HttpGet, Route("AttribAssignDeviceModelGet/{DeviceModelID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceModelGetAsync(int DeviceModelID, int HidePML)
         {
-            string command = core.getUrl($"AttribAssign/AttribAssignDeviceModelGet/{DeviceModelID.ToString()}/{HidePML.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AttribAssign/AttribAssignDeviceModelGet/{DeviceModelID.ToString()}/{HidePML.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+            
 
             //HttpResponseMessage response = this.CallGet(command);
             //if (response != null)
@@ -52,25 +82,56 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("AttribAssignDeviceTypeGet/{DeviceTypeID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceTypeGetAsync(int DeviceTypeID, int HidePML)
         {
-            string command = core.getUrl($"AttribAssign/AttribAssignDeviceTypeGet/{DeviceTypeID.ToString()}/{HidePML.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AttribAssign/AttribAssignDeviceTypeGet/{DeviceTypeID.ToString()}/{HidePML.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+
+
         }
 
-        [CustomAuthorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost, Route("AttribAssignUpd")]
         public HttpResponseMessage AttribAssignUpdAsync(AttribAssign Item)
         {
-            StringContent parameter = core.Content<AttribAssign>(Item);
-            string command = core.getUrl("AttribAssign/AttribAssignUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                StringContent parameter = core.Content<AttribAssign>(Item);
+                string command = core.getUrl("AttribAssign/AttribAssignUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
-        [CustomAuthorize]
+        [Authorize(Roles = "Admin")]
         [HttpGet, Route("AttribAssignDel/{AttribAssignID}")]
         public HttpResponseMessage AttribAssignDelAsync(int AttribAssignID)
         {
-            string command = core.getUrl($"AttribAssign/AttribAssignDel/{AttribAssignID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"AttribAssign/AttribAssignDel/{AttribAssignID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
     }
     //public class datiAttr

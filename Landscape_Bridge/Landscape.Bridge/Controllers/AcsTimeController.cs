@@ -23,8 +23,18 @@ namespace Landscape.Server.Controllers
         public HttpResponseMessage AcsTimeGetAsync(int AcsTimeID, string AcsTimeName, string AcsTimeHourStart, string AcsTimeHourEnd,
             int PageNumber, int PageSize)
         {
-            string command = core.getUrl($"AcsTime/AcsTimeGet/{AcsTimeID.ToString()}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
-            return this.CallGet(command);
+            
+
+            try
+            {
+                string command = core.getUrl($"AcsTime/AcsTimeGet/{AcsTimeID.ToString()}/{AcsTimeName}/{AcsTimeHourStart}/{AcsTimeHourEnd}/{PageNumber.ToString()}/{PageSize.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
         }
 
         //[CustomAuthorize]

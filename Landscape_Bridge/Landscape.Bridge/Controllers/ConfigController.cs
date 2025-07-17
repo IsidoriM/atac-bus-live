@@ -22,25 +22,64 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("ConfigGet/{ConfigID}/{ConfigIDMin}/{ConfigIDMax}")]
         public HttpResponseMessage ConfigGetAsync(int ConfigID, int ConfigIDMin, int ConfigIDMax)
         {
-            string command = core.getUrl($"Config/ConfigGet/{ConfigID.ToString()}/{ConfigIDMin.ToString()}/{ConfigIDMax.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Config/ConfigGet/{ConfigID.ToString()}/{ConfigIDMin.ToString()}/{ConfigIDMax.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [Authorize(Roles = "Admin, System")]
         [HttpGet, Route("ConfigGetByName/{ConfigName}")]
         public HttpResponseMessage ConfigGetByNameAsync(String ConfigName)
         {
-            string command = core.getUrl($"Config/ConfigGetByName/{ConfigName}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Config/ConfigGetByName/{ConfigName}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpPost, Route("ConfigUpd")]
         public HttpResponseMessage ConfigUpdAsync(Config Item)
         {
-            StringContent parameter = core.Content<Config>(Item);
-            string command = core.getUrl("Config/ConfigUpd");
-            return this.CallPost(command, parameter);
+            try
+            {
+                try
+                {
+                    StringContent parameter = core.Content<Config>(Item);
+                    string command = core.getUrl("Config/ConfigUpd");
+                    return this.CallPost(command, parameter);
+                }
+
+                catch (Exception e)
+                {
+                    return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+                }
+
+                
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
     }
 }

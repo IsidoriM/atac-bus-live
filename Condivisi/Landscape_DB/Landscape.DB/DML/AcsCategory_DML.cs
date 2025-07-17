@@ -14,6 +14,8 @@ namespace Landscape.DB.DML
         bool    _AcsCategoryFreeAccess;
         int     _TenantID;
         string  _TenantName;
+        AcsTimeCategoryGroup[] _Times;
+        int[] _Groups;
         int     _TotalPages;
         int     _TotalCount;
         #endregion
@@ -66,6 +68,16 @@ namespace Landscape.DB.DML
         {
             get { return _TenantName; }
             set { _TenantName = value; }
+        }
+        public AcsTimeCategoryGroup[] Times
+        {
+            get { return _Times; }
+            set { _Times = value; }
+        }
+        public int[] Groups
+        {
+            get { return _Groups; }
+            set { _Groups = value; }
         }
         public int TotalPages
         {

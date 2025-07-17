@@ -28,12 +28,14 @@ public enum AdtType
 public enum AdtEntityType
 {
     BADGE = 1,
-    USER_BADGE = 2,
+    ACS_USER_BADGE = 2,
     INTERNAL = 3,
     USER = 4,
     SITE = 5,
     LOCATION = 6,
     DEVICE = 7,
-    GROUP = 8,
-    CATEGORY = 9
+    ACS_GROUP = 8,
+    ACS_CATEGORY = 9,
+    ACS_BADGE_CATEGORY = 10,
+    ACS_USER = 11
 }

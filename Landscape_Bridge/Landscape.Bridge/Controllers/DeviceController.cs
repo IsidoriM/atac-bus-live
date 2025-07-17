@@ -37,40 +37,68 @@ namespace Landscape.Server.Controllers
                                                 int PageNumber,
                                                 int PageSize)
 		{
-            int UserID = Global.GetCurrentUserID(this);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
 
-            if(Global.AllTenantsEnabled(this))
-                UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    UserID = -1;
 
-            string command = core.getUrl($"Device/DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}");
-            return this.CallGet(command);
+                string command = core.getUrl($"Device/DeviceGet/{DeviceID}/{DeviceClassID}/{SiteID}/{LocationID}/{DeviceBrandID}/{DeviceTypeID}/{DeviceModelID}/{DeviceName}/{DeviceTypeName}/{DeviceSerialNumb}/{PageNumber}/{PageSize}/{UserID}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
         }
 
         [CustomAuthorize]
 		[HttpPost, Route("DeviceUpd")]
 		public HttpResponseMessage DeviceUpdAsync(Device Item)
         {
-            device acs = new device()
+            try
             {
-                item = Item,
-                UserID = Global.GetCurrentUserID(this),
-                RoleID = Global.GetCurrentRoleID(this)
-            };
+                device acs = new device()
+                {
+                    item = Item,
+                    UserID = Global.GetCurrentUserID(this),
+                    RoleID = Global.GetCurrentRoleID(this)
+                };
 
-             if(Global.AllTenantsEnabled(this))
-                acs.UserID = -1;
+                if (Global.AllTenantsEnabled(this))
+                    acs.UserID = -1;
 
-            StringContent parameter = core.Content<device>(acs);
-            string command = core.getUrl("Device/DeviceUpd");
-            return this.CallPost(command, parameter);
+                StringContent parameter = core.Content<device>(acs);
+                string command = core.getUrl("Device/DeviceUpd");
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [CustomAuthorize]
         [HttpGet, Route("DevicePosUpd/{DeviceID}/{DevicePlanPosX}/{DevicePlanPosY}/{IsSubPlan}")]
         public HttpResponseMessage DevicePosUpdAsync(int DeviceID, int DevicePlanPosX, int DevicePlanPosY, bool IsSubPlan)
         {
-            string command = core.getUrl($"Device/DevicePosUpd/{DeviceID.ToString()}/{DevicePlanPosX.ToString()}/{DevicePlanPosY.ToString()}/{IsSubPlan.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Device/DevicePosUpd/{DeviceID.ToString()}/{DevicePlanPosX.ToString()}/{DevicePlanPosY.ToString()}/{IsSubPlan.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
 
         }
 
@@ -78,43 +106,83 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("DeviceModelSet/{DeviceID}/{DeviceModelID}")]
         public HttpResponseMessage DeviceModelSetAsync(int DeviceID, int DeviceModelID)
         {
-            string command = core.getUrl($"Device/DeviceModelSet/{DeviceID.ToString()}/{DeviceModelID.ToString()}");
-            return this.CallGet(command);
+
+            try
+            {
+                string command = core.getUrl($"Device/DeviceModelSet/{DeviceID.ToString()}/{DeviceModelID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
         }
 
         [CustomAuthorize]
         [HttpGet, Route("DeviceLinkUpd/{DeviceID}/{DeviceLinkID}")]
         public HttpResponseMessage DeviceLinkUpdAsync(int DeviceID, int DeviceLinkID)
         {
-            string command = core.getUrl($"Device/DeviceLinkUpd/{DeviceID.ToString()}/{DeviceLinkID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                string command = core.getUrl($"Device/DeviceLinkUpd/{DeviceID.ToString()}/{DeviceLinkID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+            
         }
 
         [Authorize(Roles= "Admin, Operator")]
 		[HttpGet, Route("DeviceDel/{DeviceID}")]
 		public HttpResponseMessage DeviceDelAsync(int DeviceID)
 		{
-            int UserID = Global.GetCurrentUserID(this);
-            int RoleID = Global.GetCurrentRoleID(this);
-            string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
-            return this.CallGet(command);
+            try
+            {
+                int UserID = Global.GetCurrentUserID(this);
+                int RoleID = Global.GetCurrentRoleID(this);
+                string command = core.getUrl($"Device/DeviceDel/{DeviceID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
+                return this.CallGet(command);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+            
         }
 
         [CustomAuthorize]
         [HttpPost, Route("DeviceFilterGet")]
         public HttpResponseMessage DeviceFilterGet(DeviceFilter param)
         {
-            DeviceFilterRequest request = new DeviceFilterRequest()
+            try
             {
-                Param = param,
-                UserID = Global.GetCurrentUserID(this)
-            };
+                DeviceFilterRequest request = new DeviceFilterRequest()
+                {
+                    Param = param,
+                    UserID = Global.GetCurrentUserID(this)
+                };
 
-            StringContent parameter = core.Content<DeviceFilterRequest>(request);
+                StringContent parameter = core.Content<DeviceFilterRequest>(request);
 
-            string command = core.getUrl("Device/DeviceFilterGet");
+                string command = core.getUrl("Device/DeviceFilterGet");
 
-            return this.CallPost(command, parameter);
+                return this.CallPost(command, parameter);
+            }
+
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+
+           
 
         }
     }

@@ -35,24 +35,11 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("ERROR SQL LogAcsFileImportGet: " + ex.Message, "LogAcsFileImportGet", "LogImport", "Landscape.AccessControl", ex);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR LogAcsFileImportGet: " + ex.Message, "LogAcsFileImportGet", "LogImport", "Landscape.AccessControl", ex);
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
         }
 
         [HttpGet, Route("LogAcsFileImportDetailGet/{importLogId}")]
@@ -67,16 +54,11 @@ namespace Landscape.AccessControl.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException ex)
+            catch (Exception e)
             {
-                Log.WriteError("SQL ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore SQL");
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-            catch (Exception ex)
-            {
-                Log.WriteError("ERROR in LogAcsFileImportDetailGet: " + ex.Message, "LogAcsFileImportDetailGet", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore generico");
-            }
+
         }
 
         [HttpGet, Route("LogAcsFileImportDownloadFile/{importLogId}")]
@@ -106,11 +88,13 @@ namespace Landscape.AccessControl.Controllers
                 return Request.CreateResponse(HttpStatusCode.OK, fileResult);
                 //return response;
             }
-            catch (Exception ex)
+           
+
+            catch (Exception e)
             {
-                Log.WriteError("ERROR LogAcsFileImportDownloadFile: " + ex.Message, "LogAcsFileImportDownloadFile", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpGet, Route("LogAcsFileImportDownloadFileError/{importLogId}")]
