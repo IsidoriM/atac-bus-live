@@ -552,7 +552,8 @@ function getLogImport() {
                     tr.appendChild(tdType);
                     tr.appendChild(tdFullName);
                     tr.appendChild(tdDownload);
-                    tr.appendChild(tdDownload_Error);
+                    if (result[i].HasAttachment == true)
+                        tr.appendChild(tdDownload_Error);
 
                     tr.onclick = function () {
                         getDetailsImport(result[i].Id); // La funzione viene chiamata solo al click
@@ -575,7 +576,7 @@ function getLogImport() {
 // Download file
 function getFile(num,id) {
 
-    var func_name = num == 1 ? "LogAcsFileImportDownloadFile":"";
+    var func_name = num == 1 ? "LogAcsFileImportDownloadFile" :"LogAcsFileImportDownloadFileError";
     _api("getObj", "LogAcsFileImport", func_name, id, function (result) {
 
         if (result == -1) {
