@@ -1,5 +1,6 @@
 ﻿using ClosedXML.Excel;
 using ClosedXML.Graphics;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Google.Apis.Logging;
 using Landscape.AccessControl.Models;
 using Landscape.DB.BLL;
@@ -85,6 +86,49 @@ namespace Landscape.AccessControl.Controllers
             return Request.CreateResponse(HttpStatusCode.OK, item);
         }
 
+        private byte[] GenerateErrorExcel(List<ImportRow> errorRows)
+        {
+            using (var workbook = new XLWorkbook())
+            {
+                var ws = workbook.Worksheets.Add("Errori_SiteImport");
+
+                var headers = new[]
+                {
+                    "Sait ID", "Source ID", "Site Name", "Subgroup",
+                    "City", "Address", "Latitude", "Longitude"
+                };
+
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    ws.Cell(1, i + 1).Value = headers[i];
+                    ws.Cell(1, i + 1).Style.Font.Bold = true;
+                }
+
+                int rowIdx = 2;
+                foreach (var row in errorRows)
+                {
+                    ws.Cell(rowIdx, 1).Value = row.SaitID;
+                    ws.Cell(rowIdx, 2).Value = row.SourceID;
+                    ws.Cell(rowIdx, 3).Value = row.SiteName;
+                    ws.Cell(rowIdx, 4).Value = row.SubsiteName;
+                    ws.Cell(rowIdx, 5).Value = row.City;
+                    ws.Cell(rowIdx, 6).Value = row.Address;
+                    ws.Cell(rowIdx, 7).Value = row.Latitude;
+                    ws.Cell(rowIdx, 8).Value = row.Longitude;
+                    rowIdx++;
+                }
+
+                ws.Columns().AdjustToContents();
+
+                using (var stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+                    return stream.ToArray();
+                }
+            }
+        }
+
+
 
         private int ParseExcel(byte[] fileData, out List<ImportRow> rows)
         {
@@ -93,31 +137,8 @@ namespace Landscape.AccessControl.Controllers
             try
             {
                 LoadOptions.DefaultGraphicEngine = new DefaultGraphicEngine("Calibri");
-
-                //using (var fontStream = System.IO.File.OpenRead("/fonts/Calibri.ttf"))
-                //{
-                //    LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(fontStream);
-                //}
-
-                //string basePath = AppDomain.CurrentDomain.BaseDirectory;
-                //string fontsPath = Path.Combine(basePath, "fonts");
-
-                //var fontStreams = new List<Stream>
-                //{
-                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri.ttf")),
-                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold.ttf")),
-                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-italic.ttf")),
-                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-bold-italic.ttf")),
-                //    System.IO.File.OpenRead(Path.Combine(fontsPath, "calibri-regular.ttf"))
-                //};
-
-                //LoadOptions.DefaultGraphicEngine = DefaultGraphicEngine.CreateOnlyWithFonts(
-                //    fontStreams[0],
-                //    fontStreams.Skip(1).ToArray()
-                //);
-
-
-
+                    
+                
                 using (var stream = new MemoryStream(fileData))
                 using (var workbook = new XLWorkbook(stream))
                 {
@@ -182,120 +203,126 @@ namespace Landscape.AccessControl.Controllers
 
         private void ValidateRow(ImportRow row)
         {
-            // Validazione campi obbligatori
+            var errors = new List<string>();
+
+            // Campi obbligatori
             if (string.IsNullOrWhiteSpace(row.SaitID))
-            {
-                row.Error = "Campo obbligatorio mancante: Sait ID";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Sait ID");
 
             if (string.IsNullOrWhiteSpace(row.SourceID))
-            {
-                row.Error = "Campo obbligatorio mancante: Source ID";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Source ID");
 
             if (string.IsNullOrWhiteSpace(row.SiteName))
-            {
-                row.Error = "Campo obbligatorio mancante: Nome sito";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Nome sito");
 
             if (string.IsNullOrWhiteSpace(row.SubsiteName))
-            {
-                row.Error = "Campo obbligatorio mancante: Subgroup";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Subgroup");
 
             if (string.IsNullOrWhiteSpace(row.City))
-            {
-                row.Error = "Campo obbligatorio mancante: Comune";
-                return;
-            }
+                errors.Add("Campo obbligatorio mancante: Comune");
 
-            // Lookup Subgroup
-            var subgroup = subsite.FirstOrDefault(s =>
-                string.Equals(s.SiteSubtypeName, row.SubsiteName, StringComparison.OrdinalIgnoreCase));
-
-            if (subgroup == null)
+            if (!string.IsNullOrWhiteSpace(row.SubsiteName))
             {
-                row.Error = $"Subgroup '{row.SubsiteName}' non trovato.";
-                return;
+                var subgroup = subsite.FirstOrDefault(s =>
+                    string.Equals(s.SiteSubtypeName, row.SubsiteName, StringComparison.OrdinalIgnoreCase));
+                if (subgroup != null)
+                    row.SubsiteID = subgroup.SiteSubtypeID;
+                else
+                    errors.Add($"Subgroup '{row.SubsiteName}' non trovato");
             }
-            row.SubsiteID = subgroup.SiteSubtypeID;
 
             // Lookup City
-            var city = cities.FirstOrDefault(c =>
-                string.Equals(c.CityName, row.City, StringComparison.OrdinalIgnoreCase));
-
-            if (city == null)
+            if (!string.IsNullOrWhiteSpace(row.City))
             {
-                row.Error = $"Comune '{row.City}' non trovata.";
-                return;
+                var city = cities.FirstOrDefault(c =>
+                    string.Equals(c.CityName, row.City, StringComparison.OrdinalIgnoreCase));
+                if (city != null)
+                    row.CityID = city.CityID;
+                else
+                    errors.Add($"Comune '{row.City}' non trovato");
             }
-            row.CityID = city.CityID;
 
-            if(!TryParseCoordinate(row.Latitude, out double lat))
-    {
-                row.Error = $"Latitudine non valida: '{row.Latitude}'";
-                return;
-            }
+            if (!TryParseCoordinate(row.Latitude, out double lat))
+                errors.Add($"Latitudine non valida: '{row.Latitude}'");
+            else
+                row.LatitudeParsed = lat;
 
             if (!TryParseCoordinate(row.Longitude, out double lon))
-            {
-                row.Error = $"Longitudine non valida: '{row.Longitude}'";
-                return;
-            }
+                errors.Add($"Longitudine non valida: '{row.Longitude}'");
+            else
+                row.LongitudeParsed = lon;
 
+
+            // Controllo se il sito esiste già nel DB
             bool alreadyExists = existingSites.Any(s =>
-                                                string.Equals(s.SiteName, row.SiteName, StringComparison.OrdinalIgnoreCase) ||
-                                                string.Equals(s.EnelSaitID, row.SaitID, StringComparison.OrdinalIgnoreCase));
+                string.Equals(s.SiteName, row.SiteName, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(s.EnelSaitID, row.SaitID, StringComparison.OrdinalIgnoreCase));
 
             if (alreadyExists)
-            {
-                row.Error = $"Sito già presente nel DB: '{row.SaitID}'";
-                return;
-            }
+                errors.Add($"Sito già presente nel DB: '{row.SaitID}'");
 
-                row.LatitudeParsed = lat;
-            row.LongitudeParsed = lon;
-
+            row.Error = errors.Any() ? string.Join("; ", errors) : null;
         }
 
         private void ImportData(GenericFileImport item, List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
-            if (rows.All(r => r.IsValid))
-            {
-                bool importOk = ImportRows(ref item, rows);
+            bool importOk = rows.Any(r => r.IsValid);
+            List<ImportRow> errorRows = rows.Where(r => !r.IsValid).ToList();
+            string logMessage = "";
+            
 
-                if (!importOk)
+            try
+            {
+                // Importa solo le righe valide
+                if (importOk)
                 {
-                    item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
-                    logBll.LogAcsFileImportUpdate(
-                        logId,
-                        ImportStatus.ERROR,
-                        LevelLog.ERROR,
-                        item.ErrorMessage
-                    );
+                    var validRows = rows.Where(r => r.IsValid).ToList();
+                    ImportRows(ref item, validRows);
+                }
+
+                // Se ci sono righe con errori, salva il file con gli errori
+                if (errorRows.Count > 0)
+                {
+                    byte[] errorFile = GenerateErrorExcel(errorRows);
+
+                    var attachment = new LogAcsFileImportAttachment
+                    {
+                        ImportLogId = logId,
+                        FileType = "ERROR",
+                        FileName = "SiteImport_Error.xlsx",
+                        FileData = errorFile
+                    };
+
+                    logBll.LogAcsFileImportAttachmentAdd(attachment);
+
+                    logMessage = importOk
+                        ? "Importazione completata parzialmente con errori " + item.ErrorMessage
+                        : "Errore durante l'importazione. Nessuna riga valida trovata ";
+
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.WARN, logMessage);
+                }
+                else if (importOk)
+                {
+                    logMessage = "Importazione completata con successo.";
+                    if(string.IsNullOrEmpty(item.ErrorMessage))
+                    {
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, logMessage);
+                    }
+                    else
+                    {
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
+                    }
                 }
                 else
                 {
-                    logBll.LogAcsFileImportUpdate(
-                        logId,
-                        ImportStatus.COMPLETED,
-                        LevelLog.INFO,
-                        "Importazione completata con successo."
-                    );
+                    logMessage = "Errore durante l'importazione. Nessuna riga valida presente.";
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
                 }
             }
-            else
+            catch (Exception ex)
             {
-                logBll.LogAcsFileImportUpdate(
-                    logId,
-                    ImportStatus.ERROR,
-                    LevelLog.ERROR,
-                    "Errore durante il parsing dei dati: una o più righe non sono valide."
-                );
+                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante l'importazione: " + ex.Message);
+                throw;
             }
         }
 
@@ -334,7 +361,7 @@ namespace Landscape.AccessControl.Controllers
 
                     if (ret < 1)
                     {
-                        row.Error = $"Errore durante l'inserimento del sito '{row.SiteName}'";
+                        item.ErrorMessage = $"Errore durante l'importazione della riga: {row.SaitID}";
                         result = false;
                         break;
                     }
@@ -345,30 +372,18 @@ namespace Landscape.AccessControl.Controllers
                 else
                     tran.Rollback();
             }
-            catch (SqlException ex)
-            {
-                tran?.Rollback();
-                Log.WriteError("ImportRows SQL Error: " + ex.Message, "ImportRows", "SiteImport", "Landscape.AccessControl", ex);
-                result = false;
-            }
             catch (Exception ex)
             {
                 tran?.Rollback();
-                Log.WriteError("ImportRows Error: " + ex.Message, "ImportRows", "SiteImport", "Landscape.AccessControl", ex);
-                result = false;
+                item.ErrorMessage = $"Errore durante l'importazione di una riga nel DB: {ex.Message}";
+               result = false;
             }
             finally
             {
                 try { site_BLL?.CloseConnection(); } catch { }
             }
 
-            item.RowsWithErrors = rows.Count(r => !r.IsValid);
-            item.RowsErrors = rows
-                .Select((r, idx) => !r.IsValid ? new FileRowError(idx + 2, r.Error) : null)
-                .Where(e => e != null)
-                .ToArray();
-
-            Log.WriteInfo($"ImportRows completed. Result = {result}, Rows = {rows.Count}", "ImportRows", "SiteImport", "Landscape.AccessControl");
+            
             return result;
         }
 
@@ -465,27 +480,6 @@ namespace Landscape.AccessControl.Controllers
 
             logBll.LogAcsFileImportDetailAddBulk(detailList);
         }
-
-
-        //private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
-        //{
-        //    foreach (var (row, index) in rows.Select((r, i) => (r, i)))
-        //    {
-        //        var detail = new LogAcsFileImportDetail
-        //        {
-        //            ImportLogId = logId,
-        //            RowIndex = index + 2,
-        //            RowErrMessage = row.Error,
-        //            IsRowImportedOk = row.IsValid,
-        //            ValidationStatus = row.IsValid ? "VALID" : "INVALID",
-        //            OriginalData = $"SaitID:{row.SaitID}, SourceID:{row.SourceID}, SiteName:{row.SiteName}, Subgroup:{row.SubsiteName}, City:{row.City}, Address:{row.Address}, Lat:{row.Latitude}, Lon:{row.Longitude}"
-        //        };
-
-        //        logBll.LogAcsFileImportDetailAdd(detail);
-        //    }
-        //}
-
-
 
         private void SaveRequest(string requestId, GenericFileImport item)
         {

@@ -1,6 +1,7 @@
 ﻿using ClosedXML.Excel;
 using ClosedXML.Graphics;
 using DocumentFormat.OpenXml.Spreadsheet;
+using Google.Apis.Calendar.v3.Data;
 using Google.Apis.Logging;
 using Landscape.AccessControl.Models;
 using Landscape.DB.BLL;
@@ -103,10 +104,6 @@ namespace Landscape.AccessControl.Controllers
             item.Status = (int)FileStatus.PROCESSED;
             return Request.CreateResponse(HttpStatusCode.OK, item);
         }
-
-
-
-
         private void SaveRequest(string requestId, GenericFileImport item)
         {
             requests[requestId] = item;
@@ -252,7 +249,6 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("BadgeCategoryImport.ParseExcel: " + ex.Message, "ParseExcel", "BadgeCategoryImport", "Landscape.AccessControl", ex);
                 return -1;
             }
         }
@@ -260,16 +256,16 @@ namespace Landscape.AccessControl.Controllers
 
         private void ValidateRow(ImportRow row)
         {
+            var errors = new List<string>();
+
             if (string.IsNullOrWhiteSpace(row.AcsBadgeCode))
             {
-                row.Error = "Codice chiave mancante.";
-                return;
+                errors.Add("Codice chiave mancante.");
             }
 
             if (string.IsNullOrWhiteSpace(row.CategoryNamesRaw))
             {
-                row.Error = "Nessuna categoria specificata.";
-                return;
+                errors.Add("Nessuna categoria specificata.");
             }
 
             // Parsing delle categorie
@@ -282,24 +278,24 @@ namespace Landscape.AccessControl.Controllers
 
             if (row.CategoryNames.Count == 0)
             {
-                row.Error = "Nessuna categoria valida trovata dopo il parsing.";
-                return;
+                errors.Add("Nessuna categoria valida trovata dopo il parsing.");
             }
 
             row.Badge = badges.FirstOrDefault(b => b.AcsBadgeCode == row.AcsBadgeCode);
 
             if (row.Badge == null)
             {
-                row.Error = "Chiave (badge) non trovata.";
-                return;
+                errors.Add("Chiave (badge) non trovata.");
             }
 
             // Verifica che il badge sia assegnato a un utente
-            var isAssigned = userBadges.Any(ub => ub.AcsBadgeID == row.Badge.AcsBadgeID);
-            if (!isAssigned)
+            if(row.Badge != null )
             {
-                row.Error = "La chiave specificata non è assegnata ad alcun utente.";
-                return;
+                var isAssigned = userBadges.Any(ub => ub.AcsBadgeID == row.Badge.AcsBadgeID);
+                if (!isAssigned)
+                {
+                    errors.Add("La chiave specificata non è assegnata ad alcun utente.");
+                }
             }
 
             // Carica le categorie valide dal DB
@@ -308,14 +304,28 @@ namespace Landscape.AccessControl.Controllers
                     .Contains(cat.AcsCategoryName, StringComparer.OrdinalIgnoreCase))
                 .ToList();
 
+            // Controllo se ci sono associazioni già esistenti
+            foreach (var category in row.Categories)
+            {
+                bool alreadyAssigned = badgeCategories.Any(bc =>
+                    bc.AcsBadgeID == row.Badge?.AcsBadgeID &&
+                    bc.AcsCategoryID == category.AcsCategoryID);
+
+                if (alreadyAssigned)
+                {
+                    errors.Add($"Associazione già presente: {row.AcsBadgeCode} - {category.AcsCategoryName}");
+                }
+            }
+
             if (row.Categories.Count != row.CategoryNames.Count)
             {
                 var nomiMancanti = row.CategoryNames
                     .Where(c => !row.Categories.Any(cat => cat.AcsCategoryName.Equals(c, StringComparison.OrdinalIgnoreCase)));
 
-                row.Error = $"Le seguenti categorie non sono valide: {string.Join(", ", nomiMancanti)}";
-                return;
+                errors.Add($"Le seguenti categorie non sono valide: {string.Join(", ", nomiMancanti)}");
             }
+
+            row.Error = errors.Any() ? string.Join("; ", errors) : null;
         }
 
 
@@ -361,7 +371,7 @@ namespace Landscape.AccessControl.Controllers
 
                         if (ret < 1)
                         {
-                            row.Error = $"Errore durante l'associazione della chiave '{row.AcsBadgeCode}' alla categoria '{category.AcsCategoryName}'";
+                            item.ErrorMessage = $"Errore durante l'importazione della riga: {row.AcsBadgeCode}";
                             result = false;
                             break;
                         }
@@ -373,16 +383,10 @@ namespace Landscape.AccessControl.Controllers
                 else
                     tran.Rollback();
             }
-            catch (SqlException ex)
-            {
-                tran?.Rollback();
-                Log.WriteError("ImportRows SQL Error: " + ex.Message, "ImportRows", "BadgeCategoryImport", "Landscape.AccessControl", ex);
-                result = false;
-            }
             catch (Exception ex)
             {
                 tran?.Rollback();
-                Log.WriteError("ImportRows Error: " + ex.Message, "ImportRows", "BadgeCategoryImport", "Landscape.AccessControl", ex);
+                item.ErrorMessage = $"Errore durante l'importazione di una riga nel DB: {ex.Message}";
                 result = false;
             }
             finally
@@ -390,47 +394,69 @@ namespace Landscape.AccessControl.Controllers
                 try { badgeCategoryBLL?.CloseConnection(); } catch { }
             }
 
-            item.RowsWithErrors = rows.Count(r => !r.IsValid);
-            item.RowsErrors = rows
-                .Select((r, idx) => !r.IsValid ? new FileRowError(idx + 2, r.Error) : null)
-                .Where(e => e != null)
-                .ToArray();
-
-            Log.WriteInfo($"ImportRows completed. Result = {result}, Rows = {rows.Count}", "ImportRows", "BadgeCategoryImport", "Landscape.AccessControl");
-
             return result;
         }
 
-
         private void ImportData(GenericFileImport item, List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
         {
-            if (rows.All(r => r.IsValid))
-            {
+            bool importOk = rows.Any(r => r.IsValid);
+            List<ImportRow> errorRows = rows.Where(r => !r.IsValid).ToList();
+            string logMessage = "";
 
-                if (AllRowsAlreadyAssigned(rows))
+            try
+            {
+                // Importa solo le righe valide
+                if (importOk)
                 {
-                    string msg = "Tutte le associazioni badge-categoria del file sono già presenti nel database. Importazione annullata.";
-                    item.ErrorMessage = msg;
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.PARSED, LevelLog.WARN, msg);
-                    return;
+                    var validRows = rows.Where(r => r.IsValid).ToList();
+                    ImportRows(ref item, validRows);  
                 }
 
-
-                bool importOk = ImportRows(ref item, rows);
-
-                if (!importOk)
+                // Se ci sono righe con errori, genera e salva il file Excel con le sole righe errate
+                if (errorRows.Count > 0)
                 {
-                    item.ErrorMessage = "Errore durante l'importazione dei dati nel database.";
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
+                    byte[] errorFile = GenerateErrorExcel(errorRows);
+
+                    var attachment = new LogAcsFileImportAttachment
+                    {
+                        ImportLogId = logId,
+                        FileType = "ERROR",
+                        FileName = "AcsBadgeCategoryImport_Error.xlsx",
+                        FileData = errorFile
+                    };
+
+                    logBll.LogAcsFileImportAttachmentAdd(attachment);
+
+                    logMessage = importOk
+                        ? "Importazione completata parzialmente con errori. " + item.ErrorMessage
+                        : "Errore durante l'importazione. Nessuna riga valida trovata.";
+
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.WARN, logMessage);
+                }
+                else if (importOk)
+                {
+                    logMessage = "Importazione completata con successo.";
+
+                    if (string.IsNullOrEmpty(item.ErrorMessage))
+                    {
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, logMessage);
+                    }
+                    else
+                    {
+                        // Anche se tutte le righe erano valide, potrebbe esserci stato un errore in fase di scrittura DB
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
+                    }
                 }
                 else
                 {
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, "Importazione completata con successo.");
+                    logMessage = "Errore durante l'importazione. Nessuna riga valida presente.";
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
                 }
             }
-            else
+            catch (Exception ex)
             {
-                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante il parsing dei dati");
+                logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, "Errore durante l'importazione: " + ex.Message);
+                throw;
             }
         }
 
@@ -466,37 +492,6 @@ namespace Landscape.AccessControl.Controllers
             logBll.LogAcsFileImportDetailAddBulk(detailList);
         }
 
-
-        //private void SaveDetails(List<ImportRow> rows, LogAcsFileImport_BLL logBll, int logId)
-        //{
-        //    foreach (var (row, index) in rows.Select((r, i) => (r, i)))
-        //    {
-        //        bool allAssigned = row.IsValid && row.Categories.All(cat =>
-        //                            badgeCategories.Any(bc =>
-        //                                bc.AcsBadgeID == row.Badge.AcsBadgeID &&
-        //                                bc.AcsCategoryID == cat.AcsCategoryID));
-
-        //        var originalData = $"Badge:{row.AcsBadgeCode}, Categorie:{row.CategoryNamesRaw}";
-
-        //        if (allAssigned)
-        //        {
-        //            originalData += " - Record già presente nel Db";
-        //        }
-
-        //        var detail = new LogAcsFileImportDetail
-        //        {
-        //            ImportLogId = logId,
-        //            RowIndex = index + 2,
-        //            RowErrMessage = row.Error,
-        //            IsRowImportedOk = row.IsValid,
-        //            ValidationStatus = row.IsValid ? "VALID" : "INVALID",
-        //            OriginalData = originalData
-        //        };
-
-        //        logBll.LogAcsFileImportDetailAdd(detail);
-        //    }
-        //}
-
         private bool ParseAndLog(GenericFileImport item, LogAcsFileImport_BLL logBll, LogAcsFileImport logImport, out List<ImportRow> rows)
         {
             bool success = ParseFile(item.UserID, ref item, logBll, logImport.Id, out rows);
@@ -514,16 +509,45 @@ namespace Landscape.AccessControl.Controllers
                 return false;
             }
 
-            logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, LevelLog.INFO, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
-
             if (!success)
             {
                 logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage ?? "Errore durante il parsing dei dati");
                 return false;
             }
 
+            logBll.LogAcsFileImportUpdate(logImport.Id, ImportStatus.PARSED, LevelLog.INFO, "Fine Parsing", item.RowsToImport, item.RowsWithErrors);
+
             return true;
         }
+
+        private byte[] GenerateErrorExcel(List<ImportRow> errorRows)
+        {
+
+            using (var workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add("Errori");
+
+                worksheet.Cell(1, 1).Value = "Codice chiave";
+                worksheet.Cell(1, 2).Value = "Categorie";
+
+                int rowIndex = 2;
+                foreach (var row in errorRows)
+                {
+                    worksheet.Cell(rowIndex, 1).Value = row.AcsBadgeCode;
+                    worksheet.Cell(rowIndex, 2).Value = row.CategoryNamesRaw;
+                    rowIndex++;
+                }
+
+                worksheet.Columns().AdjustToContents();
+
+                using (var stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+                    return stream.ToArray();
+                }
+            }
+        }
+
 
         private LogAcsFileImport CreateLogImport(GenericFileImport item)
         {
@@ -580,23 +604,7 @@ namespace Landscape.AccessControl.Controllers
             };
         }
 
-        private bool AllRowsAlreadyAssigned(List<ImportRow> rows)
-        {
-            foreach (var row in rows.Where(r => r.IsValid))
-            {
-                foreach (var category in row.Categories)
-                {
-                    bool exists = badgeCategories.Any(bc =>
-                        bc.AcsBadgeID == row.Badge.AcsBadgeID &&
-                        bc.AcsCategoryID == category.AcsCategoryID);
-
-                    if (!exists)
-                        return false; // almeno un'associazione è nuova
-                }
-            }
-            return true; // tutte le associazioni sono già presenti
-        }
-
+        
 
     }
 }

@@ -176,7 +176,31 @@ namespace Landscape.DB.BLL
 
         }
 
-        
+        public LogAcsFileImportDownloadFile LogAcsFileImportDownloadFileError(int importLogId)
+        {
+            LogAcsFileImportDownloadFile result = new LogAcsFileImportDownloadFile();
+            SqlDataReader reader = null;
+            try
+            {
+                reader = ItemDAL.LogAcsFileImportDownloadFileError(importLogId);
+                if (reader.Read())
+                {
+                    result.FileName = Util.NullStringToEmpty(reader["FileName"]);
+                    result.FileData = (byte[])reader["FileData"];
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante la lettura del file di importazione: " + ex.Message, ex);
+            }
+
+
+            return result;
+
+        }
+
+
 
 
     }

@@ -1,5 +1,6 @@
 ﻿using ClosedXML.Excel;
 using ClosedXML.Graphics;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Google.Apis.Logging;
 using Landscape.AccessControl.Models;
 using Landscape.DB.BLL;
@@ -166,7 +167,7 @@ namespace Landscape.AccessControl.Controllers
 
                     if (ret < 1)
                     {
-                        row.Error = $"Errore durante {(row.ExistingUser != null ? "l'aggiornamento" : "l'inserimento")} dell'utente {row.FirstName} {row.LastName}";
+                        item.ErrorMessage = $"Errore durante l'importazione della riga: {row.FiscalCode}";
                         result = false;
                         break;
                     }
@@ -177,16 +178,10 @@ namespace Landscape.AccessControl.Controllers
                 else
                     tran.Rollback();
             }
-            catch (SqlException ex)
-            {
-                tran?.Rollback();
-                Log.WriteError("ImportRows SQL Error: " + ex.Message, "ImportRows", "UserImport", "Landscape.AccessControl", ex);
-                result = false;
-            }
             catch (Exception ex)
             {
                 tran?.Rollback();
-                Log.WriteError("ImportRows Error: " + ex.Message, "ImportRows", "UserImport", "Landscape.AccessControl", ex);
+                item.ErrorMessage = $"Errore durante l'importazione di una riga nel DB: {ex.Message}";
                 result = false;
             }
             finally
@@ -194,13 +189,6 @@ namespace Landscape.AccessControl.Controllers
                 try { user_BLL?.CloseConnection(); } catch { }
             }
 
-            item.RowsWithErrors = rows.Count(r => !r.IsValid);
-            item.RowsErrors = rows
-                .Select((r, idx) => !r.IsValid ? new FileRowError(idx + 2, r.Error) : null)
-                .Where(e => e != null)
-                .ToArray();
-
-            Log.WriteInfo($"ImportRows completed. Result = {result}, Rows = {rows.Count}", "ImportRows", "UserImport", "Landscape.AccessControl");
             return result;
         }
 
@@ -235,21 +223,28 @@ namespace Landscape.AccessControl.Controllers
                     logBll.LogAcsFileImportAttachmentAdd(attachment);
 
                     logMessage = importOk
-                        ? "Importazione completata parzialmente con errori"
-                        : "Errore durante l'importazione. Nessuna riga valida trovata.";
+                       ? "Importazione completata parzialmente con errori " + item.ErrorMessage
+                       : "Errore durante l'importazione. Nessuna riga valida trovata ";
 
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.WARN, logMessage);
                 }
                 else if (importOk)
                 {
                     logMessage = "Importazione completata con successo.";
-                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, logMessage);
+                    if (string.IsNullOrEmpty(item.ErrorMessage))
+                    {
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.COMPLETED, LevelLog.INFO, logMessage);
+                    }
+                    else
+                    {
+                        logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, item.ErrorMessage);
+                    }
                 }
-                //else
-                //{
-                //    logMessage = "Errore durante l'importazione. Nessuna riga valida presente.";
-                //    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
-                //}
+                else
+                {
+                    logMessage = "Errore durante l'importazione. Nessuna riga valida presente.";
+                    logBll.LogAcsFileImportUpdate(logId, ImportStatus.ERROR, LevelLog.ERROR, logMessage);
+                }
             }
             catch (Exception ex)
             {
@@ -365,20 +360,18 @@ namespace Landscape.AccessControl.Controllers
 
                 var headers = new[]
                 {
-            "Ruolo", "Cognome", "Nome", "Azienda", "Matricola",
-            "Codice Fiscale", "Email", "Cellulare",
-            "Codice Unita Operativa", "Descrizione Unita Operativa",
-            "Tipo", "Genere"
-        };
+                    "Ruolo", "Cognome", "Nome", "Azienda", "Matricola",
+                    "Codice Fiscale", "Email", "Cellulare",
+                    "Codice Unita Operativa", "Descrizione Unita Operativa",
+                    "Tipo", "Genere"
+                };
 
-                // Intestazioni
                 for (int i = 0; i < headers.Length; i++)
                 {
                     ws.Cell(1, i + 1).Value = headers[i];
                     ws.Cell(1, i + 1).Style.Font.Bold = true;
                 }
 
-                // Righe con errore
                 int rowIdx = 2;
                 foreach (var row in errorRows)
                 {
@@ -394,9 +387,10 @@ namespace Landscape.AccessControl.Controllers
                     ws.Cell(rowIdx, 10).Value = row.OperUnitDescr;
                     ws.Cell(rowIdx, 11).Value = row.UserTypeName;
                     ws.Cell(rowIdx, 12).Value = row.GenderName;
-
                     rowIdx++;
                 }
+
+                ws.Columns().AdjustToContents();
 
                 using (var stream = new MemoryStream())
                 {

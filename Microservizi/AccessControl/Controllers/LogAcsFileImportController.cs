@@ -112,6 +112,40 @@ namespace Landscape.AccessControl.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
             }
         }
+
+        [HttpGet, Route("LogAcsFileImportDownloadFileError/{importLogId}")]
+        public HttpResponseMessage LogAcsFileImportDownloadFileError(int importLogId)
+        {
+            try
+            {
+                var bll = new LogAcsFileImport_BLL();
+
+                var fileResult = bll.LogAcsFileImportDownloadFileError(importLogId);
+
+                bll.CloseConnection();
+
+                if (fileResult == null || fileResult.FileData == null)
+                {
+                    return Request.CreateErrorResponse(HttpStatusCode.NotFound, "File non trovato.");
+                }
+
+                HttpResponseMessage response = new HttpResponseMessage(HttpStatusCode.OK);
+                response.Content = new ByteArrayContent(fileResult.FileData);
+                response.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
+                {
+                    FileName = fileResult.FileName
+                };
+                response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+                return Request.CreateResponse(HttpStatusCode.OK, fileResult);
+                //return response;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR LogAcsFileImportDownloadFileError: " + ex.Message, "LogAcsFileImportDownloadFileError", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
+            }
+        }
     }
 
 
