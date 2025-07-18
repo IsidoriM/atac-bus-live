@@ -73,7 +73,7 @@ const filterConfig = [
     {
         field: "region",
         label: "§§TBL/REGION",
-        order: "RegionID",
+        order: "RegionName",
         get filter_value() { return searchTextAcsGateGroupRegionID; },
         set filter_value(value) { return searchTextAcsGateGroupRegionID = value; },
         type: "checkbox",
@@ -85,7 +85,7 @@ const filterConfig = [
     {
         field: "province",
         label: "§§TBL/PROVINCE",
-        order: "ProvinceID",
+        order: "ProvinceName",
         get filter_value() { return searchTextAcsGateGroupProvinceID; },
         set filter_value(value) { return searchTextAcsGateGroupProvinceID = value; },
         type: "checkbox",
@@ -97,7 +97,7 @@ const filterConfig = [
     {
         field: "location",
         label: "§§TBL/LOCATION",
-        order: "AcsGateGroupLocationID", // LocationName
+        order: "AcsGateGroupName", // LocationName
         get filter_value() { return searchTextAcsGateGroupLocationID; },
         set filter_value(value) { return searchTextAcsGateGroupLocationID = value; },
         type: "select",
