@@ -26,24 +26,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyLevelSetGet: " + e.Message, "NotifyLevelSetGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyLevelSetGet: " + e.Message, "NotifyLevelSetGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -58,24 +45,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyEdgeDeviceGet: " + e.Message, "NotifyEdgeDeviceGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyEdgeDeviceGet: " + e.Message, "NotifyEdgeDeviceGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -90,24 +64,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyEdgeUsersGet: " + e.Message, "NotifyEdgeUsersGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyEdgeUsersGet: " + e.Message, "NotifyEdgeUsersGet", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -122,24 +83,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyLevelSetUpd: " + e.Message, "NotifyLevelSetUpd", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyLevelSetUpd: " + e.Message, "NotifyLevelSetUpd", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -154,24 +102,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyLevelSetChk: " + e.Message, "NotifyLevelSetChk", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyLevelSetChk: " + e.Message, "NotifyLevelSetChk", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -186,24 +121,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyLevelSetDel: " + e.Message, "NotifyLevelSetDel", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyLevelSetDel: " + e.Message, "NotifyLevelSetDel", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -218,24 +140,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyLevelSet.NotifyLevelSetFill: " + e.Message, "NotifyLevelSetFill", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyLevelSet.NotifyLevelSetFill: " + e.Message, "NotifyLevelSetFill", "NotifyLevelSet", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 

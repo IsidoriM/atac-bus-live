@@ -23,24 +23,11 @@ namespace Landscape.AccessControl.Controllers
                 List<Gender> result = gender_bll.GenderGet();
                 return Request.CreateResponse(HttpStatusCode.OK, result); 
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Gender.GenderGet: " + e.Message, "GenderGet", "Gender", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Gender.GenderGet: " + e.Message, "GenderGet", "Gender", "Landscape.AccessControl", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (gender_bll != null)

@@ -26,27 +26,14 @@ namespace Landscape.ProcessService.Controllers
 				role_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL UserCfgGet.UserCfgGet: " + e.Message, "UserCfgGet", "UserCfg", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR UserCfgGet.UserCfgGet: " + e.Message, "UserCfgGet", "UserCfg", "Landscape.ProcessService", e);
+        }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-		}
-
-		[HttpPost, Route("UserCfgUpd")]
+        [HttpPost, Route("UserCfgUpd")]
 		public HttpResponseMessage UserCfgUpd(UserCfgUpdParam Item)
 		{
 			try
@@ -57,27 +44,14 @@ namespace Landscape.ProcessService.Controllers
 				role_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Role.UserCfgUpd: " + e.Message, "UserCfgUpd", "Role", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Role.UserCfgUpd: " + e.Message, "UserCfgUpd", "Role", "Landscape.ProcessService", e);
+        }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-		}
-
-		[HttpPost, Route("UserCfgAllUpd")]
+        [HttpPost, Route("UserCfgAllUpd")]
 		public HttpResponseMessage UserCfgAllUpd(UserCfgAllUpdParam Item)
 		{
 			try
@@ -88,25 +62,12 @@ namespace Landscape.ProcessService.Controllers
 				role_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Role.UserCfgAllUpd: " + e.Message, "UserCfgAllUpd", "Role", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Role.UserCfgAllUpd: " + e.Message, "UserCfgAllUpd", "Role", "Landscape.ProcessService", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
-	}
+        }
+    }
 }

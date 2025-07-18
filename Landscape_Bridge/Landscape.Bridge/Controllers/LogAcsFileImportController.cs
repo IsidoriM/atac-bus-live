@@ -68,5 +68,13 @@ namespace Landscape.Server.Controllers
 
            
         }
+
+        [CustomAuthorize]
+        [HttpGet, Route("LogAcsFileImportDownloadFileError/{importLogId}")]
+        public HttpResponseMessage LogAcsFileImportDownloadFileError(string importLogId)
+        {
+            string command = core.getUrl($"LogAcsFileImport/LogAcsFileImportDownloadFileError/{importLogId}");
+            return this.CallGet(command);
+        }
     }
 }

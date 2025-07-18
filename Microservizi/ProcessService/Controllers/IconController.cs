@@ -26,28 +26,15 @@ namespace Landscape.ProcessService.Controllers
 				icon_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Icon.IconGet: " + e.Message, "IconGet", "Icon", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Icon.IconGet: " + e.Message, "IconGet", "Icon", "Landscape.ProcessService", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpPost, Route("IconUpd")]
+        [HttpPost, Route("IconUpd")]
 		public HttpResponseMessage IconUpd(Icon Item)
 		{
 			try
@@ -58,28 +45,15 @@ namespace Landscape.ProcessService.Controllers
 				icon_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Icon.IconUpd: " + e.Message, "IconUpd", "Icon", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Icon.IconUpd: " + e.Message, "IconUpd", "Icon", "Landscape.ProcessService", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpGet, Route("IconDel/{IconID}")]
+        [HttpGet, Route("IconDel/{IconID}")]
 		public HttpResponseMessage IconDel(int IconID)
 		{
 			try
@@ -90,24 +64,11 @@ namespace Landscape.ProcessService.Controllers
 				icon_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL Icon.IconDel: " + e.Message, "IconDel", "Icon", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR Icon.IconDel: " + e.Message, "IconDel", "Icon", "Landscape.ProcessService", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-		}
-	}
+        }
+    }
 }

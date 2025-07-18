@@ -62,24 +62,11 @@ namespace Landscape.AlarmNotifications.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, text);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Notifier.FormatAlarmText: " + e.Message, "FormatAlarmText", "Notifier", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.FormatAlarmText: " + e.Message, "FormatAlarmText", "Notifier", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -104,24 +91,11 @@ namespace Landscape.AlarmNotifications.Controllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, 0);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL Notifier.SendEmail: " + e.Message, "SendEmail", "Notifier", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.SendEmail: " + e.Message, "SendEmail", "Notifier", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -135,13 +109,9 @@ namespace Landscape.AlarmNotifications.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message, "UpdateConfig", "Notifier", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
     }

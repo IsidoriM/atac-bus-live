@@ -28,24 +28,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupGet: " + e.Message, "NotifyGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupGet: " + e.Message, "NotifyGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -60,24 +47,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyLevel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyLevelGroupGet: " + e.Message, "NotifyLevelGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyLevelGroupGet: " + e.Message, "NotifyLevelGroupGet", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -173,28 +147,15 @@ namespace Landscape.AlarmNotifications.Controllers
                 }
 
             }
-            catch (SqlException e)
-            {
-                notifyGroup_bll.RollbackTran();
-                notifyGroup_bll.CloseConnection();
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupUpd: " + e.Message, "NotifyGroupUpd", "NotifyGroup", "Landscape.AlarmNotifications", e);
+            
 
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
                 notifyGroup_bll.RollbackTran();
                 notifyGroup_bll.CloseConnection();
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupUpd: " + e.Message, "NotifyGroupUpd", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -218,24 +179,11 @@ namespace Landscape.AlarmNotifications.Controllers
                 NotifyGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL NotifyGroup.NotifyGroupDel: " + e.Message, "NotifyGroupDel", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR NotifyGroup.NotifyGroupDel: " + e.Message, "NotifyGroupDel", "NotifyGroup", "Landscape.AlarmNotifications", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 

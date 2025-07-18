@@ -101,7 +101,8 @@ namespace Landscape.DB.BLL
                         ImportStatus = Util.NullStringToEmpty(reader["ImportStatus"]),
                         Logger = Util.NullStringToEmpty(reader["Logger"]),
                         FullName = Util.NullStringToEmpty(reader["FullName"]),
-                        Message = Util.NullStringToEmpty(reader["Message"])
+                        Message = Util.NullStringToEmpty(reader["Message"]),
+                        HasAttachment = Util.NullBooleanToFalse(reader["HasAttachment"])
                     };
 
                     result.Add(item);
@@ -176,7 +177,31 @@ namespace Landscape.DB.BLL
 
         }
 
-        
+        public LogAcsFileImportDownloadFile LogAcsFileImportDownloadFileError(int importLogId)
+        {
+            LogAcsFileImportDownloadFile result = new LogAcsFileImportDownloadFile();
+            SqlDataReader reader = null;
+            try
+            {
+                reader = ItemDAL.LogAcsFileImportDownloadFileError(importLogId);
+                if (reader.Read())
+                {
+                    result.FileName = Util.NullStringToEmpty(reader["FileName"]);
+                    result.FileData = (byte[])reader["FileData"];
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante la lettura del file di importazione: " + ex.Message, ex);
+            }
+
+
+            return result;
+
+        }
+
+
 
 
     }

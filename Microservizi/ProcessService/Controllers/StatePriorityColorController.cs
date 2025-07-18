@@ -27,28 +27,15 @@ namespace Landscape.ProcessService.Controllers
 				stateprioritycolor_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorGet: " + e.Message, "StatePriorityColorGet", "StatePriorityColor", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorGet: " + e.Message, "StatePriorityColorGet", "StatePriorityColor", "Landscape.ProcessService", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpPost, Route("StatePriorityColorUpd")]
+        [HttpPost, Route("StatePriorityColorUpd")]
 		public HttpResponseMessage StatePriorityColorUpd(StatePriorityColor Item)
 		{
 			try
@@ -59,28 +46,15 @@ namespace Landscape.ProcessService.Controllers
 				stateprioritycolor_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorUpd: " + e.Message, "StatePriorityColorUpd", "StatePriorityColor", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorUpd: " + e.Message, "StatePriorityColorUpd", "StatePriorityColor", "Landscape.ProcessService", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpGet, Route("StatePriorityColorDel/{StatePriorityColorID}")]
+        [HttpGet, Route("StatePriorityColorDel/{StatePriorityColorID}")]
 		public HttpResponseMessage StatePriorityColorDel(int StatePriorityColorID)
 		{
 			try
@@ -91,24 +65,11 @@ namespace Landscape.ProcessService.Controllers
 				stateprioritycolor_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL StatePriorityColor.StatePriorityColorDel: " + e.Message, "StatePriorityColorDel", "StatePriorityColor", "Landscape.ProcessService", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR StatePriorityColor.StatePriorityColorDel: " + e.Message, "StatePriorityColorDel", "StatePriorityColor", "Landscape.ProcessService", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-		}
-	}
+        }
+    }
 }

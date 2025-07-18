@@ -26,28 +26,15 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				multiattrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribGet: " + e.Message, "MultiAttribGet", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribGet: " + e.Message, "MultiAttribGet", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
+        }
 
-		}
-
-		[HttpPost, Route("MultiAttribUpd")]
+        [HttpPost, Route("MultiAttribUpd")]
 		public HttpResponseMessage MultiAttribUpd(MultiAttrib Item)
 		{
 			try
@@ -58,26 +45,13 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				multiattrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribUpd: " + e.Message, "MultiAttribUpd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribUpd: " + e.Message, "MultiAttribUpd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
         [HttpGet, Route("MultiAttribDel/{MultiAttribID}")]
 		public HttpResponseMessage MultiAttribDel(int MultiAttribID)
@@ -90,26 +64,12 @@ namespace Landscape.ConfiguringAttributes.Controllers
 				multiattrib_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (SqlException e)
-			{
-				Log.WriteError("ERROR SQL MultiAttrib.MultiAttribDel: " + e.Message, "MultiAttribDel", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
+            catch (Exception e)
+            {
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+            }
 
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-			catch (Exception e)
-			{
-				Log.WriteError("ERROR MultiAttrib.MultiAttribDel: " + e.Message, "MultiAttribDel", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
-
-				if (ONE_Config.DebugMode)
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-				else
-					return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-			}
-
-		}
+        }
 
         [HttpGet, Route("MultiAttribChkAdd/{MultiAttribID}/{AttribID}")]
         public HttpResponseMessage MultiAttribChkAdd(int MultiAttribID, int AttribID)
@@ -122,23 +82,9 @@ namespace Landscape.ConfiguringAttributes.Controllers
                 multiattrib_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL MultiAttrib.MultiAttribChkAdd: " + e.Message, "MultiAttribChkAdd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
-                Log.WriteError("ERROR MultiAttrib.MultiAttribChkAdd: " + e.Message, "MultiAttribChkAdd", "MultiAttrib", "Landscape.ConfiguringAttributes", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
         }

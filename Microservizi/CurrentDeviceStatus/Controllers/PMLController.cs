@@ -25,8 +25,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR PML.Alive: " + e.Message, "Alive", "PML", "Landscape.ProcessService", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
 
@@ -43,8 +42,7 @@ namespace Landscape.CurrentDeviceStatus.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR PML.Alive: " + e.Message, "PmlParent", "PML", "Landscape.ProcessService", e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
         }
     }

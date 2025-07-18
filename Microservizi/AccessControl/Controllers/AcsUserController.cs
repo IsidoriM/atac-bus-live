@@ -42,8 +42,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -61,8 +62,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsUserUpd_ALL")]
@@ -191,6 +193,7 @@ namespace Landscape.AccessControl.Controllers
                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
+
         }
 
         [HttpGet, Route("AcsUserDel/{AcsUserID}/{UserID}/{RoleID}")]
@@ -211,8 +214,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
 
         }
 
@@ -364,8 +368,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
         }
 
         [HttpPost, Route("AcsUserFilterGet")]
@@ -399,8 +404,9 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
-               return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
+                return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
+
             finally
             {
                 if (AcsUser_bll != null)
