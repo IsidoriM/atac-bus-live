@@ -12,11 +12,15 @@ namespace Landscape.DB.DML.SiteFilter
         public string SiteName { get; set; }
 
         public List<int> TenantIDs { get; set; }  // Area Territoriale (Tenant multipli)
+        public List<int> RegionIDs { get; set; }
+        public List<int> ProvinceIDs { get; set; }
+        public List<int> SiteSubtypeIDs { get; set; }
+        public List<int> SiteTypeIDs { get; set; }
 
-        public int? RegionID { get; set; }
-        public int? ProvinceID { get; set; }
+        //public int? RegionID { get; set; }
+        //public int? ProvinceID { get; set; }
         public int? CityID { get; set; }
-        public int? SiteSubtypeID { get; set; }
+        //public int? SiteSubtypeID { get; set; }
         public string EnelSaitID { get; set; }
         public string EnelSourceID { get; set; }
 
@@ -36,6 +40,10 @@ namespace Landscape.DB.DML.SiteFilter
         public SiteFilter()
         {
             TenantIDs = new List<int>();
+            RegionIDs = new List<int>();
+            ProvinceIDs = new List<int>();
+            SiteSubtypeIDs = new List<int>();
+            SiteTypeIDs = new List<int>();
         }
     }
 }

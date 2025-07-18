@@ -245,6 +245,7 @@ namespace Landscape.DB.BLL
 
                             SiteSubtypeID = Util.NullNumberToZero(reader["SiteSubtypeID"]),
                             SiteSubtypeName = Util.NullStringToEmpty(reader["SiteSubtypeName"]),
+                            SiteTypeID = Util.NullNumberToZero(reader["SiteSubtypeSiteTypeID"]),
                             SiteTypeName = Util.NullStringToEmpty(reader["SiteTypeName"]),
 
                             TenantID = Util.NullNumberToZero(reader["TenantID"]),

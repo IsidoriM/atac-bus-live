@@ -20,6 +20,7 @@ namespace Landscape.DB.DML.SiteFilter
         public string SiteAddress { get; set; }
 
         public int? SiteSubtypeID { get; set; }
+        public int? SiteTypeID { get; set; }
         public string SiteSubtypeName { get; set; }
         public string SiteTypeName { get; set; }
 
