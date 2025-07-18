@@ -284,9 +284,9 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@UserID", SqlDbType.Int).Value = userId;
                 oComm.Parameters.Add("@SiteID", SqlDbType.Int).Value = filter.SiteID;
                 oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
-                oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = filter.SiteSubtypeID != null ? (object)filter.SiteSubtypeID : DBNull.Value;
-                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
-                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
+                //oComm.Parameters.Add("@SiteSubtypeID", SqlDbType.Int).Value = filter.SiteSubtypeID != null ? (object)filter.SiteSubtypeID : DBNull.Value;
+                //oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID != null ? (object)filter.RegionID : DBNull.Value;
+                //oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID != null ? (object)filter.ProvinceID : DBNull.Value;
                 oComm.Parameters.Add("@CityID", SqlDbType.Int).Value = filter.CityID != null ? (object)filter.CityID : DBNull.Value;
                 oComm.Parameters.Add("@EnelSaitID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSaitID) ? (object)filter.EnelSaitID : DBNull.Value;
                 oComm.Parameters.Add("@EnelSourceID", SqlDbType.VarChar, 100).Value = !string.IsNullOrEmpty(filter.EnelSourceID) ? (object)filter.EnelSourceID : DBNull.Value;
@@ -298,18 +298,65 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "SiteName";
                 oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
-                DataTable tvp = new DataTable();
-                tvp.Columns.Add("Value", typeof(int));
+                // TenantIDs
+                DataTable tvpTenant = new DataTable();
+                tvpTenant.Columns.Add("Value", typeof(int));
                 if (filter.TenantIDs != null)
                 {
                     foreach (int id in filter.TenantIDs)
-                    {
-                        tvp.Rows.Add(id);
-                    }
+                        tvpTenant.Rows.Add(id);
                 }
-                SqlParameter tvpParam = oComm.Parameters.Add("@TenantIDs", SqlDbType.Structured);
-                tvpParam.TypeName = "dbo.Table_INT";
-                tvpParam.Value = tvp;
+                SqlParameter tvpTenantParam = oComm.Parameters.Add("@TenantIDs", SqlDbType.Structured);
+                tvpTenantParam.TypeName = "dbo.Table_INT";
+                tvpTenantParam.Value = tvpTenant;
+
+                // RegionIDs
+                DataTable tvpRegion = new DataTable();
+                tvpRegion.Columns.Add("Value", typeof(int));
+                if (filter.RegionIDs != null)
+                {
+                    foreach (int id in filter.RegionIDs)
+                        tvpRegion.Rows.Add(id);
+                }
+                SqlParameter tvpRegionParam = oComm.Parameters.Add("@RegionIDs", SqlDbType.Structured);
+                tvpRegionParam.TypeName = "dbo.Table_INT";
+                tvpRegionParam.Value = tvpRegion;
+
+                // ProvinceIDs
+                DataTable tvpProvince = new DataTable();
+                tvpProvince.Columns.Add("Value", typeof(int));
+                if (filter.ProvinceIDs != null)
+                {
+                    foreach (int id in filter.ProvinceIDs)
+                        tvpProvince.Rows.Add(id);
+                }
+                SqlParameter tvpProvinceParam = oComm.Parameters.Add("@ProvinceIDs", SqlDbType.Structured);
+                tvpProvinceParam.TypeName = "dbo.Table_INT";
+                tvpProvinceParam.Value = tvpProvince;
+
+                // SiteSubtypeIDs
+                DataTable tvpSubtype = new DataTable();
+                tvpSubtype.Columns.Add("Value", typeof(int));
+                if (filter.SiteSubtypeIDs != null)
+                {
+                    foreach (int id in filter.SiteSubtypeIDs)
+                        tvpSubtype.Rows.Add(id);
+                }
+                SqlParameter tvpSubtypeParam = oComm.Parameters.Add("@SiteSubtypeIDs", SqlDbType.Structured);
+                tvpSubtypeParam.TypeName = "dbo.Table_INT";
+                tvpSubtypeParam.Value = tvpSubtype;
+
+                // SiteTypeIDs
+                DataTable tvpType = new DataTable();
+                tvpType.Columns.Add("Value", typeof(int));
+                if (filter.SiteTypeIDs != null)
+                {
+                    foreach (int id in filter.SiteTypeIDs)
+                        tvpType.Rows.Add(id);
+                }
+                SqlParameter tvpTypeParam = oComm.Parameters.Add("@SiteTypeIDs", SqlDbType.Structured);
+                tvpTypeParam.TypeName = "dbo.Table_INT";
+                tvpTypeParam.Value = tvpType;
 
                 oReader = oComm.ExecuteReader();
 
