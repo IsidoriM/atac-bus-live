@@ -96,7 +96,7 @@ const filterConfig = [
     {
         field: "region",
         label: "§§TBL/REGION",
-        order: "RegionID",
+        order: "RegionName",
         get filter_value() { return searchTextBadgeRegion; },
         set filter_value(value) { return searchTextBadgeRegion = value; },
         type: "select",
@@ -108,7 +108,7 @@ const filterConfig = [
     {
         field: "province",
         label: "§§TBL/PROVINCE",
-        order: "ProvinceID",
+        order: "ProvinceName",
         get filter_value() { return searchTextBadgeProvince; },
         set filter_value(value) { return searchTextBadgeProvince = value; },
         type: "select",
