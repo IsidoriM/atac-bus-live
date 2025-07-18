@@ -31,8 +31,8 @@ namespace Landscape.DB.DML.DeviceFilter
         public string ProvinceName { get; set; }  // ----------------------
         public string RegionName { get; set; }  // ----------------------
         public int CityID { get; set; }  // ----------------------
-        public int ProvinceID { get; set; }  // ----------------------
-        public int RegionID { get; set; }  // ----------------------
+        public int ProvinceID { get; set; }  
+        public int RegionID { get; set; }  
         public int DevicePmlDeviceID { get; set; }  // ----------------------
         public int DeviceTagID { get; set; }  // ----------------------
         public int DevicePlanPosX { get; set; }  // ----------------------
