@@ -92,6 +92,10 @@
                             <th id="site-siteType" onclick="onSearchSiteType(this,'§§TBL/SITE_TYPE')" class="fixed-col-left fixed-col-left-3 site-siteType">
                                 <span class="rounded"></span>
                                 §§TBL/SITE_TYPE&ensp;
+                                 <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                 <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                 <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                             </div>
                             </th>
 
                             <th id="site-siteSubType" onclick="onSearchSiteSubType(this,'§§TBL/SITE_SUBTYPE')" class="scrollable-col site-siteSubType">
