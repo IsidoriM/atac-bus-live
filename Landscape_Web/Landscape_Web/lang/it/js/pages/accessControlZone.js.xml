@@ -38,6 +38,18 @@
           <Name>NOT_TIMESLOT</Name>
           <Text>Nessuna fascia oraria presente</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ADD</Name>
+			  <Text>Aggiunti</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>REMOVE</Name>
+			  <Text>Rimossi</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NONE</Name>
+			  <Text>nessuno</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
 	  <LangGroup>

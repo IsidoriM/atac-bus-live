@@ -38,6 +38,18 @@
           <Name>NOT_TIMESLOT</Name>
           <Text>Empty time slot</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>ADD</Name>
+			  <Text>Add</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>REMOVE</Name>
+			  <Text>Remove</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>NONE</Name>
+			  <Text>None</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
 	  <LangGroup>

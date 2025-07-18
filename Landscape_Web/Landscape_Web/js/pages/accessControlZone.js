@@ -10,6 +10,9 @@ var deviceUpdated = 0;
 var acsTimeToUpdate = 0;
 var acsTimeUpdated = 0;
 
+var actualGateSaved = null;
+var deviceItems = null;
+var showDelta = false;
 
 var tenants = null;
 var searchTextAcsGateGroupName, searchTextAcsGateGroupTenant,
@@ -70,7 +73,7 @@ const filterConfig = [
     {
         field: "region",
         label: "§§TBL/REGION",
-        order: "RegionID",
+        order: "RegionName",
         get filter_value() { return searchTextAcsGateGroupRegionID; },
         set filter_value(value) { return searchTextAcsGateGroupRegionID = value; },
         type: "checkbox",
@@ -82,7 +85,7 @@ const filterConfig = [
     {
         field: "province",
         label: "§§TBL/PROVINCE",
-        order: "ProvinceID",
+        order: "ProvinceName",
         get filter_value() { return searchTextAcsGateGroupProvinceID; },
         set filter_value(value) { return searchTextAcsGateGroupProvinceID = value; },
         type: "checkbox",
@@ -94,7 +97,7 @@ const filterConfig = [
     {
         field: "location",
         label: "§§TBL/LOCATION",
-        order: "AcsGateGroupLocationID", // LocationName
+        order: "AcsGateGroupName", // LocationName
         get filter_value() { return searchTextAcsGateGroupLocationID; },
         set filter_value(value) { return searchTextAcsGateGroupLocationID = value; },
         type: "select",
@@ -183,7 +186,7 @@ function setNewItemMode() {
     pagingViewModel.select(-1, null);
     pagingViewModel.selectedAcsTenantID(undefined);
     pagingViewModel.selectedSiteID(undefined);
-
+    pagingViewModel.selectedAcsGateGroupLocationID(undefined);
 
     $("#txtAcsGateGroupName")[0].value = "";
     $("#ddlAcsGateGroupLocation")[0].selectedIndex = 0;
@@ -194,19 +197,36 @@ function setNewItemMode() {
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
     setDefaultFocus();
+    $("#divKeyOverlay").hide();
+
 }
 function btnOnNew() {
     setNewItemMode();
 }
-
+ 
 function updateItem() {
     _api("GetIntObj", "AcsGateGroup", "AcsGateGroupUpd", {
         AcsGateGroupID: selectedID(),
         AcsGateGroupName: $("#txtAcsGateGroupName")[0].value,
-        AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val(),
-        TenantID: pagingViewModel.selectedAcsTenantID()
+        TenantID: self.selectedAcsTenantID(),
+        DevicesID: updateItemDeviceGetArray(),
+        AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val()
     }, itemUpd);
 }
+
+
+function updateItemDeviceGetArray() {
+    var deviceSelect = $('#ddlDevice_chosen .search-choice-close');
+    var deviceIDs = [];
+    $.each(deviceSelect, function (index, value) {
+        var temp = $(value).data("option-array-index") + 1;
+        var deviceID = $('#ddlDevice option:nth-child(' + temp + ')').val();
+        deviceIDs.push(deviceID)
+    });
+    return deviceIDs;
+}
+
+//  NON COLLEGATA PIU
 function updateItemDevice(gateGroupID) {
     var deviceSelect = $('#ddlDevice_chosen .search-choice-close');
     deviceToUpdate = deviceSelect.length;
@@ -248,7 +268,7 @@ function itemDel(result) {
     getNextPage();
 }
 
-function itemUpd(result) {
+function itemUpdOLD(result) {
     ret = result;
 
     if (ret > 0) {
@@ -278,6 +298,18 @@ function itemUpd(result) {
         getNextPage();
     });
 }
+function itemUpd(result) {
+    if (result == -1)
+        $.alert(msgDataUpdateError);
+    else
+        $.alert(msgDataUpdated, { type: 'success' });
+
+    setNewItemMode();
+    pagingPageNumber--;
+    getNextPage();
+
+}
+
 function itemUpdDevice(result) {
     ret = result;
 
@@ -294,34 +326,54 @@ function itemUpdAcsTime(result) {
 }
 
 function onSelectionChanged() {
+    $("#deltaIcon").css("visibility", "hidden");
+    showDelta = false;
     if (selectedID() != null) {
+        toogleButtons(true)
+
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
-        $("#btnDelete")[0].className = "formButton orizontal_button";
+        $("#btnDelete").addClass("formButton orizontal_button");
 
+      
         if (pagingViewModel.selected().TenantID == 0)
             pagingViewModel.selectedAcsTenantID(undefined);
         else
             pagingViewModel.selectedAcsTenantID(pagingViewModel.selected().TenantID);
 
  
-
         if (pagingViewModel.selected().LocationSiteID == 0)
             pagingViewModel.selectedSiteID(undefined);
         else
             pagingViewModel.selectedSiteID(pagingViewModel.selected().LocationSiteID);
 
+        if (pagingViewModel.selected().AcsGateGroupLocationID == 0) {
+            pagingViewModel.selectedAcsGateGroupLocationID(undefined);
+        } else
+            pagingViewModel.selectedAcsGateGroupLocationID(pagingViewModel.selected().AcsGateGroupLocationID);
+      
 
-        dataGetDevice($('#ddlAcsGateGroupLocation'));
+        dataGetDevice();
+
         // dataGetAcsTime();
         $(document).ajaxStop(function () {
             $(this).unbind("ajaxStop");
+
             _api("getList", "AcsGateGroupDevice", "AcsGateGroupDeviceGet", "0/0/" + selectedID() + "/0/0", getDataGetAcsGateGroupDevice);
             _api("getList", "AcsGroupFreeAccess", "AcsGroupFreeAccessGet", "0/" + selectedID() + "/0/0/0", getDataGetAcsGroupFreeAccess);
         });
     }
 }
-
+function toogleButtons(check) {
+    $("#btnConfirm").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnDelete").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnNew").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    showDelta = !check;
+    if (!check)
+        $("#divKeyOverlay").hide();
+    else
+        $("#divKeyOverlay").show();
+}
 
 function btnOnConfirm() {
     var msg = "", item;
@@ -941,17 +993,28 @@ function getPrevPage() {
    // _api("GetList", "AcsGateGroup", "AcsGateGroupGet", searchTextAcsGateGroupID + "/" + searchTextAcsGateGroupName + "/0/" + searchTextAcsGateGroupLocationName + "/" + pagingPageNumber + "/" + pagingPageSize, getItem);
 }
 
+
 function getDataGetAcsGateGroupDevice(result) {
+    var tmp = [];
+    console.log(77)
+    console.log(result)
+
     if (result.length != 0) {
         var listDevice = $('#ddlDevice option');
         $.each(result, function (index, value) {
             $.each(listDevice, function (index2, value2) {
-                if ($(value2).val() == value.DeviceID)
+                if ($(value2).val() == value.DeviceID) {
+                    tmp.push(value)
                     $(value2).prop({ defaultSelected: true });
+                }
             });
-        });
+        });       
         $('#ddlDevice').trigger("chosen:updated");
     }
+    actualGateSaved = tmp;
+    setTimeout(function () {
+        toogleButtons(false)
+    }, 500);
 }
 
 function getDataGetAcsGroupFreeAccess(result) {
@@ -967,16 +1030,17 @@ function getDataGetAcsGroupFreeAccess(result) {
     }
 }
 
-function dataGetDevice(sel) {
+function dataGetDevice() {
     $("#td_ddlDevice").html("");
 
-    var selectLocationID = $(sel).val();
+    var selectLocationID = self.selected()? self.selected().AcsGateGroupLocationID : "";
+    console.log("LOCATION : " + selectLocationID)
     if (selectLocationID != "") {
         _api("GetList", "Device", "DeviceGet", "0/0/0/" + selectLocationID + "/0/1018/0/NULL/NULL/NULL/0/0", getDataGetDevice);
-        $("#btnMap").css("color", "lightgray");
+        //$("#btnMap").css("color", "lightgray");
     }
     else {
-        $("#btnMap").css("color", "");
+        //$("#btnMap").css("color", "");
     }
 }
 
@@ -992,9 +1056,12 @@ function btnMapOnclick() {
 
 function getDataGetDevice(result) {
     $("#td_ddlDevice").append('<select class="chosen drop_up" multiple="true" style="display:none" id="ddlDevice" data-placeholder="§§MSG/SELECT_DEVICE"></select>');
-    if (result.length == 0)
+    if (result.length == 0) {
+        deviceItems = null;
         $("#ddlDevice").append('<option value="">§§MSG/NOT_DEVICE</option>');
-    else {
+    } else {
+        deviceItems = result;
+
         $.each(result, function (index, value) {
             $("#ddlDevice").append('<option value="' + value.DeviceID + '">' + value.DeviceName + '</option>');
         });
@@ -1065,16 +1132,40 @@ $(document).ready(function () {
     //dataGetAcsTime();
     dataGetService();
 
+    const observer = new MutationObserver((mutationsList) => {
+
+        for (const mutation of mutationsList) {
+            if (mutation.type == "childList") {
+                const isChosen = mutation.target.matches?.("ul.chosen-choices");
+                const isDdl = mutation.target.matches?.("select#ddlDevice.chosen.drop_up");
+                if (isChosen || isDdl)
+                    updateDiffIndicator();
+            }
+        }
+    });
     stickyTable = new StickyTable('tblData', nameUniqueTable)
 
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
+        $("#divKeyOverlay").hide();
+
+        observer.observe(document.body, {
+            attributes: true,
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+
+
+        
+
 
         buildVmEval = "self.Site = ko.observableArray(" + JSON.stringify(sites) + ");" +
             "self.AcsGateGroupLocation = ko.observableArray(" + JSON.stringify(AcsGateGroupLocation) + "); " +
             "self.selectedSiteID = ko.observable();" +
+            "self.selectedAcsGateGroupLocationID = ko.observable();"+
             "self.selectedAcsTenantID = ko.observable();" +
-
             "self.filteredSites = ko.computed(function () {" +
             "if (!self.selectedAcsTenantID())" +
             "return self.Site();" +
@@ -1089,7 +1180,7 @@ $(document).ready(function () {
             "   return ko.utils.arrayFilter(self.AcsGateGroupLocation(), function (x) {" +
             "   return (self.selectedSiteID() ? (x.LocationSiteID === self.selectedSiteID()) : true) && " +
             "   (self.selectedAcsTenantID() ? (x.SiteTenantID === self.selectedAcsTenantID()) : true) && " +
-            "   (self.selected() ? (x.LocationID !== self.selected().LocationID) : true)" +
+            "   (self.selected() ? (x.LocationID === self.selected().AcsGateGroupLocationID) : true)" +
             "   });}, this); ";
 
 
@@ -1177,4 +1268,53 @@ function toggleDescAsc(event) {
     _api("GetObjObj", "AcsGateGroup", "AcsGateGroupFilterGet", obj, getItem);
 
 }
- 
+
+function updateDiffIndicator() {
+    if (actualGateSaved == null || actualGateSaved == [])
+        showDelta = false;
+    const selectedItems = updateItemDeviceGetArray(); // array di oggetti selezionati
+    const savedItems = actualGateSaved; // array di oggetti salvati
+
+    const selectedIDs = selectedItems?.map(id => id.toString());
+    const savedIDs = savedItems?.map(item => item.DeviceID.toString());
+
+    const added = selectedIDs?.filter(id => !savedIDs.includes(id));
+    const removed = savedIDs?.filter(id => !selectedIDs.includes(id));
+
+    const addesNames = deviceItems?.filter(item => added.includes(item.DeviceID.toString()))
+        .map(item => item.DeviceName);
+
+    const removedNames = savedItems?.filter(item => removed.includes(item.DeviceID.toString()))
+        .map(item => item.DeviceName);
+
+    // Tooltip
+    const addedTooltip = addesNames && addesNames.length > 0 ? "<b> §§MSG/ADD (" + addesNames.length + ") </b>:<br>" + addesNames.join("<br>") : "<b>§§MSG/ADD</b>: §§MSG/NONE";
+    const removedTooltip = removedNames && removedNames.length > 0 ? "<b> §§MSG/REMOVE (" + removedNames.length + ")</b>:<br>" + removedNames.join("<br>") : "<b>§§MSG/REMOVE</b>: §§MSG/NONE";
+
+    const text_fin = addedTooltip + "<br><br>" + removedTooltip;
+
+    activeTooltipByElement("#deltaIcon", text_fin)
+    //activeTooltipByElement("#minusIcon", removedTooltip)
+
+    $("#deltaIcon").css("visibility", (showDelta == true && (added?.length > 0 || removed?.length > 0)) ? "visible" : "hidden");
+}
+
+function activeTooltipByElement(element, tooltipText) {
+
+   
+         
+          $(element)
+        .tooltipster({
+            trigger: 'hover',
+            contentAsHTML: true,
+            delay: 50,
+            interactive: true,
+            side: "right",
+            theme: ['tooltipster-default', 'tooltipster-default-customized']
+        })
+        .tooltipster('content', tooltipText)
+       
+  
+
+
+}

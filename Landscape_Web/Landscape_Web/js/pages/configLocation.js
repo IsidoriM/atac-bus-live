@@ -85,7 +85,7 @@ const filterConfig = [
     {
         field: "region",
         label: "§§TBL/REGION",
-        order: "RegionID",
+        order: "RegionName",
         get filter_value() { return searchTextLocationRegion; },
         set filter_value(value) { return searchTextLocationRegion = value; },
         type: "checkbox",
@@ -97,7 +97,7 @@ const filterConfig = [
     {
         field: "province",
         label: "§§TBL/PROVINCE",
-        order: "ProvinceID",
+        order: "ProvinceName",
         get filter_value() { return searchTextLocationProvince; },
         set filter_value(value) { return searchTextLocationProvince = value; },
         type: "checkbox",
@@ -121,7 +121,7 @@ const filterConfig = [
     {
         field: "city",
         label: "§§TBL/CITY",
-        order: "SiteCityID",
+        order: "SiteCityName",
         get filter_value() { return searchTextLocationCity; },
         set filter_value(value) { return searchTextLocationCity = value; },
         type: "autocompleteselect",

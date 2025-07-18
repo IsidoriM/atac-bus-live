@@ -543,7 +543,11 @@ function getLogImport() {
                     imgDownload_Error.onclick = function () { getFile(2,result[i].Id) };
                     imgDownload_Error.setAttribute("data-id", `idFileError-${result[i].Id}`);
                     tdDownload_Error.appendChild(imgDownload_Error);
-                   
+
+                    if (result[i].HasAttachment == false) {
+                        tdDownload_Error.style.opacity = "0";
+                        tdDownload_Error.style.pointerEvents = "none"
+                    }
 
                     // Aggiungi le colonne alla riga
                     tr.appendChild(tdImage);
@@ -575,7 +579,7 @@ function getLogImport() {
 // Download file
 function getFile(num,id) {
 
-    var func_name = num == 1 ? "LogAcsFileImportDownloadFile":"";
+    var func_name = num == 1 ? "LogAcsFileImportDownloadFile" :"LogAcsFileImportDownloadFileError";
     _api("getObj", "LogAcsFileImport", func_name, id, function (result) {
 
         if (result == -1) {
