@@ -17,11 +17,14 @@ namespace Landscape.DB.DML.DeviceFilter
         public bool? DeviceOnMaintenance { get; set; }
 
         public int? DeviceID { get; set; }
-        public string SiteName { get; set; } 
-        public int? RegionID { get; set; }   
-        public int? ProvinceID { get; set; } 
+        public string SiteName { get; set; }
+        //public int? RegionID { get; set; }   
+        //public int? ProvinceID { get; set; } 
 
-        public List<int> DeviceTenantIDs { get; set; }  
+        public List<int> RegionIDs { get; set; }
+        public List<int> ProvinceIDs { get; set; }
+        public List<int> DeviceTenantIDs { get; set; }
+        public List<int> DeviceModelDeviceTypeIDs { get; set; }
 
         public string OrderByField { get; set; } = "DeviceName";
         public string OrderByDir { get; set; } = "ASC";
@@ -36,6 +39,9 @@ namespace Landscape.DB.DML.DeviceFilter
         public DeviceFilter()
         {
             DeviceTenantIDs = new List<int>();
+            RegionIDs = new List<int>();
+            ProvinceIDs = new List<int>();
+            DeviceModelDeviceTypeIDs = new List<int>();
         }
     }
 }
