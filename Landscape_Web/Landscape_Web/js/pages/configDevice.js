@@ -1989,12 +1989,7 @@ function mappingDeviceForSearch() {
         order_prop = filterConfig.filter(x => x.field == prop_order[1]);
     }
 
-    // Select
-    var searchType = searchTextBadgeType ? deviceTypes.find(element => String(element.DeviceTypeID) == searchTextBadgeType) : null;
-    var searchTypeId = 0;
-    if (searchType) {
-        searchTypeId = searchType.DeviceTypeID;
-    }
+ 
 
     // Select REGION
     var searchRegion = searchTextBadgeRegion ? allBadgeRegions.find(element => String(element.Id) == searchTextBadgeRegion) : null;
@@ -2030,15 +2025,14 @@ function mappingDeviceForSearch() {
         DeviceID: mapIdObj(searchTextBadgeID),     //ok
         DeviceName: searchTextBadgeName,   
         DeviceSerialNumb: searchTextAcsBadgeSN,
-        DeviceTypeID: mapIdObj(searchTypeId), 
+        DeviceModelDeviceTypeIDs: mapIdObj(searchTextBadgeType), 
         DeviceTenantIDs: searchTenantIds,
-        RegionID: mapIdObj(searchRegionId),
-        ProvinceID: mapIdObj(searchProvinceId),
+        RegionIDs: mapIdObj(searchRegionId),
+        ProvinceIDs: mapIdObj(searchProvinceId),
         SiteName: siteName,  // in attesa di id
         DeviceLocationID: mapIdObj(searchLocationId),   
         DeviceOnMaintenance: null,  
         DeviceModelName: searchTextBadgeModel,
-
         OrderByField: order_prop ? order_prop[0].order : null,// "DeviceID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
         PageNumber: pagingPageNumber, //ok
