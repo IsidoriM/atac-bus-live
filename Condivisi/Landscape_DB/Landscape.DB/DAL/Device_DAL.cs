@@ -255,8 +255,8 @@ namespace Landscape.DB.DAL
 
                 oComm.Parameters.Add("@DeviceID", SqlDbType.Int).Value = filter.DeviceID.HasValue ? (object)filter.DeviceID.Value : DBNull.Value;
                 oComm.Parameters.Add("@SiteName", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.SiteName) ? (object)filter.SiteName : DBNull.Value;
-                oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID.HasValue ? (object)filter.RegionID.Value : DBNull.Value;
-                oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID.HasValue ? (object)filter.ProvinceID.Value : DBNull.Value;
+                //oComm.Parameters.Add("@RegionID", SqlDbType.Int).Value = filter.RegionID.HasValue ? (object)filter.RegionID.Value : DBNull.Value;
+                //oComm.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = filter.ProvinceID.HasValue ? (object)filter.ProvinceID.Value : DBNull.Value;
 
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = filter.PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = filter.PageSize;
@@ -264,18 +264,53 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@OrderByField", SqlDbType.VarChar, 50).Value = !string.IsNullOrEmpty(filter.OrderByField) ? (object)filter.OrderByField : "DeviceName";
                 oComm.Parameters.Add("@OrderByDir", SqlDbType.VarChar, 4).Value = !string.IsNullOrEmpty(filter.OrderByDir) ? (object)filter.OrderByDir.ToUpper() : "ASC";
 
-                DataTable tvp = new DataTable();
-                tvp.Columns.Add("Value", typeof(int));
+                // DeviceTenantIDs
+                DataTable tvpTenant = new DataTable();
+                tvpTenant.Columns.Add("Value", typeof(int));
                 if (filter.DeviceTenantIDs != null)
                 {
                     foreach (int id in filter.DeviceTenantIDs)
-                    {
-                        tvp.Rows.Add(id);
-                    }
+                        tvpTenant.Rows.Add(id);
                 }
-                SqlParameter tvpParam = oComm.Parameters.Add("@DeviceTenantIDs", SqlDbType.Structured);
-                tvpParam.TypeName = "dbo.Table_INT";
-                tvpParam.Value = tvp;
+                SqlParameter tvpTenantParam = oComm.Parameters.Add("@DeviceTenantIDs", SqlDbType.Structured);
+                tvpTenantParam.TypeName = "dbo.Table_INT";
+                tvpTenantParam.Value = tvpTenant;
+
+                // RegionIDs
+                DataTable tvpRegion = new DataTable();
+                tvpRegion.Columns.Add("Value", typeof(int));
+                if (filter.RegionIDs != null)
+                {
+                    foreach (int id in filter.RegionIDs)
+                        tvpRegion.Rows.Add(id);
+                }
+                SqlParameter tvpRegionParam = oComm.Parameters.Add("@RegionIDs", SqlDbType.Structured);
+                tvpRegionParam.TypeName = "dbo.Table_INT";
+                tvpRegionParam.Value = tvpRegion;
+
+                // ProvinceIDs
+                DataTable tvpProvince = new DataTable();
+                tvpProvince.Columns.Add("Value", typeof(int));
+                if (filter.ProvinceIDs != null)
+                {
+                    foreach (int id in filter.ProvinceIDs)
+                        tvpProvince.Rows.Add(id);
+                }
+                SqlParameter tvpProvinceParam = oComm.Parameters.Add("@ProvinceIDs", SqlDbType.Structured);
+                tvpProvinceParam.TypeName = "dbo.Table_INT";
+                tvpProvinceParam.Value = tvpProvince;
+
+                // DeviceModelDeviceTypeIDs
+                DataTable tvpDevType = new DataTable();
+                tvpDevType.Columns.Add("Value", typeof(int));
+                if (filter.DeviceModelDeviceTypeIDs != null)
+                {
+                    foreach (int id in filter.DeviceModelDeviceTypeIDs)
+                        tvpDevType.Rows.Add(id);
+                }
+                SqlParameter tvpDevTypeParam = oComm.Parameters.Add("@DeviceModelDeviceTypeIDs", SqlDbType.Structured);
+                tvpDevTypeParam.TypeName = "dbo.Table_INT";
+                tvpDevTypeParam.Value = tvpDevType;
 
                 oReader = oComm.ExecuteReader();
 
