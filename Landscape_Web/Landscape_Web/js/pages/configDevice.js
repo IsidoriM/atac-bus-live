@@ -16,7 +16,7 @@ var presetFilter = null;
 const nameFilterDB = 'TableColumns_AcsDevice';
 const nameUniqueTable = 'ConfigDevice1';
 
-var searchTextBadgeID, searchTextBadgeName, searchTextAcsBadgeSN, searchTextBadgeType,
+var searchTextBadgeID, searchTextBadgeName, searchTextAcsBadgeSN, searchTextBadgeModel, searchTextBadgeType,
     searchTextBadgeTenant, searchTextBadgeRegion, searchTextBadgeProvince,
     searchTextBadgeSiteID, searchTextBadgeSite, searchTextBadgeLocationID , searchTextBadgeLocation = null;
 
@@ -57,11 +57,22 @@ const filterConfig = [
         include: true,
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro SN: ${value}`)
+    }, //
+    {
+        field: "model",
+        label: "§§TBL/MODEL",
+        order: "DeviceModelName",
+        get filter_value() { return searchTextBadgeModel; },
+        set filter_value(value) { return searchTextBadgeModel = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Modello: ${value}`)
     },
     {
         field: "type",
         label: "§§TBL/TYPE",
-        order: "DeviceModelDeviceTypeID",
+        order: "DeviceTypeName",
         get filter_value() { return searchTextBadgeType; },
         set filter_value(value) { return searchTextBadgeType = value; },
         type: "select",
@@ -85,7 +96,7 @@ const filterConfig = [
     {
         field: "region",
         label: "§§TBL/REGION",
-        order: "RegionID",
+        order: "RegionName",
         get filter_value() { return searchTextBadgeRegion; },
         set filter_value(value) { return searchTextBadgeRegion = value; },
         type: "select",
@@ -97,7 +108,7 @@ const filterConfig = [
     {
         field: "province",
         label: "§§TBL/PROVINCE",
-        order: "ProvinceID",
+        order: "ProvinceName",
         get filter_value() { return searchTextBadgeProvince; },
         set filter_value(value) { return searchTextBadgeProvince = value; },
         type: "select",
@@ -810,22 +821,71 @@ function onSearchBadgeSN(th, name_column) {
         activeDragBootbox();
     });
 }
-
-// filter Tipo => select
-function onSearchBadgeType(th, name_column) {
+// filter model   => string
+function onSearchBadgeModel(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextBadgeType_Select" class="form-control">
-                <option value="" ${!searchTextBadgeType ? "selected" : ""}></option>
-                ${reduceSelectType(deviceTypes).map(x => `
-                    <option value="${x.value}" ${searchTextBadgeType && parseInt(searchTextBadgeType) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextBadgeModel_Input" value="${searchTextBadgeModel || ''}" class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextBadgeModel = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextBadgeModel_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextBadgeModel = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextBadgeModel_Input");
+        activeDragBootbox();
+    });
+}
+
+
+// filter Tipo => select
+function onSearchBadgeType(th, name_column) {
+
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+          <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelectType(deviceTypes).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextBadgeType && searchTextBadgeType.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
+       
     `,
         buttons: {
             cancel: {
@@ -833,7 +893,7 @@ function onSearchBadgeType(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(deviceTypes));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectType(deviceTypes));
                     searchTextBadgeType = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -850,18 +910,31 @@ function onSearchBadgeType(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextBadgeType_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(deviceTypes));
-                    searchTextBadgeType = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectType(deviceTypes));
+                    searchTextBadgeType = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextBadgeType_Select");
+        updateButtonSelectAll("checkboxContainerT");
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
         activeDragBootbox();
     });
+ 
 }
 
 
@@ -935,52 +1008,26 @@ function onSearchBadgeTenant(th, name_column) {
         activeDragBootbox();  
     });
 }
-
-function isTenantValid(tenantId, selectedParam, filterType) {
-  
-    if (!selectedParam) return true;
-
-    if (filterType === 'region') {
-        const region = allBadgeRegions.filter(c => c.Id.toString() == selectedParam);
-        return tenantId === region[0].TenantID;
-    }
-  
-    if (filterType === 'province') {
-        const province = allBadgeProvinces.filter(c => c.Id.toString() == selectedParam);
-        const region = allBadgeRegions.filter(r => r.Id == province[0].ProvinceRegion )
-        return tenantId === region[0].TenantID;
-    }
-
-    if (filterType === 'location') {
-        const location = locations.some(c => c.LocationName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId );        
-        return location;
-    }
-
-    if (filterType === 'site') {
-        const site = sites.some(c => c.SiteName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId);  
-        return site;
-    }
-
-    return false; // Se filterType non corrisponde a quelli previsti.
-}
-
+ 
 
 // filter Regione =>  select
 function onSearchBadgeRegion(th, name_column) {
+
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextBadgeRegion_Select" class="form-control">
-                <option value="" ${!searchTextBadgeRegion ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allBadgeRegions).map(x => `
-                    <option value="${x.value}" ${searchTextBadgeRegion && parseInt(searchTextBadgeRegion) === x.value ? "selected" : ""}
-                        data-region-id="${x.value}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+          <div>
+                <div id="checkboxContainerR" class="div-body-dialog-bootbox">
+                    ${reduceSelectGeneral(allBadgeRegions).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextBadgeRegion && searchTextBadgeRegion.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
+       
     `,
         buttons: {
             cancel: {
@@ -988,7 +1035,7 @@ function onSearchBadgeRegion(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allBadgeRegions));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectGeneral(allBadgeRegions));
                     searchTextBadgeRegion = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -1005,80 +1052,49 @@ function onSearchBadgeRegion(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextBadgeRegion_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allBadgeRegions));
-                    searchTextBadgeRegion = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerR input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(allBadgeRegions));
+                    searchTextBadgeRegion = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerR");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextBadgeRegion_Select");
-        filterRegionsOnOpen();
+        updateButtonSelectAll("checkboxContainerR");
+        $('#checkboxContainerR').click(function (e) {
+            updateButtonSelectAll("checkboxContainerR");
+        });
         activeDragBootbox();
     });
+ 
 }
-function filterRegionsOnOpen() {
-    let selectedProvince = searchTextBadgeProvince;   
-    let selectedSite = searchTextBadgeSite; 
-    let selectedLocation = searchTextBadgeLocation; 
-    // Per il Tenant, ci aspettiamo un array; se è non vuoto lo usiamo per filtrare
-    let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
-
-    let optionsArray = [];
-
-    // Applichiamo il filtro solo se almeno un filtro (Provincia, Città o Tenant) è attivo
-    if (selectedProvince || selectedLocation || selectedTenant || selectedSite) {
-        $("#searchTextBadgeRegion_Select option").each(function () {
-            let regionID = $(this).attr("value");
-
-            let validFromTenant = !selectedTenant ||
-                allBadgeRegions.some(c => c.Id == regionID && selectedTenant.includes(c.TenantID));
-
-            let validFromProvince = !selectedProvince ||
-                allBadgeProvinces.some(p => p.Id == parseInt(selectedProvince) && p.ProvinceRegion == regionID);
-
-            let validFromSite = !selectedSite ||
-                sites.some(p => p.SiteName.toLowerCase().includes(selectedSite.toLowerCase()) && p.RegionID == regionID);
-
-            let validFromLocation = !selectedLocation || locations.some(c =>
-                c.LocationName.toLowerCase().includes(selectedLocation.toLowerCase()) &&
-                allBadgeRegions.some(r => r.TenantID == c.SiteTenantID && r.Id == regionID)
-            );
-
-            let isRegionValid = validFromProvince && validFromSite && validFromLocation && validFromTenant;
-
-            // Applica lo stile per indicare che l'opzione non è selezionabile se non valida
-            $(this).prop("disabled", !isRegionValid)
-                .css("color", isRegionValid ? "" : "#aaa")
-                .css("opacity", isRegionValid ? "" : "0.6");
-
-            optionsArray.push({ element: this, isValid: isRegionValid });
-        });
-        // Ordiniamo: le opzioni valide (isValid true) vengono posizionate in cima
-        optionsArray.sort((a, b) => b.isValid - a.isValid);
-        optionsArray.forEach(opt => $("#searchTextBadgeRegion_Select").append(opt.element));
-    }
-}
-
-
+ 
 // filter Provincia => select
 function onSearchBadgeProvince(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextBadgeProvince_Select" class="form-control">
-                <option value="" ${!searchTextBadgeProvince ? "selected" : ""}></option>
-                ${reduceSelectProvince(allBadgeProvinces).map(x => `
-                    <option value="${x.value}" ${searchTextBadgeProvince && parseInt(searchTextBadgeProvince) === x.value ? "selected" : ""}
-                        data-region-id="${x.ProvinceRegion}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+         <div>
+                <div id="checkboxContainerP" class="div-body-dialog-bootbox">
+                    ${reduceSelectProvince(allBadgeProvinces).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextBadgeProvince && searchTextBadgeProvince.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
     `,
         buttons: {
             cancel: {
@@ -1086,7 +1102,7 @@ function onSearchBadgeProvince(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allBadgeProvinces));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectProvince(allBadgeProvinces));
                     searchTextBadgeProvince = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -1103,158 +1119,34 @@ function onSearchBadgeProvince(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextBadgeProvince_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allBadgeProvinces));
-                    searchTextBadgeProvince = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerP input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectProvince(allBadgeProvinces));
+                    searchTextBadgeProvince = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerP");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextBadgeProvince_Select");
-        filterProvincesOnOpen();
-        activeDragBootbox();
+        updateButtonSelectAll("checkboxContainerP");
+        $('#checkboxContainerP').click(function (e) {
+            updateButtonSelectAll("checkboxContainerP");
+        });
+        activeDragBootbox()
     });
 }
-function filterProvincesOnOpen() {
-    let selectedRegion = searchTextBadgeRegion;
-    let selectedSite = searchTextBadgeSite; 
-    let selectedLocation = searchTextBadgeLocation;
-    let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
-    let optionsArray = [];
-
-    $("#searchTextBadgeProvince_Select option").each(function () {
-        let provinceRegionID = $(this).attr("data-region-id");
-        let provinceValue = $(this).attr("value");
  
-        // Condizione in base alla Regione: se una regione è selezionata, la provincia deve appartenere a quella Regione.
-        let validFromRegion = !selectedRegion ||
-            allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == provinceRegionID);
-
-        let validFromSite = !selectedSite ||
-            sites.some(p => p.SiteName.toLowerCase().includes(selectedSite.toLowerCase()) && p.CityProvinceID == provinceValue);
-
-        let validFromLocation = !selectedLocation || locations.some(c =>
-            c.LocationName.toLowerCase().includes(selectedLocation.toLowerCase()) &&
-            sites.some(r => r.SiteID == c.LocationSiteID && r.CityProvinceID == provinceValue)
-        );
-
-        let validFromTenant = !selectedTenant ||
-            allBadgeRegions.some(c => c.Id == provinceRegionID && selectedTenant.includes(c.TenantID));
-
-        let isProvinceValid = validFromRegion && validFromSite && validFromLocation && validFromTenant;
-
-        $(this).prop("disabled", !isProvinceValid)
-            .css("color", isProvinceValid ? "" : "#aaa")
-            .css("opacity", isProvinceValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isProvinceValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextBadgeProvince_Select").append(opt.element));
-}
-
 
 // filter Site  => select
-function onSearchBadgeSite_OLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase()+' -SISTEMARE SITENAME - SITEID',
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextBadgeSite_Select" class="form-control">
-                <option value="" ${!searchTextBadgeSite ? "selected" : ""}></option>
-                ${reduceSelectSite(filteredSites()).map(x => `
-                    <option value="${x.value}" ${searchTextBadgeSite && parseInt(searchTextBadgeSite) === x.value ? "selected" : ""}
-                        data-region-id="${x.RegionID}" data-tenant-id="${x.SiteTenantID}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectSite(filteredSites()));
-                    searchTextBadgeSite = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextBadgeSite_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectSite(filteredSites()));
-                    searchTextBadgeSite = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextBadgeSite_Select");
-        filterSitesOnOpen();
-        activeDragBootbox();
-    });
-}
-function filterSitesOnOpen_OLD() {
-    let selectedRegion = searchTextBadgeRegion;
-    let selectedProvince = searchTextBadgeProvince;
-    let selectedLocation = searchTextBadgeLocation;
-    let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
-    let optionsArray = [];
-
-
-    $("#searchTextBadgeSite_Select option").each(function () {
-        let siteRegionID = $(this).attr("data-region-id");
-        let siteValue = $(this).attr("value");
-
-        let filterList = sites.filter(s => s.SiteID == siteValue);
-        let siteProvinceID = filterList.length != 0 ? filterList[0].CityProvinceID : null;  
-
-
-        let validFromRegion = !selectedRegion ||
-            allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == siteRegionID);
-
-        let validFromProvince = !selectedProvince ||
-            siteProvinceID == selectedProvince;
-
-        let validFromLocation = !selectedLocation || locations.some(c =>
-            c.LocationID == selectedLocation &&
-            allBadgeRegions.some(r => r.TenantID == c.SiteTenantID && r.Id == siteRegionID)
-        );
-
-        let validFromTenant = !selectedTenant ||
-            allBadgeRegions.some(c => c.Id == siteRegionID && selectedTenant.includes(c.TenantID));
-
-        let isSiteValid = validFromRegion && validFromProvince && validFromLocation && validFromTenant;
-
-        $(this).prop("disabled", !isSiteValid)
-            .css("color", isSiteValid ? "" : "#aaa")
-            .css("opacity", isSiteValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isSiteValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextBadgeSite_Select").append(opt.element));
-}
-
-
 function onSearchBadgeSite(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
@@ -1316,8 +1208,8 @@ function onSearchBadgeSite(th, name_column) {
 function initializeSiteAutocomplete() {
     $("#searchSiteInput").autocomplete({
         source: function (request, response) {
-            let selectedRegion = searchTextBadgeRegion;
-            let selectedProvince = searchTextBadgeProvince;
+            let selectedRegion = (searchTextBadgeRegion && searchTextBadgeRegion.length > 0) ? searchTextBadgeRegion : null;
+            let selectedProvince = (searchTextBadgeProvince && searchTextBadgeProvince.length > 0) ? searchTextBadgeProvince : null;
             let selectedLocation = searchTextBadgeLocation;
             let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
 
@@ -1331,19 +1223,20 @@ function initializeSiteAutocomplete() {
                 }
 
                 let filteredSites = sites.filter(s =>
-                    (!selectedRegion || s.RegionID == selectedRegion) &&
-                    (!selectedProvince || s.CityProvinceID == selectedProvince) &&
+                    (!selectedRegion || selectedRegion.includes(s.RegionID)) && 
+                    (!selectedProvince || selectedProvince.includes(s.CityProvinceID)) &&  
                     (!selectedTenant || selectedTenant.includes(s.SiteTenantID)) &&
                     (!selectedLocation || validSiteIDsFromLocation.includes(s.SiteID)) &&
                     s.SiteName.toLowerCase().includes(request.term.toLowerCase())
                 );
 
                 filteredSites.sort((a, b) => {
-                    let aValid = (!selectedRegion || a.RegionID == selectedRegion) &&
-                        (!selectedProvince || a.CityProvinceID == selectedProvince) &&
+                    let aValid = (!selectedRegion || selectedRegion.includes(a.RegionID)) && 
+                        (!selectedProvince || selectedProvince.includes(a.CityProvinceID)) &&
                         (!selectedTenant || selectedTenant.includes(a.SiteTenantID));
-                    let bValid = (!selectedRegion || b.RegionID == selectedRegion) &&
-                        (!selectedProvince || b.CityProvinceID == selectedProvince) &&
+
+                    let bValid = (!selectedRegion || selectedRegion.includes(b.RegionID)) &&
+                        (!selectedProvince || selectedProvince.includes(b.CityProvinceID)) &&
                         (!selectedTenant || selectedTenant.includes(b.SiteTenantID));
                     return bValid - aValid;
                 });
@@ -1391,104 +1284,6 @@ function initializeSiteAutocomplete() {
 
 
 // filter Ubicazione - Location => select
-function onSearchBadgeLocation_OLD(th, name_column) {
-    bootbox.dialog({
-        title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextBadgeLocation_Select" class="form-control">
-                <option value="" ${!searchTextBadgeLocation ? "selected" : ""}></option>
-                ${reduceSelectLocation(locations).map(x => `
-                    <option value="${x.value}" ${searchTextBadgeLocation && parseInt(searchTextBadgeLocation) === x.value ? "selected" : ""}
-                         data-location-id="${x.LocationID}" data-tenant-id="${x.TenantID}" data-site-id="${x.LocationSiteID}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-    `,
-        buttons: {
-            cancel: {
-                label: bootBox_Remove_One,
-                className: "btn-secondary",
-                callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectLocation(locations));
-                    searchTextBadgeLocation = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            },
-            clear: {
-                label: bootBox_Remove_All,
-                className: "btn-danger",
-                callback: function () {
-                    clearAllFilter();
-                }
-            },
-            confirm: {
-                label: bootBox_Apply_One,
-                className: "btn-primary",
-                callback: function () {
-                    let selectedValue = document.getElementById("searchTextBadgeLocation_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectLocation(locations));
-                    searchTextBadgeLocation = selectedValue;
-                    pagingPageNumber = 0;
-                    getNextPage();
-                }
-            }
-        }
-    }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextBadgeLocation_Select");
-        filterLocationsOnOpen();
-        activeDragBootbox();
-    });
-}
-function filterLocationsOnOpen_OLD() {
-    let selectedRegion = searchTextBadgeRegion;
-    let selectedProvince = searchTextBadgeProvince;
-    let selectedSite = searchTextBadgeSite; 
-    let selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
-    let optionsArray = [];
-
-
-    $("#searchTextBadgeLocation_Select option").each(function () {
-        let locationTenantID = $(this).attr("data-tenant-id");
-        let locationSiteID = $(this).attr("data-site-id");
-        let locationValue = $(this).attr("value");
-
-        let filterList = sites.filter(s => s.SiteTenantID == locationTenantID && s.SiteID == locationSiteID);
-        let locationRegionID = filterList.length != 0 ? filterList[0].RegionID : null;  
-        let locationProvinceID = filterList.length  != 0 ? filterList[0].CityProvinceID:null;  
-
-
-        let validFromRegion = !selectedRegion ||
-            allBadgeRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == locationRegionID);
-
-        let validFromProvince = !selectedProvince ||
-            locationProvinceID == selectedProvince;
-
-        let validFromSite = !selectedSite ||
-            locations.some(p => p.LocationSiteID == parseInt(selectedSite) && p.SiteTenantID == locationTenantID);
-
-     
-
-        let validFromTenant = !selectedTenant ||
-            allBadgeRegions.some(c => c.Id == locationRegionID && selectedTenant.includes(c.TenantID));
-
-        let isSiteValid = validFromRegion && validFromProvince && validFromSite && validFromTenant;
-
-        $(this).prop("disabled", !isSiteValid)
-            .css("color", isSiteValid ? "" : "#aaa")
-            .css("opacity", isSiteValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isSiteValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextBadgeLocation_Select").append(opt.element));
-}
-
 function onSearchBadgeLocation(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
@@ -1547,8 +1342,8 @@ function onSearchBadgeLocation(th, name_column) {
 function initializeLocationAutocomplete() {
     $("#searchLocationInput").autocomplete({
         source: function (request, response) {
-            const selectedRegion = searchTextBadgeRegion;
-            const selectedProvince = searchTextBadgeProvince;
+            const selectedRegion =  (searchTextBadgeRegion && searchTextBadgeRegion.length > 0) ? searchTextBadgeRegion : null;
+            const selectedProvince = (searchTextBadgeProvince && searchTextBadgeProvince.length > 0) ? searchTextBadgeProvince : null;
             const selectedSite = searchTextBadgeSite;
             const selectedTenant = (searchTextBadgeTenant && searchTextBadgeTenant.length > 0) ? searchTextBadgeTenant : null;
 
@@ -1556,8 +1351,8 @@ function initializeLocationAutocomplete() {
                 const site = sites.find(s => s.SiteID === loc.LocationSiteID);
                 if (!site) return false;
 
-                const validFromRegion = !selectedRegion || site.RegionID == selectedRegion;
-                const validFromProvince = !selectedProvince || site.CityProvinceID == selectedProvince;
+                const validFromRegion = !selectedRegion || selectedRegion.includes(loc.RegionID);  
+                const validFromProvince = !selectedProvince || selectedProvince.includes(loc.CityProvinceID);
                 const validFromSite = !selectedSite || loc.SiteName.toLowerCase().includes(selectedSite.toLowerCase());
                 const validFromTenant = !selectedTenant || selectedTenant.includes(loc.SiteTenantID);
 
@@ -1684,6 +1479,7 @@ function clearAllFilter() {
 
 function getItem(result) {
 
+    console.log(result)
     if (result.List.length == 0) {
         $.alert(msgItemNotFound, { type: 'info' });
         $("#numRecTotale").text("0/0");
@@ -2160,7 +1956,7 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    //console.log(jsonString)
+     console.log(jsonString)
 
     usrCfgSetAllProps('ConfigDevice.aspx', nameFilterDB, jsonString, function (result) {
       //  console.log(result); // Stampalo per verificare il risultato
@@ -2193,12 +1989,7 @@ function mappingDeviceForSearch() {
         order_prop = filterConfig.filter(x => x.field == prop_order[1]);
     }
 
-    // Select
-    var searchType = searchTextBadgeType ? deviceTypes.find(element => String(element.DeviceTypeID) == searchTextBadgeType) : null;
-    var searchTypeId = 0;
-    if (searchType) {
-        searchTypeId = searchType.DeviceTypeID;
-    }
+ 
 
     // Select REGION
     var searchRegion = searchTextBadgeRegion ? allBadgeRegions.find(element => String(element.Id) == searchTextBadgeRegion) : null;
@@ -2234,15 +2025,14 @@ function mappingDeviceForSearch() {
         DeviceID: mapIdObj(searchTextBadgeID),     //ok
         DeviceName: searchTextBadgeName,   
         DeviceSerialNumb: searchTextAcsBadgeSN,
-        DeviceModelDeviceTypeID: mapIdObj(searchTypeId), 
+        DeviceModelDeviceTypeIDs: mapIdObj(searchTextBadgeType), 
         DeviceTenantIDs: searchTenantIds,
-        RegionID: mapIdObj(searchRegionId),
-        ProvinceID: mapIdObj(searchProvinceId),
+        RegionIDs: mapIdObj(searchRegionId),
+        ProvinceIDs: mapIdObj(searchProvinceId),
         SiteName: siteName,  // in attesa di id
         DeviceLocationID: mapIdObj(searchLocationId),   
         DeviceOnMaintenance: null,  
-        DeviceModelName: null, 
-
+        DeviceModelName: searchTextBadgeModel,
         OrderByField: order_prop ? order_prop[0].order : null,// "DeviceID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
         PageNumber: pagingPageNumber, //ok

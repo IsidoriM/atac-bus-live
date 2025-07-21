@@ -472,85 +472,31 @@ function onSearchSiteTenant(th, name_column) {
             },
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("checkboxContainerS");
+        updateButtonSelectAll("checkboxContainerS");
         $('#checkboxContainerS').click(function (e) {
             updateButtonSelectAll("checkboxContainerS");
         });
-        let selectedRegion = searchTextSiteRegion;
-        let selectedProvince = searchTextSiteProvince;
-        let selectedSite = searchTextSiteName;
-        let selectedCity = searchTextSiteCity;
-
-
-        // Percorriamo tutti i checkbox dei tenant.
-        if (selectedRegion != null || selectedProvince != null || selectedSite != null || selectedCity != null)
-            $("#checkboxContainerS input[type='checkbox']").each(function () {
-                let tenantId = parseInt($(this).val());
-
-                // Verifica la validità in base ai filtri "region" e "province"
-                let validForRegion = isTenantValid(tenantId, selectedRegion, 'region');
-                let validForProvince = isTenantValid(tenantId, selectedProvince, 'province');
-                let validForSite = true;  //  isTenantValid(tenantId, selectedSite, 'site');        //  DISATTIVATA AL MOMENTO
-                let validForCity = isTenantValid(tenantId, selectedCity, 'city');
- 
-                // Se un filtro non è definito, quel controllo è considerato "valido" (true) perché non vincola la ricerca.
-                let isValid = validForRegion && validForProvince && validForSite && validForCity;
-
-                $(this).prop("disabled", !isValid);
-                if (!isValid) {
-                    $(this).siblings("label").css({ "color": "#aaa", "opacity": "0.6" });
-                }
-            });
         activeDragBootbox();
     });
 }
-function isTenantValid(tenantId, selectedParam, filterType) {
-
-    if (!selectedParam) return true;
-
-    if (filterType === 'region') {
-        const region = allLocationRegions.filter(c => c.Id.toString() == selectedParam);
-        return tenantId === region[0].TenantID;
-    }
-
-    if (filterType === 'province') {
-        const province = allLocationProvinces.filter(c => c.Id.toString() == selectedParam);
-        const region = allLocationRegions.filter(r => r.Id == province[0].ProvinceRegion)
-        return tenantId === region[0].TenantID;
-    }
-
-    if (filterType === 'city') {
-        const city_tmp = city.filter(c => c.CityID.toString() == selectedParam);
-        return city_tmp.find(city => tenantId === city.TenantID)
-        //  return tenantId === city_tmp[0].TenantID;
-    }
-
-    if (filterType === 'site') {
-        const site = sites.some(c => c.SiteName.toLowerCase().includes(selectedParam.toLowerCase()) && c.SiteTenantID == tenantId);
-        return site;
-    }
-
-    return false; // Se filterType non corrisponde a quelli previsti.
-}
-
 
 // filter Tipo => select
 function onSearchSiteType(th, name_column) {
-    return;
-    // disabilitato TMP
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteType_Select" class="form-control">
-                <option value="" ${!searchTextSiteType ? "selected" : ""}></option>
-                ${reduceSelectType(siteType).map(x => `
-                    <option value="${x.value}" ${searchTextSiteType && parseInt(searchTextSiteType) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+          <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelectType(siteType).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextSiteType && searchTextSiteType.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
+       
     `,
         buttons: {
             cancel: {
@@ -558,7 +504,7 @@ function onSearchSiteType(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(siteType));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectType(siteType));
                     searchTextSiteType = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -575,35 +521,52 @@ function onSearchSiteType(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteType_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectType(siteType));
-                    searchTextSiteType = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectType(siteType));
+                    searchTextSiteType = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteType_Select");
+        updateButtonSelectAll("checkboxContainerT");
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
         activeDragBootbox();
     });
+
+ 
 }
 
 // filter sotto-tipo => select
 function onSearchSiteSubType(th, name_column) {
+
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteSubType_Select" class="form-control">
-                <option value="" ${!searchTextSiteSubType ? "selected" : ""}></option>
-                ${reduceSelectGeneral(siteSubtype).map(x => `
-                    <option value="${x.value}" ${searchTextSiteSubType && parseInt(searchTextSiteSubType) === x.value ? "selected" : ""}>
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+          <div>
+                <div id="checkboxContainerST" class="div-body-dialog-bootbox">
+                    ${reduceSelectSubType(siteSubtype).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextSiteSubType && searchTextSiteSubType.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
+       
     `,
         buttons: {
             cancel: {
@@ -611,7 +574,7 @@ function onSearchSiteSubType(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(siteSubtype));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectSubType(siteSubtype));
                     searchTextSiteSubType = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -628,37 +591,53 @@ function onSearchSiteSubType(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteSubType_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(siteSubtype));
-                    searchTextSiteSubType = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerST input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectSubType(siteSubtype));
+                    searchTextSiteSubType = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerST");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteSubType_Select");
+        updateButtonSelectAll("checkboxContainerST");
+        $('#checkboxContainerST').click(function (e) {
+            updateButtonSelectAll("checkboxContainerST");
+        });
         activeDragBootbox();
     });
+
+   
 }
 
 
 // filter Regione =>  select
 function onSearchSiteRegion(th, name_column) {
+
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteRegion_Select" class="form-control">
-                <option value="" ${!searchTextSiteRegion ? "selected" : ""}></option>
-                ${reduceSelectGeneral(allSiteRegions).map(x => `
-                    <option value="${x.value}" ${searchTextSiteRegion && parseInt(searchTextSiteRegion) === x.value ? "selected" : ""}
-                        data-region-id="${x.value}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+          <div>
+                <div id="checkboxContainerR" class="div-body-dialog-bootbox">
+                    ${reduceSelectGeneral(allSiteRegions).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextSiteRegion && searchTextSiteRegion.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
+       
     `,
         buttons: {
             cancel: {
@@ -666,7 +645,7 @@ function onSearchSiteRegion(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteRegions));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectGeneral(allSiteRegions));
                     searchTextSiteRegion = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -683,83 +662,52 @@ function onSearchSiteRegion(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteRegion_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectGeneral(allSiteRegions));
-                    searchTextSiteRegion = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerR input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(allSiteRegions));
+                    searchTextSiteRegion = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerR");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteRegion_Select");
-        filterRegionsOnOpen();
+        updateButtonSelectAll("checkboxContainerR");
+        $('#checkboxContainerR').click(function (e) {
+            updateButtonSelectAll("checkboxContainerR");
+        });
         activeDragBootbox();
     });
+
+
+   
 }
-// Filtro delle Regioni (update) – integra anche il controllo sul Tenant
-function filterRegionsOnOpen() {
-    let selectedProvince = searchTextSiteProvince;  // valore (singolo) o null
-    let selectedCity = searchTextSiteCity;          // valore (singolo) o null
-    // Per il Tenant, ci aspettiamo un array; se è non vuoto lo usiamo per filtrare
-    let selectedTenant = (searchTextSiteTenant && searchTextSiteTenant.length > 0) ? searchTextSiteTenant : null;
-
-    let optionsArray = [];
-
-    // Applichiamo il filtro solo se almeno un filtro (Provincia, Città o Tenant) è attivo
-    if (selectedProvince || selectedCity || selectedTenant) {
-        $("#searchTextSiteRegion_Select option").each(function () {
-            let regionID = $(this).attr("value");
-
-            // Condizione basata sulla Provincia:
-            // Se una provincia è selezionata, controlliamo che esista una provincia (in allSiteProvinces)
-            // il cui ID corrisponda a quella selezionata e che sia legata a questo regionID.
-            let validFromProvince = !selectedProvince ||
-                allSiteProvinces.some(p => p.Id == parseInt(selectedProvince) && p.ProvinceRegion == regionID);
-
-            // Condizione basata sulla Città:
-            // Se è selezionata una città, verifichiamo che almeno una città abbia questo regionID.
-            let validFromCity = !selectedCity ||
-                city.some(c => c.CityName == selectedCity && c.RegionID == regionID);
-
-            // Condizione basata sul Tenant:
-            // Se è selezionato un Tenant, facciamo in modo di accettare solo se esiste almeno una città
-            // che appartiene a questo regionID e che il suo TenantID sia presente nell'array selectedTenant.
-            let validFromTenant = !selectedTenant ||
-                city.some(c => c.RegionID == regionID && selectedTenant.includes(c.TenantID));
-
-            let isRegionValid = validFromProvince && validFromCity && validFromTenant;
-
-            // Applica lo stile per indicare che l'opzione non è selezionabile se non valida
-            $(this).prop("disabled", !isRegionValid)
-                .css("color", isRegionValid ? "" : "#aaa")
-                .css("opacity", isRegionValid ? "" : "0.6");
-
-            optionsArray.push({ element: this, isValid: isRegionValid });
-        });
-        // Ordiniamo: le opzioni valide (isValid true) vengono posizionate in cima
-        optionsArray.sort((a, b) => b.isValid - a.isValid);
-        optionsArray.forEach(opt => $("#searchTextSiteRegion_Select").append(opt.element));
-    }
-}
-
+ 
 
 // filter Provincia => select
 function onSearchSiteProvince(th, name_column) {
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
-        <div class="div-body-dialog-bootbox">
-            <select id="searchTextSiteProvince_Select" class="form-control">
-                <option value="" ${!searchTextSiteProvince ? "selected" : ""}></option>
-                ${reduceSelectProvince(allSiteProvinces).map(x => `
-                    <option value="${x.value}" ${searchTextSiteProvince && parseInt(searchTextSiteProvince) === x.value ? "selected" : ""}
-                        data-region-id="${x.ProvinceRegion}">
-                        ${x.text}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
+         <div>
+                <div id="checkboxContainerP" class="div-body-dialog-bootbox">
+                    ${reduceSelectProvince(allSiteProvinces).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextSiteProvince && searchTextSiteProvince.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>  
     `,
         buttons: {
             cancel: {
@@ -767,7 +715,7 @@ function onSearchSiteProvince(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allSiteProvinces));
+                    stickyTable.managerValueFilter(selectedValue, th, "checkbox", reduceSelectProvince(allSiteProvinces));
                     searchTextSiteProvince = selectedValue;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -784,59 +732,35 @@ function onSearchSiteProvince(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextSiteProvince_Select").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "select", reduceSelectProvince(allSiteProvinces));
-                    searchTextSiteProvince = selectedValue;
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerP input:checked'))
+                        .map(input => Number(input.value));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectProvince(allSiteProvinces));
+                    searchTextSiteProvince = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
+                }
+            },
+            selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerP");
+                    return false;
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        attachFocusAndEnter("searchTextSiteProvince_Select");
-        filterProvincesOnOpen();
-        activeDragBootbox();
+        updateButtonSelectAll("checkboxContainerP");
+        $('#checkboxContainerP').click(function (e) {
+            updateButtonSelectAll("checkboxContainerP");
+        });
+        activeDragBootbox()
     });
+
+
+   
 }
-// Filtro delle Province (update) – integra anche il controllo sul Tenant
-function filterProvincesOnOpen() {
-    let selectedRegion = searchTextSiteRegion;
-    let selectedCity = searchTextSiteCity;
-    let selectedTenant = (searchTextSiteTenant && searchTextSiteTenant.length > 0) ? searchTextSiteTenant : null;
-    let optionsArray = [];
-
-    $("#searchTextSiteProvince_Select option").each(function () {
-        let provinceRegionID = $(this).attr("data-region-id");
-        let provinceValue = $(this).attr("value");
-
-        // Condizione in base alla Regione: se una regione è selezionata, la provincia deve appartenere a quella Regione.
-        let validFromRegion = !selectedRegion ||
-            allSiteRegions.some(r => r.Id == parseInt(selectedRegion) && r.Id == provinceRegionID);
-
-        // Condizione in base alla Città: se una città è selezionata, deve esistere almeno una città
-        // la cui provincia (_CityProvinceID_) corrisponda al valore corrente.
-        let validFromCity = !selectedCity ||
-            city.some(c => c.CityName == selectedCity && c.CityProvinceID == provinceValue);
-
-        // Condizione in base al Tenant: se un tenant è selezionato, almeno una città in questa provincia
-        // deve avere un TenantID incluso nei tenant selezionati.
-        let validFromTenant = !selectedTenant ||
-            city.some(c => c.CityProvinceID == provinceValue && selectedTenant.includes(c.TenantID));
-
-        let isProvinceValid = validFromRegion && validFromCity && validFromTenant;
-
-        $(this).prop("disabled", !isProvinceValid)
-            .css("color", isProvinceValid ? "" : "#aaa")
-            .css("opacity", isProvinceValid ? "" : "0.6");
-
-        optionsArray.push({ element: this, isValid: isProvinceValid });
-    });
-    // Ordina le opzioni in modo che quelle valide risultino in cima
-    optionsArray.sort((a, b) => b.isValid - a.isValid);
-    optionsArray.forEach(opt => $("#searchTextSiteProvince_Select").append(opt.element));
-}
-
-
+ 
 // filter città => select
 function onSearchSiteCity(th, name_column) {
     bootbox.dialog({
@@ -888,26 +812,27 @@ function onSearchSiteCity(th, name_column) {
 function initializeAutocomplete() {
     $("#searchCityInput").autocomplete({
         source: function (request, response) {
-            let selectedRegion = searchTextSiteRegion;
-            let selectedProvince = searchTextSiteProvince;
+            let selectedRegion = (searchTextSiteRegion && searchTextSiteRegion.length > 0) ? searchTextSiteRegion : null;
+            let selectedProvince = (searchTextSiteProvince && searchTextSiteProvince.length > 0) ? searchTextSiteProvince : null;
             let selectedTenant = (searchTextSiteTenant && searchTextSiteTenant.length > 0) ? searchTextSiteTenant : null;
 
             // Eseguiamo il filtraggio in modo asincrono per non bloccare la UI
             setTimeout(function () {
                 let filteredCities = city.filter(c =>
-                    (!selectedRegion || c.RegionID == selectedRegion) &&
-                    (!selectedProvince || c.CityProvinceID == selectedProvince) &&
+                    (!selectedRegion || selectedRegion.includes(c.RegionID)) &&  
+                    (!selectedProvince || selectedProvince.includes(c.CityProvinceID)) && 
                     (!selectedTenant || selectedTenant.includes(c.TenantID)) &&
                     c.CityName.toLowerCase().includes(request.term.toLowerCase())
                 );
 
                 // Ordiniamo le città in modo che quelle valide (che rispettano tutti i filtri) vengano in cima
                 filteredCities.sort((a, b) => {
-                    let isAValid = (!selectedRegion || a.RegionID == selectedRegion) &&
-                        (!selectedProvince || a.CityProvinceID == selectedProvince) &&
-                        (!selectedTenant || selectedTenant.includes(a.TenantID));
-                    let isBValid = (!selectedRegion || b.RegionID == selectedRegion) &&
-                        (!selectedProvince || b.CityProvinceID == selectedProvince) &&
+                    let isAValid = (!selectedRegion || selectedRegion.includes(a.RegionID)) &&
+                        (!selectedProvince || selectedProvince.includes(a.CityProvinceID)) &&
+                        (!selectedTenant || selectedTenant.includes(a.TenantID)) ;
+
+                    let isBValid = (!selectedRegion || selectedRegion.includes(b.RegionID)) &&
+                        (!selectedProvince || selectedProvince.includes(b.CityProvinceID)) &&
                         (!selectedTenant || selectedTenant.includes(b.TenantID));
                     return isBValid - isAValid; // Le validità (true=1) vengono ordinate in modo decrescente
                 });
@@ -944,6 +869,13 @@ function reduceSelectGeneral(list) {
     return list.map(item => ({
         text: item.Name,
         value: item.Id,
+    }));
+}
+function reduceSelectSubType(list) {
+
+    return list.map(item => ({
+        text: item.SiteSubtypeName,
+        value: item.SiteSubtypeID,
     }));
 }
 
@@ -1317,10 +1249,11 @@ function mappingSiteForSearch() {
         SiteID: (searchTextSiteID),
         SiteName: searchTextSiteName,
         TenantIDs: searchTenantIds,
-        RegionID: mapIdObj(searchTextSiteRegion),
-        ProvinceID: mapIdObj(searchTextSiteProvince),
+        RegionIDs: mapIdObj(searchTextSiteRegion),
+        ProvinceIDs: mapIdObj(searchTextSiteProvince),
         CityID: mapIdObj(searchCityId),
-        SiteSubtypeID: mapIdObj(searchTextSiteSubType),
+        SiteTypeIDs: mapIdObj(searchTextSiteType),
+        SiteSubtypeIDs: mapIdObj(searchTextSiteSubType),
         EnelSaitID: searchTextSiteEnelSaitID,
         EnelSourceID: searchTextSiteEnelSourceID,
 
@@ -1385,10 +1318,10 @@ const filterConfig = [
     {
         field: "siteType",
         label: "§§TBL/SITE_TYPE",
-        order: "SiteTypeID",
+        order: "SiteTypeName",
         get filter_value() { return searchTextSiteType; },
         set filter_value(value) { return searchTextSiteType = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
         get filterOptions() { return reduceSelectType(siteType); },
 
@@ -1400,9 +1333,9 @@ const filterConfig = [
         order: "SiteSubtypeName",
         get filter_value() { return searchTextSiteSubType; },
         set filter_value(value) { return searchTextSiteSubType = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
-        get filterOptions() { return reduceSelect(siteSubtype); },
+        get filterOptions() { return reduceSelectSubType(siteSubtype); },
 
         funzioneCallback: (value) => console.log(`Filtro sotto tipo: ${value}`)
     },
@@ -1447,7 +1380,7 @@ const filterConfig = [
         order: "RegionName",
         get filter_value() { return searchTextSiteRegion; },
         set filter_value(value) { return searchTextSiteRegion = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
         get filterOptions() { return reduceSelectGeneral(allSiteRegions); },
 
@@ -1459,7 +1392,7 @@ const filterConfig = [
         order: "ProvinceName",
         get filter_value() { return searchTextSiteProvince; },
         set filter_value(value) { return searchTextSiteProvince = value; },
-        type: "select",
+        type: "checkbox",
         include: true,
         get filterOptions() { return  reduceSelectProvince(allSiteProvinces); },
 

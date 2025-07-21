@@ -109,6 +109,14 @@
                                             <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                         </div>
                             </th>
+                            <th id="device-model" onclick="onSearchBadgeModel(this,'§§TBL/MODEL')" class="scrollable-col  device-model" style="width: 400px !important;">
+                                <span class="rounded"></span>
+                                §§TBL/MODEL&ensp;
+                                        <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
+                                            <img class="thead-arrow-desc" src="img/sortDesc.png" />
+                                            <img class="thead-arrow-asc" src="img/sortDesc.png" />
+                                        </div>
+                            </th>
                             <th id="device-type" onclick="onSearchBadgeType(this,'§§TBL/TYPE')" class="scrollable-col  device-type" style="width: 400px !important;">
                                 <span class="rounded"></span>
                                 §§TBL/TYPE&ensp;
@@ -168,6 +176,7 @@
                             <td style="width: 3vw" class="fixed-col-left device-id" data-bind="text: DeviceID"></td>
                             <td style="width: 8vw" class="fixed-col-left fixed-col-left-2 device-name" data-bind="text: DeviceName"></td>
                             <td style="width: 8vw" class="fixed-col-left fixed-col-left-3 device-sn" data-bind="text: DeviceSerialNumb"></td>
+                            <td style="width: 8vw" class="scrollable-col  device-model" data-bind="text: DeviceModelName"></td>
                             <td style="width: 8vw" class="scrollable-col  device-type" data-bind="text: DeviceTypeName"></td>
                             <td style="width: 6vw" class="scrollable-col  device-tenant" data-bind="text: TenantName"></td>
                             <td style="width: 8vw" class="scrollable-col  device-region" data-bind="text: RegionName"></td>
