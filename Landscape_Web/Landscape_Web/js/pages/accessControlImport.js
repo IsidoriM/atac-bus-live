@@ -487,17 +487,29 @@ function getLogImport() {
                 // console.log("Risposta ricevuta:", result);
                
                 for (let i = 0; i < result.length; i++) {
-
+                   
                     // Crea la riga (<tr>)
                     const tr = document.createElement("tr");
-
+                    
                     // Immagine (<td>)
                     const tdImage = document.createElement("td");
                     const img = document.createElement("img");
-                    img.src = result[i].ImportStatus === "COMPLETED" ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
-                    img.alt = result[i].ImportStatus === "COMPLETED" ? "Icona Accessi Ok" : "Icona Accessi Negati";
+                    img.src = result[i].ImportStatus === "COMPLETED" ? "img/dashboard/access_ok.png" : result[i].ImportStatus === "WARNING" ? "img/dashboard/caution_y.png" : "img/dashboard/access_ko.png";
+                    img.alt = result[i].ImportStatus === "COMPLETED" ? "Ok" : result[i].ImportStatus === "WARNING" ? "Warning":  "Error";
                     img.classList.add("image-tab-import");
+                    if (result[i].ImportStatus === "WARNING")
+                        img.style.transform = "scale(1.5)"
                     tdImage.appendChild(img);
+
+                    if (result[i].ImportStatus == "COMPLETED")
+                        this.activeTooltipByElement(tdImage, 'Importazione avvenuta con successo!')
+                    else if (result[i].ImportStatus == "WARNING")
+                        this.activeTooltipByElement(tdImage, 'Importazione parziale')
+                    else 
+                        this.activeTooltipByElement(tdImage, 'Importazione fallita')
+
+
+
 
                     // datetime (<td>)
                     const tdDate = document.createElement("td");
@@ -806,5 +818,19 @@ function OpenPromptDelete() {
         });
     }
     
+}
+
+
+function activeTooltipByElement(element, tooltipText) {
+
+$(element)
+    .attr('data-original-title', tooltipText)
+    .tooltip({
+        container: 'body',
+        placement: 'top',
+        html: true,
+        trigger: 'hover focus'
+    });
+
 }
 
