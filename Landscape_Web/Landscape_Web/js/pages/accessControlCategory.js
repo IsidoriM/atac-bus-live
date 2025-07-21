@@ -205,6 +205,9 @@ function setNewItemMode() {
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
     setDefaultFocus();
+
+    $("#divKeyOverlay").hide();
+
 }
 function btnOnNew() {
     setNewItemMode();
@@ -220,7 +223,7 @@ function updateItem() {
         AcsCategoryColor: $("#txtAcsCategoryColor")[0].value,
         AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0,
         Groups: acsGateGroupIDs,
-        Times: itemUpdAcsGateGroupGetArrayObj,
+        Times: itemUpdAcsGateGroupGetArrayObj()(),
         TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
@@ -287,20 +290,19 @@ var itemUpdAcsGateGroup = function (acsGateGroupID) {
     };
 };
 
-var itemUpdAcsGateGroupGetArrayObj = function (acsGateGroupID) {
-    return function (result) {
-        var ret = result;
+var itemUpdAcsGateGroupGetArrayObj = function () {
+    return function () {
+
         var tmp = [];
-        if (ret > 0) {
-            var acsTimeSelect = acsTimeGateGroup[acsGateGroupID];
+        //acsGateGroupIDs
+        for (var i = 0; i < acsGateGroupIDs.length; i++) {
+            var acsTimeSelect = acsTimeGateGroup[acsGateGroupIDs[i]];
             $.each(acsTimeSelect, function (index, value) {
                 if (value.checked) {
                     tmp.push({
-                        AcsGateGroupID: acsGateGroupID,
+                        AcsGateGroupID: acsGateGroupIDs[i],
                         AcsTimeID: value.AcsTimeID
                     })
-
-
                 }
             });
         }
@@ -321,6 +323,9 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
+
+        toogleButtons(true)
+
 
         if (pagingViewModel.selected().TenantID == 0)
             pagingViewModel.selectedAcsTenantID(undefined);
@@ -360,7 +365,16 @@ function onSelectionChanged() {
     }
 }
 
-
+function toogleButtons(check) {
+    $("#btnConfirm").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnDelete").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnNew").prop("disabled", check).toggleClass("formButtonDisabled", check);
+   
+    if (!check)
+        $("#divKeyOverlay").hide();
+    else
+        $("#divKeyOverlay").show();
+}
 function btnOnConfirm() {
     var msg = "", item;
     var dtS_C = $('#txtAcsCategoryColor')[0].value
@@ -1107,7 +1121,10 @@ function getDataGetAcsAuthCategoryGroup(result) {
             _api("getList", "AcsTimeCategoryGroup", "AcsTimeCategoryGroupGet", "0/" + value.AcsAuthCategoryGroupID + "/0/0/0/0/0", getDataGetAcsTimeCategoryGroup(value.AcsGateGroupID));
         });
         $('#ddlAcsAuthCategoryGroup').trigger("chosen:updated").change();
+
     }
+    toogleButtons(false)
+
 }
 
 var getDataGetAcsTimeCategoryGroup = function (acsGateGroupID) {
@@ -1391,6 +1408,7 @@ $(document).ready(function () {
 
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
+        $("#divKeyOverlay").hide();
 
         buildVmEval ="self.selectedAcsTenantID = ko.observable(); ";
 
