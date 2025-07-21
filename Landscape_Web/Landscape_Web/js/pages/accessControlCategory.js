@@ -219,6 +219,8 @@ function updateItem() {
         AcsCategoryDateEnd: $("#txtAcsCategoryDateEnd_Date")[0].value + " " + $("#txtAcsCategoryDateEnd_Time")[0].value,
         AcsCategoryColor: $("#txtAcsCategoryColor")[0].value,
         AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0,
+        Groups: acsGateGroupIDs,
+        Times: itemUpdAcsGateGroupGetArrayObj,
         TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
@@ -248,40 +250,23 @@ function itemDel(result) {
 function itemUpd(result) {
     ret = result;
 
-    if (ret > 0) {
-        acsGroupToUpdate = acsGateGroupIDs.length;
-        acsTimeToUpdate = 0;
-        $.each(acsGateGroupIDs, function (index, value) {
-            var acsTimeGroup = acsTimeGateGroup[value];
-            $.each(acsTimeGroup, function (index2, value2) {
-                if (value2.checked)
-                    acsTimeToUpdate++;
-            });
-        });
-        acsGroupUpdated = 0;
-        acsTimeUpdated = 0;
-        updateItemAcsGroup(ret);
-    }
-    else
+    if (result == -1)
         $.alert(msgDataUpdateError);
 
 
-    $(document).ajaxStop(function () {
-        $(this).unbind("ajaxStop");
-
-        if ((acsGroupUpdated == acsGroupToUpdate) && (acsTimeUpdated == acsTimeToUpdate)) {
-            $.alert(msgDataUpdated, { type: 'success' });
-            setNewItemMode();
-        }
-        else
-            $.alert(msgDataUpdateError);/* + "DEBUG" + deviceUpdated+deviceToUpdate+acsTimeUpdated+acsTimeToUpdate);*/
-
+    if (result != -1) {
+        $.alert(msgDataUpdated, { type: 'success' });
         setNewItemMode();
-        pagingPageNumber--;
-        getNextPage();
-    });
+    }
+    else
+        $.alert(msgDataUpdateError);/* + "DEBUG" + deviceUpdated+deviceToUpdate+acsTimeUpdated+acsTimeToUpdate);*/
+
+    setNewItemMode();
+    pagingPageNumber--;
+    getNextPage();
 }
 
+// SPENTA
 var itemUpdAcsGateGroup = function (acsGateGroupID) {
     return function (result) {
         var ret = result;     
@@ -299,6 +284,27 @@ var itemUpdAcsGateGroup = function (acsGateGroupID) {
                 }
             });
         }
+    };
+};
+
+var itemUpdAcsGateGroupGetArrayObj = function (acsGateGroupID) {
+    return function (result) {
+        var ret = result;
+        var tmp = [];
+        if (ret > 0) {
+            var acsTimeSelect = acsTimeGateGroup[acsGateGroupID];
+            $.each(acsTimeSelect, function (index, value) {
+                if (value.checked) {
+                    tmp.push({
+                        AcsGateGroupID: acsGateGroupID,
+                        AcsTimeID: value.AcsTimeID
+                    })
+
+
+                }
+            });
+        }
+        return tmp;
     };
 };
 
