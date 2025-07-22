@@ -209,7 +209,7 @@ function updateItem() {
         AcsGateGroupID: selectedID(),
         AcsGateGroupName: $("#txtAcsGateGroupName")[0].value,
         TenantID: self.selectedAcsTenantID(),
-        DevicesID: updateItemDeviceGetArray(),
+        Devices: updateItemDeviceGetArray(),
         AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val()
     }, itemUpd);
 }
@@ -220,8 +220,8 @@ function updateItemDeviceGetArray() {
     var deviceIDs = [];
     $.each(deviceSelect, function (index, value) {
         var temp = $(value).data("option-array-index") + 1;
-        var deviceID = $('#ddlDevice option:nth-child(' + temp + ')').val();
-        deviceIDs.push(deviceID)
+        var device = $('#ddlDevice option:nth-child(' + temp + ')');
+        deviceIDs.push({ DeviceID: device.val(), DeviceName: device.text() })
     });
     return deviceIDs;
 }
@@ -1275,7 +1275,7 @@ function updateDiffIndicator() {
     const selectedItems = updateItemDeviceGetArray(); // array di oggetti selezionati
     const savedItems = actualGateSaved; // array di oggetti salvati
 
-    const selectedIDs = selectedItems?.map(id => id.toString());
+    const selectedIDs = selectedItems?.map(item => item.DeviceID.toString());
     const savedIDs = savedItems?.map(item => item.DeviceID.toString());
 
     const added = selectedIDs?.filter(id => !savedIDs.includes(id));
