@@ -96,5 +96,67 @@ namespace Landscape.DB.BLL
 
             return result;
         }
+
+        public LookupAuditTrailDTO LookupAuditTrailGet()
+        {
+            LookupAuditTrailDTO result = new LookupAuditTrailDTO
+            {
+                AuditTrailTypes = new List<AuditTrailTypeDto>(),
+                AuditTrailEntities = new List<AuditTrailEntityDto>(),
+                AuditTrailActionTypes = new List<AuditTrailActionTypeDto>()
+            };
+
+            SqlDataReader reader = null;
+
+            try
+            {
+                reader = ItemDAL.LookupAuditTrailGet(); 
+
+                while (reader.Read())
+                {
+                    var item = new AuditTrailTypeDto
+                    {
+                        Id = Util.NullNumberToZero(reader["Id"]),
+                        Name = Util.NullStringToEmpty(reader["Name"])
+                    };
+                    result.AuditTrailTypes.Add(item);
+                }
+
+                if (reader.NextResult())
+                {
+                    while (reader.Read())
+                    {
+                        var item = new AuditTrailEntityDto
+                        {
+                            Id = Util.NullNumberToZero(reader["Id"]),
+                            Name = Util.NullStringToEmpty(reader["Name"])
+                        };
+                        result.AuditTrailEntities.Add(item);
+                    }
+                }
+
+                if (reader.NextResult())
+                {
+                    while (reader.Read())
+                    {
+                        var item = new AuditTrailActionTypeDto
+                        {
+                            Id = Util.NullNumberToZero(reader["Id"]),
+                            Name = Util.NullStringToEmpty(reader["Name"])
+                        };
+                        result.AuditTrailActionTypes.Add(item);
+                    }
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Errore durante la lettura dei dati di AuditTrail lookup: " + ex.Message, ex);
+            }
+
+            return result;
+        }
+
     }
 }

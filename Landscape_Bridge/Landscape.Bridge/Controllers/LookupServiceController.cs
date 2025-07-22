@@ -15,12 +15,20 @@ namespace Landscape.Server.Controllers
 
         [CustomAuthorize]
         [HttpGet, Route("LookupServiceGet")]
-        public HttpResponseMessage LogAcsFileImportGet()
+        public HttpResponseMessage LookupServiceGet()
         {
             string command = core.getUrl($"LookupService/LookupServiceGet");
             return this.CallGet(command);
         }
 
-       
+        [CustomAuthorize]
+        [HttpGet, Route("LookupAuditTrailGet")]
+        public HttpResponseMessage LookupAuditTrailGet()
+        {
+            string command = core.getUrl($"LookupService/LookupAuditTrailGet");
+            return this.CallGet(command);
+        }
+
+
     }
 }

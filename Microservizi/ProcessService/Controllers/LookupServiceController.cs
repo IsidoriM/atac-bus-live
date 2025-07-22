@@ -49,5 +49,38 @@ namespace Landscape.ProcessService.Controllers
             }
 
         }
+
+        [HttpGet, Route("LookupAuditTrailGet")]
+        public HttpResponseMessage LookupAuditTrailGet()
+        {
+            try
+            {
+                LookupAuditTrailDTO result;
+                LookupService_BLL lookupService_BLL = new LookupService_BLL();
+                result = lookupService_BLL.LookupAuditTrailGet();
+                lookupService_BLL.CloseConnection();
+
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (SqlException ex)
+            {
+                Log.WriteError("ERROR SQL LookupService.LookupAuditTrailGet: " + ex.Message, "LookupAuditTrailGet", "LookupService", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+            catch (Exception ex)
+            {
+                Log.WriteError("ERROR LookupService.LookupAuditTrailGet: " + ex.Message, "LookupAuditTrailGet", "LookupService", "Landscape.ProcessService", ex);
+
+                if (ONE_Config.DebugMode)
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
+                else
+                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
+            }
+        }
+
     }
 }

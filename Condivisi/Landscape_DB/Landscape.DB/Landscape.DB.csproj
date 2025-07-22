@@ -311,6 +311,9 @@
     <Compile Include="DML\AdRole.cs" />
     <Compile Include="DML\AdRoleTenant.cs" />
     <Compile Include="DML\AlarmsCommand_DML.cs" />
+    <Compile Include="DML\AuditTrailFilter\AuditTrailFilterRequest_DML.cs" />
+    <Compile Include="DML\AuditTrailFilter\AuditTrailFilterResultDTO_DML.cs" />
+    <Compile Include="DML\AuditTrailFilter\AuditTrailFilter_DML.cs" />
     <Compile Include="DML\AuthFunctionEntity_DML.cs" />
     <Compile Include="DML\AuditTrail_DML.cs" />
     <Compile Include="DML\AuthRoleTags_DML.cs" />
@@ -351,6 +354,7 @@
     <Compile Include="DML\CamRec_DML.cs" />
     <Compile Include="DML\City_DML.cs" />
     <Compile Include="DML\LocationTenant_DML.cs" />
+    <Compile Include="DML\LookupAuditTrailDTO.cs" />
     <Compile Include="DML\LookupServiceDTO.cs" />
     <Compile Include="DML\MultiAttribStateClass_DML.cs" />
     <Compile Include="DML\NotifyEdgeDevice_DML.cs" />
