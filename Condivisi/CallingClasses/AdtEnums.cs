@@ -37,5 +37,8 @@ public enum AdtEntityType
     ACS_GROUP = 8,
     ACS_CATEGORY = 9,
     ACS_BADGE_CATEGORY = 10,
-    ACS_USER = 11
+    ACS_USER = 11,
+    ACS_CATEGORY_GROUP = 12,
+    ACS_TIME_CATEGORY = 13,
+    ACS_DEVICE_GROUP = 14
 }

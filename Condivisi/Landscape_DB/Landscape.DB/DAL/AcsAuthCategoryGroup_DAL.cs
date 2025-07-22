@@ -27,6 +27,7 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AcsCategoryID", SqlDbType.Int).Value = AcsCategoryID;
                 oComm.Parameters.Add("@PageNumber", SqlDbType.Int).Value = PageNumber;
                 oComm.Parameters.Add("@PageSize", SqlDbType.Int).Value = PageSize;
+                oComm.Transaction = DAL_Tran;
 
                 oReader = oComm.ExecuteReader();
                 return oReader;

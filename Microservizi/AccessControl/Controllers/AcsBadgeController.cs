@@ -133,16 +133,11 @@ namespace Landscape.AccessControl.Controllers
             {
                 int result;
                 AcsBadge_BLL AcsBadge_bll = new AcsBadge_BLL();
-                //RDD LoggerOperator Start
-                LoggerOperator lo = new LoggerOperator(LoggerOperator.Crud.DELETE,
-                    LoggerOperator.Entity.ACS_BADGE,
-                    UserID, RoleID, -1,
-                    AcsBadge_bll); lo.SetOldValue(AcsBadgeID);
-                //RDD LoggerOperator Finish
+                AcsBadge item = AcsBadge_bll.AcsBadgeGet(0, AcsBadgeID, null, null, null, 0, null, 0, 0, 0).FirstOrDefault();
+               
                 result = AcsBadge_bll.AcsBadgeDel(UserID, AcsBadgeID);
-                //RDD LoggerOperator Start
-                lo.StoreLog();
-                //RDD LoggerOperator Finish
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, item.AcsBadgeTenantID, AdtEntityType.BADGE, Request, item);
+              
                 AcsBadge_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }

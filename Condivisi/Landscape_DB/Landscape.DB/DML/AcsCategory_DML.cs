@@ -22,28 +22,28 @@ namespace Landscape.DB.DML
 
         #region properties
         [Key]
-        [JsonAlias("ID categoria")]
+        [JsonAlias("Categoria ID")]
         public int AcsCategoryID
         {
             get { return _AcsCategoryID; }
             set { _AcsCategoryID = value; }
         }
 
-        [JsonAlias("Nome categoria")]
+        [JsonAlias("Categoria Nome")]
         public string AcsCategoryName
         {
             get { return _AcsCategoryName; }
             set { _AcsCategoryName = value; }
         }
 
-        [JsonAlias("Data inizio categoria")]
+        [JsonAlias("Categoria data inizio")]
         public string AcsCategoryDateStart
         {
             get { return _AcsCategoryDateStart; }
             set { _AcsCategoryDateStart = value; }
         }
 
-        [JsonAlias("Data fine categoria")]
+        [JsonAlias("Categoria data fine")]
         public string AcsCategoryDateEnd
         {
             get { return _AcsCategoryDateEnd; }

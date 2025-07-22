@@ -11,7 +11,7 @@ namespace Landscape.DB.DML
         string _AcsGateGroupLocationName;
         int _TenantID;
         string _TenantName;
-        int[] _DevicesID;
+        AcsGateGroupDevice[] _Devices;
         int _TotalPages;
         int _TotalCount;
         #endregion
@@ -53,10 +53,10 @@ namespace Landscape.DB.DML
             get { return _TenantName; }
             set { _TenantName = value; }
         }
-        public int[] DevicesID
+        public AcsGateGroupDevice[] Devices
         {
-            get { return _DevicesID; }
-            set { _DevicesID = value; }
+            get { return _Devices; }
+            set { _Devices = value; }
         }
         public int TotalPages
         {
