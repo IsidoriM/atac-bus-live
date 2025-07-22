@@ -205,6 +205,9 @@ function setNewItemMode() {
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     $("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
     setDefaultFocus();
+
+    $("#divKeyOverlay").hide();
+
 }
 function btnOnNew() {
     setNewItemMode();
@@ -219,6 +222,8 @@ function updateItem() {
         AcsCategoryDateEnd: $("#txtAcsCategoryDateEnd_Date")[0].value + " " + $("#txtAcsCategoryDateEnd_Time")[0].value,
         AcsCategoryColor: $("#txtAcsCategoryColor")[0].value,
         AcsCategoryFreeAccess: $("#chkFreeAccess").prop("checked") ? 1 : 0,
+        Groups: acsGateGroupIDs,
+        Times: itemUpdAcsGateGroupGetArrayObj()(),
         TenantID: pagingViewModel.selectedAcsTenantID()
     }, itemUpd);
 }
@@ -248,40 +253,23 @@ function itemDel(result) {
 function itemUpd(result) {
     ret = result;
 
-    if (ret > 0) {
-        acsGroupToUpdate = acsGateGroupIDs.length;
-        acsTimeToUpdate = 0;
-        $.each(acsGateGroupIDs, function (index, value) {
-            var acsTimeGroup = acsTimeGateGroup[value];
-            $.each(acsTimeGroup, function (index2, value2) {
-                if (value2.checked)
-                    acsTimeToUpdate++;
-            });
-        });
-        acsGroupUpdated = 0;
-        acsTimeUpdated = 0;
-        updateItemAcsGroup(ret);
-    }
-    else
+    if (result == -1)
         $.alert(msgDataUpdateError);
 
 
-    $(document).ajaxStop(function () {
-        $(this).unbind("ajaxStop");
-
-        if ((acsGroupUpdated == acsGroupToUpdate) && (acsTimeUpdated == acsTimeToUpdate)) {
-            $.alert(msgDataUpdated, { type: 'success' });
-            setNewItemMode();
-        }
-        else
-            $.alert(msgDataUpdateError);/* + "DEBUG" + deviceUpdated+deviceToUpdate+acsTimeUpdated+acsTimeToUpdate);*/
-
+    if (result != -1) {
+        $.alert(msgDataUpdated, { type: 'success' });
         setNewItemMode();
-        pagingPageNumber--;
-        getNextPage();
-    });
+    }
+    else
+        $.alert(msgDataUpdateError);/* + "DEBUG" + deviceUpdated+deviceToUpdate+acsTimeUpdated+acsTimeToUpdate);*/
+
+    setNewItemMode();
+    pagingPageNumber--;
+    getNextPage();
 }
 
+// SPENTA
 var itemUpdAcsGateGroup = function (acsGateGroupID) {
     return function (result) {
         var ret = result;     
@@ -302,6 +290,26 @@ var itemUpdAcsGateGroup = function (acsGateGroupID) {
     };
 };
 
+var itemUpdAcsGateGroupGetArrayObj = function () {
+    return function () {
+
+        var tmp = [];
+        //acsGateGroupIDs
+        for (var i = 0; i < acsGateGroupIDs.length; i++) {
+            var acsTimeSelect = acsTimeGateGroup[acsGateGroupIDs[i]];
+            $.each(acsTimeSelect, function (index, value) {
+                if (value.checked) {
+                    tmp.push({
+                        AcsGateGroupID: acsGateGroupIDs[i],
+                        AcsTimeID: value.AcsTimeID
+                    })
+                }
+            });
+        }
+        return tmp;
+    };
+};
+
 function itemUpdAcsTime(result) {
     ret = result;
 
@@ -315,6 +323,9 @@ function onSelectionChanged() {
         $("#btnNew")[0].style.visibility = "visible";
         $("#btnConfirm")[0].value = "§§BTN/SAVE";
         $("#btnDelete")[0].className = "formButton orizontal_button";
+
+        toogleButtons(true)
+
 
         if (pagingViewModel.selected().TenantID == 0)
             pagingViewModel.selectedAcsTenantID(undefined);
@@ -354,7 +365,16 @@ function onSelectionChanged() {
     }
 }
 
-
+function toogleButtons(check) {
+    $("#btnConfirm").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnDelete").prop("disabled", check).toggleClass("formButtonDisabled", check);
+    $("#btnNew").prop("disabled", check).toggleClass("formButtonDisabled", check);
+   
+    if (!check)
+        $("#divKeyOverlay").hide();
+    else
+        $("#divKeyOverlay").show();
+}
 function btnOnConfirm() {
     var msg = "", item;
     var dtS_C = $('#txtAcsCategoryColor')[0].value
@@ -1101,7 +1121,10 @@ function getDataGetAcsAuthCategoryGroup(result) {
             _api("getList", "AcsTimeCategoryGroup", "AcsTimeCategoryGroupGet", "0/" + value.AcsAuthCategoryGroupID + "/0/0/0/0/0", getDataGetAcsTimeCategoryGroup(value.AcsGateGroupID));
         });
         $('#ddlAcsAuthCategoryGroup').trigger("chosen:updated").change();
+
     }
+    toogleButtons(false)
+
 }
 
 var getDataGetAcsTimeCategoryGroup = function (acsGateGroupID) {
@@ -1385,6 +1408,7 @@ $(document).ready(function () {
 
     $(document).ajaxStop(function () {
         $(this).unbind("ajaxStop");
+        $("#divKeyOverlay").hide();
 
         buildVmEval ="self.selectedAcsTenantID = ko.observable(); ";
 

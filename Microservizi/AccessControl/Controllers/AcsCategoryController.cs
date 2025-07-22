@@ -41,9 +41,13 @@ namespace Landscape.AccessControl.Controllers
         [HttpPost, Route("AcsCategoryUpd")]
         public HttpResponseMessage AcsCategoryUpd(acsCategory Item)
         {
-            int result, authID;
+            int result, authID, timeID;
             SqlTransaction tran;
             AcsCategory item = Item.item;
+            bool add = Item.item.AcsCategoryID == 0;
+            string adtGroupID = AdtClient.NewGroupID();
+            AcsAuthCategoryGroup group;
+            AcsTimeCategoryGroup time;
             AcsCategory_BLL acsCategory_bll = new AcsCategory_BLL();;
             AcsTimeCategoryGroup_BLL timeCat_bll = new AcsTimeCategoryGroup_BLL();
             AcsAuthCategoryGroup_BLL authGroup_bll = new AcsAuthCategoryGroup_BLL();
@@ -56,7 +60,9 @@ namespace Landscape.AccessControl.Controllers
 
                 item.Times = item.Times == null ? new AcsTimeCategoryGroup[0] : item.Times;
                 item.Groups = item.Groups == null ? new int[0] : item.Groups;
+
                 result = acsCategory_bll.AcsCategoryUpd(Item.UserID, Item.item);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, item.TenantID, AdtEntityType.ACS_CATEGORY, Request, item, adtGroupID);
 
                 foreach (int g in item.Groups)
                 {
@@ -65,10 +71,17 @@ namespace Landscape.AccessControl.Controllers
                                                                     { AcsCategoryID = result,
                                                                     AcsGateGroupID = g });
 
+                    group = authGroup_bll.AcsAuthCategoryGroupGet(authID, 0, 0, 0, 0).FirstOrDefault();
+                    group.AcsCategoryName = item.AcsCategoryName;
+                    AdtClient.Add(AdtAction.UPD, AdtType.INFO, item.TenantID, AdtEntityType.ACS_CATEGORY_GROUP, Request, group, adtGroupID);
+
                     foreach(AcsTimeCategoryGroup t in item.Times.Where(_ => _.AcsGateGroupID == g) )
                     {
                         t.AcsAuthCategoryGroupID = authID;
-                        timeCat_bll.AcsTimeCategoryGroupUpd(t);
+                        timeID = timeCat_bll.AcsTimeCategoryGroupUpd(t);
+
+                        time = timeCat_bll.AcsTimeCategoryGroupGet(timeID, 0, 0, 0, 0, 0, 0).FirstOrDefault();
+                        AdtClient.Add(AdtAction.UPD, AdtType.INFO, item.TenantID, AdtEntityType.ACS_TIME_CATEGORY, Request, time, adtGroupID);
                     }
                 }
 
@@ -80,6 +93,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception e)
             {
+                acsCategory_bll.RollbackTran();
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
 
@@ -97,7 +111,7 @@ namespace Landscape.AccessControl.Controllers
 
                 AcsCategory category = AcsCategory_bll.AcsCategoryGet(-1, AcsCategoryID, null, null, null, null, 0, 0).FirstOrDefault();
                 result = AcsCategory_bll.AcsCategoryDel(UserID, AcsCategoryID);
-                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.ACS_CATEGORY, Request, category);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, category.TenantID, AdtEntityType.ACS_CATEGORY, Request, category);
 
                 AcsCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);

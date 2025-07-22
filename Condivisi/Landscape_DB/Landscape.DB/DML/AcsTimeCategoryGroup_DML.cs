@@ -1,4 +1,6 @@
-﻿namespace Landscape.DB.DML
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Landscape.DB.DML
 {
     public class AcsTimeCategoryGroup
     {
@@ -16,6 +18,8 @@
         #endregion
 
         #region properties
+        [Key]
+        [JsonAlias("Relazione ID")]
         public int AcsTimeCategoryGroupID
         {
             get { return _AcsTimeCategoryGroupID; }
@@ -26,31 +30,37 @@
             get { return _AcsAuthCategoryGroupID; }
             set { _AcsAuthCategoryGroupID = value; }
         }
+        [JsonAlias("Fascia oraria ID")]
         public int AcsTimeID
         {
             get { return _AcsTimeID; }
             set { _AcsTimeID = value; }
         }
+        [JsonAlias("Fascia oraria nome")]
         public string AcsTimeName
         {
             get { return _AcsTimeName; }
             set { _AcsTimeName = value; }
         }
+        [JsonAlias("Zona ID")]
         public int AcsGateGroupID
         {
             get { return _AcsGateGroupID; }
             set { _AcsGateGroupID = value; }
         }
+        [JsonAlias("Zona nome")]
         public string AcsGateGroupName
         {
             get { return _AcsGateGroupName; }
             set { _AcsGateGroupName = value; }
         }
+        [JsonAlias("Categoria ID")]
         public int AcsCategoryID
         {
             get { return _AcsCategoryID; }
             set { _AcsCategoryID = value; }
         }
+        [JsonAlias("Categoria nome")]
         public string AcsCategoryName
         {
             get { return _AcsCategoryName; }

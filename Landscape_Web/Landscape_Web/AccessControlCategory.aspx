@@ -22,7 +22,30 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
     <style>
-    
+        #divKeyOverlay {
+        background-color: #262627ba;
+        width: 150%;
+        height: 100%;
+        position: absolute;
+        z-index: 10000;
+        color: #909090;
+        margin-left: -30%;
+        margin-top: -12px;
+    }
+
+    .loading-spinner {
+        width: 130px;
+        height: 130px;
+        border: 30px solid transparent;
+        border-top: 30px solid #ccc;
+        border-radius: 50%;
+        animation: spin 1.8s linear infinite;
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-44%, -47%);
+        z-index: 2;
+    }
         .zone-message {           
             color: #888;
             font-size: 1.5em;
@@ -152,6 +175,14 @@
         <tr>
             <td style="padding: 10px;">
                 <table border="0" class="formTable table_orizontal" style="border: 3px solid white; border-radius: 6px;">
+                      <tr id="overlay_category">
+                      <td>
+                          <div id="divKeyOverlay">
+                              <div class="loading-spinner" id="loadingSpinner"></div>
+
+                          </div>
+                      </td>
+                  </tr>
                     <tr>
                         <td class="formLabel cell_label">§§TBL/TENANT *</td>
                         <td class="formLabel cell">

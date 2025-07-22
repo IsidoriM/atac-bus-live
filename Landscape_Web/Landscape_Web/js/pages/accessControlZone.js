@@ -209,7 +209,7 @@ function updateItem() {
         AcsGateGroupID: selectedID(),
         AcsGateGroupName: $("#txtAcsGateGroupName")[0].value,
         TenantID: self.selectedAcsTenantID(),
-        DevicesID: updateItemDeviceGetArray(),
+        Devices: updateItemDeviceGetArray(),
         AcsGateGroupLocationID: $("#ddlAcsGateGroupLocation").val()
     }, itemUpd);
 }
@@ -220,8 +220,8 @@ function updateItemDeviceGetArray() {
     var deviceIDs = [];
     $.each(deviceSelect, function (index, value) {
         var temp = $(value).data("option-array-index") + 1;
-        var deviceID = $('#ddlDevice option:nth-child(' + temp + ')').val();
-        deviceIDs.push(deviceID)
+        var device = $('#ddlDevice option:nth-child(' + temp + ')');
+        deviceIDs.push({ DeviceID: device.val(), DeviceName: device.text() })
     });
     return deviceIDs;
 }
@@ -962,8 +962,26 @@ function getItem(result) {
         $("#tdPaging")[0].style.visibility = "visible";
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
 
-        $("#numRecTotale").text(result.List.length + "/" + result._TotalCount);
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+
+        $("#numRecTotale").text("/" + result._TotalCount);
     }
 
     items = result.List;
@@ -1275,7 +1293,7 @@ function updateDiffIndicator() {
     const selectedItems = updateItemDeviceGetArray(); // array di oggetti selezionati
     const savedItems = actualGateSaved; // array di oggetti salvati
 
-    const selectedIDs = selectedItems?.map(id => id.toString());
+    const selectedIDs = selectedItems?.map(item => item.DeviceID.toString());
     const savedIDs = savedItems?.map(item => item.DeviceID.toString());
 
     const added = selectedIDs?.filter(id => !savedIDs.includes(id));

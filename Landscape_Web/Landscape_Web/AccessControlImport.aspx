@@ -21,6 +21,12 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
+    <style>
+        .card-new-import {
+                margin-bottom: 5%;
+                margin-top: 0%;
+        }
+    </style>
     <div id="pageCentralImport">
         <br />
 
@@ -121,7 +127,7 @@
                             <i class="fa fa-info-circle" id="tooltip-message-import" data-bs-toggle="tooltip" title="Clicca sulla riga desiderata per visualizzare i dettagli"></i>
                             <h4 class="title-section-detail">§§LBL/TAB_DETAILS</h4>
                         </div>
-                        <div id="detail-card-log" class="card-new">
+                        <div id="detail-card-log" class="card-new card-new-import">
                             <ul class="graph-import-list">
                             </ul>
                         </div>

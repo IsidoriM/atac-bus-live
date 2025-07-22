@@ -1,4 +1,5 @@
 ﻿using CallingClasses;
+using DocumentFormat.OpenXml.Office.CustomUI;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -48,7 +49,14 @@ namespace Landscape.AccessControl.Controllers
 
                 result = AcsGateGroup_bll.AcsGateGroupUpd(Item.UserID, Item.item);
                 AcsGateGroup group = AcsGateGroup_bll.AcsGateGroupGet(-1, result, null, 0, null, 0, 0).FirstOrDefault();
-                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.ACS_GROUP, Request, group);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_GROUP, Request, group);
+
+                foreach(var device in  Item.item.Devices)
+                {
+                    device.AcsGateGroupID = Item.item.AcsGateGroupID;
+                    device.AcsGateGroupName = Item.item.AcsGateGroupName;
+                    AdtClient.Add(AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_DEVICE_GROUP, Request, device);
+                }
 
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -117,7 +125,7 @@ namespace Landscape.AccessControl.Controllers
 
                 AcsGateGroup group = AcsGateGroup_bll.AcsGateGroupGet(-1, AcsGateGroupID, null, 0, null, 0, 0).FirstOrDefault();
                 result = AcsGateGroup_bll.AcsGateGroupDel(UserID, AcsGateGroupID);
-                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.ACS_GROUP, Request, group);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, group.TenantID, AdtEntityType.ACS_GROUP, Request, group);
 
                 AcsGateGroup_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Landscape.Client;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -50,11 +51,17 @@ namespace Landscape.Web
         {
             try
             {
-                return  Glb.Api(ClientID).
+                // a volte il client richiesto non c'è (perché)
+                Landscape_Client client = Glb.Api(ClientID);
+
+                if(client == null)
+                    return "";
+
+                return  client.
                         GetList(Model, Method, Parameters).
                         Result.ToString();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return RetError;
             }

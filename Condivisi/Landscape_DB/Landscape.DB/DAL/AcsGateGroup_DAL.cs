@@ -3,6 +3,7 @@ using Landscape.DB.DML.AcsGateGroupFilter;
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace Landscape.DB.DAL
 {
@@ -63,7 +64,7 @@ namespace Landscape.DB.DAL
             oParamOutput.Direction = ParameterDirection.Output;
             oComm.Parameters.Add(oParamOutput);
 
-            foreach (int d in Item.DevicesID)
+            foreach (int d in Item.Devices.Select(_ => _.DeviceID))
             {
                 row = table.NewRow();
                 row["Value"] = d;
