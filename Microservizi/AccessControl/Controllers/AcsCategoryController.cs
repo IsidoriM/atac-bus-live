@@ -111,7 +111,7 @@ namespace Landscape.AccessControl.Controllers
 
                 AcsCategory category = AcsCategory_bll.AcsCategoryGet(-1, AcsCategoryID, null, null, null, null, 0, 0).FirstOrDefault();
                 result = AcsCategory_bll.AcsCategoryDel(UserID, AcsCategoryID);
-                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.ACS_CATEGORY, Request, category);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, category.TenantID, AdtEntityType.ACS_CATEGORY, Request, category);
 
                 AcsCategory_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);

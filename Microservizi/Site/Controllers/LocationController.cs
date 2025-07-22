@@ -146,7 +146,7 @@ namespace Landscape.Placement.Controllers
 
                 result = location_bll.LocationUpd(Item.UserID, Item.item);
                 Location location = location_bll.LocationGet(-1, -1, result, 0, 0, 0, 0, 0, null).FirstOrDefault();
-                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.LOCATION, Request, location);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, location.SiteTenantID, AdtEntityType.LOCATION, Request, location);
 
                 location_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -245,7 +245,7 @@ namespace Landscape.Placement.Controllers
                     plan_bll.PlanDel(idPlanimetria);
                 }
 
-                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.LOCATION, Request, cancellato);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, cancellato.SiteTenantID, AdtEntityType.LOCATION, Request, cancellato);
 
                 //lo.StoreLog();
 

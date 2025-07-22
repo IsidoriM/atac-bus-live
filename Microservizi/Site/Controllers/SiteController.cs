@@ -139,7 +139,7 @@ namespace Landscape.WebSite.Controllers
 
                 Site site = site_bll.SiteGet(-1, result, null, null, null, null, 0, 0).FirstOrDefault();
 
-                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, 0, AdtEntityType.SITE, Request, site);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, site.SiteTenantID, AdtEntityType.SITE, Request, site);
 
 
                 site_bll.CloseConnection();
@@ -158,19 +158,7 @@ namespace Landscape.WebSite.Controllers
 			{
 				Int32 result;
 				Site_BLL site_bll = new Site_BLL();
-				#region RDD LoggerOperator
-				LoggerOperator lo = new LoggerOperator(
-				   Item.item.SiteID.HasValue ? LoggerOperator.Crud.UPDATE : LoggerOperator.Crud.CREATE,
-				   LoggerOperator.Entity.SITE,
-				   Item.UserID, Item.RoleID, -1,
-				   site_bll);
-				if (Item.item.SiteID.HasValue) lo.SetOldValue(Item.item.SiteID.Value);
-				#endregion
 				result = site_bll.SitePositionUpd(Item.item);
-				#region RDD LoggerOperator
-				lo.SetNewValue(result);
-				lo.StoreLog();
-				#endregion
 				site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
@@ -191,7 +179,7 @@ namespace Landscape.WebSite.Controllers
 
                 Site site = site_bll.SiteGet(-1, SiteID, null, null, null, null, 0, 0).FirstOrDefault();
                 result = site_bll.SiteDel(UserID, SiteID);
-                AdtClient.Add(AdtAction.DEL, AdtType.INFO, 0, AdtEntityType.SITE, Request, site);
+                AdtClient.Add(AdtAction.DEL, AdtType.INFO, site.SiteTenantID, AdtEntityType.SITE, Request, site);
 
                 site_bll.CloseConnection();
 				return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -230,8 +218,6 @@ namespace Landscape.WebSite.Controllers
             {
                 if (request == null || request.Param == null)
                     return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Richiesta non valida.");
-
-                
 
                 int totalPages;
                 int totalCount;
