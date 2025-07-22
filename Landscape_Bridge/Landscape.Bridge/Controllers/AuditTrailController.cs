@@ -15,6 +15,8 @@ using CallingClasses;
 using Landscape.DB.DAL;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Dynamic;
+using Landscape.DB.DML.Dashboard.Request;
+using Landscape.DB.DML.AuditTrailFilter;
 
 namespace Landscape.Server.Controllers
 {
@@ -126,6 +128,22 @@ namespace Landscape.Server.Controllers
                     Microservizio = item.AuditTrailFunction 
                 }
             };
+        }
+
+        [HttpPost, Route("AuditTrailFilterGet")]
+        public HttpResponseMessage AuditTrailFilterGet(AuditTrailFilter param)
+        {
+
+            AuditTrailFilterRequest request = new AuditTrailFilterRequest()
+            {
+                Param = param,
+                UserID = Global.GetCurrentUserID(this)
+            };
+
+            StringContent parameter = core.Content<AuditTrailFilterRequest>(request);
+
+            string command = core.getUrl($"AuditTrail/AuditTrailFilterGet");
+            return this.CallPost(command, parameter);
         }
 
 

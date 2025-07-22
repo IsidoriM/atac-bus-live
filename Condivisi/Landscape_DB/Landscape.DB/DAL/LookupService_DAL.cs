@@ -31,5 +31,26 @@ namespace Landscape.DB.DAL
                 throw ex;
             }
         }
+
+        public SqlDataReader LookupAuditTrailGet()
+        {
+            SqlCommand oComm = null;
+            SqlDataReader oReader = null;
+
+            try
+            {
+                oComm = new SqlCommand();
+                oComm.Connection = DAL_Conn;
+                oComm.CommandType = System.Data.CommandType.StoredProcedure;
+                oComm.CommandText = "LookupAuditTrailGet";
+
+                oReader = oComm.ExecuteReader();
+                return oReader;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

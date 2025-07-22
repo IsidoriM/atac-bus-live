@@ -340,6 +340,7 @@
     <Compile Include="Controllers\AlarmStateController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\AreaDeviceController.cs" />
+    <Compile Include="Controllers\AuditTrailController.cs" />
     <Compile Include="Controllers\CamRecController.cs" />
     <Compile Include="Controllers\ConfigController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
