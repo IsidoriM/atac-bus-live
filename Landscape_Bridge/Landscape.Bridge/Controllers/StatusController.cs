@@ -36,7 +36,9 @@ namespace Landscape.WebSite.Controllers
 
             catch (Exception e)
             {
-                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+                // in caso di arresto temporaneo del server evito di srivere
+                // ripetutamente il messaggio di errore in AuditTrail
+                return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
             }
         }
 
