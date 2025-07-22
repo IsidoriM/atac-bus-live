@@ -962,8 +962,26 @@ function getItem(result) {
         $("#tdPaging")[0].style.visibility = "visible";
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
 
-        $("#numRecTotale").text(result.List.length + "/" + result._TotalCount);
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+
+        $("#numRecTotale").text("/" + result._TotalCount);
     }
 
     items = result.List;
