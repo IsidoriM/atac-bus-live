@@ -61,7 +61,7 @@ namespace Landscape.DB.BLL
                             AuditTrailUserGivenName = Util.NullStringToEmpty(reader["AuditTrailUserGivenName"]),
                             AuditTrailUserSurname = Util.NullStringToEmpty(reader["AuditTrailUserSurname"]),
                             AuditTrailIPAddress = Util.NullStringToEmpty(reader["AuditTrailIPAddress"]),
-                            AuditTrailDate = reader.IsDBNull(reader.GetOrdinal("AuditTrailDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AuditTrailDate")).ToString("dd/MM/yyyy"),
+                            AuditTrailDate = reader.IsDBNull(reader.GetOrdinal("AuditTrailDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("AuditTrailDate")).ToString("dd/MM/yyyy HH:mm"),
 
                             AuditTrailController = Util.NullStringToEmpty(reader["AuditTrailController"]),
                             AuditTrailFunction = Util.NullStringToEmpty(reader["AuditTrailFunction"]),
