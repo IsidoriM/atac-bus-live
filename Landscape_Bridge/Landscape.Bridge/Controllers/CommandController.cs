@@ -56,7 +56,7 @@ namespace Landscape.WebSite.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, System, ReadOnly")]
+        [CustomAuthorize]
         [HttpPost, Route("CommandAdd")]
         public HttpResponseMessage CommandAdd(Command Item)
         {

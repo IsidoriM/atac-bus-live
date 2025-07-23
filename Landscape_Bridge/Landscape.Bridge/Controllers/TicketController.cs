@@ -49,7 +49,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator, Technician")]
+        [CustomAuthorize]
         [HttpPost, Route("TicketUpd")]
         public HttpResponseMessage TicketUpdAsync(Ticket Item)
         {

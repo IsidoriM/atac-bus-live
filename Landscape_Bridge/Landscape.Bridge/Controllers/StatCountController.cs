@@ -86,7 +86,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpPost, Route("StatCountRGet")]
         public HttpResponseMessage StatCountRGetAsync(StatCountParam Params)
         {

@@ -41,11 +41,8 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [CustomAuthorize]
         [HttpGet, Route("TicketFileGet/{FileID}/{TicketID}")]
         public HttpResponseMessage TicketFileGetAsync(int FileID, int TicketID)
@@ -65,7 +62,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("FileDataGet/{FileID}")]
         public HttpResponseMessage FileDataGetAsync(int FileID)
         {
@@ -82,7 +79,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("FileUpd")]
         public HttpResponseMessage FileUpdAsync(File Item)
         {
@@ -97,7 +94,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
         [CustomAuthorize]
@@ -114,8 +110,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
 
         }
     }

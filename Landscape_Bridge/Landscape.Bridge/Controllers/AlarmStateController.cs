@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
 	[RoutePrefix("AlarmState")]
 	public class AlarmStateController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
 		[HttpGet, Route("AlarmStateGet/{AlarmStateID}")]
 		public HttpResponseMessage AlarmStateGetAsync(int AlarmStateID)
 		{

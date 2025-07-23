@@ -46,7 +46,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyEdgeDeviceGet")]
         public HttpResponseMessage NotifyEdgeDeviceGetAsync()
         {
@@ -64,13 +64,10 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "System")]
         [CustomAuthorize]
         [HttpGet, Route("NotifyEdgeUsersGet/{NotifyGroupID}")]
         public HttpResponseMessage NotifyEdgeUsersGetAsync(int NotifyGroupID)
         {
-            
-
             try
             {
                 string command = core.getUrl($"NotifyLevelSet/NotifyEdgeUsersGet/{NotifyGroupID.ToString()}");
@@ -83,7 +80,6 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpPost, Route("NotifyLevelSetUpd")]
         public HttpResponseMessage NotifyLevelSetUpdAsync(NotifyLevelSet Item)
@@ -107,8 +103,6 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("NotifyLevelSetChk")]
         public HttpResponseMessage NotifyLevelSetChkAsync(NotifyLevelSet Item)
         {
-            
-
             try
             {
                 StringContent parameter = core.Content<NotifyLevelSet>(Item);

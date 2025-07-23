@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
 	[RoutePrefix("Grant")]
 	public class GrantController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
 		[HttpGet, Route("GrantGet/{GrantID}")]
 		public HttpResponseMessage GrantGetAsync(int GrantID)
 		{
@@ -35,7 +36,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("GrantUpd")]
 		public HttpResponseMessage GrantUpdAsync(Grant Item)
 		{
@@ -54,7 +55,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("GrantDel/{GrantID}")]
 		public HttpResponseMessage GrantDelAsync(int GrantID)
 		{
@@ -68,8 +69,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

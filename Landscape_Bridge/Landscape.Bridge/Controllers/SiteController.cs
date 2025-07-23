@@ -23,7 +23,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Site")]
     public class SiteController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, AcsOperator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteGet/{SiteID}/{SiteName}/{ProvinceName}/{RegionName}/{OrderBy}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SiteGet(int SiteID, String SiteName, string ProvinceName, string RegionName, string OrderBy, int PageNumber, int PageSize)
         {
@@ -132,7 +132,6 @@ namespace Landscape.Server.Controllers
         [HttpGet, Route("SiteInfoByTenantGet/{SiteID}/{TenantID}")]
         public HttpResponseMessage SiteInfoByTenantGet(int SiteID, int TenantID)
         {
-           
             try
             {
                 int UserID = Global.GetCurrentUserID(this);
@@ -150,8 +149,6 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("SiteUpd")]
         public HttpResponseMessage SiteUpdAsync(Site Item)
         {
-            
-
             try
             {
                 site acs = new site()
@@ -175,8 +172,6 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("SitePositionUpd")]
         public HttpResponseMessage SitePositionUpdAsync(Site Item)
         {
-            
-
             try
             {
                 site acs = new site()
@@ -216,7 +211,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SiteTenantGet/{SiteID}")]
         public HttpResponseMessage SiteTenantGetAsync(int SiteID)
         {
@@ -230,8 +225,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
         [CustomAuthorize]
@@ -257,8 +250,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-            
-
         }
     }
 }

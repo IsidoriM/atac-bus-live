@@ -106,7 +106,7 @@ namespace Landscape.Server
 
                         await semaphore.WaitAsync();//inserimeto semaforo per impedire la creazione dello stesso utente più volte
                         User OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, username, null, null).FirstOrDefault();
-                        int UserRoleID = GetUserRole();
+                        int UserRoleID = -1;
                         //se utente non esiste si crea uno nuovo
                         if (OneUser == null)
                         {
@@ -213,15 +213,15 @@ namespace Landscape.Server
 
 
         }
-        private int GetUserRole()
-        {
-            if (Thread.CurrentPrincipal.IsInRole("Admin")) return 1;
-            if (Thread.CurrentPrincipal.IsInRole("Operator")) return 2;
-            if (Thread.CurrentPrincipal.IsInRole("ReadOnly")) return 3;
-            if (Thread.CurrentPrincipal.IsInRole("System")) return 4;
-            if (Thread.CurrentPrincipal.IsInRole("Technician")) return 5;
-            if (Thread.CurrentPrincipal.IsInRole("AcsOperator")) return 6;
-            return -1;
-        }
+        //private int GetUserRole()
+        //{
+        //    if (Thread.CurrentPrincipal.IsInRole("Admin")) return 1;
+        //    if (Thread.CurrentPrincipal.IsInRole("Operator")) return 2;
+        //    if (Thread.CurrentPrincipal.IsInRole("ReadOnly")) return 3;
+        //    if (Thread.CurrentPrincipal.IsInRole("System")) return 4;
+        //    if (Thread.CurrentPrincipal.IsInRole("Technician")) return 5;
+        //    if (Thread.CurrentPrincipal.IsInRole("AcsOperator")) return 6;
+        //    return -1;
+        //}
     }
 }

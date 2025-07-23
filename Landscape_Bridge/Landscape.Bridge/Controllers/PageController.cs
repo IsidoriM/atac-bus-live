@@ -35,11 +35,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PageDeviceNavGet/{DeviceID}/{SameModel}")]
         public HttpResponseMessage PageDeviceNavGetAsync(int DeviceID, bool SameModel)
         {
@@ -54,17 +52,12 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [CustomAuthorize]
         [HttpGet, Route("PageLocationGet/{PageID}")]
         public HttpResponseMessage PageLocationGetAsync(int PageID)
         {
-            
-
             try
             {
                 int UserID = Global.GetCurrentUserID(this);
@@ -75,27 +68,23 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [CustomAuthorize]
         [HttpPost, Route("PageUpd")]
         public HttpResponseMessage PageUpdAsync(Page Item)
+        {
+            try
             {
-
-
-                try
-                {
-                    StringContent parameter = core.Content<Page>(Item);
-                    string command = core.getUrl("Page/PageUpd");
-                    return this.CallPost(command, parameter);
-                }
-                catch (Exception e)
-                {
-                    return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
-                }
+                StringContent parameter = core.Content<Page>(Item);
+                string command = core.getUrl("Page/PageUpd");
+                return this.CallPost(command, parameter);
             }
+            catch (Exception e)
+            {
+                return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+            }
+        }
 
         [CustomAuthorize]
         [HttpGet, Route("PageDel/{PageID}")]
@@ -111,8 +100,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

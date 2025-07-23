@@ -84,7 +84,6 @@ namespace Landscape.WebSite.Controllers
                 Params.UserID = Global.GetCurrentUserID(this);
                 return this.CallPost(core.getUrl($"Status/StatusDeviceGet"), core.Content<StatusDeviceParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -100,7 +99,6 @@ namespace Landscape.WebSite.Controllers
                 Params.UserID = Global.GetCurrentUserID(this);
                 return this.CallPost(core.getUrl($"Status/StatusAlarmGet"), core.Content<StatusAlarmParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -120,7 +118,6 @@ namespace Landscape.WebSite.Controllers
 
                 return this.CallPost(core.getUrl($"Status/StatusAttribGet"), core.Content<StatusAttribParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -136,7 +133,6 @@ namespace Landscape.WebSite.Controllers
                 Params.UserID = Global.GetCurrentUserID(this);
                 return this.CallPost(core.getUrl($"Status/StatusHistoryGet"), core.Content<StatusHistoryParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -151,7 +147,6 @@ namespace Landscape.WebSite.Controllers
             {
                 return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -166,7 +161,6 @@ namespace Landscape.WebSite.Controllers
             {
                 return this.CallPost(core.getUrl($"Status/StatusClassHistoryGet"), core.Content<StatusClassHistoryParam>(Params));
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -185,9 +179,7 @@ namespace Landscape.WebSite.Controllers
                     UserID = -1;
 
                 return this.CallGet(core.getUrl($"Status/StatusManintenanceGet/{DeviceID}/{LocationID}/{UserID}/{Global.GetCurrentRoleID(this)}"));
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -201,16 +193,14 @@ namespace Landscape.WebSite.Controllers
             try
             {
                 return this.CallGet(core.getUrl($"Status/StatusAlarmNotifyLevelGet"));
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpPost, Route("StatusUpd")]
         public HttpResponseMessage StatusUpd(StatusUpdParams Params)
         {
@@ -218,28 +208,22 @@ namespace Landscape.WebSite.Controllers
             {
                 Params.UserID = Global.GetCurrentUserID(this);
                 Params.RoleID = Global.GetCurrentRoleID(this);
-
                 return this.CallPost(core.getUrl($"Status/StatusUpd"), core.Content<StatusUpdParams>(Params));
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}")]
         public HttpResponseMessage StatusAlarmStateUpd(int SiteID, int StatusID, int AlarmStateID)
         {
             try
             {
                 return this.CallGet(core.getUrl($"Status/StatusAlarmStateUpd/{SiteID}/{StatusID}/{AlarmStateID}/{Global.GetCurrentUserID(this)}"));
-
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -253,9 +237,7 @@ namespace Landscape.WebSite.Controllers
             try
             {
                 return this.CallGet(core.getUrl($"Status/StatusNotifiedUpd/{StatusID}"));
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -269,27 +251,21 @@ namespace Landscape.WebSite.Controllers
             try
             {
                 return this.CallGet(core.getUrl($"Status/StatusClassHistoryNotifyFeedbackUpd/{StatusHistoryID}/{FeedbackDate}"));
-
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator,  Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("StatusHistoryUserFeedbackUpd/{StatusID}")]
         public HttpResponseMessage StatusHistoryUserFeedbackUpd(int StatusID)
         {
             try
             {
                 return this.CallGet(core.getUrl($"Status/StatusHistoryUserFeedbackUpd/{StatusID}"));
-
-
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);

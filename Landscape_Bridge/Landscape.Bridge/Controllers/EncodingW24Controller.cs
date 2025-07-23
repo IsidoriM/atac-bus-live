@@ -16,13 +16,14 @@ using Landscape.DB.DML;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Wiegand24")]
     public class EncodingW24Controller : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("Hash/{licensePlate}")]
         public HttpResponseMessage HashAsync(String licensePlate)
         {
@@ -36,8 +37,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

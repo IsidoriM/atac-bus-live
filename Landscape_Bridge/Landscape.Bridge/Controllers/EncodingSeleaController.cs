@@ -16,13 +16,14 @@ using Landscape.DB.DML;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("EncodingSelea")]
     public class EncodingSeleaController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("Hash/{licensePlate}")]
         public HttpResponseMessage HashAsync(String licensePlate)
         {

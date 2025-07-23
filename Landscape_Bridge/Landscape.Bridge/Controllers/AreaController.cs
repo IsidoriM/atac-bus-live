@@ -13,7 +13,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Area")]
 	public class AreaController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
         [HttpGet, Route("AreaGet/{AreaID}/{AreaSiteID}/{PageNumber}/{PageSize}/{AreaName}")]
         public HttpResponseMessage AreaGetAsync(int AreaID, int AreaSiteID, int PageNumber, int PageSize, String AreaName)
 		{
@@ -72,7 +72,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("AreaDel/{AreaID}")]
 		public HttpResponseMessage AreaDelAsync(int AreaID)
 		{

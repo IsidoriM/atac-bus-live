@@ -45,7 +45,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpPost, Route("LogOperatorUpd")]
         public HttpResponseMessage LogOperatorUpdAsync(LogOperator Item)
         {

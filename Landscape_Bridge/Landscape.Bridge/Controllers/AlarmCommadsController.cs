@@ -43,7 +43,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AlarmCommandsUpd")]
         public HttpResponseMessage AlarmCommandsUpdAsync(AlarmsCommand Item)
         {
@@ -62,7 +62,6 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpGet, Route("AlarmCommandsDel/{AlarmCommandsID}")]
         public HttpResponseMessage AlarmCommandsDelAsync(int AlarmCommandsID)

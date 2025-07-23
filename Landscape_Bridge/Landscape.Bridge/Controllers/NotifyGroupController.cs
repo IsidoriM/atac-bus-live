@@ -45,16 +45,12 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelGroupGet/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelGroupGetAsync(int NotifyLevelID)
         {
-           
-
             try
             {
                 string command = core.getUrl($"NotifyGroup/NotifyLevelGroupGet/{NotifyLevelID}/{Global.GetCurrentUserID(this)}");

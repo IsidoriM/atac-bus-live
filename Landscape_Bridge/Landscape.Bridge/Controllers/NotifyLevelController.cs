@@ -43,12 +43,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
-           
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("NotifyLevelInfoGet")]
         public HttpResponseMessage NotifyLevelInfoGetAsync()
         {
@@ -62,10 +59,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-            
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("NotifyLevelUpd")]
         public HttpResponseMessage NotifyLevelUpdAsync(NotifyLevelUpdParam Item)
         {
@@ -87,11 +83,8 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpGet, Route("NotifyLevelDel/{NotifyLevelID}")]
         public HttpResponseMessage NotifyLevelDelAsync(int NotifyLevelID)
@@ -106,8 +99,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

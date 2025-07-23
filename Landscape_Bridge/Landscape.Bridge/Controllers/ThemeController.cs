@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Theme")]
     public class ThemeController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ThemeGet")]
         public HttpResponseMessage ThemeGetAsync()
         {
@@ -26,7 +27,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Theme/ThemeGet");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);

@@ -40,10 +40,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("MultiAttribUpd")]
 		public HttpResponseMessage MultiAttribUpdAsync(MultiAttrib Item)
 		{
@@ -58,11 +57,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribDel/{MultiAttribID}")]
 		public HttpResponseMessage MultiAttribDelAsync(int MultiAttribID)
 		{
@@ -76,17 +73,12 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
-           
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("MultiAttribChkAdd/{MultiAttribID}/{AttribID}")]
         public HttpResponseMessage MultiAttribChkAddAsync(int MultiAttribID, int AttribID)
         {
-           
-
             try
             {
                 string command = core.getUrl($"MultiAttrib/MultiAttribChkAdd/{MultiAttribID.ToString()}/{AttribID.ToString()}");

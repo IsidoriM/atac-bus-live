@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("Attrib")]
 	public class AttribController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
         [HttpGet, Route("AttribGet/{AttribID}/{FromPmlOnly}/{PageNumber}/{PageSize}/{AttribName}")]
         public HttpResponseMessage AttribGetAsync(int AttribID, int FromPmlOnly, int PageNumber, int PageSize, String AttribName)
 		{
@@ -55,7 +55,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("AttribDel/{AttribID}")]
 		public HttpResponseMessage AttribDelAsync(int AttribID)
 		{

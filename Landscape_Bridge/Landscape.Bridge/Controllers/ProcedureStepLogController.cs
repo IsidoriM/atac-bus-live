@@ -39,7 +39,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, Operator, Technician")]
+        [CustomAuthorize]
         [HttpPost, Route("ProcedureStepLogUpd")]
         public HttpResponseMessage ProcedureStepLogUpdAsync(ProcedureStepLog Item)
         {
@@ -62,8 +62,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
     }

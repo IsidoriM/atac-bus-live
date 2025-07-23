@@ -12,15 +12,14 @@ using CallBridge;
 using CallingClasses;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("StatValue")]
     public class StatValueController : ApiController
     {
-        static Object l = new object();
-
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpPost, Route("StatValueGet")]
         public HttpResponseMessage StatValueGetAsync(StatValueParam Params)
         {

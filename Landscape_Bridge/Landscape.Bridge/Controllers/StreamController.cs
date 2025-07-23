@@ -71,7 +71,7 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, System")]
+        [CustomAuthorize]
         [HttpPost, Route("SetSnapshot")]
         public HttpResponseMessage SetSnapshotAsync(CamSnapshot Snap)
         {

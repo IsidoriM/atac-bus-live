@@ -96,31 +96,6 @@ namespace Landscape.Server.Controllers
              return Request.CreateResponse(HttpStatusCode.OK, 0);
         }
 
-        void FixTemporanoNomeRuolo(int RoleID, ref ClaimsIdentity oAuthIdentity, ref ClaimsIdentity cookieIdentity)
-        {
-            string ApiRoleName = "";
-
-            if(RoleID == 1)
-                ApiRoleName = "Admin";
-            else if(RoleID == 2)
-                ApiRoleName = "Operator";
-            else if(RoleID == 3)
-                ApiRoleName = "ReadOnly";
-            else if(RoleID == 4)
-                ApiRoleName = "System";
-            else if(RoleID == 5)
-                ApiRoleName = "Technician";
-            else if(RoleID == 6)
-                ApiRoleName = "AcsOperator";
-            else if(RoleID == 7)
-                ApiRoleName = "NotifyOnly";
-            else // ruolo sconosciuto dalle api, lo forzo ad admin
-                ApiRoleName = "Admin";
-
-            Global.UpdateClaim(oAuthIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
-            Global.UpdateClaim(cookieIdentity, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role", ApiRoleName);
-        }
-
         [AllowAnonymous]
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
@@ -238,7 +213,7 @@ namespace Landscape.Server.Controllers
                             };
                             NewUser = new IdentityUser { UserName = reg.UserName };
                             CreateResult = await UserManager.CreateAsync(NewUser);
-                            AddRoleResult = UserManager.AddToRole(NewUser.Id, "Admin");
+                            AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
                             User userAD = new User();
                             userAD.UserName = reg.UserName;
                             userAD.UserAspNetID = NewUser.Id;
@@ -307,12 +282,6 @@ namespace Landscape.Server.Controllers
                     Authentication.SignOut(DefaultAuthenticationTypes.ExternalCookie);
                     oAuthIdentity = await UserManager.CreateIdentityAsync(user, OAuthDefaults.AuthenticationType);
                     cookieIdentity = await UserManager.CreateIdentityAsync(user, CookieAuthenticationDefaults.AuthenticationType);
-
-                    // i nomi dei ruoli nella tabella Role devono coincidere con quelli della tabella AspNetRoles
-                    // perché i ruoli ora sono dinamici e possono essere creati e modificati
-                    // però negli Authorize delle api del bridge i nomi sono ancora fissi, quindi per farli funzionare
-                    // al momento finché questi non verranno sostituiti con la nuova logica, vanno corretti al login
-                    FixTemporanoNomeRuolo(OneUser.UserRoleID, ref oAuthIdentity, ref cookieIdentity);
 
                     oAuthIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.Label = OneUser.UserID.ToString();

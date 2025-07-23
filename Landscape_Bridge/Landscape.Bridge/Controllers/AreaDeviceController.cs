@@ -37,15 +37,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"AreaDevice/AreaDeviceGet/{AreaDeviceID.ToString()}/{PageNumber.ToString()}/{PageSize.ToString()}/{AreaName}/{DeviceName}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-           
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AreaDeviceUpd")]
         public HttpResponseMessage AreaDeviceUpdAsync(AreaDevice Item)
         {
@@ -55,16 +53,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl("AreaDevice/AreaDeviceUpd");
                 return this.CallPost(command, parameter);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AreaDeviceDel/{AreaDeviceID}")]
         public HttpResponseMessage AreaDeviceDelAsync(int AreaDeviceID)
         {
@@ -73,13 +68,10 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"AreaDevice/AreaDeviceDel/{AreaDeviceID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

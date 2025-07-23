@@ -25,10 +25,11 @@ using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
+    [CustomAuthorize]
     [RoutePrefix("AttribAssign")]
     public class AttribAssignController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignGet/{AttribAssignID}/{PageNumber}/{PageSize}/{AttribName}/{DeviceTypeName}/{DeviceModelName}")]
         public HttpResponseMessage AttribAssignGetAsync(int AttribAssignID, int PageNumber, int PageSize, String AttribName, String DeviceTypeName, String DeviceModelName)
         {
@@ -46,7 +47,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDeviceModelGet/{DeviceModelID}/{HidePML}")]
         public HttpResponseMessage AttribAssignDeviceModelGetAsync(int DeviceModelID, int HidePML)
         {
@@ -97,7 +98,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpPost, Route("AttribAssignUpd")]
         public HttpResponseMessage AttribAssignUpdAsync(AttribAssign Item)
         {
@@ -116,7 +117,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("AttribAssignDel/{AttribAssignID}")]
         public HttpResponseMessage AttribAssignDelAsync(int AttribAssignID)
         {

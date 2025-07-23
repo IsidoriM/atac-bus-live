@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("SkedAction")]
     public class SkedActionController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedActionGet/{SkedActionID}/{SkedActionJobID}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SkedActionGetAsync(int SkedActionID, int SkedActionJobID, int PageNumber, int PageSize)
         {
