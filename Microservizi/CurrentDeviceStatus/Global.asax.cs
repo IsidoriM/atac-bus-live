@@ -13,7 +13,7 @@ using Landscape.CurrentDeviceStatus.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.CurrentDeviceStatus
 {
@@ -94,7 +94,7 @@ namespace Landscape.CurrentDeviceStatus
 
             System.Threading.ThreadPool.SetMinThreads(100, 100);
 
-            Log.WriteInfo("Landscape CurrentDeviceStatus Server STARTED.", "Application_Start", "Global.asax.cs", "Landscape.CurrentDeviceStatus");
+            //Log.WriteInfo("Landscape CurrentDeviceStatus Server STARTED.", "Application_Start", "Global.asax.cs", "Landscape.CurrentDeviceStatus");
         }
 
     }

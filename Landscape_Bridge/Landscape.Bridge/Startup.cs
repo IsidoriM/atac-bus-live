@@ -176,7 +176,7 @@ namespace Landscape.Server
                             }
                             catch (Exception ex)
                             {
-                                Log.WriteError("ERROR insert user by LDA: " + ex.Message + ex.StackTrace, "Configuration", "Startup", "Landscape.Bridge", ex);
+                                //Log.WriteError("ERROR insert user by LDA: " + ex.Message + ex.StackTrace, "Configuration", "Startup", "Landscape.Bridge", ex);
                             }
                         }
                         //se utente esiste ma ha un ruolo diverso da quello indicato cambio ruolo

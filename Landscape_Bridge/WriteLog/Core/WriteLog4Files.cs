@@ -16,7 +16,7 @@ namespace WriteLog.Core
     {
         private static readonly ILog Log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static void Write(LogPar App, LogParCom logCom, int Tipo, Exception Err)
+        public static void Write(LogPar App, LogParCom logCom, AdtType Tipo)
         {
             log4net.GlobalContext.Properties["IpAdress"] = logCom.IpAdress;
             log4net.GlobalContext.Properties["User"] = logCom.User;
@@ -37,20 +37,17 @@ namespace WriteLog.Core
 
             switch (Tipo)
             {
-                case 1:
-                    Log.Fatal(App.Message, Err);
-                    break;
-                case 2:
-                    Log.Error(App.Message, Err);
-                    break;
-                case 3:
-                    Log.Warn(App.Message, Err);
-                    break;
-                case 4:
+                case AdtType.INFO:
                     Log.Info(App.Message);
                     break;
-                case 5:
+                case AdtType.DEBUG:
                     Log.Debug(App.Message);
+                    break;
+                case AdtType.ERROR:
+                    Log.Error(App.Message);
+                    break;
+                case AdtType.WARNING:
+                    Log.Warn(App.Message);
                     break;
             }
         }

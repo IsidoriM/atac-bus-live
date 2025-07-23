@@ -10,7 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
-using Landscape.LogController;
+
 
 namespace Landscape.AlarmNotifications.Controllers
 {

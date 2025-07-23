@@ -10,7 +10,6 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
 
 namespace Landscape.Streaming.Controllers
 {
@@ -69,8 +68,6 @@ namespace Landscape.Streaming.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         public static CommandResult CommandRun(Command Item, int UserID)
@@ -117,8 +114,6 @@ namespace Landscape.Streaming.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpPost, Route("CommandAddBySystem")]
@@ -136,8 +131,6 @@ namespace Landscape.Streaming.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpPost, Route("CommandClose")]
@@ -155,8 +148,6 @@ namespace Landscape.Streaming.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
 

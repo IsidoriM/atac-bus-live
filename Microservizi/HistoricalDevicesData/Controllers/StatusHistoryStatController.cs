@@ -14,7 +14,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
-using Landscape.LogController;
+
 using Landscape.Server;
 
 namespace Landscape.HistoricalDevicesData.Controllers

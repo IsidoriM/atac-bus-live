@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.Automation.Controllers
 {
@@ -64,8 +64,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedDayJobGet: " + e.Message, "SkedDayJobGet", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
                 else
@@ -73,8 +71,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedDayJobGet: " + e.Message, "SkedDayJobGet", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
@@ -95,8 +91,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedJobUpd: " + e.Message, "SkedJobUpd", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
                 else
@@ -104,8 +98,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedJobUpd: " + e.Message, "SkedJobUpd", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else
@@ -127,8 +119,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (SqlException e)
             {
-                Log.WriteError("ERROR SQL SkedJob.SkedJobDel: " + e.Message, "SkedJobDel", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
                 else
@@ -136,8 +126,6 @@ namespace Landscape.Automation.Controllers
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR SkedJob.SkedJobDel: " + e.Message, "SkedJobDel", "SkedJob", "Landscape.Automation", e);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.HResult, e.Message));
                 else

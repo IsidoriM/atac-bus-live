@@ -12,7 +12,7 @@ using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
 using Landscape.WebSite;
-using Landscape.LogController;
+
 using Landscape.DB.DML.LocationFilter;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;

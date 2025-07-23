@@ -10,7 +10,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using CallingClasses;
-using Landscape.LogController;
+
 using Landscape.DB.DML.DeviceFilter;
 using System.Linq;
 
@@ -90,8 +90,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("DevicePosUpd/{DeviceID}/{DevicePlanPosX}/{DevicePlanPosY}/{IsSubPlan}")]
@@ -128,8 +126,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("DeviceLinkUpd/{DeviceID}/{DeviceLinkID}")]
@@ -147,8 +143,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("DeviceDel/{DeviceID}/{UserID}/{RoleID}")]
@@ -170,8 +164,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
 
@@ -215,8 +207,6 @@ namespace Landscape.DeviceConfiguration.Controllers
                     device_bll.CloseConnection();
             }
         }
-
-
 
     }
 }

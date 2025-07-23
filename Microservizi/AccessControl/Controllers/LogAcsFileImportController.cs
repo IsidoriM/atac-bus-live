@@ -3,7 +3,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
 using Landscape.DB.DML.LogAcsFileImport;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -126,7 +126,7 @@ namespace Landscape.AccessControl.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR LogAcsFileImportDownloadFileError: " + ex.Message, "LogAcsFileImportDownloadFileError", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
+                //Log.WriteError("ERROR LogAcsFileImportDownloadFileError: " + ex.Message, "LogAcsFileImportDownloadFileError", "AcsUserBadgeImportController", "Landscape.AccessControl", ex);
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Errore durante il download del file.");
             }
         }

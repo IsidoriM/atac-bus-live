@@ -13,7 +13,7 @@ using Landscape.HistoricalDevicesData.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.HistoricalDevicesData
 {
@@ -67,7 +67,7 @@ namespace Landscape.HistoricalDevicesData
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("Landscape HistoricalDevicesData Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.HistoricalDevicesData");
+            //Log.WriteInfo("Landscape HistoricalDevicesData Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.HistoricalDevicesData");
         }
     }
 }

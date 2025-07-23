@@ -42,7 +42,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StatsValue.Elapsed: " + ex.Message, "StatsTimer_Elapsed", "StatsValue", "Landscape.Bridge", ex);
+                //Log.WriteError("ERROR StatsValue.Elapsed: " + ex.Message, "StatsTimer_Elapsed", "StatsValue", "Landscape.Bridge", ex);
             }
         }
     }

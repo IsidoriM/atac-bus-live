@@ -21,8 +21,7 @@ namespace CallingClasses
     {
         public LogPar App { get; set; }
         public LogParCom logCom { get; set; }
-        public int Tipo { get; set; }
-        public Exception Err { get; set; }
+        public AdtType Tipo { get; set; }
     }
 
 }

@@ -13,7 +13,7 @@ using Landscape.ConfiguringAttributes.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.ConfiguringAttributes
 {
@@ -66,7 +66,7 @@ namespace Landscape.ConfiguringAttributes
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("Landscape ConfiguringAttributes Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.ConfiguringAttributes");
+            //Log.WriteInfo("Landscape ConfiguringAttributes Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.ConfiguringAttributes");
         }
     }
 }

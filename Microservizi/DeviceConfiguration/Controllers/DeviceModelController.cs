@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -26,21 +26,10 @@ namespace Landscape.DeviceConfiguration.Controllers
                 devicemodel_bll.CloseConnection();
                 return Request.CreateResponse(HttpStatusCode.OK, result);
             }
-            catch (SqlException e)
-            {
-                Log.WriteError("ERROR SQL DeviceModel.DeviceModelGet: " + e.Message, "DeviceModelGet", "DeviceModel", "Landscape.DeviceConfiguration", e);
-
-                if (ONE_Config.DebugMode)
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(e.Number, e.Message));
-                else
-                    return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, ""));
-            }
             catch (Exception e)
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("StatValueDeviceModelGet")]
@@ -58,7 +47,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
         [HttpPost, Route("DeviceModelUpd")]
@@ -76,8 +64,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("DeviceModelDel/{DeviceModelID}")]
@@ -95,8 +81,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
 

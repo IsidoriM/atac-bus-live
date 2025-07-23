@@ -8,7 +8,7 @@ using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
 using Landscape.DB.DML.LogAcsFileImport;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;

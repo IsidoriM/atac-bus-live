@@ -109,7 +109,7 @@ function onSelectionChanged() {
         $("#ddlUserTenantID")[0].selectedIndex = -1;
         $("#ddlUserRoleID")[0].selectedIndex = -1;
 
-        if (pagingViewModel.selected().AuthType == 'AD') {
+        /*if (pagingViewModel.selected().AuthType == 'AD') {
             $(".formInput").prop("disabled", true);
              
             $("#btnDelete").prop("disabled", true);
@@ -118,11 +118,11 @@ function onSelectionChanged() {
             $("#txtUserEmailNotify").prop("disabled", false);
             $("#txtUserSmsNotify").prop("disabled", false);
             $("#txtUserTelegramNotify").prop("disabled", false);
-        } else {
+        } else {*/
             $(".formInput").prop("disabled", false);
             $("#btnDelete").prop("disabled", false);
             $("#btnChangePwd").prop("disabled", false);
-        }
+       // }
 
         if (pagingViewModel.selected().UserRoleID == adminRoleID) {
             $('#btnDtExpire').prop("disabled", true);

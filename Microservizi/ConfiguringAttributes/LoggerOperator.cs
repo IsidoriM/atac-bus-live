@@ -1,6 +1,6 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DML;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -216,7 +216,7 @@ namespace Landscape.ConfiguringAttributes
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
+                //Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
             }
         }
         public void SetNewValue(int entityId, int optEntityId = default(int), LoggerOperatorAcsUserBadge ubNew = null)
@@ -379,7 +379,7 @@ namespace Landscape.ConfiguringAttributes
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
+                //Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
             }
         }
 
@@ -429,7 +429,7 @@ namespace Landscape.ConfiguringAttributes
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
+                //Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.ConfiguringAttributes", e);
             }
         }
 

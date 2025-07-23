@@ -1,6 +1,6 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DML;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -216,7 +216,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
+                //Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
             }
         }
         public void SetNewValue(int entityId, int optEntityId = default(int), LoggerOperatorAcsUserBadge ubNew = null)
@@ -382,7 +382,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
+                //Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
             }
         }
 
@@ -432,7 +432,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
+                //Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.CurrentDeviceStatus", e);
             }
         }
 

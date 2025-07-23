@@ -17,6 +17,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Dynamic;
 using Landscape.DB.DML.Dashboard.Request;
 using Landscape.DB.DML.AuditTrailFilter;
+using DocumentFormat.OpenXml.Office2016.Excel;
 
 namespace Landscape.Server.Controllers
 {
@@ -111,10 +112,12 @@ namespace Landscape.Server.Controllers
 
         public static LogDati FromAuditTrail(AuditTrail item, Exception ex = null)
         {
+            string user = $"{item.AuditTrailUserGivenName} {item.AuditTrailUserSurname}";
+            user = user.Length < 2 ? "" : user;
+
             return new LogDati
             {
-                Tipo = item.AuditTrailTypeID,
-                Err = ex,
+                Tipo = (AdtType)item.AuditTrailTypeID,
                 App = new LogPar
                 {
                     Logger = item.AuditTrailController,
@@ -123,9 +126,9 @@ namespace Landscape.Server.Controllers
                 logCom = new LogParCom
                 {
                     IpAdress = item.AuditTrailIPAddress,
-                    User = item.AuditTrailUserName,
-                    Thread = System.Threading.Thread.CurrentThread.ManagedThreadId.ToString(),
-                    Microservizio = item.AuditTrailFunction 
+                    User = $"{user}",
+                    Thread = $"{((AdtEntityType)item.AuditTrailEntityID)}.{((AdtAction)item.AuditTrailActionTypeID)}",
+                    Microservizio = $"{item.AuditTrailController}.{item.AuditTrailFunction}"
                 }
             };
         }

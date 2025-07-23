@@ -15,7 +15,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using CallingClasses;
-using Landscape.LogController;
+
 using Landscape.DB.DML.AcsBadgeFilter;
 using Newtonsoft.Json;
 
@@ -156,10 +156,8 @@ namespace Landscape.AccessControl.Controllers
             try
             {
 
-                Log.WriteInfo("Start call AcsBadgeCSVUpload", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl");
                 if (!Global.EnableImport)
                 {
-                    Log.WriteError("ERROR Not Enable AcsBadge.AcsBadgeCSVUpload ", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl", null);
                     return Request.CreateResponse(HttpStatusCode.MethodNotAllowed);
                 }
                 CsvConfiguration config = new CsvConfiguration(CultureInfo.InvariantCulture);
@@ -201,7 +199,6 @@ namespace Landscape.AccessControl.Controllers
                             if (string.IsNullOrEmpty(badge.AcsBadgeCode)) response.Message = csv.HeaderRecord[0];
                             else if (string.IsNullOrEmpty(badge.AcsBadgeTypeName)) response.Message = csv.HeaderRecord[3];
                             else response.Message = csv.HeaderRecord[2];
-                            Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"Miss a fondal element at row {nRow} colum name {response.Message}", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl", null);
                             return Request.CreateResponse(HttpStatusCode.OK, response);
 
                         }
@@ -230,7 +227,6 @@ namespace Landscape.AccessControl.Controllers
                                 response.Code = records.FindIndex(a => a.AcsBadgeSN == badge.AcsBadgeSN) + 2;
                                 response.Message = csv.HeaderRecord[2];
                                 response.Value = badge.AcsBadgeSN + " exist an element with same code in another tenant";
-                                Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"SN exist in another tenant at row {response.Code}  value{response.Value}", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl", null);
                                 return Request.CreateResponse(HttpStatusCode.OK, response);
                             }
                         }
@@ -247,7 +243,6 @@ namespace Landscape.AccessControl.Controllers
                             response.Code = records.FindIndex(a => a.AcsBadgeSN == badge.AcsBadgeSN) + 2;
                             response.Message = csv.HeaderRecord[4];
                             response.Value = badge.AcsBadgeClassificationName;
-                            Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"wrong element at row {response.Code} colum name {response.Message}, value{response.Value}", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl", null);
                             return Request.CreateResponse(HttpStatusCode.OK, response);
                         }
                         else OldBadge.AcsBadgeClassificationID = string.IsNullOrEmpty(badge.AcsBadgeClassificationName) ? 0 : acsBadgeClass.AcsBadgeClassificationID;
@@ -264,7 +259,6 @@ namespace Landscape.AccessControl.Controllers
                                 response.Code = records.FindIndex(a => a.AcsBadgeSN == badge.AcsBadgeSN) + 2;
                                 response.Message = csv.HeaderRecord[3];
                                 response.Value = badge.AcsBadgeTypeName;
-                                Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"wrong element at row {response.Code} colum name {response.Message}, value{response.Value}", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl", null);
                                 return Request.CreateResponse(HttpStatusCode.OK, response);
                             }
                         }
@@ -280,7 +274,6 @@ namespace Landscape.AccessControl.Controllers
                 AcsBadge_bll.CommitTran();
                 //RDD LoggerOperator Finish
                 AcsBadge_bll.CloseConnection();
-                Log.WriteInfo("End sucessufully AcsBadgeCSVUpload", "AcsBadgeCSVUpload", "AcsBadge", "Landscape.AccessControl");
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
             catch (Exception e)

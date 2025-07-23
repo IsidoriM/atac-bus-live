@@ -15,12 +15,12 @@ namespace WriteLog.Core
 
         public static void Insert(LogDati _request)
         {
-            WriteLog(_request.App, _request.logCom, _request.Tipo, _request.Err);
+            WriteLog(_request.App, _request.logCom, _request.Tipo);
         }
 
-        public static void WriteLog(LogPar App, LogParCom logCom, int Tipo, Exception Err)
+        public static void WriteLog(LogPar App, LogParCom logCom, AdtType Tipo)
         {
-            WriteLog4Files.Write(App, logCom, Tipo, Err);
+            WriteLog4Files.Write(App, logCom, Tipo);
             //WriteLog4Db.Write(App, logCom, Tipo, Err);
         }
 

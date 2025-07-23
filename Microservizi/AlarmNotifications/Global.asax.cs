@@ -13,7 +13,7 @@ using Landscape.AlarmNotifications.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.AlarmNotifications
 {
@@ -64,7 +64,7 @@ namespace Landscape.AlarmNotifications
 
             System.Threading.ThreadPool.SetMinThreads(100, 100);
 
-            Log.WriteInfo("Landscape AlarmNotifications Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AlarmNotifications");
+            //Log.WriteInfo("Landscape AlarmNotifications Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AlarmNotifications");
         }
     }
 }

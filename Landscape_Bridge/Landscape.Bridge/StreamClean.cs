@@ -37,7 +37,7 @@ namespace Landscape.Server
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StreamClean.Elapsed: " + ex.Message, "StatusTimer_Elapsed", "StreamClean", "Landscape.Bridge", ex);
+                //Log.WriteError("ERROR StreamClean.Elapsed: " + ex.Message, "StatusTimer_Elapsed", "StreamClean", "Landscape.Bridge", ex);
             }
         }
     }

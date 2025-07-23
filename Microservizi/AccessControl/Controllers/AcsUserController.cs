@@ -14,7 +14,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using CallingClasses;
-using Landscape.LogController;
+
 using Landscape.DB.DML.PersonFilter;
 
 namespace Landscape.AccessControl.Controllers
@@ -228,10 +228,8 @@ namespace Landscape.AccessControl.Controllers
             CsvResponse response = new CsvResponse() { Code = 0, Message = "", Value = "" };
             try
             {
-                Log.WriteInfo("Start call AcsUserCSVUpload", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl");
                 if (!Global.EnableImport)
                 {
-                    Log.WriteError("ERROR Not Enable AcsBadge.AcsBadgeCSVUpload ", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", null);
                     return Request.CreateResponse(HttpStatusCode.MethodNotAllowed);
                 }
                 CsvConfiguration config = new CsvConfiguration(CultureInfo.InvariantCulture);
@@ -277,7 +275,6 @@ namespace Landscape.AccessControl.Controllers
                             if (string.IsNullOrEmpty(User.AcsUserFiscalCode)) response.Message = csv.HeaderRecord[3];
                             else if (string.IsNullOrEmpty(User.AcsUserName)) response.Message = csv.HeaderRecord[2];
                             else response.Message = csv.HeaderRecord[1];
-                            Log.WriteError("ERROR AcsUser.AcsUserCSVUpload: " + $"Miss a fondal element at row {nRow} colum name {response.Message}", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", null);
                             return Request.CreateResponse(HttpStatusCode.OK, response);
 
                         }
@@ -305,7 +302,6 @@ namespace Landscape.AccessControl.Controllers
                                 response.Code = records.FindIndex(a => a.AcsUserFiscalCode == User.AcsUserFiscalCode) + 2;
                                 response.Message = csv.HeaderRecord[3];
                                 response.Value = User.AcsUserFiscalCode + " exist an element with same code in another tenant";
-                                Log.WriteError("ERROR AcsUser.AcsUserCSVUpload: " + $"FiscalCode exist in another tenant at row {response.Code}  value{response.Value}", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", null);
                                 return Request.CreateResponse(HttpStatusCode.OK, response);
                             }
                         }
@@ -331,7 +327,6 @@ namespace Landscape.AccessControl.Controllers
                                 response.Code = records.FindIndex(a => a.AcsUserFiscalCode == User.AcsUserFiscalCode) + 2;
                                 response.Message = csv.HeaderRecord[4];
                                 response.Value = User.AcsUserCompanyName;
-                                Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"wrong element at row {response.Code} colum name {response.Message}, value{response.Value}", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", null);
                                 return Request.CreateResponse(HttpStatusCode.OK, response);
                             }
                         }
@@ -347,7 +342,6 @@ namespace Landscape.AccessControl.Controllers
                                 response.Code = records.FindIndex(a => a.AcsUserFiscalCode == User.AcsUserFiscalCode) + 2;
                                 response.Message = csv.HeaderRecord[5];
                                 response.Value = User.AcsUserRoleName;
-                                Log.WriteError("ERROR AcsBadge.AcsBadgeCSVUpload: " + $"wrong element at row {response.Code} colum name {response.Message}, value{response.Value}", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl", null);
                                 return Request.CreateResponse(HttpStatusCode.OK, response);
                             }
                         }
@@ -363,7 +357,6 @@ namespace Landscape.AccessControl.Controllers
                 AcsUser_bll.CommitTran();
                 //RDD LoggerOperator Finish
                 AcsUser_bll.CloseConnection();
-                Log.WriteInfo("End sucessufully AcsUserCSVUpload", "AcsUserCSVUpload", "AcsUser", "Landscape.AccessControl");
                 return Request.CreateResponse(HttpStatusCode.OK, response);
             }
             catch (Exception e)

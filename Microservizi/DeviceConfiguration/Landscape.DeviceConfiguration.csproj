@@ -351,7 +351,6 @@
     <Compile Include="Global.cs" />
     <Compile Include="Hubs\EventsHub.cs" />
     <Compile Include="ImageProc.cs" />
-    <Compile Include="Log.cs" />
     <Compile Include="LoggerOperator.cs" />
     <Compile Include="Models\AccountBindingModels.cs" />
     <Compile Include="Models\AccountViewModels.cs" />

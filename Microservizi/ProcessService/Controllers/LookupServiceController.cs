@@ -1,7 +1,7 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -49,8 +49,6 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (SqlException ex)
             {
-                Log.WriteError("ERROR SQL LookupService.LookupAuditTrailGet: " + ex.Message, "LookupAuditTrailGet", "LookupService", "Landscape.ProcessService", ex);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.Number, ex.Message));
                 else
@@ -58,8 +56,6 @@ namespace Landscape.ProcessService.Controllers
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR LookupService.LookupAuditTrailGet: " + ex.Message, "LookupAuditTrailGet", "LookupService", "Landscape.ProcessService", ex);
-
                 if (ONE_Config.DebugMode)
                     return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(ex.HResult, ex.Message));
                 else

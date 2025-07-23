@@ -2,7 +2,7 @@
 using Landscape.DB.DAL;
 using Landscape.DB.DML.Dashboard;
 using Landscape.DB.DML.Dashboard.Request;
-using Landscape.LogController;
+
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;

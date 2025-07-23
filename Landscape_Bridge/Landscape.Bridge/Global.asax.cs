@@ -60,8 +60,6 @@ namespace Landscape.Server
 
             Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
 
-            Log.Init(ONE_Config.ConnectionString);
-
             if (Global.EnableScheduler)
                 Scheduler.Start();
 
@@ -86,8 +84,6 @@ namespace Landscape.Server
 
             var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
             json.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Include;
-
-            Log.WriteInfo("Landscape Bridge Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.Bridge");
         }
 
     }

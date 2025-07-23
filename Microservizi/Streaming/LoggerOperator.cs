@@ -1,6 +1,5 @@
 ﻿using Landscape.DB.BLL;
 using Landscape.DB.DML;
-using Landscape.LogController;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -216,7 +215,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.Streaming", e);
+               // Log.WriteError("ERROR LoggerOperator.SetOldValue: " + e.Message, "SetOldValue", "LoggerOperator", "Landscape.Streaming", e);
             }
         }
         public void SetNewValue(int entityId, int optEntityId = default(int), LoggerOperatorAcsUserBadge ubNew = null)
@@ -379,7 +378,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.Streaming", e);
+               // Log.WriteError("ERROR LoggerOperator.SetNewValue: " + e.Message, "SetNewValue", "LoggerOperator", "Landscape.Streaming", e);
             }
         }
 
@@ -429,7 +428,7 @@ namespace Landscape.Streaming
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.Streaming", e);
+                //Log.WriteError("ERROR LoggerOperator.StaticLog: " + e.Message, "StaticLog", "LoggerOperator", "Landscape.Streaming", e);
             }
         }
 

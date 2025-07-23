@@ -119,7 +119,7 @@ namespace Landscape.Server.Controllers
                 var useAd = Global.EnableLoginActiveDirectory;
 
                 #region Recupero l'utente da Landscape
-                if (useAd)
+                if (useAd && model.UserName.Contains("@"))
                 {
                     string _server = ConfigurationManager.AppSettings["LdapServer"];
                     string _sserver = ConfigurationManager.AppSettings["SLdapServer"];
@@ -221,7 +221,7 @@ namespace Landscape.Server.Controllers
                             userAD.UserGivenName = reg.GivenName;
                             userAD.UserSurname = reg.Surname;
                             userAD.UserEmail = reg.UserEmail;
-                            userAD.UserTenantID = 1;
+                            userAD.UserTenantID = -1;
                             userAD.AuthType = "AD";
                             userAD.TenantsUpd = tenants;
                             userAD.AcsBadgeClassificationUpd = new int[0];

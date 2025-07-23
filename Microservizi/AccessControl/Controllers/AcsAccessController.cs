@@ -10,7 +10,7 @@ using Landscape.DB.DML;
 using Landscape.DB.DAL;
 using System.Linq;
 using CallingClasses;
-using Landscape.LogController;
+
 
 namespace Landscape.AccessControl.Controllers
 {
@@ -132,7 +132,7 @@ namespace Landscape.AccessControl.Controllers
                 if (Param.param.AcsAreaName == null && Param.param.AcsAreaID == 0)
                 {
                     string Text = "ERROR AcsAccess.AcsAreaAccessGet: Miss specific Area to search";
-                    Log.WriteError(Text, "AcsAreaAccessGet", "AcsAccess", "Landscape.AccessControl", null);
+
                     if (ONE_Config.DebugMode)
                         return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, DF.ErrMsg(-1, Text));
                     else

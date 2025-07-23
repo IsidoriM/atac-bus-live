@@ -10,7 +10,6 @@ using System.Collections.Concurrent;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
 
 namespace Landscape.TicketManagement.Controllers
 {

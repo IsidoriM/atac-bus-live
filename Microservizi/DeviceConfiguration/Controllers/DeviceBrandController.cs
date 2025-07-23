@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.DeviceConfiguration.Controllers
 {
@@ -30,8 +30,6 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpPost, Route("DeviceBrandUpd")]
@@ -68,10 +66,7 @@ namespace Landscape.DeviceConfiguration.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
-
 
     }
 }

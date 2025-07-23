@@ -6,7 +6,7 @@ using System.Web;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 namespace Landscape.AlarmNotifications
 {
@@ -26,7 +26,7 @@ namespace Landscape.AlarmNotifications
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetConfig: " + e.Message, "GetConfig", "NotifierLib", "Landscape.AlarmNotifications", e);
+                //Log.WriteError("ERROR Notifier.GetConfig: " + e.Message, "GetConfig", "NotifierLib", "Landscape.AlarmNotifications", e);
                 return null;
             }
         }
@@ -39,7 +39,7 @@ namespace Landscape.AlarmNotifications
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message, "UpdateConfig", "NotifierLib", "Landscape.AlarmNotifications", e);
+                //Log.WriteError("ERROR Notifier.UpdateConfig: " + e.Message, "UpdateConfig", "NotifierLib", "Landscape.AlarmNotifications", e);
             }
         }
 
@@ -56,7 +56,7 @@ namespace Landscape.AlarmNotifications
             }
             catch (Exception e)
             {
-                Log.WriteError("ERROR Notifier.GetOperators: " + e.Message, "GetOperators", "NotifierLib", "Landscape.AlarmNotifications", e);
+                //Log.WriteError("ERROR Notifier.GetOperators: " + e.Message, "GetOperators", "NotifierLib", "Landscape.AlarmNotifications", e);
                 return null;
             }
         }

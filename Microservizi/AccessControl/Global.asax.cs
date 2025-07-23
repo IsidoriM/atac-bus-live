@@ -12,7 +12,7 @@ using Landscape.AccessControl.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 using System.Configuration;
 
 namespace Landscape.AccessControl
@@ -63,7 +63,7 @@ namespace Landscape.AccessControl
 
             System.Threading.ThreadPool.SetMinThreads(100, 100);
 
-            Log.WriteInfo("Landscape AccessControl Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AccessControl");
+            //Log.WriteInfo("Landscape AccessControl Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.AccessControl");
         }
 
     }

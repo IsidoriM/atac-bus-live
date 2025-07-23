@@ -13,7 +13,6 @@ using Landscape.Streaming.Controllers;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
 
 namespace Landscape.Streaming
 {
@@ -67,7 +66,7 @@ namespace Landscape.Streaming
             //UpdateTimer.Start();
             //UpdateTimer_Elapsed(null, null);
 
-            Log.WriteInfo("Landscape Streaming Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.Streaming");
+            //Log.WriteInfo("Landscape Streaming Server STARTED.", "Application_Start()", "Global.asax.cs", "Landscape.Streaming");
         }
     }
 }

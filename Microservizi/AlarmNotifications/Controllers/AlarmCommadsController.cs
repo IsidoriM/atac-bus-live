@@ -9,7 +9,7 @@ using System.Net.Http;
 using System.Net;
 using System.Web;
 using System.Web.Http;
-using Landscape.LogController;
+
 
 namespace Landscape.AlarmNotifications.Controllers
 {
@@ -31,8 +31,6 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpPost, Route("AlarmCommandsUpd")]
@@ -50,8 +48,6 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [HttpGet, Route("AlarmCommandsDel/{AlarmCommandsID}")]
@@ -69,8 +65,6 @@ namespace Landscape.AlarmNotifications.Controllers
             {
                 return e.Handle(Request, AdtAction.GENERIC_MICROSERVICE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
     }

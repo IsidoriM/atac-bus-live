@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
-using Landscape.LogController;
+
 
 
 namespace Landscape.CurrentDeviceStatus
@@ -38,7 +38,7 @@ namespace Landscape.CurrentDeviceStatus
             }
             catch (Exception ex)
             {
-                Log.WriteError("ERROR StreamClean.Elapsed: " + ex.Message, "StatusTimer_Elapsed", "StreamClean", "Landscape.CurrentDeviceStatus", ex);
+                //Log.WriteError("ERROR StreamClean.Elapsed: " + ex.Message, "StatusTimer_Elapsed", "StreamClean", "Landscape.CurrentDeviceStatus", ex);
             }
         }
     }
