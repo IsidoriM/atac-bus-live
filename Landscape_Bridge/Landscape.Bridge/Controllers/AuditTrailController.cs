@@ -113,7 +113,7 @@ namespace Landscape.Server.Controllers
         public static LogDati FromAuditTrail(AuditTrail item, Exception ex = null)
         {
             string user = $"{item.AuditTrailUserGivenName} {item.AuditTrailUserSurname}";
-            user = user.Length < 2 ? "" : user;
+            user = user.Length < 2 ? "" : $"({user})";
 
             return new LogDati
             {
@@ -126,7 +126,7 @@ namespace Landscape.Server.Controllers
                 logCom = new LogParCom
                 {
                     IpAdress = item.AuditTrailIPAddress,
-                    User = $"{user}",
+                    User = $"{item.AuditTrailUserName}{user}",
                     Thread = $"{((AdtEntityType)item.AuditTrailEntityID)}.{((AdtAction)item.AuditTrailActionTypeID)}",
                     Microservizio = $"{item.AuditTrailController}.{item.AuditTrailFunction}"
                 }
