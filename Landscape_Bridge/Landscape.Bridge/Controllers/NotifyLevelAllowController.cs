@@ -11,13 +11,14 @@ using Landscape.DB.DAL;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("NotifyLevelAllow")]
     public class NotifyLevelAllowController : ApiController
 	{
-		[Authorize(Roles= "Admin, Operator")]
+		[CustomAuthorize]
         [HttpGet, Route("NotifyLevelAllowAttribGet/{DeviceID}")]
         public HttpResponseMessage NotifyLevelAllowAttribGetAsync(int DeviceID)
 		{
@@ -31,8 +32,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

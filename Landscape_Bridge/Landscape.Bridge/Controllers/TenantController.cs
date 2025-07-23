@@ -19,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Tenant")]
     public class TenantController : ApiController
     {
-        [Authorize(Roles = "Admin, System, Operator, AcsOperator")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantGet/{TenantID}/{TenantName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage TenantGetAsync(int TenantID, string TenantName, int PageNumber, int PageSize)
         {
@@ -28,14 +28,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Tenant/TenantGet/{TenantID.ToString()}/{TenantName}/{PageNumber.ToString()}/{PageSize.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin, Operator, AcsOperator")]
+        [CustomAuthorize]
         [HttpGet, Route("TenantUserGet/{UserID}")]
         public HttpResponseMessage TenantUserGetAsync(int UserID)
         {
@@ -44,7 +43,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Tenant/TenantUserGet/{UserID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -60,7 +58,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Tenant/TenantImgGet/{TenantID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -99,7 +96,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl("Tenant/TenantUpd");
                 return this.CallPost(command, parameter);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -117,7 +113,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Tenant/TenantDel/{TenantID.ToString()}/{UserID.ToString()}/{RoleID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);

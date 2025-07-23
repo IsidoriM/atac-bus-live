@@ -32,11 +32,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("IconUpd")]
 		public HttpResponseMessage IconUpdAsync(Icon Item)
 		{
@@ -51,11 +49,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("IconDel/{IconID}")]
 		public HttpResponseMessage IconDelAsync(int IconID)
 		{
@@ -69,10 +65,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
-
-
     }
 }

@@ -48,8 +48,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [CustomAuthorize]
@@ -66,11 +64,8 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpPost, Route("ProcedureUpd")]
         public HttpResponseMessage ProcedureUpdAsync(Procedure Item)
@@ -86,11 +81,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("ProcedureDel/{ProcedureID}")]
         public HttpResponseMessage ProcedureDelAsync(int ProcedureID)
         {

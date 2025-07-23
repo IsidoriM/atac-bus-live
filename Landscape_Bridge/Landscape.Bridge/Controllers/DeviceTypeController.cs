@@ -52,7 +52,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [CustomAuthorize]
         [HttpPost, Route("DeviceTypeUpd")]
         public HttpResponseMessage DeviceTypeUpdAsync(DeviceType Item)
@@ -72,7 +72,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceTypeDel/{DeviceTypeID}")]
         public HttpResponseMessage DeviceTypeDelAsync(int DeviceTypeID)
         {

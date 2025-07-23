@@ -46,8 +46,6 @@ namespace Landscape.Server.Controllers
         [HttpPost, Route("ProcedureStepUpd")]
         public HttpResponseMessage ProcedureStepUpdAsync(ProcedureStep Item)
         {
-            
-
             try
             {
                 StringContent parameter = core.Content<ProcedureStep>(Item);
@@ -61,7 +59,6 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpGet, Route("ProcedureStepDel/{ProcedureStepID}")]
         public HttpResponseMessage ProcedureStepDelAsync(int ProcedureStepID)
@@ -80,14 +77,11 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, Operator")]
         [CustomAuthorize]
         [HttpGet, Route("ProcedureStepSwp/{ProcedureStepID1}/{ProcedureStepID2}/{ProcedureStepOrder1}/{ProcedureStepOrder2}")]
         public HttpResponseMessage ProcedureStepSwpAsync(int ProcedureStepID1, int ProcedureStepID2,
-                                                    int ProcedureStepOrder1, int ProcedureStepOrder2)
+                                                        int ProcedureStepOrder1, int ProcedureStepOrder2)
         {
-            
-
             try
             {
                 string command = core.getUrl($"ProcedureStep/ProcedureStepSwp/{ProcedureStepID1.ToString()}/{ProcedureStepID2.ToString()}/{ProcedureStepOrder1.ToString()}/{ProcedureStepOrder2.ToString()}");

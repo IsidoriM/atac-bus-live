@@ -10,7 +10,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("AcsBadgeCategoryImport")]
     public class AcsBadgeCategoryImportController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("GetResponse/{RequestID}")]
         public HttpResponseMessage GetResponse(string RequestID)
         {
@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
             return bridge.CallGet(command);
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator")]
+        [CustomAuthorize]
         [HttpPost, Route("ImportFile")]
         public HttpResponseMessage ImportFile(AcsFile Item)
         {

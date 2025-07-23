@@ -5,8 +5,6 @@ VisualStudioVersion = 17.11.35431.28
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.Bridge", "Landscape.Bridge\Landscape.Bridge.csproj", "{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallBridge", "CallBridge\CallBridge.csproj", "{4FEFD564-EE27-41F6-8E88-F536BA2459C9}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape.DB", "..\Condivisi\Landscape_DB\Landscape.DB\Landscape.DB.csproj", "{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Landscape_ActiveDirectory_Lib", "..\Condivisi\Landscape_ActiveDirectory_Lib\Landscape_ActiveDirectory_Lib.csproj", "{C0ECA407-D0C2-4EB1-80E1-4742381BE1B1}"
@@ -25,10 +23,6 @@ Global
 		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E3336E4E-A93E-474F-BF7B-9C6CD759BFB2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4FEFD564-EE27-41F6-8E88-F536BA2459C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4FEFD564-EE27-41F6-8E88-F536BA2459C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4FEFD564-EE27-41F6-8E88-F536BA2459C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4FEFD564-EE27-41F6-8E88-F536BA2459C9}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CB921AD9-BDD5-43B7-A012-BEBCB2826C3A}.Release|Any CPU.ActiveCfg = Release|Any CPU

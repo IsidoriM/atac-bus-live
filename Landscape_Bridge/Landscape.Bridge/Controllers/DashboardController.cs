@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using Landscape.Server;
 using CallingClasses;
 using DocumentFormat.OpenXml.Drawing.Charts;
+using Landscape.Bridge.Helpers;
 
 
 namespace Landscape.Bridge.Controllers
@@ -21,7 +22,7 @@ namespace Landscape.Bridge.Controllers
     [RoutePrefix("Dashboard")]
     public class DashboardController : ApiController
     {
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpGet, Route("DashAcsUsersTenantStatsGet")]
         public HttpResponseMessage DashAcsUsersTenantStatsGetAsync()
         {
@@ -40,7 +41,7 @@ namespace Landscape.Bridge.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpGet, Route("DashAcsUserCountByTenantGet")]
         public HttpResponseMessage DashAcsUserCountByTenantGetAsync()
         {
@@ -59,7 +60,7 @@ namespace Landscape.Bridge.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpGet, Route("DashSiteAndSubByTenantGet/{TenantID}")]
         public HttpResponseMessage DashSiteAndSubByTenantGetAsync(int TenantID)
         {
@@ -78,7 +79,7 @@ namespace Landscape.Bridge.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpGet, Route("DashCountInfoForDashboardGet")]
         public HttpResponseMessage DashCountInfoForDashboardGetAsync()
         {
@@ -97,7 +98,7 @@ namespace Landscape.Bridge.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpPost, Route("DashUserLoginHistoryGet")]
         public HttpResponseMessage DashUserLoginHistoryGetAsync(DashUserLoginHistoryRequest param)
         {
@@ -125,7 +126,7 @@ namespace Landscape.Bridge.Controllers
         }
             
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpGet, Route("DashDeviceCountByTenantGet/{TenantID}")]
         public HttpResponseMessage DashDeviceCountByTenantGetAsync(int TenantID)
         {
@@ -144,7 +145,7 @@ namespace Landscape.Bridge.Controllers
             
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly")]
+        [CustomAuthorize]
         [HttpPost, Route("DashTenantAccessHistoryGet")]
         public HttpResponseMessage DashTenantAccessHistoryGet(DashTenantAccessHistoryRequest param)
         {

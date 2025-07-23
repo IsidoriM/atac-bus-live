@@ -1,6 +1,7 @@
 using CallBridge;
 using corespace;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("DeviceBrand")]
 	public class DeviceBrandController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
         [HttpGet, Route("DeviceBrandGet/{DeviceBrandID}/{PageNumber}/{PageSize}/{DeviceBrandName}")]
         public HttpResponseMessage DeviceBrandGetAsync(int DeviceBrandID, int PageNumber, int PageSize, String DeviceBrandName)
 		{
@@ -35,7 +36,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("DeviceBrandUpd")]
 		public HttpResponseMessage DeviceBrandUpdAsync(DeviceBrand Item)
 		{
@@ -54,7 +55,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("DeviceBrandDel/{DeviceBrandID}")]
 		public HttpResponseMessage DeviceBrandDelAsync(int DeviceBrandID)
 		{

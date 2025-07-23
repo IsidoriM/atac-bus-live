@@ -39,7 +39,6 @@ namespace Landscape.Server.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System, Technician")]
         [CustomAuthorize]
         [HttpGet, Route("StatValueDeviceModelGet")]
         public HttpResponseMessage StatValueDeviceModelGetAsync()
@@ -58,7 +57,6 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpPost, Route("DeviceModelUpd")]
         public HttpResponseMessage DeviceModelUpdAsync(DeviceModel Item)
@@ -78,7 +76,6 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpGet, Route("DeviceModelDel/{DeviceModelID}")]
         public HttpResponseMessage DeviceModelDelAsync(int DeviceModelID)

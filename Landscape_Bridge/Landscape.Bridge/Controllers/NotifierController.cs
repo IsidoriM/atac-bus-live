@@ -36,49 +36,37 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Notifier/FormatAlarmText/{MultiattribID.ToString()}/{MultiAttribStateID.ToString()}/{DeviceID.ToString()}/{ConfigID.ToString()}/{ConfigValue.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "System")]
         [CustomAuthorize]
         [HttpPost, Route("SendEmail")]
         public HttpResponseMessage SendEmailAsync(Email email)
         {
-            
-
             try
             {
                 StringContent parameter = core.Content<Email>(email);
                 string command = core.getUrl("Notifier/SendEmail");
                 return this.CallPost(command, parameter);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
         }
 
-        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpGet, Route("UpdateConfig")]
         public HttpResponseMessage UpdateConfigAsync()
         {
-           
-
             try
             {
                 string command = core.getUrl($"Notifier/UpdateConfig");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);

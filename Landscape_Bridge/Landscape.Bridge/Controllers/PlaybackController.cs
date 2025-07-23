@@ -16,13 +16,14 @@ using System.IO;
 using CallBridge;
 using corespace;
 using System.Threading.Tasks;
+using Landscape.Bridge.Helpers;
 
 namespace Landscape.Server.Controllers
 {
     [RoutePrefix("Playback")]
     public class PlaybackController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PlaybackInfoGet/{StatusHistoryID}")]
         public HttpResponseMessage PlaybackInfoGetAsync(int StatusHistoryID)
         {
@@ -37,8 +38,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
 }

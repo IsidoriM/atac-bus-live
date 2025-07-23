@@ -18,7 +18,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("Config")]
     public class ConfigController : ApiController
     {
-        [Authorize(Roles = "Admin, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ConfigGet/{ConfigID}/{ConfigIDMin}/{ConfigIDMax}")]
         public HttpResponseMessage ConfigGetAsync(int ConfigID, int ConfigIDMin, int ConfigIDMax)
         {
@@ -36,7 +36,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, System")]
+        [CustomAuthorize]
         [HttpGet, Route("ConfigGetByName/{ConfigName}")]
         public HttpResponseMessage ConfigGetByNameAsync(String ConfigName)
         {

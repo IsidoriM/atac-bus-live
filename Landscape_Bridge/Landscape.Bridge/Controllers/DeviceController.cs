@@ -97,12 +97,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
-
         }
 
-        [Authorize(Roles = "Admin, System, Operator")]
+        [CustomAuthorize]
         [HttpGet, Route("DeviceModelSet/{DeviceID}/{DeviceModelID}")]
         public HttpResponseMessage DeviceModelSetAsync(int DeviceID, int DeviceModelID)
         {
@@ -117,8 +114,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
         [CustomAuthorize]
@@ -135,10 +130,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-            
         }
 
-        [Authorize(Roles= "Admin, Operator")]
+        [CustomAuthorize]
 		[HttpGet, Route("DeviceDel/{DeviceID}")]
 		public HttpResponseMessage DeviceDelAsync(int DeviceID)
 		{
@@ -154,8 +148,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
         [CustomAuthorize]
@@ -181,8 +173,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
 
         }
     }

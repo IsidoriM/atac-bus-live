@@ -24,7 +24,7 @@ namespace Landscape.Server.Controllers
     public class LocationController : ApiController
     {
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationAdminGet/{LocationID}/{ParentLocationID}/{SiteID}/{PlanID}/{PageNumber}/{PageSize}/{LocationName}")]
         public HttpResponseMessage LocationAdminGetAsync(int LocationID, int ParentLocationID, int SiteID, int PlanID, int PageNumber, int PageSize, String LocationName)
         {
@@ -204,7 +204,7 @@ namespace Landscape.Server.Controllers
            
         }
 
-        [Authorize(Roles = "Admin, Operator, System")]
+        [CustomAuthorize]
         [HttpGet, Route("LocationTenantGet/{LocationID}")]
         public HttpResponseMessage LocationTenantGetAsync(int LocationID)
         {
@@ -264,10 +264,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
-           
-
         }
     }
 }

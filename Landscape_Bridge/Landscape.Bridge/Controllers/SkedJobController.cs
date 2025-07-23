@@ -19,7 +19,7 @@ namespace Landscape.Server.Controllers
     [RoutePrefix("SkedJob")]
     public class SkedJobController : ApiController
     {
-        [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedJobGet/{SkedJobID}/{SkedJobSiteID}/{SkedJobName}/{PageNumber}/{PageSize}")]
         public HttpResponseMessage SkedJobGetAsync(int SkedJobID, int SkedJobSiteID, String SkedJobName, int PageNumber, int PageSize)
         {
@@ -28,14 +28,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"SkedJob/SkedJobGet/{SkedJobID.ToString()}/{SkedJobSiteID.ToString()}/{SkedJobName}/{PageNumber.ToString()}/{PageSize.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
         }
 
-        [Authorize(Roles = "Admin, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("SkedDayJobGet/{SkedStartDate}/{SkedEndDate}/{SkedJobSiteID}")]
         public HttpResponseMessage SkedDayJobGetAsync(String SkedStartDate, String SkedEndDate, int SkedJobSiteID)
         {
@@ -44,7 +43,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"SkedJob/SkedDayJobGet/{SkedStartDate}/{SkedEndDate}/{SkedJobSiteID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -61,7 +59,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl("SkedJob/SkedJobUpd");
                 return this.CallPost(command, parameter);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
@@ -77,7 +74,6 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"SkedJob/SkedJobDel/{SkedJobID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);

@@ -1,6 +1,7 @@
 using CallBridge;
 using CallingClasses;
 using corespace;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("Auth")]
 	public class AuthController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
 		[HttpGet, Route("AuthGet/{AuthID}")]
 		public HttpResponseMessage AuthGetAsync(int AuthID)
 		{
@@ -26,16 +27,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Auth/AuthGet/{AuthID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("AuthUpd")]
 		public HttpResponseMessage AuthUpdAsync(Auth Item)
 		{
@@ -45,16 +43,13 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl("Auth/AuthUpd");
                 return this.CallPost(command, parameter);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("AuthDel/{AuthID}")]
 		public HttpResponseMessage AuthDelAsync(int AuthID)
 		{
@@ -63,12 +58,10 @@ namespace Landscape.Server.Controllers
                 string command = core.getUrl($"Auth/AuthDel/{AuthID.ToString()}");
                 return this.CallGet(command);
             }
-
             catch (Exception e)
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-           
         }
     }
 }

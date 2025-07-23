@@ -58,7 +58,7 @@ namespace Landscape.Server.Controllers
 
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("CommandTypeUpd")]
 		public HttpResponseMessage CommandTypeUpdAsync(Landscape.DB.DML.CommandType Item)
 		{
@@ -78,7 +78,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("CommandTypeDel/{CommandTypeID}")]
 		public HttpResponseMessage CommandTypeDelAsync(int CommandTypeID)
 		{

@@ -45,11 +45,8 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
         [CustomAuthorize]
         [HttpGet, Route("PlanImgGet/{PlanID}/{SiteID}")]
         public HttpResponseMessage PlanImgGetAsync(int PlanID, int SiteID)
@@ -65,11 +62,9 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles = "Admin, AcsOperator, Operator, ReadOnly, System")]
+        [CustomAuthorize]
         [HttpGet, Route("PlanThumbGet/{PlanID}/{SiteID}")]
         public HttpResponseMessage PlanThumbGetAsync(int PlanID, int SiteID)
         {
@@ -84,8 +79,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-
         }
 
         [CustomAuthorize]
@@ -113,7 +106,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles = "Admin")]
+        [CustomAuthorize]
         [HttpGet, Route("PlanDel/{PlanID}")]
         public HttpResponseMessage PlanDelAsync(int PlanID)
         {

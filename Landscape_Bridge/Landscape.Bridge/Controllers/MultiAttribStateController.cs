@@ -67,11 +67,8 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-            
         }
 
-        [Authorize(Roles = "Admin")]
         [CustomAuthorize]
         [HttpGet, Route("MultiAttribStateDel/{MultiAttribStateID}")]
         public HttpResponseMessage MultiAttribStateDelAsync(int MultiAttribStateID)
@@ -86,8 +83,6 @@ namespace Landscape.Server.Controllers
             {
                 return e.Handle(Request, this, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
             }
-
-           
         }
     }
     //public class datiMAS

@@ -1,6 +1,7 @@
 using CallBridge;
 using corespace;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Landscape.Bridge.Helpers;
 using Landscape.DB.BLL;
 using Landscape.DB.DAL;
 using Landscape.DB.DML;
@@ -17,7 +18,7 @@ namespace Landscape.Server.Controllers
 	[RoutePrefix("DeviceStatusIcon")]
 	public class DeviceStatusIconController : ApiController
 	{
-		[Authorize(Roles= "Admin, AcsOperator, Operator, ReadOnly, System")]
+		[CustomAuthorize]
         [HttpGet, Route("DeviceStatusIconGet/{DeviceStatusIconID}/{PageNumber}/{PageSize}/{DeviceTypeName}")]
         public HttpResponseMessage DeviceStatusIconGetAsync(int DeviceStatusIconID, int PageNumber, int PageSize, String DeviceTypeName)
 		{
@@ -35,7 +36,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpPost, Route("DeviceStatusIconUpd")]
 		public HttpResponseMessage DeviceStatusIconUpdAsync(DeviceStatusIcon Item)
 		{
@@ -54,7 +55,7 @@ namespace Landscape.Server.Controllers
             
         }
 
-        [Authorize(Roles="Admin")]
+        [CustomAuthorize]
 		[HttpGet, Route("DeviceStatusIconDel/{DeviceStatusIconID}")]
 		public HttpResponseMessage DeviceStatusIconDelAsync(int DeviceStatusIconID)
 		{
