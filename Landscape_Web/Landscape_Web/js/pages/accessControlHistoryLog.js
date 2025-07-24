@@ -1,0 +1,815 @@
+﻿var buildVmEval;
+var pageSize = 10;
+var imgOk = false;
+
+
+var stickyTable = null;
+var loadPresetScheduled = false;
+var presetFilter = null;
+
+const nameFilterDB = 'TableColumns_HistoryLog';
+const nameUniqueTable = 'HistoryLog1';
+
+// filter
+var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogMacro, searchTextGroup,
+    searchTextLogGivenName, searchTextLogUserName, searchTextLogLastName, searchTextLogTenant,
+    searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextController, searchTextLogFunction = null;
+
+// Liste
+var actions, types, macroAreas = null;
+
+
+// On Search AREA
+function onSearchLogId(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="number" id="searchTextLogID_Input"
+                    value="${searchTextLogID && searchTextLogID !== 0 ? searchTextLogID : ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = Number(document.getElementById("searchTextLogID_Input").value);
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogID = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogID_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter Action  => checkBox
+function onSearchLogAction(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerA" class="div-body-dialog-bootbox">
+                    ${reduceSelect(actions).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextLogActions && searchTextLogActions.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(actions));
+                    searchTextLogActions = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();    
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerA input:checked'))
+                        .map(input => Number( input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(actions));
+                    searchTextLogActions = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerA");
+                    return false;
+                }
+            },
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerA");
+        $('#checkboxContainerA').click(function (e) {
+            updateButtonSelectAll("checkboxContainerA");
+        });
+        activeDragBootbox();
+    });
+}
+
+// filter Type  => checkBox
+function onSearchLogType(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelect(types).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextLogActions && searchTextLogActions.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(types));
+                    searchTextLogActions = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(types));
+                    searchTextLogActions = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
+                }
+            },
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerT");
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
+        activeDragBootbox();
+    });
+}
+
+
+
+
+/*  Funzioni che mappano le liste per select e checbox */
+function reduceSelect(type) {
+
+    return tenants.map(tenant => ({
+        text: tenant.TenantName,
+        value: tenant.TenantID
+    }));
+}
+function reduceSelectGeneral(list) {
+
+    return list.map(item => ({
+        text: item.Name,
+        value: item.Id,
+    }));
+}
+
+
+// Clear All filter
+function clearAllFilter() {
+
+    stickyTable.resetAllFilter(filterConfig, 'log')
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
+function attachFocusAndEnter(elementId) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    // Imposta il focus sull'elemento
+    element.focus();
+
+    // Aggiunge un listener per il keydown
+    element.onkeydown = function (e) {
+        if (e.key === 'Enter') { // Simula il click sul pulsante "Applica" 
+            let confirmButton = document.querySelector(".bootbox .btn-primary"); // Trova il pulsante OK 
+            if (confirmButton) {
+                confirmButton.click();
+            }
+        }
+    }
+}
+
+// VARIABILE DI CONFIGUARZIONE
+const filterConfig = [
+    {
+        field: "id",
+        label: "§§TBL/ID",
+        order: "AuditTrailID",
+        get filter_value() { return searchTextLogID; },
+        set filter_value(value) { return searchTextLogID = value; },
+
+        type: "number",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
+    },
+    {
+        field: "givenname",
+        label: "§§TBL/GIVENNAME",
+        order: "AuditTrailLastName",
+        get filter_value() { return searchTextLogGivenName; },
+        set filter_value(value) { return searchTextLogGivenName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro GivenName: ${value}`)
+    },
+    {
+        field: "lastname",
+        label: "§§TBL/LASTNAME",
+        order: "AuditTrailLastName",
+        get filter_value() { return searchTextLogLastName; },
+        set filter_value(value) { return searchTextLogLastName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro LastName: ${value}`)
+    },
+    {
+        field: "username",
+        label: "§§TBL/USERNAME",
+        order: "AuditTrailUserName",
+        get filter_value() { return searchTextLogUserName; },
+        set filter_value(value) { return searchTextLogUserName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Name: ${value}`)
+    },
+
+    {
+        field: "tenant",
+        label: "§§TBL/TENANT",
+        order: "TenantName",
+        get filter_value() { return searchTextAcsGateGroupTenant; },
+        set filter_value(value) { return searchTextAcsGateGroupTenant = value; },
+
+        type: "checkbox",
+
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
+    },
+    {
+        field: "action",
+        label: "§§TBL/ACTION",
+        order: "AuditTrailActionName",  // check nomi
+        get filter_value() { return searchTextLogActions; },
+        set filter_value(value) { return searchTextLogActions = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(actions); },
+
+        funzioneCallback: (value) => console.log(`Filtro ACTIONs: ${value}`)
+    },
+    {
+        field: "type",
+        label: "§§TBL/TYPE",
+        order: "AuditTrailActionTypeName",  // check nomi
+        get filter_value() { return searchTextLogTypes; },
+        set filter_value(value) { return searchTextLogTypes = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(types); },
+
+        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
+    },
+    {
+        field: "macro",
+        label: "§§TBL/MACRO",
+        order: "AuditTrailMacro",  // check nomi
+        get filter_value() { return searchTextLogMacro; },
+        set filter_value(value) { return searchTextLogMacro = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(macroAreas); },
+
+        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
+    },
+    {
+        field: "date",
+        label: "§§TBL/Date",
+        order: "AuditTrailDate",
+        get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
+        set filter_value(value) { return searchAcsUserBirthDate = value; },
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro data: ${value}`)
+    },
+    {
+        field: "ip",
+        label: "§§TBL/IP",
+        order: "AuditTrailIP",
+        get filter_value() { return searchTextLogIP; },
+        set filter_value(value) { return searchTextLogIP = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro IP: ${value}`)
+    },
+];
+
+
+function dataGet() {
+    // lookup log
+    _api("getList", "LookupService", "LookupAuditTrailGet", '', getLookupsLogs);
+}
+function getNextPage() {
+    pagingPageNumber++;
+    var obj = mappingLogsForSearch()
+    _api("GetObjObj", "AuditTrail", "AuditTrailFilterGet", obj, getItem);
+}
+
+function getPrevPage() {
+    pagingPageNumber--;
+    var obj = mappingLogsForSearch()
+    _api("GetObjObj", "AuditTrail", "AuditTrailFilterGet", obj, getItem);
+}
+
+
+function mappingLogsForSearch() {
+
+    // Array - Checkbox
+    var searchTenant = searchTextLogTenant ? tenants
+        .filter(element => searchTextLogTenant.includes(element.TenantID))
+        .map(element => element.TenantID) : null;
+    var searchTenantIds = [];
+    if (searchTenant) {
+        searchTenantIds = searchTenant;
+    }
+
+    // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
+    if (searchTextLogID == 0)
+        searchTextLogID = null;
+
+    // ORDER
+    // console.log(stickyTable.orderTableX)
+    let prop_order = order_prop = null;
+
+    if (stickyTable.orderTableX != null) {
+        prop_order = stickyTable.orderTableX.split('-');
+        order_prop = filterConfig.filter(x => x.field == prop_order[1]);
+    }
+
+    var item = {
+        AuditTrailID: searchTextLogID,
+        AuditTrailUserName: null,
+        AuditTrailUserGivenName: null,
+        AuditTrailUserSurname: null,
+        AuditTrailIPAddress: null,
+        AuditTrailDateStart: null,
+        AuditTrailDateEnd: null,
+        AuditTrailTypeIDs: null, // [],
+        AuditTrailEntityIDs: null, // [],
+        AuditTrailActionTypeIDs: null, // [],
+        AuditTrailTenantIDs: null ,//searchTenantIds, // [],
+
+        OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
+        OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
+        PageNumber: pagingPageNumber, //ok
+        PageSize: pagingPageSize  //ok
+    };
+
+    return item;
+}
+function mapIdObj(obj) {
+    return obj != 0 ? obj : null;
+}
+function getLookupsLogs(result) {
+    if (result == -1)
+        return;
+
+    actions = result.AuditTrailActionTypes;
+    types = result.AuditTrailTypes;
+    macroAreas = result.AuditTrailEntities;
+}
+
+// Setta riga
+function getItem(result) {
+    console.log(result)
+    if (result == -1) {
+        $.alert(msgItemNotFound, { type: 'info' });
+        return;
+    }
+
+    if (result.List.length == 0) {
+        $.alert(msgItemNotFound, { type: 'info' });
+        $("#numRecTotale").text("0/0");
+    }
+    else {
+        $("#tblData")[0].style.visibility = "visible";
+        $("#tdPaging")[0].style.visibility = "visible";
+        $("#divEmpty")[0].style.visibility = "collapse";
+        $("#divTotale")[0].style.visibility = "visible";
+
+        /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
+
+        var targetElement = document.getElementById("numRecTotale");
+
+        if (targetElement && !document.getElementById("inputNumRecTotale")) {
+            // Crea l'input text
+            var inputElement = document.createElement("input");
+            inputElement.id = 'inputNumRecTotale'
+            inputElement.type = "number";
+            inputElement.className = "formInput";
+            inputElement.style.width = '50px';
+            inputElement.value = result.List.length; // Usa la variabile di ambiente
+            inputElement.onchange = newGet;
+
+            // Inserisci l'input PRIMA di numRecTotale
+            targetElement.parentNode.insertBefore(inputElement, targetElement);
+        }
+
+        $("#numRecTotale").text("/" + result._TotalCount);
+    }
+
+    items = result.List;
+
+    $.each(items, function (index, value) {
+
+        // AuditTrailGroup 
+        value['AuditTrailGroup'] = createGroupColor(value.AuditTrailGroupID);
+
+        value['HtmlMessageLog'] = formatMessageHtml(value.AuditTrailMessage);
+    });
+
+
+    if (typeof result == "undefined")
+        updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+    else {
+        if (pagingPageNumber > result._TotalPages)
+            pagingPageNumber--;
+
+        updatePagingFilterTable(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
+        $("[name='layout_paging']").addClass("orizontal");
+    }
+
+    // apri tab al click
+    document.querySelectorAll('.json-table-wrapper').forEach(wrapper => {
+        wrapper.addEventListener('click', function (e) {
+            e.stopPropagation();
+            document.querySelectorAll('.json-table-wrapper.expanded').forEach(el => {
+                if (el !== this) {
+                    el.classList.remove('expanded');
+                }
+            });
+            this.classList.toggle('expanded');
+        });
+    });
+ 
+}
+
+function createGroupColor(groupID) {
+    if (!groupID)
+        return;
+    // Funzione hash semplice per ottenere un numero da una stringa
+    function hashCode(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        return hash;
+    }
+
+    // Converte il numero hash in un colore HSL
+    function intToHSL(i) {
+        const hue = i % 360;
+        return `hsl(${hue}, 70%, 60%)`; // Colori vivaci e leggibili
+    }
+
+    const color = intToHSL(hashCode(groupID));
+    //  <i class="fa-solid fa-layer-group"></i>
+
+    // Restituisce un'icona SVG colorata (puoi personalizzarla)
+  /*
+    const icon = `
+        <svg width="25" height="25" style="top: 7px;position: relative;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="40" fill="${color}" />
+        </svg>
+    `;
+
+     const icon = `
+     <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
+    `;
+  */
+    const icon = `
+     <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
+    `;
+    return icon;
+}
+
+
+function formatMessageHtml(data) {
+    let parsedData;
+
+    // Se è una stringa, prova a fare il parse
+    try {
+        parsedData = typeof data === 'string' ? JSON.parse(data) : data;
+    } catch (e) {
+      //  console.log(data)
+        return `<div style="color: #ff8383;"> ${data}</div>`;
+    }
+
+    // Costruzione righe della tabella
+    const rows = Object.entries(parsedData).map(([key, value]) => {
+        return `<tr><td class="json-key">${key}</td><td class="json-value">${value}</td></tr>`;
+    }).join('');
+
+    // Stile CSS
+    const style = `
+        <style>
+            .json-table-wrapper {
+                max-width: 100%;
+                overflow: hidden;
+                height: 40px;
+                transition: height 0.3s ease;
+                border-radius: 6px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                cursor: pointer;
+                background-color: #f9f9f9;
+                border: 2px solid #ddd;
+                margin: 2px;
+                max-height: 230px !important;
+                overflow-y: scroll;
+            }
+
+            .expanded  {
+                height: auto;
+                max-height: 230px;
+                overflow: auto;
+                z-index: 10;
+            }
+
+            .json-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 13px;
+            }
+
+            .json-table td {
+                padding: 6px 10px;
+                border-bottom: 1px solid #ddd !important;
+                vertical-align: top;
+            }
+
+            .json-key {
+                font-weight: bold !important;
+                color: #4CAF50;
+                width: 150px  !important;
+                max-width:150px   !important;
+                min-width:150px   !important;
+                white-space: nowrap;
+                border:1px solid red;
+            }
+
+            .json-value {
+                color: #333;
+                word-break: break-word;
+                text-wrap-mode: nowrap;
+                padding-right: 10px !important;
+
+            }
+        </style>
+    `;
+
+    // Output HTML
+    return `${style}<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
+    
+
+`;
+}
+ 
+
+
+function formatMessageHtml_Simple(data) {
+    const jsonString = JSON.stringify(data, null, 2); // Formatta il JSON con indentazione
+
+
+    const style = `
+        <style>
+            .json-box-wrapper {
+                position: relative;
+                display: inline-block;
+                max-width: 100%;
+            }
+
+            .json-box {
+                background-color: #f5f5f5;
+                border-left: 5px solid #4CAF50;
+                padding: 8px;
+                font-family: 'Courier New', monospace;
+                font-size: 13px;
+                color: #333;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                max-width: 100%;
+                height: 40px;
+                overflow: hidden;
+                border-radius: 6px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .json-box-wrapper:hover .json-box {
+                height: auto;
+                max-height: 400px;
+                overflow: auto;
+                z-index: 10;
+            }
+        </style>
+    `;
+
+
+ 
+
+
+    return `${style}<div class="json-box-wrapper"><div class="json-box">${jsonString}</div></div>`;
+}
+
+
+// Rendering view column  funzione aspx
+function SetPresetViewTable(elements, data) {
+
+    if (!loadPresetScheduled) {
+        loadPresetScheduled = true;
+        // Usa ko.tasks.schedule per eseguire la funzione dopo che tutti i binding sono completati.
+        ko.tasks.schedule(function () {
+            usrCfgGet('AccessControlHistoryLog.aspx', function (result) {
+                this.presetFilter = result;
+
+                if (presetFilter != null) {
+                    // Supponiamo che l'intera area dell'aggiornamento (ad esempio, la tabella) sia contenuta in un elemento con id "tableContainer"
+                    var container = document.querySelector(".table-test");
+
+                    if (container) {
+                        // Nascondi il container per evitare il flickering durante l'update
+                        container.style.visibility = "hidden";
+                    }
+                    let val = presetFilter.filter(x => x.UserCfgKeyName == nameFilterDB);
+                    let hide = false;
+                    if (val != null && val.length > 0) {
+                        var userConfig = val[0].UserCfgValue;
+                        Object.keys(userConfig).forEach(key => {
+                            // Se il valore è false, aggiornare il checkbox e generare l'evento change
+                            if (!userConfig[key]) {
+                                hide = true;
+                                let checkbox = document.getElementById(key);
+                                if (checkbox) {
+                                    $("#" + key).prop("checked", false);
+                                    checkbox.dispatchEvent(new Event('change'));
+                                }
+                            }
+                        });
+                    }
+                    if (hide) {
+                        document.querySelector(".fa-eye").classList.add("hide-icon-eye");
+                    } else {
+                        document.querySelector(".fa-eye").classList.remove("hide-icon-eye");
+                    }
+
+                    // Una volta terminato l'update, ripristina la visibilità (questo genera un unico reflow)
+                    if (container) {
+                        container.style.visibility = "visible";
+                    }
+                }
+                // Resetta il flag in modo da permettere chiamate future se l'array cambia.
+                loadPresetScheduled = false;
+            });
+            loadPresetScheduled = false;
+        });
+    }
+}
+
+function SavePresetViewTable() {
+
+    const checkboxes = document.querySelectorAll('.filter-row-section-1 input[type="checkbox"]');
+    const checkboxData = {};
+
+    checkboxes.forEach(checkbox => {
+        checkboxData[checkbox.id] = checkbox.checked;
+    });
+
+    const jsonString = JSON.stringify(checkboxData);
+
+    usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
+        // console.log(result); // Stampalo per verificare il risultato
+        if (result < 0) {
+            console.error('Error on save selection.')
+        }
+    });
+}
+
+function selectedID() {
+    var item = pagingViewModel.selected();
+    if (item == null) return null;
+    return typeof item.AcsGateGroupID == "function" ? item.AuditTrailID() : item.AuditTrailID;
+}
+
+function onSelectionChanged() {
+    if (selectedID() != null) {
+
+        $(document).ajaxStop(function () {
+            $(this).unbind("ajaxStop");
+           
+        });
+    }
+}
+
+function newGet(e) {
+    let value = parseInt(e.target.value);
+
+    if (isNaN(value) || value < 1) {
+        e.target.value = 1;
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
+    }
+    e.target.blur();
+    e.target.focus();
+    pagingPageNumber = 0;
+    pagingPageSize = value;
+    //LoadPresetViewTable();
+    getNextPage();
+}
+
+
+$(document).ready(function () {
+    debugger;
+    dataGet();
+    
+    stickyTable = new StickyTable('tblData', nameUniqueTable)
+
+    $(document).ajaxStop(function () {
+        $(this).unbind("ajaxStop");
+        debugger;
+
+        buildVmEval = "";
+
+ 
+        pagingPageSize = pageSize;
+        getNextPage();
+    });
+});
+
