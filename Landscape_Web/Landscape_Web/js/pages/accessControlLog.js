@@ -205,11 +205,9 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged) {
 
         pagingViewModel.alarmsCount = ko.observable(0);
         self.Tenants = ko.observableArray([]);
-        self.selectedTenants = ko.observableArray([]);
 
-        // se ho un solo tenant lo seleziono
-        if(_vars.Tenants.length == 1)
-            self.selectedTenants = ko.observableArray([_vars.Tenants[0].TenantID]);
+        //seleziono tutti i tenants dell'utente
+        self.selectedTenants = ko.observableArray(_vars.Tenants.map(function (tenant) { return tenant.TenantID; }));
 
         pagingViewModel.eventColor = function (AcsEventID, ColorText) {
 
