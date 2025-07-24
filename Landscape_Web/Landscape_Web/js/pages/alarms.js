@@ -270,7 +270,7 @@ function AlarmViewModel() {
         var result;
 
         result = ko.utils.arrayFilter(self.locations(), function (x) {
-            return (tenants.length == 0 || tenants.indexOf(x.TenantID()) != -1) &&
+            return (tenants.length == 0 || tenants.indexOf(x.SiteTenantID()) != -1) &&
                 (!siteID || x.LocationSiteID() === siteID);
         });
 
