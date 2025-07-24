@@ -363,6 +363,9 @@ namespace CallBridge
                 case "User":
                     port = "5012"
                 ; break;
+                case "AuditTrail":
+                    port = "5012"
+                ; break;
 
             }
             string Url = $"http://localhost:{port}/{apiUrl}";
