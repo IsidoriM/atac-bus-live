@@ -41,6 +41,10 @@
           <Name>STATS_USER</Name>
           <Text>Utenti</Text>
         </LangLabel>
+		  <LangLabel>
+			  <Name>LOG_PAGE</Name>
+			  <Text>Audit Trail</Text>
+		  </LangLabel>
         <LangLabel>
           <Name>MANAG</Name>
           <Text>Gestione</Text>

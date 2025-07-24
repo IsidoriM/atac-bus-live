@@ -212,11 +212,7 @@
         <LangLabel>
           <Name>ACCESS_LOG</Name>
           <Text>Access log</Text>
-        </LangLabel>
-		  <LangLabel>
-			  <Name>LOG</Name>
-			  <Text>Log page</Text>
-		  </LangLabel>
+        </LangLabel>		 
 		  <LangLabel>
 			  <Name>COMPANY</Name>
 			  <Text>Company</Text>
