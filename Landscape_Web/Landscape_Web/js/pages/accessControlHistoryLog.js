@@ -11,12 +11,12 @@ const nameFilterDB = 'TableColumns_HistoryLog';
 const nameUniqueTable = 'HistoryLog1';
 
 // filter
-var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogMacro, searchTextGroup,
+var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEntity, searchTextLogGroup, searchTextLogMessage,
     searchTextLogGivenName, searchTextLogUserName, searchTextLogLastName, searchTextLogTenant,
     searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextController, searchTextLogFunction = null;
 
 // Liste
-var actions, types, macroAreas = null;
+var actions, types, entityAreas = null;
 
 
 // On Search AREA
@@ -262,6 +262,97 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
     },
     {
+        field: "type",
+        label: "§§TBL/TYPE",
+        order: "AuditTrailActionTypeName",  // check nomi
+        get filter_value() { return searchTextLogTypes; },
+        set filter_value(value) { return searchTextLogTypes = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(types); },
+
+        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
+    },
+    {
+        field: "action",
+        label: "§§TBL/ACTION",
+        order: "AuditTrailActionName",  // check nomi
+        get filter_value() { return searchTextLogActions; },
+        set filter_value(value) { return searchTextLogActions = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(actions); },
+
+        funzioneCallback: (value) => console.log(`Filtro ACTION: ${value}`)
+    },
+    {
+        field: "date",
+        label: "§§TBL/DATE",
+        order: "AuditTrailDate",
+        get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
+        set filter_value(value) { return searchAcsUserBirthDate = value; },
+        type: "date",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro data: ${value}`)
+    },
+    {
+        field: "message",
+        label: "§§TBL/MESSAGE",
+        order: "AuditTrailMessage",
+        get filter_value() { return searchTextLogMessage; },
+        set filter_value(value) { return searchTextLogMessage = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Message: ${value}`)
+    },
+    {
+        field: "entity",
+        label: "§§TBL/ENTITY",
+        order: "AuditTrailEntity", 
+        get filter_value() { return searchTextLogEntity; },
+        set filter_value(value) { return searchTextLogEntity = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(entityAreas); },
+
+        funzioneCallback: (value) => console.log(`Filtro Entity: ${value}`)
+    },
+    {
+        field: "group",
+        label: "§§TBL/GROUP",
+        order: "AuditTrailGroup",
+        get filter_value() { return searchTextLogGroup; },
+        set filter_value(value) { return searchTextLogGroup = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro gruppo: ${value}`)
+    },
+    {
+        field: "tenant",
+        label: "§§TBL/TENANT",
+        order: "TenantName",
+        get filter_value() { return searchTextLogTenant; },
+        set filter_value(value) { return searchTextLogTenant = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
+    },
+    {
+        field: "username",
+        label: "§§TBL/USERNAME",
+        order: "AuditTrailUserName",
+        get filter_value() { return searchTextLogUserName; },
+        set filter_value(value) { return searchTextLogUserName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro Name: ${value}`)
+    },
+    {
         field: "givenname",
         label: "§§TBL/GIVENNAME",
         order: "AuditTrailLastName",
@@ -284,78 +375,6 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro LastName: ${value}`)
     },
     {
-        field: "username",
-        label: "§§TBL/USERNAME",
-        order: "AuditTrailUserName",
-        get filter_value() { return searchTextLogUserName; },
-        set filter_value(value) { return searchTextLogUserName = value; },
-        type: "text",
-        include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro Name: ${value}`)
-    },
-
-    {
-        field: "tenant",
-        label: "§§TBL/TENANT",
-        order: "TenantName",
-        get filter_value() { return searchTextAcsGateGroupTenant; },
-        set filter_value(value) { return searchTextAcsGateGroupTenant = value; },
-
-        type: "checkbox",
-
-        include: true,
-        get filterOptions() { return reduceSelect(tenants); },
-        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
-    },
-    {
-        field: "action",
-        label: "§§TBL/ACTION",
-        order: "AuditTrailActionName",  // check nomi
-        get filter_value() { return searchTextLogActions; },
-        set filter_value(value) { return searchTextLogActions = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(actions); },
-
-        funzioneCallback: (value) => console.log(`Filtro ACTIONs: ${value}`)
-    },
-    {
-        field: "type",
-        label: "§§TBL/TYPE",
-        order: "AuditTrailActionTypeName",  // check nomi
-        get filter_value() { return searchTextLogTypes; },
-        set filter_value(value) { return searchTextLogTypes = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(types); },
-
-        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
-    },
-    {
-        field: "macro",
-        label: "§§TBL/MACRO",
-        order: "AuditTrailMacro",  // check nomi
-        get filter_value() { return searchTextLogMacro; },
-        set filter_value(value) { return searchTextLogMacro = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(macroAreas); },
-
-        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
-    },
-    {
-        field: "date",
-        label: "§§TBL/Date",
-        order: "AuditTrailDate",
-        get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
-        set filter_value(value) { return searchAcsUserBirthDate = value; },
-        type: "date",
-        include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro data: ${value}`)
-    },
-    {
         field: "ip",
         label: "§§TBL/IP",
         order: "AuditTrailIP",
@@ -366,7 +385,30 @@ const filterConfig = [
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro IP: ${value}`)
     },
+    {
+        field: "section",
+        label: "§§TBL/SECTION",
+        order: "AuditTrailController",
+        get filter_value() { return searchTextController; },
+        set filter_value(value) { return searchTextController = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro SEZIONE: ${value}`)
+    },
+    {
+        field: "function",
+        label: "§§TBL/FUNCTION",
+        order: "AuditTrailFunction",
+        get filter_value() { return searchTextLogFunction; },
+        set filter_value(value) { return searchTextLogFunction = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro FUNZIONE: ${value}`)
+    }
 ];
+
 
 
 function dataGet() {
@@ -569,71 +611,27 @@ function formatMessageHtml(data) {
         return `<div style="color: #ff8383;"> ${data}</div>`;
     }
 
-    // Costruzione righe della tabella
+
+    // Costruzione dei blocchi div
     const rows = Object.entries(parsedData).map(([key, value]) => {
-        return `<tr><td class="json-key">${key}</td><td class="json-value">${value}</td></tr>`;
+        return `
+            <div class="json-row">
+                <div class="json-key">${key}</div>
+                <div class="json-value">${value}</div>
+            </div>
+        `;
     }).join('');
+
 
     // Stile CSS
     const style = `
         <style>
-            .json-table-wrapper {
-                max-width: 100%;
-                overflow: hidden;
-                height: 40px;
-                transition: height 0.3s ease;
-                border-radius: 6px;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-                cursor: pointer;
-                background-color: #f9f9f9;
-                border: 2px solid #ddd;
-                margin: 2px;
-                max-height: 230px !important;
-                overflow-y: scroll;
-            }
-
-            .expanded  {
-                height: auto;
-                max-height: 230px;
-                overflow: auto;
-                z-index: 10;
-            }
-
-            .json-table {
-                width: 100%;
-                border-collapse: collapse;
-                font-family: 'Segoe UI', sans-serif;
-                font-size: 13px;
-            }
-
-            .json-table td {
-                padding: 6px 10px;
-                border-bottom: 1px solid #ddd !important;
-                vertical-align: top;
-            }
-
-            .json-key {
-                font-weight: bold !important;
-                color: #4CAF50;
-                width: 150px  !important;
-                max-width:150px   !important;
-                min-width:150px   !important;
-                white-space: nowrap;
-                border:1px solid red;
-            }
-
-            .json-value {
-                color: #333;
-                word-break: break-word;
-                text-wrap-mode: nowrap;
-                padding-right: 10px !important;
-
-            }
+      
         </style>
     `;
 
     // Output HTML
-    return `${style}<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
+    return `<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
     
 
 `;
@@ -687,7 +685,30 @@ function formatMessageHtml_Simple(data) {
     return `${style}<div class="json-box-wrapper"><div class="json-box">${jsonString}</div></div>`;
 }
 
+/*  Apertura filtro  */
+function openFilterTable() {
 
+    const df = document.getElementById('filterTable_log');
+    df.classList.toggle('show-filter');
+
+}
+/*  Funzione di inizializzazione del filtro  */ // tab
+function initFilterPanel(config, idFilterPanel) {
+    stickyTable.initFilterPanel(config, idFilterPanel);
+}
+/*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
+function toogleColumn(e) {
+    stickyTable.toogleColumn("log-", 'filterPanel', e);
+    //SavePresetViewTable();
+}
+
+ 
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+    stickyTable.toggleDescAsc(event);
+    var obj = mappingLogsForSearch()
+    _api("GetObjObj", "AuditTrail", "AuditTrailFilterGet", obj, getItem);
+}
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
 
@@ -740,7 +761,12 @@ function SetPresetViewTable(elements, data) {
         });
     }
 }
-
+// Load view column
+function LoadPresetViewTable() {
+    usrCfgGet('AccessControlHistoryLog.aspx', function (result) {
+        this.presetFilter = result;
+    });
+}
 function SavePresetViewTable() {
 
     const checkboxes = document.querySelectorAll('.filter-row-section-1 input[type="checkbox"]');
@@ -752,12 +778,13 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
-        // console.log(result); // Stampalo per verificare il risultato
-        if (result < 0) {
-            console.error('Error on save selection.')
-        }
-    });
+    if(1==2)
+        usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
+            // console.log(result); // Stampalo per verificare il risultato
+            if (result < 0) {
+                console.error('Error on save selection.')
+            }
+        });
 }
 
 function selectedID() {
@@ -810,6 +837,8 @@ $(document).ready(function () {
  
         pagingPageSize = pageSize;
         getNextPage();
+        // Attiva zona-filtro
+        initFilterPanel(filterConfig, 'filterPanel');
     });
 });
 

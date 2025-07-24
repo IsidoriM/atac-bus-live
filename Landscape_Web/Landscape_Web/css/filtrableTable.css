@@ -427,6 +427,13 @@ table.table-test tr.dataTableSelectedRow {
     margin-bottom: 20px;
     overflow: hidden;
 }
+#filterTable_log.filterTableTrDiv.show-filter {
+    max-height: 100px !important; /* td-filter => : height & min-height; */
+    opacity: 1 !important;
+    height: auto;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
 
 .alert-warning {
     background-color: #dec230;
