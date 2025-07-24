@@ -204,9 +204,12 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged) {
         pagingViewModel.selectedAcsEventID = ko.observable();
 
         pagingViewModel.alarmsCount = ko.observable(0);
-
         self.Tenants = ko.observableArray([]);
-        self.selectedTenants = ko.observableArray([_vars.TenantID]);
+        self.selectedTenants = ko.observableArray([]);
+
+        // se ho un solo tenant lo seleziono
+        if(_vars.Tenants.length == 1)
+            self.selectedTenants = ko.observableArray([_vars.Tenants[0].TenantID]);
 
         pagingViewModel.eventColor = function (AcsEventID, ColorText) {
 
@@ -250,13 +253,12 @@ function updatePagingCustom(totalCount, totalPages, data, selectionChanged) {
         }, this);
 
         pagingViewModel.filteredLocations = ko.computed(function () {
-
             var tenants = self.selectedTenants();
             var siteID = self.selectedSiteID();
             var result;
 
             result = ko.utils.arrayFilter(self.locations(), function (x) {
-                return  (tenants.length == 0 || tenants.indexOf(x.TenantID()) != -1) &&
+                return  (tenants.length == 0 || tenants.indexOf(x) != -1) &&
                         (!siteID || x.LocationSiteID() === siteID);
             });
 
