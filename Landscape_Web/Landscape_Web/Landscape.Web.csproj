@@ -212,6 +212,7 @@
     <Content Include="AccessControlCategory.aspx" />
     <Content Include="AccessControlCompany.aspx" />
     <Content Include="AccessControlGates.aspx" />
+    <Content Include="AccessControlHistoryLog.aspx" />
     <Content Include="AccessControlHoliday.aspx" />
     <Content Include="AccessControlImport.aspx" />
     <Content Include="AccessControlKey.aspx" />
@@ -418,10 +419,12 @@
     <Content Include="img\dashboard\access_door_white4.png" />
     <Content Include="img\dashboard\access_ko.png" />
     <Content Include="img\dashboard\access_ok.png" />
+    <Content Include="img\dashboard\caution_y.png" />
     <Content Include="img\dashboard\device_white.png" />
     <Content Include="img\dashboard\persons_white.png" />
     <Content Include="img\dashboard\site_white.png" />
     <Content Include="img\dashboard\ut_white.png" />
+    <Content Include="img\delta.png" />
     <Content Include="img\download_import.gif" />
     <Content Include="img\download_import.png" />
     <Content Include="img\icon_disconnected.png" />
@@ -442,6 +445,7 @@
     <Content Include="js\pages\accessControlAssignmentFileImport.js" />
     <Content Include="js\pages\accessControlCompany.js" />
     <Content Include="js\pages\accessControlGates.js" />
+    <Content Include="js\pages\accessControlHistoryLog.js" />
     <Content Include="js\pages\accessControlImport.js" />
     <Content Include="js\pages\accessControlRole.js" />
     <Content Include="js\pages\configAlarmCommands.js" />
@@ -458,6 +462,7 @@
     <Content Include="lang\en\AccessControlCompany.aspx.xml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </Content>
+    <Content Include="lang\en\AccessControlHistoryLog.aspx.xml" />
     <Content Include="lang\en\AccessControlImport.aspx.xml" />
     <Content Include="lang\en\AccessControlRole.aspx.xml" />
     <Content Include="lang\en\ConfigAlarmCommand.aspx.xml" />
@@ -473,6 +478,7 @@
     <Content Include="lang\en\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\en\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\en\js\pages\accessControlGates.js.xml" />
+    <Content Include="lang\en\js\pages\accessControlHistoryLog.js.xml" />
     <Content Include="lang\en\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\en\js\pages\AccessControlRole.js.xml" />
     <Content Include="lang\en\js\pages\configAlarmCommand.js.xml" />
@@ -488,6 +494,7 @@
     <Content Include="lang\it\AccessControlArea.aspx.xml" />
     <Content Include="lang\it\AccessControlAreaLog.aspx.xml" />
     <Content Include="lang\it\AccessControlAssignment.aspx.xml" />
+    <Content Include="lang\it\AccessControlHistoryLog.aspx.xml" />
     <Content Include="lang\it\AccessControlImport.aspx.xml" />
     <Content Include="lang\it\AccessControlRole.aspx.xml" />
     <Content Include="lang\it\ConfigAlarmCommand.aspx.xml" />
@@ -501,6 +508,7 @@
     <Content Include="lang\it\js\pages\accessControlAssignmentFileImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlCompany.js.xml" />
     <Content Include="lang\it\js\pages\accessControlGates.js.xml" />
+    <Content Include="lang\it\js\pages\accessControlHistoryLog.js.xml" />
     <Content Include="lang\it\js\pages\accessControlImport.js.xml" />
     <Content Include="lang\it\js\pages\accessControlRole.js.xml" />
     <Content Include="lang\it\js\pages\configAlarmCommand.js.xml" />
@@ -1197,6 +1205,13 @@
     </Compile>
     <Compile Include="AccessControlGates.aspx.designer.cs">
       <DependentUpon>AccessControlGates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AccessControlHistoryLog.aspx.cs">
+      <DependentUpon>AccessControlHistoryLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessControlHistoryLog.aspx.designer.cs">
+      <DependentUpon>AccessControlHistoryLog.aspx</DependentUpon>
     </Compile>
     <Compile Include="AccessControlHoliday.aspx.cs">
       <DependentUpon>AccessControlHoliday.aspx</DependentUpon>

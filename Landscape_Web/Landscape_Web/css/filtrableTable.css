@@ -177,11 +177,11 @@ select:invalid {
     visibility: hidden;
 }
 
- 
+
 .fixed-col-left {
     transform: translateZ(0);
     left: 0;
-    top: 0;
+    /* top: 0;*/
     z-index: 2;
     /* outline: 1px solid white !important; */
     border-collapse: collapse;

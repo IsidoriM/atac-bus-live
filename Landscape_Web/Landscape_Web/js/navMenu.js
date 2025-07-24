@@ -420,7 +420,9 @@ function initAccessControlMenu() {
             addMenuItemRedirect("§§AC_MENU/CATEGORY", "AccessControlCategory.aspx");
         //addMenuItemRedirect("§§AC_MENU/TIMESLOT", "AccessControlTimeSlot.aspx");
         //addMenuItemRedirect("§§AC_MENU/HOLIDAY", "AccessControlHoliday.aspx");
-
+        if (checkPermitted("AccessControlHistoryLog.aspx", action))
+            addMenuItemRedirect("§§AC_MENU/LOG", "AccessControlHistoryLog.aspx");
+        // togliere AccessControlLog
         if (checkPermitted("AccessControlLog.aspx", action))
             addMenuItemRedirect("§§AC_MENU/ACCESS_LOG", "AccessControlLog.aspx");
         if (checkPermitted("AccessControlCompany.aspx", action))

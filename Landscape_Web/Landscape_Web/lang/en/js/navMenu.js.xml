@@ -214,6 +214,10 @@
           <Text>Access log</Text>
         </LangLabel>
 		  <LangLabel>
+			  <Name>LOG</Name>
+			  <Text>Log page</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>COMPANY</Name>
 			  <Text>Company</Text>
 		  </LangLabel>

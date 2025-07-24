@@ -39,6 +39,7 @@
                     'dist/pages/alarmsPanel.min.js': ['js/pages/alarmsPanel.js'],
                     'dist/pages/alarmsLog.min.js': ['js/pages/alarmsLog.js'],
                     'dist/pages/accessControlLog.min.js': ['js/pages/accessControlLog.js'],
+                    'dist/pages/accessControlHistoryLog.min.js': ['js/pages/accessControlHistoryLog.js'],
                     'dist/pages/ticket.min.js': ['js/pages/ticket.js'],
                     'dist/pages/stats.min.js': ['js/pages/stats.js'],
                     'dist/pages/statsValue.min.js': ['js/pages/statsValue.js'],

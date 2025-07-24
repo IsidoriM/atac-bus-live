@@ -952,9 +952,10 @@ function checkPermittedAnagraphicMenu() {
     const menuWithAspx = menu.map(item => `${item}.aspx`);
     return foundIdentity(menuWithAspx, "VIEW_LINK");
 }
+// togliere AccessControlLog
 function checkPermittedAccessControlMenu() {
     const menu = ["AccessControlPerson", "AccessControlKey", "AccessControlAssignment", "AccessControlZone", "AccessControlCategory",
-        "AccessControlLog", "AccessControlCompany", "AccessControlRole", "AccessControlImport"];
+        "AccessControlLog","AccessControlHistoryLog", "AccessControlCompany", "AccessControlRole", "AccessControlImport"];
 
     const menuWithAspx = menu.map(item => `${item}.aspx`);
     return foundIdentity(menuWithAspx, "VIEW_LINK");

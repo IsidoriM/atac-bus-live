@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LangFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<FileName>AccessControlHistoryLog.aspx</FileName>
+	<Groups>
+		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>LOG</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESC</Name>
+					<Text>Descrizione</Text>
+				</LangLabel>
+				
+				<LangLabel>
+					<Name>TYPE</Name>
+					<Text>Tipo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTION</Name>
+					<Text>Azione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ENTITY</Name>
+					<Text>Entità</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MESSAGE</Name>
+					<Text>Messaggio</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GROUP</Name>
+					<Text>Gruppo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USERNAME</Name>
+					<Text>Username</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GIVENNAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Cognome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATE</Name>
+					<Text>Data</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>IP</Name>
+					<Text>Indirizzo IP</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SECTION</Name>
+					<Text>Sezione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FUNCTION</Name>
+					<Text>Funzione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*campo obbilgatorio</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>BTN</Name>
+			<Labels>
+				<LangLabel>
+					<Name>NEW</Name>
+					<Text>Nuova</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>CREATE</Name>
+					<Text>Crea</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DEL</Name>
+					<Text>Elimina</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
+			<Name>MSG</Name>
+			<Labels>
+				<LangLabel>
+					<Name>EMPTY</Name>
+					<Text>Nessun elemento presente</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TOTAL_GRID</Name>
+					<Text>Totale</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_PDF</Name>
+					<Text>Esporta in formato PDF</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_CSV</Name>
+					<Text>Esporta in formato Csv</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>EXPORT_XLS</Name>
+					<Text>Esporta in formato Xls</Text>
+				</LangLabel>
+			</Labels>
+
+		</LangGroup>
+	</Groups>
+</LangFile>
