@@ -28,6 +28,7 @@ using WriteLog.Core;
 using static Landscape.Server.Const;
 using CallBridge;
 using Landscape.Bridge.Helpers;
+using System.Text.RegularExpressions;
 
 
 namespace Landscape.Server.Controllers
@@ -36,6 +37,14 @@ namespace Landscape.Server.Controllers
     public class AccountController : ApiController
     {
         private const string LocalLoginProvider = "Locale";
+
+        bool IsEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return false;
+
+            return Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase);
+        }
 
         public AccountController() : this(Startup.UserManagerFactory(), Startup.OAuthOptions.AccessTokenFormat)
         {
@@ -119,7 +128,7 @@ namespace Landscape.Server.Controllers
                 var useAd = Global.EnableLoginActiveDirectory;
 
                 #region Recupero l'utente da Landscape
-                if (useAd && model.UserName.Contains("@"))
+                if (useAd && IsEmail(model.UserName))
                 {
                     string _server = ConfigurationManager.AppSettings["LdapServer"];
                     string _sserver = ConfigurationManager.AppSettings["SLdapServer"];
