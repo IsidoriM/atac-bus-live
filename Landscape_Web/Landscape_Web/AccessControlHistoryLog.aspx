@@ -77,13 +77,14 @@
             width: 150px !important;
             max-width: 150px !important;
             min-width: 150px !important;
-            white-space: nowrap;
+            white-space: normal;
         }
 
         .json-value {
             word-break: break-word;
             padding-right: 10px !important;
             min-width: 170px;
+            white-space: normal;
         }
 
 
