@@ -23,66 +23,71 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
     <style>
+
         .inline_row {
             overflow-wrap: break-word !important;
             white-space: nowrap;
         }
-              .json-table-wrapper {
-          max-width: 100%;
-          overflow: hidden;
-          height: 40px;
-          transition: height 0.3s ease;
-          border-radius: 6px;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-          cursor: pointer;
-          margin: 2px;
-          max-height: 230px !important;
-          overflow-y: scroll;
-              border: 1px solid white;
-      }
 
-      .expanded  {
-          height: auto;
-          max-height: 230px;
-          overflow: auto;
-          z-index: 10;
-      }
+        .json-table-wrapper {
+            max-width: 100%;
+            overflow: hidden;
+            height: 40px;
+            transition: height 0.3s ease;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            margin: 2px;
+            max-height: 230px !important;
+            overflow-y: scroll;
+            border: 1px solid white;
+            scrollbar-color: #888 transparent;
+        }
 
-      .json-table {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 13px;
-      }
+        .expanded {
+            height: auto;
+            max-height: 230px;
+            overflow: auto;
+            z-index: 10;
+        }
 
-      .json-table td {
-          padding: 6px 10px;
-          border-bottom: 1px solid #ddd !important;
-          vertical-align: top;
-      }
-      
+        .json-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
 
-            .json-row {
-                display: flex;
-                 
-                border-radius: 4px;
-                margin: 4px 0;
-                padding: 6px;             
+            .json-table td {
+                padding: 6px 10px;
+                border-bottom: 1px solid #ddd !important;
+                vertical-align: top;
             }
 
-      .json-key {
-          font-weight: bold !important;
-          width: 150px  !important;
-          max-width:150px   !important;
-          min-width:150px   !important;
-          white-space: nowrap;
-      }
 
-      .json-value {
-          word-break: break-word;
-          text-wrap-mode: nowrap;
-          padding-right: 10px !important;
+        .json-row {
+            display: flex;
+            max-width: 500px;
+            border-radius: 4px;
+            margin: 4px 0;
+            padding: 6px;
+        }
 
-      }
+        .json-key {
+            font-weight: bold !important;
+            width: 150px !important;
+            max-width: 150px !important;
+            min-width: 150px !important;
+            white-space: nowrap;
+        }
+
+        .json-value {
+            word-break: break-word;
+            padding-right: 10px !important;
+            min-width: 170px;
+        }
+
+
+ 
     </style>
 
     <div class="overlay" id="overlay" hidden="hidden"></div>
@@ -161,17 +166,14 @@
                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                    </div>
                                   </th>
-                                <th id="log-message" onclick="onSearchLogMessage(this,'§§TBL/MESSAGE')"  class="scrollable-col log-message">
+                                <th id="log-message" class="scrollable-col log-message">
                                     <span class="rounded"></span>
                                     §§TBL/MESSAGE&nbsp;
                                         &nbsp;
-                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                </div>
+                               
                                 </th>
                               
-                                <th id="log-entity" onclick="onSearchLogMacro(this,'§§TBL/ENTITY')"  class="scrollable-col log-entity">
+                                <th id="log-entity" onclick="onSearchLogEntity(this,'§§TBL/ENTITY')"  class="scrollable-col log-entity">
                                     <span class="rounded"></span>
                                     §§TBL/ENTITY&nbsp;
                                         &nbsp;
@@ -200,7 +202,7 @@
                              </div>
                              </th>
                                   
-                                    <th id="log-username"  onclick="onSearchLogUsername(this,'§§TBL/USERNAME')"  class="scrollable-col log-username">
+                                    <th id="log-username"  onclick="onSearchLogUserName(this,'§§TBL/USERNAME')"  class="scrollable-col log-username">
                                     <span class="rounded"></span>
                                     §§TBL/USERNAME&nbsp;
                                        &nbsp;
@@ -210,7 +212,7 @@
                                 </div>
                                 </th>
 
-                                <th id="log-givenname" onclick="onSearchLogName(this,'§§TBL/NAME')"  class="scrollable-col log-givenname">
+                                <th id="log-givenname" onclick="onSearchLogGivenName(this,'§§TBL/NAME')"  class="scrollable-col log-givenname">
                                     <span class="rounded"></span>
                                     §§TBL/NAME&nbsp;
                                       &nbsp;
@@ -229,7 +231,7 @@
                                  </div>
                                 </th>
 
-                                  <th  id="log-ip" onclick="onSearchLogIp(this,'§§TBL/IP')"  class="scrollable-col log-ip">
+                                  <th  id="log-ip" onclick="onSearchLogIP(this,'§§TBL/IP')"  class="scrollable-col log-ip">
                                       <span class="rounded"></span>
                                       §§TBL/IP&ensp;
                                    <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
@@ -237,27 +239,23 @@
                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                    </div>
                                   </th>
-                                 <th  id="log-section" onclick="onSearchLogController(this,'§§TBL/IP')"  class="scrollable-col log-section">
+                                 <th  id="log-section" onclick="onSearchLogSection(this,'§§TBL/SECTION')"  class="scrollable-col log-section">
                                      <span class="rounded"></span>
                                      §§TBL/SECTION&ensp;
-                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                  </div>
+                                   
                                  </th>
                                   <th  id="log-function" onclick="onSearchLogFunction(this,'§§TBL/FUNCTION')"  class="scrollable-col log-function">
                                       <span class="rounded"></span>
                                       §§TBL/FUNCTION&ensp;
-                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                   </div>
+                                   
                                   </th>
                             </tr>
                         </thead>
 
                     <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
-                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
+                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()),
+                            css: { dataTableSelectedRow: $root.paging.selected() === $data },
+                            style: getRowStyle(AuditTrailGroupID)">
                             <td class="fixed-col-left log-id" style="width: 9vw;" data-bind="text: AuditTrailID"></td>
                             <td class="fixed-col-left fixed-col-left-2 log-type" style="width: 10vw;" data-bind="text: AuditTrailTypeName"></td>
                             <td class="fixed-col-left fixed-col-left-3 log-action" style="width: 9vw;" data-bind="text: AuditTrailActionTypeName"></td>

@@ -118,7 +118,7 @@ function loadSidebarMenu() {
                             (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
                             (lStatsVal ? "<li><a href='StatsValue.aspx'><i class='fa fa-thermometer-quarter'></i><span>§§MENU/STATS_SENS</span></a></li>" : "") +
                            // (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
-                            (lLog ? "<li><a href='AccessControlHistoryLog.aspx'><i class='fa fa-users'></i><span>§§MENU/LOG_PAGE</span></a></li>" : "") +
+        (lLog ? "<li><a href='AccessControlHistoryLog.aspx'><i class='fa fa-list-alt'></i><span>§§MENU/LOG_PAGE</span></a></li>" : "") +
 
                             //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
                         "</ul>" +
