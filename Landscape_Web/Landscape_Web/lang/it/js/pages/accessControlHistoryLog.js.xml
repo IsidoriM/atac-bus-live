@@ -3,6 +3,84 @@
 	<FileName>accessControlHistoryLog.js</FileName>
 	<Groups>
 		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>AUDIT TRAIL</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESC</Name>
+					<Text>Descrizione</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>TYPE</Name>
+					<Text>Tipo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTION</Name>
+					<Text>Azione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ENTITY</Name>
+					<Text>Entità</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MESSAGE</Name>
+					<Text>Messaggio</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GROUP</Name>
+					<Text>Gruppo</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USERNAME</Name>
+					<Text>Username</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GIVENNAME</Name>
+					<Text>Nome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Cognome</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATE</Name>
+					<Text>Data</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>IP</Name>
+					<Text>Indirizzo IP</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SECTION</Name>
+					<Text>Sezione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FUNCTION</Name>
+					<Text>Funzione</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*campo obbilgatorio</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
 			<Name>BTN</Name>
 			<Labels>
 				<LangLabel>
@@ -33,27 +111,15 @@
 			</Labels>
 		</LangGroup>
 		<LangGroup>
-			<Name>TBL</Name>
+			<Name>LABEL</Name>
 			<Labels>
 				<LangLabel>
-					<Name>ID</Name>
-					<Text>ID</Text>
+					<Name>START_DATA</Name>
+					<Text>Inizio range</Text>
 				</LangLabel>
 				<LangLabel>
-					<Name>TITLE</Name>
-					<Text>Aziende</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>NAME</Name>
-					<Text>Nome</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>DESC</Name>
-					<Text>Descrizione</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>OBLIG</Name>
-					<Text>*campo obbilgatorio</Text>
+					<Name>END_DATA</Name>
+					<Text>Fine range</Text>
 				</LangLabel>
 			</Labels>
 		</LangGroup>

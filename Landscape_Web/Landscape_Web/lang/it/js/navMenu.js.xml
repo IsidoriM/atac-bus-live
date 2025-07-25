@@ -215,10 +215,6 @@
           <Text>Archivio accessi</Text>
         </LangLabel>
 		  <LangLabel>
-			  <Name>LOG</Name>
-			  <Text>Log</Text>
-		  </LangLabel>
-		  <LangLabel>
 			  <Name>COMPANY</Name>
 			  <Text>Aziende</Text>
 		  </LangLabel>

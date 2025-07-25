@@ -3,6 +3,84 @@
 	<FileName>accessControlHistoryLog.js</FileName>
 	<Groups>
 		<LangGroup>
+			<Name>TBL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>ID</Name>
+					<Text>ID</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TITLE</Name>
+					<Text>AUDIT TRAIL</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>NAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DESC</Name>
+					<Text>Desciption</Text>
+				</LangLabel>
+
+				<LangLabel>
+					<Name>TYPE</Name>
+					<Text>Type</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ACTION</Name>
+					<Text>Action</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>ENTITY</Name>
+					<Text>Entity</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>MESSAGE</Name>
+					<Text>Message</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GROUP</Name>
+					<Text>Group</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>TENANT</Name>
+					<Text>Area</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>USERNAME</Name>
+					<Text>Username</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>GIVENNAME</Name>
+					<Text>Name</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>LASTNAME</Name>
+					<Text>Lastname</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>DATE</Name>
+					<Text>Date</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>IP</Name>
+					<Text>IP Address</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>SECTION</Name>
+					<Text>Section</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>FUNCTION</Name>
+					<Text>Function</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>OBLIG</Name>
+					<Text>*obligoratory</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
+		<LangGroup>
 			<Name>BTN</Name>
 			<Labels>
 				<LangLabel>
@@ -33,27 +111,15 @@
 			</Labels>
 		</LangGroup>
 		<LangGroup>
-			<Name>TBL</Name>
+			<Name>LABEL</Name>
 			<Labels>
 				<LangLabel>
-					<Name>ID</Name>
-					<Text>ID</Text>
+					<Name>START_DATA</Name>
+					<Text>Start range</Text>
 				</LangLabel>
 				<LangLabel>
-					<Name>TITLE</Name>
-					<Text>Company</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>NAME</Name>
-					<Text>Name</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>DESC</Name>
-					<Text>Desciption</Text>
-				</LangLabel>
-				<LangLabel>
-					<Name>OBLIG</Name>
-					<Text>*obligoratory</Text>
+					<Name>END_DATA</Name>
+					<Text>End range</Text>
 				</LangLabel>
 			</Labels>
 		</LangGroup>

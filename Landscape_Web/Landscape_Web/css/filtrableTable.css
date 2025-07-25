@@ -137,10 +137,6 @@ select:invalid {
     gap: 5px;
 }
 
-
-
-
-
 .filter-activated {
     outline: 3px solid #ff5733 !important;
     outline-offset: 2px !important;
@@ -234,7 +230,7 @@ select:invalid {
 
 table.table-test tr.dataTableSelectedRow {
     box-shadow: 0px -2px 0px white, 0px 2px 0px white !important;
-    z-index: 3;
+    z-index: 5 !important;
 }
 
 .table-test tr.dataTableSelectedRow:has(td) td {
@@ -422,6 +418,13 @@ table.table-test tr.dataTableSelectedRow {
 }
 #filterTable_badge.filterTableTrDiv.show-filter {
     max-height: 110px !important; /* td-filter => : height & min-height; */
+    opacity: 1 !important;
+    height: auto;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+#filterTable_log.filterTableTrDiv.show-filter {
+    max-height: 100px !important; /* td-filter => : height & min-height; */
     opacity: 1 !important;
     height: auto;
     margin-bottom: 20px;

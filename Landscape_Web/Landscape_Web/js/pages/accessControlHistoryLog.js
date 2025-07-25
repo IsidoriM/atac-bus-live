@@ -1,7 +1,7 @@
 ﻿var buildVmEval;
 var pageSize = 10;
 var imgOk = false;
-
+var activeShadow = true;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow() ?? valutare
 
 var stickyTable = null;
 var loadPresetScheduled = false;
@@ -11,13 +11,15 @@ const nameFilterDB = 'TableColumns_HistoryLog';
 const nameUniqueTable = 'HistoryLog1';
 
 // filter
-var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogMacro, searchTextGroup,
+var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEntity, searchTextLogGroup, searchTextLogMessage,
     searchTextLogGivenName, searchTextLogUserName, searchTextLogLastName, searchTextLogTenant,
-    searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextController, searchTextLogFunction = null;
+    searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextSection, searchTextLogFunction = null;
 
 // Liste
-var actions, types, macroAreas = null;
-
+var tenants = [];
+var logActions = [];
+var logTypes = [];
+var logEntityAreas =[];
 
 // On Search AREA
 function onSearchLogId(th, name_column) {
@@ -74,11 +76,11 @@ function onSearchLogAction(th, name_column) {
         message: `
             <div>
                 <div id="checkboxContainerA" class="div-body-dialog-bootbox">
-                    ${reduceSelect(actions).map(x => `
+                    ${reduceSelectGeneral(logActions).map(x => `
                         <div class="check-dialog-bootbox">
-                            <input type="checkbox" id="${x.value}" value="${x.value}" 
-                            ${(searchTextLogActions && searchTextLogActions.includes(x.value)) ? "checked" : ""}>
-                            <label for="${x.value}">${x.text}</label>
+                            <input type="checkbox" id="${x.value}" value="${x.value}"  
+                            ${(searchTextLogActions && searchTextLogActions.includes(x.value)) ? "checked" : ""}> 
+                            <label for="${x.value}">${x.text}</label> 
                         </div>
                     `).join('')}
                 </div>
@@ -91,7 +93,7 @@ function onSearchLogAction(th, name_column) {
                 callback: function () {
                     let selectedValues = null;
 
-                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(actions));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logActions));
                     searchTextLogActions = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -111,7 +113,7 @@ function onSearchLogAction(th, name_column) {
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerA input:checked'))
                         .map(input => Number( input.value));
 
-                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(actions));
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logActions));
                     searchTextLogActions = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
@@ -141,10 +143,10 @@ function onSearchLogType(th, name_column) {
         message: `
             <div>
                 <div id="checkboxContainerT" class="div-body-dialog-bootbox">
-                    ${reduceSelect(types).map(x => `
+                    ${reduceSelectGeneral(logTypes).map(x => `
                         <div class="check-dialog-bootbox">
                             <input type="checkbox" id="${x.value}" value="${x.value}" 
-                            ${(searchTextLogActions && searchTextLogActions.includes(x.value)) ? "checked" : ""}>
+                            ${(searchTextLogTypes && searchTextLogTypes.includes(x.value)) ? "checked" : ""}>
                             <label for="${x.value}">${x.text}</label>
                         </div>
                     `).join('')}
@@ -158,8 +160,8 @@ function onSearchLogType(th, name_column) {
                 callback: function () {
                     let selectedValues = null;
 
-                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(types));
-                    searchTextLogActions = selectedValues;
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logTypes));
+                    searchTextLogTypes = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -178,8 +180,8 @@ function onSearchLogType(th, name_column) {
                     let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
                         .map(input => Number(input.value));
 
-                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(types));
-                    searchTextLogActions = selectedValues;
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logTypes));
+                    searchTextLogTypes = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -201,7 +203,551 @@ function onSearchLogType(th, name_column) {
     });
 }
 
+// filter START Rapp   => date  
+function onSearchLogDate(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+            <label for="searchTextLogDataStart_Input">§§LABEL/START_DATA</label>
 
+                <input type="text" id="searchTextLogDataStart_Input"
+                    value="${searchTextLogDataStart || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+
+                    <label for="searchTextLogDataEnd_Input" style="margin-top:10px;">§§LABEL/END_DATA</label>
+                     <input type="text" id="searchTextLogDataEnd_Input"
+                    value="${searchTextLogDataEnd || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    stickyTable.managerValueFilter(null, th, "date");
+                    searchTextLogDataStart = null;
+                    searchTextLogDataEnd = null;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let start = document.getElementById("searchTextLogDataStart_Input").value || null;
+                    let end = document.getElementById("searchTextLogDataEnd_Input").value || null;
+
+                    stickyTable.managerValueFilter({start,end}, th, "dateRange");
+                    searchTextLogDataStart = start;
+                    searchTextLogDataEnd = end;
+
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        $("#searchTextLogDataStart_Input, #searchTextLogDataEnd_Input").datepicker({
+            format: dateFormatNumericString,
+            language: datePickerLanguage,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: false
+        });
+
+        // Mostra il datepicker quando si clicca sull'input
+        $("#searchTextLogDataStart_Input").click(function () {
+            $(this).datepicker("show");
+        });
+        $("#searchTextLogDataEnd_Input").click(function () {
+            $(this).datepicker("show");
+        });
+
+        // Imposta subito il focus sull'input
+        attachFocusAndEnter("searchTextLogDataStart_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter Type  => checkBox
+function onSearchLogEntity(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerE" class="div-body-dialog-bootbox">
+                    ${reduceSelectGeneral(logEntityAreas).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextLogEntity && searchTextLogEntity.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logEntityAreas));
+                    searchTextLogEntity = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerE input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logEntityAreas));
+                    searchTextLogEntity = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerE");
+                    return false;
+                }
+            },
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerE");
+        $('#checkboxContainerE').click(function (e) {
+            updateButtonSelectAll("checkboxContainerE");
+        });
+        activeDragBootbox();
+    });
+}
+
+// filter GRUPPO -testo /image ?  => string 
+function onSearchLogGroup(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogGroup_Input"
+                    value="${searchTextLogGroup || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogGroup = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogGroup_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogGroup = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogGroup_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter Unità terr / Tenant  => checkBox
+function onSearchLogTenant(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div>
+                <div id="checkboxContainerT" class="div-body-dialog-bootbox">
+                    ${reduceSelect(tenants).map(x => `
+                        <div class="check-dialog-bootbox">
+                            <input type="checkbox" id="${x.value}" value="${x.value}" 
+                            ${(searchTextLogTenant && searchTextLogTenant.includes(x.value)) ? "checked" : ""}>
+                            <label for="${x.value}">${x.text}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValues = null;
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextLogTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValues = Array.from(document.querySelectorAll('#checkboxContainerT input:checked'))
+                        .map(input => Number(input.value));
+
+                    stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelect(tenants));
+                    searchTextLogTenant = selectedValues;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }, selectAll: {
+                label: bootBox_Select_All,
+                className: "btn-secondary",
+                callback: function () {
+                    updateChecboxSelectAll("checkboxContainerT");
+                    return false;
+                }
+            },
+        }
+    }).on('shown.bs.modal', function () {
+        updateButtonSelectAll("checkboxContainerT");
+        $('#checkboxContainerT').click(function (e) {
+            updateButtonSelectAll("checkboxContainerT");
+        });
+        activeDragBootbox();
+    });
+}
+
+// filter Username  => string 
+function onSearchLogUserName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogUserName_Input"
+                    value="${searchTextLogUserName || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogUserName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogUserName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogUserName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogUserName_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter Nome   => string 
+function onSearchLogGivenName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogGivenName_Input"
+                    value="${searchTextLogGivenName || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogGivenName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogGivenName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogGivenName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogGivenName_Input");
+        activeDragBootbox();
+    });
+}
+// filter Cognome   => string 
+function onSearchLogLastName(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogLastName_Input"
+                    value="${searchTextLogLastName || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogLastName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogLastName_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogLastName = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogLastName_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter IP   => string 
+function onSearchLogIP(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogIP_Input"
+                    value="${searchTextLogIP || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogIP = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogIP_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogIP = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogIP_Input");
+        activeDragBootbox();
+    });
+}
+
+// filter Section/cont   => string 
+function onSearchLogSection(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextSection_Input"
+                    value="${searchTextSection || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextSection = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextSection_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextSection = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextSection_Input");
+        activeDragBootbox();
+    });
+}
+// filter Funzione   => string 
+function onSearchLogFunction(th, name_column) {
+    bootbox.dialog({
+        title: msgItemFindColumn + name_column.toUpperCase(),
+        message: `
+            <div class="div-body-dialog-bootbox">
+                <input type="text" id="searchTextLogFunction_Input"
+                    value="${searchTextLogFunction || ''}" 
+                    class="form-control"/>
+            </div>
+        `,
+        buttons: {
+            cancel: {
+                label: bootBox_Remove_One,
+                className: "btn-secondary",
+                callback: function () {
+                    let selectedValue = null;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogFunction = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            },
+            clear: {
+                label: bootBox_Remove_All,
+                className: "btn-danger",
+                callback: function () {
+                    clearAllFilter();
+                }
+            },
+            confirm: {
+                label: bootBox_Apply_One,
+                className: "btn-primary",
+                callback: function () {
+                    let selectedValue = document.getElementById("searchTextLogFunction_Input").value;
+                    stickyTable.managerValueFilter(selectedValue, th);
+                    searchTextLogFunction = selectedValue;
+                    pagingPageNumber = 0;
+                    getNextPage();
+                }
+            }
+        }
+    }).on('shown.bs.modal', function () {
+        attachFocusAndEnter("searchTextLogFunction_Input");
+        activeDragBootbox();
+    });
+}
 
 
 /*  Funzioni che mappano le liste per select e checbox */
@@ -262,26 +808,84 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
     },
     {
-        field: "givenname",
-        label: "§§TBL/GIVENNAME",
-        order: "AuditTrailLastName",
-        get filter_value() { return searchTextLogGivenName; },
-        set filter_value(value) { return searchTextLogGivenName = value; },
-        type: "text",
+        field: "type",
+        label: "§§TBL/TYPE",
+        order: "AuditTrailActionTypeName",  // check nomi
+        get filter_value() { return searchTextLogTypes; },
+        set filter_value(value) { return searchTextLogTypes = value; },
+        type: "checkbox",
         include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro GivenName: ${value}`)
+        get filterOptions() { return reduceSelectGeneral(logTypes); },
+
+        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
     },
     {
-        field: "lastname",
-        label: "§§TBL/LASTNAME",
-        order: "AuditTrailLastName",
-        get filter_value() { return searchTextLogLastName; },
-        set filter_value(value) { return searchTextLogLastName = value; },
+        field: "action",
+        label: "§§TBL/ACTION",
+        order: "AuditTrailActionTypeName",  // check nomi
+        get filter_value() { return searchTextLogActions; },
+        set filter_value(value) { return searchTextLogActions = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelectGeneral(logActions); },
+
+        funzioneCallback: (value) => console.log(`Filtro ACTION: ${value}`)
+    },
+    {
+        field: "date",
+        label: "§§TBL/DATE",
+        order: "AuditTrailDate",
+        get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
+        set filter_value(value) { return searchAcsUserBirthDate = value; },
+        type: "dateRange",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => ["searchTextLogDataStart", "searchTextLogDataEnd"]
+    },
+    {
+        field: "message",
+        label: "§§TBL/MESSAGE",
+        order: "AuditTrailMessage",
+        get filter_value() { return searchTextLogMessage; },
+        set filter_value(value) { return searchTextLogMessage = value; },
         type: "text",
         include: true,
         filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro LastName: ${value}`)
+        funzioneCallback: (value) => console.log(`Filtro Message: ${value}`)
+    },
+    {
+        field: "entity",
+        label: "§§TBL/ENTITY",
+        order: "AuditTrailEntityName", 
+        get filter_value() { return searchTextLogEntity; },
+        set filter_value(value) { return searchTextLogEntity = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(entityAreas); },
+
+        funzioneCallback: (value) => console.log(`Filtro Entity: ${value}`)
+    },
+    {
+        field: "group",
+        label: "§§TBL/GROUP",
+        order: "AuditTrailGroup",
+        get filter_value() { return searchTextLogGroup; },
+        set filter_value(value) { return searchTextLogGroup = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro gruppo: ${value}`)
+    },
+    {
+        field: "tenant",
+        label: "§§TBL/TENANT",
+        order: "TenantName",
+        get filter_value() { return searchTextLogTenant; },
+        set filter_value(value) { return searchTextLogTenant = value; },
+        type: "checkbox",
+        include: true,
+        get filterOptions() { return reduceSelect(tenants); },
+        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
     },
     {
         field: "username",
@@ -294,71 +898,32 @@ const filterConfig = [
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro Name: ${value}`)
     },
-
     {
-        field: "tenant",
-        label: "§§TBL/TENANT",
-        order: "TenantName",
-        get filter_value() { return searchTextAcsGateGroupTenant; },
-        set filter_value(value) { return searchTextAcsGateGroupTenant = value; },
-
-        type: "checkbox",
-
-        include: true,
-        get filterOptions() { return reduceSelect(tenants); },
-        funzioneCallback: (value) => console.log(`Filtro TenantName: ${value}`)
-    },
-    {
-        field: "action",
-        label: "§§TBL/ACTION",
-        order: "AuditTrailActionName",  // check nomi
-        get filter_value() { return searchTextLogActions; },
-        set filter_value(value) { return searchTextLogActions = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(actions); },
-
-        funzioneCallback: (value) => console.log(`Filtro ACTIONs: ${value}`)
-    },
-    {
-        field: "type",
-        label: "§§TBL/TYPE",
-        order: "AuditTrailActionTypeName",  // check nomi
-        get filter_value() { return searchTextLogTypes; },
-        set filter_value(value) { return searchTextLogTypes = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(types); },
-
-        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
-    },
-    {
-        field: "macro",
-        label: "§§TBL/MACRO",
-        order: "AuditTrailMacro",  // check nomi
-        get filter_value() { return searchTextLogMacro; },
-        set filter_value(value) { return searchTextLogMacro = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelect(macroAreas); },
-
-        funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
-    },
-    {
-        field: "date",
-        label: "§§TBL/Date",
-        order: "AuditTrailDate",
-        get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
-        set filter_value(value) { return searchAcsUserBirthDate = value; },
-        type: "date",
+        field: "givenname",
+        label: "§§TBL/GIVENNAME",
+        order: "AuditTrailUserGivenName",
+        get filter_value() { return searchTextLogGivenName; },
+        set filter_value(value) { return searchTextLogGivenName = value; },
+        type: "text",
         include: true,
         filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro data: ${value}`)
+        funzioneCallback: (value) => console.log(`Filtro GivenName: ${value}`)
+    },
+    {
+        field: "lastname",
+        label: "§§TBL/LASTNAME",
+        order: "AuditTrailUserSurname",
+        get filter_value() { return searchTextLogLastName; },
+        set filter_value(value) { return searchTextLogLastName = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro LastName: ${value}`)
     },
     {
         field: "ip",
         label: "§§TBL/IP",
-        order: "AuditTrailIP",
+        order: "AuditTrailIPAddress",
         get filter_value() { return searchTextLogIP; },
         set filter_value(value) { return searchTextLogIP = value; },
         type: "text",
@@ -366,12 +931,38 @@ const filterConfig = [
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro IP: ${value}`)
     },
+    {
+        field: "section",
+        label: "§§TBL/SECTION",
+        order: "AuditTrailController",
+        get filter_value() { return searchTextSection; },
+        set filter_value(value) { return searchTextSection = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro SEZIONE: ${value}`)
+    },
+    {
+        field: "function",
+        label: "§§TBL/FUNCTION",
+        order: "AuditTrailFunction",
+        get filter_value() { return searchTextLogFunction; },
+        set filter_value(value) { return searchTextLogFunction = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro FUNZIONE: ${value}`)
+    }
 ];
 
 
+function getTenant() {
+    tenants = _vars.Tenants;
+}
+
 function dataGet() {
     // lookup log
-    _api("getList", "LookupService", "LookupAuditTrailGet", '', getLookupsLogs);
+    _api("getObj", "LookupService", "LookupAuditTrailGet","", getLookupsLogs);
 }
 function getNextPage() {
     pagingPageNumber++;
@@ -388,7 +979,15 @@ function getPrevPage() {
 
 function mappingLogsForSearch() {
 
+    /*
+    // filter
+var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEntity, searchTextLogGroup, searchTextLogMessage,
+    searchTextLogGivenName, searchTextLogUserName, searchTextLogLastName, searchTextLogTenant,
+    searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextSection, searchTextLogFunction = null;
+    */
+
     // Array - Checkbox
+    // TENANT
     var searchTenant = searchTextLogTenant ? tenants
         .filter(element => searchTextLogTenant.includes(element.TenantID))
         .map(element => element.TenantID) : null;
@@ -396,6 +995,33 @@ function mappingLogsForSearch() {
     if (searchTenant) {
         searchTenantIds = searchTenant;
     }
+
+    // TYPES
+    var search_Type = searchTextLogTypes ? logTypes
+        .filter(element => searchTextLogTypes.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchTypeIds = [];
+    if (search_Type) {
+        searchTypeIds = search_Type;
+    }
+    // ENITITY
+    var search_Entity = searchTextLogEntity ? logEntityAreas
+        .filter(element => searchTextLogEntity.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchEntityIds = [];
+    if (search_Entity) {
+        searchEntityIds = search_Entity;
+    }
+
+    // Action
+    var search_Action = searchTextLogActions ? logActions
+            .filter(element => searchTextLogActions.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchActionIds = [];
+        if (search_Action) {
+            searchActionIds = search_Action;
+    }
+
 
     // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
     if (searchTextLogID == 0)
@@ -412,16 +1038,16 @@ function mappingLogsForSearch() {
 
     var item = {
         AuditTrailID: searchTextLogID,
-        AuditTrailUserName: null,
-        AuditTrailUserGivenName: null,
-        AuditTrailUserSurname: null,
-        AuditTrailIPAddress: null,
-        AuditTrailDateStart: null,
-        AuditTrailDateEnd: null,
-        AuditTrailTypeIDs: null, // [],
-        AuditTrailEntityIDs: null, // [],
-        AuditTrailActionTypeIDs: null, // [],
-        AuditTrailTenantIDs: null ,//searchTenantIds, // [],
+        AuditTrailUserName: searchTextLogUserName,
+        AuditTrailUserGivenName: searchTextLogGivenName,
+        AuditTrailUserSurname: searchTextLogLastName,
+        AuditTrailIPAddress: searchTextLogIP,
+        AuditTrailDateStart: searchTextLogDataStart,
+        AuditTrailDateEnd: searchTextLogDataEnd,
+        AuditTrailTypeIDs: searchTypeIds, // [],
+        AuditTrailEntityIDs: searchEntityIds, // [],
+        AuditTrailActionTypeIDs: searchActionIds, // [],
+        AuditTrailTenantIDs: searchTenantIds ,//searchTenantIds, // [],
 
         OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
@@ -438,9 +1064,9 @@ function getLookupsLogs(result) {
     if (result == -1)
         return;
 
-    actions = result.AuditTrailActionTypes;
-    types = result.AuditTrailTypes;
-    macroAreas = result.AuditTrailEntities;
+    this.logActions = result.AuditTrailActionTypes;
+    this.logTypes = result.AuditTrailTypes;
+    this.logEntityAreas = result.AuditTrailEntities;
 }
 
 // Setta riga
@@ -503,7 +1129,7 @@ function getItem(result) {
         $("[name='layout_paging']").addClass("orizontal");
     }
 
-    // apri tab al click
+    // apri div message al click
     document.querySelectorAll('.json-table-wrapper').forEach(wrapper => {
         wrapper.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -518,7 +1144,7 @@ function getItem(result) {
  
 }
 
-function createGroupColor(groupID) {
+function createColorGroup(groupID) {
     if (!groupID)
         return;
     // Funzione hash semplice per ottenere un numero da una stringa
@@ -536,27 +1162,47 @@ function createGroupColor(groupID) {
         return `hsl(${hue}, 70%, 60%)`; // Colori vivaci e leggibili
     }
 
-    const color = intToHSL(hashCode(groupID));
+    return intToHSL(hashCode(groupID));
+}
+
+
+function getRowStyle(groupID) {
+
+    if (!activeShadow || groupID == null || groupID == '')
+        return;
+
+    var color = createColorGroup(groupID)
+    return {
+        filter: `drop-shadow(25px 0px 8px ${color})`,
+       // boxShadow: `0px 0px 17px ${color}`,
+        zIndex:4
+    };
+};
+
+
+function createGroupColor(groupID) {
+    if (groupID == null || groupID == '')
+        return;
+    const color = createColorGroup(groupID);
     //  <i class="fa-solid fa-layer-group"></i>
 
     // Restituisce un'icona SVG colorata (puoi personalizzarla)
-  /*
-    const icon = `
-        <svg width="25" height="25" style="top: 7px;position: relative;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="40" fill="${color}" />
-        </svg>
-    `;
-
-     const icon = `
-     <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
-    `;
-  */
+    /*
+      const icon = `
+          <svg width="25" height="25" style="top: 7px;position: relative;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" fill="${color}" />
+          </svg>
+      `;
+  
+       const icon = `
+       <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
+      `;
+    */
     const icon = `
      <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
     `;
     return icon;
 }
-
 
 function formatMessageHtml(data) {
     let parsedData;
@@ -569,71 +1215,27 @@ function formatMessageHtml(data) {
         return `<div style="color: #ff8383;"> ${data}</div>`;
     }
 
-    // Costruzione righe della tabella
+
+    // Costruzione dei blocchi div
     const rows = Object.entries(parsedData).map(([key, value]) => {
-        return `<tr><td class="json-key">${key}</td><td class="json-value">${value}</td></tr>`;
+        return `
+            <div class="json-row">
+                <div class="json-key">${key}</div>
+                <div class="json-value">${value}</div>
+            </div>
+        `;
     }).join('');
+
 
     // Stile CSS
     const style = `
         <style>
-            .json-table-wrapper {
-                max-width: 100%;
-                overflow: hidden;
-                height: 40px;
-                transition: height 0.3s ease;
-                border-radius: 6px;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-                cursor: pointer;
-                background-color: #f9f9f9;
-                border: 2px solid #ddd;
-                margin: 2px;
-                max-height: 230px !important;
-                overflow-y: scroll;
-            }
-
-            .expanded  {
-                height: auto;
-                max-height: 230px;
-                overflow: auto;
-                z-index: 10;
-            }
-
-            .json-table {
-                width: 100%;
-                border-collapse: collapse;
-                font-family: 'Segoe UI', sans-serif;
-                font-size: 13px;
-            }
-
-            .json-table td {
-                padding: 6px 10px;
-                border-bottom: 1px solid #ddd !important;
-                vertical-align: top;
-            }
-
-            .json-key {
-                font-weight: bold !important;
-                color: #4CAF50;
-                width: 150px  !important;
-                max-width:150px   !important;
-                min-width:150px   !important;
-                white-space: nowrap;
-                border:1px solid red;
-            }
-
-            .json-value {
-                color: #333;
-                word-break: break-word;
-                text-wrap-mode: nowrap;
-                padding-right: 10px !important;
-
-            }
+      
         </style>
     `;
 
     // Output HTML
-    return `${style}<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
+    return `<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
     
 
 `;
@@ -687,7 +1289,30 @@ function formatMessageHtml_Simple(data) {
     return `${style}<div class="json-box-wrapper"><div class="json-box">${jsonString}</div></div>`;
 }
 
+/*  Apertura filtro  */
+function openFilterTable() {
 
+    const df = document.getElementById('filterTable_log');
+    df.classList.toggle('show-filter');
+
+}
+/*  Funzione di inizializzazione del filtro  */ // tab
+function initFilterPanel(config, idFilterPanel) {
+    stickyTable.initFilterPanel(config, idFilterPanel);
+}
+/*  GESTISCE HIDDEN COLUMN CON CHECBOX NEI FILTRI */  // tab
+function toogleColumn(e) {
+    stickyTable.toogleColumn("log-", 'filterPanel', e);
+    //SavePresetViewTable();
+}
+
+ 
+/*  TOOGLE ASC-DESC  */ // tab
+function toggleDescAsc(event) {
+    stickyTable.toggleDescAsc(event);
+    var obj = mappingLogsForSearch()
+    _api("GetObjObj", "AuditTrail", "AuditTrailFilterGet", obj, getItem);
+}
 // Rendering view column  funzione aspx
 function SetPresetViewTable(elements, data) {
 
@@ -740,7 +1365,12 @@ function SetPresetViewTable(elements, data) {
         });
     }
 }
-
+// Load view column
+function LoadPresetViewTable() {
+    usrCfgGet('AccessControlHistoryLog.aspx', function (result) {
+        this.presetFilter = result;
+    });
+}
 function SavePresetViewTable() {
 
     const checkboxes = document.querySelectorAll('.filter-row-section-1 input[type="checkbox"]');
@@ -752,12 +1382,13 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
-        // console.log(result); // Stampalo per verificare il risultato
-        if (result < 0) {
-            console.error('Error on save selection.')
-        }
-    });
+    if(1==2)
+        usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
+            // console.log(result); // Stampalo per verificare il risultato
+            if (result < 0) {
+                console.error('Error on save selection.')
+            }
+        });
 }
 
 function selectedID() {
@@ -793,11 +1424,26 @@ function newGet(e) {
     //LoadPresetViewTable();
     getNextPage();
 }
+function newGetShadow() {
+    let value = pagingPageSize;
+
+    if (isNaN(value) || value < 1) {
+        value = 1;
+    } else if (value > 100) {
+        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+
+    }
+     
+    pagingPageNumber = 0;
+    pagingPageSize = value;
+    //LoadPresetViewTable();
+    getNextPage();
+}
 
 
 $(document).ready(function () {
-    debugger;
-    dataGet();
+    getTenant();
+     dataGet();
     
     stickyTable = new StickyTable('tblData', nameUniqueTable)
 
@@ -810,6 +1456,8 @@ $(document).ready(function () {
  
         pagingPageSize = pageSize;
         getNextPage();
+        // Attiva zona-filtro
+        initFilterPanel(filterConfig, 'filterPanel');
     });
 });
 

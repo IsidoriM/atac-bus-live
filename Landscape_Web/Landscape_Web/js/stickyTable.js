@@ -604,7 +604,6 @@ function StickyTable(tableId, uniqueIdTable) {
     };
 
     this.managerValueFilter = function (result, th, type = "string", list = []) {
-        debugger;
         if (th != undefined && th.id != '') {
             if (result != null && result !== '' && (type !== "checkbox" || (Array.isArray(result) && result.length > 0))) {
 
@@ -653,6 +652,23 @@ function StickyTable(tableId, uniqueIdTable) {
                 const date_format = new Date(`${year}-${month}-${day}`);
                 result = new Date(date_format).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
                 break;
+            case 'dateRange':
+                let formattedStart = '';
+                let formattedEnd = '';
+
+                if (result.start) {
+                    const [dayStart, monthStart, yearStart] = result.start.split("/");
+                    const dateStart = new Date(`${yearStart}-${monthStart}-${dayStart}`);
+                    formattedStart = new Date(dateStart).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+                }
+                if (result.end) {
+                    const [dayEnd, monthEnd, yearEnd] = result.end.split("/");
+                    const dateEnd = new Date(`${yearEnd}-${monthEnd}-${dayEnd}`);
+                    formattedEnd = new Date(dateEnd).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+                }
+                result = `${formattedStart} - ${formattedEnd}`;
+                break;
+
             case 'day_hour_min':
                 result = this.splitTimeFromMinutes(result);
                 break;
@@ -662,12 +678,15 @@ function StickyTable(tableId, uniqueIdTable) {
         return result;
     };
 
-    this.resetAllFilter = function (filterConfig,th_identify) {
+    this.resetAllFilter = function (filterConfig, th_identify) {
 
         filterConfig.forEach(config => {
             config.filter_value = null;
 
-            if (config.type === "autocompleteselect" && typeof config.funzioneCallback === "function") {
+            // Pulizia per autocomplete - dateRange
+            if ((config.type === "autocompleteselect" || config.type === "dateRange")
+                && typeof config.funzioneCallback === "function") {
+
                 let variableNames = config.funzioneCallback(); 
 
                 if (Array.isArray(variableNames)) {

@@ -23,10 +23,72 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="Content" runat="server">
 
     <style>
+
         .inline_row {
             overflow-wrap: break-word !important;
             white-space: nowrap;
         }
+
+        .json-table-wrapper {
+            max-width: 100%;
+            overflow: hidden;
+            height: 40px;
+            transition: height 0.3s ease;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            margin: 2px;
+            max-height: 230px !important;
+            overflow-y: scroll;
+            border: 1px solid white;
+            scrollbar-color: #888 transparent;
+        }
+
+        .expanded {
+            height: auto;
+            max-height: 230px;
+            overflow: auto;
+            z-index: 10;
+        }
+
+        .json-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+            .json-table td {
+                padding: 6px 10px;
+                border-bottom: 1px solid #ddd !important;
+                vertical-align: top;
+            }
+
+
+        .json-row {
+            display: flex;
+            max-width: 500px;
+            border-radius: 4px;
+            margin: 4px 0;
+            padding: 6px;
+        }
+
+        .json-key {
+            font-weight: bold !important;
+            width: 150px !important;
+            max-width: 150px !important;
+            min-width: 150px !important;
+            white-space: normal;
+        }
+
+        .json-value {
+            word-break: break-word;
+            padding-right: 10px !important;
+            min-width: 170px;
+            white-space: normal;
+        }
+
+
+ 
     </style>
 
     <div class="overlay" id="overlay" hidden="hidden"></div>
@@ -38,17 +100,15 @@
         <tr style="text-align: center;">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
                 <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
-            <i class="fa fa-cogs" aria-hidden="true"></i>
-                <i class="fa fa-object-ungroup" aria-hidden="true"  style="color: blue;" ></i>
-
+       
             </td>
 
         </tr>
-        <tr id="filterTable_historylog" class="filterTableTrDiv">
+        <tr id="filterTable_log" class="filterTableTrDiv">
 
-            <td class="td-filter" style="height: 90px; min-height: 110px;">
+            <td class="td-filter" style="height: 100px; min-height: 100px;">
 
-                <div id="filterPanel" style="column-count: 5;">
+                <div id="filterPanel" style="column-count: 7;">
                     SEZIONE FILTRI
                 </div>
 
@@ -105,17 +165,14 @@
                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                    </div>
                                   </th>
-                                <th id="log-details" onclick="onSearchLogMessage(this,'§§TBL/MESSAGE')"  class="scrollable-col log-details">
+                                <th id="log-message" class="scrollable-col log-message">
                                     <span class="rounded"></span>
                                     §§TBL/MESSAGE&nbsp;
                                         &nbsp;
-                                <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                    <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                    <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                </div>
+                               
                                 </th>
                               
-                                <th id="log-entity" onclick="onSearchLogMacro(this,'§§TBL/ENTITY')"  class="scrollable-col log-entity">
+                                <th id="log-entity" onclick="onSearchLogEntity(this,'§§TBL/ENTITY')"  class="scrollable-col log-entity">
                                     <span class="rounded"></span>
                                     §§TBL/ENTITY&nbsp;
                                         &nbsp;
@@ -123,6 +180,7 @@
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                 </div>
+                                   </th>
                                 <th id="log-group"  onclick="onSearchLogGroup(this,'§§TBL/GROUP')"  class="scrollable-col log-group">
                                     <span class="rounded"></span>
                                     §§TBL/GROUP&nbsp;
@@ -131,7 +189,7 @@
                                     <img class="thead-arrow-desc" src="img/sortDesc.png" />
                                     <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                 </div>
-                                </th>
+                               
                                 </th>
                                  <th id="log-tenant"  onclick="onSearchLogTenant(this,'§§TBL/TENANT')"  class="scrollable-col log-tenant">
                                  <span class="rounded"></span>
@@ -143,7 +201,7 @@
                              </div>
                              </th>
                                   
-                                    <th id="log-username"  onclick="onSearchLogUsername(this,'§§TBL/USERNAME')"  class="scrollable-col log-username">
+                                    <th id="log-username"  onclick="onSearchLogUserName(this,'§§TBL/USERNAME')"  class="scrollable-col log-username">
                                     <span class="rounded"></span>
                                     §§TBL/USERNAME&nbsp;
                                        &nbsp;
@@ -153,7 +211,7 @@
                                 </div>
                                 </th>
 
-                                <th id="log-name" onclick="onSearchLogName(this,'§§TBL/NAME')"  class="scrollable-col log-name">
+                                <th id="log-givenname" onclick="onSearchLogGivenName(this,'§§TBL/NAME')"  class="scrollable-col log-givenname">
                                     <span class="rounded"></span>
                                     §§TBL/NAME&nbsp;
                                       &nbsp;
@@ -172,7 +230,7 @@
                                  </div>
                                 </th>
 
-                                  <th  id="log-ip" onclick="onSearchLogIp(this,'§§TBL/IP')"  class="scrollable-col log-ip">
+                                  <th  id="log-ip" onclick="onSearchLogIP(this,'§§TBL/IP')"  class="scrollable-col log-ip">
                                       <span class="rounded"></span>
                                       §§TBL/IP&ensp;
                                    <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
@@ -180,36 +238,32 @@
                                        <img class="thead-arrow-asc" src="img/sortDesc.png" />
                                    </div>
                                   </th>
-                                 <th  id="log-controller" onclick="onSearchLogController(this,'§§TBL/IP')"  class="scrollable-col log-controller">
+                                 <th  id="log-section" onclick="onSearchLogSection(this,'§§TBL/SECTION')"  class="scrollable-col log-section">
                                      <span class="rounded"></span>
                                      §§TBL/SECTION&ensp;
-                                  <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                      <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                      <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                  </div>
+                                   
                                  </th>
                                   <th  id="log-function" onclick="onSearchLogFunction(this,'§§TBL/FUNCTION')"  class="scrollable-col log-function">
                                       <span class="rounded"></span>
                                       §§TBL/FUNCTION&ensp;
-                                   <div class="thead-img-arrow" onclick="event.stopPropagation();toggleDescAsc(this)">
-                                       <img class="thead-arrow-desc" src="img/sortDesc.png" />
-                                       <img class="thead-arrow-asc" src="img/sortDesc.png" />
-                                   </div>
+                                   
                                   </th>
                             </tr>
                         </thead>
 
                     <tbody data-bind="fastForEach: { data: page, afterRender: SetPresetViewTable }" style="top: 3px; position: relative;">
-                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()), css: { dataTableSelectedRow: $root.paging.selected() === $data }">
+                        <tr style="line-height: 2vw" data-bind="click: $root.paging.select.bind($data, $index()),
+                            css: { dataTableSelectedRow: $root.paging.selected() === $data },
+                            style: getRowStyle(AuditTrailGroupID)">
                             <td class="fixed-col-left log-id" style="width: 9vw;" data-bind="text: AuditTrailID"></td>
                             <td class="fixed-col-left fixed-col-left-2 log-type" style="width: 10vw;" data-bind="text: AuditTrailTypeName"></td>
                             <td class="fixed-col-left fixed-col-left-3 log-action" style="width: 9vw;" data-bind="text: AuditTrailActionTypeName"></td>
                             <td class="scrollable-col inline_row log-date" style="width: 7vw" data-bind="text: AuditTrailDate"></td>
-                            <td class="scrollable-col  log-message" style="width: 5vw; text-align: center; display: contents;" data-bind="html: HtmlMessageLog"></td>
+                            <td class="scrollable-col log-message" style="width: 5vw; text-align: center; display: contents; min-width: 365px;" data-bind="html: HtmlMessageLog"></td>
 
-                            <td class="scrollable-col inline_row log-entity" style="width: 8vw;" data-bind="text: AuditTrailEntityName"></td>
-                            <td style="text-align: center; filter: none !important;" class="scrollable-col  log-group" data-bind="html: AuditTrailGroup"></td>
-                            <td class="scrollable-col inline_row log-tenant" style="width: 8vw;" data-bind="text: AuditTrailTenantName"></td>
+                            <td class="scrollable-col log-entity" style="width: 8vw;" data-bind="text: AuditTrailEntityName"></td>
+                            <td class="scrollable-col log-group"  style="text-align: center; filter: none !important;" data-bind="html: AuditTrailGroup"></td>
+                            <td class="scrollable-col log-tenant" style="width: 8vw;" data-bind="text: AuditTrailTenantName"></td>
 
                             <!--  <td class="scrollable-col inline_row log-group" style="width: 7vw" data-bind="text: AuditTrailGroupID"> </td>   <img data-bind="attr: { src: AuditTrailGroup }" style="width: 20px;"/>-->
 
@@ -218,7 +272,7 @@
 
                             <td class="scrollable-col inline_row log-lastname" style="overflow-wrap: break-word;" data-bind="text: AuditTrailUserSurname"></td>
                             <td class="scrollable-col inline_row log-ip" style="width: 7vw" data-bind="text: AuditTrailIPAddress"></td>
-                            <td class="scrollable-col inline_row log-controller" style="width: 7vw" data-bind="text: AuditTrailController"></td>
+                            <td class="scrollable-col inline_row log-section" style="width: 7vw" data-bind="text: AuditTrailController"></td>
                             <td class="scrollable-col inline_row log-function" style="width: 7vw" data-bind="text: AuditTrailFunction"></td>
 
                         </tr>

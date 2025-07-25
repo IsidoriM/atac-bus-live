@@ -91,7 +91,8 @@ function loadSidebarMenu() {
     var lTiket = checkPermitted('Ticket.aspx', detail); // menuAuth(menuLinkTiket);
     var lStats =  checkPermitted('Stats.aspx', detail); // menuAuth(menuLinkStats);
     var lStatsVal =  checkPermitted('StatsValue.aspx', detail); // menuAuth(menuLinkStatsValue);
-    var lUserLog = checkPermitted('LogOperator.aspx', detail); // menuAuth(menuLinkUserLog); 
+    //var lUserLog = checkPermitted('LogOperator.aspx', detail); // menuAuth(menuLinkUserLog); 
+    var lLog = checkPermitted('AccessControlHistoryLog.aspx', detail); // menuAuth(menuLinkUserLog); 
     var lAsset = checkPermitted('Asset.aspx', detail); // menuAuth(menuLinkAsset);
     var lDash = checkPermitted('Dashboard.aspx', detail); 
     var lStatsCount = checkPermitted('StatsCount.aspx', detail); // menuAuth(menuLinkStatsCount);
@@ -111,12 +112,14 @@ function loadSidebarMenu() {
                         "</ul>" +
                     "</li>" : "") +
                     //(lTiket ? "<li><a href='Ticket.aspx?status=open'><i class='fa fa-ticket'></i> <span>§§MENU/TICKET</span></a></li>" : "") +
-        (lStats || lStatsVal || lUserLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
+        (lStats || lStatsVal || lLog ? "<li class='treeview'><a href='#'><i class='fa fa-th'></i> <span>§§MENU/REPORT</span></a>" +
                         "<ul class='treeview-menu'>" +
                             //(lStatsCount ? "<li><a href='StatsCount.aspx'><i class='fa fa-industry'></i> <span>§§MENU/STATS_COUNT</span></a></li>" : "") +
                             (lStats ? "<li><a href='Stats.aspx'><i class='fa fa-table'></i> <span>§§MENU/STATS</span></a></li>" : "") +
                             (lStatsVal ? "<li><a href='StatsValue.aspx'><i class='fa fa-thermometer-quarter'></i><span>§§MENU/STATS_SENS</span></a></li>" : "") +
-                            (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+                           // (lUserLog ? "<li><a href='LogOperator.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
+        (lLog ? "<li><a href='AccessControlHistoryLog.aspx'><i class='fa fa-list-alt'></i><span>§§MENU/LOG_PAGE</span></a></li>" : "") +
+
                             //(lUserLog ? "<li><a href='UserLog.aspx'><i class='fa fa-users'></i><span>§§MENU/STATS_USER</span></a></li>" : "") +
                         "</ul>" +
                         "</li>" : "") +

@@ -124,7 +124,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td data-bind="visible:_vars.Tenants.length > 1" class="formLabel">§§FILTER/TENANT<br />
+                            <td data-bind="visible:_vars.Tenants.length > 0" class="formLabel">§§FILTER/TENANT<br />
                                 <ul data-bind="foreach: Tenants" style="max-height:12vh; overflow-y:auto">
                                     <li>
                                         <input type="checkbox" class="formCheckbox" style="vertical-align: -3px;" value="" data-bind="checkedValue: TenantID, checked: selectedTenants"/><span class="formInput" style="padding-left:2px" data-bind="text: TenantName"></span>
