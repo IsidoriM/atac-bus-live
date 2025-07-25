@@ -17,6 +17,10 @@ namespace Landscape.DB.DML.AuditTrailFilter
         public string AuditTrailDateStart { get; set; }
         public string AuditTrailDateEnd { get; set; }
 
+        public string AuditTrailController { get; set; }      
+        public string AuditTrailFunction { get; set; }        
+        public string AuditTrailGroupID { get; set; }         
+
         public List<int> AuditTrailEntityIDs { get; set; }
         public List<int> AuditTrailActionTypeIDs { get; set; }
         public List<int> AuditTrailTenantIDs { get; set; } 

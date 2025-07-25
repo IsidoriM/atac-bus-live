@@ -69,6 +69,10 @@ namespace Landscape.DB.DAL
                 oComm.Parameters.Add("@AuditTrailUserSurname", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AuditTrailUserSurname) ? (object)filter.AuditTrailUserSurname : DBNull.Value;
                 oComm.Parameters.Add("@AuditTrailIPAddress", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AuditTrailIPAddress) ? (object)filter.AuditTrailIPAddress : DBNull.Value;
 
+                oComm.Parameters.Add("@AuditTrailController", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AuditTrailController) ? (object)filter.AuditTrailController : DBNull.Value;
+                oComm.Parameters.Add("@AuditTrailFunction", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AuditTrailFunction) ? (object)filter.AuditTrailFunction : DBNull.Value;
+                oComm.Parameters.Add("@AuditTrailGroupID", SqlDbType.VarChar, 255).Value = !string.IsNullOrEmpty(filter.AuditTrailGroupID) ? (object)filter.AuditTrailGroupID : DBNull.Value;
+
                 oComm.Parameters.Add("@AuditTrailDateStart", SqlDbType.DateTime).Value = !string.IsNullOrWhiteSpace(filter.AuditTrailDateStart)
                         ? (object)(Util.StringToDate(filter.AuditTrailDateStart) ?? (object)DBNull.Value) : DBNull.Value;
 
