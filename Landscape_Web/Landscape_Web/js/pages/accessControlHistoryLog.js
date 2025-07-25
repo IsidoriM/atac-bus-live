@@ -1,7 +1,7 @@
 ﻿var buildVmEval;
 var pageSize = 10;
 var imgOk = false;
-var activeShadow = true;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow()
+var activeShadow = true;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow() ?? valutare
 
 var stickyTable = null;
 var loadPresetScheduled = false;
@@ -19,7 +19,7 @@ var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEnti
 var tenants = [];
 var logActions = [];
 var logTypes = [];
-var logEentityAreas =[];
+var logEntityAreas =[];
 
 // On Search AREA
 function onSearchLogId(th, name_column) {
@@ -209,8 +209,16 @@ function onSearchLogDate(th, name_column) {
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
             <div class="div-body-dialog-bootbox">
+            <label for="searchTextLogDataStart_Input">§§LABEL/START_DATA</label>
+
                 <input type="text" id="searchTextLogDataStart_Input"
                     value="${searchTextLogDataStart || ''}"  
+                    placeholder="gg/MM/yyyy"
+                    class="form-control"/>
+
+                    <label for="searchTextLogDataEnd_Input" style="margin-top:10px;">§§LABEL/END_DATA</label>
+                     <input type="text" id="searchTextLogDataEnd_Input"
+                    value="${searchTextLogDataEnd || ''}"  
                     placeholder="gg/MM/yyyy"
                     class="form-control"/>
             </div>
@@ -220,9 +228,9 @@ function onSearchLogDate(th, name_column) {
                 label: bootBox_Remove_One,
                 className: "btn-secondary",
                 callback: function () {
-                    let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th, "date");
-                    searchTextLogDataStart = selectedValue;
+                    stickyTable.managerValueFilter(null, th, "date");
+                    searchTextLogDataStart = null;
+                    searchTextLogDataEnd = null;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -238,16 +246,20 @@ function onSearchLogDate(th, name_column) {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let selectedValue = document.getElementById("searchTextLogDataStart_Input").value || null;
-                    stickyTable.managerValueFilter(selectedValue, th, "date");
-                    searchTextLogDataStart = selectedValue;
+                    let start = document.getElementById("searchTextLogDataStart_Input").value || null;
+                    let end = document.getElementById("searchTextLogDataEnd_Input").value || null;
+
+                    stickyTable.managerValueFilter({start,end}, th, "dateRange");
+                    searchTextLogDataStart = start;
+                    searchTextLogDataEnd = end;
+
                     pagingPageNumber = 0;
                     getNextPage();
                 }
             }
         }
     }).on('shown.bs.modal', function () {
-        $("#searchTextLogDataStart_Input").datepicker({
+        $("#searchTextLogDataStart_Input, #searchTextLogDataEnd_Input").datepicker({
             format: dateFormatNumericString,
             language: datePickerLanguage,
             autoclose: true,
@@ -257,6 +269,9 @@ function onSearchLogDate(th, name_column) {
 
         // Mostra il datepicker quando si clicca sull'input
         $("#searchTextLogDataStart_Input").click(function () {
+            $(this).datepicker("show");
+        });
+        $("#searchTextLogDataEnd_Input").click(function () {
             $(this).datepicker("show");
         });
 
@@ -276,7 +291,7 @@ function onSearchLogEntity(th, name_column) {
                     ${reduceSelectGeneral(logEntityAreas).map(x => `
                         <div class="check-dialog-bootbox">
                             <input type="checkbox" id="${x.value}" value="${x.value}" 
-                            ${(searchTextLogTypes && searchTextLogTypes.includes(x.value)) ? "checked" : ""}>
+                            ${(searchTextLogEntity && searchTextLogEntity.includes(x.value)) ? "checked" : ""}>
                             <label for="${x.value}">${x.text}</label>
                         </div>
                     `).join('')}
@@ -291,7 +306,7 @@ function onSearchLogEntity(th, name_column) {
                     let selectedValues = null;
 
                     stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logEntityAreas));
-                    searchTextLogTypes = selectedValues;
+                    searchTextLogEntity = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -311,7 +326,7 @@ function onSearchLogEntity(th, name_column) {
                         .map(input => Number(input.value));
 
                     stickyTable.managerValueFilter(selectedValues, th, "checkbox", reduceSelectGeneral(logEntityAreas));
-                    searchTextLogTypes = selectedValues;
+                    searchTextLogEntity = selectedValues;
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -822,10 +837,10 @@ const filterConfig = [
         order: "AuditTrailDate",
         get filter_value() { return searchTextLogDataStart && searchTextLogDataEnd; },
         set filter_value(value) { return searchAcsUserBirthDate = value; },
-        type: "date",
+        type: "dateRange",
         include: true,
         filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro data: ${value}`)
+        funzioneCallback: (value) => ["searchTextLogDataStart", "searchTextLogDataEnd"]
     },
     {
         field: "message",
@@ -964,7 +979,15 @@ function getPrevPage() {
 
 function mappingLogsForSearch() {
 
+    /*
+    // filter
+var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEntity, searchTextLogGroup, searchTextLogMessage,
+    searchTextLogGivenName, searchTextLogUserName, searchTextLogLastName, searchTextLogTenant,
+    searchTextLogEntity, searchTextLogDataStart, searchTextLogDataEnd, searchTextLogIP, searchTextSection, searchTextLogFunction = null;
+    */
+
     // Array - Checkbox
+    // TENANT
     var searchTenant = searchTextLogTenant ? tenants
         .filter(element => searchTextLogTenant.includes(element.TenantID))
         .map(element => element.TenantID) : null;
@@ -972,6 +995,33 @@ function mappingLogsForSearch() {
     if (searchTenant) {
         searchTenantIds = searchTenant;
     }
+
+    // TYPES
+    var search_Type = searchTextLogTypes ? logTypes
+        .filter(element => searchTextLogTypes.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchTypeIds = [];
+    if (search_Type) {
+        searchTypeIds = search_Type;
+    }
+    // ENITITY
+    var search_Entity = searchTextLogEntity ? logEntityAreas
+        .filter(element => searchTextLogEntity.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchEntityIds = [];
+    if (search_Entity) {
+        searchEntityIds = search_Entity;
+    }
+
+    // Action
+    var search_Action = searchTextLogActions ? logActions
+            .filter(element => searchTextLogActions.includes(element.Id))
+        .map(element => element.Id) : null;
+    var searchActionIds = [];
+        if (search_Action) {
+            searchActionIds = search_Action;
+    }
+
 
     // Aggiunta per evitare probelmi con la query nel db che torna 0 elem
     if (searchTextLogID == 0)
@@ -988,16 +1038,16 @@ function mappingLogsForSearch() {
 
     var item = {
         AuditTrailID: searchTextLogID,
-        AuditTrailUserName: null,
-        AuditTrailUserGivenName: null,
-        AuditTrailUserSurname: null,
-        AuditTrailIPAddress: null,
-        AuditTrailDateStart: null,
-        AuditTrailDateEnd: null,
-        AuditTrailTypeIDs: null, // [],
-        AuditTrailEntityIDs: null, // [],
-        AuditTrailActionTypeIDs: null, // [],
-        AuditTrailTenantIDs: null ,//searchTenantIds, // [],
+        AuditTrailUserName: searchTextLogUserName,
+        AuditTrailUserGivenName: searchTextLogGivenName,
+        AuditTrailUserSurname: searchTextLogLastName,
+        AuditTrailIPAddress: searchTextLogIP,
+        AuditTrailDateStart: searchTextLogDataStart,
+        AuditTrailDateEnd: searchTextLogDataEnd,
+        AuditTrailTypeIDs: searchTypeIds, // [],
+        AuditTrailEntityIDs: searchEntityIds, // [],
+        AuditTrailActionTypeIDs: searchActionIds, // [],
+        AuditTrailTenantIDs: searchTenantIds ,//searchTenantIds, // [],
 
         OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok

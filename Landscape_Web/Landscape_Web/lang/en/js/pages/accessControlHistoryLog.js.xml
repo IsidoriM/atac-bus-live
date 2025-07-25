@@ -110,6 +110,18 @@
 				</LangLabel>
 			</Labels>
 		</LangGroup>
-	 
+		<LangGroup>
+			<Name>LABEL</Name>
+			<Labels>
+				<LangLabel>
+					<Name>START_DATA</Name>
+					<Text>Start range</Text>
+				</LangLabel>
+				<LangLabel>
+					<Name>END_DATA</Name>
+					<Text>End range</Text>
+				</LangLabel>
+			</Labels>
+		</LangGroup>
 	</Groups>
 </LangFile>

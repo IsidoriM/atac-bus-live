@@ -100,9 +100,7 @@
         <tr style="text-align: center;">
             <td class="LabelBig" colspan="2" style="top: 0px; position: relative; width: 95%; height: 100px; max-height: 150px;">§§TBL/TITLE
                 <i class="fa fa-eye" aria-hidden="true" style="cursor: pointer;" onclick="openFilterTable()"></i>
-            <i class="fa fa-cogs" aria-hidden="true"></i>
-                <i class="fa fa-object-ungroup" aria-hidden="true"  style="color: blue;" ></i>
-
+       
             </td>
 
         </tr>
@@ -261,7 +259,7 @@
                             <td class="fixed-col-left fixed-col-left-2 log-type" style="width: 10vw;" data-bind="text: AuditTrailTypeName"></td>
                             <td class="fixed-col-left fixed-col-left-3 log-action" style="width: 9vw;" data-bind="text: AuditTrailActionTypeName"></td>
                             <td class="scrollable-col inline_row log-date" style="width: 7vw" data-bind="text: AuditTrailDate"></td>
-                            <td class="scrollable-col log-message" style="width: 5vw; text-align: center; display: contents;" data-bind="html: HtmlMessageLog"></td>
+                            <td class="scrollable-col log-message" style="width: 5vw; text-align: center; display: contents; min-width: 365px;" data-bind="html: HtmlMessageLog"></td>
 
                             <td class="scrollable-col log-entity" style="width: 8vw;" data-bind="text: AuditTrailEntityName"></td>
                             <td class="scrollable-col log-group"  style="text-align: center; filter: none !important;" data-bind="html: AuditTrailGroup"></td>
