@@ -174,7 +174,9 @@ namespace Landscape.DB.BLL
                 {
                     DashboardStatsUserLoginHistory history = new DashboardStatsUserLoginHistory
                     {
-                        LogOperatorDate = Util.NullDateTimeToMin(oReader["LogOperatorDate"])
+                        AuditTrailDate = Util.NullDateTimeToMin(oReader["AuditTrailDate"]),
+                        AuditTrailIPAddress = Util.NullStringToEmpty(oReader["AuditTrailIPAddress"]),
+                        Status = Util.NullNumberToZero(oReader["Status"])
                     };
                     loginHistoryList.Add(history);
                 }
