@@ -14,6 +14,8 @@ var msgDataUpdateError = "§§TEXT/msgDataUpdateError";
 var msgItemDeleteConfirm = "§§TEXT/msgItemDeleteConfirm";
 var msgItemFind = "§§TEXT/msgItemFind";
 var msgItemFindColumn = "§§TEXT/msgItemFindColumn";
+var msgAlertElementsOnTable = "§§TEXT/msgAlertElementsOnTable";
+
 
 var bootBox_Remove_One = "§§TEXT/bootboxRemoveOne";
 var bootBox_Remove_All = "§§TEXT/bootboxRemoveAll";

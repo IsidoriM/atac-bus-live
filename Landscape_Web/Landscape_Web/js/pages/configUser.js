@@ -486,7 +486,7 @@ function newGet(e) {
         e.target.value = 1;
         value = 1;
     } else if (value > 100) {
-        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+        $.alert(msgAlertElementsOnTable, { type: 'warning', closeTime: 3000 });
 
     }
     e.target.blur();

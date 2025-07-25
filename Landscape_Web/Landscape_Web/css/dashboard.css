@@ -736,7 +736,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 1.50em;
     box-sizing: border-box; /* Include padding e bordo nelle dimensioni */
 }
-
+.no_search {
+    cursor: not-allowed;
+}
 .block-container-disabled {
     background: #444; /* Colore per indicare disabilitazione */
     opacity: 0.6; /* Effetto visivo di disabilitazione */

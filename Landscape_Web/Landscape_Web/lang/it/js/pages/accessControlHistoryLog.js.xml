@@ -97,6 +97,10 @@
 			<Name>MSG</Name>
 			<Labels>
 				<LangLabel>
+					<Name>ALERT_DATA_RANGE</Name>
+					<Text>ATTENZIONE: La data di Fine range è superiore alla data di Inizio range</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>EMPTY</Name>
 					<Text>Nessun elemento</Text>
 				</LangLabel>

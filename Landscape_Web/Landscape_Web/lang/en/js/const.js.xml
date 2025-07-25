@@ -66,6 +66,10 @@
 			<Text>Apply filters to: </Text>
 		</LangLabel>
 		  <LangLabel>
+			  <Name>msgAlertElementsOnTable</Name>
+			  <Text>WARNING: To avoid degrading the user experience, it is recommended not to exceed 100 rows.</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>bootboxRemoveOne</Name>
 			  <Text>Remove</Text>
 		  </LangLabel>

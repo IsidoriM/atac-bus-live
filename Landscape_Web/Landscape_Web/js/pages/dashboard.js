@@ -884,9 +884,11 @@ function GetMyLogs() {
     _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
 } 
 function setCopyLogs(logs) {
-
-    // Array con alcuni indirizzi IP di test
+    console.log(logs)
+    /*
+     // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
+    console.log(logs)
 
   //  console.log('LOG IN ARRIVO: ')
   //  console.log(logs)
@@ -900,8 +902,10 @@ function setCopyLogs(logs) {
     //    console.log(logs)
     //    console.log(logs.length)
 
-
-
+    ...
+    */
+   
+    if (logs != -1) {
         logs_mem = logs;
         logs_original = logs.slice();  // Salva una copia completa
         populateLogs(logs);
@@ -951,17 +955,23 @@ function populateLogs(logs) {
      
     logs.forEach(log => {
         // Separa la data e l'ora  & Mantiene solo fino ai secondi
-        const [date, time] = log.LogOperatorDate.split('T'); 
+        const [date, time] = log.AuditTrailDate.split('T'); 
         const timeWithoutMilliseconds = time.split('.')[0]; 
-        let ip = log.ip ?? "Undefined";
+        let ip = log.AuditTrailIPAddress ?? "Unknown";
         const formatted_logDate = new Date(date).toLocaleDateString("it-IT");
 
+        let src_img = log.Status == 1 ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+        /*
+        <img style="width: 20px;" src="${src_img}"" />
+        */
         const listItem = document.createElement('li');
         listItem.classList.add('row-access-details')
         listItem.innerHTML = `
             <span class="icon"></span>
             <span class="date">${formatted_logDate}</span> 
             <span class="time">${timeWithoutMilliseconds}</span>
+            <span class="divider">-</span>
+            <span class="iconImg"> <img style="width: 20px;" src="${src_img}"" /></span>
             <span class="divider">-</span>
             <span class="ip-address">${ip}</span>
         `;
@@ -983,7 +993,7 @@ function searchLogs() {
 
     // Filtra partendo sempre dall'array completo logs_original
     let filteredLogs = logs_original.filter(log => {
-        const [logDate, logTimeFull] = log.LogOperatorDate.split('T');
+        const [logDate, logTimeFull] = log.AuditTrailDate.split('T');
         const logTime = logTimeFull.split('.')[0]; // es.: "14:35:22"
 
         const formatted_logDate = new Date(logDate).toLocaleDateString("it-IT");
@@ -1172,7 +1182,7 @@ function initTimelineChart(logs) {
 function updateTimelineChart(logs) {
     let dateCounts = {};
     logs.forEach(log => {
-        const date = log.LogOperatorDate.split('T')[0];
+        const date = log.AuditTrailDate.split('T')[0];
         dateCounts[date] = (dateCounts[date] || 0) + 1;
     });
     const timelineLabels = Object.keys(dateCounts).sort();
@@ -1296,7 +1306,7 @@ function updateCakeChart(logs) {
     let backgroundColors = []
 
     logs.forEach(log => {
-        const ip = log.ip || 'Unknown';
+        const ip = log.AuditTrailIPAddress ?? "Unknown";
         ipCounts[ip] = (ipCounts[ip] || 0) + 1;
     });
 
