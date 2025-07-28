@@ -345,19 +345,8 @@ function popolateTags() {
             groupClassMap = {};
             currentClass = 'even-group-parent';
 
-            $("li.search-choice").each(function () {
-                var nomignolo = $(this).find("b").text().trim();
-                if (nomignolo) {
-                    if (!groupClassMap[nomignolo]) {
-                        // Da la classe a͏ttuale al gruppo
-                        groupClassMap[nomignolo] = currentClass;
-                        // cambia la classe per il successivo gr͏up͏po
-                        currentClass = (currentClass == 'even-group-parent') ? 'odd-group-parent' : 'even-group-parent';
-                    }
-
-                    this.classList.add(currentClass)
-                }
-            });
+            setColorGroup();
+           
         });
 
         // Gestione click su gruppi
@@ -386,24 +375,40 @@ function popolateTags() {
             }
         });
         
-
-        $("li.search-choice").each(function () {
-            currentCl͏ass = 'even-group-parent';
-            const nomignolo = $(this).find("b").text().trim();
-            groupClassMap = {};
-            if (nomignolo) {
-                if (!groupClassMap[nomignolo]) {
-                    // Da la classe a͏ttuale al gruppo
-                    groupClassMap[nomignolo] = currentClass;
-                    // cambia la classe per il successivo gr͏up͏po
-                    currentClass = (currentClass == 'even-group-parent') ? 'odd-group-parent' : 'even-group-parent';
-                }
-                this.classList.add(currentClass)
-            }
-        });
+        setColorGroup();
+ 
     }
 }
 
+function setColorGroup() {
+
+    var groupClassMap = {};
+    var groupOrder = [];
+    var currentClass = 'even-group-parent';
+
+    // Prima raccogli tutti i nomignoli unici nell'ordine in cui appaiono
+    $("li.search-choice").each(function () {
+        var nomignolo = $(this).find("b").text().trim();
+        if (nomignolo && !groupOrder.includes(nomignolo)) {
+            groupOrder.push(nomignolo);
+        }
+    });
+
+    // Ora assegna le classi in base all'ordine dei gruppi
+    groupOrder.forEach(function (nomignolo, index) {
+        var groupClass = (index % 2 === 0) ? 'even-group-parent' : 'odd-group-parent';
+        groupClassMap[nomignolo] = groupClass;
+    });
+
+    // Applica la classe corretta a ciascun elemento
+    $("li.search-choice").each(function () {
+        var nomignolo = $(this).find("b").text().trim();
+        if (nomignolo && groupClassMap[nomignolo]) {
+            this.classList.add(groupClassMap[nomignolo]);
+        }
+    });
+
+}
 
 function setTagsFE(elem,roleID, tags) {
     var ids = tags.split(',').map(id => parseInt(id.trim()));
@@ -480,11 +485,11 @@ function activeTooltipByElement(element, tooltipText) {
                 e.clientY <= rect.bottom;
 
             if (!insideTooltip) {
-                // Se il mouse è fuori dal tooltip, rimuovilo dopo 2.5s
+                // Se il mouse è fuori dal tooltip, rimuovilo dopo 4.0s
                 document.removeEventListener('mousemove', onMouseMove);
                 setTimeout(() => {
                     $tooltip.remove();
-                }, 3500);
+                }, 4000);
             }
         }
 
