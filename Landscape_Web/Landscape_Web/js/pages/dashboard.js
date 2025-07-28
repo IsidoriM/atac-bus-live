@@ -876,11 +876,13 @@ function GetMyLogs() {
 
     var tgStart = document.getElementById("txtDtStartLog").value;
     var tgEnd = document.getElementById("txtDtEndLog").value;
+ 
 
     var obj = {
-        StartDate: tgStart,
-        EndDate: tgEnd
+        StartDate: tgStart + " 00:00:00",
+        EndDate: tgEnd+" 23:59:59"
     }
+    console.log(obj)
     _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
 } 
 function setCopyLogs(logs) {
