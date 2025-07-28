@@ -246,6 +246,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     border-bottom: 1px solid;
     padding-bottom: 10px;
     font-size: large;
+    justify-content: space-around;
 }
 .border-bottom-log-access {
     border-bottom: 1px solid white;

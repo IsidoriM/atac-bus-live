@@ -886,7 +886,7 @@ function GetMyLogs() {
     _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
 } 
 function setCopyLogs(logs) {
-    console.log(logs)
+    //console.log(logs)
     /*
      // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
@@ -1374,7 +1374,7 @@ function filterLog() {
 // API per il recupero dei SITI
 async function getDetailsSitesOfTenants(id_tenant) {
     await _api("getList", "Dashboard", "DashSiteAndSubByTenantGet", id_tenant, function (result) {
-        generateSiteGraph(result);
+        generateSiteGraph_new(result);
     });
 }
 
@@ -1384,7 +1384,6 @@ function generateSiteGraph(result) {
     const siteDictionary = {}; // Dizionario finale
 
     if (changeView_NoData(result, "site") != false) {
-
         result.forEach(site => {
             // Genera il colore base per il SiteTypeID
             const baseColor = colorMapping[site.SiteTypeID] || 'rgba(128, 128, 128, 0.5)'; // Grigio se non mappato
@@ -1607,6 +1606,229 @@ function renderSiteList(siteDictionary, listSelector) {
 }
 
 
+/* NEW SITI */
+
+function generateSiteGraph_new(result) {
+    const colorMapping = getColorMapping(); // Mappa dei colori base per tipo
+    const groupedSites = {}; // Dizionarioi Tipo + Sottotipo
+
+    if (changeView_NoData(result, "site") !== false) {
+        result.forEach(site => {
+            const groupKey = `${site.SiteTypeID}_${site.SiteSubtypeID}`;
+
+            // Colore base per il tipo
+            const baseColor = colorMapping[site.SiteTypeID] || 'rgba(128, 128, 128, 0.5)';
+            // Variante colore per il sottotipo
+            const variantColor = generateVariantColorHSL(baseColor, site.SiteSubtypeID);
+
+            // Se il gruppo non esiste, lo inizializza
+            if (!groupedSites[groupKey]) {
+                groupedSites[groupKey] = {
+                    siteType: site.SiteTypeName,
+                    siteSubtype: site.SiteSubtypeName,
+                    color: variantColor,
+                    sites: []
+                };
+            }
+
+            // Aggiunge il sito al gruppo
+            groupedSites[groupKey].sites.push({
+                siteID: site.SiteID,
+                siteName: site.SiteName
+            });
+        });
+    }
+
+    // Passa i gruppi al grafico
+    GeneratePieDiagram_new(groupedSites);
+}
+
+function GeneratePieDiagram_new(groupedSites) {
+    const labels = [];
+    const data = [];
+    const backgroundColors = [];
+    debugger;
+    const groupKeys = Object.keys(groupedSites);
+
+    let totalSites = 0;
+
+    Object.values(groupedSites).forEach(group => {
+        totalSites += group.sites.length;
+    });
+
+    document.getElementById("partial-site").textContent = totalSites;
+
+    groupKeys.forEach(key => {
+        const group = groupedSites[key];
+        labels.push(`${group.siteType} — ${group.siteSubtype}`);
+        data.push(group.sites.length);
+        backgroundColors.push(group.color);
+    });
+
+    const ctx_pie = document.getElementById("sitesCake");
+    const ControlloGrafico = ctx_pie.getContext("2d");
+
+    if (typeof pieChart !== "undefined" && pieChart !== null) {
+        pieChart.destroy();
+    }
+
+    pieChart = new Chart(ControlloGrafico, {
+        type: "pie",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "§§PAGE_LABELS/GRAPH_SITES_LABELS",
+                data: data,
+                backgroundColor: backgroundColors,
+                borderColor: "grey"
+            }]
+        },
+        options: {
+            devicePixelRatio: 2,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    ...default_tooltip_chart,
+                    usePointStyle: true,
+                    callbacks: {
+                        title: function (tooltipItems) {
+                            var title = tooltipItems[0].label.split('—')[0]
+                            return title
+                        },
+                        label: function (context) {
+
+                            var splitTitle = context.label.split('—').map(part => part.trim());
+                            var newArr = splitTitle.slice(1);
+                            newArr.push(`${context.raw} siti`);
+                            return newArr;
+                        },
+                        labelPointStyle: function (context) {
+                            return {
+                                pointStyle: 'rectRounded',
+                                rotation: 0
+                            };
+                        }
+                    }
+                    
+                },
+                legend: {
+                    position: "bottom",
+                    align:"start",
+                    
+
+                    labels: {
+                        ...default_legend_chart.labels,
+ 
+                        usePointStyle: true,
+                        font: {
+                            size:15
+                        },
+                        generateLabels: (chart) => {
+                            const labels = chart.data.labels.map((label, index) => {
+                                const meta = chart.getDatasetMeta(0);
+                                const hidden = meta.data[index].hidden;
+
+                                // Recupera il siteID corrispondente
+                                const siteID = legendIndexToSiteID[index];
+                                debugger;
+                                return {
+                                    text: label,
+                                    fillStyle: chart.data.datasets[0].backgroundColor[index],
+                                    hidden: hidden,
+                                    lineWidth: 1,
+                                    fontColor: default_legend_chart.labels.color,
+                                    pointStyle: default_legend_chart.labels.pointStyle,
+                                    strokeStyle: hidden ? "transparent" : default_legend_chart.labels.strokeStyle,
+                                    textDecoration: hidden ? "line-through" : "none", // Aggiungi la logica per barratura
+                                    index: index,
+                                    siteID: siteID // Aggiungi il siteID qui
+
+                                };
+                            });
+
+                            return labels;
+                        }
+                    },
+                    onClick: (event, legendItem) => {
+                        const siteID = legendIndexToSiteID[legendItem.index];
+                        const siteIndex = Object.keys(groupedSites).indexOf(siteID);
+
+                        const meta = pieChart.getDatasetMeta(0);
+                        meta.data[siteIndex].hidden = !meta.data[siteIndex].hidden;
+                        legendItem.lineWidth = 2;
+
+                        pieChart.update();
+                        renderSiteList_new(siteDictionary, ".graph-site-list");
+                    }
+
+                },
+                datalabels: {
+                    ...default_data_labels_chart,
+                    formatter: (value, ctx) => {
+                        const meta = ctx.chart.getDatasetMeta(ctx.datasetIndex); // Ottieni il metadato del dataset
+                        const dataPoint = meta.data[ctx.dataIndex]; // Ottieni il punto dati
+                        if (dataPoint.hidden) {
+                            return null; // Non mostrare DataLabel per punti nascosti
+                        }
+
+                        const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`;
+                    }
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
+    });
+
+    pieChart.data.labels.forEach((label, index) => {
+        const siteID = Object.keys(groupedSites)[index]; // Recupera il siteID dal dizionario
+        legendIndexToSiteID[index] = siteID; // Associa l'indice al siteID
+    });
+
+    renderSiteList_new(groupedSites, ".graph-site-list");
+}
+
+function renderSiteList_new(groupedSites, listSelector) {
+    try {
+        const listElement = document.querySelector(listSelector);
+        if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
+
+        listElement.innerHTML = '';
+
+        Object.keys(groupedSites).forEach(groupKey => {
+            const group = groupedSites[groupKey];
+
+            // Titolo del gruppo
+            const groupTitle = document.createElement('li');
+            groupTitle.classList.add('li-graph-group-title');
+            groupTitle.innerHTML = `<strong>- ${group.siteType} -   <br>${group.siteSubtype}</strong>`;
+            listElement.appendChild(groupTitle);
+
+            // Lista dei siti nel gruppo
+            group.sites.forEach(site => {
+                const listItem = document.createElement('li');
+                listItem.classList.add('li-graph-details');
+
+                const colorDot = document.createElement('span');
+                colorDot.classList.add('round-details');
+                colorDot.style.backgroundColor = group.color;
+
+                const siteDetails = document.createElement('span');
+                siteDetails.classList.add('span-graph-details');
+                siteDetails.innerHTML = `<strong class='strong-graph-title'>${site.siteName}</strong>`;
+
+                listItem.appendChild(colorDot);
+                listItem.appendChild(siteDetails);
+                listElement.appendChild(listItem);
+            });
+        });
+    } catch (error) {
+        console.error("Errore durante il rendering della lista:", error);
+        alert("Si è verificato un problema durante il caricamento della lista.");
+    }
+}
 
 /*  PERSONE */
 
@@ -2329,9 +2551,17 @@ function GenerateBarDiagramX(result) {
                 },
                 y: {
                     stacked: true,
+                    precision: 0,
                     beginAtZero: true,
                     ticks: {
-                        color: '#fff', font: { size: 18 }, }
+                        color: '#fff', font: { size: 18 },
+                        callback: function (value) {
+                             
+                            return Number.isInteger(value) ?Math.floor(value):null; // Mostra solo interi
+                        },
+                   
+                        
+                    }
                 }
             },
             plugins: {
