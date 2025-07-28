@@ -178,7 +178,7 @@ namespace Landscape.Server.Controllers
                             if (adRoles == null || adRoles.Count == 0)
                             {
                                 AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
+                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
                                 return Unauthorized();
                             }
 
@@ -192,7 +192,7 @@ namespace Landscape.Server.Controllers
                             if (adRole == null)
                             {
                                 AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
+                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
 
                                 return Unauthorized();
                             }
