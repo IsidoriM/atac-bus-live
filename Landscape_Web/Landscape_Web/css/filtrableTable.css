@@ -235,7 +235,7 @@ table.table-test tr.dataTableSelectedRow {
 
 .table-test tr.dataTableSelectedRow:has(td) td {
     background-color: #323232 !important;
-    filter: saturate(8.5) !important;
+    filter: saturate(3.5) !important;
 }
 
 
