@@ -162,7 +162,7 @@ public static class AdtClient
         
         using (HttpClient client = new HttpClient())
         {
-            return client.PostAsync($"http://localhost:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
+            return client.PostAsync($"http://172.18.0.144:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
         }
     }
           
