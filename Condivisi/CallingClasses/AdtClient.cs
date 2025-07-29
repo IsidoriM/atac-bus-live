@@ -24,7 +24,7 @@ public static class AdtClient
         // se sto girando dentro Docker restituisce host.docker.internal che
         // identifica l'ip della macchina fisica che ospita il container
 
-        string debugHost = "127.0.0.1";
+        string debugHost = "localhost";
         string dockerHost = "host.docker.internal";
 
         try
