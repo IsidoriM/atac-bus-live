@@ -889,6 +889,9 @@ window.addEventListener('resize', function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+    if (!_vars || !Array.isArray(_vars.SecurityView))
+        return false
+    
     const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
 
     var currentPageUrl = window.location.href;

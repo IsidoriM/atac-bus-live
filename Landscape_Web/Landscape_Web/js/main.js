@@ -887,7 +887,8 @@ function checkPermitted_page(action) {
 
     return list_page.some(x => x.value == action);
 }
-function foundIdentity(pages, action) {
+function foundIdentity_OLD(pages, action) {
+
     if ($.cookie('checkPermissions') == 'True') {
         if (Array.isArray(pages) && pages.length > 0) {
             var ability = checkMenuAbility(pages);
@@ -904,6 +905,34 @@ function foundIdentity(pages, action) {
     } else
         return true;
     
+}
+function foundIdentity(pages, action) {
+
+    if ($.cookie('checkPermissions') == 'True') {
+        if (Array.isArray(pages) && pages.length > 0) {
+            var ability = checkMenuAbility(pages);
+            if (ability === 1) {
+                return true;
+            }
+            else if (ability === -1) {
+                return false;
+            }
+
+            if (Array.isArray(_vars.SecurityView) && _vars.SecurityView.length > 0) {
+                return _vars.SecurityView.some(x =>
+                    pages.includes(x.AuthEntityName) && x.AuthFunctionName === action
+                );
+            } else {
+                return false;
+            }
+        } else {
+            return false
+        }
+
+
+    } else
+        return true;
+
 }
 
 function checkMenuAbility(pages) {
