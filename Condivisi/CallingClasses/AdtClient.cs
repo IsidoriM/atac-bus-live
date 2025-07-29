@@ -11,7 +11,35 @@ using System.Reflection;
 
 public static class AdtClient
 {
+    public static string bridgeHost="";
     public const int bridgePort = 5759;
+
+    static AdtClient()
+    {
+        bridgeHost = GetHost();
+    }
+
+    static string GetHost()
+    {
+        // se sto girando dentro Docker restituisce host.docker.internal che
+        // identifica l'ip della macchina fisica che ospita il container
+
+        string debugHost = "localhost";
+        string dockerHost = "host.docker.internal";
+
+        try
+        {
+            if (System.Net.Dns.GetHostEntry(dockerHost).AddressList.Length > 0)
+                return dockerHost;
+            else
+                return debugHost;
+        }
+        catch
+        {
+            return debugHost;
+        }
+    }
+
 
     static void GetUrlInfos(HttpRequestMessage request, out string controller, out string action)
     {
@@ -23,7 +51,7 @@ public static class AdtClient
 
         if (segments.Length >= 2)
         {
-            controller = segments[0]; // es: "prodotti" in /api/prodotti/lista
+            controller = segments[0];
             action = segments[1];
         }
     }
@@ -137,11 +165,7 @@ public static class AdtClient
                                             string AuditTrailGroupID = "")
     {
         StringContent content;
-        string AuditTrailController, AuditTrailFunction, tmp = "";
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", userSurname = "";
-
-        // estraggo controller e API dalla url
-        //GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
 
         // oggetto dinamico perché da qui non vedo le DML
         dynamic auditTrailDml = new ExpandoObject();
@@ -162,7 +186,7 @@ public static class AdtClient
         
         using (HttpClient client = new HttpClient())
         {
-            return client.PostAsync($"http://localhost:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
+            return client.PostAsync($"http://{bridgeHost}:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
         }
     }
           
