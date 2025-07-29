@@ -167,9 +167,6 @@ public static class AdtClient
         StringContent content;
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", userSurname = "";
 
-        // estraggo controller e API dalla url
-        //GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
-
         // oggetto dinamico perché da qui non vedo le DML
         dynamic auditTrailDml = new ExpandoObject();
             
