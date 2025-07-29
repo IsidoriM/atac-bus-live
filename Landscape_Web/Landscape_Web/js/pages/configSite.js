@@ -147,6 +147,7 @@ function btnOnConfirm() {
         item = $("#ddlSiteCity")[0];
     }
 
+    /*
     if ($("#txtSiteEnelSaitID")[0].value.length >50) {
         msg = "§§MSG/MAX_ENELSAIT";
         item = $("#txtSiteEnelSaitID")[0];
@@ -155,6 +156,7 @@ function btnOnConfirm() {
         msg = "§§MSG/MAX_ENELSOURCE";
         item = $("#txtSiteEnelSourceID")[0];
     }
+    */
     /*
             SiteLatitude: $("#txtSiteLatitude")[0].value,
         SiteLongitude: $("#txtSiteLongitude")[0].value,
