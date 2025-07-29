@@ -1760,7 +1760,7 @@ function GeneratePieDiagram_new(groupedSites) {
                         legendItem.lineWidth = 2;
 
                         pieChart.update();
-                        renderSiteList_new(siteDictionary, ".graph-site-list");
+                        renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
                     }
 
                 },
@@ -1788,17 +1788,24 @@ function GeneratePieDiagram_new(groupedSites) {
         legendIndexToSiteID[index] = siteID; // Associa l'indice al siteID
     });
 
-    renderSiteList_new(groupedSites, ".graph-site-list");
+    renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
 }
 
-function renderSiteList_new(groupedSites, listSelector) {
+function renderSiteList_new(chart, groupedSites, listSelector) {
     try {
         const listElement = document.querySelector(listSelector);
         if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
 
         listElement.innerHTML = '';
 
-        Object.keys(groupedSites).forEach(groupKey => {
+        // Filtra dispositivi in base alla visibilità
+        const visibleSites = Object.keys(groupedSites).filter(siteID => {
+            const meta = chart.getDatasetMeta(0); // Meta per il dataset "Attivi"
+            const index = Object.keys(groupedSites).indexOf(siteID);
+            return chart.getDataVisibility(index) && !meta.data[index].hidden;
+        });
+
+        visibleSites.forEach(groupKey => {
             const group = groupedSites[groupKey];
 
             // Titolo del gruppo
