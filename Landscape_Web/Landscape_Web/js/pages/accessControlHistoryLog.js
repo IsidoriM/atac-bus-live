@@ -1,4 +1,6 @@
-﻿var buildVmEval;
+﻿var items;
+var icons;
+var buildVmEval;
 var pageSize = 10;
 var imgOk = false;
 var activeShadow = false;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow() ?? valutare
@@ -1120,6 +1122,7 @@ function getItem(result) {
 
     $.each(items, function (index, value) {
 
+       // value.AuditTrailMessage = "";
         // AuditTrailGroup 
         value['AuditTrailGroup'] = createGroupColor(value.AuditTrailGroupID);
 
@@ -1127,12 +1130,14 @@ function getItem(result) {
     });
 
 
+    debugger;
     if (typeof result == "undefined")
         updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
     else {
         if (pagingPageNumber > result._TotalPages)
             pagingPageNumber--;
 
+        
         updatePagingFilterTable(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
         $("[name='layout_paging']").addClass("orizontal");
     }
@@ -1548,6 +1553,14 @@ function newGetShadow() {
     pagingPageSize = value;
     //LoadPresetViewTable();
     getNextPage();
+}
+
+
+/// IMPORTANTE PER IL PAGING
+document.getElementById("paging-control").innerHTML = pagingControlStr;
+
+function validateForm() {
+    document.getElementById("paging-control");
 }
 
 
