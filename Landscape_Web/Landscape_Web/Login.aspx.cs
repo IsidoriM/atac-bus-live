@@ -169,6 +169,12 @@ namespace Landscape.Web
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
                     var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
+
+                    if(security == null)
+                    {
+                        ShowInfo("permessi mancanti");
+                        return;    
+                    }
  
 
                     var ipAddress = Request.UserHostAddress;

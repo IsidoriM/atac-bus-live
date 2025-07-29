@@ -109,10 +109,12 @@ namespace Landscape.Server.Controllers
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
+            User OneUser;
+            IdentityUser user = null;
+            User_BLL user_bll = new User_BLL();
             ClaimsIdentity oAuthIdentity = new ClaimsIdentity();
             ClaimsIdentity cookieIdentity = new ClaimsIdentity();
-
-            User OneUser = new User() { UserName = model.UserName };
+            
             string clientIp = HttpContext.Current.Request.UserHostAddress ?? "sconosciuto";
 
             if(clientIp == "127.0.0.1" || clientIp == "::1")
@@ -120,14 +122,27 @@ namespace Landscape.Server.Controllers
 
             try
             {
-                IdentityUser user = null;
+                OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null).FirstOrDefault();
+                OneUser = OneUser == null ? new User() { UserName= model.UserName } : OneUser;
+
+                if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
+                {
+                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0,
+                                            AdtEntityType.USER, Request, $"Login Non Autorizzato per l'utente {model.UserName}: Account scaduto.");
+                    return Unauthorized();
+                }
+
                 cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
                 cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
                 cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
+                cookieIdentity.AddClaim(new Claim("OneUserID", OneUser?.UserID.ToString()));
+                cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser?.UserRoleID.ToString()));
+                cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser?.UserGivenName ?? ""));
+                cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser?.UserSurname ?? ""));
                 
                 var useAd = Global.EnableLoginActiveDirectory;
 
-                #region Recupero l'utente da Landscape
+                #region Autenticazione
                 if (useAd && IsEmail(model.UserName))
                 {
                     string _server = ConfigurationManager.AppSettings["LdapServer"];
@@ -235,7 +250,6 @@ namespace Landscape.Server.Controllers
                             userAD.TenantsUpd = tenants;
                             userAD.AcsBadgeClassificationUpd = new int[0];
 
-                            User_BLL user_bll = new User_BLL();
                             int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
                             user_bll.CloseConnection();
 
@@ -258,54 +272,26 @@ namespace Landscape.Server.Controllers
                 else
                 {
                     user = await UserManager.FindAsync(model.UserName, model.Password);
-
-                    if (user != null)
-                    {
-                        User_BLL user_bll = new User_BLL();
-                        OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
-
-                        if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
-                        {
-                            AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0,
-                                                    AdtEntityType.USER, Request, $"Login Non Autorizzato per l'utente {model.UserName}: Account scaduto.");
-
-                            return Unauthorized();
-                        }
-                    }
-
                 }
                 #endregion
 
-                int userID = -1;
-                string userName = "";
-                int userRoleID = -1;
-                int userTenantID = -1;
+
                 bool hasRegistered = user != null;
                 User_BLL userInfo_bll = new User_BLL();
                 ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
 
-                OneUser = userInfo_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
-
                 if (hasRegistered)
                 {
+                    var claims = cookieIdentity.Claims;
                     Authentication.SignOut(DefaultAuthenticationTypes.ExternalCookie);
                     oAuthIdentity = await UserManager.CreateIdentityAsync(user, OAuthDefaults.AuthenticationType);
                     cookieIdentity = await UserManager.CreateIdentityAsync(user, CookieAuthenticationDefaults.AuthenticationType);
-
+                    
                     oAuthIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.Label = OneUser.UserID.ToString();
-                    cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
-                    cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
-                    cookieIdentity.AddClaim(new Claim("OneUserID", OneUser.UserID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser.UserGivenName));
-                    cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser.UserSurname));
 
-                    userID = OneUser.UserID;
-                    userName = OneUser.UserName;
-                    userRoleID = OneUser.UserRoleID;
-                    userTenantID = OneUser.UserTenantID;
+                    // dopo CreateIdentityAsync, cookieIdentity perde i claims associati sopra, quindi li riassegno
+                    cookieIdentity.AddClaims(claims);
 
                     AuthenticationProperties properties = ApplicationOAuthProvider.CreateProperties(user.UserName);
                     Authentication.SignIn(properties, oAuthIdentity, cookieIdentity);
@@ -329,7 +315,8 @@ namespace Landscape.Server.Controllers
             {
                // qui non ho ancora letto i cookie quindi non ho i claims: devo passargli quelli generati per il login (cookieIdentity),
                // ma in tutti gli altri casi gli va passato this
-               return (IHttpActionResult)e.Handle(Request, cookieIdentity, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+               e.Handle(Request, cookieIdentity, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+               return Unauthorized();
             }
         }
 
