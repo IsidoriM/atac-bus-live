@@ -804,17 +804,17 @@ function checkTabKeyAndStore() {
         msg = "§§MSG/SELECT_NAME";
         item = $("#txtAcsUserName")[0];
     }
-    else if ($("#txtAcsUserIdentCode")[0].value == "") {
-        msg = "§§MSG/SELECT_IDENTCODE";
-        item = $("#txtAcsUserIdentCode")[0];
-    }
     else if ($("#ddlAcsGender")[0].value == "") {
         msg = "§§MSG/SELECT_GENDER";
         item = $("#ddlAcsGender")[0];
     }
-    else if ($("#txtAcsUserFiscalCode")[0].value == "") {
+    else if ($("#ddlAcsUserType")[0].value == '1' && $("#txtAcsUserFiscalCode")[0].value == "") { // DIP interno Cod fisc si
         msg = "§§MSG/SELECT_FISCALCODE";
         item = $("#txtAcsUserFiscalCode")[0];
+    }
+    else if ($("#ddlAcsUserType")[0].value == '2' && $("#txtAcsUserIdentCode")[0].value == "") { // DIP esterno matricola si
+        msg = "§§MSG/SELECT_IDENTCODE";
+        item = $("#txtAcsUserIdentCode")[0];
     }
 
 

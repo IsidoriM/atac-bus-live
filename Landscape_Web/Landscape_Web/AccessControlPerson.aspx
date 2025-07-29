@@ -500,7 +500,7 @@
                                                     <input id="txtAcsUserEndWorkDate" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserEndWorkDate : ''" />
                                                 </td>
 
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/FISCAL_CODE *</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/FISCAL_CODE <span data-bind="visible: selectedAcsUserTypeID() === 1">*</span></td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserFiscalCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserFiscalCode : ''" />
                                                 </td>
@@ -513,7 +513,7 @@
                                                 <td class="cell">
                                                     <select id="ddlAcsCompany" class="formInput form_acsPerson" data-bind="options: allAcsCompany, optionsText: 'AcsCompanyName', optionsValue: 'AcsCompanyID',value: selectedAcsCompanyID,optionsCaption: selCaption"></select>
                                                 </td>
-                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE *</td>
+                                                <td class="formLabel form_acsPerson cell_label">§§TBL/USERCODE <span data-bind="visible: selectedAcsUserTypeID() === 2">*</span></td>
                                                 <td class="cell">
                                                     <input id="txtAcsUserIdentCode" class="formInput form_acsPerson" type="text" data-bind="value: selected() ? selected().AcsUserIdentCode : ''" />
                                                 </td>
