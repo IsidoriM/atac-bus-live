@@ -375,6 +375,10 @@ function toogleButtons(check) {
         $("#divKeyOverlay").show();
 }
 
+function LoadGate() {
+    dataGetDevice();
+}
+
 function btnOnConfirm() {
     var msg = "", item;
 
@@ -1050,8 +1054,9 @@ function getDataGetAcsGroupFreeAccess(result) {
 
 function dataGetDevice() {
     $("#td_ddlDevice").html("");
+    var valueInput = document.getElementById('ddlAcsGateGroupLocation').value
 
-    var selectLocationID = self.selected()? self.selected().AcsGateGroupLocationID : "";
+    var selectLocationID = self.selected() ? self.selected().AcsGateGroupLocationID : valueInput ;
     console.log("LOCATION : " + selectLocationID)
     if (selectLocationID != "") {
         _api("GetList", "Device", "DeviceGet", "0/0/0/" + selectLocationID + "/0/1018/0/NULL/NULL/NULL/0/0", getDataGetDevice);

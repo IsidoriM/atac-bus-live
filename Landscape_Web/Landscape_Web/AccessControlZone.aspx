@@ -272,7 +272,7 @@
 
                         <td class="formLabel cell_label" style="white-space: nowrap;">§§TBL/LOCATION *</td>
                         <td class="cell">
-                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width: 90%" 
+                            <select id="ddlAcsGateGroupLocation" class="formInput" style="width: 90%" onchange="LoadGate()"
                                 data-bind="options: filteredLocations, optionsText: 'LocationName',
                                 optionsValue: 'LocationID', value: selectedAcsGateGroupLocationID, optionsCaption: selCaption">
                             </select>
