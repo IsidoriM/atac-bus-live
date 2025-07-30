@@ -808,11 +808,11 @@ function checkTabKeyAndStore() {
         msg = "§§MSG/SELECT_GENDER";
         item = $("#ddlAcsGender")[0];
     }
-    else if ($("#ddlAcsUserType")[0].value == '2' && $("#txtAcsUserFiscalCode")[0].value == "") { // DIP interno Cod fisc si
+    else if ($("#ddlAcsUserType")[0].value == '2' && $("#txtAcsUserFiscalCode")[0].value == "") { // DIP esterno Cod fisc si
         msg = "§§MSG/SELECT_FISCALCODE";
         item = $("#txtAcsUserFiscalCode")[0];
     }
-    else if ($("#ddlAcsUserType")[0].value == '1' && $("#txtAcsUserIdentCode")[0].value == "") { // DIP esterno matricola si
+    else if ($("#ddlAcsUserType")[0].value == '1' && $("#txtAcsUserIdentCode")[0].value == "") { // DIP interno matricola si
         msg = "§§MSG/SELECT_IDENTCODE";
         item = $("#txtAcsUserIdentCode")[0];
     }
