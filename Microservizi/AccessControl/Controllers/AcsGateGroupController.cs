@@ -46,16 +46,17 @@ namespace Landscape.AccessControl.Controllers
                 int result;
                 AcsGateGroup_BLL AcsGateGroup_bll = new AcsGateGroup_BLL();
                 bool add = Item.UserID == 0;
+                string adtGroupID = AdtClient.NewGroupID();
 
                 result = AcsGateGroup_bll.AcsGateGroupUpd(Item.UserID, Item.item);
                 AcsGateGroup group = AcsGateGroup_bll.AcsGateGroupGet(-1, result, null, 0, null, 0, 0).FirstOrDefault();
-                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_GROUP, Request, group);
+                AdtClient.Add(add ? AdtAction.ADD : AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_GROUP, Request, group, adtGroupID);
 
                 foreach(var device in  Item.item.Devices)
                 {
                     device.AcsGateGroupID = Item.item.AcsGateGroupID;
                     device.AcsGateGroupName = Item.item.AcsGateGroupName;
-                    AdtClient.Add(AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_DEVICE_GROUP, Request, device);
+                    AdtClient.Add(AdtAction.UPD, AdtType.INFO, group.TenantID, AdtEntityType.ACS_DEVICE_GROUP, Request, device, adtGroupID);
                 }
 
                 AcsGateGroup_bll.CloseConnection();
