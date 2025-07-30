@@ -166,108 +166,118 @@ namespace Landscape.Server.Controllers
 
                     var userService = new UserService(configService);
 
-                    // validate AD credential for the user
-                    if (userService.ValidateCredentials(model.UserName, model.Password))
-                    {
-                        // cehck if user exists in the database
-                        user = await UserManager.FindByNameAsync(model.UserName);
-
-                        // if user does not exist, create it
-                        if (user == null)
+                    try
+                    { 
+                        // validate AD credential for the user
+                        if (userService.ValidateCredentials(model.UserName, model.Password))
                         {
-                            // get user's group from AD
-                            GroupService gs = new GroupService(configService);
-                            var userGoups = gs.GetUserGroups(model.UserName);
 
-                            if (userGoups == null)
+                            // cehck if user exists in the database
+                            user = await UserManager.FindByNameAsync(model.UserName);
+
+                            // if user does not exist, create it
+                            if (user == null)
                             {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun gruppo associato all'utente {model.UserName}.");
-                                return Unauthorized();
+                                // get user's group from AD
+                                GroupService gs = new GroupService(configService);
+                                var userGoups = gs.GetUserGroups(model.UserName);
+
+                                if (userGoups == null || userGoups.Count() == 0)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun gruppo associato all'utente {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // get all AD roles mapped in database
+                                Role_BLL role_bll = new Role_BLL();
+                                var adRoles = role_bll.GetAdRoles();
+
+                                if (adRoles == null || adRoles.Count == 0)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // check if user belongs to any of the AD roles mapped in database
+                                var adRole = adRoles
+                                            .FirstOrDefault(x => userGoups
+                                                                .Select(y => y?.ToUpper())
+                                                                .Contains(x.AdRoleName?.ToUpper())
+                                                            );
+
+                                if (adRole == null)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
+
+                                    return Unauthorized();
+                                }
+
+                                var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
+                                if (tenants == null)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun tenant associato al ruolo. {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // create a new user in the database
+                                var uN = userService.GetUserADProp(model.UserName);
+                                IdentityUser NewUser;
+                                IdentityResult CreateResult;
+                                IdentityResult AddRoleResult;
+                                bool PwdChangeRequiredEnabled = false;
+                                RegisterBindingModel reg = new RegisterBindingModel()
+                                {
+                                    UserName = model.UserName,
+                                    RoleID = adRole.RoleID.Value,
+                                    RoleName = adRole.AdRoleName,
+                                    GivenName = uN.GivenName,
+                                    Surname = uN.Surname,
+                                    UserEmail = uN.EmailAddress
+                                };
+                                NewUser = new IdentityUser { UserName = reg.UserName };
+                                CreateResult = await UserManager.CreateAsync(NewUser);
+                                AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
+                                User userAD = new User();
+                                userAD.UserName = reg.UserName;
+                                userAD.UserAspNetID = NewUser.Id;
+                                userAD.UserRoleID = reg.RoleID;
+                                userAD.UserGivenName = reg.GivenName;
+                                userAD.UserSurname = reg.Surname;
+                                userAD.UserEmail = reg.UserEmail;
+                                userAD.UserTenantID = -1;
+                                userAD.AuthType = "AD";
+                                userAD.TenantsUpd = tenants;
+                                userAD.AcsBadgeClassificationUpd = new int[0];
+
+                                int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
+                                user_bll.CloseConnection();
+
+                                if (UserID == 0)
+                                {
+                                    //return Unauthorized();
+                                }
+                                else
+                                {
+                                    user = await UserManager.FindByNameAsync(model.UserName);
+                                }
                             }
-
-                            // get all AD roles mapped in database
-                            Role_BLL role_bll = new Role_BLL();
-                            var adRoles = role_bll.GetAdRoles();
-
-                            if (adRoles == null || adRoles.Count == 0)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
-                                return Unauthorized();
-                            }
-
-                            // check if user belongs to any of the AD roles mapped in database
-                            var adRole = adRoles
-                                        .FirstOrDefault(x => userGoups
-                                                            .Select(y => y.ToUpper())
-                                                            .Contains(x.AdRoleName.ToUpper())
-                                                        );
-
-                            if (adRole == null)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
-
-                                return Unauthorized();
-                            }
-
-                            var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
-                            if (tenants == null)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun tenant associato al ruolo. {model.UserName}.");
-                                return Unauthorized();
-                            }
-
-                            // create a new user in the database
-                            var uN = userService.GetUserADProp(model.UserName);
-                            IdentityUser NewUser;
-                            IdentityResult CreateResult;
-                            IdentityResult AddRoleResult;
-                            bool PwdChangeRequiredEnabled = false;
-                            RegisterBindingModel reg = new RegisterBindingModel()
-                            {
-                                UserName = model.UserName,
-                                RoleID = adRole.RoleID.Value,
-                                RoleName = adRole.AdRoleName,
-                                GivenName = uN.GivenName,
-                                Surname = uN.Surname,
-                                UserEmail = uN.EmailAddress
-                            };
-                            NewUser = new IdentityUser { UserName = reg.UserName };
-                            CreateResult = await UserManager.CreateAsync(NewUser);
-                            AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
-                            User userAD = new User();
-                            userAD.UserName = reg.UserName;
-                            userAD.UserAspNetID = NewUser.Id;
-                            userAD.UserRoleID = reg.RoleID;
-                            userAD.UserGivenName = reg.GivenName;
-                            userAD.UserSurname = reg.Surname;
-                            userAD.UserEmail = reg.UserEmail;
-                            userAD.UserTenantID = -1;
-                            userAD.AuthType = "AD";
-                            userAD.TenantsUpd = tenants;
-                            userAD.AcsBadgeClassificationUpd = new int[0];
-
-                            int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                            user_bll.CloseConnection();
-
-                            if (UserID == 0)
-                            {
-                                //return Unauthorized();
-                            }
-                            else
-                            {
-                                user = await UserManager.FindByNameAsync(model.UserName);
-                            }
-                        }
                         
+                        }
+                        else
+                        {
+                            user = await UserManager.FindAsync(model.UserName, model.Password);
+                        }
                     }
-                    else
+                    catch (Exception e)
                     {
-                        user = await UserManager.FindAsync(model.UserName, model.Password);
+                       AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, e.Message);
+                       return Unauthorized();
                     }
+
                 }
                 else
                 {
