@@ -2,6 +2,7 @@
 let isTransitioning = false; // Variabile globale per controllare lo stato delle transizioni
 let workers_areas = null;  // oggetto che contiene conattori zone
 let idIconDevicePath = []; // salva le icone
+const action = "VIEW_LINK";
 
 // grafici 
 let pieChart = null;
@@ -1759,7 +1760,7 @@ function GeneratePieDiagram_new(groupedSites) {
                         legendItem.lineWidth = 2;
 
                         pieChart.update();
-                        renderSiteList_new(siteDictionary, ".graph-site-list");
+                        renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
                     }
 
                 },
@@ -1787,17 +1788,24 @@ function GeneratePieDiagram_new(groupedSites) {
         legendIndexToSiteID[index] = siteID; // Associa l'indice al siteID
     });
 
-    renderSiteList_new(groupedSites, ".graph-site-list");
+    renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
 }
 
-function renderSiteList_new(groupedSites, listSelector) {
+function renderSiteList_new(chart, groupedSites, listSelector) {
     try {
         const listElement = document.querySelector(listSelector);
         if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
 
         listElement.innerHTML = '';
 
-        Object.keys(groupedSites).forEach(groupKey => {
+        // Filtra dispositivi in base alla visibilità
+        const visibleSites = Object.keys(groupedSites).filter(siteID => {
+            const meta = chart.getDatasetMeta(0); // Meta per il dataset "Attivi"
+            const index = Object.keys(groupedSites).indexOf(siteID);
+            return chart.getDataVisibility(index) && !meta.data[index].hidden;
+        });
+
+        visibleSites.forEach(groupKey => {
             const group = groupedSites[groupKey];
 
             // Titolo del gruppo
@@ -2909,6 +2917,44 @@ function deviceImg_src(iconID) {
         return "";
 };
 
- 
+function activeLink() {
+    var log = document.getElementById('log_link_a')
+    if(log)
+        log.style.visibility = checkPermissionLink("LOG");
+
+    var site = document.getElementById('site_link_a')
+    if(site)
+        site.style.visibility = checkPermissionLink("SITE");
+
+    var dev = document.getElementById('device_link_a')
+    if (dev)
+        dev.style.visibility = checkPermissionLink("DEVICE");
+
+    var pers = document.getElementById('person_link_a')
+    if(pers)
+        pers.style.visibility = checkPermissionLink("PERSON");
+
+    var acc = document.getElementById('access_y_link_a')
+    if (acc)
+        acc.style.visibility = checkPermissionLink("ACCESS_Y");
+
+
+}
+function checkPermissionLink(a_link) {
+    var isAuthorized = false;
+    
+    if (a_link == "SITE")
+        isAuthorized = checkPermitted("ConfigSite.aspx", action) 
+    else if (a_link == "DEVICE")
+        isAuthorized = checkPermitted("ConfigDevice.aspx", action)
+    else if (a_link == "PERSON")
+        isAuthorized = checkPermitted("ConfigUser.aspx", action)
+    else if (a_link == "ACCESS_Y")
+        isAuthorized = checkPermitted("AccessControlLog.aspx", action)
+    else if (a_link == "LOG")
+        isAuthorized = checkPermitted("AccessControlHistoryLog.aspx", action)
+
+    return isAuthorized ? "visible":"hidden";
+}
 
  

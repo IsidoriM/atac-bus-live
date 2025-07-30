@@ -212,6 +212,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     display: flex;
     align-items: baseline;
     justify-content: flex-start;
+    padding:4px;
 }
 .access-details-time-sec {
     font-size: small;
@@ -244,7 +245,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     align-items: center;
     margin-bottom: 10px;
     border-bottom: 1px solid;
-    padding-bottom: 10px;
+    padding: 7px;
     font-size: large;
     justify-content: space-around;
 }
@@ -288,7 +289,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     align-items: center;
     margin-bottom: 10px;
     border-bottom: 1px solid;
-    padding-bottom: 10px;
+    padding: 7px;
     font-size: large;
 }
 
@@ -817,7 +818,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         gap: 26px;
         border-bottom: 1px solid white;
         padding-top: 0.3vw;
-        padding-bottom: 0.3vw;
+        padding: 5px;
     }
 
 

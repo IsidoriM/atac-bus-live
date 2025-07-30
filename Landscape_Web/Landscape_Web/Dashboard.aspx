@@ -155,7 +155,7 @@
                             </div>
                         </div>
 
-                        <div class="button-container">
+                        <div class="button-container" id="site_link_a">
                             <a href="ConfigSite.aspx" class="button-link">§§PAGE_LABELS/SITES_LINK
                                 <span class="icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
@@ -198,7 +198,7 @@
                             </div>
 
                         </div>
-                        <div class="button-container">
+                        <div class="button-container" id="device_link_a">
                             <a href="ConfigDevice.aspx" class="button-link">§§PAGE_LABELS/DEVICE_LINK
                                 <span class="icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
@@ -238,7 +238,7 @@
                         </div>
 
 
-                        <div class="button-container">
+                        <div class="button-container" id="person_link_a">
                             <a href="ConfigUser.aspx" class="button-link">§§PAGE_LABELS/PERSONS_LINK
                                 <span class="icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
@@ -326,7 +326,7 @@
                                     <input type="button" id="btnDtEnd" class="formButtonDate" value=">>" />
                                 </div>
                             </div>
-                            <div class="button-container">
+                            <div class="button-container" id="access_y_link_a">
 
                                 <a href="AccessControlLog.aspx" class="button-link">§§PAGE_LABELS/ACCESS_LINK
                                     <span class="icon">
@@ -458,7 +458,7 @@
 
                 </div>
 
-                <div class="button-container">
+                <div class="button-container" id="log_link_a">
                     <a id="log" href="AccessControlHistoryLog.aspx" class="button-link">§§PAGE_LABELS/LOGIN_LINK
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--material-symbols" width="1em" height="1em" viewBox="0 0 24 24">
@@ -498,6 +498,7 @@
 
         $(document).ready(function () {
             initPage();
+            activeLink()
         });
 
     </script>
