@@ -33,6 +33,7 @@ namespace Landscape.ConfiguringAttributes
 
         protected void Application_Start()
         {
+            AdtClient.Init(ConfigurationManager.AppSettings["LogUrl"]);
             Utils.UpdatePropertiesFromEnv(ConfigurationManager.AppSettings);
             ONE_Config.ConnectionString = ConfigurationManager.AppSettings["DBConnectionString"];
             Global.DebugMode = bool.Parse(ConfigurationManager.AppSettings["DebugMode"]);

@@ -8,38 +8,21 @@ using System.Dynamic;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 
 public static class AdtClient
 {
-    public static string bridgeHost="";
-    public const int bridgePort = 5759;
+    static string bridgeUrl = "";
+    public static int bridgePort = 0;
 
-    static AdtClient()
+    public static void Init(string url)
     {
-        bridgeHost = GetHost();
+        if (url.EndsWith("/"))
+            url = url.Substring(0, url.Length - 1);
+
+        bridgeUrl = url;
+        bridgePort = new Uri(url).Port;
     }
-
-    static string GetHost()
-    {
-        // se sto girando dentro Docker restituisce host.docker.internal che
-        // identifica l'ip della macchina fisica che ospita il container
-
-        string debugHost = "localhost";
-        string dockerHost = "host.docker.internal";
-
-        try
-        {
-            if (System.Net.Dns.GetHostEntry(dockerHost).AddressList.Length > 0)
-                return dockerHost;
-            else
-                return debugHost;
-        }
-        catch
-        {
-            return debugHost;
-        }
-    }
-
 
     static void GetUrlInfos(HttpRequestMessage request, out string controller, out string action)
     {
@@ -186,7 +169,7 @@ public static class AdtClient
         
         using (HttpClient client = new HttpClient())
         {
-            return client.PostAsync($"http://{bridgeHost}:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
+            return client.PostAsync($"{bridgeUrl}/AuditTrail/AuditTrailAdd", content).Result;
         }
     }
           
