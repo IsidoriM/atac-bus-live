@@ -170,12 +170,11 @@ namespace Landscape.Web
 
                     var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
 
-                    if(security == null)
+                    if(security == null || security.Count == 0)
                     {
                         ShowInfo("permessi mancanti");
                         return;    
                     }
- 
 
                     var ipAddress = Request.UserHostAddress;
                     Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result; 

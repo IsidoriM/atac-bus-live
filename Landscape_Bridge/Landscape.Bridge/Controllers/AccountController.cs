@@ -29,6 +29,8 @@ using static Landscape.Server.Const;
 using CallBridge;
 using Landscape.Bridge.Helpers;
 using System.Text.RegularExpressions;
+using System.DirectoryServices;
+using DocumentFormat.OpenXml.EMMA;
 
 
 namespace Landscape.Server.Controllers
@@ -105,6 +107,65 @@ namespace Landscape.Server.Controllers
              return Request.CreateResponse(HttpStatusCode.OK, 0);
         }
 
+        public static List<string> GetUserAdGroups(string node, string username, string password)
+        {
+            var groups = new List<string>();
+
+            try
+            {
+                using (var entry = new DirectoryEntry(node, username, password))
+                using (var searcher = new DirectorySearcher(entry))
+                {
+                    searcher.Filter = username.Contains("@")
+                        ? $"(userPrincipalName={username})"
+                        : $"(sAMAccountName={username})";
+
+                    searcher.PropertiesToLoad.Add("memberOf");
+
+                    var result = searcher.FindOne();
+
+                    if (result != null)
+                    {
+                        foreach (var group in result.Properties["memberOf"])
+                        {
+                            var dn = group.ToString();
+                            var cn = dn.Split(',')[0].Substring(3); // rimuove "CN="
+                            groups.Add(cn);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Errore durante il recupero dei gruppi da AD: {ex.Message}", ex);
+            }
+
+            return groups;
+        }
+
+        
+        void SetOrUpdateClaim(ClaimsIdentity identity, string type, string value)
+        {
+            var existingClaim = identity.FindFirst(type);
+            if (existingClaim != null)
+            {
+                identity.RemoveClaim(existingClaim);
+            }
+            identity.AddClaim(new Claim(type, value ?? ""));
+        }
+
+        void SetCookie(ref ClaimsIdentity cookieIdentity, string userName, User oneUser, string clientIp)
+        {
+            SetOrUpdateClaim(cookieIdentity, "OneClientIP", clientIp);
+            SetOrUpdateClaim(cookieIdentity, "OneSessionID", Guid.NewGuid().ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneUserName", userName);
+            SetOrUpdateClaim(cookieIdentity, "OneUserID", oneUser?.UserID.ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneRoleID", oneUser?.UserRoleID.ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneUserGivenName", oneUser?.UserGivenName ?? "");
+            SetOrUpdateClaim(cookieIdentity, "OneUserSurname", oneUser?.UserSurname ?? "");
+        }
+
+
         [AllowAnonymous]
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
@@ -132,13 +193,8 @@ namespace Landscape.Server.Controllers
                     return Unauthorized();
                 }
 
-                cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
-                cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
-                cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
-                cookieIdentity.AddClaim(new Claim("OneUserID", OneUser?.UserID.ToString()));
-                cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser?.UserRoleID.ToString()));
-                cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser?.UserGivenName ?? ""));
-                cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser?.UserSurname ?? ""));
+
+                SetCookie(ref cookieIdentity, model.UserName, OneUser, clientIp);
                 
                 var useAd = Global.EnableLoginActiveDirectory;
 
@@ -152,13 +208,14 @@ namespace Landscape.Server.Controllers
                     bool _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
                     string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
                     string _domain = ConfigurationManager.AppSettings["LdapDomain"];
-
+                    
                     string server = _useSsl ? _sserver : _server;
                     int port = _useSsl ? _sport : _port;
+                    string _ldapNode = $"LDAP://{server}/{_baseDn}";
 
                     var configService = new ActiveDirectoryConfigService(
                         domain: _useSsl ? _sserver : _server,
-                        node: $"LDAP://{server}/{_baseDn}",
+                        node: _ldapNode,
                         userName: model.UserName,
                         password: model.Password,
                         impersonale: false
@@ -178,9 +235,11 @@ namespace Landscape.Server.Controllers
                             // if user does not exist, create it
                             if (user == null)
                             {
-                                // get user's group from AD
-                                GroupService gs = new GroupService(configService);
-                                var userGoups = gs.GetUserGroups(model.UserName);
+                                // GetUserGroups in Enel dopo un paio di interrogazioni per lo stesso utente da eccezione username/pwd errata
+                                //GroupService gs = new GroupService(configService);
+                                //var userGoups = gs.GetUserGroups(model.UserName);
+
+                                var userGoups = GetUserAdGroups(_ldapNode, model.UserName, model.Password);
 
                                 if (userGoups == null || userGoups.Count() == 0)
                                 {
@@ -254,6 +313,10 @@ namespace Landscape.Server.Controllers
                                 userAD.AcsBadgeClassificationUpd = new int[0];
 
                                 int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
+
+                                OneUser = user_bll.UserGet(-1, UserID, 0, null, 0, 0, null, null, null).FirstOrDefault();
+                                SetCookie(ref cookieIdentity, model.UserName, OneUser, clientIp);
+
                                 user_bll.CloseConnection();
 
                                 if (UserID == 0)
