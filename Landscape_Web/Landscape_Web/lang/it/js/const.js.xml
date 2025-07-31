@@ -71,7 +71,7 @@
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>msgLoginAD</Name>
-			  <Text>L'operazione potrebbe richiedere qualche secondo. Ti invitiamo ad attendere...</Text>
+			  <Text>Autenticazione al dominio in corso, attendere...</Text>
 		  </LangLabel>
 		  <LangLabel>
 			  <Name>bootboxRemoveOne</Name>

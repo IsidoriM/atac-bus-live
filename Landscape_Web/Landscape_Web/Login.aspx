@@ -86,7 +86,7 @@
                 if (usernameInput && usernameInput.value.includes("@")) {
                     $.alert(msgLoginAD, {
                         type: 'info',
-                        closeTime: 4000
+                        closeTime: 10000
                     });
                 }
             });
