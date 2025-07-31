@@ -1157,26 +1157,31 @@ function getItem(result) {
  
 }
 
-function createColorGroup(groupID) {
-    if (!groupID)
-        return;
-    // Funzione hash semplice per ottenere un numero da una stringa
-    function hashCode(str) {
-        let hash = 0;
-        for (let i = 0; i < str.length; i++) {
-            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+const createColorGroup = (function () {
+    // Tavolozza di 10 colori ben distinti
+    const palette = [
+        '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231',
+        '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe'
+    ];
+
+    // Mappa per memorizzare i groupID già visti
+    const groupMap = new Map();
+
+    return function (groupID) {
+        if (!groupID) return;
+
+        // Se il gruppo è già stato visto, restituisci il colore associato
+        if (groupMap.has(groupID)) {
+            return palette[groupMap.get(groupID)];
         }
-        return hash;
-    }
 
-    // Converte il numero hash in un colore HSL
-    function intToHSL(i) {
-        const hue = i % 360;
-        return `hsl(${hue}, 70%, 60%)`; // Colori vivaci e leggibili
-    }
+        // Altrimenti, assegna il prossimo colore disponibile
+        const index = groupMap.size % palette.length;
+        groupMap.set(groupID, index);
+        return palette[index];
+    };
+})();
 
-    return intToHSL(hashCode(groupID));
-}
 
 
 function getRowStyle(groupID) {

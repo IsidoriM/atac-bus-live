@@ -4,16 +4,16 @@ using System.Web;
 using System.Net.Http;
 using System.Web.Http;
 using System.Threading;
-using Landscape.CurrentDeviceStatus.Controllers;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
 
+using Landscape.Server;
 using Landscape.DB.BLL;
 using Landscape.DB.DML;
 using Landscape.DB.DAL;
 
 
-namespace Landscape.CurrentDeviceStatus
+namespace Landscape.Server
 {
     public static class KeepAliveCommand
     {
