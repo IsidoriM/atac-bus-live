@@ -219,8 +219,8 @@ namespace Landscape.Web
             {
                 if (ex.InnerException != null && ex.InnerException.HResult == -2146233088)
                     ShowInfo(lbl.Text("MSG", "SERVER_OFFLINE"));
-               // else
-               //     ShowInfo(ex.InnerException.Message);
+                else
+                    ShowInfo(ex.InnerException.Message);
             }
         }
     }
