@@ -15,6 +15,7 @@ var msgItemDeleteConfirm = "§§TEXT/msgItemDeleteConfirm";
 var msgItemFind = "§§TEXT/msgItemFind";
 var msgItemFindColumn = "§§TEXT/msgItemFindColumn";
 var msgAlertElementsOnTable = "§§TEXT/msgAlertElementsOnTable";
+var msgLoginAD = "§§TEXT/msgLoginAD";
 
 
 var bootBox_Remove_One = "§§TEXT/bootboxRemoveOne";

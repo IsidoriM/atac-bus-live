@@ -70,6 +70,10 @@
 			  <Text>ATTENZIONE: Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>msgLoginAD</Name>
+			  <Text>L'operazione potrebbe richiedere qualche secondo. Ti invitiamo ad attendere...</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>bootboxRemoveOne</Name>
 			  <Text>Rimuovi</Text>
 		  </LangLabel>

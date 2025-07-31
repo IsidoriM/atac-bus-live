@@ -80,6 +80,20 @@
 
             $("#divSiteSplash").css("background-image", "url(img/logo_enel.png)");
 
+
+            document.getElementById("ctl00_ContentAlarms_BtnConfirm").addEventListener("click", function () {
+                const usernameInput = document.getElementById("username");
+                if (usernameInput && usernameInput.value.includes("@")) {
+                    $.alert(msgLoginAD, {
+                        type: 'info',
+                        closeTime: 4000
+                    });
+                }
+            });
+
+
+
+
             //RDD set cookie spostato in Main.Master per Identity Server
 <%--            $.cookie("lockEnabled", "<%=Application["LockEnabled"].ToString().ToLower()%>");
             $.cookie("lockModalHideTimeoutMs", "<%=Application["LockModalHideTimeoutMs"].ToString()%>");

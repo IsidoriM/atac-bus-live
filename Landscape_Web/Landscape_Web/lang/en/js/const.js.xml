@@ -70,6 +70,10 @@
 			  <Text>WARNING: To avoid degrading the user experience, it is recommended not to exceed 100 rows.</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>msgLoginAD</Name>
+			  <Text>This operation may take a few seconds. Please wait...</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>bootboxRemoveOne</Name>
 			  <Text>Remove</Text>
 		  </LangLabel>
