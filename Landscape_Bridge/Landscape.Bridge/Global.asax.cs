@@ -57,6 +57,7 @@ namespace Landscape.Server
             Global.EnableStatCount = bool.Parse(ConfigurationManager.AppSettings["EnableStatCount"]);
             Global.EnableAcsCommandsUpdate = bool.Parse(ConfigurationManager.AppSettings["EnableAcsCommandsUpdate"]);
             Global.AcsCommandsUpdateMs = int.Parse(ConfigurationManager.AppSettings["AcsCommandsUpdateMs"]);
+            Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
 
             Global.EnableLoginActiveDirectory = bool.Parse(ConfigurationManager.AppSettings["EnableLoginActiveDirectory"]);
 
@@ -74,6 +75,9 @@ namespace Landscape.Server
 
             if (Global.EnableStatCount)
                 StatsCount.Start();
+
+            if (Global.CommandAliveMs > 0)
+                KeepAliveCommand.Start();
 
             StreamClean.Start();
             AreaRegistration.RegisterAllAreas();

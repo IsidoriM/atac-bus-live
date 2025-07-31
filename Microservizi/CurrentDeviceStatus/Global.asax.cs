@@ -40,7 +40,6 @@ namespace Landscape.CurrentDeviceStatus
             Global.DebugMode = bool.Parse(ConfigurationManager.AppSettings["DebugMode"]);
             Global.EnableCheckAlive = bool.Parse(ConfigurationManager.AppSettings["EnableCheckAlive"]);
             Global.EnableDelayedStatus = bool.Parse(ConfigurationManager.AppSettings["EnableDelayedStatus"]);
-            Global.CommandAliveMs = int.Parse(ConfigurationManager.AppSettings["CommandAliveMs"]);
 
             Global.PmlNetworkStatusAttribID = int.Parse(ConfigurationManager.AppSettings["PmlNetworkStatusAttribID"]);
             Global.PmlOnlineMultiAttribStateID = int.Parse(ConfigurationManager.AppSettings["PmlOnlineMultiAttribStateID"]);
@@ -80,9 +79,6 @@ namespace Landscape.CurrentDeviceStatus
 
             if (Global.EnableDelayedStatus)
                 DelayedStatus.Start();
-
-            if (Global.CommandAliveMs > 0)
-                KeepAliveCommand.Start();
 
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
