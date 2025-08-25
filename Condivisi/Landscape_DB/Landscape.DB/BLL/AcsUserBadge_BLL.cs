@@ -113,6 +113,8 @@ namespace Landscape.DB.BLL
                             AcsUserLastName = Util.NullStringToEmpty(reader["AcsUserLastName"]),
                             AcsUserFiscalCode = Util.NullStringToEmpty(reader["AcsUserFiscalCode"]),
 
+                            AcsCompanyName = Util.NullStringToEmpty(reader["AcsCompanyName"]),
+
                             AcsBadgeCode = Util.NullStringToEmpty(reader["AcsBadgeCode"]),
                             AcsBadgeSN = Util.NullStringToEmpty(reader["AcsBadgeSN"]),
 

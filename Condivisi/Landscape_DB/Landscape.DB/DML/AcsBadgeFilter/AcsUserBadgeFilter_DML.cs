@@ -13,6 +13,7 @@ namespace Landscape.DB.DML.AcsBadgeFilter
 
         public string AcsUserName { get; set; }
         public string AcsUserLastName { get; set; }
+        public string AcsCompanyName { get; set; }
         public string AcsUserFiscalCode { get; set; }
         public string AcsUserBadgeDateStart { get; set; }
         public string AcsUserBadgeDateEnd { get; set; }
