@@ -66,6 +66,14 @@
 			  <Text>Applica filtri a: </Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>msgAlertElementsOnTable</Name>
+			  <Text>ATTENZIONE: Per non appesantire l'esperienza utente si consiglia di non superare le 100 righe</Text>
+		  </LangLabel>
+		  <LangLabel>
+			  <Name>msgLoginAD</Name>
+			  <Text>Autenticazione al dominio in corso, attendere...</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>bootboxRemoveOne</Name>
 			  <Text>Rimuovi</Text>
 		  </LangLabel>

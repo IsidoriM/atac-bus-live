@@ -8,10 +8,21 @@ using System.Dynamic;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 
 public static class AdtClient
 {
-    public const int bridgePort = 5759;
+    static string bridgeUrl = "";
+    public static int bridgePort = 0;
+
+    public static void Init(string url)
+    {
+        if (url.EndsWith("/"))
+            url = url.Substring(0, url.Length - 1);
+
+        bridgeUrl = url;
+        bridgePort = new Uri(url).Port;
+    }
 
     static void GetUrlInfos(HttpRequestMessage request, out string controller, out string action)
     {
@@ -23,7 +34,7 @@ public static class AdtClient
 
         if (segments.Length >= 2)
         {
-            controller = segments[0]; // es: "prodotti" in /api/prodotti/lista
+            controller = segments[0];
             action = segments[1];
         }
     }
@@ -137,11 +148,7 @@ public static class AdtClient
                                             string AuditTrailGroupID = "")
     {
         StringContent content;
-        string AuditTrailController, AuditTrailFunction, tmp = "";
         String ipAddress = "", sessionID = "", userID = "", userName = "", givenName = "", userSurname = "";
-
-        // estraggo controller e API dalla url
-        //GetUrlInfos(request, out AuditTrailController, out AuditTrailFunction);
 
         // oggetto dinamico perché da qui non vedo le DML
         dynamic auditTrailDml = new ExpandoObject();
@@ -162,7 +169,7 @@ public static class AdtClient
         
         using (HttpClient client = new HttpClient())
         {
-            return client.PostAsync($"http://localhost:{bridgePort}/AuditTrail/AuditTrailAdd", content).Result;
+            return client.PostAsync($"{bridgeUrl}/AuditTrail/AuditTrailAdd", content).Result;
         }
     }
           

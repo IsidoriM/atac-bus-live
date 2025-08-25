@@ -271,7 +271,7 @@
                         </tr>
 
                         <tr>
-                            <td class="formLabel textFormSite">§§TBL/ENELSAIT *</td>
+                            <td class="formLabel textFormSite">§§TBL/ENELSAIT </td>
                             <td>
                                 <input id="txtSiteEnelSaitID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSaitID : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>
@@ -279,7 +279,7 @@
 
 
                         <tr>
-                            <td class="formLabel textFormSite">§§TBL/ENELSOURCE *</td>
+                            <td class="formLabel textFormSite">§§TBL/ENELSOURCE </td>
                             <td>
                                 <input id="txtSiteEnelSourceID" class="formInput" style="width: 100%" type="text" data-bind="value: selected() ? selected().EnelSourceID : '', css: { formInputDisabled: !checkPermitted_page('btnConfirm') }" />
                             </td>

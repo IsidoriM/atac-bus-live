@@ -212,6 +212,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     display: flex;
     align-items: baseline;
     justify-content: flex-start;
+    padding:4px;
 }
 .access-details-time-sec {
     font-size: small;
@@ -244,8 +245,9 @@ li.li-graph-details:hover, .row-access-details:hover {
     align-items: center;
     margin-bottom: 10px;
     border-bottom: 1px solid;
-    padding-bottom: 10px;
+    padding: 7px;
     font-size: large;
+    justify-content: space-around;
 }
 .border-bottom-log-access {
     border-bottom: 1px solid white;
@@ -287,7 +289,7 @@ li.li-graph-details:hover, .row-access-details:hover {
     align-items: center;
     margin-bottom: 10px;
     border-bottom: 1px solid;
-    padding-bottom: 10px;
+    padding: 7px;
     font-size: large;
 }
 
@@ -736,7 +738,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 1.50em;
     box-sizing: border-box; /* Include padding e bordo nelle dimensioni */
 }
-
+.no_search {
+    cursor: not-allowed;
+}
 .block-container-disabled {
     background: #444; /* Colore per indicare disabilitazione */
     opacity: 0.6; /* Effetto visivo di disabilitazione */
@@ -814,7 +818,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         gap: 26px;
         border-bottom: 1px solid white;
         padding-top: 0.3vw;
-        padding-bottom: 0.3vw;
+        padding: 5px;
     }
 
 

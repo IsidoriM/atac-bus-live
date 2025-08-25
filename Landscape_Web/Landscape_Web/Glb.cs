@@ -168,10 +168,11 @@ namespace Landscape.Web
             {
                 var client = Clients.FirstOrDefault(c => c.Value.Client == (Landscape_Client)Client);
 
-                if (!EventsHub.Connections.ContainsKey(client.Value.Session.SessionID))
+                //  client.Value è null va azzarato prima....
+                if (client.Value == null || !EventsHub.Connections.ContainsKey(client.Value.Session.SessionID))
                     return new List<String>();
 
-                return client.Value == null ? new List<String>() : EventsHub.Connections[client.Value.Session.SessionID];
+                return  EventsHub.Connections[client.Value.Session.SessionID];
             }
             catch (Exception ex)
             {

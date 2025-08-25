@@ -804,17 +804,17 @@ function checkTabKeyAndStore() {
         msg = "§§MSG/SELECT_NAME";
         item = $("#txtAcsUserName")[0];
     }
-    else if ($("#txtAcsUserIdentCode")[0].value == "") {
-        msg = "§§MSG/SELECT_IDENTCODE";
-        item = $("#txtAcsUserIdentCode")[0];
-    }
     else if ($("#ddlAcsGender")[0].value == "") {
         msg = "§§MSG/SELECT_GENDER";
         item = $("#ddlAcsGender")[0];
     }
-    else if ($("#txtAcsUserFiscalCode")[0].value == "") {
+    else if ($("#ddlAcsUserType")[0].value == '2' && $("#txtAcsUserFiscalCode")[0].value == "") { // DIP esterno Cod fisc si
         msg = "§§MSG/SELECT_FISCALCODE";
         item = $("#txtAcsUserFiscalCode")[0];
+    }
+    else if ($("#ddlAcsUserType")[0].value == '1' && $("#txtAcsUserIdentCode")[0].value == "") { // DIP interno matricola si
+        msg = "§§MSG/SELECT_IDENTCODE";
+        item = $("#txtAcsUserIdentCode")[0];
     }
 
 
@@ -3704,7 +3704,7 @@ function newGet(e) {
         e.target.value = 1;
         value = 1;
     } else if (value > 100) {
-        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+        $.alert(msgAlertElementsOnTable, { type: 'warning', closeTime: 3000 });
 
     }
     e.target.blur();

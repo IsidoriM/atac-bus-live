@@ -326,6 +326,7 @@
     <Content Include="dist\pages\accessControlCategory.min.js" />
     <Content Include="dist\pages\accessControlCompany.min.js" />
     <Content Include="dist\pages\accessControlGates.min.js" />
+    <Content Include="dist\pages\accessControlHistoryLog.min.js" />
     <Content Include="dist\pages\accessControlHoliday.min.js" />
     <Content Include="dist\pages\accessControlImport.min.js" />
     <Content Include="dist\pages\accessControlKey.min.js" />
@@ -363,6 +364,7 @@
     <Content Include="dist\pages\editPage.min.js" />
     <Content Include="dist\pages\logOperator.min.js" />
     <Content Include="dist\pages\master.min.js" />
+    <Content Include="dist\pages\noAuth.min.js" />
     <Content Include="dist\pages\sked.min.js" />
     <Content Include="dist\pages\skedJob.min.js" />
     <Content Include="dist\pages\stats.min.js" />

@@ -29,6 +29,8 @@ using static Landscape.Server.Const;
 using CallBridge;
 using Landscape.Bridge.Helpers;
 using System.Text.RegularExpressions;
+using System.DirectoryServices;
+using DocumentFormat.OpenXml.EMMA;
 
 
 namespace Landscape.Server.Controllers
@@ -105,14 +107,75 @@ namespace Landscape.Server.Controllers
              return Request.CreateResponse(HttpStatusCode.OK, 0);
         }
 
+        public static List<string> GetUserAdGroups(string node, string username, string password)
+        {
+            var groups = new List<string>();
+
+            try
+            {
+                using (var entry = new DirectoryEntry(node, username, password))
+                using (var searcher = new DirectorySearcher(entry))
+                {
+                    searcher.Filter = username.Contains("@")
+                        ? $"(userPrincipalName={username})"
+                        : $"(sAMAccountName={username})";
+
+                    searcher.PropertiesToLoad.Add("memberOf");
+
+                    var result = searcher.FindOne();
+
+                    if (result != null)
+                    {
+                        foreach (var group in result.Properties["memberOf"])
+                        {
+                            var dn = group.ToString();
+                            var cn = dn.Split(',')[0].Substring(3); // rimuove "CN="
+                            groups.Add(cn);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Errore durante il recupero dei gruppi da AD: {ex.Message}", ex);
+            }
+
+            return groups;
+        }
+
+        
+        void SetOrUpdateClaim(ClaimsIdentity identity, string type, string value)
+        {
+            var existingClaim = identity.FindFirst(type);
+            if (existingClaim != null)
+            {
+                identity.RemoveClaim(existingClaim);
+            }
+            identity.AddClaim(new Claim(type, value ?? ""));
+        }
+
+        void SetCookie(ref ClaimsIdentity cookieIdentity, string userName, User oneUser, string clientIp)
+        {
+            SetOrUpdateClaim(cookieIdentity, "OneClientIP", clientIp);
+            SetOrUpdateClaim(cookieIdentity, "OneSessionID", Guid.NewGuid().ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneUserName", userName);
+            SetOrUpdateClaim(cookieIdentity, "OneUserID", oneUser?.UserID.ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneRoleID", oneUser?.UserRoleID.ToString());
+            SetOrUpdateClaim(cookieIdentity, "OneUserGivenName", oneUser?.UserGivenName ?? "");
+            SetOrUpdateClaim(cookieIdentity, "OneUserSurname", oneUser?.UserSurname ?? "");
+        }
+
+
         [AllowAnonymous]
         [Route("Login")]
         public async Task<IHttpActionResult> Login(LoginViewModel model)
         {
+            User OneUser;
+            IdentityUser user = null;
+            User_BLL user_bll = new User_BLL();
             ClaimsIdentity oAuthIdentity = new ClaimsIdentity();
             ClaimsIdentity cookieIdentity = new ClaimsIdentity();
-
-            User OneUser = new User() { UserName = model.UserName };
+            
             string clientIp = HttpContext.Current.Request.UserHostAddress ?? "sconosciuto";
 
             if(clientIp == "127.0.0.1" || clientIp == "::1")
@@ -120,14 +183,22 @@ namespace Landscape.Server.Controllers
 
             try
             {
-                IdentityUser user = null;
-                cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
-                cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
-                cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
+                OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null).FirstOrDefault();
+                OneUser = OneUser == null ? new User() { UserName= model.UserName } : OneUser;
+
+                if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
+                {
+                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0,
+                                            AdtEntityType.USER, Request, $"Login Non Autorizzato per l'utente {model.UserName}: Account scaduto.");
+                    return Unauthorized();
+                }
+
+
+                SetCookie(ref cookieIdentity, model.UserName, OneUser, clientIp);
                 
                 var useAd = Global.EnableLoginActiveDirectory;
 
-                #region Recupero l'utente da Landscape
+                #region Autenticazione
                 if (useAd && IsEmail(model.UserName))
                 {
                     string _server = ConfigurationManager.AppSettings["LdapServer"];
@@ -137,13 +208,14 @@ namespace Landscape.Server.Controllers
                     bool _useSsl = bool.Parse(ConfigurationManager.AppSettings["UseSSL"]);
                     string _baseDn = ConfigurationManager.AppSettings["BaseDn"];
                     string _domain = ConfigurationManager.AppSettings["LdapDomain"];
-
+                    
                     string server = _useSsl ? _sserver : _server;
                     int port = _useSsl ? _sport : _port;
+                    string _ldapNode = $"LDAP://{server}/{_baseDn}";
 
                     var configService = new ActiveDirectoryConfigService(
                         domain: _useSsl ? _sserver : _server,
-                        node: $"LDAP://{server}/{_baseDn}",
+                        node: _ldapNode,
                         userName: model.UserName,
                         password: model.Password,
                         impersonale: false
@@ -151,161 +223,148 @@ namespace Landscape.Server.Controllers
 
                     var userService = new UserService(configService);
 
-                    // validate AD credential for the user
-                    if (userService.ValidateCredentials(model.UserName, model.Password))
-                    {
-                        // cehck if user exists in the database
-                        user = await UserManager.FindByNameAsync(model.UserName);
-
-                        // if user does not exist, create it
-                        if (user == null)
+                    try
+                    { 
+                        // validate AD credential for the user
+                        if (userService.ValidateCredentials(model.UserName, model.Password))
                         {
-                            // get user's group from AD
-                            GroupService gs = new GroupService(configService);
-                            var userGoups = gs.GetUserGroups(model.UserName);
 
-                            if (userGoups == null)
+                            // cehck if user exists in the database
+                            user = await UserManager.FindByNameAsync(model.UserName);
+
+                            // if user does not exist, create it
+                            if (user == null)
                             {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun gruppo associato all'utente {model.UserName}.");
-                                return Unauthorized();
+                                // GetUserGroups in Enel dopo un paio di interrogazioni per lo stesso utente da eccezione username/pwd errata
+                                //GroupService gs = new GroupService(configService);
+                                //var userGoups = gs.GetUserGroups(model.UserName);
+
+                                var userGoups = GetUserAdGroups(_ldapNode, model.UserName, model.Password);
+
+                                if (userGoups == null || userGoups.Count() == 0)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun gruppo associato all'utente {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // get all AD roles mapped in database
+                                Role_BLL role_bll = new Role_BLL();
+                                var adRoles = role_bll.GetAdRoles();
+
+                                if (adRoles == null || adRoles.Count == 0)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // check if user belongs to any of the AD roles mapped in database
+                                var adRole = adRoles
+                                            .FirstOrDefault(x => userGoups
+                                                                .Select(y => y?.ToUpper())
+                                                                .Contains(x.AdRoleName?.ToUpper())
+                                                            );
+
+                                if (adRole == null)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}.");
+
+                                    return Unauthorized();
+                                }
+
+                                var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
+                                if (tenants == null)
+                                {
+                                    AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
+                                                            $"Login Non Autorizzato. Nessun tenant associato al ruolo. {model.UserName}.");
+                                    return Unauthorized();
+                                }
+
+                                // create a new user in the database
+                                var uN = userService.GetUserADProp(model.UserName);
+                                IdentityUser NewUser;
+                                IdentityResult CreateResult;
+                                IdentityResult AddRoleResult;
+                                bool PwdChangeRequiredEnabled = false;
+                                RegisterBindingModel reg = new RegisterBindingModel()
+                                {
+                                    UserName = model.UserName,
+                                    RoleID = adRole.RoleID.Value,
+                                    RoleName = adRole.AdRoleName,
+                                    GivenName = uN.GivenName,
+                                    Surname = uN.Surname,
+                                    UserEmail = uN.EmailAddress
+                                };
+                                NewUser = new IdentityUser { UserName = reg.UserName };
+                                CreateResult = await UserManager.CreateAsync(NewUser);
+                                AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
+                                User userAD = new User();
+                                userAD.UserName = reg.UserName;
+                                userAD.UserAspNetID = NewUser.Id;
+                                userAD.UserRoleID = reg.RoleID;
+                                userAD.UserGivenName = reg.GivenName;
+                                userAD.UserSurname = reg.Surname;
+                                userAD.UserEmail = reg.UserEmail;
+                                userAD.UserTenantID = -1;
+                                userAD.AuthType = "AD";
+                                userAD.TenantsUpd = tenants;
+                                userAD.AcsBadgeClassificationUpd = new int[0];
+
+                                int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
+
+                                OneUser = user_bll.UserGet(-1, UserID, 0, null, 0, 0, null, null, null).FirstOrDefault();
+                                SetCookie(ref cookieIdentity, model.UserName, OneUser, clientIp);
+
+                                user_bll.CloseConnection();
+
+                                if (UserID == 0)
+                                {
+                                    //return Unauthorized();
+                                }
+                                else
+                                {
+                                    user = await UserManager.FindByNameAsync(model.UserName);
+                                }
                             }
-
-                            // get all AD roles mapped in database
-                            Role_BLL role_bll = new Role_BLL();
-                            var adRoles = role_bll.GetAdRoles();
-
-                            if (adRoles == null || adRoles.Count == 0)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
-                                return Unauthorized();
-                            }
-
-                            // check if user belongs to any of the AD roles mapped in database
-                            var adRole = adRoles
-                                        .FirstOrDefault(x => userGoups
-                                                            .Select(y => y.ToUpper())
-                                                            .Contains(x.AdRoleName.ToUpper())
-                                                        );
-
-                            if (adRole == null)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun ruolo associato all'utente {model.UserName}..");
-
-                                return Unauthorized();
-                            }
-
-                            var tenants = role_bll.GetRoleTenants(adRole.AdRoleID.Value);
-                            if (tenants == null)
-                            {
-                                AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, 
-                                                        $"Login Non Autorizzato. Nessun tenant associato al ruolo. {model.UserName}.");
-                                return Unauthorized();
-                            }
-
-                            // create a new user in the database
-                            var uN = userService.GetUserADProp(model.UserName);
-                            IdentityUser NewUser;
-                            IdentityResult CreateResult;
-                            IdentityResult AddRoleResult;
-                            bool PwdChangeRequiredEnabled = false;
-                            RegisterBindingModel reg = new RegisterBindingModel()
-                            {
-                                UserName = model.UserName,
-                                RoleID = adRole.RoleID.Value,
-                                RoleName = adRole.AdRoleName,
-                                GivenName = uN.GivenName,
-                                Surname = uN.Surname,
-                                UserEmail = uN.EmailAddress
-                            };
-                            NewUser = new IdentityUser { UserName = reg.UserName };
-                            CreateResult = await UserManager.CreateAsync(NewUser);
-                            AddRoleResult = UserManager.AddToRole(NewUser.Id, adRole.RoleName);
-                            User userAD = new User();
-                            userAD.UserName = reg.UserName;
-                            userAD.UserAspNetID = NewUser.Id;
-                            userAD.UserRoleID = reg.RoleID;
-                            userAD.UserGivenName = reg.GivenName;
-                            userAD.UserSurname = reg.Surname;
-                            userAD.UserEmail = reg.UserEmail;
-                            userAD.UserTenantID = -1;
-                            userAD.AuthType = "AD";
-                            userAD.TenantsUpd = tenants;
-                            userAD.AcsBadgeClassificationUpd = new int[0];
-
-                            User_BLL user_bll = new User_BLL();
-                            int UserID = user_bll.UserUpd(-1, userAD, ref PwdChangeRequiredEnabled);
-                            user_bll.CloseConnection();
-
-                            if (UserID == 0)
-                            {
-                                //return Unauthorized();
-                            }
-                            else
-                            {
-                                user = await UserManager.FindByNameAsync(model.UserName);
-                            }
-                        }
                         
+                        }
+                        else
+                        {
+                            user = await UserManager.FindAsync(model.UserName, model.Password);
+                        }
                     }
-                    else
+                    catch (Exception e)
                     {
-                        user = await UserManager.FindAsync(model.UserName, model.Password);
+                       AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0, AdtEntityType.USER, Request, e.Message);
+                       return Unauthorized();
                     }
+
                 }
                 else
                 {
                     user = await UserManager.FindAsync(model.UserName, model.Password);
-
-                    if (user != null)
-                    {
-                        User_BLL user_bll = new User_BLL();
-                        OneUser = user_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
-
-                        if (OneUser.UserExpireDate.HasValue && DateTime.Today > OneUser.UserExpireDate.Value)
-                        {
-                            AuditTrailController.Add(cookieIdentity, AdtAction.LOGIN_DENIED, AdtType.WARNING, 0,
-                                                    AdtEntityType.USER, Request, $"Login Non Autorizzato per l'utente {model.UserName}: Account scaduto.");
-
-                            return Unauthorized();
-                        }
-                    }
-
                 }
                 #endregion
 
-                int userID = -1;
-                string userName = "";
-                int userRoleID = -1;
-                int userTenantID = -1;
+
                 bool hasRegistered = user != null;
                 User_BLL userInfo_bll = new User_BLL();
                 ExternalLoginData externalLogin = ExternalLoginData.FromIdentity(User.Identity as ClaimsIdentity);
 
-                OneUser = userInfo_bll.UserGet(-1, 0, 0, null, 0, 0, model.UserName, null, null)[0];
-
                 if (hasRegistered)
                 {
+                    var claims = cookieIdentity.Claims;
                     Authentication.SignOut(DefaultAuthenticationTypes.ExternalCookie);
                     oAuthIdentity = await UserManager.CreateIdentityAsync(user, OAuthDefaults.AuthenticationType);
                     cookieIdentity = await UserManager.CreateIdentityAsync(user, CookieAuthenticationDefaults.AuthenticationType);
-
+                    
                     oAuthIdentity.Label = OneUser.UserID.ToString();
                     cookieIdentity.Label = OneUser.UserID.ToString();
-                    cookieIdentity.AddClaim(new Claim("OneClientIP", clientIp));
-                    cookieIdentity.AddClaim(new Claim("OneSessionID", Guid.NewGuid().ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneUserName", model.UserName));
-                    cookieIdentity.AddClaim(new Claim("OneUserID", OneUser.UserID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneRoleID", OneUser.UserRoleID.ToString()));
-                    cookieIdentity.AddClaim(new Claim("OneUserGivenName", OneUser.UserGivenName));
-                    cookieIdentity.AddClaim(new Claim("OneUserSurname", OneUser.UserSurname));
 
-                    userID = OneUser.UserID;
-                    userName = OneUser.UserName;
-                    userRoleID = OneUser.UserRoleID;
-                    userTenantID = OneUser.UserTenantID;
+                    // dopo CreateIdentityAsync, cookieIdentity perde i claims associati sopra, quindi li riassegno
+                    cookieIdentity.AddClaims(claims);
 
                     AuthenticationProperties properties = ApplicationOAuthProvider.CreateProperties(user.UserName);
                     Authentication.SignIn(properties, oAuthIdentity, cookieIdentity);
@@ -329,7 +388,8 @@ namespace Landscape.Server.Controllers
             {
                // qui non ho ancora letto i cookie quindi non ho i claims: devo passargli quelli generati per il login (cookieIdentity),
                // ma in tutti gli altri casi gli va passato this
-               return (IHttpActionResult)e.Handle(Request, cookieIdentity, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+               e.Handle(Request, cookieIdentity, AdtAction.GENERIC_BRIDGE_CALL, ONE_Config.DebugMode);
+               return Unauthorized();
             }
         }
 

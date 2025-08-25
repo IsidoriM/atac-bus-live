@@ -129,6 +129,7 @@ namespace Landscape.Web
         {
             try
             {
+
                 int SiteID = -1;
                 String queryString = Request.Url.ToString();
                 String RefUrl = null;
@@ -169,7 +170,12 @@ namespace Landscape.Web
                                     Result.ToObject<List<Location>>()[0].LocationSiteID;
 
                     var security = Glb.Api(ClientID).GetUserInfoSecurity().Result;
- 
+
+                    if(security == null || security.Count == 0)
+                    {
+                        ShowInfo("permessi mancanti");
+                        return;    
+                    }
 
                     var ipAddress = Request.UserHostAddress;
                     Client.UserInfoViewModel UserInfo = Glb.Api(ClientID).GetUserInfo().Result; 

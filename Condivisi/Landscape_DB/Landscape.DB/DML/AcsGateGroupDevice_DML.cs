@@ -34,13 +34,13 @@ namespace Landscape.DB.DML
             get { return _DeviceName; }
             set { _DeviceName = value; }
         }
-        [JsonAlias("Gruppo ID")]
+        [JsonAlias("Zona ID")]
         public int AcsGateGroupID
         {
             get { return _AcsGateGroupID; }
             set { _AcsGateGroupID = value; }
         }
-        [JsonAlias("Gruppo nome")]
+        [JsonAlias("Zona nome")]
         public string AcsGateGroupName
         {
             get { return _AcsGateGroupName; }

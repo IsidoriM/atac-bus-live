@@ -4,6 +4,7 @@ var _siteViews;
 var _tenantImg;
 var _viewServerTime = true;
 var _zoomable = null;
+var _page_Security_Special = ["EditPage.aspx", "DevicePage.aspx"];
 
 if (document.location.href.indexOf("Login.aspx") == -1)
     $.holdReady(true);
@@ -888,7 +889,11 @@ window.addEventListener('resize', function () {
     }
 });
 
+
 document.addEventListener("DOMContentLoaded", function () {
+    if (!_vars || !Array.isArray(_vars.SecurityView))
+        return false
+
     const authBotton = _vars.SecurityView.map(x => ({ key: x.AuthEntityName, value: x.AuthFunctionName }))
 
     var currentPageUrl = window.location.href;
@@ -900,52 +905,101 @@ document.addEventListener("DOMContentLoaded", function () {
 
     checkPermittedWithRedirect(aspxPage[0], "VIEW_LINK")
 
-    var allNumberInputs = $('input[type="button"]');
+    if (!_page_Security_Special.includes(aspxPage[0])) {
 
-    allNumberInputs.each(function () {
-        var inputId = $(this).attr('id')
-        var isPresent = list_page.some(function (item) {
-            return item.value === inputId;
-        });
+        var allNumberInputs = $('input[type="button"]');
 
-        if (!isPresent) {
-            this.style.setProperty('opacity', '0', 'important');
-            this.style.setProperty('pointer-events', 'none', 'important');
-        }
-        var tg = list_page.filter(x => x.value == "btnNew")[0];
-        if (tg == null && $(this).attr('id') == "btnConfirm") {
-            $("#btnConfirm")[0].style.visibility = "hidden";
-        }
-        
-    })
+        allNumberInputs.each(function () {
+            var inputId = $(this).attr('id')
+            var isPresent = list_page.some(function (item) {
+                return item.value === inputId;
+            });
 
-    
-    // Seleziona il nodo da osservare (ad esempio, il body)
-    const targetNode = document.body;
-    // Opzioni per l'osservatore (quali mutazioni osservare)
-    const config = { childList: true, subtree: true };
+            if (!isPresent) {
+                this.style.setProperty('opacity', '0', 'important');
+                this.style.setProperty('pointer-events', 'none', 'important');
+            }
 
-    const callback = (mutationList, observer) => {
 
-        for (const mutation of mutationList) {
-            if (mutation.type === "childList") {
-                // Controlla se il pulsante è stato aggiunto
-              
-                var tg = list_page.filter(x => x.value == "btnNew")[0];
-                if (tg == null && document.getElementById('btnConfirm')) {
-                    $("#btnConfirm")[0].style.visibility = "hidden";
-                    if (self?.selectedID() != null) {
-                        $("#btnConfirm")[0].style.visibility = "visible";
+        })
 
+
+        // Seleziona il nodo da osservare (ad esempio, il body)
+        const targetNode = document.body;
+        // Opzioni per l'osservatore (quali mutazioni osservare)
+        const config = { childList: true, subtree: true };
+
+        const callback = (mutationList, observer) => {
+
+            for (const mutation of mutationList) {
+                if (mutation.type === "childList") {
+                    // Controlla se il pulsante è stato aggiunto
+
+                    var tg = list_page.filter(x => x.value == "btnNew")[0];
+                    if (tg == null && document.getElementById('btnConfirm')) {
+                        $("#btnConfirm")[0].style.visibility = "hidden";
+                        if (self?.selectedID() != null) {
+                            $("#btnConfirm")[0].style.visibility = "visible";
+
+                        }
                     }
                 }
             }
-        }
-    };
-    const observer = new MutationObserver(callback);
-    observer.observe(targetNode, config);
-     
+        };
+        const observer = new MutationObserver(callback);
+        observer.observe(targetNode, config);
+    } else if (_page_Security_Special.includes(aspxPage[0])) {
+        debugger;
+        // se per queste pagine non si ha il permesso commands non puoi spingere nessun pulsante, li vedi disabilitati ma saranno bloccati
+        var allNumberInputs = $('input[type="button"]');
+
+        var allImages = $('img');
+
+        _vars.CommandsEnabled = list_page.filter(x => x.value == 'commands') ? true : false;
+
+
+        allNumberInputs.each(function () {
+            var inputId = $(this).attr('id')
+            var isPresent = list_page.includes('commands')
+
+            if (!isPresent) {
+                this.style.setProperty('opacity', '0.5', 'important');
+                this.style.setProperty('pointer-events', 'none', 'important');
+            }
+
+
+        })
+
+
+        // Seleziona il nodo da osservare (ad esempio, il body)
+        const targetNode = document.body;
+        // Opzioni per l'osservatore (quali mutazioni osservare)
+        const config = { childList: true, subtree: true };
+
+        const callback = (mutationList, observer) => {
+
+            for (const mutation of mutationList) {
+                if (mutation.type === "childList") {
+                    // Controlla se il pulsante è stato aggiunto
+
+                    var tg = list_page.filter(x => x.value == "btnNew")[0];
+                    if (tg == null && document.getElementById('btnConfirm')) {
+                        $("#btnConfirm")[0].style.visibility = "hidden";
+                        if (self?.selectedID() != null) {
+                            $("#btnConfirm")[0].style.visibility = "visible";
+
+                        }
+                    }
+                }
+            }
+        };
+        const observer2 = new MutationObserver(callback);
+        observer2.observe(targetNode, config);
+    }
+
+
 })
+
 
 function intColor(num) {
 

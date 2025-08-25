@@ -97,6 +97,10 @@
 			<Name>MSG</Name>
 			<Labels>
 				<LangLabel>
+					<Name>ALERT_DATA_RANGE</Name>
+					<Text>WARNING: The End range date is later than the Start range date.</Text>
+				</LangLabel>
+				<LangLabel>
 					<Name>EMPTY</Name>
 					<Text>No records</Text>
 				</LangLabel>

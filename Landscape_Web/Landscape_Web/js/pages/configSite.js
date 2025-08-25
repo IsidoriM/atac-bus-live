@@ -147,6 +147,7 @@ function btnOnConfirm() {
         item = $("#ddlSiteCity")[0];
     }
 
+    /*
     if ($("#txtSiteEnelSaitID")[0].value.length >50) {
         msg = "§§MSG/MAX_ENELSAIT";
         item = $("#txtSiteEnelSaitID")[0];
@@ -155,6 +156,7 @@ function btnOnConfirm() {
         msg = "§§MSG/MAX_ENELSOURCE";
         item = $("#txtSiteEnelSourceID")[0];
     }
+    */
     /*
             SiteLatitude: $("#txtSiteLatitude")[0].value,
         SiteLongitude: $("#txtSiteLongitude")[0].value,
@@ -1438,7 +1440,7 @@ function newGet(e) {
         e.target.value = 1;
         value = 1;
     } else if (value > 100) {
-        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+        $.alert(msgAlertElementsOnTable, { type: 'warning', closeTime: 3000 });
 
     }
     e.target.blur();

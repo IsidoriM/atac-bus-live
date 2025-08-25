@@ -1,7 +1,9 @@
-﻿var buildVmEval;
+﻿var items;
+var icons;
+var buildVmEval;
 var pageSize = 10;
 var imgOk = false;
-var activeShadow = true;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow() ?? valutare
+var activeShadow = false;  // creare uno switch sulla pagina per attivare disattivare  e chiamare newGetShadow() ?? valutare
 
 var stickyTable = null;
 var loadPresetScheduled = false;
@@ -248,6 +250,10 @@ function onSearchLogDate(th, name_column) {
                 callback: function () {
                     let start = document.getElementById("searchTextLogDataStart_Input").value || null;
                     let end = document.getElementById("searchTextLogDataEnd_Input").value || null;
+
+                    if (end < start)
+                        $.alert('§§MSG/ALERT_DATA_RANGE', { type: 'warning', closeTime: 4000 });
+
 
                     stickyTable.managerValueFilter({start,end}, th, "dateRange");
                     searchTextLogDataStart = start;
@@ -808,9 +814,20 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro ID: ${value}`)
     },
     {
+        field: "group",
+        label: "§§TBL/GROUP",
+        order: "AuditTrailGroupID",
+        get filter_value() { return searchTextLogGroup; },
+        set filter_value(value) { return searchTextLogGroup = value; },
+        type: "text",
+        include: true,
+        filterOptions: null,
+        funzioneCallback: (value) => console.log(`Filtro gruppo: ${value}`)
+    },
+    {
         field: "type",
         label: "§§TBL/TYPE",
-        order: "AuditTrailActionTypeName",  // check nomi
+        order: "AuditTrailTypeName",  
         get filter_value() { return searchTextLogTypes; },
         set filter_value(value) { return searchTextLogTypes = value; },
         type: "checkbox",
@@ -818,18 +835,6 @@ const filterConfig = [
         get filterOptions() { return reduceSelectGeneral(logTypes); },
 
         funzioneCallback: (value) => console.log(`Filtro Types: ${value}`)
-    },
-    {
-        field: "action",
-        label: "§§TBL/ACTION",
-        order: "AuditTrailActionTypeName",  // check nomi
-        get filter_value() { return searchTextLogActions; },
-        set filter_value(value) { return searchTextLogActions = value; },
-        type: "checkbox",
-        include: true,
-        get filterOptions() { return reduceSelectGeneral(logActions); },
-
-        funzioneCallback: (value) => console.log(`Filtro ACTION: ${value}`)
     },
     {
         field: "date",
@@ -866,15 +871,16 @@ const filterConfig = [
         funzioneCallback: (value) => console.log(`Filtro Entity: ${value}`)
     },
     {
-        field: "group",
-        label: "§§TBL/GROUP",
-        order: "AuditTrailGroup",
-        get filter_value() { return searchTextLogGroup; },
-        set filter_value(value) { return searchTextLogGroup = value; },
-        type: "text",
+        field: "action",
+        label: "§§TBL/ACTION",
+        order: "AuditTrailActionTypeName",
+        get filter_value() { return searchTextLogActions; },
+        set filter_value(value) { return searchTextLogActions = value; },
+        type: "checkbox",
         include: true,
-        filterOptions: null,
-        funzioneCallback: (value) => console.log(`Filtro gruppo: ${value}`)
+        get filterOptions() { return reduceSelectGeneral(logActions); },
+
+        funzioneCallback: (value) => console.log(`Filtro ACTION: ${value}`)
     },
     {
         field: "tenant",
@@ -1042,8 +1048,12 @@ var searchTextLogID, searchTextLogActions, searchTextLogTypes, searchTextLogEnti
         AuditTrailUserGivenName: searchTextLogGivenName,
         AuditTrailUserSurname: searchTextLogLastName,
         AuditTrailIPAddress: searchTextLogIP,
+        AuditTrailController: searchTextSection,
+        AuditTrailFunction: searchTextLogFunction,
         AuditTrailDateStart: searchTextLogDataStart,
         AuditTrailDateEnd: searchTextLogDataEnd,
+        AuditTrailGroupID: searchTextLogGroup,
+
         AuditTrailTypeIDs: searchTypeIds, // [],
         AuditTrailEntityIDs: searchEntityIds, // [],
         AuditTrailActionTypeIDs: searchActionIds, // [],
@@ -1112,6 +1122,7 @@ function getItem(result) {
 
     $.each(items, function (index, value) {
 
+       // value.AuditTrailMessage = "";
         // AuditTrailGroup 
         value['AuditTrailGroup'] = createGroupColor(value.AuditTrailGroupID);
 
@@ -1119,12 +1130,14 @@ function getItem(result) {
     });
 
 
+    debugger;
     if (typeof result == "undefined")
         updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
     else {
         if (pagingPageNumber > result._TotalPages)
             pagingPageNumber--;
 
+        
         updatePagingFilterTable(result._TotalCount, result._TotalPages, items, onSelectionChanged, buildVmEval, nameUniqueTable);
         $("[name='layout_paging']").addClass("orizontal");
     }
@@ -1144,26 +1157,31 @@ function getItem(result) {
  
 }
 
-function createColorGroup(groupID) {
-    if (!groupID)
-        return;
-    // Funzione hash semplice per ottenere un numero da una stringa
-    function hashCode(str) {
-        let hash = 0;
-        for (let i = 0; i < str.length; i++) {
-            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+const createColorGroup = (function () {
+    // Tavolozza di 10 colori ben distinti
+    const palette = [
+        '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231',
+        '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe'
+    ];
+
+    // Mappa per memorizzare i groupID già visti
+    const groupMap = new Map();
+
+    return function (groupID) {
+        if (!groupID) return;
+
+        // Se il gruppo è già stato visto, restituisci il colore associato
+        if (groupMap.has(groupID)) {
+            return palette[groupMap.get(groupID)];
         }
-        return hash;
-    }
 
-    // Converte il numero hash in un colore HSL
-    function intToHSL(i) {
-        const hue = i % 360;
-        return `hsl(${hue}, 70%, 60%)`; // Colori vivaci e leggibili
-    }
+        // Altrimenti, assegna il prossimo colore disponibile
+        const index = groupMap.size % palette.length;
+        groupMap.set(groupID, index);
+        return palette[index];
+    };
+})();
 
-    return intToHSL(hashCode(groupID));
-}
 
 
 function getRowStyle(groupID) {
@@ -1173,17 +1191,45 @@ function getRowStyle(groupID) {
 
     var color = createColorGroup(groupID)
     return {
-        filter: `drop-shadow(25px 0px 8px ${color})`,
-       // boxShadow: `0px 0px 17px ${color}`,
+        //filter: `drop-shadow(25px 0px 8px ${color})`,
+        // boxShadow: `0px 0px 17px ${color}`
+        boxShadow: `-20px 0px 7px ${color}`,
+        //     box-shadow: -20px 0px 7px rgb(82 224 83);
         zIndex:4
     };
 };
 
+function createAuditTrailGroup(elem, groupID) {
+    if (groupID == null || groupID == '')
+        return;
 
+    const color = createColorGroup(groupID);
+    const icon = `
+            <i  title="${groupID}"
+            class="fa fa-object-ungroup"
+            aria-hidden="true"
+            style="color:${color}; cursor: pointer;" 
+            ondblclick="handleGroupDoubleClick('${groupID}')"
+        ></i>`;
+
+    // activeTooltipByElement(elem, groupID)
+    return icon;
+}
 function createGroupColor(groupID) {
     if (groupID == null || groupID == '')
         return;
+
     const color = createColorGroup(groupID);
+    const icon = `
+            <i  
+            class="fa fa-object-ungroup"
+            aria-hidden="true"
+            style="color:${color}; cursor: pointer;" 
+            ondblclick="handleGroupDoubleClick('${groupID}')"
+        ></i>`;
+
+    return icon;
+
     //  <i class="fa-solid fa-layer-group"></i>
 
     // Restituisce un'icona SVG colorata (puoi personalizzarla)
@@ -1198,10 +1244,6 @@ function createGroupColor(groupID) {
        <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
       `;
     */
-    const icon = `
-     <i class="fa fa-object-ungroup" aria-hidden="true" style="color:${color};"></i>
-    `;
-    return icon;
 }
 
 function formatMessageHtml(data) {
@@ -1225,20 +1267,8 @@ function formatMessageHtml(data) {
             </div>
         `;
     }).join('');
-
-
-    // Stile CSS
-    const style = `
-        <style>
-      
-        </style>
-    `;
-
-    // Output HTML
-    return `<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>
-    
-
-`;
+ 
+    return `<div class="json-table-wrapper"><table class="json-table">${rows}</table></div>`;
 }
  
 
@@ -1287,6 +1317,96 @@ function formatMessageHtml_Simple(data) {
 
 
     return `${style}<div class="json-box-wrapper"><div class="json-box">${jsonString}</div></div>`;
+}
+
+function handleGroupDoubleClick(groupID) {
+    let th = document.getElementById("log-group");
+    stickyTable.managerValueFilter(groupID, th);
+    searchTextLogGroup = groupID;
+    pagingPageNumber = 0;
+    getNextPage();
+}
+
+function activeTooltipByElement(element, tooltipText) {
+
+    $(element)
+        .attr('data-original-title', tooltipText)
+        .tooltip({
+            container: 'body',
+            placement: 'top',
+            html: true,
+            trigger: 'manual'
+        });
+
+    $(element).on('mouseenter', function () {
+
+        const currentTooltipId = $(element).attr('aria-describedby');
+
+        $('.tooltip').each(function () {
+            const tooltipId = $(this).attr('id');
+            if (tooltipId !== currentTooltipId) {
+                // Trova l'elemento che ha questo tooltip come aria-describedby
+                const $trigger = $('[aria-describedby="' + tooltipId + '"]');
+                $trigger.tooltip('hide');
+            }
+        });
+        $(this).tooltip('show');
+    });
+
+
+    $(element).on('mouseout', function () {
+        const tooltipId = $(element).attr('aria-describedby');
+        const $tooltip = $('#' + tooltipId);
+
+        // Funzione per verificare se il mouse è sopra il tooltip
+        function onMouseMove(e) {
+            const rect = $tooltip[0]?.getBoundingClientRect();
+            if (!rect) return;
+
+            const insideTooltip =
+                e.clientX >= rect.left &&
+                e.clientX <= rect.right &&
+                e.clientY >= rect.top &&
+                e.clientY <= rect.bottom;
+
+            if (!insideTooltip) {
+                // Se il mouse è fuori dal tooltip, rimuovilo dopo 2.5s
+                document.removeEventListener('mousemove', onMouseMove);
+                setTimeout(() => {
+                    $tooltip.remove();
+                }, 3500);
+            }
+        }
+
+        // Aggiungi il listener per monitorare il movimento del mouse
+        document.addEventListener('mousemove', onMouseMove);
+    });
+
+
+
+}
+
+function getTypeStyleAudit(typeID) {
+    var color = "";
+    switch (typeID) {
+        case 1:
+            color = "#93e8ff";
+            break;
+        case 2:
+            color = "#ecda38";
+                break;
+        case 3:
+            color = "#f17575";
+            break;
+        case 4:
+            color = "#cc81f7";
+            break;
+        default:
+            break;
+        }
+    return {
+        color: `${color}`
+    };
 }
 
 /*  Apertura filtro  */
@@ -1382,13 +1502,13 @@ function SavePresetViewTable() {
 
     const jsonString = JSON.stringify(checkboxData);
 
-    if(1==2)
-        usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
-            // console.log(result); // Stampalo per verificare il risultato
-            if (result < 0) {
-                console.error('Error on save selection.')
-            }
-        });
+    
+    usrCfgSetAllProps('AccessControlHistoryLog.aspx', nameFilterDB, jsonString, function (result) {
+        // console.log(result); // Stampalo per verificare il risultato
+        if (result < 0) {
+            console.error('Error on save selection.')
+        }
+    });
 }
 
 function selectedID() {
@@ -1414,7 +1534,7 @@ function newGet(e) {
         e.target.value = 1;
         value = 1;
     } else if (value > 100) {
-        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+        $.alert(msgAlertElementsOnTable, { type: 'warning', closeTime: 3000 });
 
     }
     e.target.blur();
@@ -1430,7 +1550,7 @@ function newGetShadow() {
     if (isNaN(value) || value < 1) {
         value = 1;
     } else if (value > 100) {
-        $.alert('ATTENZIONE: Per non appesantire l\'esperienza utente si consiglia di non superare le 100 righe', { type: 'warning', closeTime: 3000 });
+        $.alert(msgAlertElementsOnTable, { type: 'warning', closeTime: 3000 });
 
     }
      
@@ -1441,8 +1561,16 @@ function newGetShadow() {
 }
 
 
+/// IMPORTANTE PER IL PAGING
+document.getElementById("paging-control").innerHTML = pagingControlStr;
+
+function validateForm() {
+    document.getElementById("paging-control");
+}
+
+
 $(document).ready(function () {
-    getTenant();
+     getTenant();
      dataGet();
     
     stickyTable = new StickyTable('tblData', nameUniqueTable)

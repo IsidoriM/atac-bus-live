@@ -2,6 +2,7 @@
 let isTransitioning = false; // Variabile globale per controllare lo stato delle transizioni
 let workers_areas = null;  // oggetto che contiene conattori zone
 let idIconDevicePath = []; // salva le icone
+const action = "VIEW_LINK";
 
 // grafici 
 let pieChart = null;
@@ -876,17 +877,21 @@ function GetMyLogs() {
 
     var tgStart = document.getElementById("txtDtStartLog").value;
     var tgEnd = document.getElementById("txtDtEndLog").value;
+ 
 
     var obj = {
-        StartDate: tgStart,
-        EndDate: tgEnd
+        StartDate: tgStart + " 00:00:00",
+        EndDate: tgEnd+" 23:59:59"
     }
+    console.log(obj)
     _api("GetListObj", "Dashboard", "DashUserLoginHistoryGet", obj, setCopyLogs);
 } 
 function setCopyLogs(logs) {
-
-    // Array con alcuni indirizzi IP di test
+    //console.log(logs)
+    /*
+     // Array con alcuni indirizzi IP di test
     const testIPs = ["192.168.1.100", "10.0.0.50"];
+    console.log(logs)
 
   //  console.log('LOG IN ARRIVO: ')
   //  console.log(logs)
@@ -900,8 +905,10 @@ function setCopyLogs(logs) {
     //    console.log(logs)
     //    console.log(logs.length)
 
-
-
+    ...
+    */
+   
+    if (logs != -1) {
         logs_mem = logs;
         logs_original = logs.slice();  // Salva una copia completa
         populateLogs(logs);
@@ -951,17 +958,23 @@ function populateLogs(logs) {
      
     logs.forEach(log => {
         // Separa la data e l'ora  & Mantiene solo fino ai secondi
-        const [date, time] = log.LogOperatorDate.split('T'); 
+        const [date, time] = log.AuditTrailDate.split('T'); 
         const timeWithoutMilliseconds = time.split('.')[0]; 
-        let ip = log.ip ?? "Undefined";
+        let ip = log.AuditTrailIPAddress ?? "Unknown";
         const formatted_logDate = new Date(date).toLocaleDateString("it-IT");
 
+        let src_img = log.Status == 1 ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
+        /*
+        <img style="width: 20px;" src="${src_img}"" />
+        */
         const listItem = document.createElement('li');
         listItem.classList.add('row-access-details')
         listItem.innerHTML = `
             <span class="icon"></span>
             <span class="date">${formatted_logDate}</span> 
             <span class="time">${timeWithoutMilliseconds}</span>
+            <span class="divider">-</span>
+            <span class="iconImg"> <img style="width: 20px;" src="${src_img}"" /></span>
             <span class="divider">-</span>
             <span class="ip-address">${ip}</span>
         `;
@@ -983,7 +996,7 @@ function searchLogs() {
 
     // Filtra partendo sempre dall'array completo logs_original
     let filteredLogs = logs_original.filter(log => {
-        const [logDate, logTimeFull] = log.LogOperatorDate.split('T');
+        const [logDate, logTimeFull] = log.AuditTrailDate.split('T');
         const logTime = logTimeFull.split('.')[0]; // es.: "14:35:22"
 
         const formatted_logDate = new Date(logDate).toLocaleDateString("it-IT");
@@ -1172,7 +1185,7 @@ function initTimelineChart(logs) {
 function updateTimelineChart(logs) {
     let dateCounts = {};
     logs.forEach(log => {
-        const date = log.LogOperatorDate.split('T')[0];
+        const date = log.AuditTrailDate.split('T')[0];
         dateCounts[date] = (dateCounts[date] || 0) + 1;
     });
     const timelineLabels = Object.keys(dateCounts).sort();
@@ -1296,7 +1309,7 @@ function updateCakeChart(logs) {
     let backgroundColors = []
 
     logs.forEach(log => {
-        const ip = log.ip || 'Unknown';
+        const ip = log.AuditTrailIPAddress ?? "Unknown";
         ipCounts[ip] = (ipCounts[ip] || 0) + 1;
     });
 
@@ -1362,7 +1375,7 @@ function filterLog() {
 // API per il recupero dei SITI
 async function getDetailsSitesOfTenants(id_tenant) {
     await _api("getList", "Dashboard", "DashSiteAndSubByTenantGet", id_tenant, function (result) {
-        generateSiteGraph(result);
+        generateSiteGraph_new(result);
     });
 }
 
@@ -1372,7 +1385,6 @@ function generateSiteGraph(result) {
     const siteDictionary = {}; // Dizionario finale
 
     if (changeView_NoData(result, "site") != false) {
-
         result.forEach(site => {
             // Genera il colore base per il SiteTypeID
             const baseColor = colorMapping[site.SiteTypeID] || 'rgba(128, 128, 128, 0.5)'; // Grigio se non mappato
@@ -1595,6 +1607,236 @@ function renderSiteList(siteDictionary, listSelector) {
 }
 
 
+/* NEW SITI */
+
+function generateSiteGraph_new(result) {
+    const colorMapping = getColorMapping(); // Mappa dei colori base per tipo
+    const groupedSites = {}; // Dizionarioi Tipo + Sottotipo
+
+    if (changeView_NoData(result, "site") !== false) {
+        result.forEach(site => {
+            const groupKey = `${site.SiteTypeID}_${site.SiteSubtypeID}`;
+
+            // Colore base per il tipo
+            const baseColor = colorMapping[site.SiteTypeID] || 'rgba(128, 128, 128, 0.5)';
+            // Variante colore per il sottotipo
+            const variantColor = generateVariantColorHSL(baseColor, site.SiteSubtypeID);
+
+            // Se il gruppo non esiste, lo inizializza
+            if (!groupedSites[groupKey]) {
+                groupedSites[groupKey] = {
+                    siteType: site.SiteTypeName,
+                    siteSubtype: site.SiteSubtypeName,
+                    color: variantColor,
+                    sites: []
+                };
+            }
+
+            // Aggiunge il sito al gruppo
+            groupedSites[groupKey].sites.push({
+                siteID: site.SiteID,
+                siteName: site.SiteName
+            });
+        });
+    }
+
+    // Passa i gruppi al grafico
+    GeneratePieDiagram_new(groupedSites);
+}
+
+function GeneratePieDiagram_new(groupedSites) {
+    const labels = [];
+    const data = [];
+    const backgroundColors = [];
+    debugger;
+    const groupKeys = Object.keys(groupedSites);
+
+    let totalSites = 0;
+
+    Object.values(groupedSites).forEach(group => {
+        totalSites += group.sites.length;
+    });
+
+    document.getElementById("partial-site").textContent = totalSites;
+
+    groupKeys.forEach(key => {
+        const group = groupedSites[key];
+        labels.push(`${group.siteType} — ${group.siteSubtype}`);
+        data.push(group.sites.length);
+        backgroundColors.push(group.color);
+    });
+
+    const ctx_pie = document.getElementById("sitesCake");
+    const ControlloGrafico = ctx_pie.getContext("2d");
+
+    if (typeof pieChart !== "undefined" && pieChart !== null) {
+        pieChart.destroy();
+    }
+
+    pieChart = new Chart(ControlloGrafico, {
+        type: "pie",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "§§PAGE_LABELS/GRAPH_SITES_LABELS",
+                data: data,
+                backgroundColor: backgroundColors,
+                borderColor: "grey"
+            }]
+        },
+        options: {
+            devicePixelRatio: 2,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    ...default_tooltip_chart,
+                    usePointStyle: true,
+                    callbacks: {
+                        title: function (tooltipItems) {
+                            var title = tooltipItems[0].label.split('—')[0]
+                            return title
+                        },
+                        label: function (context) {
+
+                            var splitTitle = context.label.split('—').map(part => part.trim());
+                            var newArr = splitTitle.slice(1);
+                            newArr.push(`${context.raw} siti`);
+                            return newArr;
+                        },
+                        labelPointStyle: function (context) {
+                            return {
+                                pointStyle: 'rectRounded',
+                                rotation: 0
+                            };
+                        }
+                    }
+                    
+                },
+                legend: {
+                    position: "bottom",
+                    align:"start",
+                    
+
+                    labels: {
+                        ...default_legend_chart.labels,
+ 
+                        usePointStyle: true,
+                        font: {
+                            size:15
+                        },
+                        generateLabels: (chart) => {
+                            const labels = chart.data.labels.map((label, index) => {
+                                const meta = chart.getDatasetMeta(0);
+                                const hidden = meta.data[index].hidden;
+
+                                // Recupera il siteID corrispondente
+                                const siteID = legendIndexToSiteID[index];
+                                debugger;
+                                return {
+                                    text: label,
+                                    fillStyle: chart.data.datasets[0].backgroundColor[index],
+                                    hidden: hidden,
+                                    lineWidth: 1,
+                                    fontColor: default_legend_chart.labels.color,
+                                    pointStyle: default_legend_chart.labels.pointStyle,
+                                    strokeStyle: hidden ? "transparent" : default_legend_chart.labels.strokeStyle,
+                                    textDecoration: hidden ? "line-through" : "none", // Aggiungi la logica per barratura
+                                    index: index,
+                                    siteID: siteID // Aggiungi il siteID qui
+
+                                };
+                            });
+
+                            return labels;
+                        }
+                    },
+                    onClick: (event, legendItem) => {
+                        const siteID = legendIndexToSiteID[legendItem.index];
+                        const siteIndex = Object.keys(groupedSites).indexOf(siteID);
+
+                        const meta = pieChart.getDatasetMeta(0);
+                        meta.data[siteIndex].hidden = !meta.data[siteIndex].hidden;
+                        legendItem.lineWidth = 2;
+
+                        pieChart.update();
+                        renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
+                    }
+
+                },
+                datalabels: {
+                    ...default_data_labels_chart,
+                    formatter: (value, ctx) => {
+                        const meta = ctx.chart.getDatasetMeta(ctx.datasetIndex); // Ottieni il metadato del dataset
+                        const dataPoint = meta.data[ctx.dataIndex]; // Ottieni il punto dati
+                        if (dataPoint.hidden) {
+                            return null; // Non mostrare DataLabel per punti nascosti
+                        }
+
+                        const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`;
+                    }
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
+    });
+
+    pieChart.data.labels.forEach((label, index) => {
+        const siteID = Object.keys(groupedSites)[index]; // Recupera il siteID dal dizionario
+        legendIndexToSiteID[index] = siteID; // Associa l'indice al siteID
+    });
+
+    renderSiteList_new(pieChart,groupedSites, ".graph-site-list");
+}
+
+function renderSiteList_new(chart, groupedSites, listSelector) {
+    try {
+        const listElement = document.querySelector(listSelector);
+        if (!listElement) throw new Error(`Elemento con selettore "${listSelector}" non trovato.`);
+
+        listElement.innerHTML = '';
+
+        // Filtra dispositivi in base alla visibilità
+        const visibleSites = Object.keys(groupedSites).filter(siteID => {
+            const meta = chart.getDatasetMeta(0); // Meta per il dataset "Attivi"
+            const index = Object.keys(groupedSites).indexOf(siteID);
+            return chart.getDataVisibility(index) && !meta.data[index].hidden;
+        });
+
+        visibleSites.forEach(groupKey => {
+            const group = groupedSites[groupKey];
+
+            // Titolo del gruppo
+            const groupTitle = document.createElement('li');
+            groupTitle.classList.add('li-graph-group-title');
+            groupTitle.innerHTML = `<strong>- ${group.siteType} -   <br>${group.siteSubtype}</strong>`;
+            listElement.appendChild(groupTitle);
+
+            // Lista dei siti nel gruppo
+            group.sites.forEach(site => {
+                const listItem = document.createElement('li');
+                listItem.classList.add('li-graph-details');
+
+                const colorDot = document.createElement('span');
+                colorDot.classList.add('round-details');
+                colorDot.style.backgroundColor = group.color;
+
+                const siteDetails = document.createElement('span');
+                siteDetails.classList.add('span-graph-details');
+                siteDetails.innerHTML = `<strong class='strong-graph-title'>${site.siteName}</strong>`;
+
+                listItem.appendChild(colorDot);
+                listItem.appendChild(siteDetails);
+                listElement.appendChild(listItem);
+            });
+        });
+    } catch (error) {
+        console.error("Errore durante il rendering della lista:", error);
+        alert("Si è verificato un problema durante il caricamento della lista.");
+    }
+}
 
 /*  PERSONE */
 
@@ -2317,9 +2559,17 @@ function GenerateBarDiagramX(result) {
                 },
                 y: {
                     stacked: true,
+                    precision: 0,
                     beginAtZero: true,
                     ticks: {
-                        color: '#fff', font: { size: 18 }, }
+                        color: '#fff', font: { size: 18 },
+                        callback: function (value) {
+                             
+                            return Number.isInteger(value) ?Math.floor(value):null; // Mostra solo interi
+                        },
+                   
+                        
+                    }
                 }
             },
             plugins: {
@@ -2667,6 +2917,44 @@ function deviceImg_src(iconID) {
         return "";
 };
 
- 
+function activeLink() {
+    var log = document.getElementById('log_link_a')
+    if(log)
+        log.style.visibility = checkPermissionLink("LOG");
+
+    var site = document.getElementById('site_link_a')
+    if(site)
+        site.style.visibility = checkPermissionLink("SITE");
+
+    var dev = document.getElementById('device_link_a')
+    if (dev)
+        dev.style.visibility = checkPermissionLink("DEVICE");
+
+    var pers = document.getElementById('person_link_a')
+    if(pers)
+        pers.style.visibility = checkPermissionLink("PERSON");
+
+    var acc = document.getElementById('access_y_link_a')
+    if (acc)
+        acc.style.visibility = checkPermissionLink("ACCESS_Y");
+
+
+}
+function checkPermissionLink(a_link) {
+    var isAuthorized = false;
+    
+    if (a_link == "SITE")
+        isAuthorized = checkPermitted("ConfigSite.aspx", action) 
+    else if (a_link == "DEVICE")
+        isAuthorized = checkPermitted("ConfigDevice.aspx", action)
+    else if (a_link == "PERSON")
+        isAuthorized = checkPermitted("ConfigUser.aspx", action)
+    else if (a_link == "ACCESS_Y")
+        isAuthorized = checkPermitted("AccessControlLog.aspx", action)
+    else if (a_link == "LOG")
+        isAuthorized = checkPermitted("AccessControlHistoryLog.aspx", action)
+
+    return isAuthorized ? "visible":"hidden";
+}
 
  
