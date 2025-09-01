@@ -86,6 +86,10 @@
 			  <Text>Applica</Text>
 		  </LangLabel>
 		  <LangLabel>
+			  <Name>bootboxApplySelected</Name>
+			  <Text>Ricerca Doppia</Text>
+		  </LangLabel>
+		  <LangLabel>
 			  <Name>bootboxSelectAll</Name>
 			  <Text>Seleziona tutto</Text>
 		  </LangLabel>

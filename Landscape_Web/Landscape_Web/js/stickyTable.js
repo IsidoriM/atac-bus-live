@@ -526,6 +526,10 @@ function StickyTable(tableId, uniqueIdTable) {
         if ($element.data('bs.tooltip')) {
             $element.removeAttr('data-original-title');
         }
+        if ($element.data('badge-revalHours')) {
+            $("#badge-revalHours").tooltip("destroy"); 
+            SearchHideTooltip = false
+        }
     };
 
     this.hideTooltipByElement= function (element) {
@@ -603,21 +607,49 @@ function StickyTable(tableId, uniqueIdTable) {
 
     };
 
-    this.managerValueFilter = function (result, th, type = "string", list = []) {
+    this.managerValueFilter = function (result,resulta, th, type = "string", list = []) {
+        debugger;
         if (th != undefined && th.id != '') {
-            if (result != null && result !== '' && (type !== "checkbox" || (Array.isArray(result) && result.length > 0))) {
 
+            let r1 = result;
+            let r2 = resulta;
+
+           
+
+
+            if (result != null  && result !== '' && (type !== "checkbox" || (Array.isArray(result) && result.length > 0))) {
+                               
                 result = this.setResultOfTooltip(result, type, list)
-
-                this.activeTooltipById(th.id, 'value: ' + result)
+                resulta = this.setResultOfTooltip(resulta, type, list)
+                
+                if (typeof r2 === 'number' && r2 > 0) {
+                    this.activeTooltipById(th.id, 'value: ' + result + '-' + resulta)
+                }
+                else
+                {
+                    this.activeTooltipById(th.id, 'value: ' + result)
+                }
+                
                 this.toggleSpanThColor(th.id, true, result)
+                
             } else {
-                this.hideTooltipById(th.id);
+                if (th == 'day_hour_min') {
+                    this.hideTooltipById('badge-revalHours');
+                    searchTextAcsUserBadgeRevalStartHours = 0;
+                    searchTextAcsUserBadgeRevalEndHours = 0;
+                    searchTextAcsUserBadgeRevalHours = 0;
+                    }
                 this.toggleSpanThColor(th.id, false, result);
+                
+                
+                
+                
+                
             }
         }
         else
             console.error('th not found')
+        
         return result;
     };
 
@@ -625,7 +657,8 @@ function StickyTable(tableId, uniqueIdTable) {
         if (result == null || result === '') {
             return '';
         }
-
+        debugger;
+        
         switch (type) {
             case 'select':
                 result = list.filter((x) => x.value == result)[0].text;
@@ -670,6 +703,7 @@ function StickyTable(tableId, uniqueIdTable) {
                 break;
 
             case 'day_hour_min':
+                debugger;
                 result = this.splitTimeFromMinutes(result);
                 break;
             default:
@@ -728,6 +762,8 @@ function StickyTable(tableId, uniqueIdTable) {
     this.formatBooleanImgSrc = function (value) {
         return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
     }
+
+   
 };
 
  

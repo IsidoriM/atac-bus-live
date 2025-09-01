@@ -51,15 +51,16 @@ namespace Landscape.Web
         {
             try
             {
-                // a volte il client richiesto non c'è (perché)
-                Landscape_Client client = Glb.Api(ClientID);
-
-                if(client == null)
+                var api = Glb.Api(ClientID);
+                if (api == null)
                     return "";
 
-                return  client.
-                        GetList(Model, Method, Parameters).
-                        Result.ToString();
+                var result = api.GetList(Model, Method, Parameters).Result;
+
+
+
+                return result.ToString();
+              
             }
             catch (Exception ex)
             {

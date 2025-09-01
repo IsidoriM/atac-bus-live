@@ -138,7 +138,8 @@
     <script type="text/javascript" src="js/knockout.contextmenu.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/const.js?v=<%=Application["Version"].ToString()%>"></script>
      <script type="text/javascript" src="js/stickyTable.js?v=<%=Application["Version"].ToString()%>"></script>
-    <script type="text/javascript" src="js/koPaging.js?v=<%=Application["Version"].ToString()%>"></script>
+     <script type="text/javascript" src="js/CommonField.js?v=<%=Application["Version"].ToString()%>"></script>
+     <script type="text/javascript" src="js/koPaging.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/utils.js?v=<%=Application["Version"].ToString()%>"></script>
     <link href="css/tab.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
     <link href="css/dropDown.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
@@ -146,6 +147,11 @@
     <link href="css/Main.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
     <link href="css/tooltip.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
     <link href="css/custombox.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />
+    <link href="css/bootstrap.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" /> 
+    <link href="css/bootstrap-switch.min.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" /> 
+
+    
+    
     <%--RDD map--%>
     <%--<link href="css/ol.css?v=<%=Application["Version"].ToString()%>" rel="stylesheet" />--%>
 
@@ -158,6 +164,12 @@
     <script type="text/javascript" src="js/spectrum.js?v=<%=Application["Version"].ToString()%>"></script>
     <link rel="stylesheet" href="css/bootstrap.min.css?v=<%=Application["Version"].ToString()%>" />
     <script type="text/javascript" src="js/bootstrap.min.js?v=<%=Application["Version"].ToString()%>"></script>
+   
+    
+
+    <script type="text/javascript" src="js/bootstrap4-toggle.min.js?v=<%=Application["Version"].ToString()%>"></script>
+    
+
     <script type="text/javascript" src="js/bootbox.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/alert.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/jquery.mousewheel.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -167,6 +179,7 @@
     <script type="text/javascript" src="js/tableHeadFixer.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/textFit.min.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/bootstrap-treeview.min.js?v=<%=Application["Version"].ToString()%>"></script>
+
     <!--<link rel="stylesheet" href="css/tree.css?v=<%=Application["Version"].ToString()%>"/> -->
     <link rel="stylesheet" href="css/selectize.bootstrap3.css?v=<%=Application["Version"].ToString()%>" />
     <script type="text/javascript" src="js/selectize.min.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -178,6 +191,11 @@
     <script type="text/javascript" src="js/cameraView.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/main.js?v=<%=Application["Version"].ToString()%>"></script>
     <script type="text/javascript" src="js/pages/master.js?v=<%=Application["Version"].ToString()%>"></script>
+
+    
+
+
+
     <%--RDD clockpicker--%>
     <link rel="stylesheet" href="css/bootstrap-clockpicker.min.css?v=<%=Application["Version"].ToString()%>" />
     <script type="text/javascript" src="js/bootstrap-clockpicker.min.js?v=<%=Application["Version"].ToString()%>"></script>
@@ -193,6 +211,7 @@
     <link rel="stylesheet" href="css/fullcalendar.css?v=<%=Application["Version"].ToString()%>" />
     <link rel="stylesheet" href="css/dashboard.css?v=<%=Application["Version"].ToString()%>" />
     <link rel="stylesheet" href="css/accessControlImport.css?v=<%=Application["Version"].ToString()%>" />
+    <link rel="stylesheet" href="css/accessControlKey.css?v=<%=Application["Version"].ToString()%>" />
     <link rel="stylesheet" href="css/filtrableTable.css?v=<%=Application["Version"].ToString()%>" />
 
 
@@ -243,6 +262,8 @@
 
 
     <script type="text/javascript" src="dist/stickyTable.min.js?v=<%=Application["Version"].ToString()%>"></script>
+
+
 
     <% #endif %>
 </head>

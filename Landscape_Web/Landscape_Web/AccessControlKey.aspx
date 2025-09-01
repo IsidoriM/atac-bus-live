@@ -36,7 +36,18 @@
             border: 3px solid white;
             border-radius: 6px;
         }
+
+
     </style>
+    <style>
+          .container {
+            display: flex;
+          }
+          .container input {
+            margin-right: 10px; /* Aggiunge spazio tra gli input */
+          }
+     </style>
+ 
         <table id="tblPaging" border="0" class="tblPaging-table-test">
 
         <tr style="text-align: center">

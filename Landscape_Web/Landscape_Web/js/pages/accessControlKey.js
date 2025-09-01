@@ -6,12 +6,12 @@ var imgOk = false;
 
 var searchTextAcsBadgeID = 0;
 var searchTextAcsBadgeCode = null
-var searchTextAcsBadgeCode2 = null;   
+var searchTextAcsBadgeCode2 = null;
 var searchTextAcsBadgeSN = null;
 var searchTextAcsBadgeTypeName = null;  // DEACTIVATED
 var searchTextAcsBadgeClassification = null; // DEACTIVATED
 var searchTextAcsTenant = null;
-var searchBooleanAcsBadgeAssigned, searchBooleanAcsUserBadgeActive, searchTextAcsUserBadgeRevalHours, searchTxtAcsUserBadgeDateStart, searchTxtAcsUserBadgeDateEnd = null;
+var searchBooleanAcsBadgeAssigned, searchBooleanAcsUserBadgeActive, searchTextAcsUserBadgeRevalHours, searchTxtAcsUserBadgeDateStart, searchTxtAcsUserBadgeDateEnd, searchTextAcsUserBadgeRevalStartHours, searchTextAcsUserBadgeRevalEndHours, SearchHideTooltip, searchTextAcsUserBadgeRevalI = null;
 
 var plateBadgeTypeID = 5;
 var typeBadgeCode2 = "Badge";
@@ -21,13 +21,17 @@ var tenants = [];
 
 
 var stickyTable = null;
+var commonField = null;
+
 var loadPresetScheduled = false;
 var presetFilter = null;
 
 const nameFilterDB = 'TableColumns_Badge';
 const nameUniqueTable = 'AccessControlKey1';
 
-
+//Ricaricamento pagina
+var LoadPage = [];
+var stateSingle = new Boolean(false);
 
 //RDD search
 var searchFilterDeafult = {
@@ -87,11 +91,11 @@ function setNewItemMode() {
     $("#txtAcsBadgeSN")[0].value = "";
     //$("#ddlAcsBadgeType")[0].selectedIndex = 2;
 
-    
+
     //$("#btnNew")[0].style.visibility = "hidden";
     $("#btnConfirm")[0].value = "§§BTN/CREATE";
     //$("#btnDelete")[0].className = "formButtonDisabled orizontal_button";
-   // EnableBadgeOption("");
+    // EnableBadgeOption("");
     setDefaultFocus();
 
     // FISSA
@@ -108,7 +112,7 @@ function onSelectionChanged() {
 
         //$("#btnDelete")[0].className = "formButton orizontal_button";
 
-      //   pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);  // DEACTIVATED
+        //   pagingViewModel.selectedAcsBadgeTypeID(pagingViewModel.selected().AcsBadgeTypeID);  // DEACTIVATED
 
         if (pagingViewModel.selected().AcsBadgeTenantID == 0)
             pagingViewModel.selectedAcsTenantID(undefined);
@@ -130,14 +134,14 @@ function EnableBadgeOption(type) {
     if (type == typeBadgeCode2) {
         //RDD BUG possibile bug di non caricamento della classificazione di una chiave appena creata e riselezionata
         //$("#trAcsBadgeClassification").show();
-      
-        if (! $("#labelCode")[0].innerHTML.includes(badge1)) {
+
+        if (!$("#labelCode")[0].innerHTML.includes(badge1)) {
             $("#labelCode")[0].innerHTML += badge1;
             $("[name='trBadgeCode2']")[0].innerHTML += badge2;
         }
         // DEACTIVATED
-       // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
-       // $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
+        // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
+        // $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
         $("[name='trBadgeCode2']")[0].style.visibility = "visible";
         $("[name='trBadgeCode2']")[1].style.visibility = "visible";
 
@@ -149,19 +153,19 @@ function EnableBadgeOption(type) {
             pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
         }
         */
-       
+
     }
     else {
         if ($("#labelCode")[0].innerHTML.includes(badge1)) {
             $("#labelCode")[0].innerHTML = $("#labelCode")[0].innerHTML.replace(badge1, '');
             $("[name='trBadgeCode2']")[0].innerHTML = $("[name='trBadgeCode2']")[0].innerHTML.replace(badge2, '');
         }
-       // $("#trAcsBadgeClassification").hide();
+        // $("#trAcsBadgeClassification").hide();
         // DEACTIVATED
-       // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
+        // $("[name='trAcsBadgeClassification']")[0].style.visibility = "visible";
         // $("[name='trAcsBadgeClassification']")[1].style.visibility = "visible";
 
-      //  $("#trBadgeCode2")[0].style.visibility = "hidden";
+        //  $("#trBadgeCode2")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[0].style.visibility = "hidden";
         $("[name='trBadgeCode2']")[1].style.visibility = "hidden";
         $("#txtAcsBadgeCode2")[0].value = "";
@@ -174,14 +178,14 @@ function EnableBadgeOption(type) {
             pagingViewModel.selectedAcsBadgeClassificationID(pagingViewModel.selected().AcsBadgeClassificationID);
         }
         */
-       
+
     }
 }
 
 
 $(document).on('change', '#ddlAcsBadgeType', function () {
     var a = $(this).find(":selected").text();
-   // EnableBadgeOption(a);
+    // EnableBadgeOption(a);
 });
 
 $(document).on('keyup', "#txtAcsBadgeSN", function (e) {
@@ -227,10 +231,10 @@ function btnOnConfirm() {
     if (hasWhiteSpace($("#txtAcsBadgeCode")[0].value)) {
         msgerror = '§§MSG/CODE'
     }
-    if (hasWhiteSpace($("#txtAcsBadgeSN")[0].value)) { 
-        msgerror ='§§MSG/NIC'
+    if (hasWhiteSpace($("#txtAcsBadgeSN")[0].value)) {
+        msgerror = '§§MSG/NIC'
     }
-    
+
     if (msgerror != "") {
         bootbox.confirm({
             message: msgerror + '§§MSG/WHITE_SPACE',
@@ -259,7 +263,7 @@ function btnOnConfirm() {
         checkBadge(cod_badge, sn_badge, continue_btnOnConfirm)
 
     }
-    
+
 }
 
 function hasWhiteSpace(s) {
@@ -293,7 +297,7 @@ function pdfExport() {
         return;
     }
     var param = getParamsKeysNew();
-  
+
     window.open('AccessControlKey.aspx?par=' + JSON.stringify(param) + '&format=pdf', '_blank');
 }
 
@@ -337,7 +341,7 @@ function continue_btnOnConfirm(result) {
         msg = "§§MSG/ENTER_SN";
         item = $("#txtAcsBadgeSN")[0];
     }
-    
+
     else if (result != 0) {
 
         if (result == -2) {
@@ -448,7 +452,7 @@ function onSearchAcsBadgeClassification() {
 ///////////////////////////////////////////  Section FILTER
 ///////////////////////////////////////////////////////////
 
- 
+
 
 function attachFocusAndEnter(elementId) {
     const element = document.getElementById(elementId);
@@ -714,7 +718,7 @@ function onSearchAcsBadgeAssigned(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     searchBooleanAcsBadgeAssigned = null;
-                    stickyTable.managerValueFilter(null, th,'boolean');
+                    stickyTable.managerValueFilter(null, th, 'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -773,13 +777,17 @@ function onSearchAcsUserBadgeActive(th, name_column) {
             class_danger += " active";
         }
     }
-   
+
 
 
 
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
         message: `
+
+       
+
+
             <div class="div-body-dialog-bootbox" style="text-align: center;">
                 <p style="font-weight: bold;">Badge Attivato</p>
                 <div class="bootbox-boolean-sticky">
@@ -798,7 +806,7 @@ function onSearchAcsUserBadgeActive(th, name_column) {
                 className: "btn-secondary",
                 callback: function () {
                     searchBooleanAcsUserBadgeActive = null;
-                    stickyTable.managerValueFilter(null, th,'boolean');
+                    stickyTable.managerValueFilter(null, th, 'boolean');
                     pagingPageNumber = 0;
                     getNextPage();
                 }
@@ -821,7 +829,7 @@ function onSearchAcsUserBadgeActive(th, name_column) {
             }
         }
     }).on('shown.bs.modal', function () {
-       
+
 
         document.getElementById("btnActiveFalse").addEventListener("click", function () {
             searchBooleanAcsUserBadgeActive = false;
@@ -841,75 +849,329 @@ function onSearchAcsUserBadgeActive(th, name_column) {
 
 function onSearchTimeAdjustment(th, name_column) {
 
+    commonField = new CommonField(name_column);
+    const config = GetMessage(name_column);
+   
+
     bootbox.dialog({
         title: msgItemFindColumn + name_column.toUpperCase(),
-        message: `
-            <div class="div-body-dialog-bootbox">
-                <label for="searchDays_Input">Giorni:</label>
-                <input type="number" id="searchDays_Input" class="form-control" min="0" value="0"/>
+        message: config , 
 
-                <label for="searchHours_Input">Ore:</label>
-                <input type="number" id="searchHours_Input" class="form-control" min="0" value="0"/>
 
-                <label for="searchMinutes_Input">Minuti:</label>
-                <input type="number" id="searchMinutes_Input" class="form-control" min="0" value="0"/>
-            </div>
-        `,
         buttons: {
             cancel: {
                 label: bootBox_Remove_One,
+
                 className: "btn-secondary",
                 callback: function () {
+                    SearchHideTooltip: true;
                     let selectedValue = null;
-                    stickyTable.managerValueFilter(selectedValue, th,'day_hour_min');
+                    stickyTable.managerValueFilter(selectedValue, th, 'day_hour_min');
                     searchTextAcsUserBadgeRevalHours = selectedValue;
-                    pagingPageNumber = 0;
+                    pagingPageNumber = 0
                     getNextPage();
                 }
             },
+            
             clear: {
                 label: bootBox_Remove_All,
                 className: "btn-danger",
+
                 callback: function () {
-                    clearAllFilter();
+
+                    
                 }
             },
+           
             confirm: {
                 label: bootBox_Apply_One,
                 className: "btn-primary",
                 callback: function () {
-                    let days = Number(document.getElementById("searchDays_Input").value);
-                    let hours = Number(document.getElementById("searchHours_Input").value);
-                    let minutes = Number(document.getElementById("searchMinutes_Input").value);
+                    let selected = bootBox_Apply_Selected;
+                    var config = [];
+                    var mapping = new Boolean(false);
+                    config = commonField.splitTimeFromColumn(name_column); 
+                    const configfield = commonField.SetMapField(th, config); 
+                    GetPage(name_column);
+
+                    
+
+                   /*
+                    let days = Number(document.getElementById("searchDays_Input_da").value);
+                    let daysa = Number(document.getElementById("searchDays_Input_a").value);
+                    let dayone = Number(document.getElementById("searchDays_Input").value);
+
+                    if (daysa > 0) {
+
+                        dayone = 0;
+                        
+                    }
+
+                    
+
+                    let hours = Number(document.getElementById("searchHours_Input-da").value);
+                    let hoursa = Number(document.getElementById("searchHours_Input-a").value);
+                    let hoursone = Number(document.getElementById("searchHours_Input").value);
+                    
+
+                    let minutes = Number(document.getElementById("searchMinutes_Input-da").value);
+                    let minutesa = Number(document.getElementById("searchMinutes_Input-a").value);
+                    let minutesone = Number(document.getElementById("searchMinutes_Input").value);
 
                     let totalMinutes = (days * 24 * 60) + (hours * 60) + minutes;
+                    let totalMinutesa = (daysa * 24 * 60) + (hoursa * 60) + minutesa;
+                    let totalMinuteone = (dayone * 24 * 60) + (hoursone * 60) + minutesone;
 
-                    stickyTable.managerValueFilter(totalMinutes, th, 'day_hour_min');
+                  
+                    
+                    
+                        if (selected == 'oRicerca Doppia') {
+                           stickyTable.managerValueFilter(minuteone, th, 'day_hour_min');
+                                                
+                        }
+                        else
+                        {
+                            if (totalMinuteone > 0) {
+                                totalMinutes = totalMinuteone;
+
+                            }
+
+
+                            stickyTable.managerValueFilter(totalMinutes, totalMinutesa, th, 'day_hour_min');
+                        }
+                    
+                  
+                   
+
                     searchTextAcsUserBadgeRevalHours = totalMinutes;
-                    pagingPageNumber = 0;
-                    getNextPage();
+                    searchTextAcsUserBadgeRevalHoursa = totalMinutesa;
+                    searchTextAcsUserBadgeRevalHoursI = hoursa;
+                    searchTextAcsUserBadgeRevalI = hoursone;
+
+
+
+                    
+                    searchTextAcsUserBadgeRevalStartHours = totalMinutes;
+                    if (totalMinuteone > 0) {
+                        searchTextAcsUserBadgeRevalStartHours = 0;
+                    }
+                    searchTextAcsUserBadgeRevalEndHours = totalMinutesa;
+                    searchTextAcsUserBadgeRevalHours = null;
+                    searchTxtAcsUserBadgeDateStart = null;
+                    searchTxtAcsUserBadgeDateEnd = null;
+                    searchTextAcsUserBadgeRevalHours = null;
+                    
+                    
+                   
+                    
+
+                    if (selected = 'Ricerca Doppia') {
+
+                        searchTextAcsUserBadgeRevalHours = totalMinuteone;
+                        pagingPageNumber = 0;
+                        getNextPage();
+
+                    }
+                    else {
+
+                        if (totalMinutes > totalMinutesa) {
+                            event.preventDefault();
+
+
+                            onSearchTimeAdjustment(th, name_column);
+                        }
+                        else {
+
+                            pagingPageNumber = 0;
+                            getNextPage();
+                        }
+                    }
+                    
+                    */
+                    
+
+                    
+                        
+                    
+
                 }
             }
         }
     }).on('shown.bs.modal', function () {
         attachFocusAndEnter("searchMinutes_Input");
         attachFocusAndEnter("searchHours_Input");
+        attachFocusAndEnter("searchDays_Input_da");
         attachFocusAndEnter("searchDays_Input");
-        // Se esiste un valore salvato, suddividerlo nei rispettivi campi
-        if (searchTextAcsUserBadgeRevalHours && searchTextAcsUserBadgeRevalHours > 0) {
-            let totalMinutes = searchTextAcsUserBadgeRevalHours;
-            let days = Math.floor(totalMinutes / (24 * 60));
-            totalMinutes -= days * 24 * 60;
-            let hours = Math.floor(totalMinutes / 60);
-            let minutes = totalMinutes % 60;
 
-            document.getElementById("searchDays_Input").value = days;
-            document.getElementById("searchHours_Input").value = hours;
-            document.getElementById("searchMinutes_Input").value = minutes;
+
+        var val = 0;
+        showForm(1);
+
+        for (let i = 0; i < LoadPage.length; i++) {
+
+            
+            if (i % 2 === 0) { val = LoadPage[i]; }
+            
+
+            else {
+            let idobj= LoadPage[i];
+                stateSingle = window.nullify(val);
+                if (stateSingle == true) {
+                    document.getElementById(idobj).value = Number(val);
+                    if (i > 5) {
+                        showForm(2);
+                        
+                    }
+                    
+
+                }
+        };
+
+
+
+
+
         }
+        
+        /*
+
+        // Se esiste un valore salvato, suddividerlo nei rispettivi campi
+        
+        if (searchTextAcsUserBadgeRevalStartHours && searchTextAcsUserBadgeRevalStartHours > 0 || searchTextAcsUserBadgeRevalEndHours && searchTextAcsUserBadgeRevalEndHours > 0
+            && searchTextAcsUserBadgeRevalHours == 0 || searchTextAcsUserBadgeRevalHours > 0
+        ) {
+
+            document.getElementById("searchDays_Input").value = searchTextAcsUserBadgeRevalStartHours;
+        }
+
+            
+            let totalMinutes = searchTextAcsUserBadgeRevalStartHours;
+            let days = Math.floor(totalMinutes / (24 * 60));
+
+            let totalMinutesone = searchTextAcsUserBadgeRevalHours;
+            let dayone = Math.floor(totalMinutesone / (24 * 60));
+
+            let totalMinutesa = searchTextAcsUserBadgeRevalHoursa;
+            let daysa = Math.floor(totalMinutesa / (24 * 60));
+
+            totalMinutes -= days * 24 * 60;
+            totalMinutesa -= daysa * 24 * 60;
+
+            let hours = Math.floor(totalMinutes / 60);
+           
+
+            let minutes = totalMinutes % 60;
+            let minutesone = totalMinutesone % 60;
+            let minutesa = totalMinutesa % 60;
+
+            let hoursa = searchTextAcsUserBadgeRevalHoursI;
+            let hoursone = searchTextAcsUserBadgeRevalI;
+
+
+           
+
+            document.getElementById("searchDays_Input_da").value = days;
+            document.getElementById("searchDays_Input_a").value = daysa;
+            document.getElementById("searchDays_Input").value = dayone;
+
+            document.getElementById("searchHours_Input-da").value = hours;
+            document.getElementById("searchHours_Input-a").value = hoursa;
+            document.getElementById("searchHours_Input").value = hoursone;
+
+            document.getElementById("searchMinutes_Input-da").value = minutes;
+            document.getElementById("searchMinutes_Input-a").value = minutesa;
+            document.getElementById("searchMinutes_Input").value = minutesone;
+
+            
+            if (dayone==0) {
+
+                Form1.style.display = "none";
+                Form2.style.display = "block";
+            }
+
+        }
+        */
         activeDragBootbox();
 
     });
+}
+window.nullify = function (data) {
+    return (isNumeric(data));
+}
+
+function isNumeric(value) {
+    return /^-?\d+$/.test(value);
+}
+function GetMessage(name_column) {
+    var config = [];
+
+   
+
+    config = commonField.splitTimeFromColumn(name_column);
+
+    
+
+    for (var i = 0; i < config.length; i++) {
+        if (i == 0) {
+            form = config[i];
+            return form;
+        }
+
+
+    }
+
+   
+}
+
+function GetPage(name_column) {
+
+    var myArray = [];
+    var myArray = [];
+    LoadPage = [];
+
+    config = commonField.splitTimeFromColumn(name_column); 
+
+    for (var i = 0; i < config.length; i++) {
+        if (i == 1) {
+            let form = config[i];
+            myArray = form.split(",");
+
+            var x = document.getElementById(form);
+
+            for (var j = 0; j < myArray.length; j++) {
+
+                let form = myArray[j];
+                var x = document.getElementById(form);
+
+                if (x !== null)   {
+
+                for (var i = 0; i < x.length; i++) {
+
+                    
+                        if (x.elements[i].getAttribute('type') == 'number') {
+                            
+                            idobj = x.elements[i].id;
+                            let valobj = document.getElementById(idobj).value;
+                            
+                            LoadPage.push(document.getElementById(idobj).value, idobj);
+                                              
+                    }
+
+                }
+
+            }
+           
+
+            
+
+                
+
+
+
+            }
+        }
+    }
+
 }
 
 
@@ -1052,7 +1314,7 @@ function getItem(result) {
         $("#divEmpty")[0].style.visibility = "collapse";
         $("#divTotale")[0].style.visibility = "visible";
 
-       // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
+        // $("#numRecTotale").text(result.length + "/" + result[0].TotalCount);
         /*  AGGIUNGE INPUT NUMBER PER CONTATORE  */
 
         var targetElement = document.getElementById("numRecTotale");
@@ -1087,13 +1349,15 @@ function getItem(result) {
         // value.AcsUserBadgeActive = formatBooleanImg(value.AcsUserBadgeActive);
         value['AcsBadgeAssignedImg'] = formatBooleanImgSrc(value.AcsBadgeAssigned);
         value['AcsUserBadgeActiveImg'] = formatBooleanImgSrc(value.AcsUserBadgeActive);
-      
+
 
     });
 
+    
+
     if (typeof result == "undefined") {
 
-       // updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
+        // updatePaging(0, 0, items, onSelectionChanged, buildVmEval);
         updatePagingFilterTable(0, 0, items, onSelectionChanged, buildVmEval, nameUniqueTable);
 
     }
@@ -1115,14 +1379,14 @@ function formatBooleanImgSrc(value) {
     return value ? "img/dashboard/access_ok.png" : "img/dashboard/access_ko.png";
 }
 function getNextPage() {
-    
+
     pagingPageNumber++;
     var obj = mappingAcsKeyForSearch()
     _api("GetObjObj", "AcsBadge", "AcsBadgeFilterGet", obj, getItem);
 }
 
 function getPrevPage() {
- 
+
     pagingPageNumber--;
     var obj = mappingAcsKeyForSearch()
 
@@ -1140,37 +1404,41 @@ function getAcsBadgeType(result) {
 }
 // DEACTIVATED
 function dataGetAcsBadgeType() {
-   // _api("GetList", "AcsBadgeType", "AcsBadgeTypeGet", "0//0/0", getAcsBadgeType);
+    // _api("GetList", "AcsBadgeType", "AcsBadgeTypeGet", "0//0/0", getAcsBadgeType);
 }
 
 //DEACTIVATED
 function DataGetAcsBadgeClassification() {
-   // _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getDataGetAcsBadgeClassification);
+    // _api("getList", "AcsBadgeClassification", "AcsBadgeClassificationGet", "0/NULL/0/0", getDataGetAcsBadgeClassification);
 }
 function getDataGetAcsBadgeClassification(result) {
-   // result = result.filter(function (x) { return x.Managed && x.AcsBadgeClassificationID > 0 });
-   // allAcsBadgeClassification = result;
-   // allAcsBadgeClassification2 = result;
+    // result = result.filter(function (x) { return x.Managed && x.AcsBadgeClassificationID > 0 });
+    // allAcsBadgeClassification = result;
+    // allAcsBadgeClassification2 = result;
 }
 
 function setFirstItem() {
     pagingViewModel.select(0, pagingViewModel.items[0]);
-    if (searchTextAcsBadgeID!=0)$("#searchTextAcsBadgeID_Reset").css("display", "inline");
+    if (searchTextAcsBadgeID != 0) $("#searchTextAcsBadgeID_Reset").css("display", "inline");
 }
+
+
 
 $(document).ready(function () {
 
-    if (importEnable=="True")
+    if (importEnable == "True")
         $('#divImport').show();
-    else 
+    else
         $('#divImport').hide();
-    
+
     // dataGetAcsBadgeType();
     // DataGetAcsBadgeClassification(); // DEACTIVATED
 
     // Inizializzazione // tab
     stickyTable = new StickyTable('tblData', nameUniqueTable)
     dataGetAcsUserTenant();
+
+    
 
 
     ko.observable.fn.formattedTime = function () {
@@ -1190,14 +1458,14 @@ $(document).ready(function () {
 
         buildVmEval = "self.selectedAcsBadgeTypeID = ko.observable();" +
             "self.selectedAcsTenantID = ko.observable(); ";
-       // "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " + 
+        // "self.AcsBadgeType = ko.observableArray(" + JSON.stringify(AcsBadgeType) + "); " + 
         // "self.BadgeCode2Enabled = ko.observable(false);" +
-      //   "self.selectedAcsBadgeClassificationID = ko.observable(); "+
+        //   "self.selectedAcsBadgeClassificationID = ko.observable(); "+
         // "self.allAcsBadgeClassification = ko.observableArray(" + JSON.stringify(allAcsBadgeClassification) + ");"; allAcsBadgeClassification
 
         pagingPageSize = pageSize;
         getNextPage();
-        
+
         setDefaultFocus();
 
         // Attiva zona-filtro
@@ -1212,9 +1480,9 @@ $(document).ready(function () {
 
             });
         }
-        
+
     });
-        
+
     if (!String.prototype.format) {
         String.prototype.format = function () {
             var args = arguments;
@@ -1230,8 +1498,9 @@ $(document).ready(function () {
     // temporaneo: nascondo i pulsanti se non si è amministratore.
     // dopo l'importazione automatica delle chiavi con la PML,
     // questo pulsanti verranno completamente rimossi
-   
+
 });
+
 function uploadDealcsv() { };
 var csvdata;
 /*------ Method for read uploded csv file ------*/
@@ -1243,14 +1512,14 @@ uploadDealcsv.prototype.getCsv = function (e) {
         if (this.files && this.files[0]) {
 
             var myFile = this.files[0];
-         
+
             var reader = new FileReader();
 
             reader.addEventListener('load', function (e) {
 
-               csvdata = e.target.result;
-               
-               
+                csvdata = e.target.result;
+
+
             });
             reader.readAsDataURL(myFile);
             //reader.readAsBinaryString(myFile);
@@ -1274,19 +1543,19 @@ function successUpload(result) {
     }
     else if (result.Code == 0) {
         bootbox.alert({
-            message: "§§MSG/SUCCESS", 
+            message: "§§MSG/SUCCESS",
             callback: function () {
                 location.reload(true);
             }
         });
-   
+
     }
     else {
-       // alert("Error at row " + result.Code + ", ColumnName " + result.Message + ", Value "+ result.Value)
-        bootbox.alert( "§§MSG/CSV_ERROR".format(result.Code, result.Message, result.Value) );
+        // alert("Error at row " + result.Code + ", ColumnName " + result.Message + ", Value "+ result.Value)
+        bootbox.alert("§§MSG/CSV_ERROR".format(result.Code, result.Message, result.Value));
     }
-   // location.reload();
-   
+    // location.reload();
+
 }
 
 var parseCsv = new uploadDealcsv();
@@ -1309,17 +1578,17 @@ $(document).on('click', '#imgReadCard', function () {
     startCardReading();
 
     var dialog = '<table border="0" class="" style="width:100%">' +
-                    '<tr>' +
-                        '<td style="text-align:center">' +
-                            '<img src="img/card-reader.png" id="imgReadCard" style="width:70%;vertical-align:middle" />' +
-                        '</td>' +
-                    '</tr>' +
-                    '<tr style="line-height:400%" >' +
-                        '<td id="lblReaderInfo" style="text-align:center">' +
-                            readingCardText +
-                        '</td>' +
-                    '</tr>' +
-                  '</table>';
+        '<tr>' +
+        '<td style="text-align:center">' +
+        '<img src="img/card-reader.png" id="imgReadCard" style="width:70%;vertical-align:middle" />' +
+        '</td>' +
+        '</tr>' +
+        '<tr style="line-height:400%" >' +
+        '<td id="lblReaderInfo" style="text-align:center">' +
+        readingCardText +
+        '</td>' +
+        '</tr>' +
+        '</table>';
 
     var dialog = bootbox.dialog({
         title: '§§MSG/READER_TITLE',
@@ -1388,8 +1657,8 @@ $(document).keypress(function (e) {
         return;
 
     stopCardReading();
-    
-    if (!/^[0-9]+$/.test(typedKeys) ) {
+
+    if (!/^[0-9]+$/.test(typedKeys)) {
         $("#lblReaderInfo").html('<div style="color:red">§§MSG/READER_WRONG_CHARS</div>');
         setTimeout(function () { startCardReading() }, 4000);
     }
@@ -1416,7 +1685,7 @@ $(document).on('click', '#btnSendCsv', function () {
         $('#modalCsv').modal('hide');
         $('#loading').modal('show');
     }
-   
+
 });
 
 
@@ -1435,7 +1704,7 @@ function formatTimeFromMinutes(totMins) {
 
     return `<span style="font-size:1.2em;">${formattedDays}/${formattedHours}:${formattedMins}</span>`;
 }
- 
+
 
 function formatBooleanImg(value) {
     if (value == true) {
@@ -1508,7 +1777,7 @@ const filterConfig = [
         filterOptions: null,
         funzioneCallback: (value) => console.log(`Filtro Etichetta: ${value}`)
     },
-    
+
     {
         field: "tenant",
         label: "§§TBL/TENANT",
@@ -1696,7 +1965,7 @@ function newGet(e) {
 
 // MAPPATURA PER filtro query
 function mappingAcsKeyForSearch() {
- 
+
     // Array - Checkbox
     var searchTenant = searchTextAcsTenant ? tenants
         .filter(element => searchTextAcsTenant.includes(element.TenantID))
@@ -1720,16 +1989,17 @@ function mappingAcsKeyForSearch() {
     }
 
     var item = {
-        AcsBadgeID: mapIdObj(searchTextAcsBadgeID),     
-        AcsBadgeCode: searchTextAcsBadgeCode,           
-        AcsBadgeSN: searchTextAcsBadgeSN,  
+        AcsBadgeID: mapIdObj(searchTextAcsBadgeID),
+        AcsBadgeCode: searchTextAcsBadgeCode,
+        AcsBadgeSN: searchTextAcsBadgeSN,
         AcsBadgeAssigned: searchBooleanAcsBadgeAssigned,
-        AcsUserBadgeActive: searchBooleanAcsUserBadgeActive,  
+        AcsUserBadgeActive: searchBooleanAcsUserBadgeActive,
         TenantIDs: searchTenant,
         AcsUserBadgeDateStart: searchTxtAcsUserBadgeDateStart,
         AcsUserBadgeDateEnd: searchTxtAcsUserBadgeDateEnd,
-        AcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours,
-
+        AcsUserBadgeRevalStartHours: searchTextAcsUserBadgeRevalStartHours ? searchTextAcsUserBadgeRevalStartHours : null, // in minuti
+        AcsUserBadgeRevalEndHours: searchTextAcsUserBadgeRevalEndHours ? searchTextAcsUserBadgeRevalEndHours : null, // in minuti
+        AcsUserBadgeRevalHours: searchTextAcsUserBadgeRevalHours ? searchTextAcsUserBadgeRevalHours : null,
         OrderByField: order_prop ? order_prop[0].order : null,// "AcsUserID", //ok
         OrderByDir: prop_order ? prop_order[2] : null, //"desc" //ok
         PageNumber: pagingPageNumber, //ok
@@ -1742,4 +2012,41 @@ function mappingAcsKeyForSearch() {
 function mapIdObj(obj) {
     return obj != 0 ? obj : null;
 }
- 
+function myFunction() {
+    
+    var checkBox = document.getElementById("myCheck");
+    var text = document.getElementById("text");
+    if (checkBox.checked == true) {
+        text.style.display = "block";
+        text.innerHTML = 'Range doppio';
+        document.getElementById("searchDays_Input_da").value = "";
+        document.getElementById("searchDays_Input_a").value = "";
+        document.getElementById("searchHours_Input-da").value = "";
+        document.getElementById("searchHours_Input-a").value = "";
+        document.getElementById("searchMinutes_Input-da").value = "";
+        document.getElementById("searchMinutes_Input-a").value = "";
+        
+        showForm(2);
+    } else {
+
+        text.innerHTML = 'Range Singolo ';
+        document.getElementById("searchDays_Input").value = "";
+        document.getElementById("searchMinutes_Input").value = "";
+        document.getElementById("searchHours_Input").value = "";
+        
+        showForm(1);
+    }
+}
+function showForm(x) {
+    if (x == 1) { /* Check what form should be shown */
+        Form1.style.display = "block";
+        Form2.style.display = "none";
+        
+    } else if (x == 2) {
+        Form1.style.display = "none";
+        Form2.style.display = "block";
+             
+       
+
+    }
+}

@@ -252,6 +252,15 @@
     <Content Include="ConfigNoticeGroup.aspx" />
     <Content Include="ConfigNoticeLevel.aspx" />
     <Content Include="ConfigRolePermission.aspx" />
+    <Content Include="Content\bootstrap-responsive.css" />
+    <Content Include="Content\bootstrap-responsive.min.css" />
+    <Content Include="Content\bootstrap-toggle.css" />
+    <Content Include="Content\bootstrap-toggle.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap2-toggle.css" />
+    <Content Include="Content\bootstrap2-toggle.min.css" />
+    <Content Include="css\accessControlKey.css" />
     <Content Include="css\accessControlImport.css" />
     <Content Include="css\dashboard.css" />
     <Content Include="css\filtrableTable.css" />
@@ -429,6 +438,8 @@
     <Content Include="img\delta.png" />
     <Content Include="img\download_import.gif" />
     <Content Include="img\download_import.png" />
+    <Content Include="img\glyphicons-halflings-white.png" />
+    <Content Include="img\glyphicons-halflings.png" />
     <Content Include="img\icon_disconnected.png" />
     <Content Include="img\import_file.gif" />
     <Content Include="img\import_file.png" />
@@ -457,6 +468,7 @@
     <Content Include="js\pages\configUser.js" />
     <Content Include="js\pages\dashboard.js" />
     <Content Include="js\pages\noAuth.js" />
+    <Content Include="js\CommonField.js" />
     <Content Include="js\stickyTable.js" />
     <Content Include="lang\en\AccessControlArea.aspx.xml" />
     <Content Include="lang\en\AccessControlAreaLog.aspx.xml" />
@@ -1111,6 +1123,12 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\bootstrap-toggle.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap2-toggle.js" />
+    <Content Include="Scripts\bootstrap2-toggle.min.js" />
     <Content Include="TreeDevice.aspx" />
     <Content Include="turbojpeg.dll">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -1122,6 +1140,8 @@
     <Content Include="Template_BadgeCategoryImport.xlsx" />
     <Content Include="Template_AcsUserImport.xlsx" />
     <Content Include="Template_SiteImport.xlsx" />
+    <Content Include="Scripts\bootstrap2-toggle.min.js.map" />
+    <Content Include="Scripts\bootstrap-toggle.min.js.map" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

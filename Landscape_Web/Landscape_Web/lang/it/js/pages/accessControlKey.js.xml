@@ -17,6 +17,10 @@
 			<Name>CANCEL</Name>
 			<Text>Annulla</Text>
 		</LangLabel>
+		  <LangLabel>
+			  <Name>SINGLERANGE</Name>
+			  <Text>SingleRange</Text>
+		  </LangLabel>
       </Labels>
     </LangGroup>
 	  <LangGroup>
