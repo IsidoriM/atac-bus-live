@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Percorsi &middot; AcsBooking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #dde3ec;
+            --text: #1f2a37;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --header: #1e293b;
+            --green: #16a34a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1 { font-size: 20px; margin: 0 0 4px; }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        a.btn, button.btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px;
+            color: var(--text);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a.btn:hover, button.btn:hover { background: #f1f5f9; }
+
+        a.btn.back, button.btn.back {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+            color: #6d28d9;
+            font-weight: 600;
+        }
+
+        a.btn.back:hover, button.btn.back:hover { background: #ede9fe; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+            overflow: hidden;
+        }
+
+        .card + .card { margin-top: 16px; }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: #fbfcfe;
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: "";
+            width: 3px;
+            height: 14px;
+            border-radius: 2px;
+            background: var(--primary);
+        }
+
+        .card-body { padding: 16px; }
+
+        /* --- Form percorso --- */
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field { display: flex; flex-direction: column; gap: 5px; }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+        }
+
+        .field .hint { font-size: 11px; color: var(--muted); }
+
+        .mode-switch {
+            display: inline-flex;
+            gap: 4px;
+            padding: 3px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #f1f5f9;
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .mode-btn:hover { background: #e2e8f0; }
+
+        .mode-btn.is-active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        button.btn.primary {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        button.btn.primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        button.btn.primary:disabled { opacity: .55; cursor: default; background: var(--primary); }
+
+        .msg { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+        .msg.error { color: #b91c1c; }
+        .msg.ok { color: var(--green); }
+
+        /* --- Mappa --- */
+        #map {
+            height: 440px;
+            width: 100%;
+            background: #eef2f7;
+        }
+
+        .map-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 440px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 24px;
+        }
+
+        /* --- Riepilogo --- */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: #fbfcfe;
+        }
+
+        .summary-item { display: flex; flex-direction: column; gap: 2px; }
+
+        .summary-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .summary-value {
+            font-size: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- Indicazioni --- */
+        .steps { max-height: 420px; overflow-y: auto; }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .step:last-child { border-bottom: none; }
+        .step:hover { background: #f8fafc; }
+
+        .step-number {
+            flex: 0 0 auto;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-number.arrive { background: var(--green); }
+
+        .step-body { flex: 1; min-width: 0; }
+
+        .step-instruction {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .step-meta {
+            font-size: 11.5px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .step-name {
+            font-size: 12px;
+            color: var(--primary-dark);
+            margin-top: 2px;
+        }
+
+        /* --- Colonna destra --- */
+        .side-card + .side-card { margin-top: 16px; }
+
+        .pick-list { list-style: none; margin: 0; padding: 8px; max-height: 260px; overflow-y: auto; }
+
+        .pick-list li { margin: 0; }
+
+        .pick-list button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .pick-list button:hover { background: #eef4ff; color: var(--primary-dark); }
+
+        .pick-pin {
+            flex: 0 0 auto;
+            font-size: 10px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty-note { padding: 14px 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+        @media (max-width: 1080px) {
+            .layout { grid-template-columns: 1fr; }
+            .fields { grid-template-columns: 1fr; }
+            .summary { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Percorsi</h1>
+    <div class="subtitle">
+        Percorso con i mezzi pubblici (bus) tra due punti &middot; mappa OpenStreetMap &middot; fermate, linee e indicazioni dettagliate
+    </div>
+
+    <div class="topbar">
+        <a class="btn back" href="index.html" title="Torna alla tabella AcsBooking">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+            </svg>
+            AcsBooking
+        </a>
+        <a class="btn" href="operazioni.html">Operazioni</a>
+    </div>
+
+    <div class="layout">
+        <div class="content">
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Punti del percorso</div>
+                </div>
+                <div class="card-body">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="from">Partenza</label>
+                            <input id="from" type="text" placeholder="Es. V.le della Grande Muraglia, 00144 Roma RM" autocomplete="off" />
+                            <span class="hint">Indirizzo, luogo o coordinate (41.8158213, 12.4463234)</span>
+                        </div>
+                        <div class="field">
+                            <label for="to">Arrivo</label>
+                            <input id="to" type="text" placeholder="Es. Trastevere/Bernard. Da Feltre, 00153 Roma RM" autocomplete="off" />
+                            <span class="hint">Indirizzo, luogo o coordinate</span>
+                        </div>
+                        <div class="field">
+                            <label>Modalità</label>
+                            <div class="mode-switch" role="group" aria-label="Modalità del percorso">
+                                <button type="button" class="mode-btn is-active" data-mode="bus" title="Percorso con le linee bus">Bus</button>
+                                <button type="button" class="mode-btn" data-mode="car" title="Percorso in automobile">Auto</button>
+                                <button type="button" class="mode-btn" data-mode="foot" title="Percorso a piedi">A piedi</button>
+                            </div>
+                            <span class="hint" id="modeHint">Il percorso usa solo linee di superficie: nessun tratto a piedi.</span>
+                        </div>
+                        <div class="field">
+                            <label for="stopsApi">Server fermate</label>
+                            <input id="stopsApi" type="text" value="http://localhost:3112" autocomplete="off" />
+                            <span class="hint">API <code>/api/stops/nearby</code> che fornisce le fermate bus (dati GTFS/ATAC locali)</span>
+                        </div>
+                        <div class="field">
+                            <label for="apiBase">Server di calcolo (OSRM)</label>
+                            <input id="apiBase" type="text" value="https://router.project-osrm.org" autocomplete="off" />
+                            <span class="hint">Istanze pubbliche OSRM, es. https://routing.openstreetmap.de</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn primary" id="calc">Calcola percorso</button>
+                        <button class="btn" id="swap" title="Inverti partenza e arrivo">&#8646; Inverti</button>
+                        <button class="btn" id="sample" title="Carica l'esempio: Viale della Grande Muraglia &rarr; Trastevere">Esempio</button>
+                        <button class="btn" id="saveFrom" title="Salva il punto di partenza tra i punti salvati">Salva partenza</button>
+                        <button class="btn" id="saveTo" title="Salva il punto di arrivo tra i punti salvati">Salva arrivo</button>
+                        <span class="msg" id="msg"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Mappa</div>
+                </div>
+                <div id="map"></div>
+            </div>
+
+            <div class="card" id="stepsCard" hidden>
+                <div class="summary" id="summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Distanza</span>
+                        <span class="summary-value" id="sumDistance">&ndash;</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Durata stimata</span>
+                        <span class="summary-value" id="sumDuration">&ndash;</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Indicazioni</span>
+                        <span class="summary-value" id="sumSteps">&ndash;</span>
+                    </div>
+                </div>
+                <div class="card-head">
+                    <div class="card-title">Indicazioni stradali</div>
+                    <button class="btn" id="toggleSteps" aria-expanded="true">Nascondi</button>
+                </div>
+                <div class="steps" id="steps"></div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="card side-card">
+                <div class="card-head">
+                    <div class="card-title">Punti salvati</div>
+                </div>
+                <ul class="pick-list" id="savedPoints"></ul>
+                <div class="empty-note" id="savedNote">Nessun punto salvato.</div>
+            </div>
+
+            <div class="card side-card">
+                <div class="card-head">
+                    <div class="card-title">Percorsi recenti</div>
+                </div>
+                <ul class="pick-list" id="recentRoutes"></ul>
+                <div class="empty-note" id="recentNote">Nessun percorso calcolato.</div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    (function () {
+        "use strict";
+
+        // ---------- Costanti ----------
+        var LS_POINTS = "acsbooking.percorsi.punti";
+        var LS_RECENT = "acsbooking.percorsi.recenti";
+        var MAX_RECENT = 8;
+
+        var MODE_LABEL = { bus: "in bus", car: "in auto", foot: "a piedi" };
+
+        // Velocità media a piedi (km/h).
+        var FOOT_SPEED_KMH = 4.8;
+
+        // Velocità media usata per stimare la durata in auto (km/h), soste escluse.
+        var CAR_SPEED_KMH = 32;
+
+        // API fermate (endpoint /api/stops/nearby del server Moovit: GTFS ATAC locale).
+        // Configurabile nel campo "Server fermate" della pagina.
+        var STOPS_API = "http://localhost:3112";
+        // Raggio massimo (m) entro cui cercare le fermate attorno a partenza e arrivo.
+        var STOP_SEARCH_RADIUS = 900;
+        // Raggio (m) entro cui si considera "arrivato" un cambio di fermata.
+        var STOP_LINK_RADIUS = 450;
+        // Velocità commerciale media di un bus urbano (km/h), soste comprese.
+        var BUS_SPEED_KMH = 14;
+
+        // Esempio richiesto: Viale della Grande Muraglia -> Trastevere / Bernard. Da Feltre
+        var SAMPLE = {
+            from: "V.le della Grande Muraglia, 00144 Roma RM",
+            to: "Trastevere/Bernard. Da Feltre, 00153 Roma RM",
+            fromCoords: [41.8158213, 12.4463234],
+            toCoords: [41.883114, 12.469007]
+        };
+
+        var $ = function (id) { return document.getElementById(id); };
+
+        // Fermate raccolte nell'ultimo calcolo, indicizzate per id.
+        var stopsById = {};
+
+        var state = {
+            map: null,
+            routeLayer: null,
+            markers: [],
+            coords: { from: null, to: null }, // {lat, lng}
+            route: null,
+            plan: null,
+            mode: "bus",
+            busy: false
+        };
+
+        // ---------- Utility ----------
+        function esc(value) {
+            return String(value === null || value === undefined ? "" : value)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function setMsg(text, kind) {
+            var el = $("msg");
+            el.textContent = text || "";
+            el.className = "msg" + (kind ? " " + kind : "");
+        }
+
+        function formatDistance(meters) {
+            if (meters === null || meters === undefined || isNaN(meters)) return "\u2013";
+            if (meters < 1000) return Math.round(meters) + " m";
+            return (meters / 1000).toLocaleString("it-IT", {
+                minimumFractionDigits: 1, maximumFractionDigits: 1
+            }) + " km";
+        }
+
+        function formatDuration(seconds) {
+            if (seconds === null || seconds === undefined || isNaN(seconds)) return "\u2013";
+            var total = Math.round(seconds / 60);
+            if (total < 1) return "meno di 1 min";
+            var h = Math.floor(total / 60);
+            var m = total % 60;
+            if (h === 0) return m + " min";
+            return h + " h " + (m < 10 ? "0" + m : m) + " min";
+        }
+
+        function formatCoord(c) {
+            return c.lat.toFixed(6) + ", " + c.lng.toFixed(6);
+        }
+
+        /** "41.8, 12.4" -> {lat, lng}; altrimenti null. */
+        function parseCoords(text) {
+            var match = String(text || "").trim().match(/^(-?\d+(?:[.,]\d+)?)\s*[,;]\s*(-?\d+(?:[.,]\d+)?)$/);
+            if (!match) return null;
+            var lat = parseFloat(match[1].replace(",", "."));
+            var lng = parseFloat(match[2].replace(",", "."));
+            if (isNaN(lat) || isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+            return { lat: lat, lng: lng };
+        }
+
+        // ---------- Archiviazione locale ----------
+        function readJson(key, fallback) {
+            try {
+                var raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                var parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeJson(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* quota o modalità privata */ }
+        }
+
+        // ---------- Geocodifica (Nominatim) ----------
+        function geocode(text) {
+            var coords = parseCoords(text);
+            if (coords) return Promise.resolve(coords);
+
+            var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=it&q=" +
+                encodeURIComponent(text);
+
+            return fetch(url, { headers: { "Accept": "application/json" } })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("Geocodifica non disponibile (HTTP " + res.status + ")");
+                    return res.json();
+                })
+                .then(function (list) {
+                    if (!list || !list.length) {
+                        throw new Error("Indirizzo non trovato: \"" + text + "\". Prova con un indirizzo più completo o con le coordinate.");
+                    }
+                    return { lat: parseFloat(list[0].lat), lng: parseFloat(list[0].lon) };
+                });
+        }
+
+        // ---------- Percorso con i mezzi pubblici (bus) ----------
+        /**
+         * Il percorso viene costruito SOLO con linee di superficie: niente tratti a
+         * piedi. Si cercano le fermate vicine a partenza e arrivo, le linee che le
+         * servono e le coincidenze tra linee; i tragitti su strada di ogni linea sono
+         * poi calcolati dal servizio di routing su strada (profilo bus).
+         */
+        function haversine(a, b) {
+            var R = 6371000;
+            var dLat = (b.lat - a.lat) * Math.PI / 180;
+            var dLng = (b.lng - a.lng) * Math.PI / 180;
+            var lat1 = a.lat * Math.PI / 180;
+            var lat2 = b.lat * Math.PI / 180;
+            var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+            return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+
+        /**
+         * Fermate bus vicine a partenza e arrivo, lette dall'API fermate dell'app
+         * (endpoint /api/stops/nearby del server Moovit: dati GTFS/OSM locali).
+         * Se l'API non è configurata, il calcolo si ferma con un messaggio chiaro.
+         */
+        function fetchNearbyStops(point, radius) {
+            if (!STOPS_API) {
+                return Promise.reject(new Error("API fermate non configurata: indicala nel campo \u201cServer fermate\u201d (es. http://localhost:3111)."));
+            }
+
+            var url = String(STOPS_API).replace(/\/+$/, "") +
+                "/api/stops/nearby?lat=" + point.lat + "&lon=" + point.lng + "&radius=" + radius;
+
+            return fetch(url, { mode: "cors", headers: { "Accept": "application/json" } })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("API fermate non raggiungibile (HTTP " + res.status + ")");
+                    return res.json();
+                })
+                .then(function (data) {
+                    var list = Array.isArray(data) ? data : (data.stops || data.results || []);
+                    return list.map(function (stop) {
+                        var lat = stop.lat !== undefined ? stop.lat : stop.stop_lat;
+                        var lng = stop.lon !== undefined ? stop.lon : (stop.stop_lon !== undefined ? stop.stop_lon : stop.lng);
+                        return {
+                            id: String(stop.id !== undefined ? stop.id : stop.stop_id),
+                            lat: Number(lat),
+                            lng: Number(lng),
+                            name: stop.name || stop.stop_name || "Fermata senza nome",
+                            ref: stop.code || stop.stop_code || "",
+                            routes: Array.isArray(stop.lines) ? stop.lines.map(function (r) {
+                                // L'API restituisce { routeId, line, headsign, ... }
+                                if (typeof r === "string") return r;
+                                return r.line || r.ref || r.routeId || r.route_short_name || null;
+                            }).filter(Boolean) : [],
+                            fromDistance: haversine(point, { lat: Number(lat), lng: Number(lng) })
+                        };
+                    }).filter(function (stop) {
+                        return !isNaN(stop.lat) && !isNaN(stop.lng);
+                    });
+                });
+        }
+
+        /** Tragitto su strada con il profilo indicato (driving, walking, cycling). */
+        function requestRoadRoute(from, to, base, mode) {
+            var profile = mode === "foot" ? "walking" : (mode === "bike" ? "cycling" : "driving");
+            var root = String(base || "https://router.project-osrm.org").replace(/\/+$/, "");
+            var url = root + "/route/v1/" + profile + "/" +
+                from.lng + "," + from.lat + ";" + to.lng + "," + to.lat +
+                "?overview=full&geometries=geojson&steps=true&alternatives=false";
+
+            return fetch(url)
+                .then(function (res) {
+                    if (!res.ok) throw new Error("Servizio di calcolo non raggiungibile (HTTP " + res.status + ")");
+                    return res.json();
+                })
+                .then(function (data) {
+                    if (!data || data.code !== "Ok" || !data.routes || !data.routes.length) {
+                        throw new Error("Nessun tragitto su strada trovato (" + (data && data.code ? data.code : "risposta vuota") + ")");
+                    }
+                    return data.routes[0];
+                });
+        }
+
+        /**
+         * Costruisce il piano di viaggio usando solo linee bus:
+         *  - diretta: una linea serve una fermata vicino alla partenza e una vicino all'arrivo;
+         *  - con un cambio: due linee con una fermata in comune, scelta la soluzione più corta.
+         */
+        function planBusTrip(from, to, stops) {
+            var list = Object.keys(stops).map(function (id) { return stops[id]; });
+
+            var nearFrom = list
+                .filter(function (s) { return s.fromDistance <= STOP_SEARCH_RADIUS && s.routes.length; })
+                .sort(function (a, b) { return a.fromDistance - b.fromDistance; })
+                .slice(0, 8);
+            var nearTo = list
+                .filter(function (s) { return s.toDistance <= STOP_SEARCH_RADIUS && s.routes.length; })
+                .sort(function (a, b) { return a.toDistance - b.toDistance; })
+                .slice(0, 8);
+
+            if (!nearFrom.length) throw new Error("Nessuna fermata bus con linee attive entro " + STOP_SEARCH_RADIUS + " m dalla partenza.");
+            if (!nearTo.length) throw new Error("Nessuna fermata bus con linee attive entro " + STOP_SEARCH_RADIUS + " m dall'arrivo.");
+
+            var direct = null;
+
+            nearFrom.forEach(function (a) {
+                a.routes.forEach(function (ref) {
+                    nearTo.forEach(function (b) {
+                        if (b.routes.indexOf(ref) === -1) return;
+                        if (a.id === b.id) return;
+                        var cost = a.fromDistance + haversine(a, b) + b.toDistance;
+                        if (!direct || cost < direct.cost) {
+                            direct = {
+                                kind: "direct",
+                                cost: cost,
+                                legs: [{ ref: ref, board: a, alight: b }]
+                            };
+                        }
+                    });
+                });
+            });
+
+            if (direct) return direct;
+
+            // Un cambio: fermata comune alle due linee, con un minimo di percorso.
+            var best = null;
+            nearFrom.forEach(function (a) {
+                a.routes.forEach(function (ref1) {
+                    nearTo.forEach(function (b) {
+                        b.routes.forEach(function (ref2) {
+                            if (ref2 === ref1) return;
+                            // Fermata di cambio: una fermata servita da entrambe le linee.
+                            // Se non la conosciamo, si usa la fermata d'arrivo della prima
+                            // linea piu' vicina all'arrivo (il cambio avviene sulla linea 1).
+                            var candidates = list.filter(function (m) {
+                                return m.routes.indexOf(ref1) !== -1 && m.routes.indexOf(ref2) !== -1;
+                            });
+                            if (!candidates.length) candidates = [b];
+
+                            candidates.forEach(function (m) {
+                                var d1 = haversine(a, m);
+                                var d2 = haversine(m, b);
+                                var cost = a.fromDistance + d1 + d2 + b.toDistance;
+                                if (!best || cost < best.cost) {
+                                    best = {
+                                        kind: "transfer",
+                                        cost: cost,
+                                        legs: [
+                                            { ref: ref1, board: a, alight: m },
+                                            { ref: ref2, board: m, alight: b }
+                                        ]
+                                    };
+                                }
+                            });
+                        });
+                    });
+                });
+            });
+
+            return best;
+        }
+
+        /** Istruzioni italiane dagli step OSRM. */
+        function describeStep(step) {
+            var type = step.maneuver && step.maneuver.type ? step.maneuver.type : "";
+            var modifier = step.maneuver && step.maneuver.modifier ? step.maneuver.modifier : "";
+            var name = step.name || "";
+
+            var modifiers = {
+                "uturn": "Fai inversione a U",
+                "sharp right": "Svolta bruscamente a destra",
+                "right": "Svolta a destra",
+                "slight right": "Svolta leggermente a destra",
+                "straight": "Prosegui dritto",
+                "slight left": "Svolta leggermente a sinistra",
+                "left": "Svolta a sinistra",
+                "sharp left": "Svolta bruscamente a sinistra"
+            };
+
+            var instruction;
+            switch (type) {
+                case "depart":
+                    instruction = name ? "Parti su " + name : "Parti dal punto di partenza";
+                    break;
+                case "arrive":
+                    instruction = name ? "Arrivi in " + name : "Sei arrivato a destinazione";
+                    break;
+                case "turn":
+                    instruction = (modifiers[modifier] || "Svolta") + (name ? " su " + name : "");
+                    break;
+                case "new name":
+                    instruction = name ? "Continua su " + name : "Continua dritto";
+                    break;
+                case "continue":
+                    instruction = (modifier && modifiers[modifier] ? modifiers[modifier] : "Continua dritto") +
+                        (name ? " su " + name : "");
+                    break;
+                case "merge":
+                    instruction = "Inserisciti" + (name ? " su " + name : "");
+                    break;
+                case "on ramp":
+                    instruction = "Prendi la rampa" + (name ? " per " + name : "");
+                    break;
+                case "off ramp":
+                    instruction = "Prendi l'uscita" + (name ? " per " + name : "");
+                    break;
+                case "fork":
+                    instruction = (modifier && modifiers[modifier] ? modifiers[modifier] : "Prosegui") +
+                        " al bivio" + (name ? " verso " + name : "");
+                    break;
+                case "roundabout":
+                case "rotary":
+                    instruction = "Entra nella rotonda" + (name ? " e prendi " + name : "") + " e prosegui";
+                    break;
+                case "end of road":
+                    instruction = "A fine strada " + ((modifier && modifiers[modifier]) || "prosegui") +
+                        (name ? " su " + name : "");
+                    break;
+                case "use lane":
+                    instruction = "Mantieni la corsia corretta" + (name ? " per " + name : "");
+                    break;
+                default:
+                    instruction = name ? "Prosegui su " + name : "Prosegui";
+            }
+            return instruction;
+        }
+
+        // ---------- Mappa ----------
+        function initMap() {
+            state.map = L.map("map", { zoomControl: true }).setView([41.9, 12.5], 11);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(state.map);
+        }
+
+        function clearRoute() {
+            if (Array.isArray(state.routeLayer)) {
+                state.routeLayer.forEach(function (layer) { state.map.removeLayer(layer); });
+            } else if (state.routeLayer) {
+                state.map.removeLayer(state.routeLayer);
+            }
+            state.routeLayer = null;
+            state.markers.forEach(function (m) { state.map.removeLayer(m); });
+            state.markers = [];
+        }
+
+        function pinIcon(letter, color) {
+            return L.divIcon({
+                className: "route-pin",
+                html: '<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;' +
+                    'border-radius:50%;background:' + color + ';color:#fff;font:700 12px Segoe UI,Arial;' +
+                    'box-shadow:0 1px 4px rgba(0,0,0,.35);border:2px solid #fff">' + letter + '</span>',
+                iconSize: [26, 26],
+                iconAnchor: [13, 13]
+            });
+        }
+
+        function drawBusPlan(plan, from, to) {
+            clearRoute();
+
+            var legs = plan.legs;
+            var colors = ["#2563eb", "#7c3aed"];
+            var allPoints = [];
+
+            legs.forEach(function (leg, index) {
+                var latlngs = leg.road.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+                allPoints = allPoints.concat(latlngs);
+
+                var line = L.polyline(latlngs, {
+                    color: colors[index % colors.length],
+                    weight: 6,
+                    opacity: 0.85,
+                    lineJoin: "round"
+                }).addTo(state.map).bindPopup(
+                    "<strong>Linea " + esc(leg.ref) + "</strong><br>" +
+                    esc(leg.ref || "") + "<br>" +
+                    esc(leg.board.name) + " &rarr; " + esc(leg.alight.name)
+                ).addTo(state.map);
+
+                if (!Array.isArray(state.routeLayer)) state.routeLayer = [];
+                state.routeLayer.push(line);
+            });
+
+            // Fermate usate
+            var seen = {};
+            legs.forEach(function (leg) {
+                [leg.board, leg.alight].forEach(function (stop) {
+                    if (seen[stop.id]) return;
+                    seen[stop.id] = true;
+                    var marker = L.marker([stop.lat, stop.lng], {
+                        icon: pinIcon("\u25CF", "#0f766e")
+                    }).addTo(state.map).bindPopup(
+                        "<strong>" + esc(stop.name) + "</strong><br>" +
+                        (stop.ref ? "Codice " + esc(stop.ref) + "<br>" : "") +
+                        "Linee: " + esc(leg.ref)
+                    );
+                    state.markers.push(marker);
+                });
+            });
+
+            // Punti di partenza e arrivo
+            var fromMarker = L.marker([from.lat, from.lng], { icon: pinIcon("A", "#2563eb") })
+                .addTo(state.map).bindPopup("<strong>Partenza</strong><br>" + esc(formatCoord(from)));
+            var toMarker = L.marker([to.lat, to.lng], { icon: pinIcon("B", "#16a34a") })
+                .addTo(state.map).bindPopup("<strong>Arrivo</strong><br>" + esc(formatCoord(to)));
+            state.markers.push(fromMarker, toMarker);
+
+            state.map.fitBounds(L.latLngBounds(allPoints).pad(0.12));
+        }
+
+        // ---------- Indicazioni ----------
+        function renderSteps(plan) {
+            var stepsEl = $("steps");
+            stepsEl.innerHTML = "";
+
+            var frag = document.createDocumentFragment();
+            var counter = 0;
+
+            function addStep(number, instruction, meta, name, arrive) {
+                var row = document.createElement("div");
+                row.className = "step";
+
+                var num = document.createElement("div");
+                num.className = "step-number" + (arrive ? " arrive" : "");
+                num.textContent = arrive ? "\u2714" : String(number);
+
+                var body = document.createElement("div");
+                body.className = "step-body";
+
+                var instr = document.createElement("div");
+                instr.className = "step-instruction";
+                instr.textContent = instruction;
+
+                var metaEl = document.createElement("div");
+                metaEl.className = "step-meta";
+                metaEl.textContent = meta || "";
+
+                body.appendChild(instr);
+                body.appendChild(metaEl);
+
+                if (name) {
+                    var nameEl = document.createElement("div");
+                    nameEl.className = "step-name";
+                    nameEl.textContent = name;
+                    body.appendChild(nameEl);
+                }
+
+                row.appendChild(num);
+                row.appendChild(body);
+                frag.appendChild(row);
+            }
+
+            function stopLabel(stop) {
+                return stop.name + (stop.ref ? " (" + stop.ref + ")" : "");
+            }
+
+            var legs = plan.legs;
+            legs.forEach(function (leg, legIndex) {
+                if (legIndex > 0) {
+                    counter += 1;
+                    addStep(counter, "Cambio alla fermata " + stopLabel(leg.board) + ": prendi la linea " + leg.ref,
+                        "Coincidenza nella stessa fermata", leg.ref || "");
+                }
+
+                counter += 1;
+                addStep(counter, "Sali sulla linea " + leg.ref + " alla fermata " + stopLabel(leg.board),
+                    "Fermata a " + Math.round(leg.board.fromDistance) + " m dal punto di partenza",
+                    leg.ref || "");
+
+                counter += 1;
+                addStep(counter, "Scendi alla fermata " + stopLabel(leg.alight),
+                    "Linea " + leg.ref + " \u00b7 " + formatDistance(leg.road.distance),
+                    leg.ref || "");
+
+                // Passi di guida del tragitto (profilo bus)
+                var drivingSteps = [];
+                (leg.road.legs || []).forEach(function (rLeg) {
+                    (rLeg.steps || []).forEach(function (step) { drivingSteps.push(step); });
+                });
+                drivingSteps.forEach(function (step) {
+                    var type = step.maneuver && step.maneuver.type ? step.maneuver.type : "";
+                    if (type === "depart" || type === "arrive") return;
+                    counter += 1;
+                    addStep(counter, describeStep(step),
+                        formatDistance(step.distance) + (step.duration ? " \u00b7 " + formatDuration(step.duration) : ""),
+                        step.name || "");
+                });
+            });
+
+            counter += 1;
+            addStep(counter, "Arrivo a destinazione", "Scendi e sei arrivato", "", true);
+
+            stepsEl.appendChild(frag);
+            $("sumSteps").textContent = String(counter);
+        }
+
+        // ---------- Punti salvati e percorsi recenti ----------
+        function renderSavedPoints() {
+            var points = readJson(LS_POINTS, []);
+            var list = $("savedPoints");
+            var note = $("savedNote");
+            list.innerHTML = "";
+
+            if (!points.length) {
+                note.hidden = false;
+                note.textContent = "Nessun punto salvato. Dopo un calcolo premi \u201cSalva partenza\u201d o \u201cSalva arrivo\u201d.";
+                return;
+            }
+
+            note.hidden = true;
+            var frag = document.createDocumentFragment();
+            points.forEach(function (point, index) {
+                var li = document.createElement("li");
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.title = "Imposta come " + (index % 2 === 0 ? "partenza" : "arrivo") + " \u2014 " + formatCoord(point.coords);
+                btn.innerHTML = '<span>' + esc(point.label) + '</span><span class="pick-pin">' +
+                    point.coords.lat.toFixed(4) + ", " + point.coords.lng.toFixed(4) + '</span>';
+                btn.addEventListener("click", function () { useSavedPoint(point); });
+                li.appendChild(btn);
+                frag.appendChild(li);
+            });
+            list.appendChild(frag);
+        }
+
+        function useSavedPoint(point) {
+            var from = $("from").value.trim();
+            var to = $("to").value.trim();
+            var target = (!from || (from && to)) ? "from" : "to";
+
+            if (target === "from") {
+                $("from").value = point.label;
+                state.coords.from = point.coords;
+            } else {
+                $("to").value = point.label;
+                state.coords.to = point.coords;
+            }
+            setMsg("Punto impostato come " + (target === "from" ? "partenza" : "arrivo") + ".", "ok");
+        }
+
+        function savePoint(label, coords) {
+            var points = readJson(LS_POINTS, []);
+            var exists = points.some(function (p) {
+                return Math.abs(p.coords.lat - coords.lat) < 1e-6 && Math.abs(p.coords.lng - coords.lng) < 1e-6;
+            });
+            if (exists) {
+                setMsg("Punto già salvato.", "");
+                return;
+            }
+            points.unshift({ label: label, coords: coords });
+            writeJson(LS_POINTS, points.slice(0, 20));
+            renderSavedPoints();
+            setMsg("Punto salvato: " + label, "ok");
+        }
+
+        function renderRecentRoutes() {
+            var recent = readJson(LS_RECENT, []);
+            var list = $("recentRoutes");
+            var note = $("recentNote");
+            list.innerHTML = "";
+
+            if (!recent.length) {
+                note.hidden = false;
+                note.textContent = "Nessun percorso calcolato.";
+                return;
+            }
+
+            note.hidden = true;
+            var frag = document.createDocumentFragment();
+            recent.forEach(function (item) {
+                var li = document.createElement("li");
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.title = formatDistance(item.distance) + " \u00b7 " + formatDuration(item.duration) + " \u00b7 " + MODE_LABEL[item.mode];
+                btn.innerHTML = '<span>' + esc(item.fromLabel) + ' &rarr; ' + esc(item.toLabel) + '</span>' +
+                    '<span class="pick-pin">' + formatDistance(item.distance) + '</span>';
+                btn.addEventListener("click", function () { restoreRecent(item); });
+                li.appendChild(btn);
+                frag.appendChild(li);
+            });
+            list.appendChild(frag);
+        }
+
+        function rememberRoute(fromLabel, toLabel, from, to, route, mode) {
+            var recent = readJson(LS_RECENT, []);
+            recent = recent.filter(function (item) {
+                return !(item.fromLabel === fromLabel && item.toLabel === toLabel && item.mode === mode);
+            });
+            recent.unshift({
+                fromLabel: fromLabel,
+                toLabel: toLabel,
+                from: from,
+                to: to,
+                mode: mode,
+                distance: route.distance,
+                duration: route.duration,
+                at: Date.now()
+            });
+            writeJson(LS_RECENT, recent.slice(0, MAX_RECENT));
+            renderRecentRoutes();
+        }
+
+        function restoreRecent(item) {
+            $("from").value = item.fromLabel;
+            $("to").value = item.toLabel;
+            state.mode = item.mode === "car" ? "car" : "bus";
+            Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function (b) {
+                b.classList.toggle("is-active", b.getAttribute("data-mode") === state.mode);
+            });
+            state.coords.from = item.from;
+            state.coords.to = item.to;
+            calculate();
+        }
+
+        // ---------- Calcolo ----------
+        function setBusy(busy) {
+            state.busy = busy;
+            $("calc").disabled = busy;
+            $("swap").disabled = busy;
+            $("sample").disabled = busy;
+        }
+
+        function calculate() {
+            if (state.busy) return;
+
+            var fromText = $("from").value.trim();
+            var toText = $("to").value.trim();
+
+            if (!fromText || !toText) {
+                setMsg("Indica sia la partenza sia l'arrivo.", "error");
+                return;
+            }
+
+            var base = $("apiBase").value.trim() || "https://router.project-osrm.org";
+            STOPS_API = $("stopsApi").value.trim();
+
+            if (state.mode === "car") {
+                calculateRouteOnRoad(fromText, toText, base, "car");
+                return;
+            }
+
+            if (state.mode === "foot") {
+                calculateRouteOnRoad(fromText, toText, base, "foot");
+                return;
+            }
+
+            setBusy(true);
+            setMsg("Ricerca delle fermate bus vicino a partenza e arrivo\u2026");
+
+            var fromPromise = state.coords.from && $("from").value.trim() === fromText
+                ? Promise.resolve(state.coords.from)
+                : geocode(fromText);
+            var toPromise = state.coords.to && $("to").value.trim() === toText
+                ? Promise.resolve(state.coords.to)
+                : geocode(toText);
+
+            Promise.all([fromPromise, toPromise])
+                .then(function (coords) {
+                    state.coords.from = coords[0];
+                    state.coords.to = coords[1];
+                    setMsg("Fermate bus vicine: ricerca in corso\u2026");
+                    return Promise.all([
+                        fetchNearbyStops(coords[0], STOP_SEARCH_RADIUS),
+                        fetchNearbyStops(coords[1], STOP_SEARCH_RADIUS)
+                    ]);
+                })
+                .then(function (lists) {
+                    var stops = {};
+                    // L'API può restituire più fermate con lo stesso id (per direzione):
+                    // le distanze vanno sempre ricalcolate rispetto ai due punti.
+                    lists[0].forEach(function (stop) {
+                        stop.fromDistance = haversine(state.coords.from, stop);
+                        stop.toDistance = haversine(state.coords.to, stop);
+                        stops[stop.id] = stop;
+                    });
+                    lists[1].forEach(function (stop) {
+                        stop.fromDistance = haversine(state.coords.from, stop);
+                        var toDistance = haversine(state.coords.to, stop);
+                        if (!stops[stop.id]) {
+                            stop.fromDistance = haversine(state.coords.from, stop);
+                            stop.toDistance = toDistance;
+                            stops[stop.id] = stop;
+                        } else {
+                            stops[stop.id].toDistance = toDistance;
+                        }
+                    });
+                    stopsById = stops;
+                    if (!Object.keys(stops).length) {
+                        throw new Error("Nessuna fermata bus trovata attorno ai due punti.");
+                    }
+                    setMsg("Ricerca del percorso in bus\u2026");
+                    var plan = planBusTrip(state.coords.from, state.coords.to, stops);
+                    if (!plan) {
+                        throw new Error("Nessuna linea bus collega partenza e arrivo (nemmeno con un cambio). Prova con indirizzi più vicini a una linea.");
+                    }
+
+                    return Promise.all(plan.legs.map(function (leg) {
+                        return requestRoadRoute(leg.board, leg.alight, base, "car").then(function (road) {
+                            leg.road = road;
+                            return leg;
+                        });
+                    })).then(function () { return plan; });
+                })
+                .then(function (plan) {
+                    var legs = plan.legs;
+                    var totalDistance = legs.reduce(function (sum, leg) { return sum + leg.road.distance; }, 0);
+                    // Velocità commerciale del bus: soste comprese, niente tratti a piedi.
+                    var totalSeconds = legs.reduce(function (sum, leg) {
+                        return sum + (leg.road.distance / 1000) / BUS_SPEED_KMH * 3600;
+                    }, 0);
+                    // Attesa stimata alla fermata di partenza e a ogni cambio.
+                    var waiting = 4 * 60 * legs.length;
+
+                    state.plan = plan;
+                    state.route = { distance: totalDistance, duration: totalSeconds + waiting };
+
+                    $("stepsCard").hidden = false;
+                    $("sumDistance").textContent = formatDistance(totalDistance);
+                    $("sumDuration").textContent = formatDuration(totalSeconds + waiting);
+                    renderSteps(plan);
+                    drawBusPlan(plan, state.coords.from, state.coords.to);
+
+                    var lines = legs.map(function (leg) { return leg.ref; }).join(" + ");
+                    rememberRoute(fromText, toText, state.coords.from, state.coords.to,
+                        { distance: totalDistance, duration: totalSeconds + waiting }, "bus");
+
+                    setMsg("Percorso " + MODE_LABEL.bus + ": linea " + lines + " \u00b7 " +
+                        formatDistance(totalDistance) + " \u00b7 " + formatDuration(totalSeconds + waiting) +
+                        " (attese incluse).", "ok");
+                })
+                .catch(function (err) {
+                    var text = err && err.message ? err.message : "Errore durante il calcolo del percorso.";
+                    if (text === "Failed to fetch") {
+                        text = "Impossibile contattare l'API fermate (" + STOPS_API + "): verifica che il server sia attivo e che consenta le richieste da questa pagina (CORS).";
+                    }
+                    setMsg(text, "error");
+                })
+                .then(function () {
+                    setBusy(false);
+                });
+        }
+
+        /**
+         * Percorso su strada (auto o a piedi): geocodifica dei due punti e tragitto
+         * con il profilo corrispondente, con indicazioni e linea sulla mappa.
+         */
+        function calculateRouteOnRoad(fromText, toText, base, mode) {
+            setBusy(true);
+            setMsg("Calcolo del percorso " + MODE_LABEL[mode] + "\u2026");
+
+            var fromPromise = state.coords.from && $("from").value.trim() === fromText
+                ? Promise.resolve(state.coords.from)
+                : geocode(fromText);
+            var toPromise = state.coords.to && $("to").value.trim() === toText
+                ? Promise.resolve(state.coords.to)
+                : geocode(toText);
+
+            Promise.all([fromPromise, toPromise])
+                .then(function (coords) {
+                    state.coords.from = coords[0];
+                    state.coords.to = coords[1];
+                    return requestRoadRoute(coords[0], coords[1], base, mode);
+                })
+                .then(function (route) {
+                    var km = route.distance / 1000;
+                    var speed = mode === "foot" ? FOOT_SPEED_KMH : CAR_SPEED_KMH;
+                    var seconds = km / speed * 3600;
+
+                    state.plan = null;
+                    state.route = { distance: route.distance, duration: seconds };
+
+                    $("stepsCard").hidden = false;
+                    $("sumDistance").textContent = formatDistance(route.distance);
+                    $("sumDuration").textContent = formatDuration(seconds);
+                    renderCarSteps(route);
+                    drawRoadRoute(route, state.coords.from, state.coords.to, mode);
+
+                    rememberRoute(fromText, toText, state.coords.from, state.coords.to,
+                        { distance: route.distance, duration: seconds }, mode);
+
+                    setMsg("Percorso " + MODE_LABEL[mode] + ": " + formatDistance(route.distance) + " \u00b7 " +
+                        formatDuration(seconds) + ".", "ok");
+                })
+                .catch(function (err) {
+                    var text = err && err.message ? err.message : "Errore durante il calcolo del percorso.";
+                    if (text === "Failed to fetch") text = "Servizio di calcolo non raggiungibile (" + base + ").";
+                    setMsg(text, "error");
+                })
+                .then(function () {
+                    setBusy(false);
+                });
+        }
+
+        /** Indicazioni del percorso su strada (auto o a piedi). */
+        function renderCarSteps(route) {
+            var stepsEl = $("steps");
+            stepsEl.innerHTML = "";
+
+            var drivingSteps = [];
+            (route.legs || []).forEach(function (leg) {
+                (leg.steps || []).forEach(function (step) { drivingSteps.push(step); });
+            });
+
+            if (!drivingSteps.length) {
+                stepsEl.innerHTML = '<div class="empty-note">Nessuna indicazione disponibile.</div>';
+                $("sumSteps").textContent = "0";
+                return;
+            }
+
+            var frag = document.createDocumentFragment();
+            drivingSteps.forEach(function (step, index) {
+                var type = step.maneuver && step.maneuver.type ? step.maneuver.type : "";
+                var arrive = type === "arrive";
+
+                var row = document.createElement("div");
+                row.className = "step";
+
+                var num = document.createElement("div");
+                num.className = "step-number" + (arrive ? " arrive" : "");
+                num.textContent = arrive ? "\u2714" : String(index + 1);
+
+                var body = document.createElement("div");
+                body.className = "step-body";
+
+                var instr = document.createElement("div");
+                instr.className = "step-instruction";
+                instr.textContent = describeStep(step);
+
+                var meta = document.createElement("div");
+                meta.className = "step-meta";
+                meta.textContent = formatDistance(step.distance) +
+                    (step.duration ? " \u00b7 " + formatDuration(step.duration) : "");
+
+                body.appendChild(instr);
+                body.appendChild(meta);
+
+                if (step.name) {
+                    var nameEl = document.createElement("div");
+                    nameEl.className = "step-name";
+                    nameEl.textContent = step.name + (step.ref ? " (" + step.ref + ")" : "");
+                    body.appendChild(nameEl);
+                }
+
+                row.appendChild(num);
+                row.appendChild(body);
+                frag.appendChild(row);
+            });
+
+            stepsEl.appendChild(frag);
+            $("sumSteps").textContent = String(drivingSteps.length);
+        }
+
+        /** Tracciato e pin del percorso su strada (auto rossa, a piedi verde). */
+        function drawRoadRoute(route, from, to, mode) {
+            clearRoute();
+
+            var latlngs = route.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+            var line = L.polyline(latlngs, {
+                color: mode === "foot" ? "#059669" : "#dc2626",
+                weight: 5,
+                opacity: 0.85,
+                lineJoin: "round"
+            }).addTo(state.map);
+            state.routeLayer = [line];
+
+            var fromMarker = L.marker([from.lat, from.lng], { icon: pinIcon("A", "#2563eb") })
+                .addTo(state.map).bindPopup("<strong>Partenza</strong><br>" + esc(formatCoord(from)));
+            var toMarker = L.marker([to.lat, to.lng], { icon: pinIcon("B", "#16a34a") })
+                .addTo(state.map).bindPopup("<strong>Arrivo</strong><br>" + esc(formatCoord(to)));
+
+            state.markers = [fromMarker, toMarker];
+            state.map.fitBounds(line.getBounds().pad(0.12));
+        }
+
+        // ---------- Eventi ----------
+        $("calc").addEventListener("click", calculate);
+
+        Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function (btn) {
+            btn.addEventListener("click", function () {
+                var mode = btn.getAttribute("data-mode");
+                if (mode === state.mode) return;
+                state.mode = mode;
+
+                Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function (b) {
+                    b.classList.toggle("is-active", b === btn);
+                });
+
+                var hints = {
+                    car: "Percorso su strada in automobile, senza mezzi pubblici.",
+                    foot: "Percorso pedonale: nessun mezzo, solo strade percorribili a piedi.",
+                    bus: "Il percorso usa solo linee di superficie: nessun tratto a piedi."
+                };
+                $("modeHint").textContent = hints[mode] || hints.bus;
+
+                // Le fermate servono solo al calcolo in bus.
+                $("stopsApi").closest(".field").style.display = mode === "car" ? "none" : "";
+                setMsg("Modalità " + MODE_LABEL[mode] + ": premi \u201cCalcola percorso\u201d.", "");
+            });
+        });
+
+        $("swap").addEventListener("click", function () {
+            var fromValue = $("from").value;
+            $("from").value = $("to").value;
+            $("to").value = fromValue;
+            var fromCoords = state.coords.from;
+            state.coords.from = state.coords.to;
+            state.coords.to = fromCoords;
+            setMsg("Partenza e arrivo invertiti.", "");
+        });
+
+        $("sample").addEventListener("click", function () {
+            $("from").value = SAMPLE.from;
+            $("to").value = SAMPLE.to;
+            state.coords.from = { lat: SAMPLE.fromCoords[0], lng: SAMPLE.fromCoords[1] };
+            state.coords.to = { lat: SAMPLE.toCoords[0], lng: SAMPLE.toCoords[1] };
+            calculate();
+        });
+
+        $("toggleSteps").addEventListener("click", function () {
+            var steps = $("steps");
+            var open = steps.style.display !== "none";
+            steps.style.display = open ? "none" : "";
+            this.textContent = open ? "Mostra" : "Nascondi";
+            this.setAttribute("aria-expanded", String(!open));
+        });
+
+        ["from", "to"].forEach(function (id) {
+            $(id).addEventListener("keydown", function (e) {
+                if (e.key === "Enter") { e.preventDefault(); calculate(); }
+            });
+            $(id).addEventListener("input", function () {
+                // Le coordinate memorizzate non valgono più se il testo cambia.
+                if (id === "from") state.coords.from = null; else state.coords.to = null;
+            });
+        });
+
+
+        $("saveFrom").addEventListener("click", function () {
+            if (!state.coords.from) { setMsg("Calcola prima il percorso per conoscere le coordinate di partenza.", "error"); return; }
+            savePoint($("from").value.trim() || formatCoord(state.coords.from), state.coords.from);
+        });
+
+        $("saveTo").addEventListener("click", function () {
+            if (!state.coords.to) { setMsg("Calcola prima il percorso per conoscere le coordinate di arrivo.", "error"); return; }
+            savePoint($("to").value.trim() || formatCoord(state.coords.to), state.coords.to);
+        });
+
+        // ---------- Avvio ----------
+        initMap();
+        renderSavedPoints();
+        renderRecentRoutes();
+
+        // Percorso di esempio precompilato (stesso itinerario del link Google Maps)
+        $("from").value = SAMPLE.from;
+        $("to").value = SAMPLE.to;
+        setMsg("Premi \u201cCalcola percorso\u201d per l'itinerario a piedi di esempio.");
+    })();
+    </script>
+</body>
+</html>
